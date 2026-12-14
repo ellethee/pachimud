@@ -1,7 +1,8 @@
 """Le linee dei trasporti pubblici in funzione: letta una volta per server, il mezzo si sposta di fermata in fermata ogni
 `stop_seconds` secondi (`tick`, un giro al secondo) e chi e' alla fermata puo' salire (`board`), scendere (`alight`) e leggere la linea
 (`route`). Il mezzo e' una stanza (flag `TRANSPORT`) e chi e' dentro viaggia con lei; non e' un'uscita: si sale con `enter carrozza`
-(o `battello`) e si scende con `leave`. Il percorso e' un andata e ritorno tra la prima e l'ultima fermata."""
+(o `battello`) e si scende con `leave`. Il percorso e' un andata e ritorno tra la prima e l'ultima fermata. Con `travel`/`legs` il
+mezzo resta in viaggio fra due fermate (non si sale ne' si scende); con `hours` fuori orario finisce la corsa e si ferma al capolinea."""
 
 from __future__ import annotations
 
@@ -29,17 +30,36 @@ class Line:
     index: int = 0
     step: int = 1
     wait: int = 0
+    transit: int = 0
+    """Secondi di viaggio che restano; 0: il mezzo e' fermo alla fermata `stop`."""
+    parked: bool = False
+    """Fermo al capolinea perche' fuori orario."""
 
     @property
     def stop(self) -> int:
         """Il vnum della fermata a cui il mezzo e' fermo."""
         return self.proto.stops[self.index]
 
+    @property
+    def next_index(self) -> int:
+        """L'indice della fermata dopo (all'ultima si fa dietrofront)."""
+        return self.index + (self.step if 0 <= self.index + self.step < len(self.proto.stops) else -self.step)
+
+    @property
+    def leg_seconds(self) -> int:
+        """I secondi di viaggio della prossima tratta."""
+        return self.proto.legs[min(self.index, self.next_index)] if self.proto.legs else self.proto.travel
+
+    @property
+    def at_terminus(self) -> bool:
+        """Il mezzo e' alla prima o all'ultima fermata."""
+        return self.index in (0, len(self.proto.stops) - 1)
+
     def advance(self) -> None:
-        """Il mezzo va alla fermata dopo (all'ultima fa dietrofront) e vi resta `stop_seconds` secondi."""
-        if not 0 <= self.index + self.step < len(self.proto.stops):
-            self.step = -self.step
-        self.index += self.step
+        """Il mezzo arriva alla fermata dopo (all'ultima fa dietrofront) e vi resta `stop_seconds` secondi."""
+        nxt = self.next_index
+        self.step = nxt - self.index
+        self.index = nxt
         self.wait = self.proto.stop_seconds
 
 
@@ -82,24 +102,50 @@ def _echo(srv: Any, vnum: int, key: str, **params: Any) -> None:
         room.echo(f"{P}.{key}", **params)
 
 
+def in_service(srv: Any, line: Line) -> bool:
+    """La linea e' in orario di servizio (senza `hours` sempre)."""
+    return line.proto.hours is None or line.proto.hours.covers(srv.game_time().hours)
+
+
+def _arrive(srv: Any, line: Line) -> None:
+    """Il mezzo entra nella fermata dopo."""
+    line.advance()
+    name, stop = line.proto.name, srv.room(line.stop)
+    _echo(srv, line.stop, "arrives", name=name)
+    _echo(srv, line.proto.vehicle_room, "stopped", name=name, stop=stop.name if stop else line.stop)
+
+
 def tick(srv: Any) -> None:
-    """Un secondo: ogni mezzo che ha finito la sosta parte per la fermata dopo; chi e' a bordo e chi aspetta alle due fermate lo sente."""
+    """Un secondo: chi e' in viaggio si avvicina alla fermata, chi ha finito la sosta parte; chi e' a bordo e chi aspetta alle due
+    fermate lo sente. Fuori orario il mezzo che arriva a un capolinea ci resta."""
     for line in list(get_lines(srv).values()):
+        if line.transit:
+            line.transit -= 1
+            if not line.transit:
+                _arrive(srv, line)
+            continue
+        name = line.proto.name
+        if line.at_terminus and not in_service(srv, line):
+            if not line.parked:
+                line.parked = True
+                assert line.proto.hours is not None
+                _echo(srv, line.proto.vehicle_room, "service_over", name=name, open=line.proto.hours.open)
+            line.wait = line.proto.stop_seconds  # alla riapertura fa la sosta intera
+            continue
+        line.parked = False
         line.wait -= 1
         if line.wait > 0:
             continue
-        name, old = line.proto.name, line.stop
-        line.advance()
-        stop = srv.room(line.stop)
-        _echo(srv, old, "departs", name=name)
+        _echo(srv, line.stop, "departs", name=name)
         _echo(srv, line.proto.vehicle_room, "moving", name=name)
-        _echo(srv, line.stop, "arrives", name=name)
-        _echo(srv, line.proto.vehicle_room, "stopped", name=name, stop=stop.name if stop else line.stop)
+        line.transit = line.leg_seconds
+        if not line.transit:
+            _arrive(srv, line)
 
 
 def line_here(srv: Any, vnum: int) -> Line | None:
     """La linea che ha il mezzo fermo alla fermata `vnum`, se c'e'."""
-    return next((ln for ln in get_lines(srv).values() if ln.stop == vnum), None)
+    return next((ln for ln in get_lines(srv).values() if ln.stop == vnum and not ln.transit), None)
 
 
 def line_of_vehicle(srv: Any, vnum: int) -> Line | None:
@@ -111,10 +157,14 @@ def board(ch: Creature, word: str) -> bool:
     """`enter <parola>` a una fermata: se la parola e' quella di un mezzo fermo qui, sale (pagando la tariffa) e ritorna `True`;
     se non e' un mezzo, `False` e il comando prosegue."""
     srv = ch.srv
-    line = next((ln for ln in get_lines(srv).values() if ln.stop == ch.room.vnum
+    line = next((ln for ln in get_lines(srv).values() if ln.stop == ch.room.vnum and not ln.transit
                  and any(k.startswith(word.lower()) for k in ln.proto.keywords.split())), None)
     if line is None:
         return False
+    if not in_service(srv, line):
+        assert line.proto.hours is not None
+        ch.message(ch.t(f"{P}.closed", name=line.proto.name, open=line.proto.hours.open, close=line.proto.hours.close))
+        return True
     fare = line.proto.fare
     if fare and ch.gold < fare:
         ch.message(ch.t(f"{P}.no_fare", fare=fare))
@@ -129,11 +179,14 @@ def board(ch: Creature, word: str) -> bool:
 
 
 def alight(ch: Creature) -> bool:
-    """`leave` a bordo di un mezzo: scende alla fermata a cui e' (il mezzo e' sempre a una fermata) e ritorna `True`;
-    fuori da un mezzo `False`."""
+    """`leave` a bordo di un mezzo: scende alla fermata a cui e' (in viaggio non si scende) e ritorna `True`; fuori da un mezzo
+    `False`."""
     line = line_of_vehicle(ch.srv, ch.room.vnum)
     if line is None:
         return False
+    if line.transit:
+        ch.message(ch.t(f"{P}.travelling"))
+        return True
     stop = line.stop
     companions = [f for f in ch.followers if f.room is ch.room and f.is_standing]
     ch.move_to_room(stop)
@@ -151,8 +204,13 @@ def route_lines(ch: Creature, line: Line) -> list[str]:
     for i, vnum in enumerate(line.proto.stops):
         room = srv.room(vnum)
         out.append(ch.t(f"{P}.route.stop", mark=">" if i == line.index else " ", stop=room.name if room else vnum))
-    step = line.step if 0 <= line.index + line.step < len(line.proto.stops) else -line.step
-    heading = line.proto.stops[-1 if step > 0 else 0]
+    heading = line.proto.stops[-1 if line.next_index > line.index else 0]
     room = srv.room(heading)
     out.append(ch.t(f"{P}.route.heading", stop=room.name if room else heading))
+    if line.transit:
+        nxt = line.proto.stops[line.next_index]
+        room = srv.room(nxt)
+        out.append(ch.t(f"{P}.route.travelling", stop=room.name if room else nxt, seconds=line.transit))
+    if line.proto.hours is not None:
+        out.append(ch.t(f"{P}.route.hours", open=line.proto.hours.open, close=line.proto.hours.close))
     return out

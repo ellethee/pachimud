@@ -1,4 +1,7 @@
 transport:
+  closed: "{name} is out of service: it runs from {open} to {close}."
+  travelling: "You are on the move: get off at the next stop."
+  service_over: "{name} stops at the end of the line: service resumes at {open}."
   no_fare: "You need {fare} gold coins to board."
   board:
     room: "{player} boards {name}."
@@ -9,6 +12,8 @@ transport:
   moving: "{name} departs and leaves the stop behind."
   stopped: "{name} stops at: {stop}."
   route:
+    travelling: "On the way to {stop}: {seconds} seconds."
+    hours: "In service from {open} to {close}."
     header: "Line: {name}"
     stop: " {mark} {stop}"
     heading: "Heading to: {stop}"

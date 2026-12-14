@@ -1,6 +1,7 @@
 """Trasporti pubblici (manuale 6.2.1): schema, giro del mezzo, `enter`/`leave`/`route` e controlli di `validate`."""
 
 from pathlib import Path
+from types import SimpleNamespace as NS
 from typing import Any
 
 import pytest
@@ -91,3 +92,52 @@ def test_validate_checks_rooms_flag_and_duplicates(tmp_path: Path) -> None:
     report = validate_content([PACKAGED_DEFINITIONS, tmp_path])
     codes = [i.code for i in report.issues]
     assert codes.count("transport-duplicate") == 1 and codes.count("transport-vehicle-flag") == 1 and codes.count("transport-room-missing") == 1
+
+
+def test_con_il_tempo_di_viaggio_non_si_sale_ne_si_scende_fra_le_fermate(tw: Any) -> None:
+    tw.srv.transport_lines["l1"] = line = service.Line(LoaderTransport(**{**LINE, "travel": 9, "legs": [2, 3]}), wait=1)
+    hero, late = player(tw, 1, name="Eroe"), player(tw, 1, name="Tardi")
+    COMMANDS["enter"](hero, "carrozza")
+    service.tick(tw.srv)  # parte: 2 secondi di viaggio
+    assert line.transit == 2 and service.line_here(tw.srv, 1) is None
+    assert not service.board(late, "carrozza") and late.room is tw.rooms[1]
+    COMMANDS["leave"](hero)
+    assert hero.room is tw.rooms[9] and hero.said[-1] == "transport.travelling"
+    service.tick(tw.srv)
+    service.tick(tw.srv)
+    assert line.transit == 0 and line.stop == 2
+    COMMANDS["leave"](hero)
+    assert hero.room is tw.rooms[2]
+    for _ in range(2):
+        service.tick(tw.srv)
+    assert line.transit == 3  # la seconda tratta
+
+
+def test_fuori_orario_il_mezzo_finisce_la_corsa_e_si_ferma_al_capolinea(tw: Any) -> None:
+    hour = [6]
+    tw.srv.game_time = lambda: NS(hours=hour[0])
+    tw.srv.transport_lines["l1"] = line = service.Line(LoaderTransport(**{**LINE, "hours": {"open": 6, "close": 22}}), wait=2)
+    hero = player(tw, 1, name="Eroe")
+    for _ in range(2):
+        service.tick(tw.srv)
+    assert line.stop == 2
+    hour[0] = 22
+    assert service.board(hero, "carrozza") is False  # non e' alla fermata di chi vuole salire
+    for _ in range(8):
+        service.tick(tw.srv)
+    assert line.stop == 3 and line.parked and "transport.service_over" in tw.rooms[9].said
+    late = player(tw, 3, name="Tardi")
+    COMMANDS["enter"](late, "carrozza")
+    assert late.room is tw.rooms[3] and late.said[-1] == "transport.closed"
+    hour[0] = 6
+    for _ in range(2):
+        service.tick(tw.srv)
+    assert line.stop == 2 and not line.parked
+
+
+def test_orari_e_tratte_sbagliati_sono_rifiutati() -> None:
+    night = LoaderTransport(**{**LINE, "hours": {"open": 22, "close": 4}}).hours
+    assert night is not None and night.covers(23) and night.covers(3) and not night.covers(12)
+    for bad in ({"hours": {"open": 5, "close": 5}}, {"hours": {"open": 24, "close": 3}}, {"legs": [1]}, {"legs": [1, -1]}, {"travel": -1}):
+        with pytest.raises(ValidationError):
+            LoaderTransport(**{**LINE, **bad})

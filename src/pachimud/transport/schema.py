@@ -8,6 +8,26 @@ KEYWORDS = {"coach": "carrozza coach", "ferry": "battello ferry"}
 """Le parole con cui si sale (`enter <parola>`) se la linea non ne ha di sue."""
 
 
+class ServiceHours(BaseModel):
+    """La fascia di servizio di una linea, in ore di gioco: aperta da `open` fino a `close` escluso (se `close` e' prima di `open`
+    passa la mezzanotte)."""
+
+    open: int = Field(ge=0, le=23)
+    close: int = Field(ge=0, le=24)
+
+    def covers(self, hour: int) -> bool:
+        """L'ora `hour` (0-23) e' di servizio."""
+        if self.open < self.close:
+            return self.open <= hour < self.close
+        return hour >= self.open or hour < self.close
+
+    @model_validator(mode="after")
+    def _check(self) -> "ServiceHours":
+        if self.open == self.close:
+            raise ValueError("`open` e `close` devono essere diversi (senza `hours` la linea gira sempre)")
+        return self
+
+
 class LoaderTransport(BaseModel):
     """Una linea: un mezzo (una stanza col flag `TRANSPORT`) che va avanti e indietro lungo una lista di fermate."""
 
@@ -27,11 +47,20 @@ class LoaderTransport(BaseModel):
     """Monete d'oro per salire (il manuale non parla di tariffe: 0, gratis, se non indicata)."""
     keywords: str = ""
     """Le parole con cui si sale (vuoto: quelle del tipo, `carrozza coach` o `battello ferry`)."""
+    travel: int = Field(default=0, ge=0)
+    """Secondi reali di viaggio fra una fermata e l'altra; 0: il mezzo arriva subito."""
+    legs: list[int] = []
+    """I secondi di viaggio tratta per tratta (uno in meno delle fermate, nell'ordine di `stops`, uguali nei due versi); se
+    ci sono valgono al posto di `travel`."""
+    hours: ServiceHours | None = None
+    """L'orario di servizio; senza, la linea gira sempre."""
 
     @model_validator(mode="after")
     def _check(self) -> "LoaderTransport":
         if self.vehicle_room in self.stops:
             raise ValueError("la stanza del mezzo non puo' essere una fermata")
+        if self.legs and (len(self.legs) != len(self.stops) - 1 or min(self.legs) < 0):
+            raise ValueError("`legs` deve avere un tempo (non negativo) per ogni tratta: uno in meno delle fermate")
         self.keywords = self.keywords or KEYWORDS[self.kind]
         return self
 

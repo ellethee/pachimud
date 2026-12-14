@@ -49,6 +49,31 @@
           "default": "",
           "title": "Keywords",
           "type": "string"
+        },
+        "travel": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Travel",
+          "type": "integer"
+        },
+        "legs": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Legs",
+          "type": "array"
+        },
+        "hours": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ServiceHours"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -58,6 +83,29 @@
         "stops"
       ],
       "title": "LoaderTransport",
+      "type": "object"
+    },
+    "ServiceHours": {
+      "description": "La fascia di servizio di una linea, in ore di gioco: aperta da `open` fino a `close` escluso (se `close` e' prima di `open`\npassa la mezzanotte).",
+      "properties": {
+        "open": {
+          "maximum": 23,
+          "minimum": 0,
+          "title": "Open",
+          "type": "integer"
+        },
+        "close": {
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Close",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "open",
+        "close"
+      ],
+      "title": "ServiceHours",
       "type": "object"
     }
   },

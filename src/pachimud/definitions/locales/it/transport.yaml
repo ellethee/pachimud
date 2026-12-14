@@ -1,4 +1,7 @@
 transport:
+  closed: "{name} è fuori servizio: gira dalle {open} alle {close}."
+  travelling: "Siete in viaggio: si scende alla fermata."
+  service_over: "{name} si ferma al capolinea: il servizio riprende alle {open}."
   no_fare: "Per salire servono {fare} monete d'oro."
   board:
     room: "{player} sale su {name}."
@@ -9,6 +12,8 @@ transport:
   moving: "{name} riparte e si allontana dalla fermata."
   stopped: "{name} si ferma a: {stop}."
   route:
+    travelling: "In viaggio verso {stop}: {seconds} secondi."
+    hours: "In servizio dalle {open} alle {close}."
     header: "Linea: {name}"
     stop: " {mark} {stop}"
     heading: "Direzione: {stop}"
