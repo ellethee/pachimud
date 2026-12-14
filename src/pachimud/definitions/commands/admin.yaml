@@ -4,6 +4,7 @@ commands:
   reloadcode: {aliases: [cload], min_level: 51}
   reloadzone: {aliases: [zload], min_level: 51}
   resetzone: {aliases: [zreset], min_level: 51}
+  redit: {aliases: [edstanza], min_level: 53}
   nohassle:
     type: toggle
     group: admin

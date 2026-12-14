@@ -38,3 +38,11 @@ southwest:
   help:
     usage: southwest
     description: Moves southwest (wilderness only).
+wildlink:
+  help:
+    usage: wildlink <block> <x> <y> [direction]
+    description: "Makes the room you are in the entrance of cell x,y of a wilderness block and rewrites the wild file."
+  usage: "Usage: wildlink <block> <x> <y> [direction], with x and y inside the grid."
+  no_block: "Block {block} is not in any wild*.yaml file."
+  invalid: "Invalid change: {error}"
+  done: "Block {block}, cell {x},{y}, now leads {direction} into room {vnum}."

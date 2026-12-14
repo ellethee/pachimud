@@ -1,4 +1,5 @@
 commands:
+  wildlink: {min_level: 53}
   northeast:
     type: move
     group: wild

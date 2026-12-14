@@ -38,3 +38,11 @@ southwest:
   help:
     usage: southwest
     description: Muove a sudovest (solo in wilderness).
+wildlink:
+  help:
+    usage: wildlink <blocco> <x> <y> [direzione]
+    description: "Fa della stanza in cui sei l'ingresso della cella x,y di un blocco di wilderness e riscrive il file wild (ingressowild)."
+  usage: "Uso: ingressowild <blocco> <x> <y> [direzione], con x e y dentro la griglia."
+  no_block: "Il blocco {block} non è in nessun file wild*.yaml."
+  invalid: "Modifica non valida: {error}"
+  done: "Il blocco {block}, cella {x},{y}, ora porta verso {direction} nella stanza {vnum}."

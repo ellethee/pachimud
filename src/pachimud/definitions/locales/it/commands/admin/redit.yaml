@@ -1,0 +1,18 @@
+redit:
+  help:
+    usage: redit nome|desc|desc+|settore|flag|uscita|scava|extra|crea ...
+    description: "Modifica la stanza in cui sei scrivendo nel YAML della zona, poi ricarica la zona (edstanza)."
+  usage: "Uso: redit nome <testo> | desc <testo> | desc+ <testo> | settore <settore> | flag <flag> | uscita <dir> <vnum|-> | scava <dir> [vnum] | extra <parole> = <testo> (o -) | crea <vnum> <nome>."
+  done: "Fatto ({sub}): zona ricaricata."
+  errors:
+    no_file: "La stanza {vnum} non è in nessun file rooms*.yaml."
+    invalid: "Modifica non valida: {error}"
+    bad_direction: "'{word}' non è una direzione."
+    bad_sector: "Il settore '{sector}' non esiste: {choices}."
+    bad_flag: "Il flag '{flag}' non esiste per le stanze."
+    no_exit: "Non c'è nessuna uscita verso {direction}."
+    no_extra: "Nessuna descrizione extra '{keywords}'."
+    out_of_zone: "Il vnum {vnum} è fuori dalla zona ({low}-{high})."
+    exists: "La stanza {vnum} esiste già."
+    zone_full: "La zona non ha più vnum liberi ({low}-{high})."
+    usage: "Parametri non validi: vedi `redit`."

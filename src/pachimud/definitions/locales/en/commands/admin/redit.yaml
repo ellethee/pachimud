@@ -1,0 +1,18 @@
+redit:
+  help:
+    usage: redit name|desc|desc+|sector|flag|exit|dig|extra|create ...
+    description: "Edits the room you are in by writing to the zone YAML, then reloads the zone."
+  usage: "Usage: redit name <text> | desc <text> | desc+ <text> | sector <sector> | flag <flag> | exit <dir> <vnum|-> | dig <dir> [vnum] | extra <keywords> = <text> (or -) | create <vnum> <name>."
+  done: "Done ({sub}): zone reloaded."
+  errors:
+    no_file: "Room {vnum} is not in any rooms*.yaml file."
+    invalid: "Invalid change: {error}"
+    bad_direction: "'{word}' is not a direction."
+    bad_sector: "Sector '{sector}' does not exist: {choices}."
+    bad_flag: "Flag '{flag}' does not exist for rooms."
+    no_exit: "There is no exit to the {direction}."
+    no_extra: "No extra description '{keywords}'."
+    out_of_zone: "Vnum {vnum} is outside the zone ({low}-{high})."
+    exists: "Room {vnum} already exists."
+    zone_full: "The zone has no free vnums left ({low}-{high})."
+    usage: "Invalid parameters: see `redit`."

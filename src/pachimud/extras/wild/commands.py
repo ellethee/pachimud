@@ -2,8 +2,13 @@
 
 from pachimud.api import command
 from pachimud.character.creature import Creature
+from pachimud.character.enums import Position
+from pachimud.zone import editor
+from pachimud.zone.editor import EditError
+from pachimud.zone.room.enums import Direction
 from pachimud.extras.wild.blocks import STEPS
 from pachimud.extras.wild.query import block_of, neighbours, view_radius
+from pachimud.extras.wild.schema import MAX_SIDE, LoaderWildFile
 
 GROUP = "wild"
 GROUP_DESCRIPTION = "Wilderness"
@@ -41,3 +46,53 @@ def surroundings(character: Creature, *_: str) -> None:
         lines.append(ch.t(f"{P}.surroundings.area", name=name, where=", ".join(where) or ch.t(f"{P}.surroundings.here")))
     ch.tell(*lines)
 
+
+
+def _wild_file(ch: Creature, number: int) -> tuple[object, object] | None:
+    """`(zona, file)` del `wild*.yaml` che definisce il blocco `number`, cercato fra le zone del mondo."""
+    from pachimud.config import load_yaml
+
+    for zone in getattr(ch.room.manager, "zones", {}).values():
+        for path in zone.paths:
+            for file in sorted(path.rglob("wild*.yaml")):
+                if any(b.block == number for b in load_yaml(file, LoaderWildFile).blocks):
+                    return zone, file
+    return None
+
+
+@command("wildlink", aliases=("ingressowild",), min_position=Position.STANDING)
+def wildlink(character: Creature, *words: str) -> None:
+    """Fa della stanza in cui sei l'ingresso della cella x,y di un blocco di wilderness (verso la direzione data, nord se manca); riscrive il `wild*.yaml`.
+    usage: wildlink <blocco> <x> <y> [direzione]
+    """
+    ch = character
+    if len(words) < 3 or not all(w.isdigit() for w in words[:3]) or not 0 <= int(words[1]) < MAX_SIDE or not 0 <= int(words[2]) < MAX_SIDE:
+        ch.message(ch.t(f"{P}.wildlink.usage"))
+        return
+    number, x, y = (int(w) for w in words[:3])
+    direction = (words[3] if len(words) > 3 else "north").upper()
+    found = _wild_file(ch, number)
+    if found is None:
+        ch.message(ch.t(f"{P}.wildlink.no_block", block=number))
+        return
+    if direction not in Direction.__members__ or direction in ("UP", "DOWN"):
+        ch.message(ch.t(f"{P}.wildlink.usage"))
+        return
+    zone, file = found
+    data = editor.yaml_rt().load(file)  # type: ignore[arg-type]
+    block = next(b for b in data["blocks"] if b["block"] == number)
+    links = block.get("links")
+    if links is None:
+        links = block["links"] = type(data["blocks"])()
+    entry = next((link for link in links if link["x"] == x and link["y"] == y), None)
+    if entry is None:
+        entry = type(block)({"x": x, "y": y})
+        links.append(entry)
+    entry["direction"], entry["target_vnum"] = direction, ch.room.vnum
+    try:
+        editor.save(file, data, LoaderWildFile)  # type: ignore[arg-type]
+        ch.room.manager.reload_zone(zone)  # type: ignore[union-attr, arg-type]
+    except EditError as exc:
+        ch.message(ch.t(f"{P}.wildlink.invalid", error=exc.params.get("error", "")))
+        return
+    ch.message(ch.t(f"{P}.wildlink.done", block=number, x=x, y=y, direction=direction.lower(), vnum=ch.room.vnum))
