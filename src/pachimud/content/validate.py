@@ -711,6 +711,8 @@ class VirtualRooms(dict[int, Any]):
     def __init__(self) -> None:
         super().__init__()
         self.virtual: list[Callable[[int], bool]] = []
+        self.mobs: dict[int, Any] = {}
+        """I prototipi dei mob letti: servono ai controlli dei file che creano stanze."""
 
     def __contains__(self, vnum: object) -> bool:
         return dict.__contains__(self, vnum) or (isinstance(vnum, int) and any(is_cell(vnum) for is_cell in self.virtual))
@@ -720,7 +722,7 @@ class VirtualRooms(dict[int, Any]):
 class _Scan:
     """Cio' che si legge dai file delle zone: prototipi (vnum -> (zona, file, posizione, prototipo)) ed elenchi di file da controllare."""
 
-    rooms: dict[int, tuple[Any, Path, int]] = field(default_factory=VirtualRooms)
+    rooms: VirtualRooms = field(default_factory=VirtualRooms)
     mobs: dict[int, tuple[Any, Path, int]] = field(default_factory=dict)
     objects: dict[int, tuple[Any, Path, int]] = field(default_factory=dict)
     resets: list[tuple[Any, Path]] = field(default_factory=list)
@@ -840,6 +842,7 @@ def _check_zones(
     index.mobs = {v: str(t[1]) for v, t in mobs.items()}
     index.objects = {v: str(t[1]) for v, t in objects.items()}
 
+    rooms.mobs = mobs
     for kind in ZONE_FILES.values():
         if kind.provides_rooms and kind.check is not None:
             kind.check(report, scan.extra_files.get(kind.prefix, []), rooms)  # prima di `_check_rooms`: registra le celle come stanze

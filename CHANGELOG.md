@@ -37,6 +37,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 - Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori
   molto piu' forti; opzioni `hunt_distance`, `hunt_ticks`, `afraid_levels`.
+- Wilderness: diagonali, blocchi contigui (`neighbors`), mob a caso per terreno (`spawns`), flag `STAY_SECTOR`, impostazione
+  `senzagrafica`, settore `ROAD`.
 - Trasporti: orario di servizio (`hours`) e tempo di viaggio fra le fermate (`travel`, `legs`).
 - API delle estensioni: `breath_weapon`, `shop_handler`, `command_interceptor` e i rispettivi `unregister_*`.
 - Classi: campi `spell_column` (colonne di `allspells`) e `letters` (lettere di `advance`); capacità `spellbook`,

@@ -32,8 +32,9 @@ def neighbours(block: WildBlock, x: int, y: int) -> dict[Direction, str]:
     """Il nome del terreno nelle quattro direzioni (assenti quelle fuori dal blocco)."""
     out: dict[Direction, str] = {}
     for direction, (dx, dy) in STEPS.items():
-        if block.symbol(x + dx, y + dy) != " ":
-            terrain = block.model.terrains.get(block.model.rows[y + dy][x + dx])
+        if (found := block.locate(x + dx, y + dy)) is not None:
+            other, ox, oy = found
+            terrain = other.model.terrains.get(other.model.rows[oy][ox])
             out[direction] = terrain.name if terrain else "?"
     return out
 

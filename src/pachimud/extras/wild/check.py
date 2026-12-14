@@ -2,7 +2,8 @@
 
 Codici: `wild-duplicate` (errore, numero di blocco gia' usato), `wild-range` (errore, le celle escono dai vnum della zona),
 `wild-vnum-collision` (errore, una stanza normale ha il vnum di una cella), `wild-flag-unknown` (errore), `wild-link-target-missing`
-(errore, l'ingresso porta a una stanza che non c'e'), `wild-link-no-return` (avviso, la stanza d'ingresso non ha un'uscita verso la cella),
+(errore, l'ingresso porta a una stanza che non c'e'),
+`wild-neighbor-missing`, `wild-spawn-mob-missing` (errori), `wild-neighbor-one-way` (avviso), `wild-link-no-return` (avviso, la stanza d'ingresso non ha un'uscita verso la cella),
 `wild-no-links` (avviso, un blocco senza ingressi non si raggiunge)."""
 
 from __future__ import annotations
@@ -35,6 +36,8 @@ def check_wild(report: "Report", files: list[tuple[Any, Path, Any]], rooms: Any)
     from pachimud.content.validate import ERROR, WARNING, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[int, Path] = {}
+    blocks = {b.block: b for data, _, _ in files for b in data.blocks}
+    opposite = {"NORTH": "SOUTH", "SOUTH": "NORTH", "EAST": "WEST", "WEST": "EAST"}
     for data, file, zone in files:
         for i, block in enumerate(data.blocks):
             where, at = f"blocco {block.block}", lambda *key, i=i: yaml_line(file, ("blocks", i, *key))  # noqa: E731
@@ -51,7 +54,15 @@ def check_wild(report: "Report", files: list[tuple[Any, Path, Any]], rooms: Any)
                 for flag in terrain.flags:
                     if lookup("room", flag) is None:
                         report.add(ERROR, "wild-flag-unknown", f"{where}, terreno '{symbol}': il flag '{flag}' non esiste", file, at("terrains", symbol, "flags"))
-            if not block.links:
+            for side, number in block.neighbors.items():
+                if number not in blocks:
+                    report.add(ERROR, "wild-neighbor-missing", f"{where}: il blocco contiguo {number} non esiste", file, at("neighbors", side))
+                elif blocks[number].neighbors.get(opposite[side]) != block.block:
+                    report.add(WARNING, "wild-neighbor-one-way", f"{where}: il blocco {number} non ha {opposite[side]}: {block.block}", file, at("neighbors", side))
+            for spawn in (s for t in block.terrains.values() for s in t.spawns):
+                if spawn.mob not in rooms.mobs:
+                    report.add(ERROR, "wild-spawn-mob-missing", f"{where}: il mob {spawn.mob} di `spawns` non esiste", file, at("terrains"))
+            if not block.links and not block.neighbors:
                 report.add(WARNING, "wild-no-links", f"{where}: nessun ingresso (`links`): non si raggiunge", file, at("block"))
             for j, link in enumerate(block.links):
                 lat = lambda *key, j=j: at("links", j, *key)  # noqa: E731

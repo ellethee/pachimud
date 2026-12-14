@@ -18,3 +18,23 @@ surroundings:
   area: "In vista: l'area \"{name}\" ({where})."
   steps: "{count} passi a {direction}"
   here: "proprio qui"
+blind:
+  enter: "Entri nella wilderness: {name}."
+  leave: "Lasci la wilderness."
+  here: "Posizione {x}, {y}. Intorno: {around}."
+northeast:
+  help:
+    usage: northeast
+    description: Muove a nordest (solo in wilderness).
+northwest:
+  help:
+    usage: northwest
+    description: Muove a nordovest (solo in wilderness).
+southeast:
+  help:
+    usage: southeast
+    description: Muove a sudest (solo in wilderness).
+southwest:
+  help:
+    usage: southwest
+    description: Muove a sudovest (solo in wilderness).

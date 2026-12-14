@@ -12,6 +12,7 @@ FLAGS: dict[str, tuple[str, bool]] = {
     "noseguimi": ("nofollow", False),
     "novelocita": ("nohaste", False),
     "noavvisizona": ("nozonewarn", False),
+    "senzagrafica": ("screenreader", False),
 }
 """Impostazione -> (preferenza salvata, se l'impostazione e' acceso quando la preferenza manca). Quelle con default SI
 (`autouscite`, `autodivisione`) salvano la preferenza al contrario, cosi' i personaggi gia' esistenti restano acceso."""

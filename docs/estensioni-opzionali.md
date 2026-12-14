@@ -198,7 +198,7 @@ Cosa resta nel nucleo e perche':
 
 - **Invasioni**: la sezione `invasions:` di `pachimud.yaml` (`InvasionsConfig`, letta anche con l'estensione spenta ma senza
   effetto), gli obiettivi `invasion_defences`/`scalps_taken`; il mob `fabbro` della zona di Ravnfjord resta nel mondo (la spec e' inerte senza l'estensione).
-- **Wild**: la razza `wild_elf`, i flag `WILD_MOB`/`STAY_SECTOR`, il gruppo di comandi `wild` in `command/catalog.py`. Il blocco di prova e l'uscita nord di Ravnfjord escono dal mondo e stanno
+- **Wild**: la razza `wild_elf`, il flag `STAY_SECTOR`, il settore `ROAD`, il gruppo di comandi `wild` in `command/catalog.py`. Il blocco di prova e l'uscita nord di Ravnfjord escono dal mondo e stanno
   in `examples/wild/` (due zone, `RavnFjordWild` e `RavnFjordWildLink` che con `extends_zone` rimette l'uscita): chi accende `wild` le aggiunge come strato. `area lista`/`area info` sono un comando del nucleo
   (`command/area.py`); la wild vi risponde in wilderness con l'aggancio `area_info(fn(ch) -> righe | None)` (`pachimud.api`, registro `hooks.AREA_INFOS`), spenta `area info` dice solo la zona.
 - **Segnaposto inerti**: il catalogo non contiene piu' le spec_proc e i flag che nessun codice legge (`docs/segnaposto-inerti.md`); i nomi riservati a un'estensione (`fabbro`, `cacciatore_di_taglie`...) restano e sono `inert` finche' l'estensione e' spenta.

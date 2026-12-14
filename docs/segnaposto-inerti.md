@@ -67,7 +67,7 @@ Il nome e' in `spec_<CamelCase>`; l'elenco e' per tipo.
 | `NO_WALL` | nessun codice lo legge (Niente muro di forza ne' di anime.) |
 | `NO_ROOM_TRAPS` | nessuna logica di trappole su stanza lo legge; tolto anche dalle implicazioni di `SERVICE` (`SERVICE_FLAGS`) (Non si rilasciano trappole su stanza.) |
 
-### mob (30)
+### mob (29)
 
 | flag | motivo |
 |---|---|
@@ -99,7 +99,6 @@ Il nome e' in `spec_<CamelCase>`; l'elenco e' per tipo.
 | `NO_BUBBLE` | nessun codice lo legge (Non si imprigiona in una bolla d'aria.) |
 | `NONHUMANOID_CASTER` | nessun codice lo legge (Usa incantesimi anche se non e' umanoide.) |
 | `SAFE_FROM_INVADERS` | nessun codice lo legge (Gli invasori non lo attaccano.) |
-| `STAY_SECTOR` | marcatore della wild che nessun codice legge (nemmeno `extras/wild`) (Si muove solo nel suo tipo di settore (mob della wild).) |
 | `NECROMANCER` | nessun codice legge il flag; il Necromante e' una classe (estensione `necromancer`) (Si comporta da necromante.) |
 
 ### oggetto (extra) (10)

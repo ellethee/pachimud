@@ -37,6 +37,10 @@ _OPPOSITE = {
     "west": "east",
     "up": "down",
     "down": "up",
+    "northeast": "southwest",
+    "southwest": "northeast",
+    "northwest": "southeast",
+    "southeast": "northwest",
 }
 log = getLogger(__name__)
 
@@ -59,6 +63,8 @@ class Room:
     manager: ZoneManager = dataclasses.field(default=None)  # type: ignore
     exits: dict[Direction, "Exit"] = dataclasses.field(default_factory=dict)
     incoming_exits: list["Exit"] = dataclasses.field(default_factory=list)
+    extra_exits: dict[str, "Exit"] = dataclasses.field(default_factory=dict)
+    """Uscite in direzioni che non stanno in `Direction` (le diagonali della wild), per nome."""
     extra_descriptions: list["RoomExtraDescription"] = dataclasses.field(default_factory=list)
     characters_present: list[Creature] = dataclasses.field(default_factory=list)
     objects_present: list["Object"] = dataclasses.field(default_factory=list)

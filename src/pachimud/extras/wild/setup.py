@@ -2,12 +2,14 @@
 
 from typing import Any
 
-from pachimud.api import area_info, gmcp_package, room_view, zone_file, zone_loader
+from pachimud.api import area_info, gmcp_package, on_event, room_view, zone_file, zone_loader
+from pachimud.character.preferences import is_on
 from pachimud.config.loader import load_yaml
 from pachimud.extras.wild.blocks import WildBlock, cells_of
 from pachimud.extras.wild.check import check_wild
-from pachimud.extras.wild.query import block_of, gmcp_info, view_radius
+from pachimud.extras.wild.query import block_of, gmcp_info, neighbours, view_radius
 from pachimud.extras.wild.schema import LoaderWildFile
+from pachimud.extras.wild.spawn import spawn_wild
 
 
 @zone_loader
@@ -24,8 +26,18 @@ def load_zone_wild(zone: Any, manager: Any) -> None:
 
 @room_view
 def wild_map(room: Any, critter: Any) -> list[str]:
-    """In wild la mappa attorno alla stanza, a visuale normale o ampliata (obiettivo AVVENTURIERO); le altre stanze non aggiungono nulla."""
-    if (found := block_of(room)) is None:
+    """In wild la mappa attorno alla stanza, a visuale normale o ampliata (obiettivo AVVENTURIERO); le altre stanze non aggiungono
+    nulla. Con `imposto senzagrafica si` al posto della mappa ci sono posizione e dintorni a parole, e l'avviso entrando e uscendo."""
+    found = block_of(room)
+    if is_on(critter, "senzagrafica"):
+        was, critter._in_wild = getattr(critter, "_in_wild", False), found is not None
+        if found is None:
+            return [critter.t("commands.wild.blind.leave")] if was else []
+        block, x, y = found
+        around = ", ".join(f"{critter.t(f'directions.{d.name.lower()}')} {name}" for d, name in neighbours(block, x, y).items())
+        lines = [] if was else [critter.t("commands.wild.blind.enter", name=block.model.name)]
+        return [*lines, critter.t("commands.wild.blind.here", x=x, y=y, around=around)]
+    if found is None:
         return []
     block, x, y = found
     return block.render(x, y, view_radius(critter))
@@ -48,3 +60,4 @@ def setup() -> None:
     """Idempotente: puo' essere richiamata dalla ricarica a caldo delle estensioni."""
     zone_file("wild", LoaderWildFile, check_wild, provides_rooms=True)
     gmcp_package("Wild.Info")(_gmcp)
+    on_event("hour", spawn_wild)

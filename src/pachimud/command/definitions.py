@@ -78,7 +78,7 @@ class CommandEntry(BaseModel):
     """`toggle`: `on`, `off`; `position`: `already`, `to_me`, `to_room` (chiavi dei cataloghi)."""
     refuse_args: str | None = None
     """`toggle`: se si scrive un argomento il comando non fa nulla e mostra questa chiave."""
-    direction: Literal["north", "south", "east", "west", "up", "down"] | None = None
+    direction: Literal["north", "south", "east", "west", "up", "down", "northeast", "northwest", "southeast", "southwest"] | None = None
     """`move`: la direzione."""
     position: PositionName | None = None
     """`position`: la posizione che il comando fa assumere."""

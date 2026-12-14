@@ -51,7 +51,7 @@ def test_set_command_toggles_and_flee(fake_world: Any, tmp_path: Path) -> None:
                                                             "commands.misc.set.flee_range", "commands.misc.set.flee_show"]
     said.clear()
     misc.set_cmd(a)
-    assert keys(said)[0] == "commands.misc.set.header" and len(said) == 8
+    assert keys(said)[0] == "commands.misc.set.header" and len(said) == 9
 
 
 def test_follow_is_refused_by_noseguimi(fake_world: Any, tmp_path: Path) -> None:

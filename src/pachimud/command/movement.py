@@ -28,10 +28,10 @@ log = getLogger(__name__)
 
 GROUP = "movement"
 GROUP_DESCRIPTION = "Movimento"
-MOVEMENT_LOSS = (1, 2, 2, 3, 4, 6, 8, 10, 2, 20, 4, 1, 2, 2, 4, 2, 6, 3, 5)
+MOVEMENT_LOSS = (1, 2, 2, 3, 4, 6, 8, 10, 2, 20, 4, 1, 2, 2, 4, 2, 6, 3, 5, 2)
 """Costo di movimento per `SectorType` (dentro, citta', campo, foresta, colline, montagna, nuoto, acqua profonda, aria,
 sommerso, deserto, albero, citta' buia); in coda i settori (nuvola, tundra, fortezza, acqua ghiacciata,
-spiaggia, giungla), costi scelti per analogia (nuvola come l'aria, giungla fra foresta e collina)."""
+spiaggia, giungla, strada), costi scelti per analogia (nuvola come l'aria, giungla fra foresta e collina, strada come citta')."""
 MOVE_COST = 1
 """Costo minimo di un passo (volo, barca, creature senza terreno)."""
 
@@ -92,7 +92,9 @@ def move(character: Creature, direction: str, move_cmd: str | None = None) -> No
         character.message(character.t("commands.movement.move.errors.fighting"))
         return
     # per direzione e non per keyword: "north" non deve prendere un'uscita con keyword "northgate"
-    move_to = character.room.exits.get(Direction[direction.upper()])
+    # le diagonali non sono in `Direction`: esistono solo dove una stanza le dichiara (`extra_exits`, le celle della wild)
+    name = direction.upper()
+    move_to = character.room.exits.get(Direction[name]) if name in Direction.__members__ else character.room.extra_exits.get(direction.lower())
     if not move_to or not move_to.target_vnum:
         character.message(character.t("commands.movement.move.errors.no_exit"))
         return

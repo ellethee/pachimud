@@ -1,0 +1,33 @@
+commands:
+  northeast:
+    type: move
+    group: wild
+    description: "Muove verso nordest (solo in wilderness)."
+    direction: northeast
+    before: enter
+    aliases: [ne, nordest]
+    min_position: STANDING
+  northwest:
+    type: move
+    group: wild
+    description: "Muove verso nordovest (solo in wilderness)."
+    direction: northwest
+    before: enter
+    aliases: [nw, "no", nordovest]
+    min_position: STANDING
+  southeast:
+    type: move
+    group: wild
+    description: "Muove verso sudest (solo in wilderness)."
+    direction: southeast
+    before: enter
+    aliases: [se, sudest]
+    min_position: STANDING
+  southwest:
+    type: move
+    group: wild
+    description: "Muove verso sudovest (solo in wilderness)."
+    direction: southwest
+    before: enter
+    aliases: [sw, so, sudovest]
+    min_position: STANDING

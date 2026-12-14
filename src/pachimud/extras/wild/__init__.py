@@ -2,7 +2,7 @@
 comandi `area`, `location` (`posizione`) e `surroundings` (`dintorni`), pacchetto GMCP `Wild.Info` e controlli di `validate` (`docs/wild.md`).
 
 Si attiva con `extensions: [pachimud.extras.wild]` in `pachimud.yaml`; spenta, i file `wild*.yaml` non sono letti, non ci sono celle ne' i tre comandi (anche `area lista`,
-che il manuale mette con la wild). La razza `wild_elf` e i flag `WILD_MOB`/`STAY_SECTOR` restano nel nucleo. Nessuna tabella. Il blocco di prova e' in `examples/wild/`.
+che il manuale mette con la wild). La razza `wild_elf`, il flag di mob `STAY_SECTOR` e il settore `ROAD` sono nel nucleo. Nessuna tabella. Il blocco di prova e' in `examples/wild/`.
 Schema per gli altri sistemi: `docs/estensioni-opzionali.md`."""
 
 from pathlib import Path

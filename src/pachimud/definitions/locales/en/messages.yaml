@@ -19,6 +19,10 @@ directions:
   west: west
   up: up
   down: down
+  northeast: Northeast
+  northwest: Northwest
+  southeast: Southeast
+  southwest: Southwest
 someone: "someone"
 room:
   danger_sense: "{R}You sense great danger all around.{!R}"

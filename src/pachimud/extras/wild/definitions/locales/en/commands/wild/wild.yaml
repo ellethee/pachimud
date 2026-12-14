@@ -18,3 +18,23 @@ surroundings:
   area: "In sight: the area \"{name}\" ({where})."
   steps: "{count} steps {direction}"
   here: "right here"
+blind:
+  enter: "You enter the wilderness: {name}."
+  leave: "You leave the wilderness."
+  here: "Position {x}, {y}. Around you: {around}."
+northeast:
+  help:
+    usage: northeast
+    description: Moves northeast (wilderness only).
+northwest:
+  help:
+    usage: northwest
+    description: Moves northwest (wilderness only).
+southeast:
+  help:
+    usage: southeast
+    description: Moves southeast (wilderness only).
+southwest:
+  help:
+    usage: southwest
+    description: Moves southwest (wilderness only).

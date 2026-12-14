@@ -20,6 +20,10 @@ directions:
   west: Ovest
   up: Su
   down: Giù
+  northeast: Nordest
+  northwest: Nordovest
+  southeast: Sudest
+  southwest: Sudovest
 someone: "qualcuno"
 room:
   danger_sense: "{R}Percepisci un grande pericolo qui intorno.{!R}"

@@ -588,7 +588,7 @@ class Creature(Syncable):
             on_enter(self, room)  # obiettivi `visit` delle quest
 
             for companion in companions:
-                if companion in followers and direction and direction.upper() in Direction.__members__:
+                if companion in followers and direction and (direction.upper() in Direction.__members__ or direction.lower() in old.extra_exits):
                     from pachimud.command.movement import move  # in funzione: rompe un ciclo di import
 
                     move(companion, direction)  # i seguaci pagano costo, terreno, zona e trappole come chi cammina da solo

@@ -1,5 +1,7 @@
 """Lo schema YAML della wilderness (file `wild*.yaml` nella cartella di una zona)."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from pachimud.common.helpers.enum_helpers import validate_enum_name
@@ -13,6 +15,15 @@ RESERVED = "@X "
 """Simboli che non sono terreni: `@` un'area di gioco (cella con un `links`), `X` chi guarda la mappa, lo spazio e' fuori mappa."""
 
 
+class WildSpawn(BaseModel):
+    """Un mob che compare a caso sulle celle di un terreno."""
+
+    mob: int
+    """Il vnum del prototipo."""
+    max: int = Field(default=1, ge=1)
+    """Quanti al massimo nel blocco: ogni ora-mud tornano quelli che mancano."""
+
+
 class WildTerrain(BaseModel):
     """Un tipo di terreno: il simbolo che lo rappresenta sulla mappa e come sono le celle che lo usano."""
 
@@ -24,6 +35,8 @@ class WildTerrain(BaseModel):
     """Il settore (`SectorType`): decide il costo di movimento e chi puo' attraversarlo (acqua, aria...)."""
     flags: list[str] = []
     """I flag delle stanze (come `flags` di una stanza)."""
+    spawns: list[WildSpawn] = []
+    """I mob che compaiono a caso su questo terreno."""
 
     @field_validator("sector_type")
     @classmethod
@@ -58,6 +71,8 @@ class LoaderWildBlock(BaseModel):
     """Simbolo (un carattere) -> terreno."""
     rows: list[str] = Field(min_length=1, max_length=MAX_SIDE)
     links: list[WildLink] = []
+    neighbors: dict[Literal["NORTH", "EAST", "SOUTH", "WEST"], int] = {}
+    """I blocchi contigui, per lato: dal bordo si passa nella cella corrispondente del bordo opposto."""
 
     @model_validator(mode="after")
     def _check_grid(self) -> "LoaderWildBlock":

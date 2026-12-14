@@ -14,7 +14,9 @@ if TYPE_CHECKING:
     from pachimud.zone.zone import Zone
 
 STEPS = {Direction.NORTH: (0, -1), Direction.EAST: (1, 0), Direction.SOUTH: (0, 1), Direction.WEST: (-1, 0)}
-"""Le quattro direzioni in cui ci si muove in wild e di quanto cambiano `x` e `y`."""
+"""Le quattro direzioni cardinali in wild e di quanto cambiano `x` e `y`."""
+DIAGONALS = {"northeast": (1, -1), "northwest": (-1, -1), "southeast": (1, 1), "southwest": (-1, 1)}
+"""Le diagonali, che esistono solo fra le celle (`Room.extra_exits`)."""
 SECTOR_SIDE = 10
 """Lato dei settori in cui si divide un blocco (5 x 5 settori da 10 x 10 celle) per `Wild.Info`."""
 VIEW_RADIUS = (6, 3)
@@ -56,14 +58,30 @@ class WildBlock:
         x, y = divmod(vnum - self.number * BLOCK_SIZE, 100)
         return (x, y) if 0 <= x < self.width and 0 <= y < self.height else None
 
+    def locate(self, x: int, y: int) -> tuple[WildBlock, int, int] | None:
+        """La cella alle coordinate `x`, `y` di questo blocco, anche oltre un bordo se li' c'e' un blocco contiguo (`neighbors`);
+        `None` se non c'e' niente."""
+        inside_x, inside_y = 0 <= x < self.width, 0 <= y < self.height
+        if inside_x and inside_y:
+            return self, x, y
+        if not (inside_x or inside_y):  # oltre un angolo
+            return None
+        side = "NORTH" if y < 0 else "SOUTH" if not inside_y else "WEST" if x < 0 else "EAST"
+        if (other := self.manager.rooms.ext["wild"].blocks.get(self.model.neighbors.get(side))) is None:
+            return None
+        x, y = {"NORTH": (x, other.height + y), "SOUTH": (x, y - self.height), "WEST": (other.width + x, y), "EAST": (x - self.width, y)}[side]
+        return (other, x, y) if 0 <= x < other.width and 0 <= y < other.height else None
+
     def symbol(self, x: int, y: int) -> str:
-        """Il simbolo della mappa: `@` se la cella e' un'area di gioco, altrimenti quello del terreno; spazio fuori griglia."""
-        if not (0 <= x < self.width and 0 <= y < self.height):
+        """Il simbolo della mappa: `@` se la cella e' un'area di gioco, altrimenti quello del terreno; spazio fuori dai blocchi."""
+        if (found := self.locate(x, y)) is None:
             return " "
-        return "@" if (x, y) in self.links else self.model.rows[y][x]
+        block, x, y = found
+        return "@" if (x, y) in block.links else block.model.rows[y][x]
 
     def make_room(self, x: int, y: int) -> Room:
-        """La stanza della cella: nome, settore e flag del terreno, quattro uscite verso le celle vicine e quelle degli ingressi."""
+        """La stanza della cella: nome, settore e flag del terreno, le uscite verso le celle vicine (quattro, piu' le diagonali) e
+        quelle degli ingressi."""
         terrain = self.model.terrains[self.model.rows[y][x]]
         links = self.links.get((x, y), [])
         room = Room(
@@ -72,8 +90,11 @@ class WildBlock:
             zone=self.zone, manager=self.manager, ext={"wild": (self.number, x, y)},
         )
         for direction, (dx, dy) in STEPS.items():
-            if self.symbol(x + dx, y + dy) != " ":
-                room.exits[direction] = Exit(direction=direction, target_vnum=self.vnum(x + dx, y + dy), room=room, is_open=True)
+            if (found := self.locate(x + dx, y + dy)) is not None:
+                room.exits[direction] = Exit(direction=direction, target_vnum=found[0].vnum(*found[1:]), room=room, is_open=True)
+        for name, (dx, dy) in DIAGONALS.items():
+            if (found := self.locate(x + dx, y + dy)) is not None:  # `direction` non serve: la chiave e' `name`
+                room.extra_exits[name] = Exit(direction=Direction.NORTH, target_vnum=found[0].vnum(*found[1:]), room=room, is_open=True)
         for link in links:  # un ingresso prende il posto della cella vicina in quella direzione
             direction = Direction[link.direction]
             room.exits[direction] = Exit(direction=direction, target_vnum=link.target_vnum, room=room, is_open=True)

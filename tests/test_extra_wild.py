@@ -213,3 +213,52 @@ def test_example_block_validates_on_top_of_the_world() -> None:
     root = EXAMPLE.parents[2]
     report = validate_content([PACKAGED_DEFINITIONS, root.parents[1] / "definitions", root])
     assert [i for i in report.issues if i.level == "error"] == []
+
+
+def test_blocchi_contigui_e_diagonali(wild: Any) -> None:
+    east = WildBlock(LoaderWildBlock.model_validate({**MODEL, "block": 8, "links": [], "neighbors": {"WEST": 7}}), wild.zone, wild.manager)
+    wild.block.model.neighbors = {"EAST": 8}
+    wild.rooms.ext["wild"].blocks[8] = east
+    edge = wild.rooms[700200]  # x=2, y=0: il bordo est del blocco 7
+    assert edge.exits[Direction.EAST].target_vnum == 800000 and wild.rooms[800000].exits[Direction.WEST].target_vnum == 700200
+    assert set(edge.extra_exits) == {"southwest", "southeast"} and edge.extra_exits["southeast"].target_vnum == 800001
+    assert wild.block.symbol(3, 0) == "." and wild.block.symbol(3, -1) == " "
+
+
+def test_un_passo_in_diagonale(world: Any, wild: Any) -> None:  # noqa: F811
+    from pachimud.command.movement import move
+
+    hero = player(world, 1, name="Eroe")
+    hero.player.show_room = lambda **k: None
+    hero.room = wild.rooms[700000]
+    move(hero, "southeast")  # la cella 1,1 e' acqua profonda: serve una barca
+    assert hero.room is wild.rooms[700000] and hero.said[-1] == "commands.movement.move.errors.need_boat"
+    hero.room = wild.rooms[700100]
+    move(hero, "southwest")
+    assert hero.room is wild.rooms[700001]
+
+
+def test_strada_e_terreno_dei_mob() -> None:
+    from pachimud.command.movement import MOVEMENT_LOSS
+
+    assert len(MOVEMENT_LOSS) == len(SectorType) and MOVEMENT_LOSS[SectorType.ROAD] == MOVEMENT_LOSS[SectorType.CITY]
+
+
+def test_i_mob_casuali_tornano_fino_al_tetto(wild: Any) -> None:
+    from pachimud.extras.wild.spawn import spawn_wild
+
+    model = {**MODEL, "block": 7, "terrains": {**MODEL["terrains"], "^": {**MODEL["terrains"]["^"], "spawns": [{"mob": 5, "max": 3}]}}}
+    wild.rooms.ext["wild"].blocks[7] = WildBlock(LoaderWildBlock.model_validate(model), wild.zone, wild.manager)
+    mobs: dict[int, Any] = {}
+
+    def new(vnum: int) -> Any:
+        mob: Any = type("M", (), {})()
+        mob.vnum, mob.instance_id, mob.ext, mob.where = vnum, len(mobs) + 1, {}, None
+        mob.move_to_room = lambda v, mob=mob: setattr(mob, "where", v)
+        mobs[mob.instance_id] = mob
+        return mob
+
+    srv = NS(zone_manager=NS(rooms=wild.rooms), mob_manager=NS(mobs=mobs, get_new_instance=new))
+    spawn_wild(srv)
+    spawn_wild(srv)
+    assert len(mobs) == 3 and {m.where for m in mobs.values()} == {700200}  # l'unica cella di monte

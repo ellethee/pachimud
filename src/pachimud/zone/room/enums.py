@@ -25,6 +25,8 @@ class SectorType(IntEnum):
     """Acqua ghiacciata: acqua non bevibile, si cammina sul ghiaccio."""
     BEACH = 17
     JUNGLE = 18
+    ROAD = 19
+    """Strada: costa come la citta'."""
 
 
 class Direction(IntEnum):
