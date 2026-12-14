@@ -19,6 +19,9 @@ PVP_ALLOWED: Registry[str, Callable[[Any, Any], bool]] = Registry("pvp_allowed")
 """`fn(attaccante, bersaglio) -> bool`: vero se l'estensione ammette il combattimento tra due giocatori."""
 DEATH_RULES: Registry[str, Callable[[Any, Any], bool]] = Registry("death_rule")
 """`fn(vittima, assassino) -> bool`: chiamata prima che un giocatore muoia; vero se la normale perdita (hole) non va applicata."""
+DEATH_SAVERS: Registry[str, Callable[[Any, Any], bool]] = Registry("death_save")
+"""`fn(vittima, assassino) -> bool`: chiamata quando un giocatore sarebbe morto; vero se l'estensione l'ha gia' gestito (lo ha riportato in vita
+altrove): niente cadavere, niente perdite. `assassino` puo' mancare (veleno, fame...)."""
 QUIT_BLOCKERS: Registry[str, Callable[[Any], str | None]] = Registry("quit_blocker")
 """`fn(personaggio) -> chiave del messaggio | None`: una chiave impedisce l'uscita dal gioco (`quit`, `rent`)."""
 PROMPT_TOKENS: Registry[str, Callable[[Any], Any]] = Registry("prompt_token")
@@ -78,6 +81,16 @@ def pvp_allowed(fn: Callable[[Any, Any], bool]) -> Callable[[Any, Any], bool]:
 def death_rule(fn: Callable[[Any, Any], bool]) -> Callable[[Any, Any], bool]:
     """Decoratore: registra una regola chiamata alla morte di un giocatore."""
     return DEATH_RULES.add(fn)
+
+
+def death_save(fn: Callable[[Any, Any], bool]) -> Callable[[Any, Any], bool]:
+    """Decoratore: registra una regola che puo' evitare la morte di un giocatore (es. l'eliminazione in una giostra)."""
+    return DEATH_SAVERS.add(fn)
+
+
+def death_saved(victim: Any, killer: Any) -> bool:
+    """Vero se una regola delle estensioni ha gestito la morte di `victim` (solo i giocatori con un client)."""
+    return _real_players(victim) and any(rule(victim, killer) for rule in list(DEATH_SAVERS.values()))
 
 
 def quit_blocker(fn: Callable[[Any], str | None]) -> Callable[[Any], str | None]:

@@ -11,8 +11,12 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
 
-def saved_by_room(victim: Creature) -> bool:
-    """Se `victim` e' in una stanza `NO_DEATH` non muore: guarisce a meta' dei PF, smette di combattere e fugge. `True` se e' stato salvato."""
+def saved_by_room(victim: Creature, killer: Creature | None = None) -> bool:
+    """Se una regola delle estensioni (`death_save`, ha gia' fatto tutto) o la stanza `NO_DEATH` lo salvano `victim` non muore: con la stanza guarisce a meta' dei PF, smette di combattere e fugge. `True` se e' stato salvato."""
+    from pachimud.hooks import death_saved  # in funzione: rompe un ciclo di import
+
+    if death_saved(victim, killer):
+        return True
     room = getattr(victim, "room", None)
     if room is None or getattr(room, "is_void", False) or not room_has_flag(room, "NO_DEATH"):
         return False

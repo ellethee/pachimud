@@ -35,7 +35,7 @@ def _clean() -> None:
 
 def test_catalog_has_the_48_objectives_of_the_manual() -> None:
     assert len(OBJECTIVES) == 48 and len(BY_ID) == 48
-    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000}
+    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000, "signore_delle_giostre": 200}
 
 
 def test_every_objective_has_name_and_description_in_both_languages() -> None:

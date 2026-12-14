@@ -15,7 +15,7 @@ objectives:
   cacciatore_di_draghi:    {}
   braccio_destro:          {counter: missions}
   manigoldo_seriale:       {counter: bounties_cleared}
-  signore_delle_giostre:   {}
+  signore_delle_giostre:   {counter: joust_points, target: 200}
   signore_della_guerra:    {}
   guardiano_dimensionale:  {}
   gladiatore:              {counter: duel_wins}

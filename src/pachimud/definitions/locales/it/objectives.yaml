@@ -11,7 +11,7 @@ objectives:
     cacciatore_di_draghi: {name: "CACCIATORE DI DRAGHI", desc: "uccidi un drago alato"}
     braccio_destro: {name: "BRACCIO DESTRO", desc: "completa una missione"}
     manigoldo_seriale: {name: "MANIGOLDO SERIALE", desc: "cancella una taglia da un tuo personaggio"}
-    signore_delle_giostre: {name: "SIGNORE DELLE GIOSTRE", desc: "termina una giostra di clan (con totale punteggio >= 200)"}
+    signore_delle_giostre: {name: "SIGNORE DELLE GIOSTRE", desc: "totalizza 200 punti nelle giostre di clan (1 per ogni avversario eliminato)"}
     signore_della_guerra: {name: "SIGNORE DELLA GUERRA", desc: "termina una guerra tra clan (tot. punteggio >= 800, singolo >= 20)"}
     guardiano_dimensionale: {name: "GUARDIANO DIMENSIONALE", desc: "termina una spedizione di clan (con almeno 5 scalpi)"}
     gladiatore: {name: "GLADIATORE", desc: "vinci una sfida mortale (modalità pvp)"}

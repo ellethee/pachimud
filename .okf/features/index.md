@@ -6,4 +6,5 @@
 - [Invasioni di zona](invasions.md)
 - [Editor delle stanze](room-editor.md)
 - [Divinita' e favore](favor.md)
+- [Giostre di clan](joust.md)
 - [Labirinti](mazes.md)

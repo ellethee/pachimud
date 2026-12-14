@@ -2,7 +2,7 @@
 `noclan`, `claggiungi`, `clmercenario`, `clvoto`, `cltitolo`, `clcambia`, `cltogli`, piu' i comandi degli Immortali per
 fondare e sciogliere un clan e cambiarne la gloria (la fondazione e' una concessione degli Immortali).
 
-Guerre, giostre, spedizioni, fortezze, banca dei punti esperienza, premi e oggetti/mob di clan non sono implementati."""
+Guerre, spedizioni, fortezze, banca dei punti esperienza, premi e oggetti/mob di clan non sono implementati (le giostre sono l'estensione `joust`)."""
 
 from __future__ import annotations
 

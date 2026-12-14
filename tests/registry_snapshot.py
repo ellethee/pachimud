@@ -26,7 +26,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Mapped, mapped_column
 
 from pachimud import hooks
-from pachimud.api import (CharacterExt, aggression_spare, area_info, character_deleter, character_state, command, death_rule, mob_field,
+from pachimud.api import (CharacterExt, aggression_spare, area_info, character_deleter, character_state, command, death_rule, death_save, mob_field,
     mob_special, model_module, object_field, object_handler, object_special, on_event, prompt_token, pvp_allowed, quit_blocker, room_special,
     room_view, spell_handler, take_refusal, trigger_action, trigger_condition, vitals_field, zone_file, zone_loader)
 from pachimud.command.registry import command_interceptor
@@ -66,6 +66,8 @@ def i1(character, cmd, args): return False
 def p1(a, b): return False
 @death_rule
 def p2(a, b): return False
+@death_save
+def p2b(a, b): return False
 @quit_blocker
 def p3(ch): return None
 @prompt_token("Q")
@@ -140,7 +142,7 @@ def tables() -> dict[str, dict[Any, Any]]:
         "spell_handler": handlers._HANDLERS, "object_handler": handlers._OBJECT_HANDLERS, "mob_special": specs._REGISTRY["mob"],
         "object_special": specs._REGISTRY["object"], "room_special": specs._REGISTRY["room"], "command": commands.COMMANDS,
         "command_interceptor": commands.INTERCEPTORS, "mob_field": mob_fields.MOB_FIELDS, "object_field": object_fields.OBJECT_FIELDS,
-        "pvp_allowed": hooks.PVP_ALLOWED, "death_rule": hooks.DEATH_RULES, "quit_blocker": hooks.QUIT_BLOCKERS, "prompt_token": hooks.PROMPT_TOKENS,
+        "pvp_allowed": hooks.PVP_ALLOWED, "death_rule": hooks.DEATH_RULES, "death_save": hooks.DEATH_SAVERS, "quit_blocker": hooks.QUIT_BLOCKERS, "prompt_token": hooks.PROMPT_TOKENS,
         "vitals_field": hooks.VITALS_FIELDS, "zone_file": hooks.ZONE_FILES, "gmcp_package": hooks.GMCP_PACKAGES,
         "aggression_spare": hooks.AGGRESSION_SPARES, "zone_loader": hooks.ZONE_LOADERS, "room_view": hooks.ROOM_VIEWS,
         "take_refusal": hooks.TAKE_REFUSALS, "area_info": hooks.AREA_INFOS, "character_state": hooks.CHARACTER_STATES,

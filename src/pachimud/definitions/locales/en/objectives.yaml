@@ -11,7 +11,7 @@ objectives:
     cacciatore_di_draghi: {name: "DRAGON HUNTER", desc: "kill a winged dragon"}
     braccio_destro: {name: "RIGHT HAND", desc: "complete a mission"}
     manigoldo_seriale: {name: "SERIAL SCOUNDREL", desc: "cancel a bounty from one of your characters"}
-    signore_delle_giostre: {name: "LORD OF THE JOUSTS", desc: "finish a clan joust (total score >= 200)"}
+    signore_delle_giostre: {name: "LORD OF THE JOUSTS", desc: "score 200 points in clan jousts (1 per opponent eliminated)"}
     signore_della_guerra: {name: "LORD OF WAR", desc: "finish a war between clans (total score >= 800, single >= 20)"}
     guardiano_dimensionale: {name: "DIMENSIONAL GUARDIAN", desc: "finish a clan expedition (with at least 5 scalps)"}
     gladiatore: {name: "GLADIATOR", desc: "win a deadly challenge (pvp mode)"}

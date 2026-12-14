@@ -416,7 +416,7 @@ def _can_be_hurt(ch: Creature, victim: Creature, ranged: bool, skill: LoaderSkil
 
 def _kill_victim(ch: Creature, victim: Creature) -> None:
     """La vittima e' a zero: salvo la stanza `NO_DEATH`, premi per un mob ucciso e poi la morte."""
-    if saved_by_room(victim):  # stanza `NO_DEATH`: niente morte e niente esperienza
+    if saved_by_room(victim, ch):  # stanza `NO_DEATH` o regola di un'estensione: niente morte e niente esperienza
         return
     if ch is not victim and victim.is_mob:
         _on_mob_killed(ch, victim)
