@@ -1,9 +1,19 @@
 quest:
   help:
-    usage: quest [lista | info [quest]]
+    usage: quest [lista | info [quest] | dico | gruppo | assegna <giocatore> <testo> | chiudi <giocatore> [esperienza] [monete]]
     description: Quest di zona completate e in corso, e gli obiettivi di quelle in corso.
-  usage: "Uso: quest lista | quest info [quest]."
-  divine: "Le quest divine con il gruppo quest (quest dico, quest gruppo) non sono ancora disponibili."
+  usage: "Uso: quest lista | info [quest] | dico | gruppo (immortali: assegna, chiudi)."
+  divine:
+    none: "Gli Immortali non ti hanno affidato nessuna quest."
+    none_for: "{player} non ha nessuna quest divina."
+    nobody: "Non c'è nessun giocatore con quel nome."
+    usage: "Uso: quest assegna <giocatore> <testo>."
+    text: "{by} ti ha affidato una quest: {text}"
+    given: "{by} ti affida una quest divina! Leggila con `quest dico`."
+    group: "Condividono la quest: {names}."
+    assigned: "Quest assegnata a: {names}."
+    done: "Gli Immortali ti riconoscono la quest: {exp} punti esperienza e {gold} monete."
+    closed: "Quest chiusa per: {names}."
   done_header: "Quest di zona completate:"
   done_line: "  - {name} ({count} volte)"
   none: "  nessuna"
@@ -50,6 +60,8 @@ mission:
   list_footer: "Per comprare una ricompensa scrivi MISSIONE COMPRO <premio>."
   buy_usage: "Compri quale ricompensa? (missione compro <premio>)"
   buy_unknown: "Quella ricompensa non c'è."
+  bought_runes: "Ottieni {runes} rune per {price} punti missione."
+  buy_no_runes: "Quel premio ora non si può avere: mancano le rune."
   buy_points: "Non hai abbastanza punti missione."
   bought: "Compri {object} per {price} punti missione."
 legends:

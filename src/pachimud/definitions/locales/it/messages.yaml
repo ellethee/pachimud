@@ -53,6 +53,7 @@ room:
     fighting_gone: "{player} è qui a combattere contro qualcuno che se n'è appena andato."
     fighting_air: "{player} è qui e si dimena contro l'aria."
   mark:
+    objective: " {Y}[OBIETTIVO]{x} "
     invisible: " {Y}(invisibile){!Y}"
     afk: " {m}(AFK){!m}"
     charm: " {G}(schiavo){!G}"

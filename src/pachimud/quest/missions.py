@@ -15,6 +15,7 @@ from .registry import get_book
 from .schema import LoaderMissionGiver
 from pachimud import objectives
 from pachimud.character.character import Character
+from pachimud.character.saving import max_level
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -97,6 +98,36 @@ def _candidates(ch: "Character", giver: LoaderMissionGiver) -> list[tuple[str, i
     return out
 
 
+def spawn_generated(ch: "Character", giver: LoaderMissionGiver) -> tuple[int, str] | None:
+    """Genera il mob della missione di un Adepto: livello di `ch` (piu' `level_per_member` per ogni compagno di gruppo oltre il primo) e punti
+    ferita del prototipo aumentati di `hp_percent_per_member` % per compagno. Ritorna `(vnum, nome della zona)`, o `None` se non si puo'."""
+    from pachimud.fight.combat import group_members  # in funzione: rompe un ciclo di import
+
+    spec = giver.generated
+    srv = cast(Any, ch.srv)
+    if spec is None or max_level(ch) < spec.min_level:
+        return None
+    mob = srv.mob_manager.get_new_instance(spec.mob)
+    if mob is None:
+        return None
+    extra = max(0, len(group_members(ch)) - 1) if ch.grouped else 0
+    mob.level = min(70, max_level(ch) + spec.level_per_member * extra)
+    mob.hit_points_max = mob.hit_points_max * (100 + spec.hp_percent_per_member * extra) // 100
+    mob.hit_points_current = mob.hit_points_max
+    mob.ext["mission_owner"] = ch.name
+    room = srv.room(random.choice(spec.rooms))
+    room.enter(mob)
+    return spec.mob, getattr(room.zone, "name", "") or ""
+
+
+def despawn_generated(ch: "Character") -> None:
+    """Toglie dal gioco il mob generato per `ch` se e' ancora vivo (la missione e' finita, scaduta o rifiutata)."""
+    from pachimud.mob.extract import extract_mob  # in funzione: rompe un ciclo di import
+
+    for mob in [m for m in list(cast(Any, ch.srv).mob_manager.mobs.values()) if m.ext.get("mission_owner") == ch.name and not m.is_dead]:
+        extract_mob(mob)
+
+
 def ask(ch: "Character", giver_mob: Any, giver: LoaderMissionGiver) -> str:
     """`missione chiedo`: assegna una missione di un tipo e con un bersaglio a caso fra quelli possibili; ritorna la chiave dell'esito
     (`asked` se e' riuscito, altrimenti il motivo: `level`, `active`, `cooldown`, `nothing`)."""
@@ -108,13 +139,21 @@ def ask(ch: "Character", giver_mob: Any, giver: LoaderMissionGiver) -> str:
     if cooldown_left(ch, giver):
         return "cooldown"
     pool = _candidates(ch, giver)
+    if giver.generated and max_level(ch) >= giver.generated.min_level:
+        pool.append(("generated", giver.generated.mob, ""))  # un Adepto puo' avere anche un mob generato su misura
     if not pool:
         return "nothing"
     kind = random.choice(sorted({k for k, _, _ in pool}))  # prima il tipo, poi il bersaglio: due tipi hanno la stessa probabilita'
     _, target, zone = random.choice([c for c in pool if c[0] == kind])
+    generated = kind == "generated"
+    if generated:
+        spawned = spawn_generated(ch, giver)
+        if spawned is None:
+            return "nothing"
+        kind, (target, zone) = "mob", spawned
     start = now()
     m["active"] = {"giver": giver_mob.vnum, "kind": kind, "target": target, "started": start, "deadline": start + giver.time_limit_minutes * 60,
-                   "killed": False, "group": 1, "helpers": [], "zone": zone}
+                   "killed": False, "group": 1, "helpers": [], "zone": zone, "generated": generated}
     ch.dirty = True
     return "asked"
 
@@ -137,6 +176,7 @@ def expire(ch: "Character") -> bool:
         return False
     giver = get_book(ch.srv).givers.get(mission["giver"])
     lost = lose_points(ch, giver.penalty_points if giver else 0)
+    despawn_generated(ch)
     m["active"] = None
     m["failed"] += 1
     ch.dirty = True
@@ -152,6 +192,7 @@ def refuse(ch: "Character") -> int | None:
         return None
     giver = get_book(ch.srv).givers.get(mission["giver"])
     lost = lose_points(ch, 2 * giver.penalty_points if giver else 0)
+    despawn_generated(ch)
     m["active"] = None
     m["refused"] += 1
     m["last_done"] = 0
@@ -192,6 +233,7 @@ def complete(ch: "Character", giver: LoaderMissionGiver) -> bool:
     share = max(1, mission["group"]) if mission["kind"] == "mob" else 1
     pts = random.randint(giver.points_min, giver.points_max) // share
     gold = random.randint(giver.gold_min, giver.gold_max) // share
+    despawn_generated(ch)
     m["active"] = None
     m["done"] += 1
     m["done_" + mission["kind"]] += 1
@@ -215,7 +257,8 @@ def on_kill(killer: Any, victim: Any) -> None:
     present: list[Any] = list({id(m): m for m in (killer, *members)}.values())
     for who in present:
         mission = who.missions.get("active") if isinstance(who, Character) else None
-        if mission and mission["kind"] == "mob" and mission["target"] == vnum and not mission["killed"] and now() <= mission["deadline"]:
+        if (mission and mission["kind"] == "mob" and mission["target"] == vnum and not mission["killed"] and now() <= mission["deadline"]
+                and (not mission.get("generated") or victim.ext.get("mission_owner") == who.name)):
             mission["killed"] = True
             mission["group"] = len(present)
             mission["helpers"] = [m.name for m in present if isinstance(m, Character) and m is not who]
@@ -225,17 +268,34 @@ def on_kill(killer: Any, victim: Any) -> None:
 
 def buy(ch: "Character", giver: LoaderMissionGiver, reward_id: str) -> str:
     """`missione compro <premio>`: spende i punti e mette l'oggetto in inventario; ritorna `bought` o il motivo (`unknown`, `points`)."""
+    from pachimud.character.character import cap_counter  # in funzione: come `Character` sopra, solo per i tipi
+    from pachimud.character import ext_state
+
     reward = next((r for r in giver.rewards if r.id.lower() == reward_id.lower()), None)
     if reward is None:
         return "unknown"
     if points(ch) < reward.price:
         return "points"
     try:
-        item = cast(Any, ch.srv).object_manager.get_new_instance(reward.object)
-    except ValueError:
-        return "unknown"
+        runes = ext_state.ext_of(ch, "runes") if reward.runes else None
+    except KeyError:  # l'estensione `runes` non e' accesa
+        runes = None
+    if reward.runes and runes is None:
+        return "no_runes"  # senza l'estensione `runes` il premio non esiste
+    item = None
+    if reward.object is not None:
+        try:
+            item = cast(Any, ch.srv).object_manager.get_new_instance(reward.object)
+        except ValueError:
+            return "unknown"
     _m(ch)["points"] -= reward.price
-    ch.inventory.append(item)
+    if item is not None:
+        if reward.personal:
+            item.state["owner"] = ch.name.lower()
+        ch.inventory.append(item)
+        ch.message(ch.t(f"{P}.bought", object=item.short_description, price=reward.price))
+    if runes is not None:
+        runes.runes = cap_counter(runes.runes + reward.runes, "runes", ch.name)
+        ch.message(ch.t(f"{P}.bought_runes", runes=reward.runes, price=reward.price))
     ch.dirty = True
-    ch.message(ch.t(f"{P}.bought", object=item.short_description, price=reward.price))
     return "bought"

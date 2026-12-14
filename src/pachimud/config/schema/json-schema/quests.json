@@ -1,5 +1,46 @@
 {
   "$defs": {
+    "GeneratedTarget": {
+      "description": "Il mob che il motore genera per la missione di un Adepto (livello minimo `min_level`): il prototipo `mob` nasce in una delle `rooms`\ncon il livello di chi lo cerca (piu' `level_per_member` per ogni compagno di gruppo oltre il primo) e i punti ferita aumentati.",
+      "properties": {
+        "mob": {
+          "title": "Mob",
+          "type": "integer"
+        },
+        "rooms": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Rooms",
+          "type": "array"
+        },
+        "min_level": {
+          "default": 41,
+          "minimum": 1,
+          "title": "Min Level",
+          "type": "integer"
+        },
+        "level_per_member": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Level Per Member",
+          "type": "integer"
+        },
+        "hp_percent_per_member": {
+          "default": 100,
+          "minimum": 0,
+          "title": "Hp Percent Per Member",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mob",
+        "rooms"
+      ],
+      "title": "GeneratedTarget",
+      "type": "object"
+    },
     "LoaderMissionGiver": {
       "description": "Un mob assegnatario di missioni (Poldir, Ulav, Guelfus): i numeri li decide chi costruisce, il manuale non li fissa.",
       "properties": {
@@ -67,6 +108,17 @@
           "minimum": 0,
           "title": "Penalty Points",
           "type": "integer"
+        },
+        "generated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneratedTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "rewards": {
           "default": [],
@@ -169,19 +221,37 @@
           "type": "string"
         },
         "object": {
-          "title": "Object",
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object"
         },
         "price": {
           "minimum": 1,
           "title": "Price",
+          "type": "integer"
+        },
+        "personal": {
+          "default": false,
+          "title": "Personal",
+          "type": "boolean"
+        },
+        "runes": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Runes",
           "type": "integer"
         }
       },
       "required": [
         "id",
         "name",
-        "object",
         "price"
       ],
       "title": "MissionReward",

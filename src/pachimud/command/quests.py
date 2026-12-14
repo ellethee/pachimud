@@ -50,14 +50,85 @@ def quest(character: Creature, *words: str) -> None:
     if ch is None:
         return
     sub = words[0].lower() if words else "lista"
-    if sub in ("dico", "gruppo"):  # il gruppo quest delle quest divine lo decidono gli Immortali: non esiste ancora
-        ch.message(ch.t(f"{P}.quest.divine"))
+    if sub in ("assegna", "assign", "chiudi", "close"):
+        _divine_admin(ch, sub in ("assegna", "assign"), words[1:])
+    elif "dico".startswith(sub) and sub:
+        _divine_text(ch)
+    elif "gruppo".startswith(sub) and sub:
+        _divine_group(ch)
     elif "lista".startswith(sub) or "list".startswith(sub):
         _quest_list(ch)
     elif "info".startswith(sub):
         _quest_info(ch, " ".join(words[1:]))
     else:
         ch.message(ch.t(f"{P}.quest.usage"))
+
+
+def _divine(ch: Character) -> dict[str, Any] | None:
+    """La quest divina in corso (`{"text", "by", "group": [nomi]}`), se c'e'."""
+    return ch.quests.get("divine")
+
+
+def _divine_text(ch: Character) -> None:
+    """`quest dico`: cosa ti hanno chiesto gli Immortali."""
+    found = _divine(ch)
+    ch.message(ch.t(f"{P}.quest.divine.text", text=found["text"], by=found["by"]) if found else ch.t(f"{P}.quest.divine.none"))
+
+
+def _divine_group(ch: Character) -> None:
+    """`quest gruppo`: chi condivide con te la quest divina."""
+    found = _divine(ch)
+    ch.message(ch.t(f"{P}.quest.divine.group", names=", ".join(found["group"])) if found else ch.t(f"{P}.quest.divine.none"))
+
+
+def _online(ch: Character, name: str) -> Character | None:
+    """Il giocatore connesso con quel nome (minuscole e maiuscole non contano)."""
+    pcs = (getattr(p, "character", None) for p in list(ch.srv.pcs.values()))  # type: ignore[attr-defined]
+    return next((c for c in pcs if c is not None and c.name.lower() == name.lower()), None)
+
+
+def _divine_admin(ch: Character, assign: bool, words: tuple[str, ...]) -> None:
+    """Immortali: `quest assegna <giocatore> <testo>` da' una quest divina al giocatore e al suo gruppo presente;
+    `quest chiudi <giocatore> [esperienza] [monete]` la chiude per tutti quelli che la condividono, con i premi a ognuno."""
+    from pachimud.character.character import cap_counter  # in funzione: rompe un ciclo di import
+    from pachimud.character.leveling import gain_exp
+    from pachimud.character.saving import is_immortal
+    from pachimud.common.helpers.numbers import is_uint
+    from pachimud.fight.combat import group_members
+
+    if not is_immortal(ch):
+        ch.message(ch.t(f"{P}.quest.usage"))
+        return
+    target = _online(ch, words[0]) if words else None
+    if target is None:
+        ch.message(ch.t(f"{P}.quest.divine.nobody"))
+    elif assign:
+        text = " ".join(words[1:]).strip()
+        if not text:
+            ch.message(ch.t(f"{P}.quest.divine.usage"))
+            return
+        team = [target, *(m for m in group_members(target) if m is not target and isinstance(m, Character))] if target.grouped else [target]
+        names = [m.name for m in team]
+        for member in team:
+            member.quests["divine"] = {"text": text, "by": ch.name, "group": names}
+            member.dirty = True
+            member.message(member.t(f"{P}.quest.divine.given", text=text, by=ch.name))
+        ch.message(ch.t(f"{P}.quest.divine.assigned", names=", ".join(names)))
+    elif (found := _divine(target)) is None:
+        ch.message(ch.t(f"{P}.quest.divine.none_for", player=target.name))
+    else:
+        exp = int(words[1]) if len(words) > 1 and is_uint(words[1]) else 0
+        gold = int(words[2]) if len(words) > 2 and is_uint(words[2]) else 0
+        for name in found["group"]:
+            member = _online(ch, name)
+            if member is None or _divine(member) != found:  # chi e' uscito dal gioco la tiene finche' non rientra
+                continue
+            del member.quests["divine"]
+            member.gold = cap_counter(member.gold + gold, "gold", member.name)
+            member.dirty = True
+            member.message(member.t(f"{P}.quest.divine.done", exp=exp, gold=gold))
+            gain_exp(member, exp)
+        ch.message(ch.t(f"{P}.quest.divine.closed", names=", ".join(found["group"])))
 
 
 def _quest_list(ch: Character) -> None:

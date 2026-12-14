@@ -39,6 +39,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   molto piu' forti; opzioni `hunt_distance`, `hunt_ticks`, `afraid_levels`.
 - Wilderness: diagonali, blocchi contigui (`neighbors`), mob a caso per terreno (`spawns`), flag `STAY_SECTOR`, impostazione
   `senzagrafica`, settore `ROAD`.
+- Quest: comandi degli Immortali per le quest divine (`quest assegna|chiudi`, `quest dico|gruppo`), mob generato per le missioni degli Adepti
+  (`mission_givers[].generated`), tag `[OBIETTIVO]` sui bersagli e `[LEGGENDA]` in `chi`, premi di missione personali (`personal`) o in rune (`runes`).
 - Cavalcature: finimenti (sella, bardatura, borse), assicurazione in banca, affitto a ore, cibo (`MOUNT_FOOD` con `hours`), rune
   (`runacavalcatura`), abilità `mounted_combat`, fuga sotto il 25% dei punti ferita, approvazione dei nomi (`mounts.name_approval`),
   conteggio degli obiettivi STALLIERE e GESTORE DI MANEGGIO; nome e colore si cambiano solo dallo stalliere (prima altrove erano gratis).

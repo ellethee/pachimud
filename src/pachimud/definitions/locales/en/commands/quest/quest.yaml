@@ -1,9 +1,19 @@
 quest:
   help:
-    usage: quest [list | info [quest]]
+    usage: quest [lista | info [quest] | dico | gruppo | assegna <player> <text> | chiudi <player> [experience] [coins]]
     description: Completed and ongoing zone quests, and the objectives of ongoing ones.
-  usage: "Usage: quest lista | quest info [quest]."
-  divine: "Divine quests with the quest group (quest dico, quest gruppo) are not available yet."
+  usage: "Usage: quest list | info [quest] | dico | gruppo (immortals: assegna, chiudi)."
+  divine:
+    none: "The Immortals have given you no quest."
+    none_for: "{player} has no divine quest."
+    nobody: "There is no player by that name."
+    usage: "Usage: quest assign <player> <text>."
+    text: "{by} has given you a quest: {text}"
+    given: "{by} gives you a divine quest! Read it with `quest dico`."
+    group: "They share the quest: {names}."
+    assigned: "Quest assigned to: {names}."
+    done: "The Immortals acknowledge your quest: {exp} experience points and {gold} coins."
+    closed: "Quest closed for: {names}."
   done_header: "Completed zone quests:"
   done_line: "  - {name} ({count} times)"
   none: "  none"
@@ -50,6 +60,8 @@ mission:
   list_footer: "To buy a reward type MISSIONE COMPRO <reward>."
   buy_usage: "Which reward do you want to buy? (missione compro <reward>)"
   buy_unknown: "There is no such reward."
+  bought_runes: "You get {runes} runes for {price} mission points."
+  buy_no_runes: "That reward cannot be had now: the runes are missing."
   buy_points: "You do not have enough mission points."
   bought: "You buy {object} for {price} mission points."
 legends:

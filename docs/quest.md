@@ -34,7 +34,14 @@ mission_givers:                   # mob assegnatari (vedi sotto)
     gold_min: 50
     gold_max: 150
     penalty_points: 10
-    rewards: [{id: bracciale, name: Un bracciale da allenamento, object: 400023, price: 260}]
+    rewards: [{id: bracciale, name: Un bracciale da allenamento, object: 400023, price: 260, personal: true},
+              {id: rune5, name: Cinque rune, runes: 5, price: 500}]     # personal: oggetto solo di chi lo compra; runes: estensione `runes`
+    generated:                      # facoltativo: per gli Adepti (livello 41+) un mob generato su misura
+      mob: 400090                   # prototipo
+      rooms: [400010, 400011]       # dove nasce (una a caso)
+      min_level: 41
+      level_per_member: 2           # livelli in piu' per ogni compagno di gruppo oltre il primo
+      hp_percent_per_member: 50     # punti ferita in piu' (% del prototipo) per compagno
 ```
 
 Obiettivi: `kill` (anche se il colpo di grazia lo da' un compagno di gruppo presente in stanza) e `visit` avanzano da soli; `bring` conta
@@ -77,7 +84,13 @@ obiettivi fatti), `done` (completata e non in corso). Esempio:
 ## Comandi del giocatore
 
 - `quest lista` (`quest` da solo): quest di zona completate e in corso; `quest info [quest]`: obiettivi e avanzamento.
-  `quest dico|gruppo` (quest divine) non esistono: vedi "Non fatto".
+  `quest dico` mostra la quest divina che ti hanno affidato gli Immortali e `quest gruppo` chi la condivide con te.
+- Immortali: `quest assegna <giocatore> <testo>` la da' al giocatore e al suo gruppo; `quest chiudi <giocatore> [esperienza] [monete]` la chiude
+  per tutti quelli che la condividono, con i premi a ognuno (stato in `quests["divine"]`; chi e' fuori dal gioco la tiene finche' non rientra).
+- Sul mob bersaglio della tua missione o di un obiettivo `kill`/`talk`/`deliver` ancora da fare, la stanza mostra `[OBIETTIVO]`; in `chi`
+  una Leggenda attuale ha `[LEGGENDA]`.
+- Missione con mob generato: il mob nasce quando la chiedi e sparisce se la missione scade, la rifiuti o la completi; lo uccide solo
+  chi l'ha chiesta (o un compagno di gruppo presente). Se il server si riavvia il mob non c'e' piu': la missione scade.
 - `leggende`: leggende attuali (completate tutte le quest con `legend`) e decadute (lo sono state, ma ora ce n'e' di nuove da fare).
 - `missione chiedo|completa|tempo|info|rifiuto|statistiche|lista|compro <premio>` davanti a un mob di `mission_givers`
   (livello minimo 6, tempo e premi dal YAML, massimo 20.000 punti missione, pausa di 30 minuti dopo una missione riuscita; il rifiuto
@@ -92,10 +105,6 @@ risponde mentre e' in corso e la completa quando gli obiettivi (visitare il Vico
 
 ## Non fatto
 
-- Quest divine: `quest dico|gruppo|info` e il gruppo quest sono deciso dagli Immortali con comandi da Immortale che non ci sono
-  (`quest dico|gruppo` rispondono che non sono disponibili); premi come rename e rune dipendono da sistemi assenti.
-- Missioni per Adepti con mob "non classico" generato dal motore (potenza proporzionale al gruppo): manca la formula.
-- Tag `[OBIETTIVO]` sul mob bersaglio nella stanza (tocca la descrizione delle stanze) e tag LEGGENDA nel `CHI` (tocca il comando `who`).
-- Premi "personali" delle missioni: gli oggetti comprati sono normali (il sistema degli oggetti personali non esiste).
-- Punti, tempi, penalita', premi in monete e bersagli delle missioni: li scrive chi costruisce in `mission_givers`.
+- Il premio «cambio nome del personaggio»: il nome e' la chiave di oggetti personali, cavalcature, clan e posta, cambiarlo non e' sicuro.
+- Punti, tempi, penalita', premi in monete e bersagli delle missioni, la formula del mob generato: li scrive chi costruisce in `mission_givers`.
 - Il registro delle quest si legge una volta per server: dopo aver cambiato un `quest*.yaml` basta ricaricare una zona (`reloadzone`).

@@ -228,3 +228,22 @@ def _progress(ch: "Character", kind: str, **match: int) -> None:
         for obj in quest.objectives:
             if obj.type == kind and all(getattr(obj, k) == v for k, v in match.items()):
                 advance(ch, quest, obj.id)
+
+
+def is_target(viewer: Any, mob: Any) -> bool:
+    """`mob` e' un bersaglio di `viewer`: la vittima della sua missione in corso (un mob generato solo se e' il suo) o un mob di un obiettivo
+    `kill`/`talk`/`deliver` ancora da fare di una quest in corso."""
+    if not isinstance(getattr(viewer, "quests", None), dict) or not getattr(mob, "is_mob", False):
+        return False
+    mission = (getattr(viewer, "missions", None) or {}).get("active")
+    if mission and mission.get("kind") == "mob" and mission.get("target") == mob.vnum and not mission.get("killed"):
+        if not mission.get("generated") or mob.ext.get("mission_owner") == viewer.name:
+            return True
+    active = viewer.quests.get("active", {})
+    book = get_book(viewer.srv).quests if active else {}
+    for qid in active:
+        quest = book.get(qid)
+        if quest and any(o.mob == mob.vnum and o.type in ("kill", "talk", "deliver") and not objective_done(viewer, quest, o)
+                         for o in quest.objectives):
+            return True
+    return False

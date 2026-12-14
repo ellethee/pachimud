@@ -62,8 +62,13 @@ def check_quests(report: "Report", files: list[tuple[Any, Path]], mobs: Store, o
                 ref("mob", vnum, mobs, "il mob bersaglio", file, where, "mission_givers", i, "mob_targets", j)
             for j, vnum in enumerate(giver.object_targets):
                 ref("object", vnum, objects, "l'oggetto bersaglio", file, where, "mission_givers", i, "object_targets", j)
+            if giver.generated:
+                ref("mob", giver.generated.mob, mobs, "il mob generato", file, where, "mission_givers", i, "generated", "mob")
+                for j, vnum in enumerate(giver.generated.rooms):
+                    ref("room", vnum, rooms, "la stanza del mob generato", file, where, "mission_givers", i, "generated", "rooms", j)
             for j, reward in enumerate(giver.rewards):
-                ref("object", reward.object, objects, "l'oggetto premio", file, where, "mission_givers", i, "rewards", j, "object")
+                if reward.object is not None:
+                    ref("object", reward.object, objects, "l'oggetto premio", file, where, "mission_givers", i, "rewards", j, "object")
     _check_cycles(report, quests, origins)
     return quests
 

@@ -94,9 +94,31 @@ class MissionReward(BaseModel):
     id: str = Field(pattern=ID_PATTERN)
     """La parola che si scrive in `missione compro <id>`."""
     name: str
-    object: int
+    object: int | None = None
     price: int = Field(ge=1)
     """Punti missione."""
+    personal: bool = False
+    """Vero: l'oggetto e' personale (`state["owner"]`): solo chi lo compra lo usa."""
+    runes: int = Field(default=0, ge=0)
+    """Rune date al posto o in aggiunta all'oggetto (estensione `runes`; se manca, il premio non si compra)."""
+
+    @model_validator(mode="after")
+    def _check(self) -> "MissionReward":
+        if self.object is None and not self.runes:
+            raise ValueError("un premio vuole 'object' o 'runes'")
+        return self
+
+
+class GeneratedTarget(BaseModel):
+    """Il mob che il motore genera per la missione di un Adepto (livello minimo `min_level`): il prototipo `mob` nasce in una delle `rooms`
+    con il livello di chi lo cerca (piu' `level_per_member` per ogni compagno di gruppo oltre il primo) e i punti ferita aumentati."""
+
+    mob: int
+    rooms: list[int] = Field(min_length=1)
+    min_level: int = Field(default=41, ge=1)
+    level_per_member: int = Field(default=0, ge=0)
+    hp_percent_per_member: int = Field(default=100, ge=0)
+    """Punti ferita in piu', in % di quelli del prototipo, per ogni compagno di gruppo oltre il primo."""
 
 
 class LoaderMissionGiver(BaseModel):
@@ -118,11 +140,13 @@ class LoaderMissionGiver(BaseModel):
     gold_max: int = Field(default=0, ge=0)
     penalty_points: int = Field(default=0, ge=0)
     """Punti persi se la missione scade (il doppio se si rifiuta)."""
+    generated: GeneratedTarget | None = None
+    """Facoltativo: per gli Adepti la missione di tipo mob puo' essere un mob generato su misura."""
     rewards: list[MissionReward] = []
 
     @model_validator(mode="after")
     def _check(self) -> "LoaderMissionGiver":
-        if not (self.mob_targets or self.object_targets):
+        if not (self.mob_targets or self.object_targets or self.generated):
             raise ValueError("serve almeno un bersaglio (mob_targets o object_targets)")
         if self.points_min > self.points_max or self.gold_min > self.gold_max:
             raise ValueError("il minimo non puo' superare il massimo")

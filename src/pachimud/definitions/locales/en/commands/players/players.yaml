@@ -8,6 +8,7 @@ who:
   line: "{W}{label} {m}: {x}{name} {title}"
   clan_captain: "Clan Leader"
   zone_line: "{B}{name:<25} - {room}{x}"
+  legend: " {Y}[LEGEND]{x}"
   afk: " {K}[AFK]{x}"
   pkill: " {r}[PKILL]{x}"
   total: "{m}Total visible players: {W}{count}{x}"

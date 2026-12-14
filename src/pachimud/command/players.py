@@ -46,6 +46,16 @@ def _rank(ch: Character) -> str:
     return ch.t(f"commands.players.who.rank.{kind}")
 
 
+def is_legend(person: Any) -> bool:
+    """Una Leggenda in questo momento (`quest/state.py`); falso per chi non ha un registro di quest (un personaggio senza server)."""
+    from pachimud.quest.state import is_legend as legend  # in funzione: rompe un ciclo di import
+
+    try:
+        return legend(person)
+    except (AttributeError, TypeError):
+        return False
+
+
 def _who_lines(viewer: Creature, zone_only: bool, name_mask: str, gods_only: bool) -> list[str]:
     """Una riga per ogni giocatore collegato che passa i filtri."""
     lines: list[str] = []
@@ -72,6 +82,8 @@ def _who_lines(viewer: Creature, zone_only: bool, name_mask: str, gods_only: boo
                 label = viewer.t("commands.players.who.clan_captain")
             line = viewer.t("commands.players.who.line", label=label.center(WHO_COLUMN), name=person.name,
                             title=getattr(person, "clan_title", "") or person.title)
+        if not zone_only and is_legend(person):
+            line += viewer.t("commands.players.who.legend")
         if person.afk:
             line += viewer.t("commands.players.who.afk")
         if "racewar" in person.preferences:

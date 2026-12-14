@@ -74,6 +74,10 @@ def room_lines(viewer: Creature, c: Creature, count: int = 1) -> list[str]:
         line = t(f"room.is_here.{position_key(viewer, c)}", player=shown, target=target, **gender) + afk + evil + dead_link
     if count > 1:
         line += f" [{count}]"
+    from pachimud.quest.state import is_target  # in funzione: rompe un ciclo di import
+
+    if is_target(viewer, c):
+        line = t("room.mark.objective") + line
     out = [line]
     darkness = c.is_affected("GLOBE_DARKNESS")
     if any(c.is_affected(n) for n in ("ANIMAL_GROWTH", "INSECT_GROWTH", "VEGGIE_GROWTH")):
