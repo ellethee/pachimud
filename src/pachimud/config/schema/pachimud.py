@@ -284,6 +284,8 @@ class PachimudConfig(BaseModel):
     triggers: TriggersConfig = Field(default_factory=TriggersConfig)
     invasions: InvasionsConfig = Field(default_factory=InvasionsConfig)
     mounts: MountsConfig = Field(default_factory=MountsConfig)
+    extension_settings: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    """Le impostazioni delle estensioni, per nome breve (`clanwar: {...}`): ognuna le legge e le valida con il proprio modello (`docs/estendere.md`)."""
     content_validate: dict[str, Any] = Field(default_factory=dict, alias="validate")
     """La sezione `validate:` (`ignore` e `style`): soglie e codici di `pachimud validate` e di livectl `content.validate`
     (descritta da `content/options.py::ValidateOptions`; qui e' un dizionario perche' `content` importa la configurazione)."""

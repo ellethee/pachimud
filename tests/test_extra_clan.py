@@ -152,7 +152,7 @@ def test_enter_and_startup_listeners_are_registered_and_switched_off_nothing_exi
         extension_module.register()
         assert any(f.__module__.endswith("clan.setup") for f in events._listeners["enter"]) and any(f.__module__.endswith("clan.setup") for f in events._listeners["startup"])
         registries.unregister_module("pachimud.extras.clan")
-        assert not events._listeners["enter"] and not events._listeners["startup"]
+        assert not [f for n in ("enter", "startup") for f in events._listeners[n] if f.__module__.startswith("pachimud.extras.clan.")]  # (altre estensioni accese possono averne)
         asyncio.run(events.emit_async("enter", NS()))  # spenta: nessun errore, nessun lavoro
     finally:
         registries.restore(snap)

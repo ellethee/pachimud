@@ -216,6 +216,8 @@ class Character(Creature):
     """Sigla del clan (`Clan.tag`), caricata all'ingresso in gioco: non e' una colonna, la verita' sta in `clan_member`."""
     clan_social: int | None = field(default=None, repr=False, compare=False)
     """Livello sociale nel clan (1..10)."""
+    clan_military: int | None = field(default=None, repr=False, compare=False)
+    """Livello militare nel clan (1..10; 1 e 2 sono il Cerchio di Guerra)."""
     clan_title: str = field(default="", repr=False, compare=False)
     """Titolo di clan del livello sociale (sostituisce il titolo nel `chi`)."""
     clan_captain: bool = field(default=False, repr=False, compare=False)

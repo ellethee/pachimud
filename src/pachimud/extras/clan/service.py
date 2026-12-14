@@ -71,17 +71,17 @@ async def _counts(srv: Any, clan_id: int) -> Counter[str]:
 
 
 async def sync_online(srv: Any, name: str) -> None:
-    """Aggiorna `clan_id`/`clan_social`/`clan_title`/`clan_captain` del personaggio collegato `name`."""
+    """Aggiorna `clan_id`/`clan_social`/`clan_military`/`clan_title`/`clan_captain` del personaggio collegato `name`."""
     player = srv.get_player_by_character(name) if hasattr(srv, "get_player_by_character") else None
     ch = getattr(player, "character", None)
     if ch is None:
         return
     found = await membership(srv, name)
     if found is None:
-        ch.clan_id, ch.clan_social, ch.clan_title, ch.clan_captain = None, None, "", False
+        ch.clan_id, ch.clan_social, ch.clan_military, ch.clan_title, ch.clan_captain = None, None, None, "", False
         return
     m, c = found
-    ch.clan_id, ch.clan_social, ch.clan_captain = c.tag, m.social_level, m.is_captain
+    ch.clan_id, ch.clan_social, ch.clan_military, ch.clan_captain = c.tag, m.social_level, m.military_level, m.is_captain
     ch.clan_title = c.titles.get(rules.SOCIAL, {}).get(str(m.social_level), "")
 
 

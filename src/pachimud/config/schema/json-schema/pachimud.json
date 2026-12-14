@@ -659,6 +659,14 @@
     "mounts": {
       "$ref": "#/$defs/MountsConfig"
     },
+    "extension_settings": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Extension Settings",
+      "type": "object"
+    },
     "validate": {
       "additionalProperties": true,
       "title": "Validate",

@@ -27,6 +27,8 @@ extensions: ["/percorso/examples/pacco_esempio:pacco_esempio"]    # percorso:mod
 - `extra_definition_paths` resta per cartelle di contenuti senza codice. I contenuti di serie di pachimud si caricano sempre da soli (primo strato,
   non va scritto nessun percorso del pacchetto installato) e i percorsi relativi di `definition_path` e `extra_definition_paths` valgono rispetto alla
   cartella del file di configurazione, non a quella da cui si lancia il comando: `extra_definition_paths: [definitions]` funziona ovunque.
+- Le impostazioni di un'estensione stanno in `extension_settings: {<nome breve>: {...}}` di `pachimud.yaml` (sezione generica del nucleo, a dizionario): l'estensione
+  le legge da `srv.cfg.extension_settings` e le valida con un proprio modello Pydantic (esempio: `pachimud.extras.clanwar`, `docs/guerre-di-clan.md`).
 - `pachimud validate --strict` carica anche le estensioni: errori di handler, spec, testi e trigger si vedono prima di avviare il server.
 
 ## L'API pubblica: `pachimud.api`

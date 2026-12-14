@@ -33,9 +33,9 @@ def _clean() -> None:
     svc.DIRTY.clear()
 
 
-def test_catalog_has_the_48_objectives_of_the_manual() -> None:
-    assert len(OBJECTIVES) == 48 and len(BY_ID) == 48
-    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000, "signore_delle_giostre": 200}
+def test_catalog_has_the_49_objectives_of_the_manual() -> None:
+    assert len(OBJECTIVES) == 49 and len(BY_ID) == 49
+    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000, "signore_delle_giostre": 200, "flagello_dei_clan": 100}
 
 
 def test_every_objective_has_name_and_description_in_both_languages() -> None:
@@ -87,9 +87,9 @@ def test_command_lists_and_compares() -> None:
     a.srv.pcs = {"Due": NS(character=b)}  # type: ignore[union-attr]
     objectives.add(a, "missions", 3)
     cmd.objectives_cmd(a)
-    assert said[0].startswith("commands.objectives.objectives.header") and len(said) == 1 + 2 * 48  # una riga per l'obiettivo e la descrizione
+    assert said[0].startswith("commands.objectives.objectives.header") and len(said) == 1 + 2 * 49  # una riga per l'obiettivo e la descrizione
     cmd.objectives_cmd(a, "Due")
-    assert len(said) > 49 and said[-1].startswith("commands.objectives.objectives.compare")
+    assert len(said) > 50 and said[-1].startswith("commands.objectives.objectives.compare")
     cmd.objectives_cmd(a, "rari")
     assert said[-1].startswith("commands.objectives.objectives.unavailable")
     cmd.objectives_cmd(a, "Nessuno")

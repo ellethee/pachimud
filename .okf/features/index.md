@@ -7,4 +7,5 @@
 - [Editor delle stanze](room-editor.md)
 - [Divinita' e favore](favor.md)
 - [Giostre di clan](joust.md)
+- [Guerre di clan](clanwar.md)
 - [Labirinti](mazes.md)

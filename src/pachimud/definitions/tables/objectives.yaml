@@ -1,4 +1,4 @@
-# I 48 obiettivi di profilo.
+# I 49 obiettivi di profilo (48 del manuale e `flagello_dei_clan` delle guerre di clan).
 # `counter`: la grandezza che il gioco misura (la fa avanzare il codice con `objectives.add(ch, <counter>)`); senza, l'obiettivo
 # non si misura ancora. `target`: il traguardo finale (il livello V; per ora definito solo per quattro obiettivi): senza,
 # l'obiettivo conta ma non si completa. `distinct: true`: conta i personaggi distinti del profilo (`objectives.once`).
@@ -17,6 +17,7 @@ objectives:
   manigoldo_seriale:       {counter: bounties_cleared}
   signore_delle_giostre:   {counter: joust_points, target: 200}
   signore_della_guerra:    {}
+  flagello_dei_clan:       {counter: war_points, target: 100}
   guardiano_dimensionale:  {}
   gladiatore:              {counter: duel_wins}
   maestro_di_gilda:        {}

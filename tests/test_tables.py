@@ -69,11 +69,11 @@ def test_a_layer_adds_an_objective_that_counts_and_completes(layer: Path) -> Non
     path = _write(layer, "objectives", "objectives:\n  cantastorie: {counter: songs, target: 3}\n  fanatico: {target: 10}\n  -stilista: ~\n")
     tables.apply_tables([PACKAGED_DEFINITIONS, layer])
     assert OBJECTIVES[-1].id == "cantastorie" and BY_COUNTER["songs"] == [BY_ID["cantastorie"]] and "stilista" not in BY_ID
-    assert BY_ID["fanatico"].target == 10 and BY_ID["fanatico"].counter == "experience" and len(OBJECTIVES) == 48
+    assert BY_ID["fanatico"].target == 10 and BY_ID["fanatico"].counter == "experience" and len(OBJECTIVES) == 49
     issues = [(i.code, i.line) for i in validate_content([PACKAGED_DEFINITIONS, layer], "en").issues if i.file == str(path)]
     assert issues == [("catalog-missing", 2)] * 4  # nome e descrizione, in it ed en
     tables.apply_tables()
-    assert "cantastorie" not in BY_ID and len(OBJECTIVES) == 48
+    assert "cantastorie" not in BY_ID and len(OBJECTIVES) == 49
 
 
 def test_a_layer_adds_a_spec_and_validate_checks_its_references(layer: Path) -> None:
