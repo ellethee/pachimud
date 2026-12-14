@@ -180,6 +180,15 @@ def test_act_does_not_retrigger_own_actions(monkeypatch: pytest.MonkeyPatch) -> 
     assert count == [1]
 
 
+def test_act_knows_who_did_it(done: list[tuple[str, ...]], monkeypatch: pytest.MonkeyPatch) -> None:
+    mob = Body(trig(type="act", actions=["say Ciao $n"]))
+    monkeypatch.setattr(engine, "_awake", lambda m: True)
+    with engine.acting(NS(name="Luca")):  # type: ignore[arg-type]
+        engine.act(mob, "Luca saluta")  # type: ignore[arg-type]
+    engine.act(mob, "Un rumore")  # type: ignore[arg-type]  # senza autore `$n` resta vuoto
+    assert done == [("say", "Ciao", "Luca"), ("say", "Ciao")]
+
+
 def ifb(cond: dict[str, Any], then: list[Any], other: list[Any] | None = None) -> dict[str, Any]:
     return {"if": cond, "then": then, **({"else": other} if other else {})}
 
@@ -1094,6 +1103,7 @@ def test_f104_properties_and_groups(mp: Any) -> None:
     assert _ok(mp, {"isimmune": "FUOCO", **on_boss}) and _ok(mp, {"isresistant": "freddo", **on_boss}) and _ok(mp, {"isresistant": "ARMI DA TAGLIO", **on_boss})
     assert _ok(mp, {"issusceptible": "ACIDO", **on_boss}) and _ok(mp, {"isimmune": "+2", **on_boss}) and not _ok(mp, {"isimmune": "NON_MAGICO", **on_boss})
     assert not _ok(mp, {"isimmune": "FREDDO", **on_boss}) and not _ok(mp, {"isresistant": "boh", **on_boss})
+    assert not _ok(mp, {"isimmune": "BLOCCO", **on_boss}) and not _ok(mp, {"isresistant": "BLOCCO", **on_boss})
 
 
 def test_f104_combat_functions(mp: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1142,6 +1152,7 @@ def test_f104_conditions_are_validated() -> None:
 
     assert errors({"mobexists": {50: "> 0"}, "ovnumhere": {60: "1"}, "otypehere": {"arma": "2"}, "stat": {"str": ">= 10"}, "isimmune": "FUOCO",
                    "isresistant": "ARMI_DA_TAGLIO", "hasmonoclass": "thief", "objtype": "WEAPON", "pcinzone": "> 2", "isday": 3, "isholding": 4}) == []
+    assert errors({"isimmune": "BLOCCO"}) == [] and errors({"isresistant": "BLOCCO"}) == ["trigger-condition-invalid"]
     assert errors({"mobexists": {99: "> 0"}}) == ["trigger-mob-missing"] and errors({"ovnuminv": {99: "> 0"}}) == ["trigger-object-missing"]
     assert errors({"mobexists": {"x": "> 0"}, "otypehere": {"boh": "1"}, "ovnumwear": {60: "mah"}}) == ["trigger-condition-invalid"] * 3
     assert errors({"age": "tanto", "isweather": "x", "objtype": "boh", "isresistant": "boh", "isimmune": "+9", "isholding": "spada", "stat": {"str": "forte"}}) \

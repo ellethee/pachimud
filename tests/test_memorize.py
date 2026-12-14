@@ -42,8 +42,9 @@ def test_tetti_di_memorizzazione(fake_world: Any) -> None:
     assert memorize.max_per_spell(pg) == 4 and memorize.total_max(pg) == int(10 / 2 * 0.5) + 12
 
 
-def test_memorize_dopo_i_tick_si_aggiunge_e_recall_lo_consuma(fake_world: Any, monkeypatch: Any) -> None:
+def test_memorize_dopo_i_tick_si_aggiunge_e_recall_lo_consuma(fake_world: Any, monkeypatch: Any, stock_classes: dict) -> None:
     world, room, _ = fake_world
+    world.class_manager = NS(classes=stock_classes)  # la classe col cerchio delle magie (il mago)
     pg, lines = sorcerer(world, room)
     pg.position = casting.Position.SITTING
     world.skill_manager.find = lambda n: world.skill_manager.skills.get(n)

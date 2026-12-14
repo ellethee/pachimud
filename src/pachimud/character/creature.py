@@ -354,6 +354,11 @@ class Creature(Syncable):
 
             engine.act(self, message)  # trigger `act`: il mob "vede" quello che gli arriverebbe
 
+    def tell_about(self, actor: "Creature | None", message: str) -> None:
+        """Come `message`, per un testo su cio' che fa `actor`: ai mob arriva anche chi e' (`$n` nei trigger `act`)."""
+        with engine.acting(actor):
+            self.message(message)
+
     def tell(self, *lines: str) -> None:
         """Invia un messaggio privato al giocatore, se presente."""
         if self.player:
@@ -549,7 +554,7 @@ class Creature(Syncable):
         if to_target:
             target, msg = to_target
             if target and msg:
-                target.message(target.t(msg, **params))
+                target.tell_about(self, target.t(msg, **params))
         if to_room:
             exclude = [self, to_target[0]] if to_target else [self]
             self.room.echo(to_room, exclude=exclude, actor=self, **params)

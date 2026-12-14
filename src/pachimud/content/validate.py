@@ -1025,7 +1025,7 @@ def _fn_names(report: Report, where: str, c: Any, file: Path, at: Any, loc: tupl
             bad("stat", f"'{expr}' non e' un numero o un confronto (es. '> 15')", short)
     for key in ("isresistant", "isimmune", "issusceptible"):
         value = getattr(c, key)
-        if value is not None and fn.damage_flag(str(value)) is None and not (key == "isimmune" and str(value).strip().upper().replace(" ", "_") in fn.WEAPON_IMMUNITY):
+        if value is not None and fn.damage_flag(str(value)) is None and not (key == "isimmune" and str(value).strip().upper().replace(" ", "_") in (*fn.WEAPON_IMMUNITY, "BLOCCO")):
             bad(key, f"'{value}' non e' un tipo di danno noto (FUOCO, FREDDO, ELETTRICITA, ENERGIA, VELENO, ACIDO, RISUCCHIO, ARMI_SMUSSATE, ARMI_DA_TAGLIO, "
                      "ARMI_A_PUNTA, INCANTARE, o un nome di ResistanceFlags)")
     numbers = fn.class_numbers(None)

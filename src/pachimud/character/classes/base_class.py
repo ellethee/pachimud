@@ -48,6 +48,8 @@ class BaseClass:
     hunt_multiplier: int = 1
     tan_bonus: int = 0
     poses: str | None = None
+    spell_column: int | None = None
+    letters: str = ""
     psi_strength_die: int = 4
     poverty_below: int | None = None
     rent_max_items: int | None = None

@@ -5,20 +5,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.classes.abilities import ability_level, defined_classes, levels_with
 from pachimud.character.enums import Position
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-SORCERER = "sorcerer"
 _BY_LEVEL = ((4, 3), (11, 4), (16, 5), (21, 6), (26, 7), (31, 8), (36, 9), (41, 10), (46, 11), (51, 12))
 """(livello da stregone minore di, volte per incantesimo)."""
 
 
 def sorcerer_level(ch: Creature) -> int:
-    """`GET_LEVEL(ch, SORCERER_LEVEL_IND)`."""
-    return ch.levels.get(SORCERER, 0)
+    """Il livello piu' alto di `ch` fra le classi col libro degli incantesimi (capacita' `spellbook`: lo stregone)."""
+    return ability_level(ch, "spellbook")
 
 
 def classes_count(ch: Creature) -> int:
@@ -27,7 +27,7 @@ def classes_count(ch: Creature) -> int:
 
 
 def only_sorcerer(ch: Creature) -> bool:
-    """`OnlyClass(ch, CLASS_SORCERER)`."""
+    """L'unica classe di `ch` ha il libro degli incantesimi."""
     return sorcerer_level(ch) > 0 and classes_count(ch) == 1
 
 
@@ -86,9 +86,9 @@ def contemporary_ok(ch: Creature) -> bool:
     return not (learning(ch) and len(learning(ch)) >= limit)
 
 
-def duration(skill: LoaderSkill) -> int:
+def duration(ch: Creature, skill: LoaderSkill) -> int:
     """Tick di studio: 0 fino al livello 40 del mago, 1 fino al 45, 2 oltre."""
-    level = skill.levels.get("mage", 51)
+    level = min(levels_with(skill.levels, defined_classes(ch), "spell_circle").values(), default=51)
     return 0 if level <= 40 else 1 if level <= 45 else 2
 
 

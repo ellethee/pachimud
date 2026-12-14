@@ -8,6 +8,7 @@ from logging import getLogger
 from typing import Any, cast
 
 from pachimud.character.character import Character
+from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.control import take_control
 from pachimud.character.creature import Creature
 from pachimud.character.leveling import advance_level, exp_for, set_title
@@ -28,13 +29,14 @@ P = f"commands.{GROUP}"
 
 GOD = 56
 """Livello di `snoop`."""
-CLASS_LETTERS = {
-    "m": "mage", "t": "thief", "w": "warrior", "f": "warrior", "c": "cleric", "d": "druid",
-    "k": "monk", "b": "barbarian", "s": "sorcerer", "p": "paladin", "r": "ranger", "i": "psi",
-}
-"""Le lettere di `advance` per le classi."""
 MAX_SHOW_LINES = 200
 """Righe di `show` oltre le quali l'elenco si tronca (senza impaginazione)."""
+
+
+def _class_letters(ch: Creature) -> dict[str, str]:
+    """`{lettera: id classe}` di `advance`, dal campo `letters` delle classi."""
+    classes = sorted(defined_classes(ch).items(), key=lambda c: (c[1].index is None, c[1].index or 0), reverse=True)
+    return {letter: cid for cid, cls in classes for letter in cls.letters.lower()}
 
 
 def _srv(ch: Creature) -> Any:
@@ -59,13 +61,14 @@ def advance(character: Creature, *words: str) -> None:
         ch.message(ch.t(f"{P}.advance.who"))
         return
     victim = _here(ch, words[0])
+    letters = _class_letters(ch)
     if victim is None:
         ch.message(ch.t(f"{P}.advance.nobody"))
     elif not isinstance(victim, Character):
         ch.message(ch.t(f"{P}.advance.npc"))
-    elif len(words) < 2 or words[1][:1].lower() not in CLASS_LETTERS:
+    elif len(words) < 2 or words[1][:1].lower() not in letters:
         ch.message(ch.t(f"{P}.advance.class"))
-    elif (cid := CLASS_LETTERS[words[1][:1].lower()]) not in victim.levels:
+    elif (cid := letters[words[1][:1].lower()]) not in victim.levels:
         ch.message(ch.t(f"{P}.advance.not_class"))
     elif len(words) < 3 or not is_uint(words[2]):
         ch.message(ch.t(f"{P}.advance.level"))

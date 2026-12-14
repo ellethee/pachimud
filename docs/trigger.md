@@ -193,7 +193,7 @@ mappa `argomento: confronto` (`mobexists(1000) > 0` e' `mobexists: {1000: "> 0"}
 | `stat` | mappa `str\|int\|wis\|con\|dex\|cha: confronto` (`{str: "> 15"}`) |
 | `hasmonoclass` | ha la classe: id (`thief`) o numero 0-11 (mago, chierico, guerriero, ladro, druido, monaco, barbaro, stregone, paladino, ranger, psionico; il necromante non c'e') |
 | `ischarmed`, `ismounted`, `isflying`, `isfollow` | `CHARM`, in sella, `FLYING`, segue qualcuno che e' nella sua stanza (`true`/`false`) |
-| `isresistant`, `isimmune`, `issusceptible` | tipo di danno: `FUOCO`, `FREDDO`, `ELETTRICITA`, `ENERGIA`, `VELENO`, `ACIDO`, `RISUCCHIO`, `ARMI_SMUSSATE`, `ARMI_DA_TAGLIO`, `ARMI_A_PUNTA`, `INCANTARE` o un nome di `ResistanceFlags`; `isimmune` anche `NON_MAGICO`, `+1`..`+4` (immunita' alle armi); razza, prototipo, oggetti e magie |
+| `isresistant`, `isimmune`, `issusceptible` | tipo di danno: `FUOCO`, `FREDDO`, `ELETTRICITA`, `ENERGIA`, `VELENO`, `ACIDO`, `RISUCCHIO`, `ARMI_SMUSSATE`, `ARMI_DA_TAGLIO`, `ARMI_A_PUNTA`, `INCANTARE` o un nome di `ResistanceFlags`; `isimmune` anche `NON_MAGICO`, `+1`..`+4` (immunita' alle armi) e `BLOCCO` (haste e slow non hanno effetto); razza, prototipo, oggetti e magie |
 | `isholding`, `iswearing` | vnum di un oggetto impugnato / afferrato / luce, o indossato in qualunque posizione |
 | `ovnuminv`, `ovnumwear`, `ovnumcarry` | mappa `vnum: confronto` sugli oggetti in inventario / indossati / entrambi di chi e' guardato |
 | `hashit`, `washit`, `ifsaves` | `hashit`: un tiro per colpire contro l'avversario (`$T`, o chi combatte) riesce; `washit`: nel `fightwashit` di un oggetto, per chi lo porta; `ifsaves`: tiro salvezza contro gli incantesimi (un tiro a ogni verifica) |
@@ -291,6 +291,6 @@ descrivono i campi per l'editor.
 
 ## Limiti attuali
 
-`act` non ha `$n` (il testo e' quello tradotto nella lingua del mob); le variabili di stato non sono persistenti.
+In `act` il testo e' quello tradotto nella lingua del mob; `$n` e' chi ha fatto l'azione, quando il messaggio ne ha uno. Le variabili di stato non sono persistenti.
 `fightrnd_prog` e `fight_prog` sono un solo `fight` (a ogni round). `exit` di un mob/oggetto/stanza scatta quando
-qualcuno si muove, non quando viene trasferito (`mptransfer`, teletrasporto silenzioso).
+qualcuno lascia la stanza, anche trasferito con `mptransfer`; non con `mpgoto` e `mpat`, che sono silenziosi.

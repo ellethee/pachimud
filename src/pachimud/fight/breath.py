@@ -56,6 +56,11 @@ def breath_weapon(name: str) -> Callable[[BreathFunc], BreathFunc]:
     return register
 
 
+def unregister_breath_weapon(name: str) -> bool:
+    """Toglie il soffio `name` (`True` se c'era)."""
+    return _BREATHS.unregister(name)
+
+
 def _skill(ch: Creature, skill_id: str) -> LoaderSkill | None:
     manager = getattr(ch.srv, "skill_manager", None)
     return manager.skills.get(skill_id) if manager else None

@@ -97,6 +97,8 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
 magic_order: 2  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 2  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
 abilities: [prayer]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 3  # colonna in `allspells`
+letters: d  # lettere di `advance`
 faith:  # il druido resta neutrale; oltre +-600 diventa chierico
   keep: neutral
   steps: [150, 275, 425]

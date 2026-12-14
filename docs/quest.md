@@ -98,4 +98,4 @@ risponde mentre e' in corso e la completa quando gli obiettivi (visitare il Vico
 - Tag `[OBIETTIVO]` sul mob bersaglio nella stanza (tocca la descrizione delle stanze) e tag LEGGENDA nel `CHI` (tocca il comando `who`).
 - Premi "personali" delle missioni: gli oggetti comprati sono normali (il sistema degli oggetti personali non esiste).
 - Punti, tempi, penalita', premi in monete e bersagli delle missioni: li scrive chi costruisce in `mission_givers`.
-- Il registro delle quest si legge una volta per server: dopo aver cambiato un `quest*.yaml` serve riavviare (la ricarica a caldo delle zone non lo rilegge).
+- Il registro delle quest si legge una volta per server: dopo aver cambiato un `quest*.yaml` basta ricaricare una zona (`reloadzone`).

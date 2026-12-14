@@ -97,6 +97,7 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
 magic_order: 10  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 11  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
 abilities: [kick, disarm, feign, springleap, quivering, panic_flee, martial_arts, hide, first_aid, pick_lock]  # capacita' controllate dai comandi (docs/estendere.md)
+letters: k  # lettere di `advance`
 attacks: {per_level: 0.0625, unarmed: true}  # `ClassSpecificStuff`: livello/16 attacchi in piu', uno solo con un'arma
 to_hit_bonus: bare_hands  # tables/progression.yaml `to_hit_bonus.monk`, solo a mani nude
 hold_immune_level: 11  # `IMM_HOLD` dall'11: haste e slow non hanno effetto

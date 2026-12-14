@@ -44,7 +44,7 @@ Un ticker (`Ticker.gmcp`, ogni secondo, `server/tick.py`) confronta lo stato di 
 | `Char.Death` | `tipo` | sempre 1 (corpo) |
 | `Wild.Info` | `stanza_in_wild` (0/1), `settore`, `numero` | in wilderness: `settore` e' il quadrato di 10 x 10 celle del blocco (1-25, per righe) e `numero` la cella al suo interno (1-100, per righe), come si deduce dal client; fuori dalla wild tutti 0 (`docs/wild.md`) |
 | `Invasion.Info` | `zona_invasa, minuti_inizio, prox_invasione, imminente, ora_inizio_tra, ora_inizio_e` | invasione in corso o in preavviso (`docs/invasioni.md`); si rimanda anche su `Invasion.Info.Get`; fuori da un'invasione `nessuna`, 0, `nessuna`, 0, 0, `""`; significato dei campi dedotto dai nomi |
-| `Char.Sri` | array `{nome, tipo}` | resistenze e immunita' di razza ed effetti (`resistenza` / `immunita'`); mancano SONNO, BLOCCO, GAS, ELEMENTI, SILENZIO, VORPAL |
+| `Char.Sri` | array `{nome, tipo}` | resistenze e immunita' di razza ed effetti (`resistenza` / `immunita'`); `BLOCCO` = haste e slow non hanno effetto (monaco dall'11); mancano SONNO, GAS, ELEMENTI, SILENZIO, VORPAL, che nel gioco non li concede niente |
 
 Le soglie delle fasce di `armatura` e di `b_colpire`/`b_danno` sono approssimate.
 

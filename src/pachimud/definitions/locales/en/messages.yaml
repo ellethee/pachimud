@@ -25,6 +25,7 @@ room:
   blind: "You can't see a damn thing, you're blind!"
   dark: "It is pitch black here..."
   no_exits: "There are no obvious exits."
+  exits: "Exits:"
   exit_closed: "(closed)"
   is_here:
     dead: "{player} is here dead."

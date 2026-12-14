@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from random import choice, randint
 from typing import TYPE_CHECKING
 
-from pachimud.character.classes.abilities import ability_level, classes_of, has_ability
+from pachimud.character.classes.abilities import ability_level, classes_of, defined_classes, has_ability, levels_with
 from pachimud.character.ability_tables import AbilityTables
 from pachimud.character.enums import Position
 from pachimud.character.progression import progression_of
@@ -294,7 +294,7 @@ def _blocked_by_protection(ch: Creature, victim: Creature, skill: LoaderSkill | 
     minore le magie di mago di livello fino a 5, quello maggiore da 6 a 10. Avvisa tutti e ritorna se il colpo e' fermato."""
     if skill is None or skill.kind != "spell" or ch is victim:
         return False
-    mage = skill.levels.get("mage", 51)
+    mage = min(levels_with(skill.levels, defined_classes(ch), "spell_circle").values(), default=51)
     key = ("shield" if victim.is_affected("SHIELD") and skill.skill_id == "magic_missile" else
            "anti_magic" if victim.is_affected("ANTI_MAGIC_SHELL") else
            "minor" if victim.is_affected("GLOBE_MINOR_INV") and mage < 6 else

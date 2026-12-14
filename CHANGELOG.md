@@ -33,6 +33,30 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- API delle estensioni: `breath_weapon`, `shop_handler`, `command_interceptor` e i rispettivi `unregister_*`.
+- Classi: campi `spell_column` (colonne di `allspells`) e `letters` (lettere di `advance`); capacità `spellbook`,
+  `spell_circle` e `golem_body` al posto degli id di classe scritti nel codice.
+- Trigger `act`: `$n` è chi ha fatto l'azione, quando si sa.
+- `BLOCCO` (haste e slow senza effetto) in GMCP `Char.Sri` e nella condizione `isimmune` dei trigger.
+
+### Corretto
+
+- `reloadzone` rilegge anche quest, trasporti e invasioni (prima serviva riavviare).
+- L'elenco delle uscite di una stanza è tradotto: in italiano dice `Uscite:` (era `Exits:` per tutti).
+- livectl `info`: `players.connecting` conta chi è al login (era sempre 0).
+
+### Cambiato
+
+- Tolta l'abilità `safe_fall`, che non faceva nulla.
+- In `allspells` la colonna dello stregone si intitola `So` (era `Sc`).
+
+### Note di migrazione
+
+- Una classe nuova, non derivata con `extends` da quelle di serie, che deve avere colonna in `allspells`, lettera di `advance`,
+  libro degli incantesimi o cerchio delle magie li dichiara con i campi e le capacità qui sopra.
+
 ## [0.1.4] - 2026-12-14
 
 La storia del repository riparte da questa versione: le precedenti (e i loro tag) sono state ritirate.

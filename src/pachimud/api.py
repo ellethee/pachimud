@@ -11,7 +11,7 @@ Questi nomi restano stabili anche se il codice del motore si riorganizza; tutto 
         damage(caster, target, level, skill)
 
 Registrazione: `spell_handler`, `object_handler`, `mob_special`, `object_special`, `room_special`, `command`,
-`trigger_condition`, `trigger_action`, `mob_field` (campo YAML in piu' dei mob, in `Mob.ext`), `on_event` (`startup`, `second`, `hour`, `week`... e di gioco: `kill(killer, victim)`, `death(victim, killer)`, `login(character)`); `zone_file` (file YAML di zona in piu', es. `invasion*.yaml`), `gmcp_package` (pacchetto GMCP in piu'), `object_field` (campo YAML in piu' degli oggetti, in `proto.ext`), `model_module` (modulo con i modelli/tabelle proprie dell'estensione) + `character_deleter` (pulizia alla cancellazione di un personaggio), `character_state` + `CharacterExt` (stato persistente per personaggio in una tabella `ext_<nome>`, usato come `ch.ext[nome]`), `take_refusal` (un'estensione rifiuta `take`), `area_info` (un'estensione risponde a `area info` per certe stanze), `zone_loader` (legge i file di zona dell'estensione), `room_view` (righe in piu' nella descrizione di una stanza), `aggression_spare` (un mob aggressivo risparmia un bersaglio), `pvp_allowed`/`death_rule`/`quit_blocker`/`prompt_token`/`vitals_field` (regole su PKILL, morte, uscita, lettere del prompt e campi GMCP, `hooks.py`); helper `find_item`/`find_character` (oggetto nell'inventario o a terra, personaggio per nome: i comandi degli Immortali), `group_mates`, costante `IMPLEMENTOR`; helper `responsible` (chi risponde di un'uccisione) e `vanish` (un mob esce dal gioco senza cadavere). Togliere una registrazione: `unregister_*`; nei test `isolated_registries()`."""
+`trigger_condition`, `trigger_action`, `mob_field` (campo YAML in piu' dei mob, in `Mob.ext`), `on_event` (`startup`, `second`, `hour`, `week`... e di gioco: `kill(killer, victim)`, `death(victim, killer)`, `login(character)`); `zone_file` (file YAML di zona in piu', es. `invasion*.yaml`), `gmcp_package` (pacchetto GMCP in piu'), `object_field` (campo YAML in piu' degli oggetti, in `proto.ext`), `model_module` (modulo con i modelli/tabelle proprie dell'estensione) + `character_deleter` (pulizia alla cancellazione di un personaggio), `character_state` + `CharacterExt` (stato persistente per personaggio in una tabella `ext_<nome>`, usato come `ch.ext[nome]`), `take_refusal` (un'estensione rifiuta `take`), `area_info` (un'estensione risponde a `area info` per certe stanze), `zone_loader` (legge i file di zona dell'estensione), `room_view` (righe in piu' nella descrizione di una stanza), `aggression_spare` (un mob aggressivo risparmia un bersaglio), `pvp_allowed`/`death_rule`/`quit_blocker`/`prompt_token`/`vitals_field` (regole su PKILL, morte, uscita, lettere del prompt e campi GMCP, `hooks.py`); helper `find_item`/`find_character` (oggetto nell'inventario o a terra, personaggio per nome: i comandi degli Immortali), `group_mates`, costante `IMPLEMENTOR`; helper `responsible` (chi risponde di un'uccisione) e `vanish` (un mob esce dal gioco senza cadavere). soffi, handler dei negozi e intercettatori (`breath_weapon`, `shop_handler`, `command_interceptor`). Togliere una registrazione: `unregister_*`; nei test `isolated_registries()`."""
 
 from __future__ import annotations
 
@@ -21,7 +21,10 @@ from typing import TYPE_CHECKING
 from pachimud.character.saving import saves_spell
 from pachimud.command.equipment import _find as find_item
 from pachimud.command.wiz import IMPLEMENTOR, _find_char as find_character
-from pachimud.command.registry import async_command, command, requires_level, unregister_command
+from pachimud.command.registry import (async_command, command, command_interceptor, requires_level, unregister_command,
+                                        unregister_command_interceptor)
+from pachimud.fight.breath import breath_weapon, unregister_breath_weapon
+from pachimud.shop.handlers import shop_handler, unregister_shop_handler
 from pachimud.common.helpers.dice import roll
 from pachimud.common.helpers.target import get_character_target
 from pachimud.character.ext_state import ext_of
@@ -64,7 +67,8 @@ _WARNED: set[tuple[str, str]] = set()
 __all__ = [
     "IMPLEMENTOR", "CharacterExt", "character_state", "model_module", "character_deleter", "ext_of", "aggression_spare", "area_info", "apply_affect", "async_command", "gmcp_package", "object_field", "room_view", "take_refusal", "unregister_object_field", "zone_file", "zone_loader", "command", "death_rule", "damage", "echo_room", "find_character", "find_item", "get_character_target", "group_mates", "heal", "isolated_registries", "mob_field", "mob_special", "on_event", "prompt_token", "pvp_allowed", "quit_blocker", "unregister_mob_field", "object_handler",
     "object_special", "responsible", "requires_level", "revert_affect", "roll", "room_special", "saves_spell", "spell_handler", "tell", "trigger_action",
-    "trigger_condition", "unregister_command", "unregister_object_handler", "unregister_special", "unregister_spell_handler",
+    "trigger_condition", "unregister_command", "breath_weapon", "command_interceptor", "shop_handler", "unregister_breath_weapon",
+    "unregister_command_interceptor", "unregister_shop_handler", "unregister_object_handler", "unregister_special", "unregister_spell_handler",
     "unregister_trigger_action", "unregister_trigger_condition", "vanish", "vitals_field",
 ]
 

@@ -97,6 +97,8 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
 magic_order: 3  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 3  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
 abilities: [scrolls, prayer]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 1  # colonna in `allspells`
+letters: c  # lettere di `advance`
 poses: cleric  # la colonna di tables/poses.yaml
 psi_strength_die: 6  # `mind_psi_strength`: 1d6 di Forza
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`

@@ -98,6 +98,8 @@ start_alignment: 1000  # allineamento iniziale
 magic_order: 6  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 7  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
 abilities: [bash, kick, rescue, disarm, carve, panic_flee, memorize, hide, tan, ambidextrous, first_aid]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 6  # colonna in `allspells`
+letters: r  # lettere di `advance`
 attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30
 faith:  # le soglie 0 e -350 sul valore assoluto non scattano mai; sotto -350 diventa guerriero
   keep: extreme

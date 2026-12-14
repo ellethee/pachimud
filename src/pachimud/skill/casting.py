@@ -12,7 +12,7 @@ from pachimud.character.soundproof import apply_soundproof
 from pachimud.common.helpers.target import get_character_target
 from pachimud.fight.combat import attackers, can_fight, check_peaceful, learn_from_mistake, set_fighting, set_wait
 from pachimud.skill.effects import run_effects, run_object_effects
-from pachimud.character.classes.abilities import best_magic_class, classes_of, only_ability
+from pachimud.character.classes.abilities import best_magic_class, classes_of, levels_with, only_ability
 from pachimud.skill.handlers import CAST_REST, CAST_WORD, run_object_handler
 from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.skill.syllables import garble
@@ -128,12 +128,13 @@ def say_spell(ch: Creature, skill: LoaderSkill) -> None:
 
 
 def must_recall(ch: Creature, skill: LoaderSkill) -> bool:
-    """Gli incantesimi dello stregone si lanciano solo con `recall`. Qui: chi ha `sorcerer` e
+    """Gli incantesimi del libro (classi con `spellbook`) si lanciano solo con `recall`. Qui: chi ha una di quelle classi e
     la magia e' sua; se un'altra classe del personaggio la lancia comunque (mago, chierico...) vale come `cast`.
     shortcut: si decide al lancio dalle classi, non alla pratica con un flag per magia; da rivedere con i flag per classe."""
-    if not ch.levels.get("sorcerer") or "sorcerer" not in skill.levels:
+    book = [c for c in levels_with(skill.levels, classes_of(ch), "spellbook") if ch.levels.get(c, 0) > 0]
+    if not book:
         return False
-    return not any(ch.levels.get(c, 0) >= v for c, v in skill.levels.items() if c != "sorcerer")
+    return not any(ch.levels.get(c, 0) >= v for c, v in skill.levels.items() if c not in book)
 
 
 def _may_cast(ch: Creature, skill: LoaderSkill, mode: str, immortal: bool) -> bool:

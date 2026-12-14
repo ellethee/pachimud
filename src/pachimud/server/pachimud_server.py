@@ -107,6 +107,8 @@ class PachimudServer:
         """Registro delle quest: letto dalle zone al primo uso (`quest.registry.get_book`)."""
         self.transport_lines: dict[str, Line] | None = None
         """Linee di trasporto: lette dalle zone al primo uso (`transport.service.get_lines`)."""
+        self.connecting = 0
+        """Connessioni ancora al login (livectl `info`)."""
         self.linkdead: dict[str, tuple["Character", float]] = {}
         """Personaggi senza connessione ancora nel mondo, per nome: (personaggio, istante della caduta)."""
         self.creating_names: set[str] = set()
@@ -340,6 +342,7 @@ class PachimudServer:
             self.security.disconnect(ip)
 
     async def _session(self, reader: ReaderType, writer: WriterType) -> None:
+        self.connecting += 1
         try:
             player = await Player.do_login(self, reader, writer)
         except ConnectionError:  # reset o pipe rotta: il client se n'e' andato
@@ -356,6 +359,8 @@ class PachimudServer:
             writer.write(self.i18n.t("errors.login_failed").replace("\n", "\r\n") + "\r\n")
             writer.close()
             return
+        finally:
+            self.connecting -= 1
         if player is None or player.character is None:
             return
         self.pcs[writer] = player

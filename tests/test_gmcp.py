@@ -3,6 +3,8 @@
 import asyncio
 from types import SimpleNamespace
 
+import pytest
+
 from pachimud.character.character import Character
 from pachimud.server.gmcp import gmcp_router
 
@@ -130,6 +132,15 @@ def test_italian_bands_and_formats() -> None:
     assert c.hour_word(14) == "pomeriggio" and c.hour_word(2) == "notte"
     ch.hit_points_current, ch.hit_points_max = 50, 100
     assert c.condition_text(ch) == "tagliato"
+
+
+def test_il_blocco_compare_fra_le_immunita(monkeypatch: pytest.MonkeyPatch) -> None:
+    from pachimud.server.gmcp import italian as c
+
+    _, ch, _ = _player()
+    assert not any(e["nome"] == "BLOCCO" for e in c.char_sri(ch))
+    monkeypatch.setattr(c, "holds_immune", lambda who: True)
+    assert {"nome": "BLOCCO", "tipo": "immunita'"} in c.char_sri(ch)
 
 
 def test_italian_state_packets_are_merged_and_sent_once() -> None:

@@ -26,6 +26,7 @@ room:
   blind: "Non riesci a vedere un tubo, sei cieco!"
   dark: "È molto buio qui..."
   no_exits: "Non ci sono uscite visibili."
+  exits: "Uscite:"
   exit_closed: "(chiusa)"
   is_here:
     dead: "{player} è qui mort{player_sexend}."

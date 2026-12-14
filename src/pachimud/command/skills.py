@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from pachimud.character.character import Character
+from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.creature import Creature
 from pachimud.character.leveling import guildmaster_in_room, lore_skills_in_room
 from pachimud.character.saving import is_immortal
@@ -110,8 +111,6 @@ def cast_cmd(character: Creature, *words: str) -> None:
     cast(character, words)
 
 
-_SPELL_COLUMNS = ("cleric", "mage", "druid", "sorcerer", "paladin", "ranger", "psi")
-"""Le classi dell'elenco delle magie (Cl, Mu, Dr, Sc, Pa, Ra, Ps)."""
 NOT_AVAILABLE = 51
 """`LOW_IMMORTAL`: il livello scritto per una classe che la magia non ha."""
 
@@ -122,10 +121,11 @@ def spells_cmd(character: Creature, *_: str) -> None:
     if character.is_mob:
         return
     manager = character.srv.skill_manager  # type: ignore[union-attr, attr-defined]
-    lines = ["[#  ] %-30s  MANA, Cl, Mu, Dr, Sc, Pa, Ra, Ps" % "SPELL/SKILL"]
+    columns = sorted(((cls.spell_column, cid, cls.abbreviation) for cid, cls in defined_classes(character).items() if cls.spell_column is not None))
+    lines = ["[#  ] %-30s  MANA, %s" % ("SPELL/SKILL", ", ".join(name for _, _, name in columns))]
     spells = sorted((s for s in manager.skills.values() if s.kind == "spell"), key=lambda s: s.name)
     for number, spell in enumerate(spells, 1):
-        levels = " ".join("%3d" % spell.levels.get(c, NOT_AVAILABLE) for c in _SPELL_COLUMNS)
+        levels = " ".join("%3d" % spell.levels.get(cid, NOT_AVAILABLE) for _, cid, _ in columns)
         lines.append("[%3d] %-30s  <%3d> %s" % (number, spell.title(getattr(character.player, "language", None)), spell.mana, levels))
     character.message("\n".join(lines))
 

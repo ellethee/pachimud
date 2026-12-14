@@ -142,6 +142,9 @@ si eredita; `+abilities: [memorize]` ne aggiunge, `-abilities: [bellow]` ne togl
 | `first_aid` | `first aid` cura col livello nella classe (barbaro, monaco, paladino, ranger) |
 | `ambidextrous` | con due armi chi fallisce `dual_wield` puo' non farle cadere (ranger) |
 | `shuns_magic` | rifiuta gli oggetti con alone, brusio, magici, benedetti o maledetti (`tables` `anti_barbarian`, testi `barbarian`) |
+| `spellbook` | il libro degli incantesimi: quelli della classe si studiano con `memorize` e si lanciano solo con `recall` (stregone) |
+| `spell_circle` | il livello a cui la classe impara una magia ne dice il cerchio (globi protettivi, tempo di studio: mago) |
+| `golem_body` | la classe che prende il golem evocato (guerriero) |
 | `scrolls` | `recite` senza conoscere `read magic` (mago, chierico, stregone) |
 | `prayer` | `pray` con +10 (chierico, druido) |
 | `arcane` | chi ha **solo** classi `arcane` (mago, stregone) a volte la scampa quando `charm` fallisce |
@@ -172,6 +175,7 @@ Altri campi di una classe che il codice legge al posto degli id:
 - `cast_order`: posizione in `BestMagicClass`; fra le classi di un personaggio decide il livello di lancio quella col numero piu' basso
   (di serie: mago 0, stregone 1, druido 2, chierico 3, paladino 4, psi 5, negromante 6, ranger 7, ladro 8, guerriero 9, barbaro 10, monaco 11).
   Senza `cast_order` vale `magic_order` (che ordina i tiri salvezza); senza nessuno dei due la classe non conta per il livello di lancio.
+- `spell_column`: posizione fra le colonne di `allspells` (senza: nessuna colonna); `letters`: le lettere con cui `advance` indica la classe.
 - `memorize_refusal`: per una classe senza `memorize`, il messaggio con cui `memorize` la rimanda al suo mestiere
   (`fight|steal|meditate|not_your_way`, default `not_your_way`).
 - flag degli oggetti `ANTI_<ID CLASSE>` (es. `ANTI_BARDO`): vale per **ogni** classe definita, nessuna registrazione; `ONLY_CLASS` li legge allo stesso modo
@@ -533,12 +537,6 @@ Il riferimento completo e' `docs/trigger.md`.
 Annotati scrivendo il pacchetto di esempio e non ancora risolti (classi, `class_choices`, `class_max_level`, API pubblica, contenuti delle estensioni,
 registri e condizioni dei trigger non sono piu' un limite: vedi le sezioni dedicate):
 
-1. **Pochi id di classe restano nel codice** (le regole di classe sono capacita' e campi della classe, sopra): il cerchio di una magia e' il
-   suo livello da mago (`levels["mage"]` in `memorize.py` e nei globi di `combat.py`), il sistema `memorize`/`recall` dello stregone
-   (`sorcerer` in `skill/memorize.py`, `command/memorize.py`, `casting.must_recall`), le colonne di `allspells` (`_SPELL_COLUMNS`), le lettere di `advance` (`wiz_god.py`) e la classe del golem evocato (`conjuring.py`). Una classe nuova li ottiene solo con una
-   spec_proc o un comando proprio.
-2. **Ricarica a caldo del codice**: `content.reload` con `kind: extensions` reimporta i moduli delle estensioni e riregistra (tutto o niente). Non
+1. **Ricarica a caldo del codice**: `content.reload` con `kind: extensions` reimporta i moduli delle estensioni e riregistra (tutto o niente). Non
    ricarica i moduli di PachiMud, le librerie che l'estensione importa, ne' le istanze vive di classi definite dall'estensione; una registrazione
    tolta dal sorgente sparisce, ma i dati gia' calcolati (per esempio una skill che puntava a un handler tolto) vanno ricaricati con `kind: skills`.
-3. **Registri senza `unregister_*` pubblico**: soffi dei mob (`fight/breath.py`), handler dei negozi e intercettatori stanno nel registro comune
-   (si tolgono con l'estensione e a fine `isolated_registries`) ma `pachimud.api` non ha ancora un `unregister_*` per toglierli a mano.

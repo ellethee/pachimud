@@ -124,14 +124,16 @@ def test_find_food_e_water(fake_world: Any, monkeypatch: Any) -> None:
     assert said[-1] == "skill:find_food.errors.untrained"
 
 
-def test_allspells_elenca_le_magie_con_mana_e_livelli(fake_world: Any) -> None:
+def test_allspells_elenca_le_magie_con_mana_e_livelli(fake_world: Any, stock_classes: dict) -> None:
     world, room, _ = fake_world
+    world.class_manager = NS(classes=stock_classes)
     fireball = LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / "fireball.yaml", dict))
     world.skill_manager = NS(skills={"fireball": fireball, "kick": LoaderSkill(skill_id="kick", name="kick", kind="skill")})
     ch, said = pg(world, room)
     spells_cmd(ch)
     lines = said[0].split("\n")
-    assert lines[0].startswith("[#  ] SPELL/SKILL") and len(lines) == 2 and "fireball" in lines[1] and "<" in lines[1]
+    assert lines[0] == "[#  ] %-30s  MANA, Cl, Mu, Dr, So, Pa, Ra, Ps" % "SPELL/SKILL"  # colonne: `spell_column` delle classi
+    assert len(lines) == 2 and "fireball" in lines[1] and "<" in lines[1]
 
 
 def test_look_usa_la_desinenza_del_bersaglio() -> None:
@@ -144,3 +146,11 @@ def test_look_usa_la_desinenza_del_bersaglio() -> None:
     viewer = SimpleNamespace(t=lambda key, **kw: seen.append(kw) or key)
     _height_description(viewer, SimpleNamespace(height=180, gender="female"))  # type: ignore[arg-type]
     assert seen == [{"target_gender": "female"}]
+
+
+def test_lettere_di_advance_dalle_classi(stock_classes: dict) -> None:
+    from pachimud.command.wiz_god import _class_letters
+
+    letters = _class_letters(NS(srv=NS(class_manager=NS(classes=stock_classes))))  # type: ignore[arg-type]
+    assert letters == {"m": "mage", "t": "thief", "w": "warrior", "f": "warrior", "c": "cleric", "d": "druid",
+                       "k": "monk", "b": "barbarian", "s": "sorcerer", "p": "paladin", "r": "ranger", "i": "psi"}

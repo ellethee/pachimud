@@ -51,7 +51,6 @@ dead, picco, comandi ed errori, login, salvataggi, p95 di `pulse` e `lag`, uptim
 `players`: `playing`, `linkdead` (i personaggi link dead nel mondo), `connecting`. `world`: `zones`, `mob_protos`, `obj_protos`. Piu' `mud`, `started_at`, `now`, `uptime_s`, `pulse`, `ticks`.
 
 ## Limiti noti
-- Il canale non conosce i giocatori in login (`connecting` e' sempre 0).
 - Il limite di richieste e' per connessione (20/s), non globale.
 
 

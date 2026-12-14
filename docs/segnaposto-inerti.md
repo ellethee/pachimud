@@ -128,7 +128,7 @@ Il nome e' in `spec_<CamelCase>`; l'elenco e' per tipo.
 ## Incantesimi e abilita'
 
 - Nessun `kind: spell` e' privo di effetto (191 magie di nucleo ed estensioni: tutte hanno `effects`, `handler`, `object_handler` o `affects`). Nessuna rimossa.
-- `safe_fall` (`kind: skill`, monaco 1) resta: e' una voce senza effetto **dichiarato nel suo YAML** (non c'e' il danno da caduta); toglierla cambierebbe l'elenco di `practice` del monaco. Se Luca la vuole fuori basta cancellare il file.
+- `safe_fall` (monaco 1) e' stata tolta: non c'e' il danno da caduta, quindi non faceva nulla.
 - Le altre skill senza riferimento letterale (`consider_*`, `lang_*`, `*_breath`) sono lette per nome composto (`f"consider_{kind}"`, `f"lang_{lingua}"`, `f"{kind}_breath"`): attive.
 
 ## Cosa non e' stato toccato e perche'

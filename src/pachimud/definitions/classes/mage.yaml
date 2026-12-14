@@ -96,7 +96,9 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
   level_divisor: 1
 magic_order: 0  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 0  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
-abilities: [scrolls, arcane]  # capacita' controllate dai comandi (docs/estendere.md)
+abilities: [scrolls, arcane, spell_circle]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 2  # colonna in `allspells`
+letters: m  # lettere di `advance`
 poses: mage  # la colonna di tables/poses.yaml
 variant: sorcerer  # alla creazione si puo' scegliere lo stregone
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`

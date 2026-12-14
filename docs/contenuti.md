@@ -335,8 +335,8 @@ cartella della lingua e' un codice breve (`it`, `en`...). Segnaposto `{nome}` co
 `locale-placeholder`); `race.<id>.name|description` e `class.<id>.name|description` sono i nomi mostrati ai giocatori. I testi lunghi stanno in
 `texts/<nome>.<lingua>.txt`.
 
-**Zona** — `max_level` e' il livello massimo di accesso degli avventurieri (default 50): per ora
-e' un segnaposto, il gioco non lo applica all'ingresso. `min_level` non esiste piu'.
+**Zona** — `max_level` e' il livello massimo di accesso degli avventurieri (default 50): chi ha un livello
+maggiore non vi entra a piedi da un'altra zona (immortali esclusi). `min_level` non esiste piu'.
 
 ### Skill: `item_types` e nome italiano
 

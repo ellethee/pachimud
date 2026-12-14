@@ -275,7 +275,7 @@ class Room:
                     + (f" {critter.t('room.exit_closed')}" if closed else ""),
                 ],
             )
-        output += "\n".join(["Exits:", tabulate(exits, tablefmt="plain")]) + "\r\n"
+        output += "\n".join([critter.t("room.exits"), tabulate(exits, tablefmt="plain")]) + "\r\n"
         return output
 
     def echo(
@@ -303,7 +303,11 @@ class Room:
                     args = {**args, **{k: seen for k in ("player", "sender") if k in args}}
                 return obj.t(key, **args)
 
-            obj.message(composed.text(obj, key, seen, build))
+            text = composed.text(obj, key, seen, build)
+            if actor is not None and getattr(obj, "is_mob", False):
+                obj.tell_about(actor, text)
+            else:
+                obj.message(text)
 
     def sweep(self) -> None:
         """Rimuove tutti i personaggi che non hanno più una stanza valida."""

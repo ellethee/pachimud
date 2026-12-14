@@ -18,6 +18,7 @@ from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.saving import max_level
 from pachimud.hooks import GMCP_PACKAGES, VITALS_FIELDS
 from pachimud.fight.combat import armor_class, group_members, tables
+from pachimud.fight.immunity import holds_immune
 from pachimud.object.enums import ObjectWearPosition as P
 
 if TYPE_CHECKING:
@@ -74,7 +75,7 @@ RESISTANCES = {
     ResistanceFlags.BASH: "ARMI SMUSSATE", ResistanceFlags.PIERCE: "ARMI A PUNTA", ResistanceFlags.SLASH: "ARMI DA TAGLIO",
     ResistanceFlags.ACID: "ACIDO", ResistanceFlags.POISON: "VELENO", ResistanceFlags.NEGATIVE: "RISUCCHIO", ResistanceFlags.CHARM: "INCANTARE",
 }
-"""`ResistanceFlags` -> nome di `Char.Sri`; SONNO, BLOCCO, GAS, ELEMENTI, SILENZIO e VORPAL non esistono in PachiMud."""
+"""`ResistanceFlags` -> nome di `Char.Sri`; `BLOCCO` viene da `holds_immune`; SONNO, GAS, ELEMENTI, SILENZIO e VORPAL nel gioco non li concede niente."""
 DEATH_BODY = 1
 """`Char.Death.tipo`: 1 corpo, 2 ossa, 3 resti, 4 tentacolo (PachiMud lascia sempre il cadavere)."""
 
@@ -191,7 +192,8 @@ def char_sri(character: Character) -> list[dict[str, str]]:
     resist = (race.resistance if race else none) | mods_mask(character, "immune")
     immune = (race.immunity if race else none) | mods_mask(character, "m_immune")
     out = [{"nome": name, "tipo": "resistenza"} for flag, name in RESISTANCES.items() if flag in resist]
-    return out + [{"nome": name, "tipo": "immunita'"} for flag, name in RESISTANCES.items() if flag in immune]
+    out += [{"nome": name, "tipo": "immunita'"} for flag, name in RESISTANCES.items() if flag in immune]
+    return out + ([{"nome": "BLOCCO", "tipo": "immunita'"}] if holds_immune(character) else [])
 
 
 def eq_event(pos: P, item: Object, action: int) -> dict[str, Any]:

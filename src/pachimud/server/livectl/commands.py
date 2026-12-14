@@ -74,7 +74,7 @@ class Commands:
             "uptime_s": now - self.started_at,
             "pulse": self.get_pulse(),
             "ticks": self.get_pulse(),
-            "players": {"playing": len(self.players()), "linkdead": len(srv.linkdead), "connecting": 0},
+            "players": {"playing": len(self.players()), "linkdead": len(srv.linkdead), "connecting": srv.connecting},
             "world": {
                 "zones": len(self.zones),
                 "mob_protos": len(srv.mob_manager.mobs_protos),

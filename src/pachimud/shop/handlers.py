@@ -31,6 +31,11 @@ def shop_handler(name: str) -> Callable[[ShopHandler], ShopHandler]:
     return register
 
 
+def unregister_shop_handler(name: str) -> bool:
+    """Toglie l'handler `name` (`True` se c'era)."""
+    return _HANDLERS.unregister(name)
+
+
 def resolve_handler(ref: str) -> ShopHandler | None:
     """L'handler registrato come `ref`, o quello indicato da `pacchetto.modulo:funzione`; `None` (e un avviso) se non c'e'."""
     if ref in _HANDLERS:

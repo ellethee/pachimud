@@ -1,9 +1,0 @@
-# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
-# Si impara dal maestro ma non ha effetti in gioco (non c'e' un danno da caduta).
-skill_id: safe_fall
-kind: skill
-name: safe fall
-description: Safe fall.
-levels:
-  monk: 1
-messages: {}

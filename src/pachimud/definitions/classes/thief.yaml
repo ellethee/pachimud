@@ -98,6 +98,7 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
 magic_order: 7  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 8  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
 abilities: [backstab, thievery, hide, pick_lock]  # capacita' controllate dai comandi (docs/estendere.md)
+letters: t  # lettere di `advance`
 poses: thief  # la colonna di tables/poses.yaml
 hunt_multiplier: 2  # `hunt`: distanza x2
 psi_strength_die: 6  # `mind_psi_strength`: 1d6 di Forza

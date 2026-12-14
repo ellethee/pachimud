@@ -96,6 +96,8 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
   level_divisor: 1
 magic_order: 1  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 1  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
-abilities: [memorize, scrolls, arcane]  # capacita' controllate dai comandi (docs/estendere.md)
+abilities: [memorize, scrolls, arcane, spellbook]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 4  # colonna in `allspells`
+letters: s  # lettere di `advance`
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 12, low: 6, high: 1, minimum: 3}

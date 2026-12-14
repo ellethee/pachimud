@@ -5,7 +5,9 @@ from __future__ import annotations
 import logging
 import operator
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from random import choice, randint
 from typing import TYPE_CHECKING, Any
@@ -614,10 +616,23 @@ def command(room: Any, actor: Creature, name: str, args: list[str], aliases: tup
     return bool(consumed)
 
 
+_actor: ContextVar[Creature | None] = ContextVar("act_actor", default=None)
+
+
+@contextmanager
+def acting(actor: Creature | None) -> Iterator[None]:
+    """Per la durata del blocco i messaggi ai mob raccontano cio' che fa `actor`: e' il `$n` dei trigger `act`."""
+    token = _actor.set(actor)
+    try:
+        yield
+    finally:
+        _actor.reset(token)
+
+
 def act(mob: Creature, text: str) -> None:
     """Il mob ha ricevuto il messaggio `text` (una descrizione d'azione in stanza): trigger `act`."""
     if getattr(mob, "triggers", None) and _awake(mob):
-        fire(mob, "act", None, _VAR_COLOR.sub("", text))
+        fire(mob, "act", _actor.get(), _VAR_COLOR.sub("", text))
 
 
 _VAR_COLOR = re.compile(r"\{[^{}]*\}")

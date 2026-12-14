@@ -12,7 +12,7 @@ ABILITIES = (
     "backstab", "bash", "kick", "rescue", "disarm", "doorbash", "feign", "bellow", "berserk", "springleap", "quivering", "heroic",
     "blessing", "layhands", "warcry", "carve", "memorize", "panic_flee",
     "martial_arts", "hide", "thievery", "tan", "first_aid", "ambidextrous", "shuns_magic", "scrolls", "prayer", "arcane", "psionic",
-    "pick_lock",
+    "pick_lock", "spellbook", "spell_circle", "golem_body",
 )
 """Le capacita' che il motore controlla (`validate` segnala le altre: `ability-unknown`). Le ultime (F12.1) erano id di classe nel codice."""
 
@@ -26,6 +26,16 @@ OUTDOOR_SKILLS = ("sneak", "hide")
 def classes_of(ch: Creature) -> dict[str, Any]:
     """Le definizioni delle classi di `ch`, per id (vuoto per un mob senza classe)."""
     return getattr(ch, "class_defs", None) or {}
+
+
+def defined_classes(ch: Creature) -> dict[str, Any]:
+    """Tutte le classi caricate dal server di `ch`; senza server, le sue."""
+    return getattr(getattr(getattr(ch, "srv", None), "class_manager", None), "classes", None) or classes_of(ch)
+
+
+def levels_with(levels: dict[str, int], classes: dict[str, Any], ability: str) -> dict[str, int]:
+    """Di `levels` (`{id classe: livello}` di una skill) solo le voci delle `classes` con la capacita' `ability`."""
+    return {cid: lv for cid, lv in levels.items() if cid in classes and ability in classes[cid].abilities}
 
 
 def has_ability(ch: Creature, ability: str) -> bool:

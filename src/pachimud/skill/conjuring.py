@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.enums import Sex
 from pachimud.character.equipment import apply_item, flags, unapply_item
 from pachimud.character.saving import max_level
@@ -118,7 +119,7 @@ def golem(skill: LoaderSkill, caster: Creature, target: Creature, level: int) ->
     mob.affect_mods["golem"] = {"ac": -armor}
     mob.hit_points_max = mob.hit_points_current = roll(armor // 6, 10) + max_level(caster)
     mob.level = armor // 6
-    mob.class_id = "warrior"
+    mob.class_id = next((cid for cid, cls in defined_classes(caster).items() if "golem_body" in cls.abilities), "")
     mob.experience = 0
     if mob.level > 10:
         mob.attacks += 0.5

@@ -139,6 +139,10 @@ class LoaderClass(BaseModel):
     """CA in piu' sul bonus degli oggetti conciati con `tan` (ranger 1)."""
     poses: Optional[str] = None
     """La colonna di `tables/poses.yaml` con cui la classe fa `pose` (`mage`, `cleric`, `thief`, `warrior`); senza, nessuna posa."""
+    spell_column: Optional[int] = None
+    """Posizione della classe fra le colonne di `allspells` (`None`: nessuna colonna); l'intestazione e' `abbreviation`."""
+    letters: str = ""
+    """Le lettere con cui `advance` indica la classe (guerriero `wf`); a parita' vince la classe con `index` piu' basso."""
     psi_strength_die: int = 4
     """Le facce del dado di Forza di `psi strength` lanciato da questa classe (guerriero e barbaro 8; chierico, ladro, psionico 6)."""
     poverty_below: Optional[int] = None

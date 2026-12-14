@@ -531,6 +531,23 @@
       "default": null,
       "title": "Poses"
     },
+    "spell_column": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spell Column"
+    },
+    "letters": {
+      "default": "",
+      "title": "Letters",
+      "type": "string"
+    },
     "psi_strength_die": {
       "default": 4,
       "title": "Psi Strength Die",

@@ -42,7 +42,7 @@ DAMAGE_TYPES = {"FUOCO": "FIRE", "FREDDO": "COLD", "ELETTRICITA": "LIGHTNING", "
                 "RISUCCHIO": "NEGATIVE", "SMUSSATE": "BASH", "ARMI_SMUSSATE": "BASH", "TAGLIO": "SLASH", "ARMI_DA_TAGLIO": "SLASH", "PUNTA": "PIERCE",
                 "ARMI_A_PUNTA": "PIERCE", "INCANTARE": "CHARM"}
 """I tipi di danno di MUDProg (`isresistant`...) -> `ResistanceFlags`; si accettano anche i nomi di `ResistanceFlags` (`FIRE`).
-Mancano `ELEMENTI`, `BLOCCO`, `SILENZIO`, `SONNO`, `GAS`, `TOTALE` (nessun flag corrispondente); `NON_MAGICO` e `+1`..`+4` valgono per `isimmune`."""
+Mancano `ELEMENTI`, `SILENZIO`, `SONNO`, `GAS`, `TOTALE` (nel gioco non li concede niente); `NON_MAGICO`, `+1`..`+4` e `BLOCCO` valgono per `isimmune`."""
 WEAPON_IMMUNITY = ("NON_MAGICO", "+1", "+2", "+3", "+4")
 """Le immunita' alle armi: 0 solo armi magiche, 1-4 serve almeno quel bonus (`weapon_immunity` del mob)."""
 
@@ -159,11 +159,13 @@ def _flags(who: Any, kind: str) -> Any:
 
 def _damage_check(who: Any, kind: str, name: str) -> bool:
     """`isresistant`/`isimmune`/`issusceptible` con un tipo di danno (o, per `isimmune`, un'immunita' alle armi)."""
-    from pachimud.fight.immunity import weapon_immunity  # in funzione: rompe un ciclo di import
+    from pachimud.fight.immunity import holds_immune, weapon_immunity  # in funzione: rompe un ciclo di import
 
     key = name.strip().upper().replace(" ", "_")
     if key in WEAPON_IMMUNITY:
         return kind == "isimmune" and weapon_immunity(who) == (0 if key == "NON_MAGICO" else int(key))
+    if key == "BLOCCO":
+        return kind == "isimmune" and holds_immune(who)
     flag = damage_flag(name)
     return flag is not None and flag in _flags(who, kind)
 

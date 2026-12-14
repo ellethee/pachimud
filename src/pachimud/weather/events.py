@@ -10,10 +10,11 @@ import logging
 
 from pachimud.common.registry import Registry, in_module, key_of, module_of
 
-EVENTS = ("startup", "second", "hour", "week", "month", "spring", "summer", "fall", "winter", "kill", "death", "login", "enter")
+EVENTS = ("startup", "second", "hour", "week", "month", "spring", "summer", "fall", "winter", "kill", "death", "login", "enter", "zone_reload")
 """Eventi di tempo (`startup` all'avvio, `second` a ogni secondo, `hour`, calendario): `callback(server)`. Eventi di gioco: `kill(killer, victim)`
 dopo l'uccisione di un mob, `death(victim, killer)` prima della morte di una creatura, `login(character)` all'ingresso in gioco, `enter(character)` subito dopo
-(con `emit_async`: l'ascoltatore puo' essere una coroutine, es. per leggere il DB). `startup(server)` e' emesso con `emit_async`."""
+(con `emit_async`: l'ascoltatore puo' essere una coroutine, es. per leggere il DB). `startup(server)` e' emesso con `emit_async`;
+`zone_reload(server)` dopo la ricarica di una zona (chi tiene in memoria i suoi file li rilegge)."""
 
 
 class _Listeners(Registry[str, list[Callable[..., Any]]]):

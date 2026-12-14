@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any, Callable, ParamSpec, Protocol, TypeVar, c
 
 from .definitions import Meta, fold_meta, packaged_entries
 from .injection import inject
-from pachimud.common.registry import Registry
+from pachimud.common.registry import Registry, key_of
 from pachimud.trigger import engine
 from pachimud.character.enums import Position
 from pachimud.character.saving import max_level
@@ -77,6 +77,11 @@ INTERCEPTORS: Registry[str, Callable[["Creature", CommandWithInfos, list[str]], 
 def command_interceptor(fn: Callable[["Creature", CommandWithInfos, list[str]], bool]):  # noqa: ANN201
     """Decoratore: registra `fn(character, comando, argomenti) -> bool` fra gli intercettatori (stessa funzione, stesso posto)."""
     return INTERCEPTORS.add(fn)
+
+
+def unregister_command_interceptor(fn: Callable[..., bool]) -> bool:
+    """Toglie l'intercettatore `fn` (`True` se c'era)."""
+    return INTERCEPTORS.unregister(key_of(fn))
 
 
 def intercepted(character: "Creature", func: CommandWithInfos, args: list[str]) -> bool:

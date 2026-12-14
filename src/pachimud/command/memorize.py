@@ -7,7 +7,7 @@ from pachimud.character.enums import Position
 from pachimud.character.riding import is_humanoid
 from pachimud.character.saving import is_immortal
 from pachimud.command.registry import command
-from pachimud.character.classes.abilities import best_magic_class
+from pachimud.character.classes.abilities import best_magic_class, classes_of, defined_classes, levels_with
 from pachimud.skill.casting import find_spell
 from pachimud.skill.memorize import (
     contemporary_ok, duration, learning, max_per_spell, memorized, sorcerer_level, stop_learning, total_max, total_memorized,
@@ -33,7 +33,7 @@ def _spellbook(ch: Character, manager: "SkillManager", lines: list[str]) -> None
     """Il libro: gli incantesimi dello stregone che conosci, con la percentuale e quante volte sono memorizzati."""
 
     for skill in sorted(manager.skills.values(), key=lambda s: s.name):
-        level = skill.levels.get("sorcerer", 0)
+        level = min(levels_with(skill.levels, classes_of(ch), "spellbook").values(), default=0)
         if skill.kind != "spell" or not level or level > sorcerer_level(ch) or skill.skill_id not in ch.known_skill_ids:
             continue
         percent = ch.skill_percentages.get(skill.skill_id, 0)
@@ -73,16 +73,16 @@ def memorize_cmd(character: Creature, *words: str) -> None:
     skill, _ = find_spell(manager, tuple(text.strip("'").split()))  # il parser toglie gia' gli apici, come per `cast`
     if skill is None:
         ch.message(ch.t("commands.memorize.errors.not_found"))
-    elif not skill.levels.get("sorcerer"):
+    elif not (book := levels_with(skill.levels, defined_classes(ch), "spellbook")):
         ch.message(ch.t("commands.memorize.errors.not_memorizable"))
     elif not is_immortal(ch) and skill.skill_id not in ch.known_skill_ids:
         ch.message(ch.t("commands.memorize.errors.not_learned"))
-    elif not is_immortal(ch) and skill.levels["sorcerer"] > sorcerer_level(ch):
+    elif not is_immortal(ch) and min(book.values()) > sorcerer_level(ch):
         ch.message(ch.t("commands.memorize.errors.too_weak"))
     else:
         if not learning(ch):
             ch.room.echo("commands.memorize.room", exclude=[ch], player=ch.name)
-        learning(ch).append([skill.skill_id, duration(skill)])
+        learning(ch).append([skill.skill_id, duration(ch, skill)])
         ch.message(ch.t("commands.memorize.start"))
 
 

@@ -91,7 +91,9 @@ async def test_zone_reset_and_reload(live):
     for _ in range(2):  # un reset non accumula doppioni
         assert (await c.call("zone.reset", zone=400))["result"]["executed"]
     assert len((await c.call("instances.list", mobVnum=400000))["result"]["instances"]) == 2
+    srv.quest_book, srv.transport_lines = "vecchio", "vecchio"  # letti dai file di zona: la ricarica li fa rileggere
     assert (await c.call("zone.reload", vnum=400))["result"]["mobs"] == len(srv.zone_manager.zones[400].mobs)
+    assert srv.quest_book is None and srv.transport_lines is None
     assert (await c.call("zone.reset", zone=999))["error"]["code"] == "not_found"
     assert (await c.call("who"))["result"]["count"] == 0
     assert (await c.call("player.get", name="Nessuno"))["error"]["code"] == "not_found"
@@ -291,3 +293,5 @@ async def test_perf_stats_reads_and_resets_the_ticker_timings(live):
     assert m["players"] == 0 and m["uptime_s"] >= 0 and m["pulse_p95_ms"] is None  # misure azzerate: niente pulse
     assert (await c.call("perf.stats"))["result"]["metrics"]["linkdead"] == 1
     assert (await c.call("info"))["result"]["players"]["linkdead"] == 1
+    srv.connecting = 2
+    assert (await c.call("info"))["result"]["players"]["connecting"] == 2
