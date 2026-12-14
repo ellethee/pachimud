@@ -20,9 +20,5 @@ def agente_mercenari(mob: Creature, event: str, **ctx: Any) -> bool:
     who = ctx.get("who")
     if event != "command" or not isinstance(who, Character) or ctx.get("name") != "list":
         return False
-    mercs = service.available(who)
-    lines = [who.t("mercenary.list.header")]
-    lines += [who.t("mercenary.list.line", name=m.short_description, cls=m.class_id or "-", race=m.race_id or "-", level=m.level,
-                    align=m.alignment, cost=m.ext["mercenary"].cost) for m in mercs]
-    who.tell(*lines if mercs else [who.t("mercenary.list.none")])
+    who.tell(*service.list_lines(who))
     return True

@@ -9,6 +9,10 @@ hire:
   too_many: "You already have all the mercenaries you can have."
   no_money: "You do not have enough gold coins to hire him."
   hired: "You hire {name}: you pay {cost} gold coins (first hour and agency fee). He follows you now."
+mercenaries:
+  help:
+    usage: mercenaries
+    description: Shows the mercenaries you have hired and, at the agency, the available ones.
 dismiss:
   help:
     usage: dismiss <mercenary>

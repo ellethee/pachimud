@@ -27,6 +27,17 @@ def hire(character: Creature, *words: str) -> None:
     character.message(character.t(f"{P}.hire.{outcome}", name=mob.short_description if mob else words[0], cost=cost, max=service.MAX_ONLINE))
 
 
+@command("mercenaries", aliases=("mercenari",), min_position=Position.RESTING)
+def mercenaries(character: Creature) -> None:
+    """Mostra i mercenari che hai assoldato (costo e ore di servizio rimaste) e, all'agenzia, quelli disponibili.
+    usage: mercenaries
+    """
+    lines = service.own_lines(character)
+    if service.agent_in_room(character) is not None:
+        lines += service.list_lines(character)
+    character.tell(*lines)
+
+
 @command("dismiss", aliases=("congedo",), min_position=Position.RESTING)
 def dismiss(character: Creature, *words: str) -> None:
     """Licenzia un mercenario che ti segue.

@@ -3,6 +3,10 @@ mercenary:
     header: "Mercenari disponibili (classe, razza, livello, allineamento, costo a ora-mud):"
     line: "  {name} - {cls}, {race}, livello {level}, allineamento {align}, {cost} monete d'oro l'ora"
     none: "In questo momento non ci sono mercenari disponibili."
+  mine:
+    header: "I tuoi mercenari (livello, costo a ora-mud, ore di servizio rimaste):"
+    line: "  {name} - livello {level}, {cost} monete d'oro l'ora, {left} ore rimaste"
+    none: "Non hai assoldato nessun mercenario."
   leaves: "{name} se ne va."
   left:
     expired: "{name} ha finito il suo servizio e se ne va."

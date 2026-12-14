@@ -9,6 +9,10 @@ hire:
   too_many: "Hai già tutti i mercenari che puoi avere."
   no_money: "Non hai abbastanza monete d'oro per assoldarlo."
   hired: "Assoldi {name}: paghi {cost} monete d'oro (prima ora e tassa dell'agenzia). Ora ti segue."
+mercenaries:
+  help:
+    usage: mercenaries
+    description: Mostra i mercenari che hai assoldato e, all'agenzia, quelli disponibili (mercenari).
 dismiss:
   help:
     usage: dismiss <mercenario>

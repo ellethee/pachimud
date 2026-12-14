@@ -6,12 +6,15 @@ assoldo (2 ore); poi a ogni ora-mud il costo orario, finche' ci sono i soldi e p
 
 from __future__ import annotations
 
+import random
+from itertools import cycle, islice
 from math import ceil
 from typing import TYPE_CHECKING, Any
 
 from pachimud.api import apply_affect
-from pachimud.character.category import CATEGORIES, category  # noqa: F401 - `category` e' riesportata ai test
+from pachimud.character.category import CATEGORIES, average_level, category  # noqa: F401 - `category` e' riesportata ai test
 from pachimud.mob.extract import extract_mob
+from pachimud.extras.mercenary.schema import MercenaryProto
 from pachimud.skill.followers import tables
 
 if TYPE_CHECKING:
@@ -27,6 +30,11 @@ MAX_ONLINE = 5
 """Si assolda solo se i giocatori collegati della propria categoria sono al massimo tanti."""
 HIRED = "mercenary_hired"
 """Chiave di `Mob.ext` con lo stato di un mercenario assoldato: `{"owner": nome, "hours": ore gia' passate, "cost": costo orario}`."""
+GENERATED = "mercenary_generated"
+"""Chiave di `Mob.ext` dei mercenari nati dalla rotazione dell'agenzia (non assoldati, a fine turno se ne vanno)."""
+AGENCY_HOURS = "agency_hours"
+"""Chiave di `Mob.ext` dell'agente: ore-mud passate dall'ultima rotazione (il campo `agency:` e' in `Mob.ext["agency"]`)."""
+MAX_LEVEL = 70
 
 
 def online_same_category(ch: Creature) -> int:
@@ -61,6 +69,52 @@ def agent_in_room(ch: Creature) -> Creature | None:
 def available(ch: Creature) -> list[Mob]:
     """I mercenari ancora in agenzia nella stanza di `ch`."""
     return [m for m in ch.room.characters_present if m is not ch and getattr(m, "ext", {}).get("mercenary") and not hired_state(m)]  # type: ignore[misc]
+
+
+def list_lines(who: Creature) -> list[str]:
+    """Le righe dei mercenari disponibili nella stanza di `who` (intestazione compresa), o l'avviso che non ce ne sono."""
+    mercs = available(who)
+    lines = [who.t("mercenary.list.header")]
+    lines += [who.t("mercenary.list.line", name=m.short_description, cls=m.class_id or "-", race=m.race_id or "-", level=m.level,
+                    align=m.alignment, cost=m.ext["mercenary"].cost) for m in mercs]
+    return lines if mercs else [who.t("mercenary.list.none")]
+
+
+def own_lines(who: Creature) -> list[str]:
+    """Le righe dei mercenari assoldati da `who`: livello, costo orario e ore di servizio rimaste."""
+    mine = hired_by(who)
+    if not mine:
+        return [who.t("mercenary.mine.none")]
+    return [who.t("mercenary.mine.header")] + [
+        who.t("mercenary.mine.line", name=m.short_description, level=m.level, cost=m.ext[HIRED]["cost"], left=MAX_HOURS - m.ext[HIRED]["hours"]) for m in mine]
+
+
+def top_level(srv: Any) -> int:
+    """La media dei livelli del giocatore piu' forte collegato (0 se non c'e' nessuno)."""
+    return max((average_level(p.character) for p in list(getattr(srv, "pcs", {}).values()) if getattr(p, "character", None) is not None), default=0)
+
+
+def rotate(srv: Any, agent: Mob) -> int:
+    """Sostituisce i mercenari generati non assoldati dell'agenzia di `agent` con `slots` nuovi, presi a caso dal `pool`: livello del giocatore
+    piu' forte collegato piu' `level_bonus`, costo orario `cost_per_level` per livello. Ritorna quanti ne ha messi (0 se non c'e' nessuno online)."""
+    proto, top = agent.ext["agency"], top_level(srv)
+    if top == 0:
+        return 0
+    for old in [m for m in agent.room.characters_present if getattr(m, "ext", {}).get(GENERATED) and not hired_state(m)]:
+        extract_mob(old)  # type: ignore[arg-type]
+    level, made = min(MAX_LEVEL, top + proto.level_bonus), 0
+    for vnum in islice(cycle(random.sample(proto.pool, len(proto.pool))), proto.slots + len(proto.pool)):  # un vnum inesistente non toglie un posto
+        if made == proto.slots:
+            break
+        mob = srv.mob_manager.get_new_instance(vnum)
+        if mob is None:
+            continue
+        mob.level = level
+        mob.ext["mercenary"], mob.ext[GENERATED] = MercenaryProto(cost=level * proto.cost_per_level), True
+        mob.flags[:] = [f for f in mob.flags if f.upper() not in ("AGGRESSIVE", "SENTINEL")] + ["sentinel"]
+        agent.room.enter(mob)
+        made += 1
+    return made
 
 
 def hire_cost(mob: Mob) -> int:
@@ -104,6 +158,11 @@ def dismiss(mob: Mob, reason: str | None = None) -> None:
 def hour(srv: Any) -> None:
     """Un'ora-mud: ogni mercenario assoldato costa un'altra ora al padrone; se il padrone e' uscito, non ha piu' soldi o sono
     passate 100 ore, se ne va."""
+    for agent in [m for m in list(srv.mobs.values()) if getattr(m, "ext", {}).get("agency") and not m.is_dead]:
+        hours = agent.ext.get(AGENCY_HOURS, 0)
+        if hours % agent.ext["agency"].rotate_hours == 0 and rotate(srv, agent) == 0:
+            continue  # nessuno collegato (o pool senza mob): si riprova all'ora dopo
+        agent.ext[AGENCY_HOURS] = hours + 1
     owners = {getattr(p, "character", None) and p.character.name: p.character for p in list(srv.pcs.values())}
     for mob in [m for m in list(srv.mobs.values()) if hired_state(m) and not m.is_dead]:
         state = hired_state(mob)

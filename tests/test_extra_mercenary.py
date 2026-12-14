@@ -144,7 +144,7 @@ def test_without_the_extension_there_is_nothing(world: Any) -> None:
 
 def _check_off(world: Any) -> None:
     """Le verifiche a estensione spenta."""
-    assert "hire" not in COMMANDS and "assoldo" not in COMMANDS and "mercenary" not in MOB_FIELDS
+    assert "hire" not in COMMANDS and "assoldo" not in COMMANDS and "mercenary" not in MOB_FIELDS and "agency" not in MOB_FIELDS
     assert spec.status("mob", "agente_mercenari") != "implemented"
     proto = LoaderMob.model_validate({"vnum": 1, "keywords": "x", "short_description": "x", "long_description": "x", "detailed_description": "x", "level": 1, "thac0": 1, "armor_class": 1, "hp_dice": "1d1+1", "damage_dice": "1d1+1", "mercenary": {"cost": 5}})
     assert proto.model_extra == {"mercenary": {"cost": 5}}
@@ -163,3 +163,67 @@ def test_the_extension_validates_the_mob_field(extension: None) -> None:
     assert Mob.from_proto(proto).ext["mercenary"].cost == 5
     with pytest.raises(ValueError):
         LoaderMob.model_validate({**base, "mercenary": {"cost": 0}})
+
+
+def agency(world: Any, **kw: Any) -> Any:
+    """L'agente con `agency:` (pool dei vnum 7 e 8) e un `mob_manager` che li istanzia fuori dalla stanza; ritorna `(agente, generate)`."""
+    from pachimud.extras.mercenary.schema import AgencyProto
+    from pachimud.mob.mob import Mob
+
+    def get_new_instance(vnum: int) -> Any:
+        if vnum not in (7, 8):
+            return None
+        m = Mob(srv=world.srv, name=f"Merc{vnum}", keywords=f"merc{vnum}", short_description=f"Merc{vnum}", is_mob=True, flags=["aggressive"],
+                hit_points_current=50, hit_points_max=50, level=1)
+        m.room = world.rooms[3]  # fuori dall'agenzia (il mondo di prova non ha la stanza vuota)
+        world.srv.mobs[len(world.srv.mobs) + 1] = m
+        return m
+
+    world.srv.mob_manager = NS(mobs=world.srv.mobs, get_new_instance=get_new_instance)
+    return make_mob(world, 1, name="Agente", spec="agente_mercenari", ext={"agency": AgencyProto(pool=[7, 8, 99], slots=2, rotate_hours=3, **kw)})
+
+
+def generated(world: Any) -> list[Any]:
+    """I mercenari generati ancora in agenzia."""
+    return [m for m in world.rooms[1].characters_present if getattr(m, "ext", {}).get(service.GENERATED)]
+
+
+def test_rotation_generates_better_cheaper_by_level_mercenaries(world: Any, extension: None) -> None:
+    hero = make_player(world, 1, name="Eroe", gold=1000)
+    hero.set_class_level("warrior", 20)
+    world.srv.pcs = {1: NS(character=hero)}
+    agent = agency(world)
+    service.hour(world.srv)
+    mercs = generated(world)
+    assert len(mercs) == 2 and all(m.level == 22 and m.ext["mercenary"].cost == 44 and "sentinel" in m.flags and "aggressive" not in m.flags for m in mercs)
+    assert agent.ext[service.AGENCY_HOURS] == 1
+    assert say(hero, "mercenari") == ["mercenary.mine.none", "mercenary.list.header", "mercenary.list.line", "mercenary.list.line"]  # all'agenzia: anche i disponibili
+    say(hero, "assoldo", mercs[0].keywords)
+    assert hero.gold == 1000 - 44 * 3 and service.hired_state(mercs[0])
+    kept = mercs[0]
+    others = [m for m in generated(world) if m is not kept]
+    service.hour(world.srv)
+    service.hour(world.srv)
+    assert [m for m in generated(world) if m is not kept] == others  # ore 1 e 2: nessuna rotazione
+    service.hour(world.srv)  # ora 3: i non assoldati cambiano, l'assoldato resta
+    assert kept in world.rooms[1].characters_present and not any(o in generated(world) for o in others)
+    assert len([m for m in generated(world) if not service.hired_state(m)]) == 2
+
+
+def test_no_rotation_without_players_and_mine_list(world: Any, extension: None) -> None:
+    agent = agency(world)
+    world.srv.pcs = {}
+    service.hour(world.srv)
+    assert not generated(world) and service.AGENCY_HOURS not in agent.ext  # nessuno online: si riprova all'ora dopo
+    hero = make_player(world, 2, name="Eroe")
+    assert say(hero, "mercenari") == ["mercenary.mine.none"]  # non e' all'agenzia: solo i suoi (nessuno)
+
+
+def test_agency_field_is_validated(extension: None) -> None:
+    """`agency:` e' un `AgencyProto`: serve un pool non vuoto."""
+    from pachimud.extras.mercenary.schema import AgencyProto
+
+    base = {"vnum": 1, "keywords": "x", "short_description": "x", "long_description": "x", "detailed_description": "x", "level": 1, "thac0": 1, "armor_class": 1, "hp_dice": "1d1+1", "damage_dice": "1d1+1"}
+    assert LoaderMob.model_validate({**base, "agency": {"pool": [5]}}).model_extra == {"agency": AgencyProto(pool=[5])}
+    with pytest.raises(ValueError):
+        LoaderMob.model_validate({**base, "agency": {"pool": []}})
