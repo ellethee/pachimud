@@ -7,7 +7,7 @@ Ognuno e' un'**estensione** dentro `src/pachimud/extras/<sistema>/`, caricata da
 extensions: [pachimud.extras.mercenary]      # tolta da qui, il gioco non ha il sistema
 ```
 
-Nel nucleo restano quest e trasporti. Il pilota e' `mercenary` (F11.8); il lotto 1 ha portato `bounty` (taglie), `challenge` (sfide), `runes` (rune) e `necromancer` (anime); il lotto 2 `invasion`, `wild`, `market` e `clan`; poi `maze` (labirinti a runtime); questo file e' lo schema da ripetere. Le estensioni usano solo `pachimud.api`
+Nel nucleo restano quest e trasporti. Il pilota e' `mercenary` (F11.8); il lotto 1 ha portato `bounty` (taglie), `challenge` (sfide), `runes` (rune) e `necromancer` (anime); il lotto 2 `invasion`, `wild`, `market` e `clan`; poi `maze` (labirinti a runtime) e `favor` (divinita' e favore); questo file e' lo schema da ripetere. Le estensioni usano solo `pachimud.api`
 (vedi `docs/estendere.md`); il nucleo non importa mai `pachimud.extras`.
 
 ## Struttura di un'estensione

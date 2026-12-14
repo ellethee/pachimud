@@ -1,0 +1,29 @@
+devote:
+  help:
+    usage: "devote [<dio>|none]"
+    description: "Mostra la divinità che servi e il tuo favore; con un nome la scegli all'altare (il favore riparte da 0); none la abbandona."
+  none: "Non servi nessuna divinità. Quelle che puoi scegliere:"
+  status: "Servi {deity} e il tuo favore è {favor}."
+  left: "Abbandoni la tua divinità: il favore torna a zero."
+  unknown: "Nessuna divinità si chiama '{name}'."
+  same: "Servi già {deity}."
+  chosen: "Ti consacri a {deity}. Il tuo favore riparte da zero."
+tribute:
+  help:
+    usage: "tribute <oggetto>"
+    description: "Offri un oggetto alla tua divinità sull'altare: vale costo/100 di favore (1-20, doppio per i tipi graditi), ogni 10 minuti."
+  what: "Cosa vuoi offrire?"
+  nothing: "Non hai nulla del genere."
+  wait: "La tua divinità ha già ricevuto un'offerta da poco: riprova tra {minutes} minuti."
+  me: "Offri {what} a {deity} sull'altare (favore {favor:+})."
+  room: "{player} offre {what} sull'altare."
+invoke:
+  help:
+    usage: invoke
+    description: "Invoca la tua divinità sull'altare: ti dà i doni che il tuo favore merita (o le sue maledizioni)."
+  nothing: "{deity} ti ascolta in silenzio: il tuo favore non merita nulla."
+  header: "{deity} ti risponde:"
+  line: "  - {affect}"
+errors:
+  not_here: "Qui non puoi farlo: serve un altare."
+  no_deity: "Non servi nessuna divinità (usa devote)."

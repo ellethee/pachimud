@@ -12,7 +12,7 @@ from alembic import command
 from pachimud.database import migrate
 
 SRC = Path(__file__).parent.parent / "src" / "pachimud"
-EXT = ("runes", "necromancer", "invasion", "market", "bounty", "challenge")
+EXT = ("runes", "necromancer", "invasion", "market", "bounty", "challenge", "favor")
 
 
 def test_nucleo_non_importa_extras() -> None:
@@ -36,7 +36,7 @@ def _schema(url: str) -> dict[str, list[tuple[str, bool]]]:
 
 
 def test_init_con_estensioni_accese_come_la_catena_alembic(tmp_path: Path) -> None:
-    """`db init` con le sei estensioni accese crea le stesse `ext_*` di `alembic upgrade head`.
+    """`db init` con le estensioni con tabella accese crea le stesse `ext_*` di `alembic upgrade head`.
 
     In un processo a parte: gli altri test spengono le estensioni con `unregister_module`, che toglie le `ext_*` da `Base.metadata` e un
     nuovo `register()` non le rimette."""

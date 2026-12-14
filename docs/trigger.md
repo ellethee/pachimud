@@ -206,8 +206,10 @@ non chiaro), `objval#` (i valori degli oggetti hanno nomi per tipo, non esiste u
 `hasslotfilled`, `isgroupnumberhere`, `ocutwield`, `odugwield`, `isaffected` con le alterazioni (c'e' `has_effect`), `ismobinvis`,
 `isinhell`, `onastral`, `zone`, `isnpcnocavpers`, `trasplevel`, `lagpgtime`, `lagmobtime`, `checkdex`, `savevorpal`, `curtime` (c'e'
 `time`), `orand`, `lastcmd`, `hasquest`, `nquest` (c'e' `quest`, con gli stati della quest di zona), `mobknown`, `opened`; per dipendenza da sistemi assenti: clan (`clan`, `clanlevel`,
-`milclanlevel`, `clancastle`), favori divini (`isfavorpc`, `isfavorprofile`), `test`/`test2` (variabili persistenti), `iscarrying` (c'e'
+`milclanlevel`, `clancastle`), `test`/`test2` (variabili persistenti), `iscarrying` (c'e'
 `carries`).
+
+`isfavorpc`, `isfavorprofile` e l'azione `mpfavor` ci sono con l'estensione `favor` (`docs/favori.md`).
 
 Esempio con `or` e `/`:
 

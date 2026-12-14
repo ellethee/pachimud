@@ -1,0 +1,29 @@
+devote:
+  help:
+    usage: "devote [<god>|none]"
+    description: "Shows the deity you serve and your favour; with a name you choose one at the altar (favour restarts from 0); none leaves it."
+  none: "You serve no deity. The ones you can choose:"
+  status: "You serve {deity} and your favour is {favor}."
+  left: "You abandon your deity: your favour goes back to zero."
+  unknown: "No deity is called '{name}'."
+  same: "You already serve {deity}."
+  chosen: "You devote yourself to {deity}. Your favour restarts from zero."
+tribute:
+  help:
+    usage: "tribute <object>"
+    description: "Offer an object to your deity on the altar: worth cost/100 favour (1-20, double for liked types), every 10 minutes."
+  what: "What do you want to offer?"
+  nothing: "You have nothing like that."
+  wait: "Your deity has received an offering recently: try again in {minutes} minutes."
+  me: "You offer {what} to {deity} on the altar (favour {favor:+})."
+  room: "{player} offers {what} on the altar."
+invoke:
+  help:
+    usage: invoke
+    description: "Invoke your deity at the altar: you receive the gifts your favour deserves (or its curses)."
+  nothing: "{deity} listens in silence: your favour deserves nothing."
+  header: "{deity} answers you:"
+  line: "  - {affect}"
+errors:
+  not_here: "You cannot do that here: you need an altar."
+  no_deity: "You serve no deity (use devote)."

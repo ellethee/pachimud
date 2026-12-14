@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-14
+* **Update**: new concept features/favor.md (deities, divine favour, altar commands, trigger conditions).
 * **Update**: new concept features/mazes.md (runtime mazes, mpgenerate/mpdestroy/mpclean).
 * **Update**: new concept features/room-editor.md (in-game room editor, wildlink).
 * **Update**: new concept features/invasions.md (siege, smith repairs, Smith's Eye).
