@@ -5,10 +5,11 @@ from __future__ import annotations
 import logging
 import operator
 import re
+import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from random import choice, randint
 from typing import TYPE_CHECKING, Any
 
@@ -64,6 +65,35 @@ def settings(srv: Any) -> TriggersConfig:
     """La sezione `triggers:` della configurazione (quella di default se il server non ne ha una, come nei test)."""
     cfg = getattr(getattr(srv, "cfg", None), "triggers", None)
     return cfg if isinstance(cfg, TriggersConfig) else TriggersConfig()
+
+
+_delayed: list[tuple[float, str, "Ctx"]] = []
+"""I comandi di `mpdelay` in attesa: (quando, azione da espandere, contesto). Solo in memoria: si perdono col riavvio."""
+
+
+def schedule(line: str, seconds: int, ctx: "Ctx") -> bool:
+    """Mette in attesa `line` (un'azione, espansa quando scatta) per `seconds` secondi (`mpdelay`); falso se il possessore ne ha gia' troppi."""
+    cfg = settings(ctx.srv)
+    if sum(1 for _, _, c in _delayed if c.owner is ctx.owner) >= cfg.max_delayed:
+        log.warning("trigger: troppi comandi in attesa per %s, '%s' scartato", _name(ctx.owner), line)
+        return False
+    _delayed.append((time.monotonic() + min(seconds, cfg.max_delay_seconds), line, replace(ctx, consumed=None)))
+    return True
+
+
+def run_delayed(srv: Any) -> None:
+    """Esegue i comandi di `mpdelay` scaduti (a ogni giro dei mob: l'attesa ha quella granularita'); li scarta se il mob non c'e' piu'."""
+    if not _delayed:
+        return
+    now = time.monotonic()
+    due = [entry for entry in _delayed if entry[0] <= now]
+    _delayed[:] = [entry for entry in _delayed if entry[0] > now]
+    for _, line, ctx in due:
+        owner = ctx.owner
+        if hasattr(owner, "is_mob") and (owner.is_dead or getattr(owner, "room", None) is None or owner.instance_id not in srv.mob_manager.mobs):
+            continue
+        if settings(srv).enabled:
+            _do(line, ctx)
 
 
 def new_pulse() -> None:
@@ -249,8 +279,12 @@ def compare(expr: int | str, value: int) -> bool:
 
 def _var_ok(cond: Condition, owner: Any) -> bool:
     """`var`: ogni variabile di stato di `owner` e' uguale al valore o soddisfa il confronto (`">= 3"`)."""
-    store = state_vars(owner)
-    for name, want in (cond.var or {}).items():
+    return vars_match(cond.var, state_vars(owner))
+
+
+def vars_match(wanted: dict[str, str] | None, store: dict[str, str]) -> bool:
+    """Ogni variabile di `wanted` (nome -> valore, confronto numerico o di testo) regge nel `store`; una assente vale vuota."""
+    for name, want in (wanted or {}).items():
         have = store.get(name, "")
         if is_contains_op(want):
             if not str_compare(want, have):
@@ -429,9 +463,23 @@ def _do(action: str, ctx: Ctx) -> bool:
     room = getattr(ctx.owner, "room", None) if hasattr(ctx.owner, "is_mob") else ctx.room
     picked: dict[str, Any] = {}
     target = None
+    if action.split(None, 1)[:1] == ["mpdelay"]:
+        return _delay(action, ctx, room)
     if action.split(None, 1)[:1] in (["mpechoat"], ["mpechoaround"]):  # sintassi MUDProg `mpechoat <bersaglio> testo`
         action, target = _echo_target(action, ctx, picked)
     return execute(expand(action, ctx.owner, ctx.actor, ctx.text, ctx.item, room, ctx, picked), ctx, target)
+
+
+def _delay(action: str, ctx: Ctx, room: Any) -> bool:
+    """`mpdelay <secondi> <azione>`: l'azione resta com'e' (le variabili si espandono quando scatta) e va in attesa."""
+    _, _, rest = action.partition(" ")
+    seconds, _, line = rest.strip().partition(" ")
+    seconds = expand(seconds, ctx.owner, ctx.actor, ctx.text, ctx.item, room, ctx)
+    if not seconds.isdecimal() or int(seconds) < 1 or not line.strip():
+        log.warning("trigger: %r non eseguibile per %s: uso: mpdelay <secondi> <azione>", action, _name(ctx.owner))
+        return True
+    schedule(line.strip(), int(seconds), ctx)
+    return True
 
 
 def execute(line: str, ctx: Ctx, target: Any = None) -> bool:
@@ -603,6 +651,14 @@ def command(room: Any, actor: Creature, name: str, args: list[str], aliases: tup
     intera), gli `rcommand` della stanza e gli `ocommand` degli oggetti a terra o addosso a `actor` (argomento `p|i azione bersaglio`,
     anche con un alias del comando). Vero se un trigger ha `block: true` o `block` e il comando va quindi annullato."""
     line, consumed = " ".join([name, *args]), []
+    try:
+        return _fire_command(room, actor, name, args, aliases, line, consumed)
+    finally:
+        setattr(actor, "last_cmd", name)  # `lastcmd`: dal comando dopo, e' quello appena scritto
+
+
+def _fire_command(room: Any, actor: Creature, name: str, args: list[str], aliases: tuple[str, ...], line: str, consumed: list[bool]) -> bool:
+    """I trigger `command`, `rcommand` e `ocommand` per il comando di `actor` (vedi `command`)."""
     for mob in list(room.characters_present):
         if mob is not actor and mob.is_mob and getattr(mob, "triggers", None) and _awake(mob):
             fire(mob, "command", actor, line, consumed=consumed)

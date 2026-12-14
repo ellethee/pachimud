@@ -20,6 +20,7 @@ from pachimud.zone.schema.loader_zone import LoaderResetFile, LoaderZone
 from pachimud.content.flags import catalog_dict
 from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.spec.catalog import catalog_dict as spec_catalog
+from pachimud.trigger.schema import ProgramsFile
 
 SCHEMAS: dict[str, type[BaseModel]] = {
     "pachimud": PachimudConfig,
@@ -30,6 +31,7 @@ SCHEMAS: dict[str, type[BaseModel]] = {
     "mobs": LoaderMobsFile,
     "objects": LoaderObjectsFile,
     "quests": LoaderQuestsFile,
+    "programs": ProgramsFile,
     "transports": LoaderTransportsFile,
     "resets": LoaderResetFile,
     "skill": LoaderSkill,

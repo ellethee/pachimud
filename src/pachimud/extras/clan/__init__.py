@@ -15,7 +15,7 @@ definitions_path = Path(__file__).resolve().parent / "definitions"
 
 def register() -> None:
     """Registra comandi e agganci (importare i moduli basta)."""
-    from pachimud.extras.clan import commands  # noqa: F401
+    from pachimud.extras.clan import commands, triggers  # noqa: F401
     from pachimud.extras.clan.setup import setup
 
     setup()

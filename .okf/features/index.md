@@ -9,3 +9,4 @@
 - [Giostre di clan](joust.md)
 - [Guerre di clan](clanwar.md)
 - [Labirinti](mazes.md)
+- [Trigger](triggers.md)

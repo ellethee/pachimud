@@ -11,7 +11,8 @@ mobs:                         # anche `triggers:` di una stanza; negli oggetti i
   - vnum: 100
     ...
     triggers:
-      - type: speech          # vedi la tabella dei tipi
+      - id: saluta            # facoltativo: un nome per richiamare le azioni con `mpcall saluta` (vedi "Programmi richiamati")
+        type: speech          # vedi la tabella dei tipi
         argument: aiuto       # speech/tell/act: parole (basta una) oppure "p <frase intera>"; give: vnum o parola chiave;
                               # hitprcnt: percentuale 1-100; bribe: monete minime
         chance: 100           # 1-100, probabilita' che scatti (default 100)
@@ -94,7 +95,7 @@ personaggio presente); `mpforce` non agisce mai sui giocatori.
   `mpechoworldnozone <testo>` a tutto il mondo fuori dalla zona, `mpasound <testo>` alla stanza e a quelle vicine (la prima lettera diventa
   maiuscola). Le varianti `mpechoempty`, `mpechozoneempty`, `mpechoworldempty`, `mpechoatnolf` non sono implementate.
 
-Anche i comandi MP veri: i mob li usano tutti; oggetti e stanze tutti tranne `mpgoto`, `mpkill`, `mpforce`, `mpcast` e `mppurge self` (non hanno un corpo):
+Anche i comandi MP veri: i mob li usano tutti; oggetti e stanze tutti tranne `mpgoto`, `mpkill`, `mpforce`, `mpcast`, `mpbreath`, `mphelpclan` e `mppurge self` (non hanno un corpo):
 "qui" e' la stanza dove sta l'oggetto (a terra, in un contenitore, addosso a chi lo porta) o quella che ha il trigger, e `mpat` cambia solo
 la stanza dove agisce il comando interno (che per oggetti e stanze puo' essere solo un `mpecho*`). Nessun giocatore puo' scriverli; in `mpat`/`mpforce` il comando interno non puo' essere un altro MP (nessun giocatore puo' scriverli; in `mpat`/`mpforce` il comando interno non puo' essere un altro MP):
 
@@ -125,13 +126,21 @@ la stanza dove agisce il comando interno (che per oggetti e stanze puo' essere s
 | `mpposition <chi\|self> <1-9>` | imposta la posizione (1 moribondo ... 8 in piedi, 9 in sella; lo 0 "morto" e' rifiutato: per uccidere c'e' `mpdamage`) |
 | `mpcast '<magia>' [chi]` | **solo mob**: lancia una magia (nome o inizio del nome, anche tra apici se ha spazi) al livello della sua classe migliore senza classe, mana, lag ne' tiro di riuscita; restano la posizione minima (un mob addormentato non lancia), i bersagli ammessi, `NO_PK`/stanze sicure e i tiri salvezza degli effetti; senza `chi` usa chi sta combattendo (o se stesso per le magie su se' stessi e ad area); `chi` puo' essere `self`. Non lancia magie su oggetti ne' lontane. `mpscast` (silenzioso) non esiste |
 
+| `mpsetvar <chi\|all\|group> <nome> <valore>` / `mpaddvar <chi> <nome> <numero>` / `mpunsetvar <chi> <nome>` | variabili **persistenti** dei giocatori (restano nel personaggio e sopravvivono al riavvio; si leggono con `pvar`); un mob si salta. Nome `\w+`, al massimo 50 variabili da 200 caratteri; `mpaddvar` somma a un numero (assente vale 0) |
+| `mpcall <id>` | esegue le azioni del trigger con quell'`id` dello stesso possessore o, se non c'e', del programma di zona con quell'id (vedi "Programmi richiamati") |
+| `mpdelay <secondi> <azione>` | esegue l'azione (qualunque azione di una riga, anche `mpecho*`) dopo i secondi indicati; le variabili si espandono quando scatta. Al massimo `max_delay_seconds` (60) e `max_delayed` (10) in attesa per possessore; si perde col riavvio e se il mob muore. Il tempo si arrotonda al prossimo giro dei mob |
+| `mplog <testo>` | scrive `testo` nel log del server (livello info), col possessore e la zona |
+| `mpmovecorpse <chi> <vnum stanza>` | porta nella stanza il cadavere del giocatore `chi` (il nome intero) dovunque sia nel mondo; quello di un mob non si tocca |
+| `mpobtadvance <chi> <contatore> [quanto]` | fa avanzare di `quanto` (1-1000, default 1) un contatore degli obiettivi dell'account del giocatore (`definitions/tables/objectives.yaml`); come il resto del gioco non conta in una stanza `ARENA` |
+| `mpbreath <soffio> [chi]` | **solo mob**: soffia con uno dei soffi registrati (`fire`, `frost`, `acid`, `gas`, `lightning`, `geyser`, o quelli delle estensioni) senza spendere mana: paura, vittime scelte e tiro salvezza come in combattimento. Mira a `chi`, o a chi combatte, o a `$n` |
+| `mphelpclan` | **solo mob**: i mob con lo stesso `clan_id` (campo `clan_id` del mob) nella sua zona, liberi e non in combattimento, accorrono nella sua stanza e attaccano il suo avversario |
+
 Labirinti (estensione `pachimud.extras.maze`, `docs/labirinti.md`): `mpgenerate`, `mpdestroy`, `mpclean`.
 
-Non fatti perche' dipendono da sistemi assenti o da persistenza: `mpsetvar`, `mpsetvar2`, `mpsetvarmulti`, `mpsetvargen`, `test()`/`test2()` (variabili
-numeriche persistenti su giocatori, oggetti e stanze: usare `mpset`/`var`, che vivono solo in memoria), `mpobtadvance`, `mphelpclan`,
-`mpmountunlock` (clan, quest, cavalcature personali), `mpstoptime`, `mpmovecorpse`, `mplog`, `mpprop`,
-`mpsetstat`/`mpsettempstat`/`mpsetresi`/`mpsetimmu` (modifiche permanenti), `mplag`/`mpunlag`/`mpsetlag` (comandi ritardati),
-`mpdico*`/`mpseguo`/`mpdo`/`mpbreath`/`mphelp` (non richiesti da F10.4: i mob possono usare `say`, `follow`, `give`...).
+Non fatti: `mpsetvar2`, `mpsetvarmulti`, `mpsetvargen` e le variabili persistenti di oggetti, stanze e mob (restano `mpset`/`var`, in memoria: un mob
+e un oggetto si ricreano a ogni reset), `mpmountunlock` (le cavalcature personali non hanno un blocco da togliere), `mpstoptime`, `mpprop`,
+`mpsetstat`/`mpsettempstat`/`mpsetresi`/`mpsetimmu` (modifiche permanenti), `mplag`/`mpunlag`/`mpsetlag` (c'e' `mpdelay` per i comandi ritardati; l'attesa di un
+personaggio non c'e'), `mpdico*`/`mpseguo`/`mpdo`/`mphelp` (non richiesti da F10.4: i mob possono usare `say`, `follow`, `give`...).
 
 Escluso di proposito: `mpforce` sui giocatori (farebbe agire un giocatore contro la sua volonta'). `mptransfer` e `mpforce` cercano per nome solo nella stanza di chi ha il trigger.
 
@@ -175,6 +184,12 @@ dentro l'altro. Le verifiche della condizione valgono tutte insieme (e) e guarda
 | `name` | nome di chi e' guardato, senza distinguere le maiuscole: `Gino` (uguale), `"== Gino"`, `"!= Gino"`, `"/ gin"` (contiene), `"!/ gin"` (non contiene) |
 | `text` | il testo dell'evento (`$t`) con gli stessi operatori di `name`; non guarda `who` |
 | `quest` | stato di quest di zona di chi e' guardato: mappa `id: stato` con `none`, `active`, `ready` (tutti gli obiettivi fatti), `done` (completata e non in corso) |
+| `pvar` | variabili persistenti di un giocatore (`mpsetvar`): `{nome: valore}`, `{nome: ">= 3"}` o `{nome: "/ ciao"}` (contiene), come `var` ma su chi e' guardato; un mob non ne ha (falso); assente = vuota |
+| `lastcmd` | il comando scritto da chi e' guardato subito prima di quello in corso (nome del comando; stessi operatori di `name`) |
+| `hasslotfilled` | ha un oggetto in quella posizione (`HEAD`, `WIELD`, `FINGER_L`... nomi di `ObjectWearPosition`) |
+| `hasquest`, `nquest` | ha in corso la quest di zona con quell'id (`active` o `ready`); quante quest in corso ha (numero o confronto) |
+| `ismobinvis` | `true` se e' invisibile (effetto `INVISIBLE`) |
+| `isgroupnumberhere` | quanti del gruppo di chi e' guardato sono nella sua stanza (1 se non e' in gruppo) |
 | `or` | lista di condizioni: vera se almeno una lo e'; ognuna ha le sue chiavi e il suo `who`, si puo' annidare un altro `or`; con le altre chiavi della stessa condizione vale "e" |
 | `who` | `n` (default) o `i`: a chi si riferiscono le verifiche |
 
@@ -188,6 +203,13 @@ mappa `argomento: confronto` (`mobexists(1000) > 0` e' `mobexists: {1000: "> 0"}
 | `ovnumhere` | mappa `vnum: confronto` sugli oggetti con quel vnum nella stanza: a terra, portati o indossati da chi c'e' (non dentro i contenitori; la visibilita' non conta) |
 | `ovnumroom`, `otypehere` | come sopra ma solo a terra (`ovnumroom`), o per tipo (`otypehere`: `ARMOR`, `WEAPON`, `arma`, `armatura` o il numero del tipo) a terra o portati |
 | `pcinzone`, `pcinroom` | giocatori nella zona / nella stanza di chi ha il trigger (`pcinroom` non ha l'argomento vnum) |
+| `pcinzonenoimmo`, `pcinroomnoimmo` | come sopra senza gli immortali |
+| `ovnumherecomplete` | come `ovnumhere` ma conta anche gli oggetti dentro i contenitori |
+| `otyperoom` | mappa `tipo: confronto` sugli oggetti di quel tipo a terra nella stanza (non nei contenitori) |
+| `otypeinv`, `otypewear`, `otypecarry` | mappa `tipo: confronto` sugli oggetti di quel tipo in inventario / indossati / entrambi, di chi e' guardato |
+| `zone` | l'id della zona di chi ha il trigger: testo uguale, `"/ ravn"` (contiene), `"!= Altra"` |
+| `opened` | mappa `direzione: true\|false`: l'uscita in quella direzione (`nord`, `north`, `n`...) della stanza di chi ha il trigger esiste e non e' una porta chiusa |
+| `objval` | mappa `campo: confronto` sul prototipo dell'oggetto dell'evento (`$o`): `{dice_count: ">= 2", armor_class: "> 10"}`; i campi sono quelli del tipo (`object/schema/loader_object.py`); un campo che l'oggetto non ha rende falsa la condizione |
 | `isweather` | il cielo: 0 limpido, 1 nuvoloso, 2 pioggia, 3 fulmini |
 | `isday`, `ismonth` | giorno (0-34) e mese (0-16) del calendario di gioco |
 | `ovnum`, `objtype` | vnum e tipo (`WEAPON`, `arma`, il numero del tipo, anche con confronto: `">= 5"`) dell'oggetto dell'evento (`$o`) |
@@ -200,14 +222,14 @@ mappa `argomento: confronto` (`mobexists(1000) > 0` e' `mobexists: {1000: "> 0"}
 | `ovnuminv`, `ovnumwear`, `ovnumcarry` | mappa `vnum: confronto` sugli oggetti in inventario / indossati / entrambi di chi e' guardato |
 | `hashit`, `washit`, `ifsaves` | `hashit`: un tiro per colpire contro l'avversario (`$T`, o chi combatte) riesce; `washit`: nel `fightwashit` di un oggetto, per chi lo porta; `ifsaves`: tiro salvezza contro gli incantesimi (un tiro a ogni verifica) |
 
-`isgood`/`isneutral`/`isevil` sono `alignment`; `rand(n)` e' `chance`. **Non fatte**: `isnull($NUM)` e `$NUM` (variabile non di significato
-non chiaro), `objval#` (i valori degli oggetti hanno nomi per tipo, non esiste un `value[n]` generico), `pcinzonenoimmo`,
-`pcinroomnoimmo`, `ovnumherecomplete`, `otyperoom`, `ovnumwearalways`, `ovnumcarryalways`, `otypeinv`, `otypewear`, `otypecarry`,
-`hasslotfilled`, `isgroupnumberhere`, `ocutwield`, `odugwield`, `isaffected` con le alterazioni (c'e' `has_effect`), `ismobinvis`,
-`isinhell`, `onastral`, `zone`, `isnpcnocavpers`, `trasplevel`, `lagpgtime`, `lagmobtime`, `checkdex`, `savevorpal`, `curtime` (c'e'
-`time`), `orand`, `lastcmd`, `hasquest`, `nquest` (c'e' `quest`, con gli stati della quest di zona), `mobknown`, `opened`; per dipendenza da sistemi assenti: clan (`clan`, `clanlevel`,
-`milclanlevel`, `clancastle`), `test`/`test2` (variabili persistenti), `iscarrying` (c'e'
-`carries`).
+`isgood`/`isneutral`/`isevil` sono `alignment`; `rand(n)` e' `chance`. **Non fatte**: `isnull($NUM)` e `$NUM` (il significato in MUDProg
+non e' chiaro; lo stesso per `$m $M`), `objval#` come indice (c'e' `objval` con i nomi dei campi del tipo), `ovnumwearalways`, `ovnumcarryalways`, `ocutwield`, `odugwield`,
+`isaffected` con le alterazioni (c'e' `has_effect`), `isinhell`, `onastral`, `isnpcnocavpers`, `trasplevel`, `lagpgtime`,
+`lagmobtime`, `checkdex`, `savevorpal` (il significato non e' chiaro), `curtime` (c'e' `time`), `orand`, `mobknown`, `clancastle` (i clan non hanno
+ancora una sede), `test`/`test2` (ci sono le variabili persistenti `pvar`, ma non sui mob, oggetti e stanze), `iscarrying` (c'e' `carries`).
+
+`clan`, `clanlevel` e `milclanlevel` ci sono con l'estensione `clan` (`docs/clan.md`): `clan: abc` (la sigla di chi e' guardato, o il `clan_id` di un mob; una lista:
+uno qualunque; `none`: nessun clan), `clanlevel: ">= 2"` e `milclanlevel: ">= 1"` (livello sociale e militare, 0 senza clan; un mob non ne ha).
 
 `isfavorpc`, `isfavorprofile` e l'azione `mpfavor` ci sono con l'estensione `favor` (`docs/favori.md`).
 
@@ -253,6 +275,7 @@ def eco(args, ctx) -> bool:                  # args = le parole dopo il nome, co
 - `max_depth` (3): trigger dentro trigger (un mob che parla ne fa scattare un altro) si fermano a questa profondita'.
 - `max_actions_per_pulse` (30): azioni per possessore e per tipo di evento tra un giro dei mob e l'altro (anche quelle di `random` di oggetti e stanze); le altre sono scartate (log).
 - `max_spawned` (20): esemplari massimi nel mondo di un mob o oggetto creato da `mpload` (un trigger che si ricarica da solo non riempie il mondo).
+- `max_call_depth` (5): `mpcall` uno dentro l'altro. `max_delay_seconds` (60) e `max_delayed` (10): attesa massima di un `mpdelay` e comandi in attesa per possessore.
 - `max_give_exp` (10.000.000) e `max_give_money` (1.000.000): il massimo di un solo `mpgiveexp`/`mpgivemoney` (con `gmul` a
   ciascuno, con `gdiv` il totale prima di dividerlo). Un valore piu' alto si riduce al tetto con un avviso nel log (comando, valore, mob/oggetto/stanza col vnum, stanza e
   zona); `pachimud validate` avvisa (`trigger-give-capped`) se un trigger scrive un numero piu' alto. I tetti non possono superare
@@ -282,6 +305,37 @@ se in gioco non e' un numero il comando non parte, con l'avviso `non eseguibile`
 `give`...) una variabile resta un errore. Gli schemi JSON (`mobs.json`, `objects.json`, `rooms.json`)
 descrivono i campi per l'editor.
 
+### Variabili persistenti dei giocatori
+
+`mpsetvar <chi> <nome> <valore>`, `mpaddvar <chi> <nome> <numero>` e `mpunsetvar <chi> <nome>` scrivono sul **giocatore** (colonna `trigger_vars` del
+personaggio: restano dopo l'uscita e il riavvio, vanno col backup); `pvar` le legge:
+
+```yaml
+- if: {pvar: {drago_fase: "< 2"}}
+  then: [mpaddvar $n drago_fase 1, say Prima prova superata, $n.]
+```
+
+Non c'e' una sostituzione `${nome}` per queste variabili (solo per quelle di chi ha il trigger). Un mob, un oggetto o una stanza hanno le loro variabili in memoria (`mpset`).
+
+### Programmi richiamati
+
+Un trigger puo' avere un `id` e un altro trigger dello stesso possessore lo esegue con `mpcall <id>`; per le azioni condivise fra possessori (anche di zone diverse) si
+scrivono **programmi** in un file `program*.yaml` di una zona (qualunque cartella della zona, come `quest*.yaml`):
+
+```yaml
+programs:
+  - id: bentornato
+    actions:
+      - say Bentornato, $n.
+      - if: {pvar: {visite: "> 3"}}
+        then: [say Ti vedo spesso da queste parti.]
+```
+
+`mpcall bentornato` esegue le azioni con lo stesso contesto di chi lo richiama (`$n`, `$i`, `mpset`...). Prima si cerca un trigger con quell'`id` del possessore,
+poi un programma con quell'id nel mondo. I richiami uno dentro l'altro si fermano a `max_call_depth` (5), con un avviso nel log; le azioni contano sul
+limite `max_actions_per_pulse` del possessore. I programmi si rileggono alla ricarica di una zona. `pachimud validate` controlla gli id (`trigger-id-duplicate`,
+`trigger-call-missing`) e le azioni dei programmi come quelle di un mob (un oggetto o una stanza che richiama un programma con comandi da mob li vede loggare un avviso).
+
 ## Roadmap
 
 1. (fatta) mob: speech, greet, give, random, death; azioni semplici; limiti anti-loop.
@@ -291,10 +345,11 @@ descrivono i campi per l'editor.
 4. (fatta, F10.4) altre funzioni di verifica, variabili `$N $D $I $T...`, eventi `listen`, `exit` su mob/oggetti, `greet`/`fight`/`fightwashit`
    su oggetti, `wield`/`throw`/`remove`/`put`/`open`, `ocommand`/`rcommand`, `command` dei mob; comandi `mpechozone`... `mpposition`, `block`.
 5. (fatta, F9.2) eventi `all_greet`, `entry`, `command`; variabili di stato; `mptransfer all/group`; comandi MP per oggetti e stanze; mob come attori.
-6. Altri eventi: `time`; programmi che ne richiamano altri; variabili di stato persistenti.
+6. (fatta, F12.31) variabili persistenti dei giocatori, programmi richiamati (`mpcall`), `mpdelay`, altre condizioni e comandi MP (vedi sopra).
+7. Altri eventi: `time` (c'e' `hour`).
 
 ## Limiti attuali
 
-In `act` il testo e' quello tradotto nella lingua del mob; `$n` e' chi ha fatto l'azione, quando il messaggio ne ha uno. Le variabili di stato non sono persistenti.
+In `act` il testo e' quello tradotto nella lingua del mob; `$n` e' chi ha fatto l'azione, quando il messaggio ne ha uno. Le variabili di stato di mob, oggetti e stanze non sono persistenti (quelle dei giocatori si').
 `fightrnd_prog` e `fight_prog` sono un solo `fight` (a ogni round). `exit` di un mob/oggetto/stanza scatta quando
 qualcuno lascia la stanza, anche trasferito con `mptransfer`; non con `mpgoto` e `mpat`, che sono silenziosi.

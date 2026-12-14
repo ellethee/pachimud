@@ -105,6 +105,8 @@ class PachimudServer:
         """Bacheche dei messaggi: create alla prima richiesta (`messages.boards.store`)."""
         self.quest_book: QuestBook | None = None
         """Registro delle quest: letto dalle zone al primo uso (`quest.registry.get_book`)."""
+        self.trigger_programs: dict[str, Any] | None = None
+        """Programmi di zona (`program*.yaml`, `mpcall`): letti dalle zone al primo uso (`trigger.programs.get_programs`)."""
         self.transport_lines: dict[str, Line] | None = None
         """Linee di trasporto: lette dalle zone al primo uso (`transport.service.get_lines`)."""
         self.connecting = 0

@@ -215,3 +215,24 @@ def test_restart_removes_memberships_of_characters_deleted_while_the_extension_w
     assert run(service.membership(srv, "p1")) is not None
     run(service.startup_maintenance(srv, datetime(2026, 11, 25, tzinfo=UTC)))
     assert run(service.membership(srv, "p1")) is None and run(service.membership(srv, "p0")) is not None
+
+
+def test_trigger_conditions_clan_and_levels() -> None:
+    import importlib
+
+    from pachimud import registries
+
+    snap = registries.snapshot()
+    try:
+        triggers = importlib.reload(importlib.import_module("pachimud.extras.clan.triggers"))
+        member = NS(is_mob=False, clan_id="abc", clan_social=3, clan_military=0)
+        loner = NS(is_mob=False, clan_id=None, clan_social=None, clan_military=None)
+        zone_mob = NS(is_mob=True, clan_id="2011")
+        assert triggers.clan("ABC", None, member) and triggers.clan(["x", "abc"], None, member) and not triggers.clan("none", None, member)
+        assert triggers.clan("none", None, loner) and not triggers.clan("abc", None, loner)
+        assert triggers.clan(2011, None, zone_mob)  # un mob ha il `clan_id` della zona (un numero nel YAML)
+        assert triggers.clanlevel(">= 3", None, member) and not triggers.clanlevel("> 3", None, member) and triggers.clanlevel("0", None, loner)
+        assert triggers.milclanlevel("0", None, member) and not triggers.milclanlevel(">= 1", None, member)
+        assert not triggers.clanlevel("0", None, zone_mob)  # un mob non ha livelli di clan
+    finally:
+        registries.restore(snap)

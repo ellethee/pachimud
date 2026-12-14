@@ -83,6 +83,7 @@ _PERSISTED_COLLECTIONS = (
     "quests",
     "missions",
     "personal_mounts",
+    "trigger_vars",
 )
 
 
@@ -204,6 +205,8 @@ class Character(Creature):
     """Quest di zona in corso e completate (vedi `PlayerCharacter.quests`)."""
     missions: dict[str, Any] = field(default_factory=dict)
     """Punti, statistiche e missione in corso degli assegnatari (vedi `PlayerCharacter.missions`)."""
+    trigger_vars: dict[str, str] = field(default_factory=dict)
+    """Variabili persistenti dei trigger (`mpsetvar`, condizione `pvar`; vedi `PlayerCharacter.trigger_vars`)."""
     ext: ExtStates = field(default_factory=ExtStates, repr=False, compare=False)
     """Stato per personaggio delle estensioni attive, `ch.ext["nome"]` (tabella `ext_<nome>`, `hooks.character_state`): caricato col personaggio e salvato solo se cambia."""
     personal_mounts: dict[str, Any] = field(default_factory=dict)

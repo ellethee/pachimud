@@ -494,6 +494,26 @@
           "minimum": 1,
           "title": "Max Give Money",
           "type": "integer"
+        },
+        "max_call_depth": {
+          "default": 5,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Max Call Depth",
+          "type": "integer"
+        },
+        "max_delay_seconds": {
+          "default": 60,
+          "maximum": 3600,
+          "minimum": 1,
+          "title": "Max Delay Seconds",
+          "type": "integer"
+        },
+        "max_delayed": {
+          "default": 10,
+          "minimum": 1,
+          "title": "Max Delayed",
+          "type": "integer"
         }
       },
       "title": "TriggersConfig",

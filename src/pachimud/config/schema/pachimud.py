@@ -101,6 +101,12 @@ class TriggersConfig(BaseModel):
     nel log, e `validate` avvisa se un trigger scrive di piu'. 10 milioni ~ uno dei livelli piu' alti (il 50 ne chiede 70 milioni in tutto)."""
     max_give_money: int = Field(default=1_000_000, ge=1, le=2_147_483_647)
     """Monete massime di un solo `mpgivemoney`, come `max_give_exp`. Il tetto non supera l'intero a 32 bit delle colonne del database."""
+    max_call_depth: int = Field(default=5, ge=1, le=20)
+    """Quanti `mpcall` possono stare uno dentro l'altro (un programma che richiama se stesso si ferma qui, con un avviso nel log)."""
+    max_delay_seconds: int = Field(default=60, ge=1, le=3600)
+    """Attesa massima di un `mpdelay`; `validate` avvisa se un trigger scrive di piu'."""
+    max_delayed: int = Field(default=10, ge=1)
+    """Comandi in attesa (`mpdelay`) al massimo per ogni mob, oggetto o stanza: gli altri si scartano con un avviso nel log."""
 
 
 class InvasionsConfig(BaseModel):

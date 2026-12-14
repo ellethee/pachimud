@@ -12,6 +12,7 @@ from pachimud.object.object import Object
 from pachimud.server.base_manager import BaseManager
 from pachimud.hooks import ZONE_LOADERS
 from pachimud.quest import registry as quests
+from pachimud.trigger import programs
 from pachimud.transport import service as transports
 from pachimud.weather.events import emit
 from pachimud.zone.lazy_rooms import LazyRooms
@@ -214,6 +215,7 @@ class ZoneManager(BaseManager):
         self._restore_saved_rooms(zone)
         self.reset_zone(zone)
         quests.invalidate(self.srv)
+        programs.invalidate(self.srv)
         transports.invalidate(self.srv)
         emit("zone_reload", self.srv)
         return zone

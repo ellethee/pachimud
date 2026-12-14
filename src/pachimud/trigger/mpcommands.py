@@ -67,7 +67,21 @@ USAGE = {
     "mpaggressive": "mpaggressive <mob|self> <0|1|on|off>",
     "mpposition": "mpposition <chi|self> <1-9>",
     "mpquest": "mpquest give|complete|fail <chi> <quest> | mpquest advance <chi> <quest> <obiettivo>",
+    "mpsetvar": "mpsetvar <chi|all|tutti|group|gruppo> <nome> <valore>",
+    "mpaddvar": "mpaddvar <chi|all|tutti|group|gruppo> <nome> <numero>",
+    "mpunsetvar": "mpunsetvar <chi|all|tutti|group|gruppo> <nome>",
+    "mpcall": "mpcall <id di un trigger o di un programma>",
+    "mpdelay": "mpdelay <secondi> <azione>",
+    "mplog": "mplog <testo>",
+    "mpmovecorpse": "mpmovecorpse <chi> <vnum stanza>",
+    "mpobtadvance": "mpobtadvance <chi> <contatore> [quanto]",
+    "mpbreath": "mpbreath <soffio> [chi]",
+    "mphelpclan": "mphelpclan",
 }
+PVAR_BASE = {"mpsetvar": "mpset", "mpaddvar": "mpadd", "mpunsetvar": "mpunset"}
+"""I comandi sulle variabili persistenti di un giocatore -> il loro gemello sulle variabili di chi ha il trigger."""
+MAX_OBJECTIVE_STEP = 1000
+"""Quanto puo' far avanzare un contatore un solo `mpobtadvance`."""
 BOOLEANS = {"1": True, "on": True, "si": True, "true": True, "0": False, "off": False, "no": False, "false": False}
 """Il valore booleano di `mpaggressive`."""
 DICE = re.compile(r"(\d{1,4})d(\d{1,4})", re.IGNORECASE)
@@ -223,7 +237,45 @@ def _parse_position(name: str, args: list[str], bad: str) -> Parsed:
     return _outcome(len(args) == 2 and args[1].isdecimal() and 1 <= int(args[1]) <= 9, bad)
 
 
+def _parse_pvar(name: str, args: list[str], bad: str) -> Parsed:
+    """`mpsetvar|mpaddvar|mpunsetvar <chi> <nome> ...`: come `mpset`/`mpadd`/`mpunset` dopo il bersaglio."""
+    return _parse_var(PVAR_BASE[name], args[1:], bad) if len(args) > 1 else (bad, [])
+
+
+def _parse_call(name: str, args: list[str], bad: str) -> Parsed:
+    """`mpcall <id>`."""
+    ok = len(args) == 1 and re.fullmatch(r"\w+", args[0]) is not None
+    return _outcome(ok, bad, [("call", args[0])] if ok else None)
+
+
+def _parse_delay(name: str, args: list[str], bad: str) -> Parsed:
+    """`mpdelay <secondi> <azione>`: l'azione non e' un altro `mpdelay`."""
+    if len(args) < 2 or not (args[0].isdecimal() and int(args[0]) >= 1):
+        return bad, []
+    return _outcome(args[1] != "mpdelay", "mpdelay non puo' contenere un altro mpdelay")
+
+
+def _parse_breath(name: str, args: list[str], bad: str) -> Parsed:
+    """`mpbreath <soffio> [chi]`."""
+    return _outcome(len(args) in (1, 2) and re.fullmatch(r"\w+", args[0]) is not None, bad, [("breath", args[0])] if args else None)
+
+
+def _parse_advance(name: str, args: list[str], bad: str) -> Parsed:
+    """`mpobtadvance <chi> <contatore> [quanto]`."""
+    ok = len(args) in (2, 3) and re.fullmatch(r"\w+", args[1]) is not None and (len(args) == 2 or (args[2].isdecimal() and 1 <= int(args[2]) <= MAX_OBJECTIVE_STEP))
+    return _outcome(ok, bad, [("counter", args[1])] if ok else None)
+
+
+def _parse_corpse(name: str, args: list[str], bad: str) -> Parsed:
+    """`mpmovecorpse <chi> <stanza>`."""
+    ok = len(args) == 2 and args[1].isdecimal()
+    return _outcome(ok, bad, [("room", int(args[1]))] if ok else None)
+
+
 _PARSERS: dict[str, Parser] = {
+    "mpsetvar": _parse_pvar, "mpaddvar": _parse_pvar, "mpunsetvar": _parse_pvar,
+    "mpcall": _parse_call, "mpdelay": _parse_delay, "mpbreath": _parse_breath, "mpobtadvance": _parse_advance, "mpmovecorpse": _parse_corpse,
+    "mplog": lambda name, args, bad: _outcome(bool(args), bad), "mphelpclan": _arity(0),
     "mpset": _parse_var, "mpunset": _parse_var, "mpadd": _parse_var,
     "mpdamage": _parse_dice, "mpheal": _parse_dice,
     "mpgiveexp": _parse_share, "mpgivemoney": _parse_share,
@@ -464,6 +516,109 @@ def _set_var(name: str, args: list[str], ctx: Ctx) -> None:
         engine.set_var(ctx.owner, args[0], str((int(have) if re.fullmatch(r"-?\d+", have) else 0) + int(args[1])))
 
 
+def _pvar(name: str, args: list[str], ctx: Ctx) -> None:
+    """`mpsetvar`, `mpaddvar`, `mpunsetvar`: variabili persistenti dei giocatori scelti (un mob non ne ha: si salta)."""
+    base = PVAR_BASE[name]
+    for who in _select(ctx, args[0]):
+        if who.is_mob:
+            continue
+        if base == "mpset":
+            engine.set_var(who, args[1], " ".join(args[2:]))
+        elif base == "mpunset":
+            engine.set_var(who, args[1], None)
+        else:
+            have = engine.state_vars(who).get(args[1], "0")
+            engine.set_var(who, args[1], str((int(have) if re.fullmatch(r"-?\d+", have) else 0) + int(args[2])))
+
+
+_calls = 0
+"""Quanti `mpcall` sono in corso uno dentro l'altro (`triggers.max_call_depth`)."""
+
+
+def _call(args: list[str], ctx: Ctx) -> bool:
+    """`mpcall <id>`: esegue le azioni del trigger con quell'`id` di chi ha il trigger o, se non c'e', del programma di zona; falso se si fermano."""
+    from pachimud.trigger.programs import get_programs  # in funzione: rompe un ciclo di import
+
+    global _calls
+    cfg = engine.settings(ctx.srv)
+    actions = next((t.actions for t in engine.triggers_of(ctx.owner) if t.id == args[0]), None)
+    if actions is None and ctx.srv is not None and getattr(ctx.srv, "zone_manager", None) is not None and (program := get_programs(ctx.srv).get(args[0])) is not None:
+        actions = program.actions
+    if actions is None:
+        log.warning("trigger: mpcall %s: nessun trigger o programma con questo id (%s)", args[0], _owner(ctx))
+        return True
+    if _calls >= cfg.max_call_depth:
+        log.warning("trigger: mpcall %s: troppi richiami uno dentro l'altro (%s)", args[0], _owner(ctx))
+        return True
+    _calls += 1
+    try:
+        return engine._run(actions, ctx, cfg)
+    finally:
+        _calls -= 1
+
+
+def _move_corpse(args: list[str], ctx: Ctx) -> None:
+    """`mpmovecorpse <chi> <stanza>`: porta il cadavere di un giocatore (quello che e' nel mondo) nella stanza indicata."""
+    from pachimud.object.object import CORPSE_VNUM
+
+    manager = getattr(ctx.srv, "zone_manager", None)
+    target = manager.rooms.get(int(args[1])) if manager is not None else None
+    if manager is None or target is None:
+        log.warning("trigger: mpmovecorpse: la stanza %s non esiste (%s)", args[1], _owner(ctx))
+        return
+    want = f"il cadavere di {args[0]}".lower()
+    for room in list(manager.rooms.values()):
+        for obj in list(room.objects_present):
+            if obj.vnum == CORPSE_VNUM and obj.state.get("pc") and obj.short_description.lower() == want:
+                room.objects_present.remove(obj)
+                target.objects_present.append(obj)
+                return
+
+
+def _advance_objective(args: list[str], ctx: Ctx) -> None:
+    """`mpobtadvance <chi> <contatore> [quanto]`: fa avanzare un contatore degli obiettivi del giocatore (profilo dell'account)."""
+    from pachimud.objectives import service  # in funzione: rompe un ciclo di import
+
+    for who in _select(ctx, args[0]):
+        if not who.is_mob:
+            service.add(who, args[1], int(args[2]) if len(args) > 2 else 1)
+
+
+def _breathe(args: list[str], ctx: Ctx) -> None:
+    """`mpbreath <soffio> [chi]`: il mob soffia (come in combattimento: paura, vittime scelte, tiro salvezza) senza costo in mana; senza `chi` mira a chi
+    combatte o a `$n`."""
+    from pachimud.fight.breath import _BREATHS, breathe  # in funzione: rompe un ciclo di import
+
+    func = _BREATHS.get(args[0])
+    target = _find(ctx, args[1]) if len(args) > 1 else ctx.owner.fighting or (ctx.actor if ctx.actor is not None and ctx.actor.room is ctx.owner.room else None)
+    if func is None:
+        log.warning("trigger: mpbreath: il soffio '%s' non esiste (%s)", args[0], _owner(ctx))
+    elif target is not None:
+        breathe(ctx.owner, target, 0, func)
+
+
+def _help_clan(ctx: Ctx) -> None:
+    """`mphelpclan`: i mob con lo stesso `clan_id` del mob nella sua zona (liberi e non in combattimento) accorrono nella sua stanza e attaccano chi combatte."""
+    from pachimud.command.registry import execute_command
+    from pachimud.mob.behavior import is_free  # in funzione: rompe un ciclo di import
+
+    mob = ctx.owner
+    clan = getattr(mob, "clan_id", None)
+    srv = ctx.srv
+    if not clan or srv is None:
+        return
+    zone_id = getattr(mob.room, "zone_id", None)
+    enemy = mob.fighting
+    for friend in list(srv.mob_manager.mobs.values()):
+        if friend is mob or getattr(friend, "clan_id", None) != clan or friend.room is None or friend.fighting is not None or not is_free(friend):
+            continue
+        if getattr(friend.room, "zone_id", None) != zone_id:
+            continue
+        _move(friend, mob.room)
+        if enemy is not None and enemy.room is mob.room:
+            execute_command(friend, "attack", _words(enemy)[0])
+
+
 def _roll(dice: str) -> int:
     """Tira `XdY`."""
 
@@ -678,8 +833,16 @@ _HANDLERS: dict[str, Callable[[str, list[str], Ctx, int], None]] = {
     "mpload": lambda name, args, ctx, cap: _spawn(args, ctx, cap),
     "mpkill": lambda name, args, ctx, cap: _kill(args, ctx),
     "mpforce": lambda name, args, ctx, cap: _force(args, ctx),
+    "mpsetvar": lambda name, args, ctx, cap: _pvar(name, args, ctx),
+    "mpaddvar": lambda name, args, ctx, cap: _pvar(name, args, ctx),
+    "mpunsetvar": lambda name, args, ctx, cap: _pvar(name, args, ctx),
+    "mplog": lambda name, args, ctx, cap: log.info("trigger: %s: %s", _owner(ctx), " ".join(args)),
+    "mpmovecorpse": lambda name, args, ctx, cap: _move_corpse(args, ctx),
+    "mpobtadvance": lambda name, args, ctx, cap: _advance_objective(args, ctx),
+    "mpbreath": lambda name, args, ctx, cap: _breathe(args, ctx),
+    "mphelpclan": lambda name, args, ctx, cap: _help_clan(ctx),
 }
-"""L'esecuzione di ogni verbo MP (`mppurge` e' a parte: puo' togliere il mob stesso)."""
+"""L'esecuzione di ogni verbo MP (`mppurge` e `mpcall` sono a parte: possono fermare le azioni; `mpdelay` lo gestisce il motore)."""
 
 
 def run(name: str, args: list[str], ctx: Ctx, cap: int) -> bool:
@@ -694,5 +857,7 @@ def run(name: str, args: list[str], ctx: Ctx, cap: int) -> bool:
         return True
     if name == "mppurge":
         return _purge(args, ctx)
+    if name == "mpcall":
+        return _call(args, ctx)
     _HANDLERS[name](name, args, ctx, cap)
     return True

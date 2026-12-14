@@ -508,6 +508,10 @@ def alive_steps(srv: Any) -> Iterator[None]:
         engine.world_random(srv)  # `random` di stanze e oggetti
     except Exception:
         log.exception("trigger: errore nel giro random di stanze e oggetti")
+    try:
+        engine.run_delayed(srv)  # `mpdelay`
+    except Exception:
+        log.exception("trigger: errore nei comandi di mpdelay")
     spec.pulse(srv)  # `spec_proc` di stanze e oggetti
     if not cfg.alive:
         return

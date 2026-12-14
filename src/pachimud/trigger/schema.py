@@ -42,16 +42,20 @@ ROOM_VERBS = ("mpecho", "mpechoat", "mpechoaround", "mpechozone", "mpechoworld",
 zona, `mpechoworld` a tutto il mondo, `mpechoworldnozone` a tutto il mondo tranne la zona, `mpasound` alla stanza e a quelle vicine."""
 MP_VERBS = ("mptransfer", "mpgoto", "mpat", "mpload", "mppurge", "mpkill", "mpforce", "mpset", "mpunset", "mpadd", "mpdamage", "mpheal",
             "mpgiveexp", "mpgivemoney", "mpcast", "mpscast", "block", "mpopen", "mpclose", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo",
-            "mpimpugno", "mpaggressive", "mpposition", "mpquest")
+            "mpimpugno", "mpaggressive", "mpposition", "mpquest", "mpsetvar", "mpaddvar", "mpunsetvar", "mpcall", "mpdelay", "mplog", "mpmovecorpse",
+            "mpobtadvance", "mpbreath", "mphelpclan")
 """Comandi MP veri (`trigger/mpcommands.py`); oggetti e stanze possono usarli tranne `MOB_ONLY_MP` (e `mppurge self`)."""
-MOB_ONLY_MP = ("mpgoto", "mpkill", "mpforce", "mpcast", "mpscast", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo", "mpimpugno")
+MOB_ONLY_MP = ("mpgoto", "mpkill", "mpforce", "mpcast", "mpscast", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo", "mpimpugno", "mpbreath",
+               "mphelpclan")
 """I comandi MP che richiedono un corpo: li usano solo i mob."""
 CONDITION_KEYS = frozenset({"chance", "level", "hp", "sex", "race", "class", "carries", "is_player", "who", "time", "is_night", "is_fighting", "has_effect", "vnum", "var",
                             "sameroom", "cansee", "isimmort", "ispresent", "inroom", "position", "alignment", "gold", "mana", "move", "hit_points", "name", "text", "or",
                             "mobexists", "objexists", "mobinroom", "ovnumhere", "ovnumroom", "otypehere", "ovnuminv", "ovnumwear", "ovnumcarry",
                             "pcinzone", "pcinroom", "isweather", "isday", "ismonth", "ovnum", "objtype", "age", "numclass", "manaprcnt", "moveprcnt",
                             "goldbank", "isgroupnumber", "ischarmed", "ismounted", "isflying", "isfollow", "hashit", "washit", "ifsaves", "hasmonoclass",
-                            "isresistant", "isimmune", "issusceptible", "isholding", "iswearing", "stat", "quest"})
+                            "isresistant", "isimmune", "issusceptible", "isholding", "iswearing", "stat", "quest", "pvar",
+                            "pcinzonenoimmo", "pcinroomnoimmo", "isgroupnumberhere", "otyperoom", "otypeinv", "otypewear", "otypecarry", "ovnumherecomplete",
+                            "hasslotfilled", "ismobinvis", "zone", "opened", "lastcmd", "objval", "hasquest", "nquest"})
 MAX_IF_DEPTH = 25
 """Quanti `if` possono stare uno dentro l'altro."""
 
@@ -189,6 +193,43 @@ class Condition(BaseModel):
     quest: dict[str, Text] | None = None
     """Stato di quest di zona di chi e' guardato: mappa `id della quest -> stato`, uno fra `none` (mai iniziata), `active` (in corso),
     `ready` (in corso con tutti gli obiettivi fatti), `done` (completata e non in corso). Vedi `docs/quest.md`."""
+    pvar: dict[str, Text] | None = None
+    """Variabili persistenti di un giocatore (`mpsetvar`, `mpaddvar`): come `var` (uguale, confronto numerico, `/` contiene) ma su chi e' guardato;
+    un mob non le ha e la condizione e' falsa."""
+    pcinzonenoimmo: int | str | None = None
+    """Come `pcinzone` senza gli immortali. Non guarda `who`."""
+    pcinroomnoimmo: int | str | None = None
+    """Come `pcinroom` senza gli immortali. Non guarda `who`."""
+    isgroupnumberhere: int | str | None = None
+    """`isgroupnumberhere($*) OP n`: quanti del gruppo di chi e' guardato sono nella sua stanza (1 se non e' in gruppo)."""
+    otyperoom: dict[Text, Text] | None = None
+    """`otyperoom(tipo) OP n`: oggetti di quel tipo a terra nella stanza (non nei contenitori). Non guarda `who`."""
+    otypeinv: dict[Text, Text] | None = None
+    """`otypeinv(tipo) OP n`: oggetti di quel tipo in inventario di chi e' guardato."""
+    otypewear: dict[Text, Text] | None = None
+    """`otypewear(tipo) OP n`: oggetti di quel tipo indossati da chi e' guardato."""
+    otypecarry: dict[Text, Text] | None = None
+    """`otypecarry(tipo) OP n`: oggetti di quel tipo in inventario o indossati da chi e' guardato."""
+    ovnumherecomplete: dict[Text, Text] | None = None
+    """`ovnumherecomplete(vnum) OP n`: come `ovnumhere` ma conta anche gli oggetti dentro i contenitori. Non guarda `who`."""
+    hasslotfilled: Text | None = None
+    """`hasslotfilled($*) == posizione`: ha un oggetto nella posizione (nome di `ObjectWearPosition`: `HEAD`, `WIELD`, `FINGER_L`...)."""
+    ismobinvis: bool | None = None
+    """`ismobinvis($*)`: e' invisibile (effetto `INVISIBLE`)."""
+    zone: Text | None = None
+    """`zone`: l'id della zona di chi ha il trigger (testo uguale, o `/` contiene, `!=`...). Non guarda `who`."""
+    opened: dict[str, bool] | None = None
+    """`opened(dir)`: mappa `direzione -> vero/falso`; vera se l'uscita in quella direzione (`north`, `nord`, `n`...) della stanza di chi ha il trigger
+    esiste e non e' chiusa. Non guarda `who`."""
+    lastcmd: Text | None = None
+    """Il comando scritto da chi e' guardato subito prima di quello in corso (nome del comando; testo uguale, `/`, `!=`)."""
+    objval: dict[str, Text] | None = None
+    """`objval#($o) OP n`: mappa `campo del prototipo -> confronto` sull'oggetto dell'evento (`$o`): `{dice_count: ">= 2", armor_class: "> 10"}`.
+    Il campo e' quello del tipo dell'oggetto (`object/schema/loader_object.py`); un campo che l'oggetto non ha rende falsa la condizione. Non guarda `who`."""
+    hasquest: Text | None = None
+    """`hasquest($*) == id`: ha in corso la quest di zona `id` (`active` o `ready`)."""
+    nquest: int | str | None = None
+    """`nquest($*) OP n`: quante quest di zona ha in corso."""
     or_: list["Condition"] | None = Field(default=None, alias="or", min_length=1)
     """`OR`: vera se lo e' almeno una delle condizioni elencate (ognuna con le sue chiavi e il suo `who`); si combina in "e" con le altre chiavi."""
     who: Literal["n", "i"] = "n"
@@ -219,6 +260,8 @@ def if_depth(actions: list[Action]) -> int:
 class Trigger(BaseModel):
     """Un trigger: quando succede `type` (e `argument` e `chance` lo permettono) chi lo possiede esegue le `actions`."""
 
+    id: str | None = Field(default=None, pattern=r"^\w+$")
+    """Un nome per richiamare le azioni con `mpcall <id>` da un altro trigger dello stesso possessore (o da un programma di zona)."""
     type: TriggerType
     """Mob: `speech` (qualcuno dice una parola nella stanza), `greet` (un giocatore entra), `give` (riceve un oggetto), `random`
     (a ogni giro dei mob), `death` (muore), `fight` (a ogni round di combattimento), `hitprcnt` (i PF scendono sotto la percentuale
@@ -264,3 +307,25 @@ class Trigger(BaseModel):
         if if_depth(self.actions) > MAX_IF_DEPTH:
             raise ValueError(f"al massimo {MAX_IF_DEPTH} if uno dentro l'altro")
         return self
+
+
+class Program(BaseModel):
+    """Un programma di zona: azioni con un nome, che qualunque trigger richiama con `mpcall <id>`."""
+
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(pattern=r"^\w+$")
+    actions: list[Action] = Field(min_length=1)
+    """Come le `actions` di un trigger; chi richiama il programma ne e' il possessore (`$i`, `mpset`...)."""
+
+    @model_validator(mode="after")
+    def _check(self) -> "Program":
+        if if_depth(self.actions) > MAX_IF_DEPTH:
+            raise ValueError(f"al massimo {MAX_IF_DEPTH} if uno dentro l'altro")
+        return self
+
+
+class ProgramsFile(BaseModel):
+    """Un file `program*.yaml` di zona."""
+
+    model_config = ConfigDict(extra="forbid")
+    programs: list[Program] = Field(default_factory=list)

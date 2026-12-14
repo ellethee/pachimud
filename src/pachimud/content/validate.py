@@ -727,6 +727,7 @@ class _Scan:
     objects: dict[int, tuple[Any, Path, int]] = field(default_factory=dict)
     resets: list[tuple[Any, Path]] = field(default_factory=list)
     quest_files: list[tuple[Any, Path]] = field(default_factory=list)
+    program_files: list[tuple[Any, Path]] = field(default_factory=list)
     transport_files: list[tuple[Any, Path]] = field(default_factory=list)
     extra_files: dict[str, list[tuple[Any, Path, Any]]] = field(default_factory=dict)
     """I file di zona registrati da estensioni (`zone_file`): prefisso -> (dati, percorso, zona)."""
@@ -795,6 +796,7 @@ def _scan_other_files(report: Report, z: _Zone, path: Path, scan: _Scan) -> None
     """Reset, quest, trasporti, invasioni e wild di una cartella della zona, e i file che la zona non legge."""
     from pachimud.quest.schema import LoaderQuestsFile
     from pachimud.transport.schema import LoaderTransportsFile
+    from pachimud.trigger.schema import ProgramsFile
     from pachimud.zone.schema.loader_zone import LoaderResetFile
 
     if not z.model.prototypes_only:
@@ -804,6 +806,9 @@ def _scan_other_files(report: Report, z: _Zone, path: Path, scan: _Scan) -> None
     for file in sorted(path.rglob("quest*.yaml")):
         if (qdata := _load(report, file, LoaderQuestsFile)) is not None:
             scan.quest_files.append((qdata, file))
+    for file in sorted(path.rglob("program*.yaml")):
+        if (pdata := _load(report, file, ProgramsFile)) is not None:
+            scan.program_files.append((pdata, file))
     for file in sorted(path.rglob("transport*.yaml")):
         if (tdata := _load(report, file, LoaderTransportsFile)) is not None:
             scan.transport_files.append((tdata, file))
@@ -812,8 +817,8 @@ def _scan_other_files(report: Report, z: _Zone, path: Path, scan: _Scan) -> None
             if (xdata := _load(report, file, kind.model)) is not None:
                 scan.extra_files.setdefault(kind.prefix, []).append((xdata, file, z.model))
     for file in sorted(path.glob("*.yaml")):
-        if not file.name.startswith(("room", "mob", "obj", "reset", "quest", "transport", *ZONE_FILES)) and file.name != "zone.yaml":
-            names = "/".join(f"{x}*" for x in ("room", "mob", "obj", "quest", "reset", "transport", *ZONE_FILES))
+        if not file.name.startswith(("room", "mob", "obj", "reset", "quest", "program", "transport", *ZONE_FILES)) and file.name != "zone.yaml":
+            names = "/".join(f"{x}*" for x in ("room", "mob", "obj", "quest", "program", "reset", "transport", *ZONE_FILES))
             report.add(WARNING, "file-not-loaded", f"il nome non e' {names}/zone.yaml: la zona non lo legge", file)
 
 
@@ -855,7 +860,8 @@ def _check_zones(
         if kind.check is not None and not kind.provides_rooms:
             kind.check(report, scan.extra_files.get(kind.prefix, []), mobs, objects, rooms)
     stablecheck.check_stables(report, mobs, quests)
-    _check_all_triggers(report, mobs, objects, rooms, races, classes, quests)
+    programs = _check_programs(report, scan.program_files, races, classes, {"room": rooms, "mob": mobs, "object": objects, "quest": quests or {}})
+    _check_all_triggers(report, mobs, objects, rooms, races, classes, quests, programs)
     _check_flags(report, rooms, mobs, objects, inert, classes)
     _check_specs(report, rooms, mobs, objects, inert)
     _check_values(report, mobs, objects)
@@ -918,15 +924,30 @@ def _check_mobs(report: Report, mobs: dict[int, Any], objects: dict[int, Any], r
                 report.add(ERROR, "handler-missing", f"{where}: l'handler del negozio '{mob.shop.handler}' non esiste", file, at("shop", "handler"))
 
 
+def _check_programs(report: Report, files: list[tuple[Any, Path]], races: Any, classes: Any, forms: dict[str, dict[Any, Any]]) -> dict[str, Any]:
+    """I programmi dei `program*.yaml` (`mpcall`): id unici e azioni valide (come per un mob: l'id del possessore si sa solo in gioco)."""
+    found: dict[str, Any] = {}
+    for data, file in files:
+        for i, program in enumerate(data.programs):
+            if program.id in found:
+                report.add(ERROR, "trigger-id-duplicate", f"programma '{program.id}': l'id e' gia' usato", file, yaml_line(file, ("programs", i, "id")))
+            found[program.id] = program
+    for data, file in files:
+        for i, program in enumerate(data.programs):
+            _check_actions(report, f"programma {program.id}", "mob", program.actions, file, lambda *k, i=i, file=file: yaml_line(file, ("programs", i, *k)),
+                           ("actions",), races, classes, {**forms, "call": found})
+    return found
+
+
 def _check_all_triggers(report: Report, mobs: dict[int, Any], objects: dict[int, Any], rooms: dict[int, Any], races: Any, classes: Any,
-                        quests: dict[str, Any] | None = None) -> None:
+                        quests: dict[str, Any] | None = None, programs: dict[str, Any] | None = None) -> None:
     """I trigger di mob, oggetti e stanze: comandi, variabili e condizioni (il tipo e l'argomento li controlla lo schema)."""
     for kind, key, table in (("mob", "mobs", mobs), ("object", "objects", objects), ("room", "rooms", rooms)):
         for vnum, (_zone, file, i, owner) in table.items():
             field_ = "scripts" if kind == "object" else "triggers"
             if getattr(owner, field_, None):
                 _check_triggers(report, f"{kind} {vnum}", kind, owner, file, lambda *k, i=i, key=key, file=file: yaml_line(file, (key, i, *k)), races, classes, field_,
-                                forms={"room": rooms, "mob": mobs, "object": objects, "quest": quests or {}})
+                                forms={"room": rooms, "mob": mobs, "object": objects, "quest": quests or {}, "program": programs or {}})
 
 
 def _check_actions(report: Report, where: str, kind: str, actions: list[Any], file: Path, at: Any, path: tuple[Any, ...], races: Any, classes: Any,
@@ -979,6 +1000,8 @@ def _check_actions(report: Report, where: str, kind: str, actions: list[Any], fi
             report.add(ERROR, "trigger-command-unknown", f"{where}: il comando '{name}' non {why}", file, at(*here))
         elif name in MP_VERBS:
             _check_mp(report, where, name, action.split()[1:], forms, file, at(*here), COMMANDS, kind)
+            if name == "mpdelay" and len(action.split()) > 2:  # l'azione dentro l'attesa e' un'azione come le altre
+                _check_actions(report, where, kind, [" ".join(action.split()[2:])], file, lambda *_k, here=here: at(*here), (), races, classes, forms)
         for var in re.findall(r"\$(.)", VAR_REF.sub("", action)):
             if var not in VARIABLES:
                 report.add(ERROR, "trigger-variable-unknown", f"{where}: la variabile '${var}' non esiste", file, at(*here))
@@ -989,7 +1012,7 @@ def _fn_numbers(c: Any, bad: Callable[..., None]) -> None:
     from pachimud.trigger import functions as fn
     from pachimud.trigger.engine import CMP
 
-    for key in (*fn.NUMBER_KEYS[:6], *fn.CHAR_NUMBER_KEYS):
+    for key in (*fn.NUMBER_KEYS[:-1], *fn.CHAR_NUMBER_KEYS):
         value = getattr(c, key)
         if value is not None and not CMP.fullmatch(str(value)):
             bad(key, f"'{value}' non e' un numero o un confronto (es. '>= 3')")
@@ -1006,7 +1029,7 @@ def _fn_counts(report: Report, where: str, c: Any, file: Path, at: Any, loc: tup
         for arg, expr in (getattr(c, key) or {}).items():
             if not CMP.fullmatch(str(expr)):
                 bad(key, f"'{expr}' non e' un numero o un confronto (es. '> 0')", arg)
-            if key == "otypehere":
+            if key in fn.TYPE_KEYS:
                 if fn.object_type_name(str(arg)) is None:
                     bad(key, f"'{arg}' non e' un tipo di oggetto (ObjectType, 'arma', 'armatura' o un numero)", arg)
             elif not str(arg).isdigit():
@@ -1038,6 +1061,17 @@ def _fn_names(report: Report, where: str, c: Any, file: Path, at: Any, loc: tupl
     for key in ("isholding", "iswearing"):
         if getattr(c, key) is not None and not str(getattr(c, key)).isdigit():
             bad(key, f"'{getattr(c, key)}' non e' un vnum")
+    if c.hasslotfilled is not None and str(c.hasslotfilled).strip().upper() not in ObjectWearPosition.__members__:
+        bad("hasslotfilled", f"'{c.hasslotfilled}' non e' una posizione (ObjectWearPosition: {', '.join(ObjectWearPosition.__members__)})")
+    for name in c.opened or {}:
+        if name.strip().lower() not in fn.DIRECTIONS:
+            bad("opened", f"'{name}' non e' una direzione (nord, est, sud, ovest, alto, basso o l'inglese)", name)
+    for field_, expr in (c.objval or {}).items():
+        if not CMP.fullmatch(str(expr)):
+            bad("objval", f"'{expr}' non e' un numero o un confronto (es. '>= 2')", field_)
+    for name in c.pvar or {}:
+        if not re.fullmatch(r"\w+", name):
+            bad("pvar", f"'{name}' non e' un nome di variabile valido", name)
 
 
 def _check_functions(report: Report, where: str, c: Any, file: Path, at: Any, loc: tuple[Any, ...], forms: dict[str, dict[Any, Any]], classes: Any) -> None:
@@ -1070,7 +1104,11 @@ def _check_mp(report: Report, where: str, name: str, args: list[str], tables: di
         report.add(ERROR, "trigger-command-invalid", f"{where}: {name}: {err}", file, line)
         return
     for ref_kind, vnum in refs:
-        if ref_kind in tables and vnum not in tables[ref_kind]:
+        if ref_kind == "call" and "call" in tables and vnum not in tables["call"] and "$" not in str(vnum):
+            report.add(ERROR, "trigger-call-missing", f"{where}: {name}: nessun trigger di questo possessore ne' programma di zona ha l'id '{vnum}'", file, line)
+        elif ref_kind == "breath" and "$" not in str(vnum) and vnum not in known_breaths():
+            report.add(ERROR, "breath-unknown", f"{where}: {name}: il soffio '{vnum}' non e' registrato", file, line)
+        elif ref_kind in tables and vnum not in tables[ref_kind]:
             label = {"room": "la stanza", "mob": "il mob", "object": "l'oggetto", "quest": "la quest"}[ref_kind]
             report.add(ERROR, f"trigger-{ref_kind}-missing", f"{where}: {name}: {label} {vnum} non esiste", file, line)
     if name == "mpquest" and args[0].lower() == "advance" and (quest := tables["quest"].get(args[2])) is not None \
@@ -1091,8 +1129,13 @@ def _check_triggers(report: Report, where: str, kind: str, owner: Any, file: Pat
                     forms: dict[str, dict[Any, Any]]) -> None:
     """Tipo ammesso per chi lo possiede e azioni dei trigger (`trigger N` parte da 0, come lo legge l'editor)."""
 
-    for n, trigger in enumerate(getattr(owner, field_)):
+    triggers = getattr(owner, field_)
+    ids = [t.id for t in triggers if t.id]
+    forms = {**forms, "call": {**forms.get("program", {}), **dict.fromkeys(ids)}}
+    for n, trigger in enumerate(triggers):
         here = f"{where}, trigger {n}"
+        if trigger.id and ids.count(trigger.id) > 1:
+            report.add(ERROR, "trigger-id-duplicate", f"{here}: l'id '{trigger.id}' e' usato da piu' trigger dello stesso possessore", file, at(field_, n, "id"))
         if trigger.type not in OWNER_TYPES[kind]:
             report.add(ERROR, "trigger-type-not-allowed", f"{here}: il tipo '{trigger.type}' non vale per un {kind} (ammessi: {', '.join(OWNER_TYPES[kind])})", file, at(field_, n, "type"))
         _check_actions(report, here, kind, trigger.actions, file, at, (field_, n, "actions"), races, classes, forms)
