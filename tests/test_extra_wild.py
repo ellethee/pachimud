@@ -203,7 +203,7 @@ def test_switched_off_nothing_exists(wild: Any, world: Any) -> None:  # noqa: F8
     registries.unregister_module("pachimud.extras.wild")
     assert not {"location", "posizione", "surroundings", "dintorni"} & COMMANDS.keys() and "area" in COMMANDS  # `area` e' del nucleo
     assert not AREA_INFOS
-    assert "wild" not in ZONE_FILES and "Wild.Info" not in GMCP_PACKAGES and not ZONE_LOADERS and not ROOM_VIEWS
+    assert "wild" not in ZONE_FILES and "Wild.Info" not in GMCP_PACKAGES and not [k for k in ZONE_LOADERS if "wild" in k] and not ROOM_VIEWS
     hero = at(world, wild, 700101)
     assert "X" not in wild.rooms[700101].show(hero, brief=True)  # senza l'estensione nessuna mappa
 

@@ -125,9 +125,11 @@ la stanza dove agisce il comando interno (che per oggetti e stanze puo' essere s
 | `mpposition <chi\|self> <1-9>` | imposta la posizione (1 moribondo ... 8 in piedi, 9 in sella; lo 0 "morto" e' rifiutato: per uccidere c'e' `mpdamage`) |
 | `mpcast '<magia>' [chi]` | **solo mob**: lancia una magia (nome o inizio del nome, anche tra apici se ha spazi) al livello della sua classe migliore senza classe, mana, lag ne' tiro di riuscita; restano la posizione minima (un mob addormentato non lancia), i bersagli ammessi, `NO_PK`/stanze sicure e i tiri salvezza degli effetti; senza `chi` usa chi sta combattendo (o se stesso per le magie su se' stessi e ad area); `chi` puo' essere `self`. Non lancia magie su oggetti ne' lontane. `mpscast` (silenzioso) non esiste |
 
+Labirinti (estensione `pachimud.extras.maze`, `docs/labirinti.md`): `mpgenerate`, `mpdestroy`, `mpclean`.
+
 Non fatti perche' dipendono da sistemi assenti o da persistenza: `mpsetvar`, `mpsetvar2`, `mpsetvarmulti`, `mpsetvargen`, `test()`/`test2()` (variabili
 numeriche persistenti su giocatori, oggetti e stanze: usare `mpset`/`var`, che vivono solo in memoria), `mpobtadvance`, `mphelpclan`,
-`mpmountunlock` (clan, quest, cavalcature personali), `mpgenerate`/`mpdestroy`/`mpclean` (labirinti), `mpstoptime`, `mpmovecorpse`, `mplog`, `mpprop`,
+`mpmountunlock` (clan, quest, cavalcature personali), `mpstoptime`, `mpmovecorpse`, `mplog`, `mpprop`,
 `mpsetstat`/`mpsettempstat`/`mpsetresi`/`mpsetimmu` (modifiche permanenti), `mplag`/`mpunlag`/`mpsetlag` (comandi ritardati),
 `mpdico*`/`mpseguo`/`mpdo`/`mpbreath`/`mphelp` (non richiesti da F10.4: i mob possono usare `say`, `follow`, `give`...).
 
