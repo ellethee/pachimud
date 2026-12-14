@@ -16,8 +16,8 @@ theme:
   custom_dir: overrides
   language: it
   font: false
-  logo: assets/logo.svg
-  favicon: assets/logo.svg
+  logo: assets/icona.png
+  favicon: assets/icona.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

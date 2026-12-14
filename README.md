@@ -1,5 +1,7 @@
 # PachiMud
 
+<p align="center"><img src="docs/assets/pachimud.webp" alt="PachiMud: un elefante con elmo vichingo" width="320"></p>
+
 Server MUD in Python nella tradizione di DikuMUD. Contenuti (classi, razze, magie, zone) in YAML, stato dei
 giocatori in PostgreSQL, estendibile con contenuti e moduli Python. Guida per lo sviluppo: `CLAUDE.md`.
 
