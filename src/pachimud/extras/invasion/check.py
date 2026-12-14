@@ -30,6 +30,9 @@ def check_invasions(report: "Report", files: list[tuple[Any, Path, Any]], mobs: 
                     report.add(ERROR, "invasion-room-missing", f"{where}: la stanza d'ingresso {vnum} non esiste", file, yaml_line(file, ("invasions", i, "entry_rooms", j)))
                 elif not zone.bottom_vnum <= vnum <= zone.top_vnum:
                     report.add(WARNING, "invasion-room-zone", f"{where}: la stanza {vnum} non e' della zona '{zone.zone_id}' che si invade", file, yaml_line(file, ("invasions", i, "entry_rooms", j)))
+            for j, vnum in enumerate(inv.siege_rooms):
+                if vnum not in rooms:
+                    report.add(ERROR, "invasion-room-missing", f"{where}: la stanza d'assedio {vnum} non esiste", file, yaml_line(file, ("invasions", i, "siege_rooms", j)))
             for j, kind in enumerate(inv.invaders):
                 if kind.mob not in mobs:
                     report.add(ERROR, "invasion-mob-missing", f"{where}: l'invasore {kind.mob} non ha un prototipo", file, yaml_line(file, ("invasions", i, "invaders", j, "mob")))

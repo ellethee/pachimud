@@ -62,6 +62,8 @@ room:
     obj_magic: "...It has a blue glow"
     obj_glow: "...It has a bright aura"
     obj_hum: "...It emits a loud hum"
+    obj_reforged: "...It has been reforged"
+    obj_reforged_pl: "...They have been reforged"
     obj_evil_pl: "...They have a red glow"
     obj_magic_pl: "...They have a blue glow"
     obj_glow_pl: "...They have a bright aura"

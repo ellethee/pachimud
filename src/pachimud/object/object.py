@@ -69,8 +69,8 @@ class Object:
 
     @property
     def weapon_dice(self) -> tuple[int, int]:
-        """Dadi dell'arma (`value[1]`d`value[2]`), con l'eventuale usura dell'istanza."""
-        return self._get("dice_count"), self._get("die_size")
+        """Dadi dell'arma (`value[1]`d`value[2]`), con l'eventuale usura dell'istanza (`state["wear"]`: facce perse)."""
+        return self._get("dice_count"), max(0, self._get("die_size") - self.state.get("wear", 0))
 
     @property
     def is_trap(self) -> bool:

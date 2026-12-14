@@ -21,6 +21,24 @@
           "minimum": 1,
           "title": "Warning Minutes",
           "type": "integer"
+        },
+        "repair_cost_percent": {
+          "default": 100,
+          "minimum": 0,
+          "title": "Repair Cost Percent",
+          "type": "integer"
+        },
+        "eye_cost_per_level": {
+          "default": 50,
+          "minimum": 0,
+          "title": "Eye Cost Per Level",
+          "type": "integer"
+        },
+        "eye_ticks": {
+          "default": 24,
+          "minimum": 1,
+          "title": "Eye Ticks",
+          "type": "integer"
         }
       },
       "title": "InvasionsConfig",

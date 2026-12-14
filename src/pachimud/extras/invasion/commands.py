@@ -6,8 +6,8 @@ from typing import Any
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
-from pachimud.api import command
-from pachimud.extras.invasion import service
+from pachimud.api import command, find_item
+from pachimud.extras.invasion import service, smith
 from pachimud.spec.registry import spec_of
 
 GROUP = "invasion"
@@ -98,3 +98,38 @@ def invasions(character: Creature, *words: str) -> None:
         _stats(character)
     elif _smith(character):
         _list(character) if sub == "list" else _buy(character, words[1:])
+
+
+PS = f"commands.{GROUP}"
+
+
+@command("repair", min_position=Position.STANDING, aliases=("ripara",))
+def repair(character: Creature, *words: str) -> None:
+    """Dal mastro fabbro, ripara a pagamento un'armatura o un'arma consumata.
+    usage: repair <item>
+    """
+    if not words:
+        character.message(character.t(f"{PS}.repair.usage"))
+        return
+    if not _smith(character):
+        return
+    item = find_item([*character.inventory, *character.equipped.values()], words[0])
+    if item is None:
+        character.message(character.t(f"{PS}.repair.no_item"))
+        return
+    outcome, price = smith.repair(character, item)
+    character.message(character.t(f"{PS}.repair.{outcome}", name=item.short_description, price=price))
+
+
+@command("eye", min_position=Position.STANDING, aliases=("occhio",))
+def eye(character: Creature) -> None:
+    """Dal mastro fabbro, per un po' riconosci a vista gli oggetti riforgiati (Occhio del Fabbro).
+    usage: eye
+    """
+    if not _smith(character):
+        return
+    if character.is_affected(smith.EYE):
+        character.message(character.t(f"{PS}.eye.already"))
+        return
+    outcome, price = smith.grant_eye(character)
+    character.message(character.t(f"{PS}.eye.{outcome}", price=price))

@@ -1,7 +1,6 @@
 # Invasioni di zona
 
-Codice in `src/pachimud/invasion/` (`schema.py`, `service.py`), comando in
-`command/invasion.py`, controlli in `content/invasioncheck.py`.
+Estensione `pachimud.extras.invasion` (`schema.py`, `service.py`, `smith.py`, `commands.py`, `check.py`).
 
 ## Come funziona
 
@@ -30,6 +29,13 @@ Codice in `src/pachimud/invasion/` (`schema.py`, `service.py`), comando in
 | `invasioni lista` (`list`) | i premi acquistabili; serve un mob con `spec: fabbro` nella stanza |
 | `invasioni compro <premio>` (`buy`) | spende gli scalpi e consegna l'oggetto; stessa condizione |
 
+Dal mastro fabbro (`spec: fabbro`) anche:
+
+| Comando | Effetto |
+|---|---|
+| `ripara <oggetto>` (`repair`) | ripara a pagamento un'armatura (riporta la CA al massimo, meno `decay_percent` per ogni riparazione gia' fatta) o un'arma (rida' le facce perse al dado) |
+| `occhio` (`eye`) | Occhio del Fabbro: per `eye_ticks` tick riconosci a vista gli oggetti riforgiati (compare «È stato riforgiato» nella descrizione) |
+
 ## Configurazione (`pachimud.yaml`)
 
 ```yaml
@@ -37,7 +43,12 @@ invasions:
   enabled: true
   per_day: 4          # 0-4
   warning_minutes: 5  # preavviso
+  repair_cost_percent: 100  # % del valore dell'oggetto per una riparazione completa (in proporzione al consumo)
+  eye_cost_per_level: 50    # monete d'oro per livello per l'Occhio del Fabbro
+  eye_ticks: 24             # durata dell'Occhio
 ```
+
+Il Carisma sconta (o rincara) riparazioni e Occhio come i prezzi dei negozi. L'usura delle armi sta in `state["wear"]` (facce perse; a 0 l'arma si distrugge).
 
 ## Definire un'invasione (YAML)
 
@@ -50,6 +61,8 @@ invasions:
     entry_rooms: [1001, 1040]     # dove compaiono gli invasori
     weight: 1                     # peso nell'estrazione della zona
     duration_minutes: 30          # al massimo 30
+    siege_rooms: [1050]           # facoltativo: assedio, gli invasori marciano su queste stanze restando nella zona
+    siege_threshold: 3            # con tanti invasori insieme nelle stanze d'assedio l'invasione e' persa
     invaders:                     # prototipi dei mob (di solito in una zona di soli prototipi)
       - {mob: 9001, min: 2, max: 6, scalps: 1.0}
       - {mob: 9002, min: 1, max: 2, scalps: 3.0}
@@ -71,5 +84,7 @@ Pacchetto `Invasion.Info` del client grafico italiano (si manda se cambia, e com
 - Mob invasori, premi, prezzi, numero e potenza: li definisce chi costruisce. Nessuna invasione e'
   inclusa nei contenuti del pacchetto, quindi di base il calendario e' vuoto.
 - La quota del colpo di grazia e' una costante (`KILLER_BONUS`): con 7 giocatori da' 0.31/0.11 invece di 0.28/0.02 (valori «indicativi»).
-- Gli invasori non hanno un comportamento di assedio proprio: usano l'aggressivita' e il vagare dei mob normali.
-- Mancano la riparazione degli oggetti e l'Occhio del Fabbro (9.7) e lo scalpo come oggetto.
+- Assedio (`siege_rooms`): gli invasori hanno `STAY_ZONE` e, se liberi, fanno un passo ogni 4 secondi verso la stanza d'assedio piu' vicina; se `siege_threshold`
+  sono insieme nelle stanze d'assedio l'invasione finisce («assedio riuscito») e restano solo gli scalpi gia' guadagnati. Senza `siege_rooms` usano l'aggressivita' e il vagare dei mob normali.
+- Lo scalpo resta un contatore del personaggio, non un oggetto (scelta di design).
+- Riparazione: prezzo, durata dell'Occhio e quota di riparazione sono valori di questo motore. Un'arma gia' consumata prima di questa versione (dado in `overrides`) non si ripara.

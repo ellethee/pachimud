@@ -63,6 +63,8 @@ room:
     obj_magic: "...Ha un alone di luce blu"
     obj_glow: "...Ha un alone luminoso"
     obj_hum: "...Emette un forte ronzio"
+    obj_reforged: "...È stato riforgiato"
+    obj_reforged_pl: "...Sono stati riforgiati"
     obj_evil_pl: "...Hanno un alone di luce rossa"
     obj_magic_pl: "...Hanno un alone di luce blu"
     obj_glow_pl: "...Hanno un alone luminoso"

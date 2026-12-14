@@ -122,6 +122,8 @@ def object_marks(viewer: Creature, obj: Object, condition: bool = True) -> str:
         out += viewer.t(f"room.mark.obj_evil{plural}")
     if "MAGIC" in flags and viewer.is_affected("DETECT_MAGIC"):
         out += viewer.t(f"room.mark.obj_magic{plural}")
+    if obj.is_reforged and viewer.is_affected("SMITH_EYE"):  # Occhio del Fabbro (`extras/invasion/smith.py`)
+        out += viewer.t(f"room.mark.obj_reforged{plural}")
     if "GLOW" in flags:
         out += viewer.t(f"room.mark.obj_glow{plural}")
     if "HUM" in flags:

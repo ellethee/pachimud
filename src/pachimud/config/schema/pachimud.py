@@ -112,6 +112,12 @@ class InvasionsConfig(BaseModel):
     """Invasioni al giorno al massimo: ogni giorno ne cadono a caso da 1 a `per_day`, 0 non ne fa."""
     warning_minutes: int = Field(default=5, ge=1, le=30)
     """Minuti di preavviso (messaggio al mondo e `imminente` nel GMCP) prima dell'inizio."""
+    repair_cost_percent: int = Field(default=100, ge=0)
+    """Il mastro fabbro ripara un oggetto per questa percentuale del suo valore, in proporzione a quanto e' consumato (meno lo sconto del Carisma)."""
+    eye_cost_per_level: int = Field(default=50, ge=0)
+    """Monete d'oro per livello di chi chiede l'Occhio del Fabbro (meno lo sconto del Carisma)."""
+    eye_ticks: int = Field(default=24, ge=1)
+    """Durata dell'Occhio del Fabbro, in tick (ore-mud)."""
 
 
 class MountsConfig(BaseModel):

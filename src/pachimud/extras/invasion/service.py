@@ -184,6 +184,8 @@ def start(srv: Any, event: Event) -> None:
                 continue
             if "AGGRESSIVE" not in {str(f).upper() for f in mob.flags}:
                 mob.flags = [*mob.flags, "aggressive"]
+            if inv.proto.siege_rooms:
+                mob.flags = [*mob.flags, "stay_zone"]  # l'assedio resta nella zona invasa
             mob.ext["invasion"] = (event, kind.scalps)
             mob.silent_move = True
             try:
@@ -194,7 +196,31 @@ def start(srv: Any, event: Event) -> None:
     announce(srv, "started", zone=inv.name)
 
 
-def finish(srv: Any, event: Event) -> None:
+MARCH_EVERY = 4
+"""Ogni quanti secondi gli invasori di un assedio fanno un passo verso le stanze da occupare."""
+
+
+def besieged(event: Event, inv: Invasion) -> int:
+    """Quanti invasori vivi sono nelle stanze d'assedio."""
+    return sum(1 for m in alive(event) if m.room.vnum in inv.proto.siege_rooms)
+
+
+def march(event: Event, inv: Invasion) -> None:
+    """Un passo verso la stanza d'assedio piu' vicina per ogni invasore libero (in piedi, non in combattimento) che non c'e' ancora."""
+    from pachimud.command.movement import move  # in funzione: rompe un ciclo di import
+    from pachimud.zone.pathfinding import find_path
+    from pachimud.character.enums import Position
+
+    targets = set(inv.proto.siege_rooms)
+    for mob in alive(event):
+        if mob.room.vnum in targets or mob.fighting is not None or mob.position != Position.STANDING or mob.following is not None:
+            continue
+        way = find_path(mob.room, lambda r: r.vnum in targets, 1000, in_zone=True)
+        if way is not None:
+            move(mob, way.name.lower())
+
+
+def finish(srv: Any, event: Event, lost: bool = False) -> None:
     """Fine dell'invasione: gli invasori rimasti se ne vanno e gli scalpi guadagnati (interi) vanno a chi e' connesso."""
     from pachimud.fight.responsible import vanish  # in funzione: rompe un ciclo di import
 
@@ -202,7 +228,7 @@ def finish(srv: Any, event: Event) -> None:
         vanish(mob)
     event.phase = "done"
     inv = registry(srv).invasions.get(event.invasion)
-    announce(srv, "ended", zone=inv.name if inv else event.invasion)
+    announce(srv, "lost" if lost else "ended", zone=inv.name if inv else event.invasion)
     online = {c.name: c for c in _online(srv)}
     for name, fraction in event.earned.items():
         if (ch := online.get(name)) is not None:  # chi e' scollegato perde le frazioni
@@ -280,8 +306,12 @@ def tick(srv: Any, now: datetime | None = None) -> None:
                 start(srv, event)
             else:
                 event.phase = "done"  # il server era spento durante l'invasione
+        elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and besieged(event, inv) >= inv.proto.siege_threshold:
+            finish(srv, event, lost=True)  # l'assedio e' riuscito
         elif event.phase == "active" and (sec >= event.end or not alive(event)):
             finish(srv, event)
+        elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and sec % MARCH_EVERY == 0:
+            march(event, inv)
     event = next((e for e in day.events if e.phase == "active"), None)
     inv = reg.invasions.get(event.invasion) if event else None
     if event is None or inv is None:

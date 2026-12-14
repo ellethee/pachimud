@@ -25,3 +25,20 @@ invasions:
     bought: "Consegni {cost} scalpi e ricevi {name}."
   errors:
     no_smith: "Serve un mastro fabbro: qui non ce n'è nessuno."
+repair:
+  help:
+    usage: ripara <oggetto>
+    description: Dal mastro fabbro, ripara un'armatura o un'arma consumata a pagamento (repair).
+  usage: "Uso: ripara <oggetto>."
+  no_item: "Non hai nessun oggetto con quel nome."
+  not_repairable: "Il fabbro ripara solo armature e armi."
+  nothing: "{name} non ha bisogno di riparazioni (o non si può riparare di più)."
+  no_money: "Il fabbro vuole {price} monete d'oro per riparare {name}."
+  ok: "Il fabbro ripara {name} per {price} monete d'oro."
+eye:
+  help:
+    usage: occhio
+    description: "Dal mastro fabbro, ti dà per un po' l'Occhio del Fabbro: riconosci a vista gli oggetti riforgiati (eye)."
+  no_money: "Il fabbro vuole {price} monete d'oro per prestarti il suo occhio."
+  ok: "Il fabbro ti trasferisce la sua conoscenza per {price} monete d'oro: ora riconosci a vista gli oggetti riforgiati."
+  already: "Hai già l'Occhio del Fabbro."

@@ -86,12 +86,13 @@ def _damage_one(victim: "Creature", obj: Object, dam_type: int) -> bool:
     victim.message(victim.t("trap.item_damaged", item=obj.short_description, kind=victim.t(f"trap.item_kind.{dam_type}")))
     if num > 0:
         if obj.proto.object_type == "ARMOR":
-            field, limit = "armor_class", -1  # armatura: distrutta sotto lo 0
+            obj.overrides["armor_class"] = obj.armor_class - num  # armatura: distrutta sotto lo 0
+            if obj.overrides["armor_class"] > -1:
+                return False
         else:
-            field, limit = "die_size", 0  # arma: distrutta a 0 (il dado del danno)
-        obj.overrides[field] = obj.overrides.get(field, getattr(obj.proto, field)) - num
-        if obj.overrides[field] > limit:
-            return False
+            obj.state["wear"] = obj.state.get("wear", 0) + num  # arma: il dado perde `wear` facce, distrutta a 0 (si ripara dal fabbro)
+            if obj.weapon_dice[1] > 0:
+                return False
     _make_scrap(victim, obj)
     return True
 

@@ -38,6 +38,10 @@ class LoaderInvasion(BaseModel):
     """Peso nell'estrazione di quale zona viene invasa."""
     duration_minutes: int = Field(default=MAX_DURATION, ge=1, le=MAX_DURATION)
     """Durata massima; finisce prima se tutti gli invasori sono morti."""
+    siege_rooms: list[int] = []
+    """Assedio: le stanze che gli invasori marciano a occupare (restando nella zona); vuoto = vagano come mob normali."""
+    siege_threshold: int = Field(default=3, ge=1)
+    """Con tanti invasori insieme nelle `siege_rooms` l'assedio riesce e l'invasione finisce (i difensori non ottengono altro)."""
 
 
 class LoaderReward(BaseModel):

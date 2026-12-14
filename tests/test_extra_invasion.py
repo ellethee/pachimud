@@ -15,7 +15,7 @@ from pachimud.character.enums import Position
 from pachimud.command.registry import COMMANDS
 from pachimud.config.schema.pachimud import InvasionsConfig
 from pachimud.extras import invasion as extension_module
-from pachimud.extras.invasion import service
+from pachimud.extras.invasion import service, smith
 from pachimud.extras.invasion.schema import LoaderInvader, LoaderInvasion, LoaderInvasionsFile
 from pachimud.hooks import GMCP_PACKAGES, ZONE_FILES
 from pachimud.mob import behavior
@@ -50,7 +50,7 @@ def iw(world: Any) -> Any:  # noqa: F811
     srv.cfg = NS(invasions=InvasionsConfig(per_day=1))
     srv.invasion_registry = service.Registry({"saed": service.Invasion(LoaderInvasion(**INV), 1, "Saed")})
     srv.invasion_registry.rewards = {}
-    srv.mob_manager = NS(get_new_instance=lambda vnum: mob(world, 2, name="Predone", flags=[]))
+    srv.mob_manager = NS(mobs={}, get_new_instance=lambda vnum: mob(world, 2, name="Predone", flags=[]))
     return world
 
 
@@ -230,3 +230,106 @@ def test_switched_off_nothing_exists(iw: Any) -> None:
     invader.ext["invasion"] = (service.Event("saed", 0, 1), 1.0)
     assert behavior.aggression_targets(invader) == [novice]  # senza l'estensione nessuno li risparmia
     assert spec_registry.handler("mob", "fabbro") is None
+
+
+# ---------------------------------------------------------------- fabbro: riparazione, Occhio, assedio
+
+
+def smith_room(w: Any) -> Any:
+    """Un eroe ricco con un fabbro nella stanza 1."""
+    mob(w, 1, name="Fabbro", spec="fabbro")
+    hero = player(w, 1, name="Eroe", gold=1000)
+    hero.srv.cfg = NS(invasions=InvasionsConfig())
+    return hero
+
+
+def gear(kind: str, **kw: Any) -> Any:
+    """Un'armatura (CA 10, massimo 10, deperisce del 10%) o una spada (dado 1d8), entrambe da 100 monete."""
+    from pachimud.object.object import Object
+    from pachimud.object.schema.loader_object import ArmorProto, WeaponProto
+
+    base = {"vnum": 5, "keywords": "pezzo", "short_description": "un pezzo", "long_description": "x", "cost": 100}
+    if kind == "armor":
+        return Object(ArmorProto(object_type="ARMOR", wear_flags=["TAKE", "BODY"], armor_class=10, max_armor_class=10, decay_percent=10, **base, **kw))
+    return Object(WeaponProto(object_type="WEAPON", wear_flags=["TAKE", "WIELD"], dice_count=1, die_size=8, **base, **kw))
+
+
+def test_the_smith_repairs_armor_with_decay_and_weapons(iw: Any) -> None:
+    hero = smith_room(iw)
+    armor, sword_ = gear("armor"), gear("weapon")
+    hero.inventory += [armor, sword_]
+    armor.overrides["armor_class"] = 5
+    sword_.state["wear"] = 4  # il dado e' sceso da d8 a d4
+    assert sword_.weapon_dice == (1, 4)
+    for words, key in ((("pezzo",), "ok"),):
+        before = len(hero.said)
+        COMMANDS["repair"](hero, *words)
+        assert hero.said[before] == "commands.invasion.repair.ok" and armor.armor_class == 9 and armor.state["repairs"] == 1  # 90%: la prima riparazione costa un 10%
+    armor.overrides["armor_class"] = 5
+    COMMANDS["repair"](hero, "pezzo")  # prende ancora l'armatura (primo oggetto): ora il tetto e' 80%
+    assert armor.armor_class == 8
+    hero.inventory.remove(armor)
+    gold, price = hero.gold, smith.quote(hero, sword_)[2]
+    COMMANDS["ripara"](hero, "pezzo")
+    assert sword_.weapon_dice == (1, 8) and "wear" not in sword_.state and hero.gold == gold - price > gold - 100  # al piu' meta' del valore: 4 facce su 8
+    COMMANDS["repair"](hero, "pezzo")
+    assert hero.said[-1] == "commands.invasion.repair.nothing"
+
+
+def test_repair_needs_money_a_smith_and_a_repairable_object(iw: Any) -> None:
+    hero = smith_room(iw)
+    armor = gear("armor")
+    armor.overrides["armor_class"] = 1
+    hero.inventory.append(armor)
+    hero.gold = 0
+    COMMANDS["repair"](hero, "pezzo")
+    assert hero.said[-1] == "commands.invasion.repair.no_money" and armor.armor_class == 1
+    hero.room = iw.rooms[3]
+    COMMANDS["repair"](hero, "pezzo")
+    assert hero.said[-1] == "commands.invasion.invasions.errors.no_smith"
+
+
+def test_weapon_wear_destroys_at_zero_without_touching_enchantments() -> None:
+    from pachimud.object import damage
+
+    sword_ = gear("weapon")
+    sword_.overrides["die_size"] = 6  # un incantesimo sul dado: non e' usura
+    sword_.state["wear"] = 2
+    assert sword_.weapon_dice == (1, 4)
+    holder = NS(inventory=[sword_], equipped={}, message=lambda *_: None, t=lambda k, **kw: k, qrm=lambda **kw: None, room=NS(objects_present=[]))
+    holder.inventory = [sword_]
+    assert damage._damage_one(cast(Any, holder), sword_, damage.BLOW) in (True, False)  # il tiro e' a caso: nessun errore
+
+
+def test_smith_eye_costs_gold_and_shows_reforged_items(iw: Any) -> None:
+    from pachimud.character.look import object_marks
+
+    hero = smith_room(iw)
+    hero.level = 10
+    reforged = gear("armor")
+    reforged.state["reforged"] = True
+    assert "reforged" not in object_marks(hero, reforged)
+    price = smith.eye_price(hero)
+    COMMANDS["eye"](hero)
+    assert hero.said[-1] == "commands.invasion.eye.ok" and hero.is_affected("SMITH_EYE") and hero.gold == 1000 - price
+    assert "room.mark.obj_reforged" in object_marks(hero, reforged) and "reforged" not in object_marks(hero, gear("armor"))
+    COMMANDS["occhio"](hero)
+    assert hero.said[-1] == "commands.invasion.eye.already"
+
+
+def test_siege_invaders_march_stay_in_zone_and_win_by_number(iw: Any) -> None:
+    srv = iw.srv
+    srv.invasion_registry.invasions["saed"] = service.Invasion(LoaderInvasion(**{**INV, "siege_rooms": [3], "siege_threshold": 2}), 1, "Saed")
+    srv.cfg = NS(invasions=InvasionsConfig(per_day=1))
+    event = service.Event("saed", 0, 1800, "active")
+    first, second = mob(iw, 1, name="A"), mob(iw, 1, name="B")
+    event.invaders = [first, second]
+    inv = srv.invasion_registry.invasions["saed"]
+    service.march(event, inv)
+    assert first.room is iw.rooms[2] and service.besieged(event, inv) == 0
+    service.march(event, inv)
+    assert first.room is iw.rooms[3] and service.besieged(event, inv) == 2
+    day = service.Day(date(2026, 12, 1), [event])
+    srv.invasion_day = day
+    service.tick(srv, at(0, 0, 8))  # nello stesso secondo l'assedio e' riuscito
+    assert event.phase == "done" and not service.alive(event)

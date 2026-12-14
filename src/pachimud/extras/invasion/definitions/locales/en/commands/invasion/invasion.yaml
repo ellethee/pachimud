@@ -25,3 +25,20 @@ invasions:
     bought: "You hand over {cost} scalps and receive {name}."
   errors:
     no_smith: "You need a master smith: there is none here."
+repair:
+  help:
+    usage: repair <item>
+    description: At the master smith, repairs a worn armor or weapon for a fee.
+  usage: "Usage: repair <item>."
+  no_item: "You have no such item."
+  not_repairable: "The smith only repairs armor and weapons."
+  nothing: "{name} needs no repair (or cannot be repaired any further)."
+  no_money: "The smith wants {price} gold coins to repair {name}."
+  ok: "The smith repairs {name} for {price} gold coins."
+eye:
+  help:
+    usage: eye
+    description: "At the master smith, lends you the Smith's Eye for a while: you spot reforged items at a glance."
+  no_money: "The smith wants {price} gold coins to lend you his eye."
+  ok: "The smith passes on his knowledge for {price} gold coins: you now spot reforged items at a glance."
+  already: "You already have the Smith's Eye."
