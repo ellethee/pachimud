@@ -63,6 +63,9 @@ def devote(character: Creature, *words: str) -> None:
         if favor.deity_of(ch) is deity:
             ch.message(ch.t(f"{P}.devote.same", deity=deity.name))
             return
+        if not favor.allowed(ch, deity):
+            ch.message(ch.t(f"{P}.devote.refused", deity=deity.name))
+            return
         favor.choose(ch, deity)
         ch.message(ch.t(f"{P}.devote.chosen", deity=deity.name))
 

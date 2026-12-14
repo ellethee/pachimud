@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 NAME = re.compile(r"^\w+$")
 
@@ -49,6 +49,17 @@ class Deity(BaseModel):
     liked: list[str] = Field(default_factory=list)
     """Tipi di oggetto (`object_type`, es. `WEAPON`) che valgono il doppio quando si offrono."""
     gifts: list[Gift] = Field(default_factory=list)
+    min_alignment: int | None = Field(default=None, ge=-1000, le=1000)
+    max_alignment: int | None = Field(default=None, ge=-1000, le=1000)
+    """Allineamento minimo e massimo di chi sceglie la divinita' (solo alla scelta con `devote`); senza, nessun vincolo."""
+    drift: int = Field(default=5, ge=0)
+    """Punti di allineamento che il giocatore sposta verso la divinita' per ogni uccisione gradita (e nel verso opposto per una sgradita); 0 lo spegne; una divinita' `neutral` non sposta."""
+
+    @model_validator(mode="after")
+    def _range_ok(self) -> "Deity":
+        if self.min_alignment is not None and self.max_alignment is not None and self.min_alignment > self.max_alignment:
+            raise ValueError("min_alignment e' maggiore di max_alignment")
+        return self
 
     @field_validator("id")
     @classmethod

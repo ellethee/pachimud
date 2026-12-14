@@ -6,6 +6,7 @@ devote:
   status: "You serve {deity} and your favour is {favor}."
   left: "You abandon your deity: your favour goes back to zero."
   unknown: "No deity is called '{name}'."
+  refused: "{deity} does not accept a devotee like you: your nature is not fit."
   same: "You already serve {deity}."
   chosen: "You devote yourself to {deity}. Your favour restarts from zero."
 tribute:

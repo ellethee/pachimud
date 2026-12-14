@@ -17,6 +17,7 @@ sources:
 Estensione `pachimud.extras.favor`: `schema.py` descrive le divinita' (`deities*.yaml`, `zone_file`), `service.py` ha le regole (favore -1000..1000, offerta `costo/100`, uccisioni, decadimento orario), `commands.py` i comandi `devote`, `tribute`, `invoke` all'altare (spec `altare`), `triggers.py` le condizioni `isfavorpc`/`isfavorprofile` e l'azione `mpfavor`.[^src]
 
 - Stato per personaggio nella tabella `ext_favor` (`ch.ext["favor"]`: `deity`, `favor`, `offered_at`).
+- `min_alignment`/`max_alignment` limitano la scelta (solo `devote`); `drift` sposta l'allineamento del giocatore a ogni uccisione che cambia il favore.
 - Doni e maledizioni sono `apply_affect` a soglie di favore, applicati da `invoke`.
 - `pray`, `offer` e `sacrifice` sono comandi di altri sistemi: per questo i nomi diversi.
 

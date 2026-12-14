@@ -6,6 +6,7 @@ devote:
   status: "Servi {deity} e il tuo favore è {favor}."
   left: "Abbandoni la tua divinità: il favore torna a zero."
   unknown: "Nessuna divinità si chiama '{name}'."
+  refused: "{deity} non accetta un devoto come te: il tuo animo non è adatto."
   same: "Servi già {deity}."
   chosen: "Ti consacri a {deity}. Il tuo favore riparte da zero."
 tribute:

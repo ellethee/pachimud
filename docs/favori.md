@@ -19,6 +19,8 @@ deities:
     enemies: [12040]           # vnum di mob: ucciderli da' +2
     allies: [12041]            # vnum di mob: ucciderli da' -5
     liked: [WEAPON]            # tipi di oggetto che valgono il doppio come offerta
+    min_alignment: 350         # opzionale: allineamento minimo (e/o max_alignment) di chi la sceglie
+    drift: 5                   # punti di allineamento spostati per ogni uccisione (0 = niente)
     gifts:
       - {favor: 100, affect: BLESS, duration: 24, mods: {hitroll: 2, damroll: 2}}
       - {favor: -300, affect: CURSE, duration: 24, mods: {hitroll: -3}}   # soglia negativa: maledizione
@@ -26,6 +28,8 @@ deities:
 
 - `alignment`: chi uccide un mob di allineamento opposto (da 350 in su contro da -350 in giu') guadagna +2, chi uccide uno dello stesso
   allineamento perde 5; `neutral` conta solo `enemies` e `allies`.
+- `min_alignment`/`max_alignment` (opzionali, -1000..1000): `devote <id>` rifiuta chi ha un allineamento fuori dai limiti. Il controllo e' solo alla scelta: se poi l'allineamento cambia, la divinita' resta. Una divinita' malvagia: `alignment: evil`, `max_alignment: -350`.
+- `drift` (default 5): a ogni uccisione che da' favore l'allineamento del giocatore si sposta di `drift` verso quello della divinita' (`good` verso +1000, `evil` verso -1000), a ogni uccisione sgradita di `drift` nel verso opposto; `neutral` non sposta.
 - `gifts`: un dono con `favor` positivo scatta con favore **maggiore o uguale**, uno negativo con favore **minore o uguale**.
   `affect` e' il nome dell'alterazione, `mods` i punteggi cambiati (come `apply_affect`: `ac`, `hitroll`, `damroll`, `strength`, `saving_<tipo>`...).
 - `validate` controlla identificatori doppi, mob inesistenti, tipi di oggetto sconosciuti e doni con la stessa soglia.

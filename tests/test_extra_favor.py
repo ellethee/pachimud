@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from pachimud import registries
 from pachimud.character.character import Character
 from pachimud.extras import favor as extension_module
-from pachimud.extras.favor import commands, service as favor
+from pachimud.extras.favor import service as favor
 from pachimud.extras.favor.schema import Deity, DeityFile
 from pachimud.trigger.registry import ACTIONS, CONDITIONS
 
@@ -25,6 +25,11 @@ def extension() -> Iterator[None]:
     extension_module.register()
     yield
     registries.restore(snap)
+
+
+def cmd() -> Any:
+    """Il modulo dei comandi, importato solo con l'estensione accesa (a livello di modulo registrerebbe i comandi per tutti i test)."""
+    return importlib.import_module("pachimud.extras.favor.commands")
 
 
 SUN = {"id": "sole", "name": "Il Sole", "alignment": "good", "enemies": [77], "allies": [78], "liked": ["WEAPON"],
@@ -48,7 +53,7 @@ def world_pg(fake_world: Any, monkeypatch: pytest.MonkeyPatch) -> tuple[Characte
     world.pcs, world.zone_manager = {}, NS(rooms=NS(ext={}))
     favor.deities(world)["sole"] = Deity.model_validate(SUN)
     c, said = _pg(world, room)
-    monkeypatch.setattr(commands, "spec_of", lambda kind, r: "altare")
+    monkeypatch.setattr(cmd(), "spec_of", lambda kind, r: "altare")
     return c, said, world
 
 
@@ -65,18 +70,18 @@ def test_schema_rifiuta_dono_a_zero_e_id_con_spazi() -> None:
 
 def test_devote_sceglie_solo_all_altare_e_cambiare_azzera(world_pg: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     c, said, world = world_pg
-    monkeypatch.setattr(commands, "spec_of", lambda kind, r: None)
-    commands.devote(c, "sole")
+    monkeypatch.setattr(cmd(), "spec_of", lambda kind, r: None)
+    cmd().devote(c, "sole")
     assert favor.deity_of(c) is None and "errors.not_here" in said[-1]
-    monkeypatch.setattr(commands, "spec_of", lambda kind, r: "altare")
-    commands.devote(c, "sole")
+    monkeypatch.setattr(cmd(), "spec_of", lambda kind, r: "altare")
+    cmd().devote(c, "sole")
     assert favor.deity_of(c).id == "sole"  # type: ignore[union-attr]
     favor.change(c, 30)
-    commands.devote(c, "sole")
+    cmd().devote(c, "sole")
     assert favor.favor_of(c) == 30 and "devote.same" in said[-1]
-    commands.devote(c, "nessuno")
+    cmd().devote(c, "nessuno")
     assert favor.deity_of(c) is None and favor.favor_of(c) == 0
-    commands.devote(c, "ignoto")
+    cmd().devote(c, "ignoto")
     assert "devote.unknown" in said[-1]
 
 
@@ -96,23 +101,23 @@ def test_offerta_vale_costo_su_cento_il_doppio_se_gradito_e_ha_attesa(world_pg: 
     c.inventory.extend([sword, rock])
     assert favor.offer_value(sword, favor.deity_of(c)) == 14  # type: ignore[arg-type]
     assert favor.offer_value(rock, favor.deity_of(c)) == favor.OFFER_MAX  # type: ignore[arg-type]
-    commands.tribute(c, "spada")
+    cmd().tribute(c, "spada")
     assert favor.favor_of(c) == 14 and sword not in c.inventory
-    commands.tribute(c, "sasso")
+    cmd().tribute(c, "sasso")
     assert favor.favor_of(c) == 14 and rock in c.inventory and "tribute.wait" in said[-1]
     c.ext["favor"].offered_at -= favor.OFFER_WAIT
-    commands.tribute(c, "sasso")
+    cmd().tribute(c, "sasso")
     assert favor.favor_of(c) == 34
 
 
 def test_invoke_applica_doni_e_maledizioni_secondo_il_favore(world_pg: Any) -> None:
     c, said, _ = world_pg
     favor.choose(c, favor.deities(c.srv)["sole"])
-    commands.invoke(c)
+    cmd().invoke(c)
     assert "invoke.nothing" in said[-1] and "BLESS" not in c.affects
     favor.change(c, 10)
     assert [g.affect for g in favor.gifts_for(c)] == ["BLESS"]
-    commands.invoke(c)
+    cmd().invoke(c)
     assert "BLESS" in c.affects and "CURSE" not in c.affects
     favor.change(c, -100)  # -90
     assert [g.affect for g in favor.gifts_for(c)] == ["CURSE"]
@@ -174,3 +179,23 @@ def test_validate_segnala_riferimenti_e_doppioni(tmp_path: Any) -> None:
     found.clear()
     check_deities(report, [(DeityFile.model_validate({"deities": [{**SUN, "liked": ["WEAPON"]}]}), f, None)], {77: 1, 78: 1}, {}, {})
     assert found == []
+
+
+def test_vincolo_di_allineamento_alla_scelta_e_spostamento_con_le_uccisioni(world_pg: Any) -> None:
+    c, said, world = world_pg
+    favor.deities(world)["ombra"] = Deity.model_validate({"id": "ombra", "name": "L'Ombra", "alignment": "evil", "max_alignment": -350, "drift": 10})
+    c.alignment = 0
+    cmd().devote(c, "ombra")
+    assert favor.deity_of(c) is None and "devote.refused" in said[-1]
+    c.alignment = -400
+    cmd().devote(c, "ombra")
+    assert favor.deity_of(c).id == "ombra"  # type: ignore[union-attr]
+    favor.on_kill(c, _victim(alignment=800))  # buono ucciso: gradito, allineamento verso il male
+    assert c.alignment == -410 and favor.favor_of(c) == favor.KILL_ENEMY
+    favor.on_kill(c, _victim(alignment=-800))  # malvagio ucciso: sgradito, allineamento verso il bene
+    assert c.alignment == -400
+    c.alignment = -995
+    favor.on_kill(c, _victim(alignment=800))
+    assert c.alignment == -1000
+    with pytest.raises(ValidationError):
+        Deity.model_validate({**SUN, "min_alignment": 10, "max_alignment": 0})

@@ -53,6 +53,11 @@ def change(ch: Character, amount: int) -> int:
     return done
 
 
+def allowed(ch: Character, deity: Deity) -> bool:
+    """L'allineamento di `ch` rientra nei limiti della divinita' (per sceglierla)."""
+    return (deity.min_alignment is None or ch.alignment >= deity.min_alignment) and (deity.max_alignment is None or ch.alignment <= deity.max_alignment)
+
+
 def choose(ch: Character, deity: Deity | None) -> None:
     """`ch` serve `deity` (o nessuna): il favore riparte da 0."""
     row = ch.ext["favor"]
@@ -109,6 +114,8 @@ def on_kill(killer: Any, victim: Any) -> None:
         return
     if delta := kill_delta(deity, victim):
         change(who, delta)
+        if side := {"good": 1, "evil": -1, "neutral": 0}[deity.alignment]:
+            who.alignment = max(-LIMIT, min(LIMIT, who.alignment + side * deity.drift * (1 if delta > 0 else -1)))
 
 
 def hour(srv: Any) -> None:
