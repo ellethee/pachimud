@@ -1,0 +1,9 @@
+# Abilita' (comando `track`); la percentuale da' la distanza della ricerca. I testi sono nei cataloghi.
+skill_id: hunt
+kind: skill
+name: hunt
+description: Follow the traces of a creature.
+levels:
+  ranger: 2
+  barbarian: 11
+messages: {}

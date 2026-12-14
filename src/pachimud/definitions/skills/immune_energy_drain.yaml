@@ -1,0 +1,50 @@
+# Magia: come `protezione dal risucchio di energia`. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: immune_energy_drain
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- ointment
+name: immune to energy drain
+description: Immune to energy drain.
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: IMMUNE_ENERGY_DRAIN
+  duration: level // 10
+  apply:
+    immune: NEGATIVE
+  unless_affected:
+  - IMMUNE_ENERGY_DRAIN
+  already_to: caster
+messages:
+  name:
+    it: Immune al risucchio di energia
+    en: immune to energy drain
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dal risucchio di energia'
+    en: '{target} is surrounded by a protection from energy drain'
+  already:
+    it: È già protetto.
+    en: They are already protected.
+  caster:
+    it: Proteggi {target}.
+    en: You protect {target}.
+  target:
+    it: Un globo protettivo contro il risucchio di energia ti circonda.
+    en: A protective globe against energy drain surrounds you.
+  room:
+    it: '{player} protegge {target}.'
+    en: '{player} protects {target}.'
+  wear_off:
+    it: Ti senti di nuovo vulnerabile al risucchio di energia.
+    en: You feel vulnerable to energy drain again.

@@ -1,0 +1,8 @@
+assist:
+  help:
+    usage: assist <alleato>
+    description: Aiuta un alleato attaccando chi lo sta combattendo.
+  errors:
+    peaceful: "Qui nessuno dovrebbe aver bisogno di aiuto."
+    busy: "Hai già le mani occupate."
+    nobody: "Ma {target} non sta combattendo con nessuno qui."

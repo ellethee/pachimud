@@ -1,0 +1,10 @@
+help:
+  title: Help
+  category: Help
+  keywords: help, helpsearch, aiuto, caiuto
+  text: |
+    The online help explains commands and topics.
+    {G}help <topic>{x}        shows the page of the entry (an abbreviation works); a long text is paged.
+    {G}?<topic>{x}            is the short form of help (`?bank`).
+    {G}helpsearch <string>{x} lists the help entries that contain the string; without a string it lists the categories.
+    {G}help{x}                alone shows the command categories.

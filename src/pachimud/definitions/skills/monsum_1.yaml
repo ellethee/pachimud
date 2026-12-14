@@ -1,0 +1,46 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: monsum_1
+kind: spell
+item_types: [scroll, wand, staff]
+name: monsum one
+description: Monsum one.
+levels:
+  mage: 4
+  sorcerer: 4
+mana: 10
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+effects:
+- type: summon
+  mobs:
+  - 16034
+  count: 1
+messages:
+  name:
+    it: Evoca mostro 1
+    en: monsum one
+  arrives:
+    it: '{player} arriva improvvisamente.'
+    en: '{player} suddenly arrives.'
+  tunnel:
+    it: Non c'è abbastanza spazio qui per evocarlo.
+    en: There isn't enough room in here to summon that.
+  failed:
+    it: L'evocazione è fallita.
+    en: The summons failed.
+  refuses:
+    it: '{target} guarda la dimensione del tuo gruppo e si rifiuta di seguirti!'
+    en: '{target} looks at the size of your party and refuses to follow you!'
+  refuses.room:
+    it: '{target} guarda la dimensione del gruppo di {player} e si rifiuta di seguirlo!'
+    en: '{target} looks at the size of {player}''s party and refuses to follow!'
+  you:
+    it: Agiti la mano e compare una creatura!
+    en: You wave your hand, and a creature appears!
+  room:
+    it: '{player} agita la mano e compare una creatura!'
+    en: '{player} waves their hand, and a creature appears!'

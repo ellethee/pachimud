@@ -1,0 +1,7 @@
+# Abilita': non si impara da un maestro di gilda ma dal maestro di lore; i testi stanno qui.
+skill_id: read_magic
+kind: skill
+name: read magic
+description: Read magic scrolls without being a mage or cleric.
+levels: {}
+messages: {}

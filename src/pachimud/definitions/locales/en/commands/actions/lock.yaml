@@ -1,0 +1,19 @@
+lock:
+  help:
+    usage: lock <door or container> [direction]
+    description: Locks a door or a container, if you have the right key.
+  player:
+    done: "*Click*"
+  room:
+    object: "{player} locks {short}."
+    door_male: "{player} locks the {door}."
+    door_female: "{player} locks the {door}."
+    door_plain: "{player} locks the door."
+    door_secret: "{player} locks the door."
+  errors:
+    not_container: "That is not a container."
+    not_door: "That is absurd."
+    close_first: "You have to close it first."
+    no_lock: "There is no lock."
+    no_key: "You don't have the right key."
+    already_locked: "The lock is already locked."

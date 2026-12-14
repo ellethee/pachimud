@@ -1,0 +1,50 @@
+# Magia: variante di `immune al veleno`: stesso effetto. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: immune_poison_red_wyvern
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- ointment
+name: immune to red wyvern poison
+description: Immune to red wyvern poison.
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: IMMUNE_POISON_RED_WYVERN
+  duration: level // 10
+  apply:
+    m_immune: POISON
+  unless_affected:
+  - IMMUNE_POISON_RED_WYVERN
+  already_to: caster
+messages:
+  name:
+    it: Immune al veleno viverna rossa
+    en: immune to red wyvern poison
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dal veleno della viverna rossa'
+    en: '{target} is surrounded by a protection from red wyvern poison'
+  already:
+    it: È già protetto.
+    en: They are already protected.
+  caster:
+    it: Proteggi {target}.
+    en: You protect {target}.
+  target:
+    it: Senti il tuo sangue rifiutare ogni veleno.
+    en: You feel your blood reject every poison.
+  room:
+    it: '{player} protegge {target}.'
+    en: '{player} protects {target}.'
+  wear_off:
+    it: Non sei più immune al veleno.
+    en: You are no longer immune to poison.

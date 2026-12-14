@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]  # il minimo dichiarato in `requires-python` e quello di sviluppo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --frozen
+      # I test non leggono `pachimud.yaml` (git-ignored): ognuno scrive la propria config in una cartella temporanea.
+      - run: uv run --frozen pytest -q
+      - run: uv run --frozen pyright
+      - run: uv run --frozen pachimud validate --strict
+      # `locale check` legge la config: quella di esempio basta (nessun database e nessun segreto).
+      - run: cp pachimud.yaml.example pachimud.yaml
+      - run: uv run --frozen pachimud locale check
+      - name: Gli schemi JSON sono aggiornati
+        run: |
+          uv run --frozen pachimud json-schema
+          git diff --exit-code -- src/pachimud/config/schema/json-schema
+
+  # Tetti di prestazione (tests/test_perf_budget.py, marker `perf`, esclusi dalla suite di serie): soglie ~5 volte le misure su un
+  # portatile, provate anche su un solo core condiviso (circa il doppio piu' lento) con margine di oltre 2 volte. `-s` mette le misure nel log.
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.14"
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q -m perf -s
+
+  # PostgreSQL, il database vero (il job sopra usa SQLite): i test col marker `postgres` (fixture `db_url`/`empty_db`, vedi
+  # tests/testdb.py) girano su un servizio usa-e-getta. Comprendono la catena alembic completa con le estensioni di
+  # pachimud.yaml.example (`pachimud db upgrade` su un database vuoto, downgrade fino alla base e di nuovo upgrade), lo schema
+  # di `db upgrade` confrontato con quello di `db init`, le migrazioni con dati, `db copy` e i test d'integrazione col server vero.
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73  # la major di compose.yaml
+        env:
+          POSTGRES_USER: pachimud
+          POSTGRES_PASSWORD: pachimud  # servizio usa-e-getta del job, raggiungibile solo dal runner
+          POSTGRES_DB: pachimud_ci     # i test svuotano il database: il nome deve cominciare con `pachimud_ci`
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pachimud -d pachimud_ci"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      PACHIMUD_TEST_DATABASE_URL: postgresql+asyncpg://pachimud:pachimud@localhost:5432/pachimud_ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.14"
+      - run: uv sync --frozen
+      # `pachimud db backup` e i test di backup e ripristino vogliono pg_dump/pg_restore della major del servizio (quelli del runner
+      # sono piu' vecchi e pg_dump li rifiuta). Se l'installazione non riesce quei due test si saltano (tests/testdb.py::pg_tools_problem).
+      - name: pg_dump e pg_restore 17
+        continue-on-error: true
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Test sul database (PostgreSQL)
+        run: uv run --frozen pytest -q -m postgres

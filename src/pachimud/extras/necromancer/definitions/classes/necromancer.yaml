@@ -1,0 +1,147 @@
+class_id: necromancer
+index: 11
+name: Necromancer
+abbreviation: Ne
+description: A dark class that stores the souls of the dead and uses them to raise undead and infernal servants.
+attrs_priority:  # default di pachimud
+  - intelligence
+  - constitution
+  - dexterity
+  - wisdom
+  - strength
+  - charisma
+exp_per_level:  # livelli 1-50 (51-60 immortali): esperienza totale per raggiungere il livello
+  [0, 1, 1000, 2200, 4000, 7600, 14800, 29200, 58000, 109800, 203000, 371000, 621000, 871000, 1121000, 1371000, 1630000, 2000000, 2380000, 2760000, 3160000, 3600000, 4100000, 4600000, 5100000, 5600000, 6100000, 6700000, 7300000, 7900000, 8600000, 9500000, 10400000, 11300000, 12200000, 13100000, 14000000, 15200000, 16400000, 17700000, 19000000, 21000000, 23400000, 25800000, 29400000, 33000000, 38400000, 43800000, 51000000, 59000000, 70000000, 200000000, 231000000, 232000000, 233000000, 234000000, 235000000, 236000000, 237000000, 238000000, 239000000]
+titles:  # livelli 1-50; 0 e 51-60 come le altre classi
+  - {male: Uomo, female: Donna}
+  - {male: Aspirante, female: Aspirante}
+  - {male: Sperimentatore, female: Sperimentatore}
+  - {male: Studente, female: Studente}
+  - {male: Comunicatore, female: Comunicatore}
+  - {male: Becchino, female: Becchino}
+  - {male: Aspirante evocatore, female: Aspirante evocatore}
+  - {male: Evocatore minore, female: Evocatore minore}
+  - {male: Evocatore, female: Evocatore}
+  - {male: Medium, female: Medium}
+  - {male: Rianimatore di corpi, female: Rianimatore di corpi}
+  - {male: Rianimatore di ossa, female: Rianimatore di ossa}
+  - {male: Rianimatore di resti, female: Rianimatore di resti}
+  - {male: Accolito degli zombie, female: Accolito degli zombie}
+  - {male: Accolito degli scheletri, female: Accolito degli scheletri}
+  - {male: Accolito dei ghoul, female: Accolito dei ghoul}
+  - {male: Accolito dei demoni minori, female: Accolito dei demoni minori}
+  - {male: Accolito dei demoni, female: Accolito dei demoni}
+  - {male: Accolito dei demoni maggiori, female: Accolito dei demoni maggiori}
+  - {male: Accolito degli spettri, female: Accolito degli spettri}
+  - {male: Accolito dei ghast, female: Accolito dei ghast}
+  - {male: Accolito dei wight, female: Accolito dei wight}
+  - {male: Accolito dei vampiri, female: Accolito dei vampiri}
+  - {male: Accolito dei lich, female: Accolito dei lich}
+  - {male: Accolito dei diavoli, female: Accolito dei diavoli}
+  - {male: Seguace degli zombie, female: Seguace degli zombie}
+  - {male: Seguace degli scheletri, female: Seguace degli scheletri}
+  - {male: Seguace dei ghoul, female: Seguace dei ghoul}
+  - {male: Seguace dei demoni minori, female: Seguace dei demoni minori}
+  - {male: Seguace dei demoni, female: Seguace dei demoni}
+  - {male: Seguace dei demoni maggiori, female: Seguace dei demoni maggiori}
+  - {male: Seguace degli spettri, female: Seguace degli spettri}
+  - {male: Seguace dei ghast, female: Seguace dei ghast}
+  - {male: Seguace dei wight, female: Seguace dei wight}
+  - {male: Seguace dei vampiri, female: Seguace dei vampiri}
+  - {male: Seguace dei lich, female: Seguace dei lich}
+  - {male: Seguace dei diavoli, female: Seguace dei diavoli}
+  - {male: Signore degli zombie, female: Signore degli zombie}
+  - {male: Signore degli scheletri, female: Signore degli scheletri}
+  - {male: Signore dei ghoul, female: Signore dei ghoul}
+  - {male: Signore dei demoni minori, female: Signore dei demoni minori}
+  - {male: Signore dei demoni, female: Signore dei demoni}
+  - {male: Signore dei demoni maggiori, female: Signore dei demoni maggiori}
+  - {male: Signore degli spettri, female: Signore degli spettri}
+  - {male: Signore dei ghast, female: Signore dei ghast}
+  - {male: Signore dei wight, female: Signore dei wight}
+  - {male: Signore dei vampiri, female: Signore dei vampiri}
+  - {male: Signore dei lich, female: Signore dei lich}
+  - {male: Signore dei diavoli, female: Signore dei diavoli}
+  - {male: Anima dannata, female: Anima dannata}
+  - {male: Dominatore degli inferi, female: Dominatore degli inferi}
+  - {male: Immortal Warlock, female: Immortal Enchantress}
+  - {male: Immortal Warlock, female: Immortal Enchantress}
+  - {male: Immortal Warlock, female: Immortal Enchantress}
+  - {male: Immortal Warlock, female: Immortal Enchantress}
+  - {male: Immortal Warlock, female: Immortal Enchantress}
+  - {male: Immortal Warlock, female: Immortal Enchantress}
+  - {male: Avatar of Magic, female: Empress of Magic}
+  - {male: God of magic, female: Goddess of magic}
+  - {male: Implementor, female: Implementrix}
+  - {male: Implementor, female: Implementrix}
+thac0:  # per livello: piu' basso e' meglio
+  [100, 20, 20, 20, 20, 20, 19, 19, 19, 19, 19, 18, 18, 18, 18, 18, 17, 17, 17, 17, 17, 16, 16, 16, 16, 16, 15, 15, 15, 15, 15, 14, 14, 14, 14, 14, 13, 13, 13, 13, 13, 12, 12, 12, 12, 12, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+hp_gain:  # number(n, m) sotto until_level, poi flat_after; + bonus Costituzione, diviso per le classi
+  dice: [2, 6]
+  until_level: 12
+  flat_after: 1
+  con_bonus_cap: 2
+saving_throws:  # per livello (indice = livello): piu' basso e' meglio
+  para: [16, 14, 14, 14, 14, 14, 13, 13, 13, 13, 13, 11, 11, 11, 11, 11, 10, 10, 10, 10, 10, 8, 6, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  rod: [13, 11, 11, 11, 11, 11, 9, 9, 9, 9, 9, 7, 7, 7, 7, 7, 5, 5, 5, 5, 5, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  petri: [15, 13, 13, 13, 13, 13, 11, 11, 11, 11, 11, 9, 9, 9, 9, 9, 7, 7, 7, 7, 7, 5, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  breath: [17, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 11, 11, 11, 11, 11, 9, 9, 9, 9, 9, 7, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  spell: [14, 12, 12, 12, 12, 12, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+start_hp:  # 10 + un tiro di dice + bonus, diviso per le classi
+  dice: [1, 4]
+  bonus: 0
+mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
+  base: 100
+  per_level: 5
+  level_divisor: 1
+magic_order: 11  # posizione in
+cast_order: 6  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
+abilities: [memorize]  # capacita' controllate dai comandi (docs/estendere.md)
+level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
+  {below: 12, low: 6, high: 1, minimum: 3}
+
+# Fette di razza e di skill (`character/classes/overlay.py`): le razze e le magie di serie non nominano il Necromante.
+races:  # livello massimo per razza; le altre non lo ammettono
+  "*": 0
+  dark_dwarf: 50
+  drow: 50
+  half_elf: 45
+  human: 50
+race_choices:  # combinazioni selezionabili alla creazione
+  dark_dwarf:
+    - [necromancer]
+    - [warrior, necromancer]
+    - [thief, necromancer]
+    - [warrior, thief, necromancer]
+  drow:
+    - [necromancer]
+    - [warrior, necromancer]
+    - [thief, necromancer]
+    - [warrior, thief, necromancer]
+  half_elf:
+    - [warrior, necromancer]
+    - [thief, necromancer]
+  human:
+    - [necromancer]
+skills:  # a che livello impara le magie di serie (le magie solo sue hanno il livello nel proprio file)
+  animate_dead: 1
+  colour_spray: 10
+  curse: 7
+  detect_evil: 3
+  detect_invisible: 2
+  dispel_magic: 5
+  energy_drain: 20
+  faerie_fire: 5
+  fear: 8
+  fly: 11
+  fly_group: 20
+  language_lore: 1
+  pword_kill: 15
+  refresh: 5
+  second_wind: 11
+  sending: 1
+  silence: 17
+  sleep: 2
+  slow: 7
+  summon: 17
+  weakness: 4

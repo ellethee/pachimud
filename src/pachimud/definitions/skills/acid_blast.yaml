@@ -1,0 +1,53 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: acid_blast
+kind: spell
+item_types: [scroll, wand]
+name: acid blast
+description: Acid blast.
+element: acid
+levels:
+  mage: 6
+  sorcerer: 6
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 20
+effects:
+- type: damage
+  amount: dice(level, 6)
+  save: spell
+messages:
+  name:
+    it: Getto acido
+    en: acid blast
+  kill.you:
+    it: '{target} viene ridotto ad un limo appiccicoso.'
+    en: '{target} is reduced to a sticky slime.'
+  kill.victim:
+    it: Vieni colpito da un getto acido lanciato da {player}, addio mondo crudele
+    en: You are hit by an acid jet from {player}; goodbye cruel world.
+  kill.room:
+    it: '{player} trasforma {target} in una ammasso appiccicaticcio.'
+    en: '{player} turns {target} into a sticky mess.'
+  miss.you:
+    it: '{target} schiva il tuo getto acido.'
+    en: '{target} dodges your acid jet.'
+  miss.victim:
+    it: '{player} tenta di colpirti con un getto acido, ma tu eviti saggiamente quella fine.'
+    en: '{player} tries to hit you with an acid jet, but you wisely avoid that fate.'
+  miss.room:
+    it: '{target} si sposta dalla traiettoria del getto acido di {player}.'
+    en: '{target} steps out of the way of the acid jet from {player}.'
+  hit.you:
+    it: '{target} urla di dolore quando il tuo getto acido l{target_sexend} corrode.'
+    en: '{target} screams in pain as your acid jet corrodes the flesh.'
+  hit.victim:
+    it: '{player} ti colpisce con un getto acido... OUCH!'
+    en: '{player} hits you with an acid jet... OUCH!'
+  hit.room:
+    it: '{player} colpisce {target} con un getto acido, tu ti rannicchi.'
+    en: '{player} hits {target} with an acid jet; you cringe.'

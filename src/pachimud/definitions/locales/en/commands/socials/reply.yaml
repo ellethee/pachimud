@@ -1,0 +1,6 @@
+reply:
+  help:
+    usage: reply <message>
+    description: Answer the last person who sent you a tell.
+  errors:
+    nobody: Nobody has sent you a tell recently.

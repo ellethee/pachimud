@@ -1,0 +1,35 @@
+north:
+  help:
+    usage: north
+    description: Ti muove verso nord.
+south:
+  help:
+    usage: south
+    description: Ti muove verso sud.
+east:
+  help:
+    usage: east
+    description: Ti muove verso est.
+west:
+  help:
+    usage: west
+    description: Ti muove verso ovest.
+up:
+  help:
+    usage: up
+    description: Ti muove verso l'alto.
+down:
+  help:
+    usage: down
+    description: Ti muove verso giù.
+enter:
+  help:
+    usage: enter
+    description: Entra in un'uscita.
+  errors:
+    no_target: Entrare dove?
+    not_found: Non vedo {name} qui.
+exits:
+  help:
+    usage: exits
+    description: Mostra le uscite della stanza.

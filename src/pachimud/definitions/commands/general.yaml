@@ -1,0 +1,8 @@
+# Alias e metadati dei comandi del gruppo 'general' (Comandi generali). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  stop: {min_position: DEAD}
+  land: {min_position: RESTING}
+  light: {min_position: RESTING}
+  compare: {min_position: RESTING}
+  followers: {min_position: DEAD}
+  experience: {min_position: DEAD}

@@ -1,0 +1,34 @@
+class:
+  bardo:
+    name: Bard
+    description: A storyteller who fights and heals with music.
+race:
+  gnoll:
+    name: Gnoll
+    description: Hyena-headed raiders of the steppe, strong and hoarse.
+fight:
+  attack:
+    strum: {verb3: "strums", verb2: "strum", noun: "strum"}  # attack type 14 (tables/attacks.yaml)
+pacco_esempio:
+  bardo:
+    saluto: "{player} tunes the lute and sings for {target}."
+    cura: "{player} sings you a ballad that closes your wounds."
+  fischia:
+    you: "You whistle a cheerful tune."
+    room: "{player} whistles a cheerful tune."
+commands:
+  pacco:
+    nocanti:
+      help:
+        usage: nocanti
+        description: "Stop (or resume) hearing the bards' songs."
+      "on": "You will no longer hear the bards' songs."
+      "off": "You can hear the bards' songs again."
+    fiordo:
+      help:
+        usage: fiordo
+        description: "Tells the story of the fjord."
+    spinta:
+      help:
+        usage: spinta [target]
+        description: "Shoves your opponent to the ground (bards)."

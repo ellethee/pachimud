@@ -1,0 +1,4 @@
+doorbash:
+  help:
+    usage: doorbash <door> <direction>
+    description: Bashes a door down with your shoulder (barbarians).

@@ -1,0 +1,5 @@
+linkdead:
+  lost: "{player} ha perso il senso della realtà."
+  gone: "{player} svanisce nel nulla."
+  tag: " (link dead)"
+  cannot_hear: "{target} non può sentirti: è caduta la linea (link dead)."

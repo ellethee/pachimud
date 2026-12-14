@@ -1,0 +1,53 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: doorbash
+kind: skill
+name: doorbash
+description: Bash a door open.
+levels:
+  barbarian: 9
+  warrior: 9
+  paladin: 9
+  ranger: 9
+messages:
+  errors.tired:
+    it: Sei troppo stanco per farlo.
+    en: You're too tired to do that.
+  errors.mounted:
+    it: Eh certo... mentre sei in sella.
+    en: Yeah... right... while mounted.
+  errors.up:
+    it: Sei pazzo, non puoi sfondare verso l'alto!
+    en: Are you crazy, you can't door bash UPWARDS!
+  room.bewildered:
+    it: '{player} si guarda intorno, perplesso.'
+    en: '{player} looks around, bewildered.'
+  player.charge:
+    it: Carichi verso {direction}.
+    en: You charge toward {direction}.
+  room.charge:
+    it: '{player} carica verso {direction}.'
+    en: '{player} charges toward {direction}.'
+  player.wall:
+    it: Sbatti contro {door} senza effetto.
+    en: You slam against the {door} with no effect.
+  player.ouch:
+    it: OUCH!  Che male!
+    en: OUCH!  That REALLY Hurt!
+  room.wall:
+    it: '{player} sbatte contro {door} senza effetto.'
+    en: '{player} crashes against the {door} with no effect.'
+  player.burst:
+    it: Sfondi {door}, che si spalanca!
+    en: You slam into the {door}, and it bursts open!
+  room.burst:
+    it: '{player} sfonda {door}, che si spalanca!'
+    en: '{player} slams into the {door}, and it bursts open!'
+  player.nuances:
+    it: Non conosci proprio le sottigliezze dello sfondare le porte.
+    en: You just don't know the nuances of door-bashing.
+  door.wall:
+    it: il muro
+    en: wall
+  door.barrier:
+    it: la barriera
+    en: barrier

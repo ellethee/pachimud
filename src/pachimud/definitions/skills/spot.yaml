@@ -1,0 +1,89 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: spot
+kind: skill
+name: spot
+description: Spot.
+# `scan` e' degli immortali: nessuna classe impara `spot` (i mortali cercano con `track`, abilita' `hunt`).
+levels: {}
+messages:
+  errors.untrained:
+    it: Non sei stato allenato per localizzare (spot).
+    en: You haven't been trained to spot.
+  errors.nobody:
+    it: Assolutamente nessuno da nessuna parte.
+    en: Absolutely nobody anywhere.
+  player.around:
+    it: Guardandoti intorno con attenzione vedi...
+    en: Looking carefully around you, you see...
+  room.around:
+    it: '{player} scruta intensamente i dintorni.'
+    en: '{player} peers intently at the surroundings.'
+  dir.0:
+    it: a nord
+    en: to the north
+  toward.0:
+    it: nord
+    en: the north
+  dir.1:
+    it: ad est
+    en: to the east
+  toward.1:
+    it: est
+    en: the east
+  dir.2:
+    it: a sud
+    en: to the south
+  toward.2:
+    it: sud
+    en: the south
+  dir.3:
+    it: ad ovest
+    en: to the west
+  toward.3:
+    it: ovest
+    en: the west
+  dir.4:
+    it: in alto
+    en: above
+  toward.4:
+    it: l'alto
+    en: up
+  dir.5:
+    it: in basso
+    en: below
+  toward.5:
+    it: il basso
+    en: down
+  range.0:
+    it: qui
+    en: right here
+  range.1:
+    it: qui accanto
+    en: right next to you
+  range.2:
+    it: nelle vicinanze
+    en: nearby
+  range.3:
+    it: andando
+    en: going on
+  range.4:
+    it: andando
+    en: going on
+  range.5:
+    it: laggiù
+    en: down there
+  range.6:
+    it: laggiù
+    en: down there
+  range.7:
+    it: in lontananza
+    en: in the distance
+  range.8:
+    it: in lontananza
+    en: in the distance
+  player.toward:
+    it: Guardando attentamente verso {dir}, vedi...
+    en: Looking carefully toward {dir}, you see...
+  room.toward:
+    it: '{player} scruta intensamente verso {dir}.'
+    en: '{player} peers intently toward {dir}.'

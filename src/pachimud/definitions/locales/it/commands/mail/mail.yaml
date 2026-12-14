@@ -1,0 +1,32 @@
+mail:
+  help:
+    usage: mail <giocatore>
+    description: Spedisce una lettera a un giocatore (all'ufficio postale, costa 150 monete).
+check:
+  help:
+    usage: check
+    description: Chiede all'impiegato se c'è posta in attesa (all'ufficio postale).
+receive:
+  help:
+    usage: receive
+    description: "Ritira la posta in attesa (all'ufficio postale): ogni lettera diventa un foglio da leggere."
+says: "{mailman} ti dice: '{text}'"
+speech:
+  level: "Mi dispiace, devi essere di livello {level} per spedire la posta!"
+  who: "A chi vuoi mandare questa lettera?"
+  no_money: "Costa {price} monete spedire la posta."
+  unknown: "Non ho mai sentito parlare di questa persona!"
+  price: "Prendo {price} monete per la consegna. Scrivi il tuo messaggio, usa @ quando hai finito."
+  waiting: "C'è della posta in attesa per te."
+  none_check: "Mi dispiace, non hai messaggi in attesa."
+  none: "Mi dispiace, non hai messaggi in attesa."
+write:
+  intro: "Scrivi la lettera. Batti '@' quando hai finito."
+  sent: "La tua lettera per {name} è stata affidata all'impiegato."
+gives: "{mailman} ti dà un pezzo di posta."
+letter: " * * * * {server}: servizio postale * * * *\r\nData: {date}\r\n   A: {to}\r\nDa: {sender}"
+login: "C'è posta per te dallo scriba."
+errors:
+  not_here: "Mi dispiace, ma non puoi farlo qui!"
+room:
+  writes: "{player} comincia a scrivere una lettera."

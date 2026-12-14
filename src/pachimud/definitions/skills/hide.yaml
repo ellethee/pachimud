@@ -1,0 +1,23 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: hide
+kind: skill
+name: hide
+description: Hide.
+levels:
+  thief: 7
+  monk: 7
+  barbarian: 10
+  ranger: 7
+messages:
+  player.try:
+    it: Cerchi di nasconderti nell'ombra.
+    en: You attempt to hide in the shadows.
+  errors.untrained:
+    it: Non sei addestrato a nasconderti!
+    en: You're not trained to hide!
+  errors.outdoors:
+    it: Devi farlo all'aperto.
+    en: You must do this outdoors.
+  errors.mounted:
+    it: Non quando sei in sella.
+    en: Not while mounted.

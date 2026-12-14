@@ -1,0 +1,45 @@
+quaff:
+  help:
+    usage: quaff <pozione>
+    description: Beve una pozione che porti o tieni in mano.
+  errors:
+    no_item: Non hai quell'oggetto.
+    full: Il tuo stomaco non ne può più!
+    only_potions: Puoi bere solo pozioni.
+  player:
+    done: Bevi {object}, che si dissolve.
+    shatter: Il braccio ha un sussulto e {object} ti vola di mano, *SBAM*
+  room:
+    done: '{player} beve {object}.'
+    shatter: '{player} ha un sussulto e lascia cadere {object}! Si frantuma!'
+recite:
+  help:
+    usage: recite <pergamena> [bersaglio]
+    description: Recita una pergamena magica su di te, su una creatura o su un oggetto.
+  errors:
+    no_item: Non hai quell'oggetto.
+    only_scrolls: Recite si usa normalmente per le pergamene.
+    nothing: Non c'è niente qui su cui recitare la pergamena.
+    cant_read: Dopo alcuni secondi di studio, ti viene mal di testa nel tentare di capire.
+  player:
+    done: Reciti {object}, che prende fuoco.
+  room:
+    done: '{player} recita {object}.'
+use:
+  help:
+    usage: use <bastone|bacchetta> [bersaglio]
+    description: Usa un bastone o una bacchetta che tieni in mano.
+  errors:
+    not_held: Non tieni quell'oggetto in mano.
+    only_sticks: Use si usa normalmente solo per bacchette e bastoni.
+    staff_powerless: Il bastone sembra senza forze.
+    wand_powerless: La bacchetta sembra senza forze.
+    point_what: Su cosa devi puntare la bacchetta?
+    blocked: La magia è bloccata da forze sconosciute.
+    impolite: La magia scortese è vietata qui.
+  player:
+    tap: Batti {object} tre volte per terra.
+    point: Punti {object} verso {target}.
+  room:
+    tap: '{player} batte {object} tre volte per terra.'
+    point: '{player} punta {object} verso {target}.'

@@ -1,0 +1,33 @@
+# Magia: necromanzia con le anime del necromante (`character/souls.py`); i testi stanno qui, per lingua (`messages`).
+
+skill_id: extract_soul
+kind: spell
+item_types: []
+name: extract soul
+description: Extract soul.
+levels:
+  necromancer: 11
+mana: 10
+beats: 12
+min_position: STANDING
+targets:
+- OBJ_ROOM
+violent: false
+fail: 0
+object_handler: extract_soul
+messages:
+  name:
+    it: "Preleva anima"
+    en: "extract soul"
+  not_corpse:
+    it: "Non e' un cadavere!"
+    en: "That's not a corpse!"
+  no_soul:
+    it: "Da questo corpo non c'e' alcuna anima da prelevare."
+    en: "There is no soul to take from this body."
+  full:
+    it: "Non puoi immagazzinare altre anime."
+    en: "You cannot store any more souls."
+  taken:
+    it: "Un'ombra fuoriesce dal cadavere e ti penetra dritta nel cuore!"
+    en: "A shadow slips out of the corpse and pierces straight into your heart!"

@@ -1,0 +1,53 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: meteor_swarm
+kind: spell
+item_types: [scroll, wand]
+name: meteor swarm
+description: Meteor swarm.
+element: energy
+levels:
+  mage: 36
+  sorcerer: 36
+mana: 35
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 80
+effects:
+- type: damage
+  amount: dice(level, 12)
+  save: spell
+messages:
+  name:
+    it: Pioggia di meteore
+    en: meteor swarm
+  kill.you:
+    it: '{target} viene investito dalla tua pioggia di meteore'
+    en: '{target} is struck by your rain of meteors.'
+  kill.victim:
+    it: Vieni investito dalla pioggia di meteore generata da {player}
+    en: You are struck by the rain of meteors {player} generated.
+  kill.room:
+    it: '{player} annulla {target} con una pioggia di meteore'
+    en: '{player} wipes out {target} with a rain of meteors.'
+  miss.you:
+    it: '{target} sembra essere immune alla tua pioggia di meteore'
+    en: '{target} seems immune to your rain of meteors.'
+  miss.victim:
+    it: Subisci il pieno impatto della pioggia di meteore generata da {player} e poi... piu' nulla!
+    en: You take the full impact of the rain of meteors {player} generated, and then... nothing!
+  miss.room:
+    it: '{target} subisce il pieno impatto della pioggia di meteore generata da {player}, ma sembra che non ne sembra colpit{target_sexend}'
+    en: '{target} takes the full impact of the rain of meteors {player} generated, but does not seem hurt.'
+  hit.you:
+    it: Colpisci {target} con la tua pioggia di meteore
+    en: You hit {target} with your rain of meteors.
+  hit.victim:
+    it: '{player} ti colpisce con la sua pioggia di meteore, e ti stordisce'
+    en: '{player} hits you with a rain of meteors, and you are stunned.'
+  hit.room:
+    it: '{player} riduce in mille piccoli pezzettini {target} con la sua pioggia di meteore'
+    en: '{player} smashes {target} into a thousand tiny pieces with a rain of meteors.'

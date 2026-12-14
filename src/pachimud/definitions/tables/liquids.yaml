@@ -1,0 +1,18 @@
+# I liquidi: quanto un'unita' cambia ubriachezza (drunk), sazieta' (full) e
+# sete (thirst), e il nome per lingua. L'ordine e le chiavi sono quelli di `Liquid` (object/schema/loader_object.py).
+water:     {drunk: 0,  full: 1, thirst: 10, names: {it: acqua, en: water}}
+beer:      {drunk: 3,  full: 2, thirst: 5,  names: {it: birra, en: beer}}
+wine:      {drunk: 5,  full: 2, thirst: 5,  names: {it: vino, en: wine}}
+ale:       {drunk: 2,  full: 2, thirst: 5,  names: {it: birra chiara, en: ale}}
+darkale:   {drunk: 1,  full: 2, thirst: 5,  names: {it: birra scura, en: dark ale}}
+whisky:    {drunk: 6,  full: 1, thirst: 4,  names: {it: whisky, en: whisky}}
+lemonade:  {drunk: 0,  full: 1, thirst: 8,  names: {it: limonata, en: lemonade}}
+firebrt:   {drunk: 10, full: 0, thirst: 0,  names: {it: acquavite infuocata, en: firebreather}}
+localspc:  {drunk: 3,  full: 3, thirst: 3,  names: {it: specialità locale, en: local speciality}}
+slime:     {drunk: 0,  full: 4, thirst: -8, names: {it: melma, en: slime mold juice}}
+milk:      {drunk: 0,  full: 3, thirst: 6,  names: {it: latte, en: milk}}
+tea:       {drunk: 0,  full: 1, thirst: 6,  names: {it: tè, en: tea}}
+coffee:    {drunk: 0,  full: 1, thirst: 6,  names: {it: caffè, en: coffee}}
+blood:     {drunk: 0,  full: 2, thirst: -1, names: {it: sangue, en: blood}}
+saltwater: {drunk: 0,  full: 1, thirst: -2, names: {it: acqua salata, en: salt water}}
+coke:      {drunk: 0,  full: 1, thirst: 5,  names: {it: cola, en: cola}}

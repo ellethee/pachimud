@@ -1,0 +1,39 @@
+{
+  "python.analysis.autoImportCompletions": true,
+  "yaml.schemas": {
+    "./src/pachimud/config/schema/json-schema/pachimud.json": ["pachimud.yaml"],
+    "./src/pachimud/config/schema/json-schema/character-class.json": ["src/pachimud/definitions/classes/*.yaml", "definitions/classes/*.yaml"],
+    "./src/pachimud/config/schema/json-schema/race.json": ["src/pachimud/definitions/races/*.yaml", "definitions/races/*.yaml"],
+    "./src/pachimud/config/schema/json-schema/zone.json": ["definitions/zones/*/zone.yaml"],
+    "./src/pachimud/config/schema/json-schema/rooms.json": [
+      "definitions/zones/*/rooms.yaml",
+      "definitions/zones/*/rooms-*.yaml",
+      "definitions/zones/*/rooms_*.yaml"
+    ],
+    "./src/pachimud/config/schema/json-schema/mobs.json": [
+      "definitions/zones/*/mobs.yaml",
+      "definitions/zones/*/mobs-*.yaml",
+      "definitions/zones/*/mobs_*.yaml"
+    ],
+    "./src/pachimud/config/schema/json-schema/objects.json": [
+      "definitions/zones/*/objects.yaml",
+      "definitions/zones/*/objects-*.yaml",
+      "definitions/zones/*/objects_*.yaml"
+    ],
+    "./src/pachimud/config/schema/json-schema/resets.json": [
+      "definitions/zones/*/resets.yaml",
+      "definitions/zones/*/resets-*.yaml",
+      "definitions/zones/*/resets_*.yaml"
+    ]
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["src/pachimud/definitions/classes/*.yaml", "definitions/classes/*.yaml"],
+      "url": "./src/pachimud/config/schema/json-schema/character-class.json"
+    },
+    {
+      "fileMatch": ["src/pachimud/definitions/races/*.yaml", "definitions/races/*.yaml"],
+      "url": "./src/pachimud/config/schema/json-schema/race.json"
+    }
+  ]
+}

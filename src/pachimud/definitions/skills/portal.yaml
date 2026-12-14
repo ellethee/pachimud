@@ -1,0 +1,36 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: portal
+kind: spell
+item_types: [scroll, staff]
+name: portal
+description: Portal.
+levels:
+  mage: 43
+  sorcerer: 43
+mana: 50
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_WORLD
+violent: false
+fail: 0
+handler: portal
+messages:
+  name:
+    it: Portale
+    en: portal
+  no_room:
+    it: Non c'è abbastanza spazio qui!
+    en: There isn't enough room here!
+  blocked:
+    it: L'influsso di una magia antica e potente dissolve il tuo incantesimo.
+    en: The influence of an ancient and powerful magic dissolves your spell.
+  forbidden:
+    it: L'influsso di Benem o Joy blocca il tuo incantesimo!
+    en: The influence of Benem or Joy blocks your spell!
+  opens:
+    it: Una nebbia magica appare improvvisamente aprendo un varco dimensionale.
+    en: A magic mist suddenly appears, opening a dimensional gap.
+  opens.room:
+    it: Una nebbia magica appare improvvisamente aprendo un varco dimensionale.
+    en: A magic mist suddenly appears, opening a dimensional gap.

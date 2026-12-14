@@ -1,0 +1,26 @@
+# Alias e metadati dei comandi del gruppo 'actions' (Azioni). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  open: {min_position: SITTING}
+  close: {min_position: SITTING}
+  lock: {min_position: SITTING}
+  unlock: {min_position: SITTING}
+  pick: {min_position: STANDING}
+  take: {aliases: [get], min_position: RESTING}
+  put: {min_position: RESTING}
+  drop: {min_position: RESTING}
+  give: {min_position: RESTING}
+  inventory: {aliases: [inv]}
+  wear: {min_position: RESTING}
+  wield: {min_position: RESTING}
+  hold: {aliases: [grab], min_position: RESTING}
+  remove: {aliases: [rem], min_position: RESTING}
+  equipment: {aliases: [eq], min_position: SLEEPING}
+  eat: {min_position: RESTING}
+  drink: {min_position: RESTING}
+  sip: {min_position: RESTING}
+  taste: {min_position: RESTING}
+  pour: {min_position: STANDING}
+  fill: {min_position: SITTING}
+  quaff: {aliases: [bevi], min_position: RESTING}
+  recite: {min_position: STANDING}
+  use: {min_position: RESTING}

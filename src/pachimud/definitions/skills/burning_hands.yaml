@@ -1,0 +1,61 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: burning_hands
+kind: spell
+item_types: [scroll, wand, staff]
+name: burning hands
+description: Burning hands.
+element: fire
+levels:
+  mage: 6
+  sorcerer: 6
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 5
+effects:
+- type: damage
+  amount: dice(1, 4) + level // 2 + 1
+  area: true
+  heat_blind: true
+  save: spell
+  annul: true
+messages:
+  name:
+    it: Mani brucianti
+    en: burning hands
+  cast.you:
+    it: Una ventata di fiamme si apre davanti a te!
+    en: Searing flame fans out in front of you!
+  cast.room:
+    it: '{player} sprigiona un ventaglio di fiamme dalle dita!'
+    en: '{player} sends a fan of flame shooting from the fingertips!'
+  kill.you:
+    it: Riduci {target} ad un mucchietto di cenere.
+    en: You reduce {target} to a little heap of ash.
+  kill.victim:
+    it: Vieni ridotto ad un mucchietto di cenere da {player}.
+    en: You are reduced to a little heap of ash by {player}.
+  kill.room:
+    it: '{player} riduce in cenere {target}.'
+    en: '{player} burns {target} to ashes.'
+  miss.you:
+    it: Manchi {target} con le tue mani ardenti.
+    en: You miss {target} with your burning hands.
+  miss.victim:
+    it: '{player} tenta di bruciarti con le sue mani ardenti, ma fortunatamente ti manca.'
+    en: '{player} tries to burn you with burning hands, but luckily misses.'
+  miss.room:
+    it: '{player} tenta di incenerire {target}, mancandol{target_sexend}.'
+    en: '{player} tries to scorch {target} and misses.'
+  hit.you:
+    it: Bruci {target}.
+    en: You burn {target}.
+  hit.victim:
+    it: Strilli dal dolore quando {player} ti brucia.
+    en: You scream with pain when {player} burns you.
+  hit.room:
+    it: '{target} grida dal dolore per le bruciature causate da {player}.'
+    en: '{target} screams in pain from the burns caused by {player}.'

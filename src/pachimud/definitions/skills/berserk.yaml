@@ -1,0 +1,62 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: berserk
+kind: skill
+name: berserk
+description: Go berserk.
+levels:
+  barbarian: 1
+# Il comando `berserk` (`type: skill` in commands/fight.yaml) esegue questa azione (skill/actions.py, docs/estendere.md).
+# La furia toglie precisione e da' piu' danno (`thac0` e `weapon_damage` di fight/combat.py) e passa quando lo scontro finisce.
+action:
+  peaceful: true
+  ability: berserk
+  no_target: "skill:berserk.errors.need_fight"
+  self_target: "skill:berserk.errors.self"
+  checks:
+    - {if: victim_mounted, say: "skill:berserk.errors.mounted"}
+    - {if: affected_berserk, say: "skill:berserk.errors.already"}
+  roll: "number(0, 101)"
+  success:  # il mana non e' un requisito: si spende e basta
+    - {type: mana, amount: 15, if: victim_alive}
+    - {type: affect, name: BERSERK, duration: 9999, if: victim_alive}  # finisce con lo scontro (`stop_fighting`)
+    - {type: message, key: done, if: victim_alive}
+    - {type: wait, who: victim, pulses: pulse}
+    - {type: wait, pulses: "pulse * 3"}
+  failure:
+    - {type: message, key: fail}
+    - {type: learn, cap: 90}
+    - {type: wait, pulses: "pulse * 3"}
+messages:
+  errors.need_fight:
+    it: Devi iniziare a combattere prima di poter andare in furia.
+    en: You need to begin fighting before you can go berserk.
+  errors.self:
+    it: Oggi siamo simpatici, eh...
+    en: Aren't we funny today...
+  errors.mounted:
+    it: Non puoi andare in furia in sella!
+    en: You can't berserk while mounted!
+  errors.already:
+    it: Sei gia' in furia!
+    en: You are already berserked!
+  player.fail:
+    it: Non riesci proprio ad arrabbiarti abbastanza adesso.
+    en: You can't seem to get mad enough right now.
+  room.fail:
+    it: '{player} ringhia tra se'' e se'' e sembra molto arrabbiato!'
+    en: '{player} growls at themself, and looks very angry!'
+  player.done:
+    it: La follia ti prende velocemente!
+    en: The madness overtakes you quickly!
+  room.done:
+    it: '{player} ringhia tra se'' e se'' e si getta in una furia omicida!'
+    en: '{player} growls at themself, and whirls into a killing frenzy!'
+  player.calm:
+    it: Ti sei calmato.
+    en: You calm down.
+  room.calm:
+    it: '{player} sembra essersi calmato!'
+    en: '{player} seems to have calmed down!'
+  errors.cannot_flee:
+    it: Non riesci a pensare ad altro che alla battaglia!
+    en: You can think of nothing but the battle!

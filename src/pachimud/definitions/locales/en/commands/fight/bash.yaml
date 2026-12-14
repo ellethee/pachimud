@@ -1,0 +1,4 @@
+bash:
+  help:
+    usage: bash [target]
+    description: Slams your opponent to the ground (warriors, paladins, rangers, barbarians).

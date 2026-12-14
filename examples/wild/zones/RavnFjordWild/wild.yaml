@@ -1,0 +1,43 @@
+---
+# Blocco 25 (vnum 2500000 + x * 100 + y). `@` in mappa e' l'ingresso (2,9), che porta al sentiero di Ravnfjord (stanza 400018).
+blocks:
+  - block: 25
+    name: Le lande di Ravnfjord
+    terrains:
+      ":":
+        name: Un sentiero battuto
+        description: Un sentiero di terra battuta serpeggia tra l'erba bassa, segnato da solchi di carri e da impronte di stivali.
+        sector_type: FIELD
+      ".":
+        name: Una distesa di prati
+        description: Prati aperti, battuti dal vento del fiordo; l'erba alta ondeggia fino all'orizzonte.
+        sector_type: FIELD
+      "*":
+        name: Una foresta di abeti
+        description: Abeti scuri e fitti chiudono la vista; il sottobosco è umido e coperto di aghi.
+        sector_type: FOREST
+      "^":
+        name: Una collina rocciosa
+        description: Dossi di roccia e muschio, con rade macchie di ginepro; il terreno sale e scende senza tregua.
+        sector_type: HILLS
+      "~":
+        name: Le acque del fiordo
+        description: L'acqua scura e profonda del fiordo, troppo fredda e troppo larga per essere guadata.
+        sector_type: WATER_NOSWIM
+    rows:
+      - "^^^^....**"
+      - "^^^.....**"
+      - "^^....:***"
+      - "....::.***"
+      - "...::....*"
+      - "..::......"
+      - "..:.....~~"
+      - "..:....~~~"
+      - "..:...~~~~"
+      - "..:..~~~~~"
+    links:
+      - x: 2
+        y: 9
+        direction: SOUTH
+        target_vnum: 400018
+        description: A sud, oltre l'erba alta, si intravede il sentiero che porta alla porta est di Ravnfjord.

@@ -1,0 +1,4 @@
+heroic:
+  help:
+    usage: heroic
+    description: Rescue a grouped companion by leaping to the front of the battle (paladins).

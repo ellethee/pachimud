@@ -1,0 +1,4 @@
+warcry:
+  help:
+    usage: warcry [bersaglio]
+    description: Un grido di guerra sacro che ferisce il nemico (paladini).

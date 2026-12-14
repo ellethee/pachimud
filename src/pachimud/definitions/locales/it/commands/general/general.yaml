@@ -1,0 +1,81 @@
+stop:
+  help:
+    usage: stop
+    description: Interrompe lo studio degli incantesimi in corso.
+  nothing: "Non stai facendo nulla da interrompere."
+land:
+  help:
+    usage: land
+    description: Torna a terra, terminando l'incantesimo di volo attivo.
+  not_flying: "Non stai volando."
+  done: "Scendi a terra."
+  room: "{player} scende a terra."
+light:
+  help:
+    usage: light
+    description: Dice se nella stanza c'è almeno una sorgente di luce.
+  lit: "C'è luce a sufficienza per vedere."
+  dark: "Qui è buio: non c'è alcuna sorgente di luce."
+compare:
+  help:
+    usage: compare <primo oggetto> <secondo oggetto>
+    description: Confronta a vista due armi o due armature che porti.
+  usage: "Confrontare quali oggetti? Usa: confronto <primo> <secondo>."
+  not_found: "Non porti uno dei due oggetti."
+  mismatch: "Puoi confrontare solo due armi oppure due armature."
+  better: "A prima vista {first} è meglio di {second}."
+  worse: "A prima vista {first} è peggio di {second}."
+  equal: "A prima vista {first} e {second} si equivalgono."
+colors:
+  help:
+    usage: colors
+    description: Elenca i colori e i codici $cSSTT per colorare il testo.
+  header: "Codici dei colori (forma $cSSTT: SS sfondo, TT testo; il predefinito è c0007):"
+  footer: "Lo sfondo (00-07) si combina solo con testi dal 08 al 15. Chiudi sempre con c0007."
+  names:
+    black: nero
+    red: rosso
+    green: verde
+    ochre: giallo ocra
+    blue: blu
+    purple: viola
+    aqua: verde acqua
+    light_gray: grigio chiaro
+    dark_gray: grigio scuro
+    bright_red: rosso acceso
+    lime: verde lime
+    light_yellow: giallo chiaro
+    electric_blue: blu elettrico
+    cyclamen: ciclamino
+    sky_blue: celeste
+    white: bianco
+channels:
+  help:
+    usage: channels
+    description: Elenca i canali che senti e quelli che hai spento.
+  header: "Canali di comunicazione:"
+  row: "  {channel}: {state}"
+  "on": "attivo"
+  "off": "spento"
+  names:
+    say: dico (stanza)
+    gossip: parlo (zona)
+    shout: urlo
+    auction: aste
+    tell: messaggi privati
+followers:
+  help:
+    usage: followers
+    description: Riassume i tuoi seguaci, con punti ferita e durata residua.
+  none: "Non hai seguaci."
+  header: "I tuoi seguaci:"
+  row: "  {name}: PF {hp}/{hp_max}, durata {ticks} ore ({here})"
+  here: "qui"
+  away: "lontano"
+experience:
+  help:
+    usage: experience
+    description: Esperienza accumulata e punti mancanti al livello successivo per ogni classe.
+  total: "Esperienza accumulata: {exp}."
+  row: "  {name} (livello {level}): mancano {missing} PE al livello successivo."
+  max: "  {name} (livello {level}): livello massimo raggiunto."

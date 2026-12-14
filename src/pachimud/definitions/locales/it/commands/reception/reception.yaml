@@ -1,0 +1,47 @@
+offer:
+  help:
+    usage: offer
+    description: Il receptionist dice quanto costa custodire il tuo equipaggiamento (solo alla locanda).
+rent:
+  help:
+    usage: rent
+    description: "Lasci il gioco in pensione: il receptionist custodisce il tuo equipaggiamento (solo alla locanda)."
+forcerent:
+  help:
+    usage: forcerent <nome>|alldead
+    description: Manda in pensione un giocatore, o tutti i link dead, e lo fa uscire dal gioco.
+  who: "Mandare in pensione chi? (forcerent <nome>|<alldead>)"
+  nobody: Non c'è nessuno con quel nome nel mondo.
+  cannot: Non puoi mandarlo in pensione!
+  rented: "{player} è in pensione e ha lasciato il gioco."
+  kept: "{player} ha lasciato il gioco, ma non è stato possibile mandarlo in pensione: il suo equipaggiamento resta com'è."
+  dead: "Link dead mandati via: {count}."
+says: "{receptionist} ti dice '{text}'"
+speech:
+  cost: "Ti costerà {cost} monete al giorno."
+  rare_few: "Porti {count} oggetti rari."
+  rare_some: "Hmm, porti {count} oggetti rari, bene."
+  rare_many: "Hai {count} oggetti rari, ottimo lavoro."
+  rare_wow: "WOW! Porti {count} oggetti rari, lavoro eccellente!"
+  poor: "Ma vedo che non puoi permettertelo."
+  god: "Beh, visto che sei un Dio, credo che vada bene."
+  nothing: "Ma non porti niente?"
+  limited: "Mi dispiace, ma non posso custodire più di {cap} oggetti rari."
+  too_many: "Mi dispiace, ma non posso custodire più di {cap} oggetti."
+  refused: "Non posso tenere {object}."
+  blind: "Non riesco a trattare con chi non vedo!"
+item: "{object:>40} : {cost:>7} monete al giorno {rare}"
+rare: "[RARO]"
+renting:
+  player: "{receptionist} mette le tue cose nella cassaforte e ti accompagna in stanza."
+  room: "{receptionist} accompagna {player} nella sua stanza."
+room:
+  bill: "{receptionist} presenta il conto a {player}."
+  tears: "{receptionist} scoppia in lacrime."
+errors:
+  not_here: Mi dispiace, ma non puoi farlo qui!
+  asleep: "{receptionist} non riesce a parlarti..."
+  monk: "I tuoi voti ti vietano di portare più di {cap} oggetti."
+bill: "Il conto della pensione è di {amount} monete."
+bank_paid: "Non avevi abbastanza monete: {amount} monete sono state prelevate dal tuo conto in banca."
+sold: "Hai finito i soldi. La tua roba è stata venduta."

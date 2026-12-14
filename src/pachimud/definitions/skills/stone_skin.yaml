@@ -1,0 +1,41 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: stone_skin
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: stone skin
+description: Stone skin.
+levels:
+  mage: 26
+  sorcerer: 26
+mana: 20
+beats: 24
+min_position: STANDING
+targets:
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: STONE_SKIN
+  duration: level
+  apply:
+    ac: -40
+    immune: PIERCE
+  unless_affected:
+  - STONE_SKIN
+messages:
+  name:
+    it: Pelle di pietra
+    en: stone skin
+  look:
+    it: 'La pelle di {target} ha la consistenza del granito duro'
+    en: '{target}''s skin has taken on the consistency of hard granite'
+  target:
+    it: 'La tua pelle si trasforma in una sostanza simile alla roccia.'
+    en: Your skin turns to a stone-like substance.
+  room:
+    it: La pelle di {target} diventa grigia e simile al granito.
+    en: '{target}''s skin turns grey and granite-like.'
+  wear_off:
+    it: 'La tua pelle torna normale.'
+    en: Your stone skin returns to normal.

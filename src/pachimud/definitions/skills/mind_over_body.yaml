@@ -1,0 +1,38 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: mind_over_body
+kind: spell
+item_types: [scroll, wand, staff]
+name: mind over body
+description: Mind over body.
+levels:
+  psi: 14
+mana: 60
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: MIND_OVER_BODY
+  duration: '12'
+  unless_affected:
+  - MIND_OVER_BODY
+messages:
+  name:
+    it: Mente sul corpo
+    en: mind over body
+  already:
+    it: Il tuo corpo non ha bisogno di mangiare o bere!
+    en: Your body does not need to eat or drink!
+  target:
+    it: 'Con la mente obblighi il tuo corpo a non richiedere cibo od acqua!'
+    en: You force your body not to need food and water!
+  room:
+    it: '{target} appare assorto in meditazione.'
+    en: '{target} appears lost in meditation.'
+  wear_off:
+    it: 'Senti rumori provenire dal tuo stomaco.'
+    en: Your body needs food and water again.

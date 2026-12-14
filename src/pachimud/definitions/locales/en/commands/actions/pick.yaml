@@ -1,0 +1,21 @@
+pick:
+  help:
+    usage: pick <door or container> [direction]
+    description: Picks the lock of a door or a container without the key.
+  player:
+    done: "The lock quickly yields to your skill."
+  room:
+    object: "{player} gets the better of the lock of {short}."
+    door_male: "{player} deftly picks the lock of the {door}."
+    door_female: "{player} deftly picks the lock of the {door}."
+    door_plain: "{player} picks the lock."
+    door_secret: "{player} picks the lock."
+  errors:
+    not_thief: "You're no thief!"
+    failed: "You failed to pick the lock."
+    not_container: "That is not a container."
+    not_door: "That is absurd."
+    not_closed: "But it isn't even closed!"
+    not_locked: "But it isn't locked!"
+    no_lock: "There doesn't seem to be a lock."
+    pickproof: "I don't think you can pick THIS lock."

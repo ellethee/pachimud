@@ -1,0 +1,94 @@
+pull:
+  help:
+    usage: pull <cosa> [direzione]
+    description: Tira qualcosa per aprire o richiudere un passaggio.
+push:
+  help:
+    usage: push <cosa> [direzione]
+    description: Spinge qualcosa per aprire o richiudere un passaggio.
+lift:
+  help:
+    usage: lift <cosa> [direzione]
+    description: Solleva qualcosa per aprire o richiudere un passaggio.
+turn:
+  help:
+    usage: turn <cosa> [direzione]
+    description: Gira qualcosa per aprire o richiudere un passaggio.
+twist:
+  help:
+    usage: twist <cosa> [direzione]
+    description: Svita qualcosa per aprire o richiudere un passaggio.
+dig:
+  help:
+    usage: dig <cosa> [direzione]
+    description: Scava, con l'attrezzo adatto, per aprire un passaggio.
+cut:
+  help:
+    usage: cut <cosa> [direzione]
+    description: Taglia, con l'attrezzo adatto, per aprire un passaggio.
+climb:
+  help:
+    usage: climb <direzione>
+    description: Scala un'uscita ripida.
+common:
+  verbs:
+    pull:
+      third: tira
+      second: tiri
+      infinitive: tirare
+    push:
+      third: spinge
+      second: spingi
+      infinitive: spingere
+    lift:
+      third: solleva
+      second: sollevi
+      infinitive: sollevare
+    turn:
+      third: gira
+      second: giri
+      infinitive: girare
+    twist:
+      third: svita
+      second: sviti
+      infinitive: svitare
+    dig:
+      third: scava
+      second: scavi
+      infinitive: scavare
+    cut:
+      third: taglia
+      second: tagli
+      infinitive: tagliare
+  article:
+    male: il
+    female: la
+  indefinite:
+    male: un
+    female: una
+  dirs_to:
+    north: verso nord
+    east: verso est
+    south: verso sud
+    west: verso ovest
+    up: verso l'alto
+    down: verso il basso
+  errors:
+    what: "Che cosa vuoi {verb}?"
+    impossible: Ho paura che questo sia impossibile.
+    elsewhere: No-no! Fallo da qualche altra parte, per favore...
+    nothing_more_dig: "È inutile scavare ancora."
+    nothing_more_cut: Non c'è più nulla da tagliare.
+    tool: Forse usando l'attrezzo adatto...
+    locked_male: Sembra chiuso a chiave!
+    locked_female: Sembra chiusa a chiave!
+  player:
+    open: "Tu {you_verb} {art} {door} ed apri un passaggio {direction}."
+    close: "Tu {you_verb} {art} {door} e chiudi il passaggio {direction}."
+  room:
+    open: "{player} {verb} {art} {door} ed apre un passaggio {direction}."
+    open_secret: "{player} apre un passaggio {direction}."
+    close: "{player} {verb} {art} {door} e chiude il passaggio {direction}."
+    close_secret: "{player} chiude un passaggio segreto {direction}."
+    bare_hands_male: "{player} prova a {verb_inf} {indef} {door} a mani nude."
+    bare_hands_female: "{player} prova a {verb_inf} {indef} {door} a mani nude."

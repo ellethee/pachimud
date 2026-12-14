@@ -1,0 +1,48 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: paralysis
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: paralyze
+description: Paralyze.
+levels:
+  mage: 20
+  sorcerer: 20
+mana: 15
+beats: 36
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 90
+effects:
+- type: affect
+  name: PARALYSIS
+  duration: level + 4
+  save: para
+  unless_affected:
+  - PARALYSIS
+  already_to: target
+  position: STUNNED
+messages:
+  name:
+    it: Paralisi
+    en: paralyze
+  look:
+    it: '{target} sembra incapace di muoversi.'
+    en: '{target} seems unable to move.'
+  already:
+    it: Qualcuno cerca di paralizzarti ANCORA!
+    en: Someone tries to paralyze you AGAIN!
+  resisted:
+    it: Per un momento non riesci a muoverti, ma poi la sensazione passa.
+    en: For a moment you cannot move, but then the feeling passes.
+  target:
+    it: Le tue membra si congelano sul posto.
+    en: Your limbs freeze in place.
+  room:
+    it: '{target} è paralizzat{target_sexend}!'
+    en: '{target} is paralyzed!'
+  wear_off:
+    it: Senti di nuovo libertà di movimento.
+    en: You feel freedom of movement.

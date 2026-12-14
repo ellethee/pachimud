@@ -1,0 +1,165 @@
+"""Estensione `pachimud.extras.mercenary` (manuale 9.3): elenco, `assoldo`, limiti, paga a ogni ora-mud e `congedo`; e, spenta, niente."""
+
+import importlib
+from collections.abc import Iterator
+
+from types import SimpleNamespace as NS
+from typing import Any
+
+import pytest
+
+from pachimud import registries, spec
+from pachimud.command.registry import COMMANDS
+from pachimud.extras import mercenary
+from pachimud.extras.mercenary import service
+from pachimud.extras.mercenary.schema import MercenaryProto
+from pachimud.mob.schema.extra_fields import MOB_FIELDS
+from pachimud.mob.schema.loader_mob import LoaderMob
+
+from test_mob_alive import mob as make_mob, player as make_player, world  # noqa: F401 - fixture: tre stanze in fila
+
+
+def load_extension() -> None:
+    """Registra l'estensione come fa il caricatore (`register()`); i moduli gia' importati si rieseguono per rifare i decoratori."""
+    for name in ("commands", "specs"):
+        importlib.reload(importlib.import_module(f"pachimud.extras.mercenary.{name}"))
+    mercenary.register()
+
+
+@pytest.fixture
+def extension() -> Iterator[None]:
+    """L'estensione accesa per il test; a fine test i registri tornano come prima (spenta)."""
+    snap = registries.snapshot()
+    load_extension()
+    yield
+    registries.restore(snap)
+
+
+def say(ch: Any, *words: str) -> list[str]:
+    """Esegue un comando del registro e ritorna i messaggi nuovi."""
+    before = len(ch.said)
+    COMMANDS[words[0]](ch, *words[1:])
+    return ch.said[before:]
+
+
+def merc(world: Any, name: str, cost: int = 10) -> Any:
+    """Un mercenario in agenzia (stanza 1)."""
+    m = make_mob(world, 1, name=name, ext={"mercenary": MercenaryProto(cost=cost)})
+    m.keywords = name.lower()
+    m.short_description = name
+    return m
+
+
+@pytest.fixture
+def mw(world: Any, extension: None) -> Any:  # noqa: F811
+    """L'agenzia in stanza 1: un agente, due mercenari e un eroe ricco (Carisma 14: seguaci per 3, quindi al massimo 2 mercenari)."""
+    agent = make_mob(world, 1, name="Agente", spec="agente_mercenari")
+    hero = make_player(world, 1, name="Eroe", charisma=14, gold=1000)
+    hero.set_class_level("warrior", 5)
+    world.srv.pcs = {1: NS(character=hero)}
+    world.srv.mob_manager = NS(mobs=world.srv.mobs)
+    world.srv.ability_tables.chr_followers = [3] * 30
+    return NS(world=world, agent=agent, hero=hero, a=merc(world, "Aldo"), b=merc(world, "Bruno", 20), c=merc(world, "Carlo"))
+
+
+def test_the_agent_lists_available_mercenaries(mw: Any) -> None:
+    before = len(mw.hero.said)
+    assert spec.run("mob", mw.agent, "command", who=mw.hero, name="list", args=[])
+    assert len(mw.hero.said) - before == 1 + 3  # intestazione e tre mercenari
+    assert spec.status("mob", "agente_mercenari") == "implemented"
+
+
+def test_hire_pays_first_hour_plus_two_hours_of_fee(mw: Any) -> None:
+    hero = mw.hero
+    assert say(hero, "assoldo", "aldo")[-1] == "commands.mercenary.hire.hired" and hero.gold == 970
+    a = mw.a
+    assert a.following is hero and a.is_affected("CHARM") and service.hired_state(a) == {"owner": "Eroe", "hours": 0, "cost": 10}
+    assert say(hero, "hire", "aldo") == ["commands.mercenary.hire.no_such"]  # non e' piu' in agenzia
+
+
+def test_limits_money_agency_and_online_players(mw: Any) -> None:
+    hero = mw.hero
+    hero.gold = 29
+    assert say(hero, "assoldo", "aldo") == ["commands.mercenary.hire.no_money"]
+    hero.gold = 1000
+    say(hero, "assoldo", "aldo")
+    say(hero, "assoldo", "bruno")
+    assert service.max_mercenaries(hero) == 2
+    assert say(hero, "assoldo", "carlo") == ["commands.mercenary.hire.too_many"]
+    hero.room = mw.world.rooms[2]
+    assert say(hero, "assoldo", "carlo") == ["commands.mercenary.hire.no_agency"]
+    hero.room = mw.world.rooms[1]
+    mw.world.srv.pcs = {i: NS(character=make_player(mw.world, 1, name=f"P{i}")) for i in range(7)} | {99: NS(character=hero)}
+    assert say(hero, "assoldo", "carlo") == ["commands.mercenary.hire.too_many_players"]
+
+
+def test_a_single_follower_means_a_single_mercenary(mw: Any) -> None:
+    mw.world.srv.ability_tables.chr_followers = [1] * 30
+    assert service.max_mercenaries(mw.hero) == 1
+    mw.world.srv.ability_tables.chr_followers = [8] * 30
+    assert service.max_mercenaries(mw.hero) == 4
+
+
+def test_each_mud_hour_costs_and_service_ends_after_100(mw: Any) -> None:
+    hero = mw.hero
+    say(hero, "assoldo", "aldo")
+    gold = hero.gold
+    service.hour(mw.world.srv)
+    assert hero.gold == gold - 10 and (service.hired_state(mw.a) or {})["hours"] == 1
+    (service.hired_state(mw.a) or {})["hours"] = service.MAX_HOURS - 1
+    service.hour(mw.world.srv)
+    assert mw.a not in mw.world.rooms[1].characters_present and "mercenary.left.expired" in hero.said
+
+
+def test_no_money_or_absent_owner_makes_him_leave(mw: Any) -> None:
+    hero = mw.hero
+    say(hero, "assoldo", "aldo")
+    hero.gold = 5
+    service.hour(mw.world.srv)
+    assert mw.a not in mw.world.rooms[1].characters_present and "mercenary.left.no_money" in hero.said
+    say(make_player(mw.world, 1, name="X"), "dismiss", "x")  # nessun mercenario: nessun errore
+    hero.gold = 1000
+    say(hero, "assoldo", "bruno")
+    mw.world.srv.pcs = {}
+    service.hour(mw.world.srv)
+    assert mw.b not in mw.world.rooms[1].characters_present
+
+
+def test_dismiss_fires_a_mercenary(mw: Any) -> None:
+    hero = mw.hero
+    say(hero, "assoldo", "aldo")
+    assert say(hero, "congedo", "zzz") == ["commands.mercenary.dismiss.no_such"]
+    assert say(hero, "congedo", "aldo") == ["commands.mercenary.dismiss.done"] and mw.a not in mw.world.rooms[1].characters_present
+
+
+def test_without_the_extension_there_is_nothing(world: Any) -> None:
+    """Spenta: nessun comando, nessuna spec, il campo `mercenary` del mob non e' validato (resta un dato grezzo) e l'ora-mud non fa nulla."""
+    snap = registries.snapshot()  # un altro test puo' aver acceso l'estensione (registri globali): la si spegne qui
+    registries.unregister_module("pachimud.extras.mercenary")
+    try:
+        _check_off(world)
+    finally:
+        registries.restore(snap)
+
+
+def _check_off(world: Any) -> None:
+    """Le verifiche a estensione spenta."""
+    assert "hire" not in COMMANDS and "assoldo" not in COMMANDS and "mercenary" not in MOB_FIELDS
+    assert spec.status("mob", "agente_mercenari") != "implemented"
+    proto = LoaderMob.model_validate({"vnum": 1, "keywords": "x", "short_description": "x", "long_description": "x", "detailed_description": "x", "level": 1, "thac0": 1, "armor_class": 1, "hp_dice": "1d1+1", "damage_dice": "1d1+1", "mercenary": {"cost": 5}})
+    assert proto.model_extra == {"mercenary": {"cost": 5}}
+    from pachimud.weather import emit
+
+    emit("hour", world.srv)  # nessun ascoltatore: nessun errore
+
+
+def test_the_extension_validates_the_mob_field(extension: None) -> None:
+    """Accesa: `mercenary:` e' un `MercenaryProto` (un costo non valido e' un errore) e arriva in `Mob.ext`."""
+    from pachimud.mob.mob import Mob
+
+    base = {"vnum": 1, "keywords": "x", "short_description": "x", "long_description": "x", "detailed_description": "x", "level": 1, "thac0": 1, "armor_class": 1, "hp_dice": "1d1+1", "damage_dice": "1d1+1"}
+    proto = LoaderMob.model_validate({**base, "mercenary": {"cost": 5}})
+    assert proto.model_extra == {"mercenary": MercenaryProto(cost=5)}
+    assert Mob.from_proto(proto).ext["mercenary"].cost == 5
+    with pytest.raises(ValueError):
+        LoaderMob.model_validate({**base, "mercenary": {"cost": 0}})

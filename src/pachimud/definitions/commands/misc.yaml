@@ -1,0 +1,67 @@
+# Alias e metadati dei comandi del gruppo 'misc' (Comandi vari). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  brief:
+    type: toggle
+    group: misc
+    description: "Attiva o disattiva il modo breve: dopo un movimento si vede solo il nome della stanza."
+    flag: brief
+    messages: {"on": commands.misc.brief.on, "off": commands.misc.brief.off}
+    before: commands
+    min_position: DEAD
+  compact:
+    type: toggle
+    group: misc
+    description: "Attiva o disattiva il modo compatto: niente riga vuota prima del prompt."
+    flag: compact
+    messages: {"on": commands.misc.compact.on, "off": commands.misc.compact.off}
+    before: commands
+    min_position: DEAD
+  commands: {min_position: DEAD}
+  news:
+    type: text
+    group: misc
+    description: "Le novità del gioco."
+    before: world
+    min_position: SLEEPING
+  credits:
+    type: text
+    group: misc
+    description: "Chi ha fatto il gioco."
+    before: world
+    min_position: DEAD
+  info:
+    type: text
+    group: misc
+    description: "Informazioni per iniziare a giocare."
+    before: world
+    min_position: SLEEPING
+  wizlist:
+    type: text
+    group: misc
+    description: "L'elenco degli Dei."
+    before: world
+    min_position: DEAD
+  world: {min_position: DEAD}
+  levels: {min_position: DEAD}
+  report: {min_position: RESTING}
+  bug: {min_position: DEAD}
+  idea: {min_position: DEAD}
+  typo: {min_position: DEAD}
+  qui: {min_position: DEAD}
+  leave: {min_position: STANDING}
+  junk: {min_position: RESTING}
+  split: {min_position: RESTING}
+  gtell: {min_position: SLEEPING}
+  gwho: {min_position: DEAD}
+  stopfight: {min_position: FIGHTING}
+  highfive: {min_position: DEAD}
+  insult: {min_position: RESTING}
+  pray: {min_position: SITTING}
+  telepathy: {min_position: RESTING}
+  run: {min_position: STANDING}
+  resize: {min_position: SLEEPING}
+  set: {min_position: DEAD}
+  guard: {min_position: STANDING}
+  brew: {min_position: STANDING}
+  vis: {min_position: RESTING}
+  pose: {min_position: STANDING}

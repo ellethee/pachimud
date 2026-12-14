@@ -1,0 +1,40 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: infravision
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: infravision
+description: Infravision.
+levels:
+  mage: 8
+  sorcerer: 8
+  druid: 5
+mana: 7
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: INFRARED
+  duration: 4 * level
+messages:
+  name:
+    it: Infravisione
+    en: infravision
+  look:
+    it: 'Gli occhi di {target} brillano di rosso'
+    en: '{target}''s eyes glow redly'
+  target:
+    it: I tuoi occhi brillano di rosso.
+    en: Your eyes glow red.
+  room:
+    it: Gli occhi di {target} brillano di rosso.
+    en: '{target}''s eyes glow red.'
+  wear_off:
+    it: 'Ti senti disorientat{sexend} nel momento in cui perdi l''infravisione.'
+    en: You feel disoriented as you lose your infravision.
+  expiring:
+    it: 'La tua infravisione inizia a indebolirsi.'
+    en: 'Your infravision starts to fade.'

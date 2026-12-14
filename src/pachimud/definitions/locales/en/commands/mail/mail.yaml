@@ -1,0 +1,32 @@
+mail:
+  help:
+    usage: mail <player>
+    description: Sends a letter to a player (at the post office, it costs 150 coins).
+check:
+  help:
+    usage: check
+    description: Asks the clerk whether there is mail waiting (at the post office).
+receive:
+  help:
+    usage: receive
+    description: "Collects the waiting mail (at the post office): each letter becomes a sheet you can read."
+says: "{mailman} tells you, '{text}'"
+speech:
+  level: "Sorry, you have to be level {level} to send mail!"
+  who: "Who did you want me to send this to?"
+  no_money: "It costs {price} coins to deliver this, which I see you can't afford."
+  unknown: "Never heard of that person!"
+  price: "I'll take {price} coins for the delivery. Write your message, use @ when done."
+  waiting: "You DO have waiting mail."
+  none_check: "Sorry, you DON'T have any messages waiting."
+  none: "Sorry, you don't have any messages waiting."
+write:
+  intro: "Write your letter. Type '@' when you are done."
+  sent: "Your letter to {name} has been handed to the clerk."
+gives: "{mailman} gives you a piece of mail."
+letter: " * * * * {server}: mail service * * * *\r\nDate: {date}\r\n  To: {to}\r\nFrom: {sender}"
+login: "There is mail for you at the post office."
+errors:
+  not_here: "Sorry, you can't do that here!"
+room:
+  writes: "{player} starts writing a letter."

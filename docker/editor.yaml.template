@@ -1,0 +1,32 @@
+# Generato da docker/editor-entrypoint.sh a ogni avvio (segnaposto con doppia chiocciola = variabile d'ambiente omonima). Segreti nell'ambiente, in /work/.env (secret key generata
+# da `pachimudeditor init`) e nell'URL del database qui sotto (l'adapter non espande `${VAR}`): il file e' scritto con permessi 0600.
+# yaml-language-server: $schema=./pachimudeditor.schema.json
+server:
+  host: 0.0.0.0 # dentro il container; la porta e' pubblicata da compose solo su 127.0.0.1 (EDITOR_BIND)
+  port: 8123
+  envelope_enabled: true
+database:
+  database_url: "sqlite+aiosqlite:////work/pachimudeditor.sqlite3"
+  auto_create_auth_schema: true
+app:
+  project_name: Pachimud Editor
+  default_locale: it
+  use_accept_language: true
+auth:
+  password_min_length: 12
+  registration_enabled: false
+  login_max_attempts: 5
+  login_lockout_minutes: 15
+  refresh_mode: cookie
+events:
+  broadcast_enabled: true
+
+webeditor_worlds:
+  - id: pachimud
+    kind: pachimud
+    name: "@@SERVER_NAME@@"
+    params:
+      definitions_path: "@@DEFINITION_PATH@@"
+      database_url: "@@EDITOR_DATABASE_URL@@" # contiene la password: il file e' 0600
+@@LIVE_BLOCK@@
+webeditor_default_world: pachimud

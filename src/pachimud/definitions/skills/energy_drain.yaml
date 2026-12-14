@@ -1,0 +1,62 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: energy_drain
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: energy drain
+description: Energy drain.
+element: drain
+levels:
+  mage: 32
+  sorcerer: 32
+mana: 35
+beats: 36
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 100
+handler: energy_drain
+messages:
+  name:
+    it: Succhia energia
+    en: energy drain
+  kill.you:
+    it: '{target} si raggrinzisce appena tu l{target_sexend} uccidi prosciugando la sua energia'
+    en: '{target} shrivels up as you kill them by draining their energy.'
+  kill.victim:
+    it: 'Appena {player} fa defluire le tue ultime forze tu ti rassegni alla pace della vita eterna'
+    en: 'As {player} drains your last strength you resign yourself to the peace of eternal life.'
+  kill.room:
+    it: '{player} fa defluire l''energia da {target} che si accartoccia in un bozzolo senza vita'
+    en: '{player} drains the energy from {target}, who curls into a lifeless cocoon.'
+  miss.you:
+    it: 'Hai bisogno di altre lezioni per imparare a togliere energia'
+    en: 'You need more lessons to learn how to drain energy.'
+  miss.victim:
+    it: 'Fortunatamente per te {player} dormiva durante le lezioni per imparare a togliere energia'
+    en: 'Luckily for you {player} slept through the lessons on draining energy.'
+  miss.room:
+    it: '{player} non riesce a togliere energia a {target} - che spreco di forze'
+    en: '{player} fails to drain energy from {target} - what a waste of strength.'
+  hit.you:
+    it: 'Togli a {target} un po'' della sua energia'
+    en: 'You drain some of {target}''s energy.'
+  hit.victim:
+    it: 'Ti senti meno vitale appena {player} prosciuga un po'' della tua energia'
+    en: 'You feel less vital as {player} drains some of your energy.'
+  hit.room:
+    it: '{player} prosciuga un po'' l''energia di {target} - che spreco di forze !'
+    en: '{player} drains some of {target}''s energy - what a waste of strength!'
+  drained:
+    it: 'La tua energia vitale viene prosciugata!'
+    en: 'Your life energy is drained!'
+  puny:
+    it: 'Un misero mortale ha appena tentato di prosciugarti...'
+    en: 'Some puny mortal just tried to drain you...'
+  backfire:
+    it: 'L''incantesimo ti si ritorce contro!'
+    en: 'Your spell backfires!'
+  utterly:
+    it: 'Il tuo incantesimo fallisce completamente.'
+    en: 'Your spell fails utterly.'

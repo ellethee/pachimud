@@ -1,0 +1,7 @@
+nosummon:
+  help:
+    usage: nosummon
+    description: "Toggles SYS_NOSUMMON: with nosummon nobody can summon (the summon spell and the psionic summon power)."
+  player:
+    "on": "A magical fog spreads throughout the land making summons impossible."
+    "off": "You clear the fog to enable summons."

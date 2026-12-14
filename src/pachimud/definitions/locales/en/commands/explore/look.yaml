@@ -1,0 +1,83 @@
+look:
+  help:
+    usage: look [at|in] [object|direction|mob|player]
+    description: Shows the room, an object, an exit or a character; `look in` shows what a container holds.
+  player:
+    note_text: "Something is written on it:"
+    note_empty: "There is nothing written on it."
+    drink_empty: "{short} is empty."
+    drink_full: "{short} is {fullness} of a {color} liquid."
+    nothing_special: You see nothing special.
+    nothing_special_char: You see nothing special about {target}.
+    nothing_special_obj: You see nothing special about {short}.
+    container_closed: "{short} is closed."
+    container_contents: "{short} ({where}):\r\n{items}"
+    not_container: "{short} is not a container."
+    scry: "Looking {direction} you see..."
+  target:
+    looks_at_you: "{player} looks at you."
+    aspect: "{target} is {height} and {weight}."
+    race: "{target} is a {race}."
+    status: "{target} {status}"
+    mounting: "{target} is mounted on {mounted_on}."
+    ridden_by: "{target} is ridden by {ridden_by}."
+  room:
+    looks_at_room: '{player} looks at {target}.'
+  other:
+    carried: carried
+    here: here
+    worn: worn
+    unknown: something
+  errors:
+    in_what: "Look in what?"
+    at_what: "Look at what?"
+    not_found: You don't see that here.
+    no_room: You are nowhere.
+  fullness:
+    0: "less than half full"
+    1: "about half full"
+    2: "more than half full"
+    3: "full"
+  liquid_color:
+    water: "clear"
+    beer: "brown"
+    wine: "clear"
+    ale: "brown"
+    darkale: "dark"
+    whisky: "golden"
+    lemonade: "red"
+    firebrt: "green"
+    localspc: "clear"
+    slime: "light green"
+    milk: "white"
+    tea: "brown"
+    coffee: "black"
+    blood: "green"
+    saltwater: "clear"
+    coke: "black"
+  heights:
+    extremely_tall: "extremely tall"
+    very_tall: "very tall"
+    tall: "tall"
+    average_height: "of average height"
+    short: "short"
+    very_short: "very short"
+  weights:
+    fat: "fat"
+    large: "large"
+    sturdy: "sturdy"
+    average_build: "of average build"
+    thin: "thin"
+    frail: "frail"
+  status:
+    excellent: "is in excellent condition."
+    few_scratches: "has a few scratches."
+    some_cuts: "has some cuts and abrasions."
+    injured: "is injured."
+    bleeding: "is bleeding profusely."
+    severe_wounds: "{r}has gaping wounds{!r}."
+    dying: "{R}is dying from wounds and blows taken{!R}."
+  peek:
+    pockets: "\r\nLooking in their pockets, you see:"
+    inventory: "\r\nInventory:"
+    nothing: "Nothing."

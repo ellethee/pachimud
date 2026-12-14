@@ -1,0 +1,53 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+# Nota: verrebbe spontaneo segnarla `TAR_VIOLENT`, ma solo perche' un mob a cui la si lancia contro risponde; da noi `violent: false` evita di far combattere chi la lancia su un amico.
+skill_id: haste
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: haste
+description: Haste.
+levels:
+  mage: 23
+  sorcerer: 23
+mana: 20
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: HASTE
+  duration: level
+  players_only: true
+  hold_immune: true
+  unless_affected:
+  - HASTE
+messages:
+  name:
+    it: Velocità
+    en: haste
+  ignore.you:
+    it: '{target} sembra ignorare il tuo incantesimo'
+    en: '{target} seems to ignore your spell'
+  ignore.victim:
+    it: '{player} ha appena cercato di velocizzarti, ma lo hai ignorato.'
+    en: '{player} just tried to haste you, but you ignored it.'
+  look:
+    it: '{target} sembra muoversi molto rapidamente'
+    en: '{target} seems to be moving very rapidly'
+  already:
+    it: '{target} è già veloce!'
+    en: '{target} is already hasty!'
+  no_effect:
+    it: Non sembra funzionare.
+    en: It doesn't seem to work.
+  target:
+    it: 'Ti senti piu'' veloce!'
+    en: You feel fast!
+  wear_off:
+    it: Ti senti più lento!
+    en: You feel slower!
+  expiring:
+    it: 'I tuoi piedi iniziano ad andare meno veloci.'
+    en: 'Your feet start to move less quickly.'

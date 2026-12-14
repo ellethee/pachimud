@@ -1,0 +1,23 @@
+session:
+  quit:
+    help:
+      usage: quit
+      description: "Saves your character and leaves the game."
+    player:
+      start: "Goodbye, friend... come back soon!"
+    room:
+      start: "{player} has left the game."
+    errors:
+      fighting: "No way! You are fighting."
+      charmed: "You do not want to leave your master."
+      dying: "You die before your time!"
+  afk:
+    help:
+      usage: afk
+      description: "Marks you away from keyboard; the first command you type brings you back."
+    player:
+      start: "{m}You quietly go AFK.{!m}"
+      back: "{m}You return to your keyboard.{!m}"
+    room:
+      start: "{m}{player} quietly goes Away From Keyboard.{!m}"
+      back: "{m}{player} returns to their keyboard.{!m}"

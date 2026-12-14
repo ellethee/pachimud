@@ -1,0 +1,43 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: sleep
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: sleep
+description: Sleep.
+levels:
+  mage: 3
+  sorcerer: 3
+mana: 15
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 0
+effects:
+- type: affect
+  name: SLEEP
+  duration: 4 + level
+  save: spell
+  position: SLEEPING
+  join: true
+messages:
+  name:
+    it: Sonno
+    en: sleep
+  target:
+    it: Hai molto sonno ..... zzzzzz
+    en: You feel very sleepy ..... zzzzzz
+  room:
+    it: '{target} si addormenta.'
+    en: '{target} goes to sleep.'
+  resisted:
+    it: Hai sonno, molto sonno, ma riesci a restare sveglio.
+    en: You feel very sleepy, but manage to stay awake.
+  wear_off:
+    it: Ti senti meno stanco.
+    en: You feel less tired.
+  expiring:
+    it: 'Ti senti un po'' meno stanc{sexend}.'
+    en: 'You feel a little less tired.'

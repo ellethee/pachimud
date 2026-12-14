@@ -1,0 +1,38 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: danger_sense
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: danger sense
+description: Danger sense.
+levels:
+  psi: 23
+mana: 50
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: DANGER_SENSE
+  duration: level // 10
+  unless_affected:
+  - DANGER_SENSE
+messages:
+  name:
+    it: Individua pericolo
+    en: danger sense
+  already:
+    it: Puoi già percepire i pericoli nascosti.
+    en: You can already sense hidden dangers.
+  target:
+    it: 'Apri la tua mente e i tuoi occhi ai pericoli nascosti.'
+    en: You open your mind to hidden dangers.
+  room:
+    it: '{target} sembra essere più attento al pericolo.'
+    en: '{target} seems more alert to danger.'
+  wear_off:
+    it: 'Non riesci piu'' a percepire il pericoli in vicinanza.'
+    en: You can no longer sense hidden dangers.

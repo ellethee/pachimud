@@ -1,0 +1,362 @@
+# Registro delle modifiche
+
+Tutte le modifiche rilevanti di PachiMud stanno in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/)
+e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/) (`MAGGIORE.MINORE.CORREZIONE`). La versione ha una sola fonte,
+`version` in `pyproject.toml`; come si fa un rilascio: `docs/rilascio.md`.
+
+## Politica di versione
+
+PachiMud e' un motore: chi gestisce un server dipende dai suoi contenuti YAML, dalle sue estensioni, dal suo database e dalla sua
+configurazione, non solo dal codice. Per questo un cambiamento e' **incompatibile** quando obbliga chi aggiorna a cambiare qualcosa di
+suo in una di queste interfacce pubbliche:
+
+- **schema dei contenuti YAML** (`definitions/` e strati aggiuntivi): un campo tolto o rinominato, un significato o un default che
+  cambia, un valore prima valido che `pachimud validate` ora rifiuta, la struttura delle cartelle, le chiavi dei cataloghi `locales/`
+  che i contenuti usano, i JSON Schema generati (`pachimud json-schema`);
+- **API delle estensioni**: `pachimud.api`, i decoratori e i registri che espone, l'entry point `pachimud.extensions`, `definitions_path`,
+  `character_state`; il resto dei moduli `pachimud.*` e' interno e puo' cambiare senza preavviso (`docs/estendere.md`);
+- **schema del database e migrazioni**: una migrazione che perde dati o chiede un intervento a mano. Ogni cambiamento dello schema
+  arriva con una migrazione alembic applicata da `pachimud db upgrade`; il downgrade c'e' ma non e' garantito senza perdite;
+- **configurazione `pachimud.yaml`**: una chiave tolta o rinominata, un default che cambia il comportamento (sicurezza, salvataggi,
+  porte);
+- **protocolli e interfacce di macchina**: il canale live `livectl` (comandi, parametri, risposte, classi `read`/`write`), i pacchetti
+  e i campi GMCP, i campi MSSP, il formato di `pachimud validate --json`, i comandi e le opzioni della riga di comando, i codici
+  d'uscita di `pachimud serve` (0, 1, 75) e le chiavi della riga `Metriche:` del log.
+
+Non sono cambiamenti incompatibili le correzioni delle regole di gioco, i testi dei messaggi e del log, i numeri
+delle prestazioni.
+
+**Fino alla 1.0** l'interfaccia non e' ancora stabile: una versione **minore** (`0.2.0`) puo' contenere cambiamenti incompatibili, e li
+elenca in una sezione «Note di migrazione» con cosa fare; una **correzione** (`0.1.1`) contiene solo cambiamenti compatibili. Dalla 1.0 i
+cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versione: backup e `pachimud db upgrade` prima di avviare
+(`docs/gestione-server.md`, «Aggiornare a una nuova versione»).
+
+## [Non rilasciato]
+
+## [0.1.4] - 2026-12-14
+
+La storia del repository riparte da questa versione: le precedenti (e i loro tag) sono state ritirate.
+
+### Aggiunto
+
+- Sito della documentazione (MkDocs, in `docs/`), costruito e pubblicato su GitHub Pages da `.github/workflows/docs.yml`.
+
+- Ravnfjord: il maestro cacciatore, nel Sentiero nella Foresta a ovest della piazza, insegna a ranger e barbari (prima
+  non avevano un maestro: niente `practice`, `gain` né `hunt`).
+
+### Cambiato
+
+- Tolti dal repository i materiali di terzi e gli strumenti di importazione.
+- Tolto il campo di riferimento dalle voci di `tables/specs.yaml`: uno strato che lo ha ancora va ripulito.
+- Nomi interni rinominati: comandi del gruppo «Comandi generali», moduli `gmcp.italian`, `skill.utility_spells` e
+  `skill.advanced_spells`; il client GMCP italiano si riconosce dai pacchetti richiesti, non più dal nome.
+- `scan` (e `spot`) è degli immortali: nessuna classe impara più `spot`; i mortali cercano mob e giocatori con
+  `track` (abilità `hunt`).
+
+## 0.1.3 - 2026-12-12
+
+### Aggiunto
+
+- Ravnfjord: in piazza un cartello dice dove sono i maestri delle corporazioni.
+
+### Cambiato
+
+- Ravnfjord: i topi giganti passano da 3 a 8 (4 per stanza), c'erano poche prede per i primi livelli.
+
+### Corretto
+
+- I cadaveri raccolti, messi in un contenitore o posati in un'altra stanza ora marciscono come quelli a terra: prima restavano per sempre e la memoria del server cresceva.
+
+- `sit`, `stand`, `rest` e `sleep` non si accettano più in piedi durante un combattimento né in sella.
+- `follow` su se stessi smette di seguire.
+- `stand`, `sit` e `rest` non rialzano più chi è a terra, stordito o addormentato (così si aggirava l'incantesimo del
+  sonno), e `sleep`/`wake` non si usano da storditi: con la posizione minima richiesta.
+- Chi è affascinato non può più liberarsi con `follow` o `unfollow`.
+- **Duplicazione di oggetti e monete**: entrando dal menu di login si riprende il personaggio com'è adesso, non quello
+  caricato quando lo si è scelto.
+- Ricollegarsi durante il salvataggio d'uscita non lascia più il personaggio insieme in gioco e link dead; chi rientra non
+  resta in pensione (con l'addebito) se il salvataggio era fallito.
+- Un login riuscito non azzera più il blocco per IP dei tentativi falliti; il blocco vale anche per chi era già al prompt.
+- Un paralizzato non fa nessun comando; chi sta morendo e fa `quit` muore; l'affascinato non esce e non attacca il
+  padrone; `recite` e `pour` richiedono di stare in piedi, `fill` almeno seduti, la posta in piedi.
+- Posta: le lettere si cancellano dopo aver salvato chi le ritira. `credit`: chi esce o entra durante l'accredito non perde
+  le monete.
+- GMCP `Char.Eq.Get` prima del login non dà più errore; niente più avvisi nel log per i mob senza razza e per il menu di
+  `commands`.
+- Il prompt si rimanda dopo i messaggi che arrivano mentre si aspetta un comando (combattimenti, tick, chi entra): prima i punti ferita restavano quelli dell'ultimo comando.
+- Elenco della stanza: i cadaveri di vittime diverse non vengono più raggruppati sotto il nome del primo (avevano lo stesso vnum).
+- Italiano: preposizione e articolo del nome si fondono («nel cadavere», «dell'orco», «dallo spuntone»), non più «in il».
+
+## 0.1.2 - 2026-12-10
+
+### Aggiunto
+
+- `tools/mud_session.py` e `docs/test-agenti.md`: un client telnet persistente (registro con data e ora, niente colori, password non registrate) e il
+  documento da dare a un agente Claude per far giocare fino a 4 personaggi di prova (crescere, equipaggiarsi, fare gruppo, uscire e rientrare ricordandosi,
+  bacheche e posta per gli immortali), con il server di prova da preparare e i prompt del coordinatore e dei sotto-agenti.
+- `content.reload` (livectl) ha la categoria `commands`: i file di `definitions/commands/*.yaml` (metadati, alias, comandi dichiarati) si
+  applicano senza riavviare. Tutto o niente: un file che non si legge o una voce fuori schema (`min_level: [1]`) blocca la ricarica e il registro resta com'e'. `all` la include
+  (`docs/contenuti.md`).
+
+### Cambiato
+
+- Prestazioni: i messaggi alla stanza (`Room.echo`, i colpi di `fight/messages.py`) si compongono una volta per lingua e per nomi visti da
+  chi legge, non una volta per destinatario (`character/compose.py`): un colpo in una stanza con 50 giocatori costa il 57% in meno, con
+  100 il 63%. Il testo che arriva a ognuno non cambia; un testo che usa i dati di chi legge (`{sexend}`, `{me}`) si compone ancora per
+  ognuno. Misure in `docs/prestazioni.md`.
+- Prestazioni: il reset di una zona conta gli oggetti con una pila e solo cio' che i reset della zona guardano (stanze, vnum dei mob),
+  senza scorrere piu' volte tutto il mondo: un reset in un mondo di 12.000 oggetti passa da ~18-22 ms a ~9-13 ms. Stesso mondo
+  risultante (fotografia di tre reset di fila).
+- Prestazioni: dopo l'avvio il server fa `gc.collect()` e `gc.freeze()` (`performance.gc_freeze`, acceso di serie, `false` per spegnerlo):
+  definizioni e mondo iniziale escono dalle scansioni del garbage collector e la sua pausa piu' lunga, in una microbenchmark con
+  ~500.000 oggetti, passa da ~60-70 ms a ~7-16 ms. Un oggetto congelato finito in un ciclo di riferimenti non si libera piu'.
+  Le raccolte dalla generazione 1 in su compaiono in `Ticker.timings` come `gc` (livectl `perf.stats`).
+
+### Corretto
+
+- Un personaggio nuovo parte con le sessioni di pratica che gli spettano (2 in tutto per una classe, `n * max(1, (2 + n - 1) / n)` per `n` classi):
+  prima ne aveva 0 e non poteva imparare nulla dal maestro di gilda fino al livello 2 (trovato dalla prova con gli agenti, `docs/test-agenti.md`).
+- `objectives` mostrava le chiavi `commands.objectives.header...` e `levels <classe>` la chiave `LOGIN.CLASS.<ID>.NAME` al posto dei testi (chiavi sbagliate in
+  `command/objectives.py` e `command/misc.py`); ora un test controlla le chiavi sul catalogo vero.
+
+- Creazione del personaggio: un errore del database che non e' il nome (uno schema vecchio con una colonna obbligatoria, per esempio
+  `player_character.runes` dopo l'aggiornamento F11) veniva detto «Esiste gia' un personaggio con questo nome» e il nome si richiedeva all'infinito.
+  Ora, se il nome non e' davvero preso, l'errore va nel log con il suggerimento `pachimud db upgrade` e il giocatore vede «creazione non riuscita».
+- Salvataggio del personaggio: la riga e gli stati delle estensioni (`ext_*`) si copiano nello stesso istante, senza `await` in mezzo. Prima, se il
+  giocatore agiva mentre il database rispondeva, sul disco potevano finire l'oro di un momento e le rune di quello dopo (un crash li lasciava
+  incoerenti, come un oggetto sacrificato senza le rune in cambio). Trovato dal test `sigkill_during_saves` della CI (3.14), che sembrava solo instabile.
+- Una voce di `definitions/commands/*.yaml` fuori schema (`min_level: [1]`) non si applica piu' ai comandi: all'avvio e a ogni ricarica si salta con un
+  avviso nel log (le altre voci del file restano); prima il valore errato finiva nel comando. `content.reload` la rifiuta (`reload_failed`).
+
+- Passaggi di oggetti e monete fra due giocatori (`give`, `market accept`, premio di una sfida) atomici sul database: i due personaggi si
+  salvano nella stessa transazione (`Character.link_for_save`), cosi' un crash fra i due salvataggi non duplica e non fa sparire
+  l'oggetto o l'oro. Se il salvataggio fallisce si riprova insieme. Nessuna migrazione, nessun cambio di configurazione
+  (`docs/backup.md`).
+- `backstab`, `rescue` e `assist` rifiutano subito in una stanza `PEACEFUL` (prima di
+  bersaglio e classe; vale anche per gli immortali) e `breath` risponde «That wouldn't be nice at all.».
+- `charm vegetable`: a chi viene incantato arriva «Ti senti attratto da X.» non il testo di `charm person`.
+- Mercato: se il venditore non ha piu' posto per il prezzo (la borsa arriva al massimo di 2147483647 monete) la compravendita viene
+  rifiutata con «Chi vende non puo' portare con se' altre monete.» prima di muovere oggetto e oro; prima il di piu' spariva in silenzio.
+
+## 0.1.1 - 2026-12-09
+
+### Aggiunto
+
+- `pachimud db promote <nome> <livello>`: porta un personaggio a un livello (1-60) in tutte le sue classi, con `level` ed esperienza
+  coerenti come `advance`, e stampa cosa ha cambiato; rifiuta personaggi inesistenti, livelli fuori scala o piu' bassi. Il primo
+  immortale non si fa piu' con un `UPDATE` a mano (`docs/gestione-server.md`, «Il primo immortale»).
+- `security.max_tracked` (default 2000, minimo 10): tetto agli indirizzi (e alle coppie account+IP) con errori di login tenuti in
+  memoria. Prima il blocco per IP cresceva senza limite con molti indirizzi (IPv6) finche' le voci non scadevano; ora oltre il tetto
+  si buttano le voci scadute, poi le piu' vecchie non bloccate (`docs/sicurezza.md`).
+- `compose.yaml`: i tre servizi ruotano i log del container (`logging: json-file` con `max-size` 10 MB e `max-file` 5, cambiabili con
+  `LOG_MAX_SIZE` e `LOG_MAX_FILES` in `.env`): il driver di serie di Docker non ruota e su un server acceso per mesi riempiva il disco
+  (`docs/docker.md`, `docs/osservabilita.md`).
+- `nosummon` (immortali, livello 51): interruttore che vieta `summon`, come `nokill`, `noportal` e `noastral`.
+  Con `nosummon` acceso `summon` psionico e l'incantesimo `summon` rispondono «Una nebbia mistica blocca i
+  tuoi tentativi!»; prima il potere psionico non controllava nulla e il flag non esisteva. `world` lo mostra fra i flag di sistema.
+
+### Corretto
+
+- `damage` non ferisce piu' nelle stanze PEACEFUL: se chi colpisce e' in una stanza PEACEFUL (anche un
+  immortale) il danno e' annullato senza messaggi e nessuno inizia a combattere. Vale per colpi, abilita', magie, soffi, `fireshield` e tiri
+  a distanza (conta la stanza di chi tira); passano solo il veleno (`poison`) e `heat_stuff`. Veleno a ogni tick, trappole, cadute,
+  `mpdamage` e ferite mortali non passano da `damage` e non cambiano.
+- `charm person`, `charm monster` e `charm veggie` falliscono su chi e' immune alle armi (`weapon_immunity`)
+  come su chi e' immune al fascino: la vittima resiste e, se e' un mob, attacca chi lancia (come gia' `hypnotize`).
+- Una chiave ripetuta nello stesso file dei testi (locale o messaggi delle skill) e' un errore di `locale check` e `validate`: prima
+  l'ultima vinceva in silenzio. `run` perdeva cosi' il messaggio «troppo stanco per correre» (ora `run.too_tired`).
+- Le stanze PEACEFUL valgono anche per gli immortali: magie violente (`cast`, bacchette, pergamene),
+  abilita' di combattimento (`disarm`, `bellow`, `quivering`, `heroic`, `warcry`, poteri psionici, `steal`, soffi, abilita' YAML con
+  `peaceful: true` e il fatto `peaceful`) e `summon` da una stanza pacifica ora rifiutano anche loro. Un solo controllo comune
+  (`check_peaceful` in `fight/combat.py`) al posto delle sei copie.
+- Un mob aggressivo (`AGGRESSIVE`, `META_AGG`) in una stanza PEACEFUL non attacca: ruggisce impotente
+  (prima tentava il colpo, che `damage` annullava in silenzio).
+- Un combattimento che si trova in una stanza PEACEFUL si ferma: chi colpisce
+  (`hit`) o ha il suo round in una stanza pacifica smette di combattere senza colpire (prima il round continuava con colpi a vuoto).
+- `attack` (`kill`, `hit`) in una stanza PEACEFUL rifiuta con «C'è troppa pace qui per essere violenti.», prima
+  ancora di cercare il bersaglio (prima il colpo partiva e `damage` lo annullava in silenzio).
+- `kick` e `bash` in una stanza PEACEFUL rifiutano prima di tutto: niente attesa,
+  caduta o apprendimento (prima il colpo non ferisce ma l'attesa e, per `bash`, la caduta restavano). Nel loro YAML: `peaceful: true`.
+- Il bastone (`use`) in una stanza PEACEFUL consuma la carica e lascia fare a `damage` (la stanza si controlla
+  solo per la bacchetta e per le magie delle pergamene): prima rifiutava senza consumare la carica.
+- Un tiro a distanza fatto da una stanza PEACEFUL fa comunque odiare chi ha sparato al mob colpito (`AddHated` prima di `damage`); prima, con il danno annullato, il mob non si ricordava di lui.
+- Colpire un proprio seguace lo libera (`stop_follower`) e chi colpisce da invisibile torna visibile con «appare improvvisamente!»
+  (perde `invisibility` e `invisibility to animals`); prima restava tutto com'era.
+- Il veleno mortale di un mob `DEADLY` uccide con `damage(vittima, vittima)`: chi lo ha lanciato non
+  riceve piu' l'esperienza (ne' le missioni) per la morte della vittima; una vittima mob odia chi l'ha avvelenata.
+- Un mob che resiste a `charm person`, `charm monster` o `charm veggie` odia chi ha lanciato (`AddHated`) e, se dormiva, lo attacca una
+  volta su due (prima non lo odiava e un mob addormentato non reagiva mai).
+- L'immunita' (resistenza, suscettibilita') al fascino conta anche quella del prototipo del mob e degli oggetti e magie
+  (`APPLY_M_IMMUNE`...): prima i `charm` guardavano solo la razza. Una sola funzione
+  (`resist_flags` in `fight/immunity.py`) la dice a `charm`, a `pre_proc_dam` e alle funzioni `isimmune` dei trigger.
+- `charm veggie` dura `24 * Carisma / Intelligenza della pianta` senza i bonus di allineamento di `charm person` (ne' toglie `AGGRESSIVE`
+  a un seguace di un mob). `charm monster` e `charm veggie` controllano pianta, livello e numero di
+  seguaci prima di guardare se la vittima e' gia' affascinata (prima restavano in silenzio), e circolo, immunita' e tiri salvezza
+  dopo; `charm monster` fallisce anche su un mob immortale (`IsMobImmortal`) e chi ha `resistenza` al fascino tira due volte il
+  tiro salvezza (basta uno per resistere).
+- `mpcast` (MUDProg) non fa piu' combattere i due dopo un fascino riuscito ne' quando la magia ha portato via il bersaglio: usa lo
+  stesso controllo di `cast`.
+- `pachimud validate` non segnala piu' come errore un argomento numerico di un comando MP che contiene una variabile
+  (`mpgivemoney $n ${premio}`, `mpgoto ${stanza}`, `mpdamage $n ${dadi}d6`): il valore si sa solo in gioco. I numeri scritti restano
+  controllati, anche col tetto `trigger-give-capped` (`docs/trigger.md`, «Validazione»).
+- Con `protocols.mccp: true` il server non offre piu' MCCP3 (resta MCCP2): in `telnetlib3` 5.0.2 MCCP3 perde quello che il client
+  scrive appena dopo l'attivazione (`MCCP3 decompression error`, il giocatore resta senza risposta; con il client di `telnetlib3` in 26
+  connessioni su 60). A un `DO MCCP3` il server risponde `WONT` (`docs/sicurezza.md`, «MCCP2»).
+- `Player` non ha piu' un distruttore (`__del__`) che chiudeva la connessione: un `Player` raccolto dal garbage collector senza server
+  (o gia' chiuso) sollevava un'eccezione ignorata (`PytestUnraisableExceptionWarning` in ogni giro della suite) e poteva togliere un
+  personaggio dalla stanza nel momento sbagliato. La connessione si chiude solo dai percorsi espliciti (uscita, link dead, `purge`).
+- `pachimud db`, `validate` e gli altri comandi della riga di comando non stampano piu' una riga INFO «Registered command» per ogni
+  comando caricato: quella riga e' ora DEBUG (resta nel file di log), e `pachimud serve` scrive all'avvio una sola riga INFO
+  `Comandi registrati: <n>`.
+- Cancellazione di un personaggio: mentre una connessione aspetta la conferma, un'altra connessione dello stesso account non puo' piu'
+  farlo entrare in gioco (sarebbe stato cancellato dal database mentre giocava): «gioca» risponde che e' in corso una cancellazione
+  (`login.delete_pending`). Finita la domanda, anche con un no, il personaggio torna giocabile.
+- Banca al tetto delle colonne a 32 bit: `deposit` che porterebbe il conto oltre 2147483647 monete e `withdraw` che riempirebbe la
+  borsa oltre lo stesso tetto si rifiutano con un messaggio (`bank_full`, `purse_full`) invece di perdere il di piu' in silenzio, come gia'
+  l'accredito a un conto pieno. Il saldo oltre il tetto di livello torna in tasca solo finche' ci sta; il resto rimane in banca.
+- I contatori delle estensioni salvati in colonne a 32 bit restano tra 0 e 2147483647 come monete ed esperienza (`cap_counter`): la
+  gloria del clan (e il suo record) con `clanglory`, gli scalpi totali e le invasioni difese. Oltre il tetto il salvataggio falliva.
+- Con l'estensione `clan` spenta la cancellazione di un personaggio lasciava la sua riga `clan_member` (il nucleo non conosce le tabelle
+  delle estensioni): un altro account che riusava il nome ereditava l'appartenenza. Ora, all'avvio con l'estensione accesa, le
+  appartenenze senza personaggio vengono tolte.
+- `memorize` rifiuta chi non ha forma umanoide («Mi dispiace ma non hai la forma giusta.»), prima di ogni altro controllo e anche per gli immortali.
+- La memorizzazione e la meditazione finiscono subito quando cambia la posizione (alzarsi, dormire, fuggire,
+  combattere): prima si controllava solo al tick, quindi alzarsi e risedersi fra due tick non
+  interrompeva lo studio. Il controllo al tick resta come rete di sicurezza.
+- `lock`/`unlock` (porte e contenitori) riconoscono la chiave solo nell'inventario o tenuta in mano (`HOLD`): una chiave indossata in un altro punto del corpo non conta piu'.
+- `disguise` senza l'abilita' da il messaggio e l'effetto di 24 ore (il tiro fallisce sempre e non c'e' allenamento): lo può usare chiunque non sia un mob; prima il comando taceva.
+- `swim` mentre gia' respiri sott'acqua esce in silenzio (dopo il «proverai a nuotare»): prima, se
+  eri anche esausto, rispondeva «sei troppo esausto per nuotare».
+- `sign` con difficolta' negativa (molte parole corte): chi guarda tira in un intervallo largo quanto la difficolta' invece di tirare sempre 1 e capire quasi sempre.
+- `remove` accetta una lista di numeri (`remove 1,3`, tutti riferiti all'elenco di `equipment`
+  di prima; un numero che non c'e' risponde «Sembra che tu non abbia un N» e la lista prosegue; si ferma alla prima voce che non comincia
+  con una cifra), e `remove all` non fa piu' scattare il trigger `remove` degli oggetti (lo fanno solo `remove <nome>` e `remove <numero>`).
+- `mail`: il francobollo si paga prima di aprire l'editor e non si rimborsa se si abbandona; prima si pagava a lettera scritta e si ricontrollavano le monete. Mentre si scrive non si possono piu' perdere le
+  monete destinate alla lettera, che parte sempre.
+
+## 0.1.0 - 2026-12-03
+
+Primo rilascio: il motore completo, provato con un mondo di prova (la zona RavnFjord del repository, che non fa parte del pacchetto).
+
+### Aggiunto
+
+#### Motore di gioco (DikuMUD)
+
+- Server telnet asyncio a un solo thread (`telnetlib3`) con un Ticker a pulse (combattimento, mob, tick, zone, salvataggio, ora di
+  gioco) e le formule in stile Diku per combattimento, tiri salvezza, esperienza, livelli, rigenerazione, fame e sete.
+- 11 classi con multiclasse e tabelle di esperienza, 12 razze giocabili (anche ibride), circa 270 incantesimi e abilita'
+  (memorizzazione dello stregone, poteri psionici, evocazioni, polimorfismo, oggetti magici), lingue, cavalcature e cavalcature
+  personali con stalle, seguaci e gruppi, mob che vagano, raccolgono, aiutano, odiano e tornano a casa, trappole, porte e contenitori.
+- Vita del mondo: tempo di gioco, calendario, meteo e luce giorno/notte, clima per zona e stanza, stanze `SAVE_ROOM` che conservano gli
+  oggetti a terra dopo il riavvio.
+- Servizi: negozi, taverne, banca con cassetta di sicurezza e accrediti, posta e bacheche, deposito (rent), trasporti pubblici, quest di
+  zona, missioni e leggende, obiettivi di profilo, aiuto per argomento, social, alias e prompt personalizzabili.
+- Comandi degli immortali (`goto`, `transfer`, `mload`, `oload`, `advance`, `snoop`, `switch`, `freeze`, `wizlock`...) e `shutdown`
+  (spegnimento o riavvio, anche con conto alla rovescia).
+- Trigger alla MUDProg in YAML (eventi, condizioni, `if/then/else`, comandi MP, variabili di stato) con limiti anti-ciclo.
+- Zone di soli prototipi nel pacchetto (`summons`, `survival`): mob e oggetti che le magie e le abilita' creano.
+
+#### Contenuti YAML a strati
+
+- Classi, razze, abilita', tabelle, testi, comandi, cataloghi e zone sono YAML in strati: contenuti del pacchetto, estensioni,
+  `definition_path`, `extra_definition_paths`. Lo stesso id sostituisce, `extends` fonde, `+campo`/`-campo` aggiunge o toglie da una
+  lista, `disabled` spegne (`docs/contenuti.md`).
+- Cataloghi del nucleo in dati (`tables/`): flag, obiettivi, procedure speciali, equipaggiamento, tipi d'attacco.
+- Comandi in YAML: alias (anche per lingua), livello e posizione minimi, attese, e comandi senza Python (`toggle`, `move`, `position`,
+  `text`, `skill`); abilita' di combattimento semplici descritte con `action:` (`kick`, `bash`, `springleap`, `berserk`,
+  `docs/abilita-yaml.md`); capacita' e regole di classe nei dati della classe.
+- JSON Schema di ogni tipo di file YAML per l'editor e per chi scrive i contenuti a mano.
+
+#### Estensioni
+
+- API pubblica `pachimud.api` e registro comune dei punti di estensione (handler di magie e oggetti, procedure speciali, comandi,
+  condizioni e azioni dei trigger, campi YAML dei mob, eventi del calendario, regole di gioco in `pachimud.hooks`), con sostituzione
+  per chiave, pulizia per modulo e `isolated_registries()` per i test (`docs/estendere.md`).
+- Estensioni caricate da `extensions:` (`modulo` o `percorso:modulo`) o dall'entry point `pachimud.extensions`; i loro contenuti YAML
+  entrano negli strati con `definitions_path`; stato per personaggio in tabelle proprie (`character_state`, `ext_<nome>`).
+- Sistemi opzionali di serie in `pachimud.extras.*`, ognuno acceso da `pachimud.yaml`: mercenari, taglie, sfide e arena, rune, anime del
+  Necromante (con la sua classe), invasioni di zona, wilderness, mercato, clan (`docs/estensioni-opzionali.md`).
+- Pacchetto di esempio completo e provato dai test (`examples/pacco_esempio/`).
+- Dialoghi dei PNG con un modello linguistico (Ollama o API compatibile OpenAI), spenti di serie (`llm:`).
+
+#### Persistenza
+
+- PostgreSQL (`asyncpg`) o SQLite (`aiosqlite`) con SQLAlchemy asincrono e migrazioni alembic incluse nel pacchetto:
+  `pachimud db init|upgrade|copy|backup` (`docs/backup.md`).
+- `${VARIABILE}` in `database_url`: le password restano nell'ambiente, mai nel file.
+- Salvataggio di un personaggio in una sola transazione (riga e stato delle estensioni), salvataggio periodico in un task a parte con
+  concorrenza e timeout, nuovi tentativi se il database non risponde, avvisi agli immortali.
+- Arresto pulito con SIGTERM/SIGINT o `shutdown`: avvisa, salva tutti ed esce con 0 (75 dopo `shutdown reboot`, 1 se qualcosa non si e'
+  salvato) entro `performance.shutdown_timeout`.
+
+#### Sicurezza
+
+- Password con argon2 (in un thread, senza fermare il gioco); blocco dei login falliti per IP e per account+IP con attesa crescente,
+  limite di connessioni e di account nuovi per IP, limite di comandi al secondo con disconnessione per raffica, righe troppo lunghe
+  troncate; password e argomenti dei comandi mai nel log (`docs/sicurezza.md`).
+- Canale live su socket Unix (permessi 0600, controllo dell'UID del chiamante, token da variabile d'ambiente, scritture spente di serie,
+  registro di audit).
+
+#### Protocolli
+
+- GMCP (`Core`, `Room.Info`, `Char.Vitals`, `Char.Status`, piu' i pacchetti del client grafico italiano), MSSP per i siti di elenco
+  dei MUD, compressione MCCP per i client che la chiedono (`docs/gmcp.md`, `docs/sicurezza.md`).
+- `livectl` v1 per l'editor web [pachimudeditor](https://github.com/ellethee/pachimudeditor): stato del mondo, giocatori, zone,
+  validazione e ricarica a caldo dei contenuti e del codice delle estensioni, reset di zona, moderazione delle bacheche, metriche
+  (`docs/livectl-pachimud.md`).
+
+#### Lingue
+
+- Italiano e inglese: cataloghi dei messaggi per lingua (`locales/<lingua>/`), lingua scelta da ogni giocatore, testi delle abilita' per
+  lingua nel loro file, alias dei comandi per lingua; `pachimud locale check|new|find`. Il contenuto del mondo si traduce nel database.
+
+#### Riga di comando
+
+- `pachimud serve`, `validate [--json] [--strict] [--report]` (tutti gli strati, file e riga, senza avviare il server),
+  `new zone|race|class|skill|object|mob|room|shop|command` (modelli che rifiutano id e vnum gia' usati), `locale`, `json-schema`, `db` e
+  `--version`.
+
+#### Docker
+
+- `Dockerfile` a due stadi con utente non root e `HEALTHCHECK` sul primo byte del gioco; `compose.yaml` con PostgreSQL non pubblicato,
+  gioco ed editor; configurazione generata a ogni avvio dalle variabili d'ambiente; schema creato o aggiornato dall'entrypoint
+  (`docs/docker.md`).
+
+#### Osservabilita' e prestazioni
+
+- Metriche in memoria senza dipendenze (giocatori, comandi, errori, login, salvataggi, p95 dei pulse e del ritardo, memoria): nel
+  comando `world` degli immortali, in `livectl perf.stats` e in una riga `Metriche:` del log; un comando che fallisce avvisa gli
+  immortali al massimo una volta al minuto (`docs/osservabilita.md`).
+- Tempi dei pulse misurati dal Ticker, giri lunghi spezzati (reset di zona, mob, combattimento in folla), prova di carico con client
+  telnet veri (`tools/load_test.py`): su un portatile, circa 200 giocatori con un comando al secondo ciascuno restano nel budget di
+  50 ms (`docs/prestazioni.md`).
+
+#### Qualita'
+
+- Suite di test (unita', fotografie di comportamento prima di ogni migrazione a YAML, integrazione col server vero in un
+  sottoprocesso) su SQLite e PostgreSQL, pyright senza errori, CI GitHub con Python 3.12 e 3.14, job PostgreSQL e tetti di prestazione
+  (`docs/test.md`).
+
+#### Regole e protezioni
+
+- Magie violente rifiutate nelle stanze PEACEFUL e dissolte nelle NO_MAGIC (`cast`, `mind`, `recall`, bacchette, pergamene, bastoni);
+  il divieto di PK vale anche per `blast`, `hypnotize` e gli oggetti magici.
+- Memorizzazione e meditazione si interrompono alzandosi, dormendo o combattendo; `pick` solo per ladri e monaci, con il tiro
+  sull'abilita'.
+- Tetto per `mpgiveexp`/`mpgivemoney` (`triggers.max_give_exp`/`max_give_money`, avviso in `validate`) e tetto unico di oro, banca,
+  esperienza e punti quest a 2^31-1, il limite delle colonne del database, con avviso nel log.
+- Nomi di personaggio vietati, elencati in `definitions/tables/names.yaml` (a strati, con `*` all'inizio o alla fine);
+  `pachimud db names` elenca i personaggi esistenti con un nome ora vietato.
+- Due creazioni contemporanee dello stesso nome: il secondo giocatore torna alla scelta del nome; nomi degli account senza
+  distinzione fra maiuscole e minuscole.
+- Un oggetto maledetto non si toglie con `remove`, `remove <n>` o `remove all`.
+
+### Limiti noti
+
+- Il pacchetto contiene il motore e le zone di soli prototipi: il mondo (le zone giocabili) lo porta chi gestisce il server. La zona di
+  prova RavnFjord sta nel repository (`definitions/zones/`) e nell'immagine Docker.
+- Il primo immortale si crea con un `UPDATE` sul database (`docs/gestione-server.md`).
+- Niente TLS nativo, protocollo PROXY, MSDP, websocket o webclient: TLS e proxy vanno messi davanti (`docs/gestione-server.md`).
+
+[Non rilasciato]: https://github.com/ellethee/pachimud/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/ellethee/pachimud/releases/tag/v0.1.4

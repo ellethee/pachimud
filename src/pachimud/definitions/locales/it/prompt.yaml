@@ -1,0 +1,12 @@
+prompt:
+  position:
+    dead: "morto"
+    mortally_wounded: "morente"
+    incapacitated: "svenuto"
+    stunned: "stordito"
+    sleeping: "dorme"
+    resting: "riposa"
+    sitting: "seduto"
+    fighting: "combatte"
+    standing: "in piedi"
+    mounted: "a cavallo"

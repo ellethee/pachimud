@@ -1,0 +1,239 @@
+ok: "Ok."
+goto:
+  help:
+    usage: goto <stanza|nome>
+    description: Va in una stanza (per numero) o da una creatura.
+  what: "Devi indicare un numero di stanza o un nome."
+  no_room: "Non esiste nessuna stanza con quel numero."
+  nobody: "Nessuna creatura o oggetto con quel nome."
+  private: "In quella stanza c'è una conversazione privata."
+  out: "{player} scompare in una nuvola di funghi."
+  in: "{player} appare con un'esplosione di petali di rosa."
+at:
+  help:
+    usage: at <stanza|nome> <comando>
+    description: Esegue un comando in un'altra stanza senza spostarti davvero.
+transfer:
+  help:
+    usage: transfer <nome|all>
+    description: Porta qui una creatura (o tutti i giocatori).
+  who: "Chi vuoi trasferire?"
+  nobody: "Nessuno con quel nome."
+  out: "{player} scompare in una nuvola di funghi."
+  in: "{player} arriva da uno sbuffo di fumo."
+  you: "{player} ti ha trasferito!"
+force:
+  help:
+    usage: force <nome|all> <comando>
+    description: Obbliga una creatura a eseguire un comando.
+  what: "Chi vuoi forzare ed a fare cosa ?"
+  nobody: "Non c'è nessuno con quel nome..."
+  cannot: "Oh no, non puoi!"
+  victim: "{player} ti ha obbligato a '{command}'."
+purge:
+  help:
+    usage: purge [nome]
+    description: Distrugge una creatura o un oggetto qui; senza argomenti ripulisce la stanza.
+  cannot: "Mi dispiace... non posso permettertelo."
+  nothing: "Non vedo niente del genere qui."
+  victim: "{player} disintegra {target}."
+  object: "{player} distrugge {object}."
+  room: "{player} fa un gesto... Sei circondato da migliaia di minuscole bolle di sapone!"
+  cleaner: "Il mondo sembra un po' più pulito."
+restore:
+  help:
+    usage: restore <nome>
+    description: Cura del tutto una creatura.
+  who: "Chi vuoi curare?"
+  nobody: "Nessuno con quel nome nel mondo."
+  done: "Fatto."
+  victim: "La mano di {player} ti sfiora la fronte, sei stato curato!"
+slay:
+  help:
+    usage: slay <nome>
+    description: Uccide all'istante una creatura qui.
+  who: "Chi vuoi uccidere?"
+  nobody: "Non vedo nessuno del genere qui."
+  cannot: "Non puoi!"
+  tried: "{player} ha cercato di ucciderti, ma ha fallito."
+  player: "Uccidi {target} sul colpo!"
+  victim: "{player} ti uccide sul colpo!"
+  room: "{player} uccide {target} sul colpo!"
+mload:
+  help:
+    usage: mload <vnum>
+    description: Crea un mob nella stanza.
+  what: "Quale mob vuoi creare?"
+  none: "Non esiste un mob con quel numero."
+  room: "{player} fa un gesto e appare {target}."
+oload:
+  help:
+    usage: oload <vnum> [room]
+    description: Crea un oggetto (in mano a te, o per terra con room).
+  what: "Quale oggetto vuoi creare?"
+  none: "Non esiste un oggetto con quel numero."
+  room: "{player} fa un gesto e appare {object}."
+users:
+  help:
+    usage: users
+    description: Elenca le connessioni.
+  header: "Giocatore            Stanza   Indirizzo"
+disconnect:
+  help:
+    usage: disconnect <nome>
+    description: Chiude la connessione di un giocatore.
+  who: "Chi vuoi scollegare?"
+  nobody: "Non c'è nessun giocatore con quel nome."
+  cannot: "Non puoi scollegare chi è più in alto di te."
+stealth:
+  help:
+    usage: stealth
+    description: Attiva o disattiva il modo furtivo.
+  "on": "Ora sei furtivo: i tuoi spostamenti e i tuoi interventi non vengono annunciati."
+  "off": "Non sei più furtivo."
+bamfin:
+  help:
+    usage: bamfin <testo>
+    description: Il messaggio con cui arrivi usando goto ($n è il tuo nome).
+  set: "Messaggio di arrivo impostato."
+  cleared: "Messaggio di arrivo tolto."
+bamfout:
+  help:
+    usage: bamfout <testo>
+    description: Il messaggio con cui te ne vai usando goto ($n è il tuo nome).
+  set: "Messaggio di partenza impostato."
+  cleared: "Messaggio di partenza tolto."
+wizhelp:
+  help:
+    usage: wizhelp
+    description: Elenca i comandi riservati agli immortali.
+  header: "Comandi per immortali:"
+invisible:
+  help:
+    usage: invisible [livello]
+    description: Diventi invisibile a chi ha meno livelli di te.
+  level: "Livello di invisibilità impostato a {level}."
+  "on": "Ora sei invisibile a tutti tranne che agli dei."
+  "off": "Ora sei totalmente visibile."
+freeze:
+  help:
+    usage: freeze <nome>
+    description: Congela un giocatore o lo scongela.
+  who: "Chi vuoi congelare?"
+  nobody: "Non c'è nessuno con quel nome."
+  cannot: "Non puoi congelare qualcuno del tuo livello o superiore."
+  victim_on: "{W}Non puoi fare più nulla!{x}"
+  victim_off: "Puoi giocare nuovamente ora."
+  player_on: "Congelamento attivato."
+  player_off: "Congelamento annullato."
+  blocked: "{W}Non puoi fare più nulla!{x}"
+shutdow:
+  help:
+    usage: shutdow
+    description: Per spegnere il gioco serve il comando per intero, shutdown.
+  message: "Se vuoi spegnere qualcosa, dillo chiaramente!"
+shutdown:
+  help:
+    usage: "shutdown [reboot] [secondi] | shutdown cancel"
+    description: Spegne o riavvia il gioco, subito o dopo un conto alla rovescia annunciato a tutti; cancel annulla il conto alla rovescia.
+  now: "{W}Spegnimento ordinato da {name}.{x}"
+  reboot: "{W}Riavvio ordinato da {name}.{x}"
+  shutdown_in: "{W}Il gioco si spegne fra {seconds} s (ordine di {name}).{x}"
+  reboot_in: "{W}Il gioco si riavvia fra {seconds} s (ordine di {name}): ci rivediamo tra poco.{x}"
+  cancelled: "{W}Spegnimento annullato da {name}: si continua a giocare.{x}"
+  nothing: "Nessuno spegnimento in corso."
+  pending: "C'è già uno spegnimento in corso: shutdown cancel per annullarlo."
+  size: "Vai a spegnere qualcuno della tua taglia."
+beep:
+  help:
+    usage: beep [nome]
+    description: Fa suonare il campanello a un giocatore; senza nome accende o spegne il tuo.
+  "on": "Campanello attivato."
+  "off": "Campanello disattivato."
+  nobody: "Nessuno con quel nome nel mondo."
+  refused: "{target} non può essere avvisato ora."
+  done: "Hai fatto suonare il campanello a {target}."
+advance:
+  help:
+    usage: "advance <nome> <classe: M C W T D K B S P R I> <livello>"
+    description: Porta un giocatore a un livello dato in una sua classe.
+  who: "Chi vuoi far avanzare?"
+  nobody: "Quel giocatore non è qui."
+  npc: "NO! Non sugli NPC."
+  class: "Indica una classe: M C W T D K B S P R I"
+  not_class: "Il giocatore non ha quella classe."
+  level: "Serve un livello (un numero)."
+  lower: "Non si può diminuire lo stato di un giocatore (per ora)."
+  top: "Implementor è il livello più alto possibile."
+  same: "Il giocatore è già a quel livello."
+  victim: "Una strana sensazione ti pervade. Come una mano gigante, una luce scende dall'alto, ti afferra e il tuo corpo comincia a pulsare di luci colorate dall'interno. Poi un'esplosione silenziosa di luce ti riporta alla realtà. Ti senti leggermente diverso."
+  done: "Il personaggio è avanzato."
+snoop:
+  help:
+    usage: snoop <nome>
+    description: Vedi quello che un giocatore riceve e scrive; su te stesso smetti di spiare.
+  who: "Chi vuoi spiare?"
+  nobody: "Non c'è nessuno con quel nome."
+  nolink: "Non c'è la connessione... niente da spiare."
+  self: "Ok, spii te stesso."
+  busy: "Già occupato."
+  failed: "Non ci sei riuscito."
+  ok: "Ok."
+unsnoop:
+  help:
+    usage: unsnoop
+    description: Smetti di spiare un giocatore.
+  done: "Hai smesso di spiare."
+  nobody: "Non stai spiando nessuno."
+switch:
+  help:
+    usage: switch <mob>
+    description: Comandi un mob che nessuno usa al posto del tuo personaggio; `return` per tornare.
+  who: "Con chi vuoi scambiare?"
+  nobody: "Non c'è."
+  snoop: "Mescolare snoop e switch fa male alla salute."
+  inuse: "Non puoi: il corpo è già in uso!"
+  powerful: "Quell'essere è molto più potente di te!"
+  ok: "Ok."
+  died: "Il corpo che comandavi è morto: torni nel tuo."
+return:
+  done: "Torni al tuo corpo."
+string:
+  help:
+    usage: string (char|obj) <nome> <campo> [testo]
+    description: "Cambia nome, descrizioni o titolo di una creatura o di un oggetto (campi lunghi senza testo: editor)."
+  usage: "Sintassi: string (char|obj) <nome> <campo: name short long description title> [testo]"
+  nofield: "Non c'è un campo con quel nome."
+  nobody: "Non trovo nessuno o niente con quel nome."
+  player_field: "Non puoi cambiare quel campo ai giocatori."
+  mob_title: "I mostri non hanno titolo."
+  higher: "Spiacente, non puoi cambiare il titolo di chi ha un livello più alto."
+  need_text: "Devi dare un testo."
+  edit: "Scrivi il nuovo testo per '{field}':"
+  done: "Fatto."
+show:
+  help:
+    usage: show (zones|mobiles|objects|rooms|stats) [zona|nome|death|private]
+    description: Elenca zone, mob, oggetti e stanze caricati.
+  usage: "Uso:\r\n  show zones\r\n  show (mobiles|objects) (zona|nome)\r\n  show rooms (zona|death|private)\r\n  show stats"
+  zones_header: "Zona nome                                    durata  età   stanze (vnum)    #  reset"
+  protos_header: "VNUM  esistenti parole chiave"
+  rooms_header: "VNUM   settore      nome [flag]"
+  need_arg: "Serve una zona o un nome."
+  badzone: "Non è una zona valida."
+  stats: "Giocatori: {players} (link dead: {linkdead}). Mob: {mobs}. Zone: {zones}, stanze: {rooms}. Prototipi: {mob_protos} mob, {object_protos} oggetti."
+  truncated: "... elenco troncato: {shown} righe su {total}. Restringi la ricerca."
+silence:
+  help:
+    usage: silence
+    description: Vieta o riammette i canali a chi ha preso la forma di un mob.
+  enabled: "Hai vietato i canali a chi ha preso una forma."
+  disabled: "Hai riammesso i canali a chi ha preso una forma."
+wizlock:
+  help:
+    usage: wizlock [on [messaggio]|off]
+    description: Chiude il gioco a chi non è immortale; nessun personaggio nuovo.
+  locked: "WizLock acceso."
+  unlocked: "WizLock spento."
+  status_on: "WizLock è acceso. Usa 'wizlock off' per riaprire."
+  status_off: "WizLock è spento. Usa 'wizlock on [messaggio]' per chiudere."

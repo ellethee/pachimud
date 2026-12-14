@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "ObjectiveEntry": {
+      "description": "Una voce di `tables/objectives.yaml`.",
+      "properties": {
+        "counter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Counter"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "distinct": {
+          "default": false,
+          "title": "Distinct",
+          "type": "boolean"
+        }
+      },
+      "title": "ObjectiveEntry",
+      "type": "object"
+    }
+  },
+  "description": "`tables/objectives.yaml`: gli obiettivi per id, nell'ordine in cui si mostrano.",
+  "properties": {
+    "objectives": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ObjectiveEntry"
+      },
+      "title": "Objectives",
+      "type": "object"
+    }
+  },
+  "title": "ObjectivesFile",
+  "type": "object"
+}

@@ -1,0 +1,29 @@
+# Magia: chi lancia recupera `level * 4` punti mana (200 di costo). Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: mana
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- staff
+name: mana
+description: Restore your mana.
+mana: 200
+beats: 12
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: false
+fail: 0
+effects:
+- type: restore
+  stat: mana
+  amount: level * 4
+messages:
+  name:
+    it: Mana
+    en: mana
+  target:
+    it: Senti l'energia magica tornare in te.
+    en: You feel magical energy flowing back into you.

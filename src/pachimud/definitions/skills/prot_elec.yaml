@@ -1,0 +1,51 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_elec
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: protection from electricity
+description: Protection from electricity.
+levels:
+  cleric: 18
+  druid: 19
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_ELEC
+  duration: level // 10
+  apply:
+    immune: LIGHTNING
+  unless_affected:
+  - PROT_ELEC
+  already_to: caster
+messages:
+  name:
+    it: Protezione dalla elettricità
+    en: protection from electricity
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dall''elettricità'
+    en: '{target} is surrounded by a protection from electricity'
+  already:
+    it: È già circondato da un globo protettivo contro elettricità.
+    en: They are already surrounded by a electricity protective globe.
+  caster:
+    it: Evochi un globo protettivo contro elettricità attorno a {target}.
+    en: You summon a electricity protective globe about {target}.
+  target:
+    it: 'Evochi un globo per la protezione dall''elettricita'' attorno al tuo corpo.'
+    en: A electricity protective globe surrounds you.
+  room:
+    it: '{player} evoca un globo protettivo contro elettricità attorno a {target}.'
+    en: '{player} summons a electricity protective globe about {target}.'
+  wear_off:
+    it: 'Hai di nuovo paura dell''elettricita''.'
+    en: You feel vulnerable to electricity again.
+  expiring:
+    it: 'La tua protezione dall''elettricita'' inizia ad essere piu'' debole.'
+    en: 'Your protection from electricity starts to weaken.'

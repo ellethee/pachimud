@@ -1,0 +1,8 @@
+reloadlocale:
+  help:
+    usage: reloadlocale
+    description: "Reloads the translation catalogs without restarting the server."
+  player:
+    done: "Catalogs reloaded ({keys} keys)."
+  errors:
+    failed: "Reload failed, the previous catalogs stay active: {error}"

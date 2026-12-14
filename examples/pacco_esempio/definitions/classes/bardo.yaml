@@ -1,0 +1,27 @@
+# Una classe nuova in poche righe: `extends: warrior` eredita da una classe di serie tutte le tabelle (esperienza, thac0, tiri
+# salvezza, punti ferita, titoli) e qui si cambia solo cio' che serve. Nome e descrizione mostrati stanno in locales/<lingua>/.
+class_id: bardo
+extends: warrior
+index: 12  # il bit multiclasse e' 1 << index: deve essere unico (validate: class-index-duplicate)
+name: Bardo
+abbreviation: Br
+description: Cantastorie guerriero che combatte e cura con la musica.
+magic_order: 9  # per i tiri salvezza (BestMagicClass)
+cast_order: 9  # per il livello di lancio: se ha anche una classe magica (mago, chierico...) decide quella
+# Le capacita' (`abilities`) dicono cosa sa fare la classe. `extends` le eredita dal guerriero (bash, kick, rescue, disarm, bellow,
+# panic_flee) e `+abilities` ne aggiunge altre senza ripetere la lista (`-abilities: [bellow]` ne toglierebbe una).
+# `memorize` evita il rifiuto del comando `memorize`. Elenco completo in docs/estendere.md.
+# `hide` (nascondersi) e `scrolls` (recitare le pergamene senza `read magic`) sono capacita' del motore che di serie hanno ladro e mago.
++abilities: [memorize, spinta, hide, scrolls]  # `spinta` e' la capacita' dell'abilita' d'azione in YAML del pacchetto (skills/spinta.yaml)
+# Le regole della classe sono dati (docs/estendere.md, "Regole della classe"): dal guerriero eredita gli attacchi in piu' (`attacks`),
+# la Forza psionica 1d8 e le pose; qui le pose diventano quelle del ladro e le tracce si seguono a distanza doppia.
+poses: thief  # la colonna di tables/poses.yaml
+hunt_multiplier: 2  # `hunt`/`track`: distanza x2, come il ladro
+mana:  # a differenza del guerriero ha un po' di mana per gli incantesimi
+  base: 100
+  per_level: 3
+  level_divisor: 1
+# Le razze di serie che ammettono la classe, senza riscrivere i loro file: `races` e' `class_max_level` scritto dalla classe (`"*"` vale per le razze non
+# elencate; una voce gia' scritta nella razza vince), `race_choices` aggiunge combinazioni a `class_choices`, `skills` i livelli delle magie di serie.
+races: {human: 51}
+race_choices: {human: [[bardo]]}

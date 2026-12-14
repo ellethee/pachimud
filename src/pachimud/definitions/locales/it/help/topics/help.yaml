@@ -1,0 +1,10 @@
+help:
+  title: Aiuto
+  category: Aiuto
+  keywords: aiuto, aiuti, help, caiuto
+  text: |
+    Il sistema di aiuto in linea spiega comandi e argomenti.
+    {G}aiuto <voce>{x}      mostra la pagina della voce (anche abbreviata); un testo lungo va a pagine.
+    {G}?<voce>{x}           e' la forma breve di aiuto (`?banca`).
+    {G}caiuto <stringa>{x}  elenca le voci di aiuto che contengono la stringa; senza stringa elenca le categorie.
+    {G}aiuto{x}             da solo mostra le categorie di comandi.

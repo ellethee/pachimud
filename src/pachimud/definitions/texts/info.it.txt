@@ -1,0 +1,18 @@
+Informazioni per iniziare
+=========================
+
+  HELP       Elenco dei comandi principali. Con 'help <comando>' si ottengono
+             informazioni dettagliate sul comando.
+  COMMANDS   Elenca tutti i comandi che puoi usare.
+  LOOK       Guarda attorno a te. Con 'look <cosa>' guardi un oggetto o una
+             creatura; con 'look in <contenitore>' guardi dentro.
+  SCORE      La tua scheda personaggio.
+  INVENTORY  Quello che porti con te; EQUIPMENT quello che indossi.
+  GET, DROP, WEAR, WIELD, REMOVE  Per gestire oggetti ed equipaggiamento.
+  KILL       Attacca una creatura. FLEE per fuggire.
+  GROUP, FOLLOW  Per giocare insieme ad altri.
+  WHO        Chi e` collegato. WHERE per cercare qualcuno.
+  SAVE       Salva il personaggio. QUIT per uscire.
+  NEWS       Le novita` del gioco.
+
+Tutti i comandi possono essere abbreviati.

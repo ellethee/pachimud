@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fire_breath
+kind: skill
+item_types: [potion, scroll]
+name: fire breath
+description: Breath weapon of monsters (fire).
+element: fire
+messages:
+  name:
+    it: Soffio infuocato
+    en: fire breath
+  kill.you:
+    it: 'Il tuo soffio di fuoco incenerisce {target}!'
+    en: 'Your fire breath incinerates {target}!'
+  kill.victim:
+    it: 'Il soffio di fuoco di {player} ti incenerisce!'
+    en: '{player}''s fire breath incinerates you!'
+  kill.room:
+    it: 'Il soffio di fuoco di {player} incenerisce {target}!'
+    en: '{player}''s fire breath incinerates {target}!'
+  miss.you:
+    it: 'Il tuo soffio di fuoco non scalfisce {target}.'
+    en: 'Your fire breath leaves {target} unscathed.'
+  miss.victim:
+    it: 'Il soffio di fuoco di {player} non ti fa nulla.'
+    en: '{player}''s fire breath does nothing to you.'
+  miss.room:
+    it: 'Il soffio di fuoco di {player} non scalfisce {target}.'
+    en: '{player}''s fire breath leaves {target} unscathed.'
+  hit.you:
+    it: 'Il tuo soffio di fuoco avvolge {target}.'
+    en: 'Your fire breath engulfs {target}.'
+  hit.victim:
+    it: 'Il soffio di fuoco di {player} ti avvolge!'
+    en: '{player}''s fire breath engulfs you!'
+  hit.room:
+    it: 'Il soffio di fuoco di {player} avvolge {target}.'
+    en: '{player}''s fire breath engulfs {target}.'

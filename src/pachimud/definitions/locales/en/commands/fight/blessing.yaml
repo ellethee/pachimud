@@ -1,0 +1,4 @@
+blessing:
+  help:
+    usage: blessing <who>
+    description: Request your deity's blessing for a companion (paladins, once every three days).

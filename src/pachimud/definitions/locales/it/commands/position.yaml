@@ -1,0 +1,62 @@
+position:
+  sit:
+    help:
+      usage: sit
+      description: "Ti fa sedere."
+    player:
+      start: "Ti siedi."
+    room:
+      start: "{player} si siede."
+    errors:
+      already_sitting: "Sei già sedut{sexend}."
+      fighting: "Sederti mentre combatti? Ma sei matt{sexend}?"
+  stand:
+    help:
+      usage: stand
+      description: "Ti fa alzare in piedi."
+    player:
+      start: "Ti alzi in piedi."
+    room:
+      start: "{player} si alza in piedi."
+    errors:
+      already_standing: "Sei già in piedi."
+      fighting: "Pensavi di poter combattere da sedut{sexend}?"
+  rest:
+    help:
+      usage: rest
+      description: "Ti fa riposare: ti rimetti più in fretta."
+    player:
+      start: "Ti metti a riposare."
+    room:
+      start: "{player} si mette a riposare."
+    errors:
+      already_resting: "Stai già riposando."
+      fighting: "Riposarti mentre combatti? Ma sei matt{sexend}?"
+  sleep:
+    help:
+      usage: sleep
+      description: "Ti fa dormire: ti rimetti ancora più in fretta, ma non senti nulla."
+    player:
+      start: "Ti addormenti."
+    room:
+      start: "{player} si addormenta."
+    errors:
+      already_sleeping: "Stai già dormendo."
+      fighting: "Pensi che dormire risolva i tuoi problemi?"
+
+  wake:
+    help:
+      usage: wake [creatura]
+      description: "Ti sveglia, oppure sveglia qualcun altro."
+    player:
+      start: "Ti svegli."
+      cant_wake: "Non riesci a svegliarti!"
+      already_awake: "Sei già svegli{sexend}."
+      start_by_target: "Hai svegliato {target}."
+    target:
+      cant_wake: "Non puoi svegliare {target}!"
+      already_awake: "{target} è già svegli{target_sexend}."
+      start: "{player} ti sveglia."
+    room:
+      start_by_player: "{target} viene svegliat{target_sexend} da {player}."
+      start: "{player} si sveglia."

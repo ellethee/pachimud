@@ -1,0 +1,291 @@
+brief:
+  help:
+    usage: brief
+    description: Attiva o disattiva il modo breve (dopo un movimento solo il nome della stanza).
+  "on": "Modo breve attivato."
+  "off": "Modo breve disattivato."
+compact:
+  help:
+    usage: compact
+    description: Attiva o disattiva il modo compatto.
+  "on": "Ora sei in modo compatto."
+  "off": "Ora non sei più in modo compatto."
+commands:
+  help:
+    usage: commands
+    description: Elenca i comandi che puoi usare.
+  menu: |-
+    Di quale categoria di comandi vorresti consultare l'elenco?
+      Usa:       COMANDI <numero categoria>
+    
+    Le categorie dei comandi sono:
+     1) COMANDI INFORMATIVI                      8) COMANDI D'USO DELLA MAGIA
+     2) COMANDI DI COMUNICAZIONE                 9) COMANDI D'USO DELLE ABILITA'
+     3) COMANDI DI MOVIMENTO                    10) COMANDI D'USO DEI POTERI MENTALI
+     4) COMANDI DI INTERAZIONE CON GLI OGGETTI  11) COMANDI SOCIALI
+     5) COMANDI GENERICI SUL COMBATTIMENTO      12) COMANDI DI IMPOSTAZIONE
+     6) COMANDI RELATIVI AI GRUPPI              13) COMANDI VARI
+     7) COMANDI DEI MODULI SPECIALI              0) TUTTI
+    
+    Per avere l'aiuto su un singolo comando, scrivi AIUTO <nome comando>.
+  all: "Elenco dei comandi a te disponibili di TUTTE le categorie:"
+  in_category: "Elenco dei comandi a te disponibili della categoria {name}:"
+  invalid: "Categoria di comandi non valida: usa un numero da 0 a 13."
+  category:
+    1: "COMANDI INFORMATIVI"
+    2: "COMANDI DI COMUNICAZIONE"
+    3: "COMANDI DI MOVIMENTO"
+    4: "COMANDI DI INTERAZIONE CON GLI OGGETTI"
+    5: "COMANDI GENERICI SUL COMBATTIMENTO"
+    6: "COMANDI RELATIVI AI GRUPPI"
+    7: "COMANDI DEI MODULI SPECIALI"
+    8: "COMANDI D'USO DELLA MAGIA"
+    9: "COMANDI D'USO DELLE ABILITA'"
+    10: "COMANDI D'USO DEI POTERI MENTALI"
+    11: "COMANDI SOCIALI"
+    12: "COMANDI DI IMPOSTAZIONE"
+    13: "COMANDI VARI"
+news:
+  help:
+    usage: news
+    description: Le novità del gioco.
+credits:
+  help:
+    usage: credits
+    description: Chi ha fatto il gioco.
+info:
+  help:
+    usage: info
+    description: Informazioni per iniziare a giocare.
+wizlist:
+  help:
+    usage: wizlist
+    description: L'elenco degli Dei.
+world:
+  help:
+    usage: world
+    description: Informazioni sul mondo; agli immortali anche le metriche del server.
+  base: "{m}Base: {C}PachiMud{m} versione {W}{version}{x}"
+  started: "{m}Orario di partenza: {W}{time}{x}"
+  now: "{m}Orario attuale: {W}{time}{x}"
+  lag: "{m}Indice di attesa: {W}{ms}{m} ms{x}"
+  flags: "{m}Flags di sistema: [{W}{flags}{m}]{x}"
+  rooms: "{m}Numero di stanze nel mondo: {W}{count}{x}"
+  zones: "{m}Numero di zone nel mondo: {W}{count}{x}"
+  mobs: "{m}Numero di creature nel gioco: {W}{count}{x}"
+  players: "{m}Giocatori collegati: {W}{count}{x}"
+  metrics:
+    players: "{m}Giocatori: {W}{players}{m} in gioco, {W}{linkdead}{m} link dead, picco {W}{peak_players}{x}"
+    commands: "{m}Comandi: {W}{commands}{m} eseguiti, {W}{command_errors}{m} finiti con un errore{x}"
+    logins: "{m}Login: {W}{logins}{m} riusciti, {W}{login_failures}{m} password sbagliate{x}"
+    saves: "{m}Salvataggi dei personaggi: {W}{saves}{m} riusciti, {W}{save_failures}{m} falliti; secondi dall'ultimo riuscito: {W}{last_save_age_s}{x}"
+    pulse: "{m}Pulse: p95 {W}{pulse_p95_ms}{m} ms, ritardo p95 {W}{lag_p95_ms}{m} ms, oltre {budget} ms: {W}{slow_pulses}{x}"
+    process: "{m}Attivo da {W}{uptime}{m}, memoria {W}{rss_mb}{m} MB{x}"
+levels:
+  help:
+    usage: levels <classe>
+    description: Esperienza e titolo di ogni livello di una classe.
+  which: "Devi fornire una classe !"
+  unknown: "Non riconosco {name}"
+  title: "ELENCO DEI LIVELLI DELLA CLASSE {name}"
+
+report:
+  help:
+    usage: report
+    description: Dichiara alla stanza le tue condizioni.
+  cannot: "Mi spiace, ma non puoi farlo ora."
+  player: "{C}Dichiari 'HP:{hp}% MANA:{mana}% MV:{mv}%'{x}"
+  room: "{C}[{W}{player}{C}] dichiara 'HP:{hp}% MANA:{mana}% MV:{mv}%'{x}"
+bug:
+  help:
+    usage: bug <descrizione>
+    description: Segnala un errore del gioco.
+  what: "Prego?"
+  done: "Ok."
+  error: "Non riesco ad aprire il file delle segnalazioni."
+idea:
+  help:
+    usage: idea <testo>
+    description: Propone un'idea.
+  what: "Non mi sembra una grande idea... Mi spiace."
+  done: "Ok. Grazie."
+  error: "Non riesco ad aprire il file delle segnalazioni."
+typo:
+  help:
+    usage: typo <testo>
+    description: Segnala un errore di battitura.
+  what: "Come dici?"
+  done: "Ok. Grazie."
+  error: "Non riesco ad aprire il file delle segnalazioni."
+qui:
+  help:
+    usage: qui
+    description: Per uscire devi scrivere quit per intero.
+  message: "Per uscire devi scrivere quit - per intero!"
+leave:
+  help:
+    usage: leave
+    description: Esce all'aperto da una stanza al chiuso.
+  outside: "Sei già all'aperto, dove vuoi andare ?"
+  none: "Non vedo uscite verso l'esterno."
+junk:
+  help:
+    usage: junk <oggetto>
+    description: Butta via un oggetto e ne ricava qualche moneta.
+  what: "Butta via cosa?"
+  cursed: "Non riesci a lasciarlo andare, deve essere MALEDETTO!"
+  clan: "Questo oggetto e' riservato a un altro clan."
+  nothing: "Non hai niente del genere."
+  reward: "Vieni premiato per l'ottimo lavoro."
+  player:
+    one: "Butti via {what}."
+    many: "Butti via {what} ({count})."
+  room: "{player} butta via {what}."
+split:
+  help:
+    usage: split <monete>
+    description: Divide le monete fra i membri del gruppo presenti.
+  what: "Quanto vuoi dividere ?"
+  negative: "Non cercare di fare il furbo con il tuo gruppo."
+  zero: "Hai diviso zero monete, ma nessuno lo ha notato."
+  poor: "Non hai tutto quell'oro."
+  alone: "Ma cosa vuoi dividere che sei solo."
+  few: "C'è poco da dividere, siete in troppi."
+  done: "Hai diviso {amount} monete d'oro. La tua parte è di {share} monete."
+  other: "{player} divide {amount} monete d'oro. La tua parte è di {share} monete."
+gtell:
+  help:
+    usage: gtell <messaggio>
+    description: Parla al tuo gruppo, ovunque sia.
+  what: "Cosa vuoi dire al gruppo ?"
+  nogroup: "Forse dovresti unirti ad un gruppo, prima."
+  other: "{C}[{W}{sender}{C}] dice al gruppo '{message}'{x}"
+  player: "{C}Tu dici al gruppo '{message}'{x}"
+gwho:
+  help:
+    usage: gwho
+    description: Elenca i gruppi di avventurieri collegati.
+  header: "{W}[------- Gruppi di avventurieri -------]{x}"
+  footer: "{W}[---------- Fine lista --------------]{x}"
+stopfight:
+  help:
+    usage: stopfight
+    description: Smetti di combattere.
+  none: "Ma se non stai combattendo!"
+  berserk: "Tutto quello a cui pensi adesso, è alla tua battaglia."
+  player: "Hai smesso di combattere."
+  room: "{player} smette di combattere."
+highfive:
+  help:
+    usage: highfive <chi>
+    description: Batti il cinque a qualcuno.
+  nobody: "Non vedo nessuno del genere qui."
+  player: "Dai un bel cinque a {target}."
+  target: "{player} ti dà il cinque."
+  room: "{player} e {target} si battono il cinque."
+insult:
+  help:
+    usage: insult <chi>
+    description: Insulta qualcuno nella stanza.
+  nobody: "Sei sicuro di non voler insultare tutti?"
+  cant_hear: "Non ti sento!"
+  self: "Ti senti insultato."
+  player: "Insulti {target}."
+  room: "{player} insulta {target}."
+  target:
+    male_male: "{player} ti accusa di combattere come una donna!"
+    male_other: "{player} dice che le donne non sanno combattere."
+    female_male: "{player} ti accusa di avere il più piccolo... (cervello?)"
+    female_other: "{player} ti dice che perderesti un concorso di bellezza contro un troll."
+    mother: "{player} dice cose orribili di tua madre!"
+    lost: "{player} ti dice di sparire!"
+pray:
+  help:
+    usage: pray <dio> <preghiera>
+    description: Prega un dio (una volta al giorno).
+  already: "Hai già pregato oggi."
+  what: "Vuoi pregare. Ottimo, ma chi ? (pray <NomeDio> <preghiera>)"
+  player: "Ti inginocchi e cominci a pregare."
+  room: "{player} si inginocchia e comincia a pregare."
+  god: "{C}[{W}{player}{C}] prega '{message}'{x}"
+telepathy:
+  help:
+    usage: telepathy <chi> <pensiero>
+    description: Manda un pensiero a un giocatore ovunque sia (psionici).
+  not_psi: "Cosa pensi di essere ? Un telepate ?"
+  no_mana: "Non hai la potenza mentale sufficiente."
+  who: "A chi vuoi mandare il tuo pensiero ?"
+  nobody: "Non c'è nessuno con quel nome qui..."
+  self: "Nella tua mente risuona il tuo pensiero..."
+  asleep: "Sta dormendo, shhh."
+  deaf: "{target} non sta ascoltando adesso."
+  other: "{M}[{W}{sender}{M}] ti manda il pensiero '{message}'{x}"
+  player: "{M}Mandi a {target} il pensiero '{message}'{x}"
+run:
+  help:
+    usage: run <direzione>
+    description: Corre in una direzione finché si può (costa movimento).
+  which: "In quale direzione vuoi correre ?"
+  invalid: "Mi spiace ma quella non è una direzione in cui correre."
+  too_tired: "Sei troppo stanco per correre in questo momento."
+  charmed: "Scoppi a piangere al pensare di correre via da {master}."
+  charmed_room: "{player} scoppia a piangere."
+  blocked: "Pensi di poter correre attraverso le cose ? Scegli una direzione aperta!"
+  start: "Alzi i tacchi e corri più forte che puoi!"
+  start_room: "Improvvisamente {player} alza i tacchi e corre più veloce che può!"
+  stop: "Mi spiace, ma non riesci a correre ulteriormente."
+  stop_room: "{player} rallenta fino a fermarsi, esausto per la corsa."
+  tired: "Sei troppo esausto per correre ancora."
+  tired_room: "{player} rallenta fino a fermarsi, con il fiatone per la corsa."
+resize:
+  help:
+    usage: resize <righe>
+    description: Imposta l'altezza dello schermo.
+  low: "L'altezza dello schermo deve essere maggiore di 7."
+  high: "L'altezza dello schermo deve essere minore di 50."
+  ok: "Ok."
+set:
+  help:
+    usage: set <cosa> <valore>
+    description: Impostazioni del giocatore (pkill, group name, autouscite, autodivisione, noconvoca, noseguimi, novelocita, noavvisizona, fuga).
+  header: "Le tue impostazioni (imposto <nome> si|no, imposto fuga <percentuale>):"
+  row: "  {name}: {value}"
+  "yes": "si"
+  "no": "no"
+  value: "{name}: {value}."
+  flee_show: "Fuggirai da solo quando i tuoi PF scendono sotto il {percent}%."
+  flee_off: "La fuga automatica è disattivata."
+  flee_set: "Fuggirai da solo quando i tuoi PF scendono sotto il {percent}%."
+  flee_range: "La percentuale di fuga va da 0 (disattivata) a 100."
+  refuses_summon: "{target} ha disabilitato la convocazione."
+  refuses_follow: "{target} non vuole essere seguito."
+  refuses_haste: "{target} ha disabilitato l'incantesimo Velocità su di sé."
+  to_what: "Impostalo a cosa? (Enable/On, Disable/Off)"
+  pkill_usage: "Usa 'set pkill enable'. RICORDA, UNA VOLTA CHE HAI ABILITATO IL PLAYERS KILLING NON PUOI PIÙ TORNARE INDIETRO!"
+  pkill_read: "Leggi l'help sul PLAYERS KILLING."
+  pkill_gods: "Il PLAYERS KILLING può essere attivato solo dagli Dei superiori, per il momento."
+  unknown: "Impostazione sconosciuta."
+guard:
+  help:
+    usage: guard
+    description: Per i mob.
+  player: "Mi spiace, non puoi mettere il tuo cervello in pilota automatico!"
+  on_master: "{player} ti osserva con attenzione."
+  on_room: "{player} osserva con attenzione {target}."
+  off_room: "{player} si rilassa."
+brew:
+  help:
+    usage: brew
+    description: Non ancora implementato.
+  message: "Non ancora implementato."
+vis:
+  help:
+    usage: vis
+    description: Torni visibile.
+pose:
+  help:
+    usage: pose
+    description: Fai una posa (mago, chierico, ladro o guerriero, di livello almeno 6).
+  errors:
+    pardon: Prego?
+    none: Spiacente... per ora non ci sono pose per te.

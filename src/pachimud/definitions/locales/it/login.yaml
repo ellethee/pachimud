@@ -1,0 +1,161 @@
+# Login, scelta e creazione del personaggio (vedi server/login.py)
+login:
+  account_name: "Nome dell'account: "
+  account_invalid: "Nome non valido: da 3 a 15 caratteri, lettere, numeri e _, e deve iniziare con una lettera."
+  account_banned: "Questo account è stato sospeso."
+  password: "Password: "
+  password_invalid: "Password errata."
+  password_short: "Password troppo corta: almeno {minimum} caratteri."
+  password_again: "Reinserisci la password: "
+  password_mismatch: "Le password non coincidono."
+  password_current: "Password attuale: "
+  password_changed: "Fatto. La nuova password è attiva subito."
+  new_password: "Scegli una password: "
+  success: "Accesso eseguito."
+  create_confirm: "L'account '{name}' non esiste. Vuoi crearlo? (s/n): "
+  account_exists: "Esiste già un account con questo nome."
+  language_prompt: "Scegli la lingua:"
+  yes_or_no: "Per favore, sì o no."
+  too_many_tries: "Troppi tentativi. Arrivederci."
+  locked: "Troppi tentativi di accesso falliti. Riprova tra circa {minutes} minuti."
+  too_many_connections: "Troppe connessioni da questo indirizzo. Riprova più tardi."
+  too_many_accounts: "Da questo indirizzo sono stati creati troppi account di recente. Riprova più tardi."
+  choice_prompt: "Scelta (< per tornare indietro): "
+  choice_invalid: "Scelta non valida."
+  select_character: "Scegli un personaggio:"
+  select_prompt: "Numero, nome, n per un nuovo personaggio, 0 per uscire (< per tornare al login): "
+  new_character_entry: "n. Nuovo personaggio"
+  no_characters: "Non hai ancora nessun personaggio."
+  choice_prompt_help: "Scelta (? per l'aiuto, < per tornare indietro): "
+  exit_entry: "0. Esci"
+  replaced: "Un'altra connessione ha preso il tuo personaggio."
+  reconnected_room: "{player} si è riconness{player_sexend}."
+  delete_playing: "{character} è nel gioco: non puoi cancellarlo ora."
+  delete_pending: "{character} sta per essere cancellato da un'altra connessione: riprova tra poco."
+  load_failed: "Impossibile caricare il personaggio."
+  wizlock: "Spiacente, il gioco è chiuso per manutenzione."
+  press_enter_after: "{text}\n\n[Premi INVIO] "
+  motd: "Benvenuto in PachiMud!"
+  story: "PachiMud è un mondo di fiordi e foreste, in attesa di una storia."
+  menu: |2-
+
+    Benvenuto, {character}.
+
+    0) Esci da PachiMud.
+    1) Inizia il gioco.
+    2) Inserisci la descrizione del personaggio.
+    3) Leggi la storia di PachiMud.
+    4) Cambia la password.
+    C) Cancella questo personaggio!
+  menu_prompt: "Fai la tua scelta: "
+  menu_invalid: "Opzione errata."
+  description_prompt: "Scrivi il testo che vedranno gli altri guardandoti (max {limit} caratteri). Concludi con una riga con solo '@'."
+  description_old: "Vecchia descrizione:"
+  description_full: "Spazio esaurito, descrizione chiusa."
+  delete_confirm: "Sei sicuro di voler cancellare {character}? (s/n): "
+  deleted: "Personaggio {character} cancellato."
+  hello: "Ciao, {username}! Giochi con {character}."
+character:
+  creating: "Nuovo personaggio. Scrivi < a una domanda per tornare indietro."
+  name_prompt: "Nome del personaggio: "
+  name_invalid: "Nome non ammesso: da 3 a 15 lettere."
+  name_forbidden: "Nome non valido. Scegline un altro, per favore."
+  name_exists: "Esiste già un personaggio con questo nome."
+  create_failed: "Non è stato possibile creare il personaggio: riprova più tardi o avvisa un amministratore."
+  name_confirm: "È davvero '{name}' il nome che vuoi? (s/n): "
+  race_limits: "Limiti di livello"
+  race_prompt: "Scegli la razza:"
+  sex_prompt: "Scegli il sesso:"
+  sex_male: "Maschio"
+  sex_female: "Femmina"
+  attrs_prompt: "Ordina i punteggi dal più alto al più basso, separati da spazi (for int sag agi cos car, oppure str int wis dex con cha). Invio per il predefinito: {default} "
+  attrs_invalid: "Non valido: scrivi una volta ciascuno dei sei punteggi (for int sag agi cos car)."
+  variant_prompt: "Vuoi essere {variant} invece di {base}? (s/n): "
+  class_prompt: "Scegli la classe:"
+  creating_now: "Creo il personaggio..."
+race:
+  human:
+    name: Umano
+    description: "Versatile e adattabile, noto per la tenacia e l'ambizione."
+  giant:
+    name: Gigante
+    description: "Massiccio e potente, noto per la forza e la presenza imponente."
+  dwarf:
+    name: Nano
+    description: "Robusto e resistente, noto per l'abilità artigiana e la tempra."
+  elf:
+    name: Elfo
+    description: "Aggraziato e intelligente, noto per la longevità e il legame con la natura."
+  gold_elf:
+    name: Elfo dorato
+    description: "Fiero elfo studioso, con un dono per le arti arcane."
+  wild_elf:
+    name: Elfo selvaggio
+    description: "Elfo delle foreste profonde, cacciatore forte e feroce."
+  gnome:
+    name: Gnomo
+    description: "Piccolo e ingegnoso, con un talento per la magia."
+  halfling:
+    name: Halfling
+    description: "Piccolo e agile, rapido e scaltro."
+  half_elf:
+    name: Mezzelfo
+    description: "Nato da due mondi, a suo agio tra elfi e uomini."
+  half_orc:
+    name: Mezzorco
+    description: "Rude ma resistente, disprezzato da molti."
+  half_ogre:
+    name: Mezzogre
+    description: "Enorme e forte, lento di mente."
+  half_giant:
+    name: Mezzogigante
+    description: "Imponente e fortissimo, nato per combattere."
+  drow:
+    name: Drow
+    description: "Elfo oscuro del sottosuolo, astuto e agile."
+  snake_man:
+    name: Uomo serpente
+    description: "Umanoide dalla pelle squamosa e dalla lingua biforcuta, devoto all'occulto e resistente al veleno."
+  dark_dwarf:
+    name: Nano scuro
+    description: "Cugino oscuro dei nani delle profondità, dotato di potere magico e mentale."
+  half_dwarf:
+    name: Mezzo nano
+    description: "Misto di robustezza nanica e versatilità umana, brusco ma fedele."
+  half_gnome:
+    name: Mezzo gnomo
+    description: "Incrocio tra umani e gnomi, ingegnoso e incline alle arti arcane."
+class:
+  cleric:
+    name: Chierico
+    description: "Specializzato nella magia divina e nella guarigione."
+  warrior:
+    name: Guerriero
+    description: "Specializzato nel combattimento fisico e nell'arte della guerra."
+  mage:
+    name: Mago
+    description: "Specializzato nella magia arcana e negli incantesimi."
+  thief:
+    name: Ladro
+    description: "Specializzato nella furtività, nell'agilità e nell'astuzia."
+  druid:
+    name: Druido
+    description: "Attinge al potere della natura e dei luoghi selvaggi."
+  monk:
+    name: Monaco
+    description: "Combattente a mani nude che allena corpo e mente."
+  barbarian:
+    name: Barbaro
+    description: "Guerriero feroce e resistente che combatte con pura forza."
+  sorcerer:
+    name: Stregone
+    description: "Incantatore innato che plasma la magia con la sola volontà."
+  paladin:
+    name: Paladino
+    description: "Guerriero sacro che unisce abilità marziale e potere divino."
+  ranger:
+    name: Ranger
+    description: "Guerriero della natura esperto di tracce e di arco."
+  psi:
+    name: Psionico
+    description: "Maneggia il potere della mente."

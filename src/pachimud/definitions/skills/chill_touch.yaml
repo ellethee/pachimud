@@ -1,0 +1,64 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: chill_touch
+kind: spell
+item_types: [wand]
+name: chill touch
+description: Chill touch.
+element: cold
+levels:
+  mage: 4
+  sorcerer: 4
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 10
+effects:
+- type: damage
+  amount: number(level, 3 * level)
+  save: spell
+- type: affect
+  name: CHILL_TOUCH
+  duration: 6
+  apply:
+    strength: -1
+  join: true
+  save: spell
+  annul: true
+messages:
+  name:
+    it: Tocco raggelante
+    en: chill touch
+  kill.you:
+    it: Congeli {target}, ricordati di portare dei fiori sulla sua tomba.
+    en: You freeze {target}, remember to bring flowers to the grave.
+  kill.victim:
+    it: Ti senti congelato da {player} e poi non senti più nulla - RIP.
+    en: You feel frozen by {player} and then you feel nothing more - RIP.
+  kill.room:
+    it: '{player} tocca {target} che crolla a terra ridott{target_sexend} ad un mucchietto ghiacciato.'
+    en: '{player} touches {target}, who collapses into a frozen heap.'
+  miss.you:
+    it: L'atmosfera si congela quando tu manchi {target}.
+    en: The air chills as you miss {target}.
+  miss.victim:
+    it: Schivi {player} e il suo tocco congelante.
+    en: You dodge {player} and the freezing touch.
+  miss.room:
+    it: '{player} tenta senza successo di congelare {target}.'
+    en: '{player} fails to freeze {target}.'
+  hit.you:
+    it: Congeli {target}.
+    en: You freeze {target}.
+  hit.victim:
+    it: Senti la tua vita fuggire via appena {player} ti sfiora congelandoti.
+    en: You feel your life flee as {player}'s touch freezes you.
+  hit.room:
+    it: '{player} congela {target} che di colpo sembra meno vitale.'
+    en: '{player} freezes {target}, who suddenly looks less lively.'
+  wear_off:
+    it: 'Ti senti piu'' forte ora.'
+    en: You feel stronger now.

@@ -1,0 +1,17 @@
+quest:
+  started: "*** Hai iniziato la quest: {name} ***"
+  abandoned: "Hai abbandonato la quest: {name}."
+  progress: "Quest '{name}': {text} ({done}/{total})"
+  ready: "Quest '{name}': hai fatto tutto quello che serve, torna a riferire."
+  completed: "*** Hai completato con successo la quest: {name} ***"
+  legend: "*** Hai completato tutte le quest di zona: sei una Leggenda di PachiMud! ***"
+  reward:
+    exp: "Ricevi {exp} punti esperienza."
+    gold: "Ricevi {gold} monete."
+    object: "Ricevi {object}."
+  objective:
+    kill: "Uccidi {count} (mob {mob})."
+    bring: "Porta {count} (oggetto {object})."
+    talk: "Parla con il mob {mob}."
+    deliver: "Consegna {count} (oggetto {object}) al mob {mob}."
+    visit: "Raggiungi la stanza {room}."

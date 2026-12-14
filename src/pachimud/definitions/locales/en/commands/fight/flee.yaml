@@ -1,0 +1,4 @@
+flee:
+  help:
+    usage: flee
+    description: Runs away from a fight, in a random direction.

@@ -1,0 +1,54 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psionic_blast
+kind: skill
+item_types: [scroll, wand, staff]
+name: psionic blast
+description: Psionic blast.
+levels:
+  psi: 1
+messages:
+  name:
+    it: Raggio mentale
+    en: psionic blast
+  no_psi:
+    it: Non hai il potere della mente!
+    en: You do not have the power of the mind!
+  feeble:
+    it: Eh? Cos'è?
+    en: Eh? What is it?
+  who:
+    it: Chi è che vuoi far esplodere esattamente?
+    en: Whom exactly do you want to blast?
+  self:
+    it: Vorresti esplodere? Qualcuno potrebbe dispiacersi!
+    en: You want to blast yourself? Someone might be sad!
+  peace:
+    it: C'è troppa pace qui per essere violenti.
+    en: There is too much peace here to be violent.
+  immortal:
+    it: Egli ignora la tua battuta di spirito!
+    en: He ignores your joke!
+  energy:
+    it: La tua mente non ha abbastanza energia al momento.
+    en: Your mind does not have enough energy at the moment.
+  fail:
+    it: Provi a focalizzare la tua energia, ma ottieni solo qualche scintilla!
+    en: You try to focus your energy, but only get a few sparks!
+  blast_room:
+    it: '{player} focalizza la mente su quella di {target}.'
+    en: '{player} focuses their mind on {target}''s.'
+  blast_victim:
+    it: '{player} strapazza la tua mente come un uovo.'
+    en: '{player} scrambles your mind like an egg.'
+  blast_you:
+    it: Colpisci la mente di {target} con un'esplosione di energia psionica!
+    en: You hit {target}'s mind with a blast of psionic energy!
+  jelly_victim:
+    it: Il tuo cervello è stato tramutato in gelatina!
+    en: Your brain has been turned to jelly!
+  jelly_you:
+    it: Hai tramutato il cervello di {target} in gelatina!
+    en: You have turned {target}'s brain to jelly!
+  wear_off:
+    it: Il dolore alla testa passa.
+    en: The pain in your head fades.

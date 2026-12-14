@@ -1,0 +1,5 @@
+bad_position: "{target} is not in a proper position for that."
+
+help:
+  usage: "{name} [target]"
+  description: "A social: a ready-made message for you, for the room and, if you name one, for the target."

@@ -1,0 +1,22 @@
+group:
+  help:
+    usage: group [name]
+    description: Lists your group, or adds (or removes) a follower of yours.
+  errors:
+    none: "But you are a member of no group?!"
+    nobody: "No one here by that name."
+    not_head: "You can not enroll group members without being head of a group."
+    must_follow: "{target} must follow you, to enter the group."
+  player:
+    header: "Your group consists of:"
+    header_named: 'Your group "{name}" consists of:'
+    formed: "You form <{name}> adventuring group!"
+    member: "  {head} {name:<15} HP:{hp}% MANA:{mana}% MV:{move}%"
+    joined: "{target} is now a member of your group."
+    kicked: "{target} has been kicked out of your group!"
+  target:
+    joined: "You are now a member of {player}'s group."
+    kicked: "You are no longer a member of {player}'s group!"
+  room:
+    joined: "{target} is now a member of {player}'s group."
+    kicked: "{target} has been kicked out of {player}'s group!"

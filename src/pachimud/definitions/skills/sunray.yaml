@@ -1,0 +1,31 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: sunray
+kind: spell
+item_types: []
+name: sunray
+description: Sunray.
+levels:
+  druid: 27
+mana: 40
+beats: 24
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 0
+handler: sunray
+affects:
+- BLIND
+messages:
+  name:
+    it: Raggio di sole
+    en: sunray
+  cast.you:
+    it: Dalle tue dita esce un intenso raggio di sole!
+    en: An intense ray of sunlight bursts from your fingers!
+  cast.room:
+    it: Un intenso raggio di sole esce dalle dita di {player}!
+    en: An intense ray of sunlight bursts from {player}'s fingers!
+  blind:
+    it: Il raggio di sole ti acceca!
+    en: The sunray blinds you!

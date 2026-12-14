@@ -1,0 +1,4 @@
+fire:
+  help:
+    usage: fire [<direction> at] <target>
+    description: Fires the missile loaded in your missile weapon (also `shoot`).

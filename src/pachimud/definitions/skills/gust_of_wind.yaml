@@ -1,0 +1,32 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: gust_of_wind
+kind: spell
+item_types: []
+name: gust of wind
+description: Gust of wind.
+levels:
+  mage: 10
+mana: 25
+beats: 12
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 0
+handler: gust_of_wind
+messages:
+  name:
+    it: Folata di vento
+    en: gust of wind
+  cast.you:
+    it: Muovi le mani ed alzi una raffica di vento!
+    en: You wave your hands and raise a gust of wind!
+  cast.room:
+    it: '{player} muove le mani ed alza una raffica di vento!'
+    en: '{player} waves their hands and raises a gust of wind!'
+  fall.victim:
+    it: La raffica lanciata da {player} ti fa perdere l'equilibrio.
+    en: The gust raised by {player} knocks you off balance.
+  fall.room:
+    it: '{target} perde l''equilibrio per la forte raffica di vento.'
+    en: '{target} loses balance in the strong gust of wind.'

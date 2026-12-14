@@ -1,0 +1,62 @@
+shop:
+  buy:
+    help:
+      usage: buy [numero*]oggetto
+      description: Compra un oggetto dal negoziante (`buy 3*pane` ne compra tre).
+    errors:
+      barbarian: Non puoi voler spendere dei soldi per della roba magica.
+      too_many: Non puoi portare {object}, hai troppa roba in mano.
+      too_heavy: Non puoi portare {object}, pesa troppo.
+      sold_out: Mi dispiace ma non ne ho più.
+    player:
+      have: "Adesso hai {object} (*{num})."
+    room:
+      bought: "{player} compra {object}."
+  sell:
+    help:
+      usage: sell oggetto
+      description: Vende un oggetto al negoziante.
+    errors:
+      no_drop: Non puoi lasciar andare {object} per qualche strano motivo!
+    player:
+      has: "{keeper} adesso ha {object}."
+    room:
+      sold: "{player} vende {object}."
+  list:
+    help:
+      usage: list
+      description: Elenca cosa vende il negoziante e a che prezzo.
+    header: "Questo è quello che puoi comprare:"
+    nothing: "Nulla!"
+    line: "{item} per {price} monete d'oro."
+    of_liquid: "{item} di {liquid}"
+  value:
+    help:
+      usage: value oggetto
+      description: Chiede al negoziante quanto pagherebbe un oggetto.
+  errors:
+    not_here: Mi dispiace, ma non puoi farlo qui!
+  keeper:
+    says: "{keeper} dice '{message}'"
+    tells: "{keeper} ti dice '{message}'"
+    grin: "{keeper} sogghigna felice."
+  defaults:
+    closed_not_yet: "Non ho ancora aperto oggi. Torna più tardi."
+    closed_break: "Mi dispiace ma sono in pausa. Torna più tardi."
+    closed_closed: "Mi dispiace ma ho chiuso per oggi. Torna domani."
+    closed_inventory: "Mi dispiace ma sono chiuso per inventario. Torna più tardi."
+    cannot_see: "Non tratto con chi non posso vedere!"
+    ask_buy: "Cosa vorresti comprare?"
+    ask_sell: "Cosa vuoi vendere?"
+    ask_value: "Di cosa vorresti avere una valutazione?"
+    value: "Ti darò {coins} monete d'oro per quello!"
+    no_such_item1: "Non ho questo in magazzino: prova list!"
+    no_such_item2: "Non hai niente del genere."
+    do_not_buy: "Non compro cose del genere."
+    missing_cash1: "Non ho abbastanza soldi per pagarti."
+    missing_cash2: "Se non hai soldi, te ne devi andare!"
+    message_buy: "Fanno {coins} monete d'oro."
+    message_sell: "Ti do {coins} monete d'oro."
+    attacked_warn: "Non provarci un'altra volta!"
+    attacked_insult: "Fila via, insetto!"
+    no_magic: "Niente magia o poteri mistici qui, per favore."

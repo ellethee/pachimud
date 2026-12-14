@@ -1,0 +1,40 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: locate_object
+kind: spell
+name: locate object
+description: Locate object.
+levels:
+  cleric: 11
+mana: 20
+beats: 12
+min_position: STANDING
+targets:
+- OBJ_WORLD
+violent: false
+fail: 0
+object_handler: locate_object
+messages:
+  name:
+    it: Localizza oggetto
+    en: locate object
+  which:
+    it: Quale oggetto?
+    en: Which object?
+  carried:
+    it: '{object} portato da {who}.'
+    en: '{object} carried by {who}.'
+  equipped:
+    it: '{object} indossato da {who}.'
+    en: '{object} equipped by {who}.'
+  in_obj:
+    it: '{object} in {container}.'
+    en: '{object} in {container}.'
+  in_room:
+    it: '{object} in {room}.'
+    en: '{object} in {room}.'
+  confused:
+    it: Sei molto confuso.
+    en: You are very confused.
+  none:
+    it: Nessun oggetto del genere.
+    en: No such object.

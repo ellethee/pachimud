@@ -1,0 +1,42 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: control_weather
+kind: spell
+item_types: []
+name: control weather
+description: Control weather.
+levels:
+  druid: 15
+  cleric: 26
+mana: 25
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: control_weather
+messages:
+  name:
+    it: Controlla tempo
+    en: control weather
+  usage:
+    it: Vuoi che il tempo migliori o peggiori? (meglio|peggio)
+    en: Do you want the weather to get better or worse? (better|worse)
+  outdoors_only:
+    it: Devi essere all'aperto.
+    en: You need to be outside.
+  no_change:
+    it: Il cielo non può cambiare più di così.
+    en: The sky cannot change any further.
+  sky.0:
+    it: Le nuvole spariscono.
+    en: The clouds disappear.
+  sky.1:
+    it: Il cielo si sta annuvolando.
+    en: The sky is getting cloudy.
+  sky.2:
+    it: Comincia a piovere.
+    en: It starts to rain.
+  sky.3:
+    it: Vieni sorpreso da un temporale con fulmini.
+    en: You are caught in a lightning storm.

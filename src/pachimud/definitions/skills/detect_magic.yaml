@@ -1,0 +1,34 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: detect_magic
+kind: spell
+item_types: [potion, staff, ointment]
+name: detect magic
+description: Detect magic.
+levels:
+  mage: 1
+  cleric: 3
+  druid: 5
+  sorcerer: 1
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: DETECT_MAGIC
+  duration: level * 5
+  unless_affected:
+  - DETECT_MAGIC
+messages:
+  name:
+    it: Individua magico
+    en: detect magic
+  target:
+    it: 'Ti pizzicano gli occhi.'
+    en: 'Your eyes tingle.'
+  wear_off:
+    it: 'Non riesci piu'' a distinguere le cose magiche.'
+    en: 'The detect magic wears off.'

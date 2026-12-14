@@ -1,0 +1,31 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: astral_walk
+kind: spell
+name: astral walk
+description: Astral walk.
+levels:
+  cleric: 30
+mana: 30
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: astral_walk
+messages:
+  name:
+    it: Camminata astrale
+    en: astral walk
+  shifting:
+    it: I piani astrali si stanno spostando, non puoi!
+    en: The astral planes are shifting, you cannot!
+  no_reach:
+    it: Per qualche motivo non riesci a raggiungere il piano astrale.
+    en: For some reason you cannot reach the astral plane.
+  fade_out:
+    it: '{player} sbiadisce e scompare.'
+    en: '{player} fades away and vanishes.'
+  fade_in:
+    it: '{player} passa lentamente in questo piano di esistenza.'
+    en: '{player} slowly passes into this plane of existence.'

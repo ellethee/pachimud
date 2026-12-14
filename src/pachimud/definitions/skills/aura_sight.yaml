@@ -1,0 +1,36 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: aura_sight
+kind: skill
+item_types: [scroll, wand, staff]
+name: aura sight
+description: Aura sight.
+levels:
+  psi: 5
+messages:
+  name:
+    it: Vedere aure
+    en: aura sight
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Faresti meglio a trovare un mago o un chierico.
+    en: You better find a mage or cleric.
+  untrained:
+    it: Non hai ancora imparato a rilevare le aure.
+    en: You haven't learned how to detect auras yet.
+  already:
+    it: Hai già una parte della vista delle aure.
+    en: You already have partial aura sight.
+  energy:
+    it: Ti manca l'energia per convertire le aure in luce visibile.
+    en: You lack the energy to convert auras to visible light.
+  fail:
+    it: Provi a rilevare le aure intorno a te ma fallisci.
+    en: You try to detect the auras around you but you fail.
+  fail_room:
+    it: '{player} sbatte gli occhi e sospira.'
+    en: '{player} blinks their eyes then sighs.'

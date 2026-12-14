@@ -1,0 +1,4 @@
+springleap:
+  help:
+    usage: springleap [target]
+    description: Attack from a sitting position with a kick, standing up (monks).

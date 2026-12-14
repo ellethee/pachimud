@@ -1,0 +1,9 @@
+gname:
+  help:
+    usage: gname <name>
+    description: "Names your group (group leaders only)."
+  errors:
+    not_head: "You aren't the master of a group."
+    alone: "You can't have a group with just one player!"
+  player:
+    set: "Setting your group name to: {name}"

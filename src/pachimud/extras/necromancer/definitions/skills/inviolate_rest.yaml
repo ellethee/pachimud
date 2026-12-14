@@ -1,0 +1,30 @@
+# Magia: necromanzia con le anime del necromante (`character/souls.py`); i testi stanno qui, per lingua (`messages`).
+
+skill_id: inviolate_rest
+kind: spell
+item_types: []
+name: inviolate rest
+description: Inviolate rest.
+levels:
+  necromancer: 45
+mana: 50
+beats: 12
+min_position: STANDING
+targets:
+- OBJ_ROOM
+violent: false
+fail: 0
+object_handler: inviolate_rest
+messages:
+  name:
+    it: "Riposo inviolato"
+    en: "inviolate rest"
+  not_pc_corpse:
+    it: "Serve il cadavere di un personaggio giocatore."
+    en: "You need the corpse of a player character."
+  few_souls:
+    it: "Servono almeno {cost} anime per lanciarlo."
+    en: "You need at least {cost} souls to cast it."
+  done:
+    it: "Le tue anime prolungano il riposo del corpo di {hours} ore-mud."
+    en: "Your souls extend the body's rest by {hours} mud hours."

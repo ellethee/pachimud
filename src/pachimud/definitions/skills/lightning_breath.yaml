@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: lightning_breath
+kind: skill
+item_types: [potion, scroll]
+name: lightning breath
+description: Breath weapon of monsters (lightning).
+element: elec
+messages:
+  name:
+    it: Soffio elettrico
+    en: lightning breath
+  kill.you:
+    it: 'Il tuo soffio di fulmini fulmina {target}!'
+    en: 'Your lightning breath electrocutes {target}!'
+  kill.victim:
+    it: 'Il soffio di fulmini di {player} ti fulmina!'
+    en: '{player}''s lightning breath electrocutes you!'
+  kill.room:
+    it: 'Il soffio di fulmini di {player} fulmina {target}!'
+    en: '{player}''s lightning breath electrocutes {target}!'
+  miss.you:
+    it: 'Il tuo soffio di fulmini non scalfisce {target}.'
+    en: 'Your lightning breath leaves {target} unscathed.'
+  miss.victim:
+    it: 'Il soffio di fulmini di {player} non ti fa nulla.'
+    en: '{player}''s lightning breath does nothing to you.'
+  miss.room:
+    it: 'Il soffio di fulmini di {player} non scalfisce {target}.'
+    en: '{player}''s lightning breath leaves {target} unscathed.'
+  hit.you:
+    it: 'Il tuo soffio di fulmini folgora {target}.'
+    en: 'Your lightning breath shocks {target}.'
+  hit.victim:
+    it: 'Il soffio di fulmini di {player} ti folgora!'
+    en: '{player}''s lightning breath shocks you!'
+  hit.room:
+    it: 'Il soffio di fulmini di {player} folgora {target}.'
+    en: '{player}''s lightning breath shocks {target}.'

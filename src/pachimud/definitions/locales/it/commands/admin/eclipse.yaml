@@ -1,0 +1,7 @@
+eclipse:
+  help:
+    usage: eclipse
+    description: "Attiva o disattiva SYS_ECLIPS: il mondo resta al buio e il sole non sorge."
+  player:
+    "on": "Fai calare un'eclissi: il mondo è al buio!"
+    "off": "Allontani i pianeti: il sole torna a splendere."

@@ -1,0 +1,43 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: great_sight
+kind: skill
+item_types: [scroll, wand, staff]
+name: great sight
+description: Great sight.
+levels:
+  psi: 11
+messages:
+  name:
+    it: Vista maggiore
+    en: great sight
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Ti serve un chierico o un mago per una vista migliore.
+    en: You need a cleric or mage for better sight.
+  untrained:
+    it: Non hai ancora imparato a potenziare la vista.
+    en: You haven't learned to enhance your sight yet.
+  already:
+    it: Hai già una parte della vista migliorata.
+    en: You already have partial great sight.
+  energy:
+    it: Non hai la forza mentale per provarci.
+    en: You haven't got the mental strength to try this.
+  fail:
+    it: Non riesci a potenziare la vista.
+    en: You fail to enhance your sight.
+  fail_room:
+    it: Gli occhi di {player} lampeggiano.
+    en: '{player}''s eyes flash.'
+  ok:
+    it: 'Riesci a potenziare la vista.
+
+      C''è così tanto che ti eri perso.'
+    en: 'You succeed in enhancing your vision.
+
+      There''s so much you''ve missed.'

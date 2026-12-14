@@ -1,0 +1,55 @@
+# Alias e metadati dei comandi del gruppo 'movement' (Movimento). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  north:
+    type: move
+    group: movement
+    description: "Muove il giocatore verso nord."
+    direction: north
+    before: enter
+    aliases: [n, nord]
+    min_position: STANDING
+  south:
+    type: move
+    group: movement
+    description: "Muove il giocatore verso sud."
+    direction: south
+    before: enter
+    aliases: [s, sud]
+    min_position: STANDING
+  east:
+    type: move
+    group: movement
+    description: "Muove il giocatore verso est."
+    direction: east
+    before: enter
+    aliases: [e, est]
+    min_position: STANDING
+  west:
+    type: move
+    group: movement
+    description: "Muove il giocatore verso ovest."
+    direction: west
+    before: enter
+    aliases: [w, ovest]
+    min_position: STANDING
+  up:
+    type: move
+    group: movement
+    description: "Muove il giocatore verso l'alto."
+    direction: up
+    before: enter
+    aliases: [u, su]
+    min_position: STANDING
+  down:
+    type: move
+    group: movement
+    description: "Muove il giocatore verso il basso."
+    direction: down
+    before: enter
+    aliases: [d, giu]
+    min_position: STANDING
+  enter: {min_position: STANDING}
+  exits: {min_position: RESTING}
+  follow: {min_position: RESTING}
+  mount: {aliases: [ride], min_position: STANDING}
+  unmount: {aliases: [dismount]}

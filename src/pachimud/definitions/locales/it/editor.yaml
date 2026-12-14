@@ -1,0 +1,5 @@
+editor:
+  help: "Scrivi il testo, una riga per volta. Da solo su una riga: @ per finire e salvare, /c per annullare, /l per rileggere."
+  cancelled: "Testo annullato."
+  listed: "(fine del testo scritto finora)"
+  too_long: "Il testo è troppo lungo: è stato chiuso qui."

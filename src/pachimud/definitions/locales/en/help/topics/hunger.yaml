@@ -1,0 +1,8 @@
+hunger:
+  title: Hunger and thirst
+  category: Survival
+  keywords: hunger, thirst, food, eat, drink
+  text: |
+    A character gets hungry and thirsty: going without food and water is harmful, especially far from any supply.
+    {G}eat{x} consumes a food item; {G}drink{x} drinks from a container or a fountain.
+    Food is bought from shopkeepers, water is found in fountains and in rooms with drinkable water.

@@ -1,0 +1,15 @@
+weather:
+  help:
+    usage: weather
+    description: Dice che tempo fa fuori, se sei all'aperto.
+  errors:
+    indoors: Non riesci a vedere il tempo che fa fuori.
+  sky: "Il cielo è {sky} e{wind}."
+  skies:
+    "0": sereno
+    "1": nuvoloso
+    "2": piovoso
+    "3": illuminato dai lampi
+  wind:
+    warm: " senti un vento caldo da sud"
+    rheumatism: " i tuoi reumatismi ti dicono che il tempo cambierà"

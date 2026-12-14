@@ -1,0 +1,77 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: dispel_evil
+kind: spell
+name: dispel evil
+description: Dispel evil.
+levels:
+  cleric: 20
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: false
+fail: 30
+handler: dispel_evil
+messages:
+  name:
+    it: Dissolvi male
+    en: dispel evil
+  kill.you:
+    it: '{target} viene annientato dalla forza della tua bonta''.'
+    en: '{target} is annihilated by the force of your goodness.'
+  kill.victim:
+    it: '{player} ti annienta, rimpiangi di essere stato cosi'' malvagio, e muori...'
+    en: You regret having been so evil as {player} annihilates you, and die...
+  kill.room:
+    it: '{player} annienta {target}'
+    en: '{player} annihilates {target}.'
+  miss.you:
+    it: '{target} e'' immune alla forza della tua bonta''!'
+    en: '{target} is immune to the force of your goodness!'
+  miss.victim:
+    it: '{player} si sente auto-benedetto e tenta di disperdere la magia che e'' in te'
+    en: '{player} feels self-blessed and tries to disperse the magic within you.'
+  miss.room:
+    it: '{target} sorride a {player} quando quest{player_sexend} tenta di disperdere la sua magia!'
+    en: '{target} smiles at {player} as {player} tries to disperse magic!'
+  hit.you:
+    it: '{target} rabbrividisce, e subisce la sua stessa malvagita''!'
+    en: '{target} shivers, and suffers its own wickedness!'
+  hit.victim:
+    it: '{player} ferisce la tua anima e ti fa soffrire profondamente!'
+    en: '{player} wounds your soul and makes you suffer deeply!'
+  hit.room:
+    it: '{player} fa rabbrividire e soffrire lo spirito malvagio di {target}!'
+    en: '{player} makes {target}''s evil spirit shiver and suffer!'
+  laugh.you:
+    it: '{target} ride di te.'
+    en: '{target} laughs at you.'
+  laugh.victim:
+    it: Ridi di {player}.
+    en: You laugh at {player}.
+  laugh.room:
+    it: '{target} ride di {player}.'
+    en: '{target} laughs at {player}.'
+  banish.you:
+    it: Scacci {target} da questo piano.
+    en: You force {target} from this plane.
+  banish.victim:
+    it: '{player} ti scaccia da questo piano.'
+    en: '{player} forces you from this plane.'
+  banish.room:
+    it: '{player} scaccia {target} da questo piano.'
+    en: '{player} forces {target} from this plane.'
+  resist.you:
+    it: '{target} resiste al tuo attacco.'
+    en: '{target} resists the attack.'
+  resist.victim:
+    it: Resisti all'attacco di {player}.
+    en: You resist the attack of {player}.
+  resist.room:
+    it: '{target} resiste all''attacco di {player}.'
+    en: '{target} resists the attack of {player}.'
+  protects:
+    it: Il Bene protegge {target}.
+    en: Good protects {target}.

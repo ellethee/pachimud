@@ -1,0 +1,36 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: word_of_recall
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: word of recall
+description: Word of recall.
+levels:
+  cleric: 15
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+handler: word_of_recall
+messages:
+  name:
+    it: Ritorno
+    en: word of recall
+  lost:
+    it: Ti sei completamente perso.
+    en: You are completely lost.
+  fighting:
+    it: Non mentre combatti!
+    en: Not while fighting!
+  blocked:
+    it: Qualcosa ha bloccato l'incantesimo.
+    en: Something blocked the spell.
+  vanish:
+    it: '{player} sparisce.'
+    en: '{player} vanishes.'
+  appear:
+    it: '{player} appare improvvisamente.'
+    en: '{player} suddenly appears.'

@@ -1,0 +1,4 @@
+heroic:
+  help:
+    usage: heroic
+    description: Salva un compagno di gruppo che combatte, buttandoti in prima linea (paladini).

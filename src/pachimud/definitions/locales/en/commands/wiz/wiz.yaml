@@ -1,0 +1,239 @@
+ok: "Ok."
+goto:
+  help:
+    usage: goto <room|name>
+    description: Goes to a room (by number) or to a creature.
+  what: "You must supply a room number or a name."
+  no_room: "No room exists with that number."
+  nobody: "No such creature or object around."
+  private: "There's a private conversation going on in that room."
+  out: "{player} disappears in a cloud of mushrooms."
+  in: "{player} appears with an explosion of rose-petals."
+at:
+  help:
+    usage: at <room|name> <command>
+    description: Runs a command in another room without really moving.
+transfer:
+  help:
+    usage: transfer <name|all>
+    description: Brings a creature (or every player) here.
+  who: "Who do you wish to transfer?"
+  nobody: "No-one by that name around."
+  out: "{player} disappears in a cloud of mushrooms."
+  in: "{player} arrives from a puff of smoke."
+  you: "{player} has transferred you!"
+force:
+  help:
+    usage: force <name|all> <command>
+    description: Forces a creature to run a command.
+  what: "Who do you want to force, and to do what?"
+  nobody: "There is no one by that name..."
+  cannot: "Oh no, you can't!"
+  victim: "{player} has forced you to '{command}'."
+purge:
+  help:
+    usage: purge [name]
+    description: Destroys a creature or an object here; with no argument cleans the room.
+  cannot: "I'm sorry... I can't let you do that."
+  nothing: "I don't see that here."
+  victim: "{player} disintegrates {target}."
+  object: "{player} destroys {object}."
+  room: "{player} gestures... You are surrounded by thousands of tiny scrubbing bubbles!"
+  cleaner: "The world seems a little cleaner."
+restore:
+  help:
+    usage: restore <name>
+    description: Fully heals a creature.
+  who: "Who do you wish to restore?"
+  nobody: "No-one by that name in the world."
+  done: "Done."
+  victim: "The hand of {player} touches you lightly on the forehead, you have been healed!"
+slay:
+  help:
+    usage: slay <name>
+    description: Kills a creature here instantly.
+  who: "Who do you want to slay?"
+  nobody: "I don't see anyone like that here."
+  cannot: "You can't!"
+  tried: "{player} tried to slay you, but failed."
+  player: "You slay {target} on the spot!"
+  victim: "{player} slays you on the spot!"
+  room: "{player} slays {target} on the spot!"
+mload:
+  help:
+    usage: mload <vnum>
+    description: Creates a mob in the room.
+  what: "Which mob do you want to create?"
+  none: "There is no mob with that number."
+  room: "{player} makes a gesture and {target} appears."
+oload:
+  help:
+    usage: oload <vnum> [room]
+    description: Creates an object (in your hands, or on the floor with room).
+  what: "Which object do you want to create?"
+  none: "There is no object with that number."
+  room: "{player} makes a gesture and {object} appears."
+users:
+  help:
+    usage: users
+    description: Lists the connections.
+  header: "Player               Room     Address"
+disconnect:
+  help:
+    usage: disconnect <name>
+    description: Closes a player's connection.
+  who: "Who do you want to disconnect?"
+  nobody: "There is no player with that name."
+  cannot: "You can't disconnect someone above you."
+stealth:
+  help:
+    usage: stealth
+    description: Turns stealth mode on or off.
+  "on": "You are now stealthy: your movements and interventions are not announced."
+  "off": "You are no longer stealthy."
+bamfin:
+  help:
+    usage: bamfin <text>
+    description: The message you arrive with when using goto ($n is your name).
+  set: "Arrival message set."
+  cleared: "Arrival message cleared."
+bamfout:
+  help:
+    usage: bamfout <text>
+    description: The message you leave with when using goto ($n is your name).
+  set: "Departure message set."
+  cleared: "Departure message cleared."
+wizhelp:
+  help:
+    usage: wizhelp
+    description: Lists the commands reserved to immortals.
+  header: "Immortal commands:"
+invisible:
+  help:
+    usage: invisible [level]
+    description: You become invisible to those with fewer levels than you.
+  level: "Invisibility level set to {level}."
+  "on": "You are now invisible to all but gods."
+  "off": "You are now totally visible."
+freeze:
+  help:
+    usage: freeze <name>
+    description: Freezes a player or thaws them.
+  who: "Who do you want to freeze?"
+  nobody: "There is no one with that name."
+  cannot: "You can't freeze someone of your level or higher."
+  victim_on: "{W}You can't do anything any more!{x}"
+  victim_off: "You can play again now."
+  player_on: "Freeze on."
+  player_off: "Freeze lifted."
+  blocked: "{W}You can't do anything any more!{x}"
+shutdow:
+  help:
+    usage: shutdow
+    description: To shut the game down you need the full command, shutdown.
+  message: "If you want to shut something down - say so!"
+shutdown:
+  help:
+    usage: "shutdown [reboot] [seconds] | shutdown cancel"
+    description: Shuts down or reboots the game, now or after a countdown announced to everyone; cancel stops the countdown.
+  now: "{W}Shutdown by {name}.{x}"
+  reboot: "{W}Reboot by {name}.{x}"
+  shutdown_in: "{W}The game shuts down in {seconds} s (by {name}).{x}"
+  reboot_in: "{W}The game reboots in {seconds} s (by {name}): see you soon.{x}"
+  cancelled: "{W}Shutdown cancelled by {name}: play on.{x}"
+  nothing: "No shutdown is pending."
+  pending: "A shutdown is already pending: shutdown cancel to stop it."
+  size: "Go shut down someone your own size."
+beep:
+  help:
+    usage: beep [name]
+    description: Rings a player's bell; with no name turns yours on or off.
+  "on": "Beep now ON."
+  "off": "Beep now OFF."
+  nobody: "No such person in the world."
+  refused: "{target} can not be beeped right now."
+  done: "You rang {target}'s bell."
+advance:
+  help:
+    usage: "advance <name> <class: M C W T D K B S P R I> <level>"
+    description: Advances a player to a given level in one of their classes.
+  who: "Advance who?"
+  nobody: "That player is not here."
+  npc: "NO! Not on NPCs."
+  class: "Supply a class: M C W T D K B S P R I"
+  not_class: "The player doesn't have that class."
+  level: "You must supply a level number."
+  lower: "Can't diminish a player's status (yet)."
+  top: "Implementor is the highest possible level."
+  same: "The player is already at that level."
+  victim: "A strange feeling comes upon you. Like a giant hand, light comes down from above, grabbing your body, that begins to pulse with coloured lights from inside. Your head seems to be filled with daemons from another plane as your body dissolves into the elements of time and space itself. Suddenly a silent explosion of light snaps you back to reality. You feel slightly different."
+  done: "Character is now advanced."
+snoop:
+  help:
+    usage: snoop <name>
+    description: See what a player receives and types; on yourself it stops snooping.
+  who: "Snoop who?"
+  nobody: "No such person around."
+  nolink: "There's no link... nothing to snoop."
+  self: "Ok, you just snoop yourself."
+  busy: "Busy already."
+  failed: "You failed."
+  ok: "Ok."
+unsnoop:
+  help:
+    usage: unsnoop
+    description: Stop snooping a player.
+  done: "You stop snooping."
+  nobody: "You are not snooping anyone."
+switch:
+  help:
+    usage: switch <mob>
+    description: Control a mob nobody is using instead of your character; `return` to go back.
+  who: "Switch with who?"
+  nobody: "They aren't here."
+  snoop: "Mixing snoop & switch is bad for your health."
+  inuse: "You can't do that, the body is already in use!"
+  powerful: "That being is much more powerful than you!"
+  ok: "Ok."
+  died: "The body you were controlling died: you are back in your own."
+return:
+  done: "You return to your body."
+string:
+  help:
+    usage: string (char|obj) <name> <field> [text]
+    description: "Changes name, descriptions or title of a creature or object (long fields without text: editor)."
+  usage: "Syntax: string (char|obj) <name> <field: name short long description title> [text]"
+  nofield: "No field by that name."
+  nobody: "I can't find anyone or anything by that name."
+  player_field: "You can't change that field for players."
+  mob_title: "Monsters have no titles."
+  higher: "Sorry, can't set the title of someone of higher level."
+  need_text: "You have to supply some text."
+  edit: "Write the new text for '{field}':"
+  done: "Done."
+show:
+  help:
+    usage: show (zones|mobiles|objects|rooms|stats) [zone|name|death|private]
+    description: Lists the loaded zones, mobs, objects and rooms.
+  usage: "Usage:\r\n  show zones\r\n  show (mobiles|objects) (zone|name)\r\n  show rooms (zone|death|private)\r\n  show stats"
+  zones_header: "Zone name                                    life   age   rooms (vnum)     #  reset"
+  protos_header: "VNUM  existing keywords"
+  rooms_header: "VNUM   sector       name [flags]"
+  need_arg: "I need a zone or a name."
+  badzone: "That is not a valid zone."
+  stats: "Players: {players} (link dead: {linkdead}). Mobs: {mobs}. Zones: {zones}, rooms: {rooms}. Prototypes: {mob_protos} mobs, {object_protos} objects."
+  truncated: "... list truncated: {shown} lines of {total}. Narrow the search."
+silence:
+  help:
+    usage: silence
+    description: Bans or allows channels for those who took a mob's shape.
+  enabled: "You have now silenced polymorphed characters."
+  disabled: "You have now unsilenced polymorphed characters."
+wizlock:
+  help:
+    usage: wizlock [on [message]|off]
+    description: Locks the game to non-immortals; no new characters.
+  locked: "WizLock is now on."
+  unlocked: "WizLock is now off."
+  status_on: "WizLock is on. Use 'wizlock off' to reopen."
+  status_off: "WizLock is off. Use 'wizlock on [message]' to lock."

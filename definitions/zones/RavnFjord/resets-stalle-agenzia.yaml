@@ -1,0 +1,5 @@
+---
+# Stalliere ai box (viale del mercato); l'agenzia dei mercenari e' nell'estensione `pachimud.extras.mercenary`.
+resets:
+  mobs:
+    - {mob_vnum: 400060, max_existing: 1, room_vnum: 400007, room_limit: 1}

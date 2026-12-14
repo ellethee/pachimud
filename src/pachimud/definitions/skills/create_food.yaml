@@ -1,0 +1,26 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: create_food
+kind: spell
+item_types: [scroll]
+name: create food
+description: Create food.
+levels:
+  cleric: 5
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: create_food
+messages:
+  name:
+    it: Crea cibo
+    en: create food
+  you:
+    it: Appare {object}.
+    en: '{object} suddenly appears.'
+  room:
+    it: Appare {object}.
+    en: '{object} suddenly appears.'

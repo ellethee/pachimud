@@ -1,0 +1,8 @@
+# Alias e metadati dei comandi del gruppo 'explore' (Esplorazione). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  consider: {aliases: [con], min_position: RESTING}
+  look: {aliases: [guarda, l], min_position: RESTING}
+  read: {min_position: RESTING}
+  examine: {aliases: [ex], min_position: RESTING}
+  track: {min_position: DEAD}
+  weather: {min_position: RESTING}

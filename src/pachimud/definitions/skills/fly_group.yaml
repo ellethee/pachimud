@@ -1,0 +1,31 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fly_group
+kind: spell
+item_types: [potion, wand, staff]
+name: fly group
+description: Fly group.
+levels:
+  mage: 24
+  sorcerer: 24
+  druid: 22
+mana: 30
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: fly_group
+messages:
+  name:
+    it: Volo di gruppo
+    en: fly group
+  look:
+    it: '{target} sta volando'
+    en: '{target} is flying'
+  target:
+    it: Ti senti più leggero dell'aria!
+    en: You feel lighter than air!
+  caster:
+    it: I piedi di {target} si sollevano da terra.
+    en: '{target}''s feet rise off the ground.'

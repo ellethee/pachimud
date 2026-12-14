@@ -1,0 +1,43 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: anti_magic_shell
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: anti-magic shell
+description: Anti-magic shell.
+levels:
+  mage: 48
+  sorcerer: 48
+mana: 100
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: ANTI_MAGIC_SHELL
+  duration: 1
+  unless_affected:
+  - ANTI_MAGIC_SHELL
+handler: anti_magic_shell
+messages:
+  name:
+    it: Barriera antimagia
+    en: anti-magic shell
+  look:
+    it: '{target} ha attorno al corpo un guscio antimagia pulsante'
+    en: '{target} has a pulsing anti-magic shell about the body'
+  already:
+    it: Sei già protetto da un guscio anti-magia.
+    en: You are already protected by an anti-magic shell.
+  target:
+    it: Erigi un globo anti-magia attorno a te.
+    en: You erect an anti-magic globe about yourself.
+  wear_off:
+    it: 'Il globo antimagia attorno al tuo corpo lampeggia poi svanisce.'
+    en: The anti-magic globe about you fades away.
+  expiring:
+    it: 'Il globo antimagia attorno al tuo corpo inizia a sfrigolare.'
+    en: 'The anti-magic globe around your body starts to sizzle.'

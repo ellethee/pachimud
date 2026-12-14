@@ -1,0 +1,44 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: true_sight
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: true sight
+description: True sight.
+levels:
+  cleric: 19
+  druid: 24
+mana: 20
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: TRUE_SIGHT
+  duration: level * 2
+  unless_affected:
+  - TRUE_SIGHT
+messages:
+  name:
+    it: Seconda vista
+    en: true sight
+  look:
+    it: 'Gli occhi di {target} brillano di una sfumatura argentea'
+    en: '{target}''s eyes glow with a silvery hue'
+  already:
+    it: Non sembra succedere nulla.
+    en: Nothing seems to happen.
+  target:
+    it: I tuoi occhi brillano d'argento per un momento.
+    en: Your eyes glow silver for a moment.
+  room:
+    it: Gli occhi di {target} assumono una sfumatura argentea.
+    en: '{target}''s eyes take on a silvery hue.'
+  wear_off:
+    it: 'Non vedi piu'' chiaramente come prima.'
+    en: Your sight returns to normal.
+  expiring:
+    it: 'L''alone argenteo attorno ai tuoi occhi inizia a svanire.'
+    en: 'The silver halo around your eyes starts to fade.'

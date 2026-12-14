@@ -1,0 +1,12 @@
+track:
+  help:
+    usage: track <name>
+    description: Look for the traces of a creature and tell where they lead (needs the hunt skill).
+  errors:
+    no_traces: You are unable to find traces of one.
+    dark: It's too dark in here to track...
+  player:
+    trace: "You see a trace of your prey going to the {direction}."
+    faint: "You see a trace of your prey to the {direction}."
+    found: "You have found your prey!"
+    lost: "You have lost the trail."

@@ -1,0 +1,35 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psi_strength
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: psi strength
+description: Psi strength.
+levels:
+  psi: 6
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+handler: psi_strength
+affects:
+- PSI_STRENGTH
+messages:
+  name:
+    it: Forza psionica
+    en: psi strength
+  target:
+    it: Ti senti più forte.
+    en: You feel stronger.
+  room:
+    it: '{target} sembra più forte.'
+    en: '{target} seems stronger.'
+  nothing:
+    it: Non sembra succedere nulla.
+    en: Nothing seems to happen.
+  wear_off:
+    it: 'Senti svanire la tua forza generata dalla mente.'
+    en: You do not feel as strong any more.

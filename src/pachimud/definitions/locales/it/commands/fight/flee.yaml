@@ -1,0 +1,4 @@
+flee:
+  help:
+    usage: flee
+    description: Fugge dal combattimento, in una direzione a caso.

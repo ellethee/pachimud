@@ -1,0 +1,37 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psi_teleport
+kind: spell
+item_types: [scroll, wand, staff]
+name: psi teleport
+description: Psi teleport.
+levels:
+  psi: 12
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- VIOLENT
+- FIGHT_VICT
+violent: true
+fail: 0
+handler: teleport
+messages:
+  name:
+    it: Teletrasporto psionico
+    en: psi teleport
+  no_effect:
+    it: Non riesci a costringerli a sparire.
+    en: You cannot seem to force them to blink out.
+  strange:
+    it: Ti senti strano, ma l'effetto svanisce.
+    en: You feel strange, but the effect fades.
+  fails:
+    it: L'abilità fallisce.
+    en: The skill fails.
+  fade_out:
+    it: '{player} sembra disperdersi in minuscole particelle e sparisce!'
+    en: '{player} seems to scatter into tiny particles and is gone!'
+  fade_in:
+    it: Una massa di particelle volanti forma {player}!
+    en: A mass of flying particles forms into {player}!

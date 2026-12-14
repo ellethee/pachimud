@@ -1,0 +1,4 @@
+warcry:
+  help:
+    usage: warcry [target]
+    description: A holy war cry that wounds your enemy (paladins).

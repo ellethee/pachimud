@@ -1,0 +1,7 @@
+nohassle:
+  help:
+    usage: nohassle
+    description: "Attiva o disattiva NO_HASSLE: le trappole non scattano."
+  player:
+    enabled: "NO_HASSLE attivo."
+    disabled: "NO_HASSLE disattivato."

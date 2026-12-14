@@ -1,0 +1,471 @@
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Sequence
+from itertools import groupby
+from logging import getLogger
+from typing import TYPE_CHECKING, Any, Self
+
+from tabulate import tabulate
+
+from .enums import Direction, DoorFlag, SectorType
+from .flag_helpers import canonical_flag, room_has_flag
+from pachimud.content.flags import IMPLIES
+from .schema.loader_room import RoomCurrent, RoomTeleport
+from pachimud.character.compose import Composed
+from pachimud.character.race.kinds import is_kind
+from pachimud.hooks import ROOM_VIEWS
+
+VOID_ROOM_ID = -1  # nessuna stanza; 0 e' un vnum come gli altri
+
+if TYPE_CHECKING:
+    from pachimud.character.creature import Creature
+    from pachimud.config.schema.pachimud import PachimudConfig
+    from pachimud.object.object import Object
+    from pachimud.server.pachimud_server import PachimudServer
+    from pachimud.server.player import Player
+
+    from ..manager import ZoneManager
+    from ..zone import Zone
+    from .schema.loader_room import RoomProto
+
+
+_OPPOSITE = {
+    "north": "south",
+    "south": "north",
+    "east": "west",
+    "west": "east",
+    "up": "down",
+    "down": "up",
+}
+log = getLogger(__name__)
+
+
+@dataclasses.dataclass(slots=True)
+class Room:
+    vnum: int = 0
+    zone_id: int = 0
+    name: str = ""
+    description: str = ""
+    sector_type: SectorType = SectorType.INSIDE
+    flags: list[str] = dataclasses.field(default_factory=list)
+    heal_rate: int = 100
+    mana_rate: int = 100
+    climate: str | None = None
+    clan_id: str | None = None
+    owner: str | None = None
+    area: str | None = None
+    zone: "Zone | None" = None
+    manager: ZoneManager = dataclasses.field(default=None)  # type: ignore
+    exits: dict[Direction, "Exit"] = dataclasses.field(default_factory=dict)
+    incoming_exits: list["Exit"] = dataclasses.field(default_factory=list)
+    extra_descriptions: list["RoomExtraDescription"] = dataclasses.field(default_factory=list)
+    characters_present: list[Creature] = dataclasses.field(default_factory=list)
+    objects_present: list["Object"] = dataclasses.field(default_factory=list)
+    spec: str | None = None
+    """La `spec_proc` della stanza (`pachimud.spec`)."""
+    current: RoomCurrent | None = None
+    teleport: RoomTeleport | None = None
+    current_age: int = 0
+    """Pulse passati dall'ultima spinta della corrente (`zone/flow.py`)."""
+    teleport_age: int = 0
+    """Pulse passati dall'ultimo teletrasporto."""
+    teleport_wait: int = 0
+    """Pulse da aspettare per il prossimo teletrasporto (con `random_time` cambia a ogni giro; 0 = da calcolare)."""
+    triggers: list[Any] = dataclasses.field(default_factory=list)
+    """I trigger della stanza (`Trigger`, vedi `docs/trigger.md`)."""
+    trigger_vars: dict[str, str] = dataclasses.field(default_factory=dict)
+    """Variabili di stato dei trigger (`mpset`), solo in memoria."""
+    enabled: bool = True
+    ext: dict[str, Any] = dataclasses.field(default_factory=dict)
+    """Stato in piu' delle estensioni (la wild: `ext["wild"] = (blocco, x, y)` se la stanza e' una cella)."""
+
+    def __repr__(self):
+        return f"Room(vnum={self.vnum}, name={self.name}, zone_id={self.zone_id})"
+
+    @property
+    def srv(self) -> PachimudServer:
+        return self.manager.srv
+
+    @property
+    def rooms(self) -> dict[int, "Room"]:
+        return self.manager.rooms
+
+    @property
+    def cfg(self) -> PachimudConfig:
+        return self.manager.cfg
+
+    @property
+    def effective_climate(self) -> str:
+        """Il clima della stanza, o quello della zona se la stanza non ne ha uno suo."""
+        return self.climate or getattr(self.zone, "climate", None) or "temperate"
+
+    def has_flag(self, flag: str) -> bool:
+        """La stanza ha il flag `flag` (maiuscolo, con `_`; `-` e minuscole nei YAML valgono lo stesso)."""
+        return room_has_flag(self, flag)
+
+    @property
+    def is_void(self) -> bool:
+        return self.vnum == VOID_ROOM_ID
+
+    @classmethod
+    def load_from_proto(cls, proto: "RoomProto") -> "Room":
+        self = cls(
+            vnum=proto.vnum,
+            name=proto.name,
+            description=proto.description,
+            sector_type=SectorType[proto.sector_type],
+            enabled=proto.enabled,
+            flags=list(proto.flags),
+            heal_rate=proto.heal_rate,
+            mana_rate=proto.mana_rate,
+            climate=proto.climate,
+            clan_id=proto.clan_id,
+            owner=proto.owner,
+            area=proto.area,
+            triggers=list(proto.triggers),
+            spec=proto.spec,
+            current=proto.current,
+            teleport=proto.teleport,
+        )
+        for implied in [f for flag in list(self.flags) for f in IMPLIES.get(canonical_flag(flag), ())]:  # `implies` di tables/flags.yaml (`SERVICE`)
+            if not room_has_flag(self, implied):
+                self.flags.append(implied)
+        for direction, exit_proto in proto.exits.items():
+            self.exits[Direction[direction]] = Exit(
+                direction=Direction[direction],
+                description=exit_proto.description,
+                keywords=exit_proto.keywords,
+                is_male=exit_proto.is_male,
+                door_flag=DoorFlag[exit_proto.door_flag],
+                is_open=exit_proto.is_open,
+                is_locked=exit_proto.is_locked,
+                key_vnum=exit_proto.key_vnum,
+                target_vnum=exit_proto.target_vnum,
+                open_cmd=exit_proto.open_cmd,
+                climb=exit_proto.climb,
+                room=self,
+            )
+        for extra_desc_proto in proto.extra_descriptions:
+            self.extra_descriptions.append(
+                RoomExtraDescription(
+                    keywords=extra_desc_proto.keywords,
+                    text=extra_desc_proto.text,
+                )
+            )
+        return self
+
+    def remove_character(self, player: Player) -> None:
+        character = player.character
+        if character in self.characters_present:
+            self.characters_present.remove(character)
+
+    def show(self, critter: Creature, brief: bool = False, exits: bool = True) -> str:
+        """Testo della stanza per `critter` (descrizione, oggetti, presenti, uscite); `brief` senza descrizione, `exits=False` senza
+        uscite (`autouscite` spenta, dopo un movimento)."""
+        from pachimud.character.character import Character  # in funzione: rompe un ciclo di import
+        from pachimud.mob.mob import Mob  # in funzione: rompe un ciclo di import
+
+        from pachimud.character.light import can_see_obj, is_dark  # in funzione: rompe un ciclo di import
+        from pachimud.character.look import object_marks, room_lines  # in funzione: rompe un ciclo di import
+        from pachimud.character.saving import is_immortal  # in funzione: rompe un ciclo di import
+
+        if critter.is_affected("BLIND"):  # un cieco non vede la stanza (gli immortali non fanno eccezione)
+            return critter.t("room.blind")
+        dark = is_dark(self) and not is_immortal(critter)  # `look` al buio: solo l'avviso (e le creature, con l'infravisione)
+        if dark:
+            output = critter.t("room.dark") + "\r\n"
+        else:
+            output = f"{{{self.cfg.room_name_color}}}{self.name}{{x}}\r\n"
+            for view in list(ROOM_VIEWS.values()):  # le estensioni (la wild) aggiungono righe dopo il nome, es. la mappa con la X
+                if lines := view(self, critter):
+                    output += "\r\n".join(lines) + "\r\n"
+            if not brief:  # dopo un movimento solo il nome
+                output += f"{{{self.cfg.room_description_color}}}{self.description}{{x}}\r\n"
+        def same(obj: Object) -> tuple[int, str, str]:  # i cadaveri hanno tutti lo stesso vnum: contano anche i testi
+            return obj.vnum, obj.short_description, obj.long_description
+
+        objects = {k: list(v) for k, v in groupby(sorted((o for o in self.objects_present if can_see_obj(critter, o)), key=same), key=same)}
+        mob_list = {
+            k: list(v)
+            for k, v in groupby(
+                sorted(
+                    [c for c in self.characters_present if isinstance(c, Mob) and can_see(critter, c) and c.ridden_by is None], key=lambda char: char.vnum
+                ),
+                key=lambda char: char.vnum,
+            )
+        }
+        players = [c for c in self.characters_present if isinstance(c, Character) and can_see(critter, c)]
+        for character in players:
+            if character is not critter and character.ridden_by is None:  # chi e' in sella si vede con la sua cavalcatura
+                output += "\r\n".join(room_lines(critter, character)) + "\r\n"
+        for mobs in mob_list.values():
+            lines = room_lines(critter, mobs[0], len(mobs))
+            output += "\r\n".join(lines) + "\r\n"
+        output += self._sensed(critter)
+        for objs in () if dark else objects.values():
+            count = len(objs)
+            obj = objs[0]
+            if count > 1:
+                output += (
+                    critter.t(
+                        "room.object.multiple",
+                        count=count,
+                        short=obj.short_description + object_marks(critter, obj, False),
+                        long=obj.long_description,
+                    )
+                    + "\r\n"
+                )
+            else:
+                output += (
+                    critter.t("room.object.single", short=obj.short_description + object_marks(critter, obj, False), long=obj.long_description)
+                    + "\r\n"
+                )
+        return output if dark else output + (self.show_exits(critter) if exits else "") + self._danger(critter)
+
+    def _danger(self, critter: Creature) -> str:
+        """Chi la ha sente un grande pericolo se una stanza vicina e' una trappola mortale (`DEATH`)."""
+        if not critter.is_affected("DANGER_SENSE"):
+            return ""
+        for exit in self.exits.values():
+            room = self.manager.rooms.get(exit.target_vnum or VOID_ROOM_ID)
+            if room is not None and "DEATH" in {f.upper() for f in room.flags}:
+                return "\r\n" + critter.t("room.danger_sense")
+        return ""
+
+    def _sensed(self, critter: Creature) -> str:
+        """`SENSE_LIFE`: chi non si vede (nascosto, invisibile, al buio) si percepisce come forma di vita:
+        una riga per ogni giocatore e per ogni gruppo di mob uguali (stesso prototipo, posizione, effetti e avversario);
+        un gruppo di piu' mob dice "alcune forme di vita"."""
+        from pachimud.character.saving import is_immortal  # in funzione: rompe un ciclo di import
+
+        if not critter.is_affected("SENSE_LIFE"):
+            return ""
+        groups: dict[Any, int] = {}
+        for c in self.characters_present:
+            if c is critter or c.ridden_by is not None or is_immortal(c) or not (c.hidden or not can_see(critter, c)):
+                continue
+            key = (getattr(c, "vnum", 0), c.position, frozenset(c.affects), id(c.fighting)) if c.is_mob else id(c)
+            groups[key] = groups.get(key, 0) + 1
+        return "".join(critter.t("room.sense_life" if n == 1 else "room.sense_life_many") + "\r\n" for n in groups.values())
+
+    def show_exits(self, critter: Creature) -> str:
+        if not self.exits:
+            return critter.t("room.no_exits")
+        output = ""
+        exits = []
+        for exit in self.exits.values():
+            room = self.manager.rooms.get(exit.target_vnum or VOID_ROOM_ID)
+            if not room:
+                log.warning(
+                    "Stanza %s: l'uscita %s porta a %s, non caricata.",
+                    self.vnum,
+                    exit.direction.name,
+                    exit.target_vnum,
+                )
+                continue
+            closed = exit.door_flag != DoorFlag.NONE and not exit.is_open
+            if closed and "secret" in (exit.keywords or "").lower().split():
+                continue  # una porta segreta chiusa non si vede
+            color = self.cfg.exits_colors and self.cfg.exits_colors.get(exit.direction.name.lower()) or "x"
+            exits.append(
+                [
+                    f"{{{color}}}{critter.t('directions.' + exit.direction.name.lower())}{{x}}:",
+                    f"{room.name if room else 'NOWHERE':>10}"
+                    + (f" {critter.t('room.exit_closed')}" if closed else ""),
+                ],
+            )
+        output += "\n".join(["Exits:", tabulate(exits, tablefmt="plain")]) + "\r\n"
+        return output
+
+    def echo(
+        self, key: str, exclude: Sequence[Creature] = (), include: Sequence[Creature] = (), actor: Creature | None = None,
+        **params: Any,
+    ):
+        """Manda `key` a chi e' nella stanza, tradotto nella lingua di ciascun destinatario.
+
+        Con `actor`, i parametri `player` e `sender` sono "qualcuno" per chi non lo vede.
+
+        Un parametro `direction` e' il nome della direzione ("north"), tradotto per ciascun destinatario.
+
+        Il testo si compone una volta per lingua e per nome con cui chi legge vede `actor` (`Composed`), non una volta per
+        destinatario; resta per destinatario solo quando usa i dati di chi legge (`{sexend}`)."""
+        composed = Composed()
+        named = "player" in params or "sender" in params
+        for obj in (c for c in self.characters_present if ((c not in exclude) or c in include) and getattr(c, "receives_messages", True)):
+            seen = seen_as(obj, actor) if actor is not None and named and actor is not obj else None  # None: `actor` stesso, i parametri restano com'e'
+
+            def build(obj: Creature = obj, seen: str | None = seen) -> str:
+                args = params
+                if "direction" in params:
+                    args = {**params, "direction": obj.t(f"directions.{params['direction']}")}
+                if seen is not None:
+                    args = {**args, **{k: seen for k in ("player", "sender") if k in args}}
+                return obj.t(key, **args)
+
+            obj.message(composed.text(obj, key, seen, build))
+
+    def sweep(self) -> None:
+        """Rimuove tutti i personaggi che non hanno più una stanza valida."""
+        for character in list(self.characters_present):
+            if character.room is not self:
+                self.characters_present.remove(character)
+
+    def leave(self, critter: Creature, to_direction: str | None = None) -> None:
+        """`critter` esce da questa stanza (verso `to_direction`, se si muove): avvisa chi resta e lui."""
+        if critter not in self.characters_present:
+            return
+        self.characters_present.remove(critter)
+        critter.room = None
+        if to_direction:
+            direction = to_direction.lower()
+            if not critter.is_affected("SNEAK"):  # chi e' furtivo se ne va senza farsi sentire
+                self.echo("commands.movement.move.room.left", player=critter.name, direction=direction)
+            critter.message(
+                critter.t(
+                    "commands.movement.move.player.moved", direction=critter.t(f"directions.{direction}")
+                )
+            )
+        elif not getattr(critter, "silent_move", False):  # `goto`/`transfer` annunciano da soli
+            self.echo("commands.movement.move.room.disappears", player=critter.name)
+            critter.message(critter.t("commands.movement.move.player.disappears"))
+
+    def enter(self, critter: Creature, to_direction: str | None = None) -> Self | None:
+        """`critter` entra in questa stanza (muovendosi verso `to_direction`, se arriva da un'altra).
+
+        Ritorna la stanza, o `None` se c'era gia'. Chi si muove entra dal lato opposto."""
+        self.sweep()
+        if critter in self.characters_present:
+            return None
+        if not critter.room.is_void:
+            critter.room.leave(critter, to_direction)
+        critter.room = self  # lo aggiunge a `characters_present`
+        from pachimud.character.light import put_out_underwater  # in funzione: rompe un ciclo di import
+
+        if put_out_underwater(critter):
+            critter.message(critter.t("tick.light_drowned"))
+        if to_direction:
+            came_from = _OPPOSITE[to_direction.lower()]
+            if not critter.is_affected("SNEAK"):
+                self.echo(
+                    "commands.movement.move.room.entered",
+                    exclude=[critter],
+                    player=critter.name,
+                    direction=came_from,
+                )
+        elif not getattr(critter, "silent_move", False):
+            self.echo("commands.movement.move.room.appears", exclude=[critter], player=critter.name)
+            critter.message(critter.t("commands.movement.move.player.appears"))
+        return self
+
+
+def is_outside(room: "Room") -> bool:
+    """Non e' all'aperto una stanza `INDOORS` o di tipo `INSIDE`."""
+    return "INDOORS" not in (f.upper() for f in room.flags) and room.sector_type != SectorType.INSIDE
+
+
+def can_see(viewer: Creature, target: Creature) -> bool:
+    """Un immortale vede tutto; chi e' cieco o chi si nasconde non si vede; la vista vera vede tutto; un
+    invisibile lo vede solo chi ha `DETECT_INVIS` (mai un immortale invisibile); al buio vede solo chi ha l'infravisione."""
+    from pachimud.character.light import is_dark, sees_in_dark  # in funzione: rompe un ciclo di import
+    from pachimud.character.saving import is_immortal  # in funzione: rompe un ciclo di import
+
+    from pachimud.character.saving import max_level  # in funzione: rompe un ciclo di import
+
+    if viewer is not target and getattr(target, "invis_level", 0) > max_level(viewer):  # `invisible <livello>` di un immortale
+        return False
+    if viewer is target or is_immortal(viewer):
+        return True
+    if viewer.is_affected("BLIND") or target.hidden:
+        return False
+    if viewer.is_affected("TRUE_SIGHT"):
+        return True
+    if target.is_affected("INVISIBLE") and (is_immortal(target) or not viewer.is_affected("DETECT_INVIS")):
+        return False
+    if target.is_affected("ANIMAL_INVIS") and viewer.is_mob and is_kind(viewer, "animal") and not viewer.is_affected("DETECT_INVIS"):
+        return False  # `invisibilita' agli animali`: solo loro non ti vedono
+    return not (is_dark(viewer.room) or is_dark(target.room)) or sees_in_dark(viewer)
+
+
+def seen_as(viewer: Creature, actor: Creature) -> str:
+    """Il nome con cui `viewer` vede `actor`: "qualcuno" se non lo vede (buio, nascosto)."""
+    if actor.room is None or viewer.room is None or can_see(viewer, actor):
+        return actor.name
+    return viewer.t("someone")
+
+
+def _opponent(creature: Creature) -> str:
+    """Il nome di chi `creature` combatte (per `room.is_here.fighting`), o di chi cavalca."""
+    other = creature.fighting or creature.mounted_on
+    return other.name if other else ""
+
+
+@dataclasses.dataclass(slots=True)
+class Exit:
+    direction: Direction = Direction.NORTH
+    description: str | None = None
+    keywords: str | None = None
+    is_male: bool = False
+    door_flag: DoorFlag = DoorFlag.NONE
+    is_open: bool = False
+    is_locked: bool = False
+    key_vnum: int | None = None
+    target_vnum: int | None = None
+    open_cmd: str | None = None
+    """Comando che apre e chiude questa porta (`pull`, `push`, ...): vuoto per `open`/`close`."""
+    climb: bool = False
+    """`EX_CLIMB`: l'uscita si scala con `climb`."""
+
+    room: Room | None = None
+    # target_room: Room | None = None
+
+    @property
+    def target_room(self) -> Room | None:
+        if self.target_vnum is None:
+            return None
+        if not self.room:
+            return None
+        return self.room.rooms.get(self.target_vnum)  # Assuming Room has a class method to get a room by vnum
+
+    def __repr__(self):
+        return f"Exit(direction={self.direction}, target_vnum={self.target_vnum})"
+
+    @property
+    def door_name(self) -> str | None:
+        """Prima parola delle keyword, usata nei messaggi; `None` se manca o e' "secret" (uscita nascosta)."""
+        first = (self.keywords or "").split(" ", 1)[0]
+        return None if first in ("", "secret") else first
+
+    @property
+    def is_secret(self) -> bool:
+        """Passaggio segreto (keyword "secret"): da chiuso non si vede e si apre rivelandolo."""
+        return "secret" in (self.keywords or "").lower().split()
+
+    @property
+    def is_closed(self) -> bool:
+        """C'e' una porta e non e' aperta."""
+        return self.door_flag != DoorFlag.NONE and not self.is_open
+
+    @property
+    def back(self) -> "Exit | None":
+        """L'uscita dall'altra parte della porta, se torna in questa stanza."""
+        other = self.target_room
+        if other is None or self.room is None:
+            return None
+        back = other.exits.get(self.direction.opposite)
+        return back if back is not None and back.target_vnum == self.room.vnum else None
+
+
+@dataclasses.dataclass(slots=True, frozen=True)
+class RoomExtraDescription:
+    """Extra text shown when a player looks at a specific keyword in a room."""
+
+    keywords: str = ""
+    text: str = ""
+
+
+VOID_ROOM: Room = Room(
+    vnum=VOID_ROOM_ID,
+    name="Void Room",
+    description="This is the void room. Nothing exists here.",
+)

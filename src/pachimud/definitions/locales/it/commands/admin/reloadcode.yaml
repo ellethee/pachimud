@@ -1,0 +1,8 @@
+reloadcode:
+  help:
+    usage: reloadcode
+    description: "Ricarica il codice dei comandi senza riavviare il server."
+  player:
+    done: "Comandi ricaricati ({count})."
+  errors:
+    failed: "Ricarica fallita, restano i comandi precedenti: {error}"

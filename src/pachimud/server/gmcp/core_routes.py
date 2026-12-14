@@ -1,0 +1,44 @@
+from logging import getLogger
+from typing import Any
+
+from . import schemas
+from .dispatcher import gmcp_router
+from .supports import SUPPORT_PACKAGES
+
+log = getLogger(__name__)
+
+
+@gmcp_router.route("Core.Hello", schemas.CoreHello)
+async def handle_core_hello(player: Any, data: schemas.CoreHello):
+    """Il client si presenta: ne tengo nome e versione."""
+    player.gmcp_client = f"{data.client} {data.version}"
+    log.info("Client GMCP: %s", player.gmcp_client)
+
+
+def _package_names(data: schemas.CoreSupports) -> set[str]:
+    """Nomi dei pacchetti senza versione e in minuscolo: `["Char 1", "Room.Info 1"]` -> `{"char", "room.info"}`."""
+    return {entry.split()[0].lower() for entry in data.root if entry.strip()}
+
+
+def _detect_italian(player: Any) -> None:
+    """Un pacchetto che solo il client grafico italiano chiede (`Char.Affects`, `World.Time`...) accende `gmcp_italian`."""
+    if player.gmcp_supports & SUPPORT_PACKAGES:
+        player.gmcp_italian = True
+
+
+@gmcp_router.route("Core.Supports.Set", schemas.CoreSupports)
+def handle_core_supports_set(player: Any, data: schemas.CoreSupports):
+    """Il client sostituisce l'elenco dei pacchetti che vuole ricevere."""
+    player.gmcp_supports = _package_names(data)
+    _detect_italian(player)
+
+
+@gmcp_router.route("Core.Supports.Add", schemas.CoreSupports)
+def handle_core_supports_add(player: Any, data: schemas.CoreSupports):
+    player.gmcp_supports |= _package_names(data)
+    _detect_italian(player)
+
+
+@gmcp_router.route("Core.Supports.Remove", schemas.CoreSupports)
+def handle_core_supports_remove(player: Any, data: schemas.CoreSupports):
+    player.gmcp_supports -= _package_names(data)

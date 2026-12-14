@@ -1,0 +1,73 @@
+consider:
+  help:
+    usage: consider <mob>
+    description: Judge how hard it would be to fight a mob.
+  errors:
+    who: "Who are you considering killing?"
+    self: "That should not be difficult."
+    player: "Don't even think about it!!"
+    immortal: "Why would you need to consider {target}?"
+  target_player: "{player} is considering killing you."
+  target: "{player} looks at you."
+  room: "{player} looks at {target}."
+  level:
+    trivial: "Too easy to believe."
+    easy5: "It won't be a problem."
+    easy3: "More than easy."
+    easy2: "Easy."
+    easy1: "Fairly easy."
+    even: "The perfect match!"
+    luck1: "You will need a bit of luck!"
+    luck2: "You will need a lot of luck!"
+    luck3: "You will need a lot of luck and good equipment!"
+    cocky: "Aren't you getting a little cocky?"
+    fool: "Are you out of your mind?"
+    mad: "You ARE crazy!"
+    suicide: "Why not just jump into the sea and spare yourself the trouble?"
+  kind:
+    animal: "{target} looks like an animal."
+    veggie: "{target} looks like a walking plant."
+    demon: "{target} looks like a demon!"
+    reptile: "{target} looks like a reptile."
+    undead: "{target} looks like one of the undead."
+    giant: "{target} looks like a gigantic creature."
+    people: "{target} looks human or half human."
+    other: "{target} looks like a monster you know."
+  hp: "The number of max hit points is {ratio}"
+  ac: "The armour class is {ratio}"
+  attacks: "It has {count} attacks per round"
+  damage: "The damage per attack is {level}"
+  thac0: "The thac0 is {ratio}"
+  damroll: "The damage bonus is {ratio}"
+  ratio_m:
+    max: greater than yours
+    one_half: more than one and a half times yours
+    third: at least a third larger than yours
+    same: about the same as yours
+    bit_lower: a little lower than yours
+    lower: much lower than yours
+    lowest: extremely lower than yours
+  ratio_f:
+    max: greater than yours
+    one_half: more than one and a half times yours
+    third: at least a third larger than yours
+    same: about the same as yours
+    bit_lower: a little lower than yours
+    lower: much lower than yours
+    lowest: extremely lower than yours
+  attack_count:
+    few: few
+    two: no more than two
+    some: some
+    quite_a_few: quite a few
+    many: many
+    enormous: an enormous number of
+  damage_level:
+    minimal: minimal
+    low: low
+    noticeable: noticeable
+    high: high
+    very_high: very high
+    painful: painful
+    extremely_painful: extremely painful
+    deadly: deadly

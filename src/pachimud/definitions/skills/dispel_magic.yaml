@@ -1,0 +1,132 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: dispel_magic
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: dispel magic
+description: Dispel magic.
+levels:
+  mage: 11
+  sorcerer: 11
+  cleric: 10
+  druid: 9
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+- OBJ_ROOM
+- OBJ_INV
+violent: true
+fail: 50
+handler: dispel_magic
+object_handler: dispel_magic_object
+messages:
+  name:
+    it: Disperdi magie
+    en: dispel magic
+  effect.INVISIBLE:
+    it: 'Ti senti ora espost{sexend}.'
+    en: 'You feel exposed.'
+  effect.DETECT_INVIS:
+    it: 'Ti senti meno percettiv{sexend}.'
+    en: 'You feel less perceptive.'
+  effect.DETECT_EVIL:
+    it: 'Ti senti meno attent{sexend} agli allineamenti morali.'
+    en: 'You feel less morally alert.'
+  effect.DETECT_MAGIC:
+    it: 'Smetti di notare gli oggetti magici che ti circondano.'
+    en: 'You stop noticing the magic in your life.'
+  effect.SENSE_LIFE:
+    it: 'Senti di non poter piu'' percepire forme di vita tanto facilmente.'
+    en: 'You feel less in touch with living things.'
+  effect.SANCTUARY:
+    it: 'Non ti senti piu'' cosi'' invulnerabile.'
+    en: 'You don''t feel so invulnerable anymore.'
+  effect.PROTECT_EVIL:
+    it: 'Ti senti meno protett{sexend} dalle cose malvagie.'
+    en: 'You feel less morally protected.'
+  effect.INFRARED:
+    it: 'Non riesci piu'' a vedere le fonti di calore.'
+    en: 'Your sight grows dimmer.'
+  effect.SLEEP:
+    it: 'Non ti senti piu'' cosi'' stanc{sexend}.'
+    en: 'You don''t feel so tired.'
+  effect.CHARM:
+    it: 'Ti senti meno entusiasta a proposito del tuo padrone.'
+    en: 'You feel less enthused about your master.'
+  effect.WEAKNESS:
+    it: 'Non ti senti piu'' cosi'' debole.'
+    en: 'You don''t feel so weak.'
+  effect.STRENGTH:
+    it: 'Senti di non essere piu'' cosi'' forte.'
+    en: 'You don''t feel so strong.'
+  effect.ARMOR:
+    it: 'Non ti senti piu'' cosi'' ben protett{sexend}.'
+    en: 'You don''t feel so well protected.'
+  effect.DETECT_POISON:
+    it: 'Senti di non poter piu'' percepire i fumi velenosi.'
+    en: 'You don''t feel so sensitive to fumes.'
+  effect.BLESS:
+    it: 'Non ti senti piu'' benedett{sexend}.'
+    en: 'You don''t feel so blessed.'
+  effect.FLYING:
+    it: 'Non ti senti piu'' legger{sexend} come l''aria.'
+    en: 'You don''t feel lighter than air anymore.'
+  effect.WATER_BREATH:
+    it: 'Senti di non avere piu'' le abilita'' di un pesce.'
+    en: 'You don''t feel so fishy anymore.'
+  effect.FIRESHIELD:
+    it: 'Non ti senti piu'' infiammat{sexend}.'
+    en: 'You don''t feel so fiery anymore.'
+  effect.FAERIE_FIRE:
+    it: 'Non ti senti piu'' rosa come prima.'
+    en: 'You don''t feel so pink anymore.'
+  effect.SILENCE:
+    it: 'Puoi nuovamente parlare adesso.'
+    en: 'You don''t feel so quiet anymore.'
+  effect.HASTE:
+    it: 'I tuoi ritmi vitali rallentano.'
+    en: 'You don''t feel so fast anymore.'
+  effect.SLOW:
+    it: 'Riprendi a muoverti ad una velocita'' normale.'
+    en: 'You don''t feel so slow anymore.'
+  effect.BARKSKIN:
+    it: 'La tua pelle smette di avere l''aspetto di una corteccia.'
+    en: 'You don''t feel so barky anymore.'
+  effect.AID:
+    it: 'Ti senti meno aiutat{sexend} dagli Dei.'
+    en: 'You feel less aided.'
+  effect.SHIELD:
+    it: 'Lo scudo di forza svanisce.'
+    en: 'You feel less shielded.'
+  effect.TRUE_SIGHT:
+    it: 'Il tuo sguardo e'' meno acuto.'
+    en: 'You feel less keen.'
+  effect.GLOBE_DARKNESS:
+    it: 'Il tuo globo di oscurita'' svanisce.'
+    en: 'Your darkness globe vanishes.'
+  effect.GLOBE_MINOR_INV:
+    it: 'Il tuo globo protettivo minore svanisce.'
+    en: 'You see your globe of protection vanish.'
+  effect.GLOBE_MAJOR_INV:
+    it: 'Il tuo globo protettivo maggiore svanisce.'
+    en: 'You see your globe of protection vanish.'
+  effect.PROT_ENERGY_DRAIN:
+    it: 'Temi nuovamente le creature vampiro.'
+    en: 'You feel fearful of vampiric creatures.'
+  effect.PROT_DRAGON_BREATH:
+    it: 'Senti l''urgenza di evitare i draghi ora.'
+    en: 'You feel the urge to avoid dragons now.'
+  room.SANCTUARY:
+    it: 'L''aura bianca attorno a {target} svanisce.'
+    en: 'The white glow around {target}''s body fades.'
+  room.FIRESHIELD:
+    it: 'Lo scudo di fuoco attorno a {target} svanisce.'
+    en: 'The fiery aura around {target}''s body fades.'
+  room.FAERIE_FIRE:
+    it: 'L''aura rosa attorno al corpo di {target} svanisce.'
+    en: 'The pink glow around {target}''s body fades.'
+  nothing:
+    it: Non ha nulla di magico.
+    en: It has nothing magical about it.

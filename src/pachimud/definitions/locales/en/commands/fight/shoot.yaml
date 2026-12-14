@@ -1,0 +1,4 @@
+shoot:
+  help:
+    usage: shoot [<direction> at] <target>
+    description: Like `fire`, but only while standing and not fighting.

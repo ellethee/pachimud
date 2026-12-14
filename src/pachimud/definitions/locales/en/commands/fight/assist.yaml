@@ -1,0 +1,8 @@
+assist:
+  help:
+    usage: assist <ally>
+    description: Helps an ally by attacking whoever is fighting them.
+  errors:
+    peaceful: "Noone should need assistance here."
+    busy: "You have your hands full right now."
+    nobody: "But {target} is not fighting anyone here."

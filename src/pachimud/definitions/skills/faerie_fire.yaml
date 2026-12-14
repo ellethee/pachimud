@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: faerie_fire
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: faerie fire
+description: Faerie fire.
+levels:
+  mage: 5
+  sorcerer: 5
+  cleric: 4
+  druid: 1
+mana: 10
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_NONO
+violent: true
+fail: 0
+effects:
+- type: affect
+  name: FAERIE_FIRE
+  duration: level
+  apply:
+    ac: 20
+  unless_affected:
+  - FAERIE_FIRE
+messages:
+  name:
+    it: Fuoco fatuo
+    en: faerie fire
+  look:
+    it: '{target} è circondat{target_sexend} da un''aura rosa'
+    en: '{target} is surrounded by a pink aura'
+  already:
+    it: Non sembra succedere nulla di nuovo.
+    en: Nothing new seems to happen.
+  caster:
+    it: Indichi {target}. {target} è circondato da un contorno rosa.
+    en: You point at {target}. {target} is surrounded by a pink outline.
+  room:
+    it: '{player} indica {target}. {target} è circondato da un contorno rosa.'
+    en: '{player} points at {target}. {target} is surrounded by a pink outline.'
+  wear_off:
+    it: 'L''aura rosa attorno al tuo corpo svanisce.'
+    en: The pink glow around your body fades.
+  expiring:
+    it: 'L''aura rosa attorno al tuo corpo inizia a tremolare.'
+    en: 'The pink aura around your body starts to flicker.'

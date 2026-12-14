@@ -1,0 +1,50 @@
+# Magia: variante di `immune al veleno`: stesso effetto. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: immune_poison_greater
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- ointment
+name: greater immunity to poison
+description: Greater immunity to poison.
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: IMMUNE_POISON_GREATER
+  duration: level // 10
+  apply:
+    m_immune: POISON
+  unless_affected:
+  - IMMUNE_POISON_GREATER
+  already_to: caster
+messages:
+  name:
+    it: Immune al veleno maggiore
+    en: greater immunity to poison
+  look:
+    it: '{target} è circondat{target_sexend} da una grande protezione dal veleno'
+    en: '{target} is surrounded by a great protection from poison'
+  already:
+    it: È già protetto.
+    en: They are already protected.
+  caster:
+    it: Proteggi {target}.
+    en: You protect {target}.
+  target:
+    it: Senti il tuo sangue rifiutare ogni veleno.
+    en: You feel your blood reject every poison.
+  room:
+    it: '{player} protegge {target}.'
+    en: '{player} protects {target}.'
+  wear_off:
+    it: Non sei più immune al veleno.
+    en: You are no longer immune to poison.

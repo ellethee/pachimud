@@ -1,0 +1,45 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: barkskin
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: barkskin
+description: Barkskin.
+levels:
+  druid: 3
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: BARKSKIN
+  duration: 24
+  apply:
+    ac: -10
+    saving_all: -1
+    saving_spell: 1
+  unless_affected:
+  - BARKSKIN
+  - ARMOR
+messages:
+  name:
+    it: Pelle di albero
+    en: barkskin
+  look:
+    it: 'La pelle di {target} sembra ruvida e marrone, come corteccia!'
+    en: '{target}''s skin seems rough, and brown, like bark!'
+  already:
+    it: Non sembra succedere nulla di nuovo.
+    en: Nothing new seems to happen.
+  target:
+    it: 'La tua pelle prende l''aspetto di dura corteccia.'
+    en: Your skin takes on a rough, wooden look.
+  room:
+    it: La pelle di {player} assume un aspetto ruvido e legnoso.
+    en: '{player}''s skin takes on a rough, wooden look.'
+  wear_off:
+    it: 'La tua pelle di corteccia svanisce scoprendo la tua pelle normale.'
+    en: Your barkskin fades away.

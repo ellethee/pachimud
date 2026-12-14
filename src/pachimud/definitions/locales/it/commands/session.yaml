@@ -1,0 +1,23 @@
+session:
+  quit:
+    help:
+      usage: quit
+      description: "Salva il personaggio ed esce dal gioco."
+    player:
+      start: "Arrivederci, amico... torna presto!"
+    room:
+      start: "{player} ha lasciato il gioco."
+    errors:
+      fighting: "Neanche per sogno! Stai combattendo."
+      charmed: "Non vuoi lasciare il tuo padrone."
+      dying: "Muori prima del tempo!"
+  afk:
+    help:
+      usage: afk
+      description: "Ti segna lontano dalla tastiera; il primo comando che scrivi ti riporta."
+    player:
+      start: "{m}Vai in AFK senza fare rumore.{!m}"
+      back: "{m}Ritorni alla tua tastiera.{!m}"
+    room:
+      start: "{m}{player} va in AFK senza fare rumore.{!m}"
+      back: "{m}{player} ritorna alla sua tastiera.{!m}"

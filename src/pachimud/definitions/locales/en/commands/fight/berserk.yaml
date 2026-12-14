@@ -1,0 +1,4 @@
+berserk:
+  help:
+    usage: berserk
+    description: Whips you into a killing frenzy (barbarians, while fighting).

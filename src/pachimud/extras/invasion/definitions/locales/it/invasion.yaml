@@ -1,0 +1,9 @@
+groups:
+  invasion: "Invasioni di zona"
+invasion:
+  soon: "Gli esploratori avvisano: tra circa {minutes} minuti una orda di invasori attaccherà {zone}!"
+  started: "Una orda di invasori si è riversata su {zone}: la zona è sotto assedio!"
+  ended: "L'invasione di {zone} è terminata."
+  zone_warning: "Attenzione: questa zona è sotto invasione! Gli invasori mettono a ferro e fuoco l'area ({zone})."
+  scalps_awarded: "Per la difesa dall'invasione ricevi {count} scalpi (ora ne hai {total})."
+  scalps_none: "Hai partecipato alla difesa dall'invasione, ma non hai ancora raccolto uno scalpo intero."

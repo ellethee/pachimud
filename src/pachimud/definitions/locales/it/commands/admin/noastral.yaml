@@ -1,0 +1,7 @@
+noastral:
+  help:
+    usage: noastral
+    description: "Attiva o disattiva SYS_NOASTRAL: con noastral nessuno può viaggiare nel piano astrale (astral walk e probability travel)."
+  player:
+    "on": "Sposti i piani astrali: viaggiare nell'astrale è impossibile."
+    "off": "Sposti i piani astrali: il viaggio astrale è di nuovo permesso."

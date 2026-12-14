@@ -1,0 +1,50 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: web
+kind: spell
+item_types: []
+name: web
+description: Web.
+levels:
+  mage: 11
+mana: 20
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 0
+handler: web
+affects:
+- WEB
+messages:
+  name:
+    it: Ragnatela
+    en: web
+  laughs.you:
+    it: '{target} ride delle tue ragnatele!'
+    en: '{target} laughs at your webs!'
+  laughs.victim:
+    it: Hah, {player} ti ha lanciato una ragnatela, che ingenuo.
+    en: Hah, {player} cast web on you, what a flake.
+  laughs.room:
+    it: '{target} ride delle ragnatele di {player}!'
+    en: '{target} laughs at {player}''s webs!'
+  resisted.you:
+    it: '{target} schiva la tua ragnatela.'
+    en: '{target} dodges your web.'
+  resisted.victim:
+    it: Schivi una ragnatela appiccicosa.
+    en: You dodge a sticky web.
+  caster:
+    it: Avvolgi {target} in una ragnatela appiccicosa!
+    en: You wrap {target} in a sticky webbing!
+  target:
+    it: Sei bloccato in una ragnatela appiccicosa!
+    en: You are stuck in a sticky webbing!
+  room:
+    it: '{target} è bloccato in una ragnatela appiccicosa!'
+    en: '{target} is stuck in a sticky webbing!'
+  wear_off:
+    it: La ragnatela si dissolve e ti muovi di nuovo liberamente.
+    en: The webbing dissolves and you move freely again.

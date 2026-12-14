@@ -1,0 +1,4 @@
+throw:
+  help:
+    usage: throw <object> [<direction> at] <target>
+    description: Throws an object (a weapon deals triple damage).

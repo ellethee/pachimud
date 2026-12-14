@@ -1,0 +1,16 @@
+# Tipi d'attacco, punti colpiti e soglie di danno dei messaggi di colpo. I testi sono nei cataloghi di traduzione:
+# `fight.attack.<tipo>.verb3|verb2|noun`, `fight.hitloc.<punto>`, `fight.dam.<livello>.you|victim|room` (`validate` controlla che ci
+# siano in ogni lingua). Uno strato dopo aggiunge un tipo d'attacco con un numero nuovo, ne cambia uno con un numero che c'e' gia', lo
+# toglie con `-numero: ~`; le liste si sostituiscono intere, `+lista: [...]` aggiunge in coda e `-lista: [...]` toglie (config/tables.py).
+
+# `value[3]` dell'arma (`weapon_type`) -> il tipo d'attacco; ogni altro valore, e le mani nude, e' `hit`.
+attacks: {0: smite, 1: stab, 2: whip, 3: slash, 4: smash, 5: cleave, 6: crush, 7: pound, 8: claw, 9: bite, 10: sting, 11: pierce, 12: blast,
+          13: strike}
+
+# I punti colpiti (`hitloc`): uno a caso; se non e' fra `favoured` si tira di nuovo una volta (corpo, petto e stomaco escono piu' spesso).
+locations: [body, left_leg, right_leg, left_arm, right_arm, shoulder, neck, left_foot, right_foot, left_hand, right_hand, chest, back,
+            stomach, head]
+favoured: [body, chest, stomach]
+
+# Le soglie di danno: il livello del messaggio e' il primo con danno <= soglia (0 manca); oltre l'ultima e' il livello dopo (8 devasta).
+damage_levels: [0, 2, 4, 10, 15, 25, 35, 45]

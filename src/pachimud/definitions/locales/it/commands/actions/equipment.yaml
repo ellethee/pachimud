@@ -1,0 +1,231 @@
+wear:
+  help:
+    usage: wear <item> [where] | wear all
+    description: Indossa un oggetto, o tutto ciò che puoi.
+  errors:
+    barbarian: "Eck! Non questo! Percepisci la magia su {object} e lo getti via schifato!"
+    what: Cosa vuoi indossare?
+    not_found: Non sembra che tu abbia un '{name}'.
+    no_place: Non puoi indossare nulla su un '{name}'.
+    cannot: Non puoi indossare {object}.
+    cannot_hold: Non puoi tenere {object} in mano.
+    not_suited: Non sei la persona adatta ad usare {object}.
+    restricted: Non riesci ad usare {object}.
+    only_females: Solo le femmine possono utilizzare {object}.
+    level_low: "{object} richiede un livello più alto del tuo."
+    level_high: "{object} è adatto solo a chi ha un livello più basso del tuo."
+    only_males: Solo i maschi possono utilizzare {object}.
+    zapped: '{object} ti folgora e lo lasci cadere all''istante.'
+    already_light: Stai già usando una sorgente di luce.
+    two_handed_light: Non puoi impugnare un'arma a due mani ed usare una sorgente di luce.
+    two_hands: Hai solo due mani.
+    already_wield: Stai già impugnando qualcosa.
+    hands_busy: Devi prima togliere qualcosa dalle tue mani.
+    too_weak: Sei troppo debole anche per usarlo a due mani.
+    too_heavy_one_hand: È troppo pesante per usarlo con una mano sola; potresti usarlo con due, ma hai le mani occupate.
+    already_hold: Stai già usando qualcosa.
+    two_handed_busy: Non puoi impugnare un'arma a due mani e usare qualcos'altro.
+    hands_full: Hai tutte e due le mani occupate!
+    shield_weapon: Non puoi usare uno scudo, un'arma e tenere un'altra cosa.
+    too_heavy_hold: È troppo pesante da tenere.
+    already_shield: Stai già usando uno scudo.
+    two_handed_shield: Non puoi impugnare un'arma a due mani ed usare uno scudo.
+    already_finger: Stai già indossando qualcosa sulle dita.
+    already_neck: Stai già indossando qualcosa intorno al collo.
+    already_body: Stai già indossando qualcosa sul corpo.
+    already_head: Stai già indossando qualcosa in testa.
+    already_legs: Stai già indossando qualcosa sulle gambe.
+    already_feet: Stai già indossando qualcosa ai piedi.
+    already_hands: Stai già indossando qualcosa sulle mani.
+    already_arms: Stai già indossando qualcosa sulle braccia.
+    already_about: Stai già indossando qualcosa intorno al corpo.
+    already_waist: Stai già indossando qualcosa intorno alla vita.
+    already_wrist: Stai già indossando qualcosa ai polsi.
+    already_back: Stai già indossando qualcosa sulla schiena.
+    already_eye: Stai già indossando qualcosa sugli occhi.
+    already_ear: Stai già indossando qualcosa alle orecchie.
+  player:
+    light: Accendi {object}.
+    finger: Indossi {object} su un dito.
+    neck: Metti {object} intorno al collo.
+    body: Indossi {object} sul corpo.
+    head: Metti {object} in testa.
+    legs: Indossi {object} sulle gambe.
+    feet: Ti metti {object} ai piedi.
+    hands: Metti {object} sulle mani.
+    arms: Indossi {object} sulle braccia.
+    about: Ti avvolgi con {object}.
+    waist: Avvolgi {object} alla vita.
+    wrist: Indossi {object} intorno al polso.
+    wield: Impugni {object}.
+    hold: Prendi {object} in mano.
+    shield: Usi {object} come scudo.
+    back: Metti {object} sulle spalle.
+    ear: Appendi {object} all'orecchio.
+    eye: Metti {object} sugli occhi.
+  room:
+    barbarian: '{player} rabbrividisce e getta {object}!'
+    light: '{player} accende {object}.'
+    finger: '{player} indossa {object} su un dito.'
+    neck: '{player} mette {object} intorno al collo.'
+    body: '{player} indossa {object} sul corpo.'
+    head: '{player} mette {object} in testa.'
+    legs: '{player} indossa {object} sulle gambe.'
+    feet: '{player} si mette {object} ai piedi.'
+    hands: '{player} mette {object} sulle mani.'
+    arms: '{player} indossa {object} sulle braccia.'
+    about: '{player} si avvolge con {object}.'
+    waist: '{player} avvolge {object} alla vita.'
+    wrist: '{player} indossa {object} intorno ad un polso.'
+    wield: '{player} impugna {object}.'
+    hold: '{player} prende {object} in mano.'
+    shield: '{player} utilizza {object}.'
+    back: '{player} mette {object} sulle spalle.'
+    ear: '{player} appende {object} ad un orecchio.'
+    eye: '{player} mette {object} sugli occhi.'
+wield:
+  help:
+    usage: wield <item>
+    description: Impugna un'arma.
+  errors:
+    what: Cosa vuoi impugnare?
+hold:
+  help:
+    usage: hold <item>
+    description: Tiene un oggetto in mano (una luce va nello slot della luce).
+  errors:
+    what: Cosa vuoi tenere?
+remove:
+  help:
+    usage: remove <item|number|all>
+    description: Toglie qualcosa che stai usando.
+  errors:
+    what: Cosa vuoi togliere?
+    none: Non stai usando niente del genere.
+    no_number: "Sembra che tu non abbia un {number}"
+    cursed: Non puoi lasciarlo andare, deve essere stregato!
+    full: Non puoi trasportare altro.
+  player:
+    done: Smetti di usare {object}.
+  room:
+    done: '{player} smette di usare {object}.'
+    all: '{player} smette di usare il suo equipaggiamento.'
+equipment:
+  help:
+    usage: equipment
+    description: Mostra ciò che stai usando.
+  player:
+    header: 'Stai usando:'
+    nothing: ' Nulla.'
+  other:
+    header: '{name} sta usando:'
+  where:
+    light: <come luce>
+    finger_l: <su un dito (sinistro)>
+    finger_r: <su un dito (destro)>
+    neck_1: <intorno al collo>
+    neck_2: <intorno al collo>
+    body: <sul corpo>
+    head: <in testa>
+    legs: <sulle gambe>
+    feet: <ai piedi>
+    hands: <sulle mani>
+    arms: <sulle braccia>
+    shield: <come scudo>
+    about: <intorno al corpo>
+    waist: <intorno alla vita>
+    wrist_l: <al polso sinistro>
+    wrist_r: <al polso destro>
+    wield: <impugnato>
+    hold: <tenuto>
+    back: <sulla schiena>
+    ear_l: <all'orecchio sinistro>
+    ear_r: <all'orecchio destro>
+    eyes: <davanti agli occhi>
+    face: <sul viso>
+    loaded: <in canna>
+eat:
+  help:
+    usage: eat <food>
+    description: Mangia del cibo.
+  errors:
+    not_found: Non lo trovi!
+    refuses: Il tuo stomaco rifiuta di mangiare quello!?!
+    too_full: Sei troppo sazio per mangiare ancora!
+  player:
+    done: Mangi {object}.
+    full: Sei sazio.
+    strange: Ha un sapore piuttosto strano!!
+  room:
+    done: '{player} mangia {object}.'
+    strange: '{player} tossisce ed emette strani suoni.'
+drink:
+  help:
+    usage: drink <container|fountain>
+    description: Beve da un recipiente che porti, o da una fontana qui.
+  errors:
+    not_found: Non lo trovi!
+    cannot: Non puoi bere da quello!
+    sloshed: Sei troppo ubriaco.
+    too_full: Il tuo stomaco non ne può più!
+    empty: Non c'è nulla in {object}.
+  player:
+    done: "Bevi: {liquid}."
+    drunk: Ti senti ubriaco.
+    not_thirsty: Non hai più sete.
+    full: Sei sazio.
+    strange: Oops, aveva un sapore piuttosto strano ?!!?
+  room:
+    done: '{player} beve {liquid} da {object}.'
+    sloshed: '{player} è troppo ubriaco per bere ancora.'
+    strange: '{player} si strozza ed emette strani suoni.'
+
+sip:
+  help:
+    usage: sip <container>
+    description: Un sorso da un recipiente che porti.
+  errors:
+    cannot: Non puoi sorseggiare da quello!
+    drunk: Non riesci proprio a raggiungere la bocca!
+  player:
+    done: "Sa di: {liquid}."
+  room:
+    done: '{player} sorseggia da {object}.'
+    drunk: '{player} prova a sorseggiare, ma non ci riesce!'
+taste:
+  help:
+    usage: taste <food|container>
+    description: Assaggia un cibo o un sorso da un recipiente.
+  errors:
+    cannot: Assaggiare quello?!? Il tuo stomaco rifiuta!
+  player:
+    done: Assaggi {object}.
+    bad: Ooops, non aveva affatto un buon sapore!
+    gone: Ormai non è rimasto più nulla.
+  room:
+    done: '{player} assaggia {object}.'
+
+pour:
+  help:
+    usage: pour <container> <out|container>
+    description: Svuota un recipiente o ne versa il liquido in un altro.
+  errors:
+    what: Da cosa vuoi versare?
+    cannot: Non puoi versare da quello!
+    where: Dove lo vuoi? Fuori o in cosa?
+    cannot_into: Non puoi versare nulla là dentro.
+    same: Non puoi versare un recipiente in sé stesso.
+    other_liquid: C'è già un altro liquido là dentro!
+    no_room: Non c'è posto per altro.
+  player:
+    out: Hai svuotato {object}.
+    done: "Versi {liquid} in {object}."
+  room:
+    out: '{player} svuota {object}.'
+fill:
+  help:
+    usage: fill <container>
+    description: Riempie d'acqua un recipiente da una fontana qui.
+  errors:
+    what: Cosa vuoi riempire?
+    no_fountain: Qui non c'è nessuna fontana.

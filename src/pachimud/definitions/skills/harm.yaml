@@ -1,0 +1,48 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: harm
+kind: spell
+item_types: [potion, staff]
+name: harm
+description: Harm.
+levels:
+  cleric: 25
+mana: 35
+beats: 36
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 510
+handler: harm
+messages:
+  name:
+    it: Dolore
+    en: harm
+  kill.you:
+    it: '{target} barcolla di fronte al potere puro della tua magia, e viene distrutt{target_sexend}.'
+    en: '{target} reels before the pure power of your magic, and is destroyed.'
+  kill.victim:
+    it: Ti gira la testa di fronte alla potenza della magia di {player}, e muori.
+    en: You reel before the power of {player}'s magic, and die.
+  kill.room:
+    it: '{player} sfiora {target}, che viene distrutt{target_sexend} dalla sua potenza.'
+    en: '{player} brushes {target}, who is destroyed by its power.'
+  miss.you:
+    it: Non riesci a toccare {target}, l'incantesimo e' sprecato.
+    en: You can't touch {target}, the spell is wasted.
+  miss.victim:
+    it: '{player} non riesce a raggiungerti con il suo tocco.'
+    en: '{player} cannot reach you with a touch.'
+  miss.room:
+    it: '{player} non riesce a raggiungere {target} con il suo tocco.'
+    en: '{player} cannot reach {target} with a touch.'
+  hit.you:
+    it: Sfiori {target} facendol{target_sexend} barcollare.
+    en: You brush {target}, making {target} reel.
+  hit.victim:
+    it: '{player} ti sfiora, vieni invas{target_sexend} dal dolore.'
+    en: '{player} brushes you; you are overcome by pain.'
+  hit.room:
+    it: '{player} sfiora {target}, che barcolla.'
+    en: '{player} brushes {target}, who reels.'

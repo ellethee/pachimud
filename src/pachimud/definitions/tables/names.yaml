@@ -1,0 +1,15 @@
+# Nomi che un personaggio nuovo non puo' avere.
+# Senza maiuscole/minuscole. Una voce e' un nome intero (`all`), un inizio (`dio*`), una fine (`*killer`) o un pezzo
+# (`*merda*`). I personaggi che esistono gia' non cambiano: `pachimud db names` elenca quelli con un nome che questa lista ora vieta.
+# Di serie: le parole che il gioco legge come bersaglio (`all`, `self`, `tutto`...) e «qualcuno», che si mostra al posto di chi non si vede.
+# Uno strato dopo aggiunge con `+forbidden: [...]`, toglie con `-forbidden: [...]`, sostituisce tutto con `forbidden: [...]`.
+forbidden:
+  - all
+  - self
+  - me
+  - someone
+  - qualcuno
+  - tutto
+  - tutti
+  - group
+  - gruppo

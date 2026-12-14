@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_breath_frost
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from frost breath
+description: Protection from frost breath.
+levels:
+  cleric: 38
+  druid: 39
+mana: 50
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_BREATH_FROST
+  duration: level // 10
+  unless_affected:
+  - PROT_BREATH_FROST
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal soffio gelido
+    en: protection from frost breath
+  already:
+    it: 'È già circondat{target_sexend} da un globo protettivo (del gelo).'
+    en: 'They are already surrounded by a protective globe (frost).'
+  caster:
+    it: 'Evochi un globo protettivo (del gelo) attorno a {target}.'
+    en: 'You summon a protective globe (frost) about {target}.'
+  target:
+    it: 'Evochi un globo per la protezione dal soffio gelido attorno al tuo corpo.'
+    en: 'A protective globe (frost) surrounds you.'
+  room:
+    it: '{player} evoca un globo protettivo (del gelo) attorno a {target}.'
+    en: '{player} summons a protective globe (frost) around {target}.'
+  look:
+    it: '{target} è circondat{target_sexend} da un globo di protezione (del gelo)'
+    en: '{target} is surrounded by a globe of protection (frost)'
+  wear_off:
+    it: 'Pensi sia meglio evitare i draghi che soffiano ghiaccio adesso.'
+    en: 'You think it would be best to avoid frost breathing dragons now'
+  expiring:
+    it: 'Il tuo globo contro il soffio gelido inizia a pulsare fortemente.'
+    en: 'Your globe against frost breath starts to pulse strongly.'

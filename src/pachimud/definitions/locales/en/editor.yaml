@@ -1,0 +1,5 @@
+editor:
+  help: "Type the text, one line at a time. Alone on a line: @ to finish and save, /c to cancel, /l to list what you wrote."
+  cancelled: "Text cancelled."
+  listed: "(end of the text written so far)"
+  too_long: "The text is too long: it has been closed here."

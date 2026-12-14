@@ -1,0 +1,9 @@
+rooms:
+  - vnum: 400090
+    name: Una carrozza pubblica
+    description: |
+      Dentro la carrozza ci sono panche di legno consumate e un finestrino da cui
+      si vede la strada scorrere. Scrivi `percorso` per leggere la linea e `esco`
+      per scendere.
+    sector_type: INSIDE
+    flags: [TRANSPORT, NO_MOB, INDOORS]

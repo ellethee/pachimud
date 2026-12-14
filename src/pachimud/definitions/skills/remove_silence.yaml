@@ -1,0 +1,37 @@
+# Magia: come `rimuovi paralisi`/`rimuovi cecita`: toglie l'effetto `SILENCE`. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: remove_silence
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- staff
+- ointment
+name: remove silence
+description: Remove silence.
+levels:
+  cleric: 28
+  druid: 31
+  paladin: 41
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: remove_affect
+  names:
+  - SILENCE
+messages:
+  name:
+    it: Rimuovi silenzio
+    en: remove silence
+  target:
+    it: Senti di nuovo la tua voce!
+    en: You can hear your own voice again!
+  room:
+    it: '{target} ritrova la voce.'
+    en: '{target} finds their voice again.'

@@ -1,0 +1,45 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psi_shield
+kind: skill
+item_types: [scroll, wand, staff, ointment]
+name: psi shield
+description: Psi shield.
+levels:
+  psi: 1
+messages:
+  name:
+    it: Scudo psionico
+    en: psi shield
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Non hai il potere mentale di evocare uno scudo!
+    en: You do not have the mental power to bring forth a shield!
+  untrained:
+    it: Non sei in grado di usare questa abilità.
+    en: You are unable to use this skill.
+  energy:
+    it: Non hai abbastanza potere mentale per proteggerti.
+    en: You don't have enough mental power to protect yourself.
+  already:
+    it: Sei già protetto.
+    en: You're already protected.
+  fail:
+    it: Non riesci a evocare lo scudo protettivo.
+    en: You failed to bring forth the protective shield.
+  ok:
+    it: Erigi uno scudo protettivo intorno al tuo corpo.
+    en: You erect a protective shield about your body.
+  ok_room:
+    it: '{player} evoca uno scudo protettivo intorno al suo corpo!'
+    en: '{player} summons a protective shield about their body!'
+  wear_off:
+    it: 'Il tuo scudo psionico guizza poi svanisce.'
+    en: Your psionic shield fades.
+  expiring:
+    it: 'Il tuo scudo psionico inizia a tremolare leggermente.'
+    en: 'Your psionic shield starts to flicker slightly.'

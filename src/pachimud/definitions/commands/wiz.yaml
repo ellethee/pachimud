@@ -1,0 +1,30 @@
+# Alias e metadati dei comandi del gruppo 'wiz' (Immortali). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  goto: {min_position: SLEEPING, min_level: 51}
+  at: {min_position: DEAD, min_level: 52}
+  transfer: {min_position: SLEEPING, min_level: 54}
+  force: {min_position: SLEEPING, min_level: 55}
+  purge: {min_position: DEAD, min_level: 51}
+  restore: {min_position: DEAD, min_level: 54}
+  slay: {min_position: STANDING, min_level: 58}
+  mload: {min_position: DEAD, min_level: 53}
+  oload: {min_position: DEAD, min_level: 53}
+  users: {min_position: DEAD, min_level: 51}
+  disconnect: {aliases: [discon], min_position: RESTING, min_level: 51}
+  stealth: {min_position: DEAD, min_level: 51}
+  bamfin: {min_position: STANDING, min_level: 51}
+  bamfout: {min_position: STANDING, min_level: 51}
+  wizhelp: {min_position: SLEEPING, min_level: 51}
+  invisible: {min_position: DEAD, min_level: 51}
+  freeze: {min_position: SLEEPING, min_level: 55}
+  shutdow: {min_position: DEAD, min_level: 58}
+  shutdown: {min_position: DEAD, min_level: 58}
+  beep: {min_position: DEAD, min_level: 51}
+  advance: {min_position: DEAD, min_level: 59}
+  snoop: {min_position: DEAD, min_level: 56}
+  unsnoop: {min_position: DEAD, min_level: 56}
+  switch: {min_position: DEAD, min_level: 54}
+  string: {min_position: SLEEPING, min_level: 53}
+  show: {min_position: DEAD, min_level: 52}
+  silence: {min_position: STANDING, min_level: 54}
+  wizlock: {min_position: DEAD, min_level: 54}

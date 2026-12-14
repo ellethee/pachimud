@@ -1,0 +1,38 @@
+# Magia: come `forza` ma piu' forte (+3-7). Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: giants_strength
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- staff
+- ointment
+name: giants strength
+description: Giants strength.
+mana: 20
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: GIANTS_STRENGTH
+  duration: 2 * level
+  apply:
+    strength: number(3, 7)
+messages:
+  name:
+    it: Forza dei giganti
+    en: giants strength
+  target:
+    it: Senti la forza di un gigante scorrerti nei muscoli.
+    en: You feel the strength of a giant in your muscles.
+  room:
+    it: '{target} sembra molto più forte!'
+    en: '{target} seems much stronger!'
+  wear_off:
+    it: Non hai più la forza di un gigante.
+    en: You no longer have a giant's strength.

@@ -1,0 +1,52 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: animate_dead
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: animate dead
+description: Animate dead.
+levels:
+  mage: 16
+  cleric: 21
+  sorcerer: 16
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- OBJ_ROOM
+violent: false
+fail: 0
+object_handler: animate_dead
+messages:
+  name:
+    it: Anima corpo
+    en: animate dead
+  no_summon:
+    it: Poteri criptici bloccano la tua evocazione.
+    en: Cryptic powers block your summons.
+  tunnel:
+    it: "Strane forze si scontrano nel tuo cervello,\r\nle leggi della natura si piegano e si dissolvono davanti\r\nai tuoi occhi, strane idee lottano con piccole cose\r\npelose e verdi che si arrampicano sul tuo super-io...\r\n  Perdi un punto di sanità mentale.\r\n\r\n  OPS! Scusa, genere sbagliato.  :-)"
+    en: "Strange forces collide in your brain,\r\nLaws of nature twist, and dissapate before\r\nyour eyes, strange ideas wrestle with green furry\r\nthings, which are crawling up your super-ego...\r\n  You lose a sanity point.\r\n\r\n  OOPS!  Sorry, wronge Genre.  :-)"
+  not_corpse:
+    it: Non è un cadavere!
+    en: That's not a corpse!
+  fails:
+    it: La magia fallisce all'improvviso!
+    en: The magic fails abruptly!
+  you:
+    it: Con un potere mistico, animi un cadavere.
+    en: With mystic power, you animate a corpse.
+  room:
+    it: Con un potere mistico, {player} anima un cadavere.
+    en: With mystic power, {player} animates a corpse.
+  rises:
+    it: '{player} si alza lentamente da terra.'
+    en: '{player} slowly rises from the ground.'
+  refuses:
+    it: '{target} dà un''occhiata alla dimensione del tuo seguito e dice di no!'
+    en: '{target} takes one look at the size of your posse and justs says no!'
+  refuses.room:
+    it: '{target} dà un''occhiata alla dimensione del seguito di {player} e dice di no!'
+    en: '{target} takes one look at the size of {player}''s posse and just says no!'
+  long:
+    it: '{object} è qui, si anima lentamente'
+    en: '{object} is here, slowly animating'

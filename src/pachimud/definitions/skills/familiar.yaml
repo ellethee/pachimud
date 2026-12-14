@@ -1,0 +1,65 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: familiar
+kind: spell
+item_types: []
+name: find familiar
+description: Find familiar.
+levels:
+  mage: 2
+  sorcerer: 2
+  druid: 2
+mana: 30
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+effects:
+- type: summon
+  by_level:
+  - - 1
+    - 3090
+  - - 3
+    - 3091
+  - - 5
+    - 3092
+  - - 7
+    - 3093
+  - - 999
+    - 3094
+  charm: permanent
+  zero_experience: true
+  cooldown:
+    name: FAMILIAR
+    ticks: 24
+    mods:
+      ac: -1
+messages:
+  name:
+    it: Trova famiglio
+    en: find familiar
+  arrives:
+    it: '{player} arriva improvvisamente.'
+    en: '{player} suddenly arrives.'
+  tunnel:
+    it: Non c'è abbastanza spazio qui per evocarlo.
+    en: There isn't enough room in here to summon that.
+  failed:
+    it: L'evocazione è fallita.
+    en: The summons failed.
+  refuses:
+    it: '{target} guarda la dimensione del tuo gruppo e si rifiuta di seguirti!'
+    en: '{target} looks at the size of your party and refuses to follow you!'
+  refuses.room:
+    it: '{target} guarda la dimensione del gruppo di {player} e si rifiuta di seguirlo!'
+    en: '{target} looks at the size of {player}''s party and refuses to follow!'
+  cooldown:
+    it: Non puoi avere più di un famiglio al giorno.
+    en: You can't have more than 1 familiar per day.
+  you:
+    it: Appare un famiglio in un lampo di luce!
+    en: A familiar appears in a flash of light!
+  room:
+    it: Appare una creatura in un lampo di luce!
+    en: A creature appears in a flash of light!

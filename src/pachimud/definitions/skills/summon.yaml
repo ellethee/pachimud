@@ -1,0 +1,67 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: summon
+kind: spell
+item_types: []
+name: summon
+description: Summon.
+levels:
+  mage: 27
+  cleric: 19
+  sorcerer: 27
+mana: 20
+beats: 36
+min_position: STANDING
+targets:
+- CHAR_WORLD
+violent: true
+fail: 0
+handler: summon
+messages:
+  name:
+    it: Convocazione
+    en: summon
+  obstructs:
+    it: Una magia arcana ti sbarra la strada.
+    en: Eldritch wizardry obstructs thee.
+  mist:
+    it: Una nebbia mistica blocca i tuoi tentativi!
+    en: A mistical fog blocks your attemps!
+  no_room:
+    it: Non c'è spazio qui per evocare!
+    en: There is no room in here to summon!
+  blocked:
+    it: Strani poteri bloccano la tua evocazione.
+    en: Strange powers block your summons.
+  peaceful:
+    it: Antichi poteri ostacolano la tua magia.
+    en: Ancient powers obstruct thy magik.
+  defenses:
+    it: Non riesci a superare le difese magiche.
+    en: You cannot get past the magical defenses.
+  barred:
+    it: Antiche magie ti sbarrano la strada.
+    en: Ancient Magiks bar your path.
+  hand:
+    it: Una grande mano appare davanti a te e ti dà un colpo in testa!
+    en: A large hand suddenly appears before you and thumps your head!
+  no_fix:
+    it: Non riesci a localizzarlo con precisione.
+    en: You can't get a clear fix on them.
+  failed:
+    it: Non sei riuscito a evocare {target}!
+    en: You failed to summon {target}!
+  tried:
+    it: '{player} ha provato a evocarti!'
+    en: '{player} tried to summon you!'
+  destroyed:
+    it: '{target} si dibatte e tutti i suoi oggetti vengono distrutti!'
+    en: '{target} struggles, and all of their items are destroyed!'
+  disappears:
+    it: '{player} scompare improvvisamente.'
+    en: '{player} disappears suddenly.'
+  arrives:
+    it: '{player} arriva improvvisamente.'
+    en: '{player} arrives suddenly.'
+  summoned:
+    it: '{player} ti ha evocato!'
+    en: '{player} has summoned you!'

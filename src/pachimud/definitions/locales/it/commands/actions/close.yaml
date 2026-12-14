@@ -1,0 +1,25 @@
+close:
+  help:
+    usage: close <porta o contenitore> [direzione]
+    description: Chiude una porta o un contenitore.
+  player:
+    done: "Ok."
+  room:
+    object: "{player} chiude {short}."
+    door_male: "{player} chiude un {door} verso {direction}."
+    door_female: "{player} chiude una {door} verso {direction}."
+    door_plain: "{player} chiude la porta verso {direction}."
+    door_secret: "{player} chiude un passaggio segreto."
+  other:
+    male: "Il {door} verso {direction} si chiude silenziosamente."
+    female: "La {door} verso {direction} si chiude silenziosamente."
+    plain: "La porta verso {direction} si chiude silenziosamente."
+  errors:
+    not_container: "Non è un contenitore."
+    already_closed: "Ma è già chiuso!"
+    not_closable: "Questo è impossibile."
+    not_door: "Questo è assurdo."
+    already_closed_male: "È già chiuso!"
+    already_closed_female: "È già chiusa!"
+    other_cmd_male: "Non puoi CHIUDERLO!"
+    other_cmd_female: "Non puoi CHIUDERLA!"

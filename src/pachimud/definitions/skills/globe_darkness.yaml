@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: globe_darkness
+kind: spell
+name: globe of darkness
+description: Globe of darkness.
+levels:
+  mage: 5
+  sorcerer: 5
+  cleric: 3
+  druid: 3
+mana: 15
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: GLOBE_DARKNESS
+  duration: level
+  unless_affected:
+  - GLOBE_DARKNESS
+  already_to: caster
+messages:
+  name:
+    it: Globo di tenebra
+    en: globe of darkness
+  look:
+    it: 'Un fitto globo oscuro circonda {target}'
+    en: 'A thick dark globe surrounds {target}'
+  already:
+    it: Un globo di oscurità lo circonda già.
+    en: A globe of darkness already surrounds them.
+  caster:
+    it: Evochi un globo nero attorno a {target}.
+    en: You summon a black globe about {target}.
+  target:
+    it: 'Evochi un globo d''oscurita'' attorno al tuo corpo.'
+    en: A black globe surrounds you.
+  room:
+    it: '{player} evoca un globo nero attorno a {target}.'
+    en: '{player} summons a black globe about {target}.'
+  wear_off:
+    it: 'Il globo d''oscurita'' attorno al tuo corpo svanisce.'
+    en: The dark globe about you fades away.
+  expiring:
+    it: 'Il tuo globo d''oscurita'' inizia a lasciar trapelare della luce.'
+    en: 'Your globe of darkness starts to let some light through.'

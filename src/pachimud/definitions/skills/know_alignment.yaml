@@ -1,0 +1,57 @@
+# Magia: una frase sull'allineamento del bersaglio. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: know_alignment
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- ointment
+name: know alignment
+description: Know alignment.
+levels:
+  mage: 7
+  cleric: 4
+  druid: 2
+  sorcerer: 7
+  paladin: 5
+mana: 10
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: false
+fail: 0
+handler: know_alignment
+messages:
+  name:
+    it: Vedi allineamento
+    en: know alignment
+  align.0:
+    it: '{target} ha un''aura bianca come la neve appena caduta.'
+    en: '{target} has an aura as white as the driven snow.'
+  align.1:
+    it: '{target} è di eccellente carattere morale.'
+    en: '{target} is of excellent moral character.'
+  align.2:
+    it: '{target} è spesso gentile e premuroso.'
+    en: '{target} is often kind and thoughtful.'
+  align.3:
+    it: '{target} non è una cattiva persona...'
+    en: '{target} isn''t a bad sort...'
+  align.4:
+    it: '{target} non sembra avere una ferma morale.'
+    en: '{target} doesn''t seem to have a firm moral commitment.'
+  align.5:
+    it: '{target} non è il peggiore che tu abbia incontrato.'
+    en: '{target} isn''t the worst you''ve come across.'
+  align.6:
+    it: '{target} potrebbe essere un po'' più gentile, ma chi non potrebbe?'
+    en: '{target} could be a little nicer, but who couldn''t?'
+  align.7:
+    it: '{target} probabilmente ha avuto un''infanzia difficile.'
+    en: '{target} probably just had a bad childhood.'
+  align.8:
+    it: Preferisco non dire proprio nulla su {target}.
+    en: I'd rather just not say anything at all about {target}.

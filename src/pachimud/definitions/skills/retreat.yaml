@@ -1,0 +1,17 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+# Con la percentuale imparata `flee` diventa una ritirata: prima uscita libera e nessuna perdita di esperienza.
+skill_id: retreat
+kind: skill
+name: retreat
+description: Retreat.
+levels:
+  thief: 5
+  monk: 5
+  barbarian: 5
+messages:
+  player:
+    it: Ti ritiri abilmente verso {direction}.
+    en: You retreat skilfully to the {direction}.
+  room:
+    it: '{player} si ritira abilmente dal combattimento.'
+    en: '{player} skilfully retreats from battle.'

@@ -1,0 +1,24 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: light_dart
+kind: spell
+item_types: []
+name: light dart
+description: Light dart.
+levels:
+  paladin: 2
+mana: 8
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 0
+handler: light_dart
+messages:
+  name:
+    it: Dardo di luce
+    en: light dart
+  not_evil:
+    it: Il dardo di luce benedetta attraversa {target} senza fargli nulla.
+    en: The dart of blessed light passes through {target} harmlessly.

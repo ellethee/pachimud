@@ -1,0 +1,43 @@
+# Abilita' (comando `climb`): scalare le uscite ripide (`EX_CLIMB`). I testi stanno qui, per lingua.
+skill_id: climb
+kind: skill
+name: climb
+description: Climb steep exits.
+levels:
+  barbarian: 5
+  ranger: 5
+  thief: 2
+messages:
+  errors.tired:
+    it: Sei troppo stanco per farlo.
+    en: You're too tired to do that.
+  errors.mounted:
+    it: Eh certo... mentre sei in sella.
+    en: Yeah... right... while mounted.
+  errors.way:
+    it: Non puoi scalare da quella parte.
+    en: You can't climb that way.
+  errors.no_way:
+    it: Non hai modo di arrivare lassù!
+    en: You have no way of getting there!
+  errors.nuances:
+    it: Non conosci proprio le sottigliezze dello scalare.
+    en: You just don't know the nuances of climbing.
+  player.try:
+    it: Provi a scalare verso {direction}.
+    en: You attempt to climb {direction}wards.
+  room.try:
+    it: '{player} prova a scalare verso {direction}.'
+    en: '{player} attempts to climb {direction}wards.'
+  player.fall:
+    it: Cadi.
+    en: You fall.
+  room.fall:
+    it: '{player} cade a terra con un tonfo.'
+    en: '{player} falls down and goes splut.'
+  player.slip_down:
+    it: Scivoli e inizi a cadere.
+    en: You slip and start to fall.
+  room.slip_down:
+    it: '{player} perde la presa e cade più in basso.'
+    en: '{player} loses their grip and falls further down.'

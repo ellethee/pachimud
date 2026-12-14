@@ -1,0 +1,12 @@
+track:
+  help:
+    usage: track <nome>
+    description: Cerca le tracce di una creatura e dice verso dove vanno (serve l'abilità hunt).
+  errors:
+    no_traces: Non riesci a trovare tracce di nessuno.
+    dark: È troppo buio qui per seguire una traccia...
+  player:
+    trace: "Vedi una traccia della tua preda che va verso {direction}."
+    faint: "Vedi una traccia della tua preda verso {direction}."
+    found: "Hai trovato la tua preda!"
+    lost: "Hai perso la traccia."

@@ -1,0 +1,27 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cure_blind
+kind: spell
+item_types: [potion, wand, staff, ointment]
+name: cure blind
+description: Cure blind.
+levels:
+  cleric: 6
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: remove_affect
+  names:
+  - BLIND
+  alignment: 1
+messages:
+  name:
+    it: Rimuovi cecità
+    en: cure blind
+  target:
+    it: La tua vista ritorna!
+    en: Your vision returns!

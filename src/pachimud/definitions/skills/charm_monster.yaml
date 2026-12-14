@@ -1,0 +1,50 @@
+# Magia: come `incanta persona` ma su ogni creatura che non sia una pianta; mago e stregone 10, druido 12. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: charm_monster
+kind: spell
+item_types:
+- scroll
+- staff
+name: charm monster
+description: Charm monster.
+levels:
+  mage: 10
+  druid: 12
+  sorcerer: 10
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_NONO
+- FIGHT_VICT
+violent: true
+fail: 0
+effects:
+- type: charm
+  kind: monster
+messages:
+  name:
+    it: Incanta mostro
+    en: charm monster
+  self:
+    it: Ti piaci ancora di più!
+    en: You like yourself even better!
+  circle:
+    it: Spiacente, non si può seguire in cerchio.
+    en: Sorry, following in circles can not be allowed.
+  too_many:
+    it: '{target} dà un''occhiata alla dimensione del tuo seguito e dice di no!'
+    en: '{target} takes one look at the size of your posse and just says no!'
+  too_many.room:
+    it: '{target} dà un''occhiata alla dimensione del seguito di {player} e dice di no!'
+    en: '{target} takes one look at the size of {player}''s posse and just says no!'
+  resisted:
+    it: '{caster} cerca di incantarti, ma resisti al suo fascino.'
+    en: '{caster} tries to charm you, but you resist.'
+  target:
+    it: '{caster} non è proprio una brava persona?'
+    en: Isn't {caster} just such a nice fellow?
+  not_monster:
+    it: Non puoi incantare una creatura vegetale!
+    en: You can't charm a plant-creature!

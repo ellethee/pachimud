@@ -1,0 +1,3 @@
+# Alias e metadati dei comandi del gruppo 'help' (Aiuto). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  help: {aliases: ["?"]}

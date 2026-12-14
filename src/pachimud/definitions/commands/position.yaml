@@ -1,0 +1,35 @@
+# Alias e metadati dei comandi del gruppo 'position' (Posizione). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  sit:
+    type: position
+    group: position
+    min_position: RESTING
+    description: "Fa sedere il giocatore."
+    position: SITTING
+    messages: {"already": commands.position.sit.errors.already_sitting, "to_me": commands.position.sit.player.start, "to_room": commands.position.sit.room.start, "fighting": commands.position.sit.errors.fighting}
+    before: wake
+  stand:
+    type: position
+    group: position
+    min_position: RESTING
+    description: "Fa alzare il giocatore in piedi."
+    position: STANDING
+    messages: {"already": commands.position.stand.errors.already_standing, "to_me": commands.position.stand.player.start, "to_room": commands.position.stand.room.start, "fighting": commands.position.stand.errors.fighting}
+    before: wake
+  rest:
+    type: position
+    group: position
+    min_position: RESTING
+    description: "Fa riposare il giocatore."
+    position: RESTING
+    messages: {"already": commands.position.rest.errors.already_resting, "to_me": commands.position.rest.player.start, "to_room": commands.position.rest.room.start, "fighting": commands.position.rest.errors.fighting}
+    before: wake
+  sleep:
+    type: position
+    group: position
+    min_position: SLEEPING
+    description: "Fa dormire il giocatore."
+    position: SLEEPING
+    messages: {"already": commands.position.sleep.errors.already_sleeping, "to_me": commands.position.sleep.player.start, "to_room": commands.position.sleep.room.start, "fighting": commands.position.sleep.errors.fighting}
+    before: wake
+  wake: {aliases: [wakeup], min_position: SLEEPING}

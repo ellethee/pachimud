@@ -1,0 +1,3 @@
+# Alias e metadati dei comandi del gruppo 'settings' (Impostazioni). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  language: {aliases: [lingua]}

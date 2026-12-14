@@ -1,0 +1,33 @@
+# Magia: necromanzia con le anime del necromante (`character/souls.py`); i testi stanno qui, per lingua (`messages`).
+
+skill_id: extract_soul_major
+kind: spell
+item_types: []
+name: extract soul major
+description: Extract soul major.
+levels:
+  necromancer: 30
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: extract_soul_major
+messages:
+  name:
+    it: "Preleva anima maggiore"
+    en: "extract soul major"
+  not_corpse:
+    it: "Non ci sono cadaveri qui!"
+    en: "There are no corpses here!"
+  no_soul:
+    it: "Da questo corpo non c'e' alcuna anima da prelevare."
+    en: "There is no soul to take from this body."
+  full:
+    it: "Non puoi immagazzinare altre anime."
+    en: "You cannot store any more souls."
+  taken:
+    it: "Un'ombra fuoriesce dal cadavere e ti penetra dritta nel cuore!"
+    en: "A shadow slips out of the corpse and pierces straight into your heart!"

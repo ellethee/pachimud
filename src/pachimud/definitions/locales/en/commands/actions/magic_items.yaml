@@ -1,0 +1,45 @@
+quaff:
+  help:
+    usage: quaff <potion>
+    description: Drinks a potion you carry or hold.
+  errors:
+    no_item: You do not have that item.
+    full: Your stomach can't contain anymore!
+    only_potions: You can only quaff potions.
+  player:
+    done: You quaff {object} which dissolves.
+    shatter: Your arm is jolted and {object} flies from your hand, *SMASH*
+  room:
+    done: '{player} quaffs {object}.'
+    shatter: '{player} is jolted and drops {object}! It shatters!'
+recite:
+  help:
+    usage: recite <scroll> [target]
+    description: Recites a magic scroll on yourself, a creature or an object.
+  errors:
+    no_item: You do not have that item.
+    only_scrolls: Recite is normally used for scrolls.
+    nothing: No such thing around to recite the scroll on.
+    cant_read: After several seconds of study, your head hurts trying to understand.
+  player:
+    done: You recite {object} which bursts into flame.
+  room:
+    done: '{player} recites {object}.'
+use:
+  help:
+    usage: use <staff|wand> [target]
+    description: Uses a staff or wand you hold.
+  errors:
+    not_held: You do not hold that item in your hand.
+    only_sticks: Use is normally only for wands and staves.
+    staff_powerless: The staff seems powerless.
+    wand_powerless: The wand seems powerless.
+    point_what: What should the wand be pointed at?
+    blocked: The magic is blocked by unknown forces.
+    impolite: Impolite magic is banned here.
+  player:
+    tap: You tap {object} three times on the ground.
+    point: You point {object} at {target}.
+  room:
+    tap: '{player} taps {object} three times on the ground.'
+    point: '{player} points {object} at {target}.'

@@ -1,0 +1,44 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: tower_iron_will
+kind: spell
+item_types: [scroll, wand, staff]
+name: tower of iron will
+description: Tower of iron will.
+levels:
+  psi: 34
+mana: 50
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: TOWER_IRON_WILL
+  duration: level // 10
+  unless_affected:
+  - TOWER_IRON_WILL
+messages:
+  name:
+    it: Volontà di ferro
+    en: tower of iron will
+  already:
+    it: Sei già protetto.
+    en: You are already protected.
+  target:
+    it: 'Erigi un muro di volonta'' di ferro per proteggerti!'
+    en: You raise a tower of psychic metal around you!
+  room:
+    it: '{target} appare assorto in meditazione.'
+    en: '{target} appears lost in meditation.'
+  wear_off:
+    it: 'La tua torre di protezione mentale si sgretola.'
+    en: Your tower of psychic metal dissolves.
+  expiring:
+    it: 'La tua volonta'' inizia a vacillare.'
+    en: 'Your will starts to waver.'
+  look:
+    it: '{target} è circondato da una torre di metallo psichico'
+    en: '{target} is surrounded by a tower of psychic metal'

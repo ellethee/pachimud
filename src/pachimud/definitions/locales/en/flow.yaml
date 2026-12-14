@@ -1,0 +1,3 @@
+flow:
+  current: "The current sweeps you {direction}."
+  countdown: "Teleport in {count}..."

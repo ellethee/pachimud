@@ -1,0 +1,74 @@
+deposit:
+  help:
+    usage: deposit <coins|object>
+    description: Deposit coins in the bank, or an object in the safe-deposit box (banks only).
+  thanks: Thank you.
+withdraw:
+  help:
+    usage: withdraw <coins|object>
+    description: Withdraw coins from the bank, or an object from the safe-deposit box (banks only).
+  thanks: Thank you.
+balance:
+  help:
+    usage: balance
+    description: Tells you how many coins you have in the bank (banks only).
+  show: "Your balance is {balance}."
+errors:
+  no_safebox: You have no safe-deposit box.
+  box_full: "Your safe-deposit box holds only {slots} objects."
+  no_item: You find nothing like that.
+  cannot_part: "You cannot part with {object} for some strange reason!"
+  box_owned: You already have a safe-deposit box.
+  box_no_money: "A safe-deposit box costs {price} coins: you don't carry them."
+  not_here: Sorry, but you cannot do that here!
+  monk: Your vows forbid you to retain personal wealth.
+  not_enough: You don't have enough for that!
+  not_enough_bank: You don't have enough in the bank for that!
+  go_away: Go away, you bother me.
+  regulations: "I'm sorry, Regulations only allow us to ensure {cap} coins per level."
+  cap_lowered: "I'm sorry, but we can no longer hold more than 40000 coins per level."
+  bank_full: "I'm sorry, but your account cannot hold any more coins."
+  purse_full: You cannot carry any more coins.
+credit:
+  help:
+    usage: credit <coins> <recipient>
+    description: Transfers coins from your account to another character's account; the fee depends on the amount and on the profile and is withheld from the sum sent. Five transfers per day.
+  usage: "How many coins do you want to transfer, and to whom?"
+  ok: "Ok."
+  taken: "The sum of {amount} coins has been taken from your account."
+  sent: "{player} has been credited {amount} coins."
+  fee: "{fee} coins were withheld as the cost of the operation."
+  received: "{player} has credited {amount} coins to your account."
+  daily_limit: "You have already made {limit} transfers today: come back tomorrow."
+  errors:
+    no_such_player: We know no character by that name.
+    self: There is no point in crediting coins to yourself.
+    receiver: The recipient's account cannot receive this sum.
+safebox:
+  help:
+    usage: safebox [buy]
+    description: Shows the contents of your safe-deposit box at the bank; with `buy` it buys one.
+  none: "You have no safe-deposit box: you can buy one with 'safebox buy' for {price} coins."
+  header: "Your safe-deposit box ({used}/{slots}):"
+  empty: "  (empty)"
+  bought: "You bought a safe-deposit box for {price} coins: it holds {slots} objects."
+  put: "You put {object} in the safe-deposit box."
+  taken: "You take {object} from the safe-deposit box."
+statement:
+  help:
+    usage: statement
+    description: The full bank statement - balance, cap, today's transfers and safe-deposit box (banks only).
+  header: "Statement of your banking situation:"
+  cap: "Your account can hold at most {cap} coins."
+  no_cap: "Your account has no deposit limit."
+  transfers: "Transfers made today: {used} of {limit}."
+pay:
+  help:
+    usage: pay <mob> <coins> [character|follower|group]
+    description: Pays coins to a mob, for yourself, for a group mate, for a follower or for the whole group.
+  usage: "Whom do you want to pay, and how many coins? (pay <mob> <coins> [character|follower|group])"
+  no_mob: "You see nobody to pay."
+  no_payee: "There is no group mate or follower called '{who}'."
+  self: "You pay {amount} coins to {mob}."
+  for: "You pay {amount} coins to {mob} on behalf of {who}."
+  group: "You pay {amount} coins to {mob} on behalf of the whole group ({who})."

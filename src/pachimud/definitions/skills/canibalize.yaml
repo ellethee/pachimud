@@ -1,0 +1,45 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: canibalize
+kind: skill
+item_types: [scroll, wand, staff]
+name: canibalize
+description: Canibalize.
+levels:
+  psi: 2
+messages:
+  name:
+    it: Cannibalizza
+    en: canibalize
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Non hai alcun controllo del genere sul tuo corpo!
+    en: You don't have any kind of control over your body like that!
+  number:
+    it: Indica un numero dopo il comando.
+    en: Please include a number after the command.
+  invalid:
+    it: Numero non valido da canibalizzare.
+    en: Invalid number to canibalize.
+  stamina:
+    it: Non hai abbastanza resistenza fisica per canibalizzare.
+    en: You don't have enough physical stamina to canibalize.
+  too_much:
+    it: La tua mente non regge tutta questa energia in più.
+    en: Your mind cannot handle that much extra energy.
+  fail:
+    it: Provi a canibalizzare la tua resistenza ma l'energia sfugge prima che tu la possa usare.
+    en: You try to canibalize your stamina but the energy escapes before you can harness it.
+  fail_room:
+    it: '{player} guaisce di dolore.'
+    en: '{player} yelps in pain.'
+  ok:
+    it: Converti con successo la tua resistenza in potere mentale.
+    en: You successfully convert your stamina to mental power.
+  ok_room:
+    it: '{player} è circondato per un istante da un''aura rossa.'
+    en: '{player} is briefly surrounded by a red aura.'

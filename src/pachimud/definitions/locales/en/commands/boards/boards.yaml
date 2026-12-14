@@ -1,0 +1,38 @@
+write:
+  help:
+    usage: write <title> | write <paper> <pen>
+    description: Writes a message on a bulletin board, or a note on a sheet of paper with a pen.
+  usage: "Write on what, and with what? (write <paper> <pen>)"
+  intro: "Write your message. Type '@' when you are done."
+  note_intro: "Ok... you can write... end the note with an @."
+  no_title: "The board's contents have been stored.\r\nTo write a new message use WRITE followed by a title."
+  stored: "The message has been stored."
+read:
+  header: "Message {number:2d} ({date}): {author:<15} -- {title}"
+  imagination: "That message exists only in your imagination."
+  confused: "You try to read a message on the board, but\r\ncannot make sense of it.\r\n"
+remove:
+  done: "Message removed."
+show:
+  usage: "This is a bulletin board. Use: READ/REMOVE <msg #>, WRITE <title>."
+  empty: "The board is empty."
+  empty_bang: "The board is empty!"
+  count: "There are {count} messages on the board."
+  count_one: "There is 1 message on the board."
+  header: "Subjects:"
+  confused: "You try to read the messages on the board, but\r\ncannot make sense of them.\r\n"
+errors:
+  no_item: "You don't have any {name}."
+  not_pen: "You can't write with {object}."
+  not_paper: "You can't write on {object}."
+  already_written: "There is already something written on it."
+  write_level: "You take a pen to write, but realize you are not powerful enough\r\nto leave anything sensible on THIS\r\nboard"
+  full: "The board is full."
+  empty: "The board is empty !"
+room:
+  writes: "{player} starts writing a message."
+  writes_note: "{player} starts writing something."
+  studies: "{player} studies the board."
+  removed: "{player} removed message number {number}."
+  confused_list: "{player} tries to read the messages, but looks confused."
+  confused_read: "{player} tries to read a message, but looks confused."

@@ -1,0 +1,10 @@
+fight:
+  bounty:
+    assigned: "Hai ucciso un personaggio protetto dall'impero: {hunter} è stato incaricato di darti la caccia (taglia di {amount} monete)."
+
+spec:
+  cacciatore_di_taglie:
+    room: "{player} grida 'In nome dell'impero, {target}, sei in arresto!'"
+
+groups:
+  bounty: "Taglie"

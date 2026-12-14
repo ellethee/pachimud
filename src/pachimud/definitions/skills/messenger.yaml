@@ -1,0 +1,6 @@
+# Abilita': come `sending`, il comando `messenger` usa la migliore delle due; l'incantesimo
+# omonimo non ha effetti propri. I testi stanno in `sending.yaml`.
+skill_id: messenger
+kind: skill
+name: messenger
+description: Send a telepathic message to someone far away (same command as sending).

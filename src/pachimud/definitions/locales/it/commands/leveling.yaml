@@ -1,0 +1,9 @@
+leveling:
+  gain:
+    help:
+      usage: gain
+      description: "In gilda: sali di livello se hai abbastanza esperienza."
+    errors:
+      no_guildmaster: "Qui non c'è nessun maestro di gilda."
+      cannot_train: "Non posso allenarti, devi cercare qualcun'altro."
+      not_ready: "{master} ti dice 'Non sei ancora pronto.'"

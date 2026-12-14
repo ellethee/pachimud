@@ -1,0 +1,27 @@
+invasions:
+  help:
+    usage: invasioni info|statistiche|lista|compro [premio]
+    description: "Le invasioni di zona: i rapporti degli esploratori, le tue statistiche e, dal mastro fabbro, i premi in cambio di scalpi."
+  usage: "Uso: invasioni info | statistiche | lista | compro <premio>."
+  info:
+    header: "Rapporti degli esploratori sulle invasioni di oggi:"
+    none: "  Nessuna invasione è stata segnalata."
+    ended: "  {time} - {zone}: l'invasione è terminata."
+    active: "  {time} - {zone}: l'invasione è in corso!"
+    soon: "  {time} - {zone}: una invasione è in preparazione."
+  stats:
+    header: "Le tue statistiche sulle invasioni:"
+    scalps: "  Scalpi in tuo possesso: {count}"
+    total: "  Scalpi ottenuti in tutto: {count}"
+    joined: "  Invasioni a cui hai partecipato: {count}"
+  list:
+    header: "Premi acquistabili con gli scalpi:"
+    line: "  {id}: {name} ({cost} scalpi)"
+    none: "Il mastro fabbro non ha premi da offrire."
+  buy:
+    usage: "Uso: invasioni compro <premio>."
+    unknown: "Non c'è nessun premio con quel nome."
+    not_enough: "Non hai abbastanza scalpi: ne servono {cost}."
+    bought: "Consegni {cost} scalpi e ricevi {name}."
+  errors:
+    no_smith: "Serve un mastro fabbro: qui non ce n'è nessuno."

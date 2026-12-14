@@ -1,0 +1,17 @@
+Getting started
+===============
+
+  HELP       List of the main commands. 'help <command>' gives details.
+  COMMANDS   Lists every command you can use.
+  LOOK       Look around you. 'look <what>' examines an object or creature;
+             'look in <container>' looks inside.
+  SCORE      Your character sheet.
+  INVENTORY  What you carry; EQUIPMENT what you wear.
+  GET, DROP, WEAR, WIELD, REMOVE  Manage objects and equipment.
+  KILL       Attack a creature. FLEE to run away.
+  GROUP, FOLLOW  Play together with others.
+  WHO        Who is online. WHERE to find someone.
+  SAVE       Saves your character. QUIT to leave.
+  NEWS       What is new in the game.
+
+All commands can be abbreviated.

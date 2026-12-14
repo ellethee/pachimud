@@ -1,0 +1,27 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: find_food
+kind: skill
+name: find food
+description: Find food.
+levels:
+  ranger: 2
+  barbarian: 6
+messages:
+  errors.untrained:
+    it: Cerchi alla cieca qualsiasi cosa, ma non trovi nulla.
+    en: You search blindly for anything, but fail.
+  errors.outside:
+    it: Devi essere all'aperto.
+    en: You need to be outside.
+  player.fail:
+    it: Cerchi qualcosa di commestibile ma non trovi nulla.
+    en: You search around for some edibles but fail to find anything.
+  room.fail:
+    it: '{player} cerca e ricerca qualcosa da mangiare ma resta a mani vuote.'
+    en: '{player} searches and searches for something to eat but comes up empty.'
+  player.found:
+    it: Cerchi qualcosa di commestibile e riesci a trovare radici e bacche.
+    en: You search around for some edibles and manage to find some roots and berries.
+  room.found:
+    it: '{player} cerca qualcosa da mangiare e riesce a trovare qualcosa.'
+    en: '{player} searches the area for something to eat and manages to find something.'

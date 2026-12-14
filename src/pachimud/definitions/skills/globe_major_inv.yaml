@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: globe_major_inv
+kind: spell
+item_types: [scroll, wand, ointment]
+name: globe of major invulnerability
+description: Globe of major invulnerability.
+levels:
+  mage: 27
+  sorcerer: 27
+mana: 50
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: GLOBE_MAJOR_INV
+  duration: level // 10
+  unless_affected:
+  - GLOBE_MAJOR_INV
+  already_to: caster
+messages:
+  name:
+    it: Invulnerabilità maggiore
+    en: globe of major invulnerability
+  look:
+    it: '{target} è protett{target_sexend} da un globo di protezione maggiore'
+    en: '{target} is protected by a major globe of protection'
+  already:
+    it: Mentre lanci l'incantesimo ti rendi conto che è già protetto.
+    en: As you cast the spell you realize that they are already protected.
+  caster:
+    it: Evochi un globo di protezione attorno a {target}.
+    en: You summon a globe of protection about {target}.
+  target:
+    it: 'Evochi un globo di protezione attorno al tuo corpo.'
+    en: A globe of protection surrounds you.
+  room:
+    it: '{player} evoca un globo di protezione attorno a {target}.'
+    en: '{player} summons a globe of protection about {target}.'
+  wear_off:
+    it: 'Il globo protettivo attorno al tuo corpo si illumina per un attimo, poi svanisce.'
+    en: The protective globe about your body fizzles out.
+  expiring:
+    it: 'Il grande globo attorno al tuo corpo inizia a tremolare.'
+    en: 'The large globe around your body starts to flicker.'

@@ -1,0 +1,47 @@
+# Alias e metadati dei comandi del gruppo 'channels' (Canali). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  shout: {min_position: RESTING}
+  gossip: {min_position: RESTING}
+  auction: {min_position: RESTING}
+  commune: {aliases: [think], min_position: SLEEPING}
+  whisper: {min_position: RESTING}
+  ask: {min_position: RESTING}
+  nogossip:
+    type: toggle
+    group: channels
+    description: "Non ascolta (o torna ad ascoltare) il canale gossip."
+    flag: nogossip
+    messages: {"on": commands.channels.nogossip.player.mute, "off": commands.channels.nogossip.player.hear}
+    refuse_args: commands.channels.nogossip.errors.only_gods
+    before: noshout
+    min_position: RESTING
+  noauction:
+    type: toggle
+    group: channels
+    description: "Non ascolta (o torna ad ascoltare) il canale delle aste."
+    flag: noauction
+    messages: {"on": commands.channels.noauction.player.mute, "off": commands.channels.noauction.player.hear}
+    refuse_args: commands.channels.noauction.errors.only_gods
+    before: noshout
+    min_position: RESTING
+  notell:
+    type: toggle
+    group: channels
+    description: "Non riceve (o torna a ricevere) i messaggi privati."
+    flag: notell
+    messages: {"on": commands.channels.notell.player.mute, "off": commands.channels.notell.player.hear}
+    refuse_args: commands.channels.notell.errors.only_gods
+    before: noshout
+    min_position: DEAD
+  deaf:
+    type: toggle
+    group: channels
+    description: "Non sente (o torna a sentire) gli urli."
+    flag: deaf
+    messages: {"on": commands.channels.deaf.player.mute, "off": commands.channels.deaf.player.hear}
+    refuse_args: commands.channels.deaf.errors.only_gods
+    before: noshout
+    aliases: [deafen]
+    min_position: RESTING
+  noshout: {min_position: SLEEPING}
+  sending: {aliases: [messenger], min_position: STANDING}

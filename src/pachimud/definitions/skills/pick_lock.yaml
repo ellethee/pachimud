@@ -1,0 +1,7 @@
+skill_id: pick_lock
+kind: skill
+name: pick lock
+description: Pick lock.
+levels:  # abilita' del ladro: la percentuale di partenza viene dalla razza (`class_skills`)
+  thief: 1
+  monk: 15

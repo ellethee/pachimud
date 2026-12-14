@@ -1,0 +1,37 @@
+move:
+  help:
+    usage: <direzione>
+    description: Ti muove attraverso un'uscita.
+  player:
+    moved: Ti muovi verso {direction}.
+    appears: Appari nella stanza.
+    disappears: Scompari dalla stanza.
+  room:
+    left: '{player} se ne va verso {direction}.'
+    entered: '{player} entra da {direction}.'
+    appears: '{player} appare nella stanza.'
+    disappears: '{player} scompare dalla stanza.'
+  no_fly:
+    lost: "Perdi il volo: qui non si può volare."
+    denied: "Qui non si può volare."
+  stay_zone:
+    vanishes: "{object} svanisce: non può lasciare la sua zona."
+  fall:
+    you: "Perdi l'equilibrio e precipiti dalla nuvola!"
+    landed: "Atterri pesantemente."
+  errors:
+    no_exit: Non puoi andare di là.
+    zone_level: "Sei troppo esperto per questa zona: non puoi entrarci."
+    fighting: "Neanche per sogno! Stai combattendo!"
+    door_closed: La porta è chiusa.
+    door_closed_male: Il {door} è chiuso.
+    door_closed_female: La {door} è chiusa.
+    climb_only: "Mi spiace, ma puoi andare da quella parte solo volando od arrampicandoti!"
+    too_tired: Sei troppo stanc{sexend} per muoverti.
+    mount_exhausted: La tua cavalcatura è esausta.
+    need_boat: Hai bisogno di una barca per andare in quella direzione.
+    need_fly: Hai bisogno di volare per andare da quella parte!
+    need_gills: Dovresti avere le branchie per andare da quella parte!
+    mount_needs_fly_or_swim: La tua cavalcatura ha bisogno di saper volare o nuotare per andare in quella direzione.
+    no_room: Non sei da nessuna parte.
+    not_implemented: Non ancora implementato.

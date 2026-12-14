@@ -1,0 +1,4 @@
+rescue:
+  help:
+    usage: rescue <alleato>
+    description: Prende il posto di un alleato contro chi lo sta combattendo.

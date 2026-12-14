@@ -1,0 +1,68 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: steal
+kind: skill
+name: steal
+description: Steal.
+levels:
+  thief: 1
+messages:
+  player.oops:
+    it: Oops..
+    en: Oops..
+  player.bingo:
+    it: Bingo! Hai preso {gold} monete d'oro.
+    en: Bingo! You got {gold} gold coins.
+  player.no_gold:
+    it: Non sei riuscito a prendere dell'oro...
+    en: You couldn't get any gold...
+  player.unequip:
+    it: Togli {item} e lo rubi.
+    en: You unequip {item} and steal it.
+  player.fumbled:
+    it: Accidenti, ti è sfuggito!
+    en: Yikes, you fumbled!
+  player.got_it:
+    it: Preso!
+    en: Got it!
+  target.caught:
+    it: '{player} ha cercato di rubarti qualcosa!'
+    en: '{player} tried to steal something from you!'
+  target.caught_gold:
+    it: Scopri che {player} ha le mani nel tuo borsello.
+    en: You discover that {player} has their hands in your wallet.
+  room.item:
+    it: '{player} cerca di rubare qualcosa a {target}.'
+    en: '{player} tries to steal something from {target}.'
+  room.gold:
+    it: '{player} cerca di rubare dell''oro a {target}.'
+    en: '{player} tries to steal gold from {target}.'
+  errors.not_thief:
+    it: Non sei un ladro!
+    en: You're no thief!
+  errors.usage:
+    it: Rubare cosa a chi?
+    en: Steal what from who?
+  errors.self:
+    it: Andiamo, sarebbe piuttosto stupido!
+    en: Come on now, that's rather stupid!
+  errors.god:
+    it: Rubare a un Dio?!?
+    en: Steal from a God?!?
+  errors.no_steal:
+    it: In questa stanza non si puo' rubare.
+    en: You can't steal in this room.
+  errors.too_low:
+    it: Non puoi ancora rubare agli altri giocatori.
+    en: You can't steal from other players yet.
+  errors.no_item:
+    it: '{target} non ha quell''oggetto.'
+    en: '{target} has not got that item.'
+  errors.worn:
+    it: Rubare l'equipaggiamento ora? Impossibile!
+    en: Steal the equipment now? Impossible!
+  errors.cursed:
+    it: Non puoi rubarlo, dev'essere MALEDETTO!
+    en: You can't steal it, it must be CURSED!
+  errors.too_heavy:
+    it: Non puoi portare così tanto.
+    en: You cannot carry that much.

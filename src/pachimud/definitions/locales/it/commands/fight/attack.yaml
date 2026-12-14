@@ -1,0 +1,10 @@
+attack:
+  help:
+    usage: attack <bersaglio>
+    description: Attacca un personaggio o una creatura (anche kill, hit).
+  errors:
+    self: "Ti colpisci da solo... AHI!"
+    master: "{target} è così buon amico che proprio non puoi colpirlo."
+    personal_mount: "Non puoi attaccare una cavalcatura personale."
+    busy: "Stai già facendo del tuo meglio!"
+    position: "Non puoi combattere in questa posizione."

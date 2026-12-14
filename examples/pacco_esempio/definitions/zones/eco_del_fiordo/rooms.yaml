@@ -1,0 +1,45 @@
+rooms:
+  - vnum: 77700
+    name: Il molo dell'eco
+    description: |
+      Un molo di assi grigie sporge sull'acqua scura del fiordo. Le pareti di
+      roccia, alte e vicine, rimandano ogni suono con un ritardo breve e
+      sorprendente. Una taverna di legno si affaccia sul molo, a est.
+    sector_type: CITY
+    exits:
+      east:
+        target_vnum: 77701
+  - vnum: 77701
+    name: La taverna del liuto
+    description: |
+      Una sala bassa, calda di legna e di fumo. Le travi sono segnate da
+      generazioni di boccali, e in un angolo qualcuno ha appeso un liuto
+      senza corde. Una scala porta in cantina, mentre il molo e' a ovest.
+    sector_type: INSIDE
+    exits:
+      west:
+        target_vnum: 77700
+      down:
+        target_vnum: 77702
+  - vnum: 77702
+    name: La cantina risonante
+    description: |
+      Botti enormi riempiono la cantina e la volta di pietra amplifica ogni
+      passo. Dal fondo giunge un ronzio sottile, come di un diapason lontano.
+      Una galleria stretta sale verso nord, la scala porta alla taverna.
+    sector_type: INSIDE
+    exits:
+      up:
+        target_vnum: 77701
+      north:
+        target_vnum: 77703
+  - vnum: 77703
+    name: La grotta dell'eco
+    description: |
+      La galleria si apre in una grotta a cupola dove l'acqua gocciola dal
+      soffitto. Ogni goccia diventa un tintinnio che rimbalza tra le pareti
+      lisce e lontane, fino a sembrare una melodia incompiuta.
+    sector_type: INSIDE
+    exits:
+      south:
+        target_vnum: 77702

@@ -1,0 +1,57 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: shocking_grasp
+kind: spell
+item_types: [wand, staff]
+name: shocking grasp
+description: Shocking grasp.
+element: elec
+levels:
+  mage: 2
+  sorcerer: 2
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 0
+effects:
+- type: damage
+  amount: number(1, 8) + level
+  to_hit: true
+  heal_dying: true
+messages:
+  name:
+    it: Morsa elettrica
+    en: shocking grasp
+  heal_dying.room:
+    it: "{player} pronuncia la parola 'clear' e tocca il petto di {target}."
+    en: "{player} utters the words 'clear', and touches {target}'s chest."
+  kill.you:
+    it: '{target} muore fulminat{target_sexend}.'
+    en: '{target} dies, electrocuted.'
+  kill.victim:
+    it: '{player} ti dà una scossa elettrica. Sfortunatamente il tuo cuore non regge...'
+    en: '{player} gives you an electric shock. Unfortunately your heart can''t take it...'
+  kill.room:
+    it: '{player} rivela con una scossa elettrica che {target} ha lasciato il suo corpo.'
+    en: '{player} reveals with an electric shock that {target} has left the body.'
+  miss.you:
+    it: '{target} riesce clamorosamente a sfuggire alla tua morsa.'
+    en: '{target} spectacularly escapes your grasp.'
+  miss.victim:
+    it: Schivi agilmente una morsa elettrica di {player}.
+    en: You nimbly dodge an electric grasp from {player}.
+  miss.room:
+    it: '{target} riesce clamorosamente a sfuggire alla presa di {player}.'
+    en: '{target} spectacularly escapes {player}''s grasp.'
+  hit.you:
+    it: Ottima presa, dai una scossa elettrica a {target}.
+    en: Nice grip, you give {target} an electric shock.
+  hit.victim:
+    it: Ti prendi una scossa notevole quando {player} ti arriva molto vicino.
+    en: You take a hefty shock when {player} gets close.
+  hit.room:
+    it: '{target} sembra elettrificato appena {player} l{target_sexend} acchiappa.'
+    en: '{target} looks electrified as {player} grabs them.'

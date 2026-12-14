@@ -1,0 +1,13 @@
+challenge:
+  help:
+    usage: "challenge <pg> <object> | info | time | stats | ranking"
+    description: "One-on-one challenges: issue, accept and confirm a challenge staking an object; info, time, stats, ranking."
+  usage: "Usage: challenge <pg> <object> | info | time | stats | ranking."
+  nobody: There is no player with that name in the game.
+  none: You have no declared challenge.
+  preparation: "The challenge with {other} starts in {minutes} minutes and {seconds} seconds."
+  running: "The challenge with {other} ends in {minutes} minutes and {seconds} seconds."
+  stats: "Challenges: {wins} wins, {losses} defeats, {points} challenge points."
+  ranking_header: "The challenge ranking:"
+  ranking_line: "{pos}. {name} ({points} points)"
+  ranking_empty: "  nobody is ranked yet."

@@ -1,0 +1,25 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: protection_from_evil_group
+kind: spell
+item_types: [potion, scroll, staff]
+name: protection from evil group
+description: Protection from evil group.
+levels:
+  cleric: 20
+  paladin: 35
+  ranger: 45
+mana: 45
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: protection_from_evil_group
+messages:
+  name:
+    it: Protezione dal male di gruppo
+    en: protection from evil group
+  target:
+    it: Hai una sensazione di rettitudine!
+    en: You have a righteous feeling!

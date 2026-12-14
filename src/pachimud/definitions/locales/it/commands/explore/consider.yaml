@@ -1,0 +1,73 @@
+consider:
+  help:
+    usage: consider <mob>
+    description: Valuta quanto sarebbe difficile combattere un mob.
+  errors:
+    who: "Chi stai considerando di uccidere?"
+    self: "Non dovrebbe essere difficile."
+    player: "Non ci pensare nemmeno!!"
+    immortal: "Che bisogno hai di considerare {target}?"
+  target_player: "{player} sta considerando di ucciderti."
+  target: "{player} ti guarda."
+  room: "{player} guarda {target}."
+  level:
+    trivial: "Troppo facile per crederci."
+    easy5: "Non sarà un problema."
+    easy3: "Più che facile."
+    easy2: "Facile."
+    easy1: "Piuttosto facile."
+    even: "L'incontro perfetto!"
+    luck1: "Avrai bisogno di un po' di fortuna!"
+    luck2: "Avrai bisogno di molta fortuna!"
+    luck3: "Avrai bisogno di molta fortuna ed un buon equipaggiamento!"
+    cocky: "Non ti sarai un po' montato la testa?"
+    fool: "Sei scemo o cosa?"
+    mad: "Tu SEI matto!"
+    suicide: "Perché non ti butti semplicemente a mare e ci risparmi la fatica?"
+  kind:
+    animal: "{target} sembra un animale."
+    veggie: "{target} sembra un vegetale ambulante."
+    demon: "{target} sembra un demone!"
+    reptile: "{target} sembra un rettile."
+    undead: "{target} sembra un non morto."
+    giant: "{target} sembra una creatura gigantesca."
+    people: "{target} sembra umano o mezzo umano."
+    other: "{target} sembra essere un mostro che conosci."
+  hp: "Il numero di 'max hit points' è {ratio}"
+  ac: "La classe di armatura è {ratio}"
+  attacks: "Ha {count} attacchi per turno"
+  damage: "Il danno per attacco è {level}"
+  thac0: "La Thaco è {ratio}"
+  damroll: "Il 'damage bonus' è {ratio}"
+  ratio_m:
+    max: maggiore del tuo
+    one_half: più di una volta e mezzo il tuo
+    third: almeno un terzo più grande del tuo
+    same: più o meno come il tuo
+    bit_lower: un po' più basso del tuo
+    lower: molto più basso del tuo
+    lowest: estremamente più basso del tuo
+  ratio_f:
+    max: maggiore della tua
+    one_half: più di una volta e mezzo la tua
+    third: almeno un terzo più grande della tua
+    same: più o meno come la tua
+    bit_lower: un po' più bassa della tua
+    lower: molto più bassa della tua
+    lowest: estremamente più bassa della tua
+  attack_count:
+    few: pochi
+    two: non più di due
+    some: un po' di
+    quite_a_few: un bel po' di
+    many: molti
+    enormous: un'enormità di
+  damage_level:
+    minimal: minimo
+    low: basso
+    noticeable: avvertibile
+    high: alto
+    very_high: molto alto
+    painful: doloroso
+    extremely_painful: estremamente doloroso
+    deadly: mortale

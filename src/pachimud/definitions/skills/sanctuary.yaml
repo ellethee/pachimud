@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: sanctuary
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: sanctuary
+description: Sanctuary.
+levels:
+  cleric: 26
+mana: 50
+beats: 36
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: SANCTUARY
+  duration: 3 + (level // 51) * (level - 3)
+messages:
+  name:
+    it: Santificazione
+    en: sanctuary
+  look:
+    it: '{target} è circondat{target_sexend} da un''aura bianca'
+    en: '{target} is surrounded by a white aura'
+  target:
+    it: 'Vieni circondat{sexend} da un''aura bianca.'
+    en: You start glowing.
+  room:
+    it: '{target} è circondato da un''aura bianca.'
+    en: '{target} is surrounded by a white aura.'
+  wear_off:
+    it: 'L''aura bianca intorno al tuo corpo si dissolve.'
+    en: The white aura around your body fades.
+  expiring:
+    it: 'L''aura bianca attorno al tuo corpo trema leggermente.'
+    en: 'The white aura around your body flickers slightly.'

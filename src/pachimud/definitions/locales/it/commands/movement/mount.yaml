@@ -1,0 +1,29 @@
+mount:
+  help:
+    usage: mount <bersaglio>
+    description: Sali su una creatura cavalcabile.
+  player:
+    snarl: "{target} ringhia e ti attacca!"
+    dodge: "{target} si sposta e tu cadi sul sedere."
+    start: Salti in groppa a {target}.
+    fail: "Provi a cavalcare {target}, ma cadi sul sedere."
+    fall: "Perdi il controllo e cadi da {target}."
+    learn: "Impari dai tuoi errori."
+  target:
+    start: '{player} ti salta in groppa!'
+    fail: '{player} prova a cavalcarti, ma cade sul sedere.'
+    fall: '{player} perde il controllo e cade da te.'
+  room:
+    snarl: 'Mentre {player} cerca di montare {target}, {target} lo attacca!'
+    dodge: 'Mentre {player} cerca di montare {target}, {target} si sposta.'
+    start: '{player} salta in groppa a {target}.'
+    fail: '{player} prova a cavalcare {target}, ma cade sul sedere.'
+    fall: '{player} perde il controllo e cade da {target}.'
+  errors:
+    cannot_ride: Non puoi cavalcare le cose!
+    not_standing: La tua cavalcatura deve essere in piedi.
+    already_mounted: Non puoi montare {target}. Stai già montando {current_mount}.
+    not_rideable: Non puoi montare {target}.
+    not_yours: '{target} è una cavalcatura personale di qualcun altro.'
+    tied: '{target} è legat{target_sexend} da qualcun altro: non te lo lascia fare.'
+    already_ridden: '{target} è già montat{target_sexend} da {raider}.'

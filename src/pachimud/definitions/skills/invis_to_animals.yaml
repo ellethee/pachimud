@@ -1,0 +1,38 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: invis_to_animals
+kind: spell
+item_types: []
+name: invisible to animals
+description: Invisible to animals.
+levels:
+  ranger: 8
+  druid: 11
+mana: 15
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: ANIMAL_INVIS
+  duration: 24
+  unless_affected:
+  - ANIMAL_INVIS
+messages:
+  name:
+    it: Invisibilità agli animali
+    en: invisible to animals
+  target:
+    it: Scompari... quasi.
+    en: You vanish... almost.
+  room:
+    it: '{target} sembra sbiadire per un momento.'
+    en: '{target} seems to fade for a moment.'
+  already:
+    it: '{target} è già invisibile agli animali.'
+    en: '{target} is already invisible to animals.'
+  wear_off:
+    it: Gli animali tornano a vederti.
+    en: Animals can see you again.

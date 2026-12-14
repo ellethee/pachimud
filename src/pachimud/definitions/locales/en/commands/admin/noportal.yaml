@@ -1,0 +1,7 @@
+noportal:
+  help:
+    usage: noportal
+    description: "Toggles SYS_NOPORTAL: with noportal nobody can open portals (portal spell and the doorway and portal psionic powers)."
+  player:
+    "on": "You scramble the planes to make portaling impossible."
+    "off": "You sort out the planes and allow portaling."

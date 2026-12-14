@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "path": ".",
+    },
+    {
+      "path": "../basedmud/src",
+    },
+  ],
+  "settings": {
+    "yaml.disableSchemaDetection": [],
+    "yaml.schemas": {
+      "./src/pachimud/config/schema/json-schema/character-class.json": [
+        "definitions/classes/*.yaml",
+      ],
+      "./src/pachimud/config/schema/json-schema/race.json": ["definitions/races/*.yaml"],
+      "./src/pachimud/config/schema/json-schema/pachimud.json": ["pachimud.yaml"],
+    },
+    "python.defaultInterpreterPath": "",
+  },
+}

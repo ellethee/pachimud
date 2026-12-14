@@ -1,0 +1,94 @@
+pull:
+  help:
+    usage: pull <what> [direction]
+    description: Pull something to open or close a passage.
+push:
+  help:
+    usage: push <what> [direction]
+    description: Push something to open or close a passage.
+lift:
+  help:
+    usage: lift <what> [direction]
+    description: Lift something to open or close a passage.
+turn:
+  help:
+    usage: turn <what> [direction]
+    description: Turn something to open or close a passage.
+twist:
+  help:
+    usage: twist <what> [direction]
+    description: Twist something to open or close a passage.
+dig:
+  help:
+    usage: dig <what> [direction]
+    description: Dig, with the right tool, to open a passage.
+cut:
+  help:
+    usage: cut <what> [direction]
+    description: Cut, with the right tool, to open a passage.
+climb:
+  help:
+    usage: climb <direction>
+    description: Climb a steep exit.
+common:
+  verbs:
+    pull:
+      third: pulls
+      second: pull
+      infinitive: pull
+    push:
+      third: pushes
+      second: push
+      infinitive: push
+    lift:
+      third: lifts
+      second: lift
+      infinitive: lift
+    turn:
+      third: turns
+      second: turn
+      infinitive: turn
+    twist:
+      third: twists
+      second: twist
+      infinitive: twist
+    dig:
+      third: digs
+      second: dig
+      infinitive: dig
+    cut:
+      third: cuts
+      second: cut
+      infinitive: cut
+  article:
+    male: the
+    female: the
+  indefinite:
+    male: a
+    female: a
+  dirs_to:
+    north: to the north
+    east: to the east
+    south: to the south
+    west: to the west
+    up: upwards
+    down: downwards
+  errors:
+    what: "What do you want to {verb}?"
+    impossible: I'm afraid that's impossible.
+    elsewhere: No-no! Do it somewhere else, please...
+    nothing_more_dig: There is no point in digging any more.
+    nothing_more_cut: There is nothing left to cut.
+    tool: Perhaps with the right tool...
+    locked_male: It seems to be locked!
+    locked_female: It seems to be locked!
+  player:
+    open: "You {you_verb} {art} {door} and open a passage {direction}."
+    close: "You {you_verb} {art} {door} and close the passage {direction}."
+  room:
+    open: "{player} {verb} {art} {door} and opens a passage {direction}."
+    open_secret: "{player} opens a passage {direction}."
+    close: "{player} {verb} {art} {door} and closes the passage {direction}."
+    close_secret: "{player} closes a secret passage {direction}."
+    bare_hands_male: "{player} tries to {verb_inf} {indef} {door} with bare hands."
+    bare_hands_female: "{player} tries to {verb_inf} {indef} {door} with bare hands."

@@ -1,0 +1,12 @@
+unfollow:
+  help:
+    usage: unfollow
+    description: Smette di seguire un altro personaggio.
+  player:
+    stop: Smetti di seguire {current_target}.
+  target:
+    stop: '{player} smette di seguirti.'
+  room:
+    stop: '{player} smette di seguire {current_target}.'
+  errors:
+    not_following: Non stai seguendo nessuno.

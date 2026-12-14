@@ -1,0 +1,34 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: disintegrate
+kind: spell
+item_types: [scroll, wand, staff]
+name: disintegrate
+description: Disintegrate.
+levels:
+  psi: 38
+mana: 50
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- VIOLENT
+- FIGHT_VICT
+violent: true
+fail: 10
+handler: disintegrate
+messages:
+  name:
+    it: Disintegrazione
+    en: disintegrate
+  item.you:
+    it: '{object} di {target} diviene incandescente e sparisce in una nuvola di fumo!'
+    en: '{object} of {target} becomes white-hot and vanishes in a puff of smoke!'
+  item.room:
+    it: '{object} di {target} diviene incandescente e sparisce in una nuvola di fumo!'
+    en: '{object} of {target} becomes white-hot and vanishes in a puff of smoke!'
+  safe.victim:
+    it: Gli atomi di {object} rimangono saldamente uniti.
+    en: The atoms of {object} stay firmly together.
+  safe.room:
+    it: Gli atomi di {object} di {target} rimangono saldamente uniti.
+    en: The atoms of {object} of {target} stay firmly together.

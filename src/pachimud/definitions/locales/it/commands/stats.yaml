@@ -1,0 +1,83 @@
+stats:
+  attribute:
+    help:
+      usage: attribute
+      description: "Mostra il carico trasportato e le tue caratteristiche."
+    player:
+      color: "{m}"
+      body: "Tu hai {C}{age}{!C} anni e {C}{months}{!C} mesi, sei alt{sexend} {C}{height}{!C} centimetri, e pesi {C}{body_weight}{!C} chili."
+      weight: "Stai trasportando {C}{weight}{!C} etti di equipaggiamento su {C}{max_weight}{!C}."
+      number: "Stai trasportando {C}{number}{!C} oggetti su {C}{max_number}{!C}."
+      abilities: "Tu hai {C}{strength}{!C} STR, {C}{intelligence}{!C} INT, {C}{wisdom}{!C} WIS, {C}{dexterity}{!C} DEX, {C}{constitution}{!C} CON, {C}{charisma}{!C} CHR."
+      bonus: "I tuoi hit e damage bonus sono {C}{hit}{!C} e {C}{damage}{!C} rispettivamente."
+      spells: "La tua capacità di lanciare incantesimi è {C}{spell}{!C}."
+      active_spells_header: "Incantesimi attivi:\r\n-------------------"
+      active_spell_line: "Incantesimo: '{C}{spell}{!C}'"
+  score:
+    help:
+      usage: score
+      description: "Mostra la tua scheda: razza, classe, punti, allineamento ed esperienza."
+    player:
+      color: "{m}"
+      age: "Tu hai {W}{age}{!W} anni."
+      race: "Tu appartieni alla razza {W}{race}{!W}."
+      played: "Hai giocato per {W}{days}{!W} giorni e {W}{hours}{!W} ore."
+      levels: "I tuoi livelli: {W}{levels}{!W}"
+      alignment: "Il tuo allineamento è: {W}{alignment}{!W}"
+      next_level: "Exp al prossimo livello: {W}{exp}{!W}"
+  status:
+    help:
+      usage: status
+      description: "Mostra punti ferita, mana, esperienza e monete."
+  stat:
+    help:
+      usage: stat [creatura]
+      description: "Mostra la scheda tecnica di una creatura (o la tua)."
+    color: "{m}"
+    sex:
+      neutral: "NEUTRO"
+      male: "MASCHIO"
+      female: "FEMMINA"
+      both: "ENTRAMBI"
+    pc: "PC - Nome: {name}, nella stanza [{room}]"
+    mob: "MOB - Nome: {name}, nella stanza [{room}]"
+    vnum: "V-Number: [{vnum}]"
+    short: "Descrizione breve: {text}"
+    long: "Descrizione lunga: {text}"
+    title: "Titolo: {text}"
+    class: "Classi: {classes}, livelli: {levels}, allineamento: [{alignment}]"
+    played: "Giocato: [{secs}] secondi, età: [{age}] anni"
+    body: "Altezza: [{height}] cm, peso: [{body_weight}] chili"
+    abilities: "Caratteristiche: Str:[{strength}] Int:[{intelligence}] Ws:[{wisdom}] Dex:[{dexterity}] Con:[{constitution}] Ch:[{charisma}]"
+    points: "Mana:[{mana}/{max_mana}] Hit:[{hp}/{max_hp}] Move:[{move}/{max_move}]"
+    money: "Monete: [{gold}], Exp: [{exp}], bonus hit: [{hit}], bonus damage: [{damage}]"
+    mob_combat: "AC:[{ac}], THAC0:[{thac0}], danno a mani nude: {dice}"
+    position: "Posizione: {position}, razza: {race}"
+    conditions: "Sete: {thirst}, Fame: {hunger}, Sbronza: {drunk}"
+    carry: "Peso trasportato: {weight} su {max_weight}, oggetti: {number} su {max_number}, indossati: {worn}"
+    master: "Segue: '{master}'"
+    followers: "Seguaci: {followers}"
+    flags: "Flag: {flags}"
+  vitals: "Tu hai {W}{hp}{!W}({Y}{max_hp}{!Y}) hit, {W}{mana}{!W}({Y}{max_mana}{!Y}) mana e {W}{move}{!W}({Y}{max_move}{!Y}) punti di movimento."
+  wealth: "Hai effettuato {W}{exp}{!W} exp, ed hai {W}{gold}{!W} monete d'oro."
+  alignment:
+    evil: "Ti senti malvagi{sexend}"
+    neutral: "Ti senti bilanciat{sexend}"
+    good: "Ti senti buon{sexend}"
+  position:
+    dead: "Sei mort{sexend}."
+    mortally_wounded: "Sei gravemente ferit{sexend}."
+    incapacitated: "Sei incapacitat{sexend}."
+    stunned: "Sei stordit{sexend}."
+    sleeping: "Stai dormendo."
+    resting: "Stai riposando."
+    sitting: "Sei sedut{sexend}."
+    fighting: "Stai combattendo."
+    standing: "Sei in piedi."
+    mounted: "Sei in sella."
+  tier:
+    awful: "pessimo"
+    poor: "scarso"
+    average: "nella media"
+    good: "buono"
+    great: "eccellente"

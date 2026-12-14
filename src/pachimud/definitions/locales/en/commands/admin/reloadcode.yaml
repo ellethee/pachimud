@@ -1,0 +1,8 @@
+reloadcode:
+  help:
+    usage: reloadcode
+    description: "Reloads the command code without restarting the server."
+  player:
+    done: "Commands reloaded ({count})."
+  errors:
+    failed: "Reload failed, the previous commands stay active: {error}"

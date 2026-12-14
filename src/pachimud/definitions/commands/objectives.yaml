@@ -1,0 +1,3 @@
+# Alias e metadati dei comandi del gruppo 'objectives' (Obiettivi di profilo). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  objectives: {min_position: DEAD}

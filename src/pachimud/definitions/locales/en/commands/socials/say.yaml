@@ -1,0 +1,9 @@
+say:
+  help:
+    usage: say <message>
+    description: Sends a message to everyone in the room.
+  player:
+    message: 'You say: {message}'
+  room:
+    message: '{sender} says: {message}'
+    unknown: "{sender} speaks a language you can't understand."

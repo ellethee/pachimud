@@ -1,0 +1,15 @@
+follow:
+  help:
+    usage: follow <target>
+    description: Follows another character.
+  player:
+    start: You start following {target}.
+  target:
+    start: '{player} starts following you.'
+  room:
+    start: '{player} starts following {target}.'
+  errors:
+    no_target: There is no one to follow.
+    charmed: "Your only wish is to follow {target}!"
+    already_following_target: You are already following {target}.
+    already_following_another: You can't follow {target}. You are already following {current_target}.

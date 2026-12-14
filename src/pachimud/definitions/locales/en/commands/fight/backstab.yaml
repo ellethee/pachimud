@@ -1,0 +1,4 @@
+backstab:
+  help:
+    usage: backstab <target>
+    description: Stabs a target in the back with a slashing or piercing weapon (thieves only, not while fighting).

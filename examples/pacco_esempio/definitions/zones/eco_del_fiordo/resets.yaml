@@ -1,0 +1,7 @@
+resets:
+  mobs:
+    - {mob_vnum: 77701, max_existing: 1, room_vnum: 77700, room_limit: 1}
+    - {mob_vnum: 77700, max_existing: 1, room_vnum: 77701, room_limit: 1}
+    - {mob_vnum: 77702, max_existing: 1, room_vnum: 77703, room_limit: 1}
+  objects: []
+  doors: []

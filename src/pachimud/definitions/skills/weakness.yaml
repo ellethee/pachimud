@@ -1,0 +1,42 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: weakness
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: weakness
+description: Weakness.
+levels:
+  mage: 6
+  sorcerer: 6
+mana: 10
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 30
+effects:
+- type: affect
+  name: WEAKNESS
+  duration: level // 2
+  apply:
+    strength: '-(strength * level // 200)'
+  save: spell
+  unless_affected:
+  - WEAKNESS
+messages:
+  name:
+    it: Debolezza
+    en: weakness
+  look:
+    it: '{target} ha un aspetto debole e pietoso'
+    en: '{target} looks weak and pitiful'
+  target:
+    it: Ti senti più debole.
+    en: You feel weaker.
+  room:
+    it: '{target} sembra più debole.'
+    en: '{target} seems weaker.'
+  wear_off:
+    it: 'La debolezza scompare...'
+    en: You feel somewhat stronger now...

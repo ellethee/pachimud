@@ -1,0 +1,43 @@
+# Magia: CA -20 per 24 tick. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: bone_shield
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- staff
+name: bone shield
+description: Bone shield.
+levels:
+  necromancer: 4
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: BONE_SHIELD
+  duration: 24
+  apply:
+    ac: -20
+  annul: false
+messages:
+  name:
+    it: Scudo di ossa
+    en: bone shield
+  look:
+    it: '{target} è circondat{target_sexend} da uno scudo di ossa'
+    en: '{target} is surrounded by a shield of bones'
+  caster:
+    it: '{target} è protetto.'
+    en: '{target} is protected.'
+  target:
+    it: 'Vieni circondat{sexend} da uno scudo di ossa.'
+    en: A shield of bones surrounds you.
+  wear_off:
+    it: 'Lo scudo di ossa che circondava il tuo corpo svanisce.'
+    en: Your shield of bones crumbles.

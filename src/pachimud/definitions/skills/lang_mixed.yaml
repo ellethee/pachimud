@@ -1,0 +1,7 @@
+# Lingua (Mista): si impara dal maestro di lingue, la propria di razza si sa dall inizio.
+skill_id: lang_mixed
+kind: skill
+name: mixed
+description: The mixed language.
+levels: {}
+messages: {}

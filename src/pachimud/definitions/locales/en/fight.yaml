@@ -1,0 +1,215 @@
+fight:
+  dam:
+    0: {you: "You miss {target}.", victim: "{player} misses you.", room: "{player} misses {target}."}
+    1: {you: "You bruise {target} {loc}.", victim: "{player} bruises you {loc}.", room: "{player} bruises {target} {loc}."}
+    2: {you: "You barely {verb2} {target} {loc}.", victim: "{player} barely {verb3} you {loc}.", room: "{player} barely {verb3} {target} {loc}."}
+    3: {you: "You {verb2} {target} {loc}.", victim: "{player} {verb3} you {loc}.", room: "{player} {verb3} {target} {loc}."}
+    4: {you: "You {verb2} {target} hard {loc}.", victim: "{player} {verb3} you hard {loc}.", room: "{player} {verb3} {target} hard {loc}."}
+    5: {you: "You {verb2} {target} very hard {loc}.", victim: "{player} {verb3} you very hard {loc}.", room: "{player} {verb3} {target} very hard {loc}."}
+    6: {you: "You {verb2} {target} extremely well {loc}.", victim: "{player} {verb3} you extremely well {loc}.", room: "{player} {verb3} {target} extremely well {loc}."}
+    7: {you: "You massacre {target} with your {noun} {loc}.", victim: "{player} massacres you with a {noun} {loc}.", room: "{player} massacres {target} with a {noun} {loc}."}
+    8: {you: "You devastate {target} with your {noun} {loc}.", victim: "{player} devastates you with a {noun} {loc}.", room: "{player} devastates {target} with a {noun} {loc}."}
+  attack:
+    hit: {verb3: "hits", verb2: "hit", noun: "hit"}
+    pound: {verb3: "pounds", verb2: "pound", noun: "pound"}
+    pierce: {verb3: "pierces", verb2: "pierce", noun: "pierce"}
+    slash: {verb3: "slashes", verb2: "slash", noun: "slash"}
+    whip: {verb3: "whips", verb2: "whip", noun: "whip"}
+    claw: {verb3: "claws", verb2: "claw", noun: "claw"}
+    bite: {verb3: "bites", verb2: "bite", noun: "bite"}
+    sting: {verb3: "stings", verb2: "sting", noun: "sting"}
+    crush: {verb3: "crushes", verb2: "crush", noun: "crush"}
+    cleave: {verb3: "cleaves", verb2: "cleave", noun: "cleave"}
+    stab: {verb3: "stabs", verb2: "stab", noun: "stab"}
+    smash: {verb3: "smashes", verb2: "smash", noun: "smash"}
+    smite: {verb3: "smites", verb2: "smite", noun: "smite"}
+    blast: {verb3: "blasts", verb2: "blast", noun: "blast"}
+    strike: {verb3: "strikes", verb2: "strike", noun: "strike"}
+  hitloc:
+    body: "in the body"
+    left_leg: "in the left leg"
+    right_leg: "in the right leg"
+    left_arm: "in the left arm"
+    right_arm: "in the right arm"
+    shoulder: "in the shoulder"
+    neck: "in the neck"
+    left_foot: "in the left foot"
+    right_foot: "in the right foot"
+    left_hand: "in the left hand"
+    right_hand: "in the right hand"
+    chest: "in the chest"
+    back: "in the back"
+    stomach: "in the stomach"
+    head: "in the head"
+  position:
+    mortal: {you: "You are mortally wounded, and will die soon, if not aided.", room: "{player} is mortally wounded, and will die soon, if not aided."}
+    incap: {you: "You are incapacitated and will slowly die, if not aided.", room: "{player} is incapacitated and will slowly die, if not aided."}
+    stunned: {you: "You are stunned, but will probably recover.", room: "{player} is stunned, but will probably recover."}
+  protect:
+    shield:
+      you: "{target}'s shield deflects your magic missile!"
+      victim: "Your shield deflects {player}'s magic missile!"
+      room: "{player}'s magic missile is deflected by {target}'s shield!"
+    anti_magic:
+      you: "{target}'s anti-magic globe stops your {spell}!"
+      victim: "Your anti-magic globe stops {player}'s {spell}!"
+      room: "{target} snickers as the {spell} from {player} dies on the anti-magic globe!"
+    minor:
+      you: "{target}'s globe deflects your {spell}!"
+      victim: "Your globe deflects the {spell} from {player}!"
+      room: "{target} snickers as the {spell} from {player} fizzles on the globe!"
+    major:
+      you: "{target}'s globe completely deflects your {spell}!"
+      victim: "Your globe completely deflects the {spell} from {player}!"
+      room: "{target} laughs as the {spell} from {player} bounces off the globe!"
+  no_death:
+    you: "The magic of this room keeps you from dying and fills you with new energy."
+    room: "The magic of this room keeps {player} from dying and fills them with new energy."
+  really_hurt: "That really did HURT!"
+  exp_pet: "You receive {exp} experience points from {pet}'s share."
+  exp: "You receive {exp} experience points."
+  flee:
+    player: "You flee in panic!"
+    room: "{player} panics, and flees."
+    failed: "PANIC! You couldn't escape!"
+    cannot: "You can't flee in this state!"
+  align:
+    stray: "Beware, you are straying from the path."
+    step1: "Your lack of faith is disturbing."
+    step2: "If you do not mend your ways soon, you will be punished."
+    step3: "Your unfaithfulness demands punishment!"
+    excommunicated:
+      druid: "Benem, patron of the druids, has excommunicated you for your heresies. From now on you are a mere cleric."
+      paladin: "Your unfaithfulness has cost you your holy calling. From now on you are a mere warrior."
+      ranger: "You have betrayed the way of the wild. From now on you are a mere warrior."
+  weapon_immune:
+    level: "Your blow is ineffective against {target}."
+    ignored: "{target} ignores your foolish attack."
+  no_pk: "You cannot attack another player here."
+  wait: "You are still recovering."
+  denied:
+    paralyzed: "You are paralyzed, there is little you can do!"
+    dead: "You can't be here, you are DEAD!"
+    wounded: "You are in a bad position to do anything!"
+    stunned: "All you can do right now is watch the stars!"
+    sleeping: "In your dreams, or what?"
+    resting: "Nah... You feel too relaxed to do that..."
+    sitting: "Maybe you should get on your feet first?"
+    fighting: "No way! You are fighting for your life!"
+    standing: "I'm afraid you can't do that."
+  learned_from_mistake: "You learn from your mistakes."
+  skill:
+    wrong_class: "You don't know how to do that."
+    no_target: "Who do you mean?"
+    self: "Aren't we funny today..."
+    no_space: "You can't, there is no room for it."
+    peaceful: "You feel too peaceful to contemplate violence."
+    lore_bonus: "Your knowledge improves your attack!"
+  dual:
+    dropped: "{item} falls from your hands!"
+    dropped_room: "{item} falls from {player}'s hands."
+    dropped_too: "...and {item} slips away too!"
+    dropped_too_room: "...and {item} slips away from {player} too."
+  breath:
+    inhale: "{player} rears back and inhales"
+    breathe: "{player} breathes..."
+    sputter: "{player} breathes... coughs and sputters..."
+    deflect:
+      you: "{target}'s protective globe deflects part of your breath!"
+      victim: "Your protective globe deflects part of {player}'s breath!"
+      room: "{target} smiles as part of the breath is deflected by the protective globe!"
+    burns: "{object} burns."
+    shatters: "{object} shatters."
+    none: "You don't have a breath weapon, potatohead."
+    who: "Breathe on who?"
+    peaceful: "That wouldn't be nice at all."
+  shape:
+    not_changed: "Arglebargle, glop-glyf!?!"
+    fighting: "Not while fighting!"
+    back: "You return to your original form."
+    back_room: "{player} returns to its original form."
+  ranged:
+    peaceful: "Sorry, but it is too peaceful there to throw anything at it."
+    peaceful_target: "Someone tried to disturb your peace."
+    load:
+      no_weapon: "You must wield a missile weapon."
+      too_weak: "You are not strong enough to use such a powerful weapon."
+      hands_full: "Your hands are too full to unload the weapon."
+      unload: "First you take off {obj}."
+      unload_room: "{player} unloads {obj}."
+      which: "What missile do you want to load?"
+      none: "You have nothing like that."
+      not_missile: "You can't fire {obj}."
+      mismatch: "You can't use {obj} with the weapon you are wielding."
+      loaded: "You load {obj}."
+      loaded_room: "{player} loads {obj}."
+    fire:
+      no_weapon: "You must wield a missile weapon!"
+      usage: "The right format for fire (or shoot) is: fire [<direction> at] <target>"
+      neither: "That is neither a direction nor the description of a creature."
+      self: "You can't hit yourself!"
+      nobody: "You don't see anyone like that."
+      not_loaded: "{weapon} is not loaded!"
+      launch_you: "You fire {obj} at {target}."
+      launch_room: "{player} fires {obj}!"
+    throw:
+      usage: "The right format for throw is: throw <object> [<direction> at] <target>."
+      two_handed: "You can't wield a two-handed weapon and throw something."
+      two_hands: "You only have two hands."
+      underwater: "You can't throw anything underwater."
+      no_throw: "Nothing can be thrown here."
+      nothing: "You have nothing like that!"
+      self: "You can't throw {obj} at yourself!"
+      nobody: "There is nobody around with that description."
+      cannot: "You can't throw {obj}."
+      launch_you: "You throw {obj} at {target}."
+      launch_room: "{player} throws {obj}!"
+      friendly_you: "You throw {obj}."
+      friendly_room: "{player} throws {obj}!"
+    lands_short:
+      you: "{obj} falls limply to the ground in front of you."
+      room: "{obj} hits the ground in front of {player}."
+    breaks: "{obj} shatters."
+    falls: "{obj} falls to the ground."
+    flies_by: "{obj} whizzes by from the {direction}!"
+    wall_far:
+      break: "{obj} flies in from the {direction}, hits a wall and shatters."
+      drop: "{obj} flies in from the {direction}, hits a wall and falls to the ground."
+    wall_near:
+      break: "{obj} hits a wall and shatters."
+      drop: "{obj} hits a wall and falls to the ground."
+    object_flies_from: "{obj} flies in from the {direction}."
+    object_flies_to: "{obj} flies off to the {direction}."
+    object_lands: "{obj} flies in from the {direction} and lands here."
+    object_wall: "{obj} flies in from the {direction} and hits a wall."
+    miss_far: "{obj} from the {direction} grazes {target}!"
+    miss_near: "{obj} grazes {target}!"
+    miss_you: "{obj} grazes {target}."
+    dodge_far: "{obj} from the {direction} misses you by inches!"
+    dodge_near: "{player} throws {obj}, narrowly missing you!"
+    hit_far: "{obj} from the {direction} hits {target}!"
+    hit_near: "{obj} hits {target}!"
+    hit_victim_far: "{obj} from the {direction} has hit you!"
+    hit_victim_near: "{obj} has hit you!"
+    hit_you: "{obj} hits {target}!"
+    annoyed: "{player} looks rather annoyed!"
+    charge_sees: "{player} sees {target} and attacks!"
+    charge_sees_you: "{player} sees you and attacks!"
+    charge_gives_up: "{player} looks around, discouraged."
+  alive:
+    vanish: "{player} vanishes in a cloud of smoke."
+    appear: "You hear a loud bang and {player} appears in a cloud of smoke."
+    guardian_shout: "[{player}] shouts 'Do not touch my master!'"
+    guardian_roar: "{player} roars angrily!"
+  appear: "{player} suddenly appears!"
+  aggressive:
+    peaceful: "You can't seem to exercise your violent tendencies."
+    roar: "{player} roars impotently."
+  hatred:
+    immortal_hated: "Someone is hating you."
+    immortal_forgiven: "Someone stops hating you."
+    challenge: "[{player}] roars '{target}, how about we step outside to settle our score?'"
+    shout: "[{player}] shouts 'I will kill you!'"
+    roar: "{player} roars."
+  pvp:
+    no_pkill: "PKILL is forbidden here: you can fight another player only in the arena."

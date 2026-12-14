@@ -1,0 +1,472 @@
+{
+  "$defs": {
+    "ActionCheck": {
+      "description": "Un controllo prima del tiro: se la formula `if` vale vero chi agisce riceve `say` e l'azione si ferma.",
+      "properties": {
+        "if": {
+          "title": "If",
+          "type": "string"
+        },
+        "say": {
+          "title": "Say",
+          "type": "string"
+        }
+      },
+      "required": [
+        "if",
+        "say"
+      ],
+      "title": "ActionCheck",
+      "type": "object"
+    },
+    "ActionStep": {
+      "description": "Un passo dell'esito, nella forma degli `effects` (`{type: ..., ...}`), eseguito se `if` manca o vale vero.",
+      "properties": {
+        "type": {
+          "enum": [
+            "damage",
+            "message",
+            "position",
+            "wait",
+            "learn",
+            "mana",
+            "affect",
+            "update_pos"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "If"
+        },
+        "who": {
+          "default": "actor",
+          "enum": [
+            "actor",
+            "victim"
+          ],
+          "title": "Who",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "to_hit": {
+          "default": false,
+          "title": "To Hit",
+          "type": "boolean"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "enum": [
+                "DEAD",
+                "MORTALLY_WOUNDED",
+                "INCAPACITATED",
+                "STUNNED",
+                "SLEEPING",
+                "RESTING",
+                "SITTING",
+                "FIGHTING",
+                "STANDING",
+                "MOUNTED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "pulses": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pulses"
+        },
+        "cap": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cap"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ActionStep",
+      "type": "object"
+    },
+    "SkillAction": {
+      "description": "L'abilita' come comando d'azione: la esegue un comando `type: skill` di `commands/*.yaml`. Il\nbersaglio e' la creatura nominata o, senza parola, chi combatte con chi agisce.",
+      "properties": {
+        "peaceful": {
+          "default": false,
+          "title": "Peaceful",
+          "type": "boolean"
+        },
+        "ability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ability"
+        },
+        "no_target": {
+          "default": "fight.skill.no_target",
+          "title": "No Target",
+          "type": "string"
+        },
+        "self_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "fight.skill.self",
+          "title": "Self Target"
+        },
+        "checks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ActionCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "before": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ActionStep"
+          },
+          "title": "Before",
+          "type": "array"
+        },
+        "roll": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Roll"
+        },
+        "success": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ActionStep"
+          },
+          "title": "Success",
+          "type": "array"
+        },
+        "failure": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ActionStep"
+          },
+          "title": "Failure",
+          "type": "array"
+        }
+      },
+      "required": [
+        "roll"
+      ],
+      "title": "SkillAction",
+      "type": "object"
+    }
+  },
+  "description": "Un incantesimo o un'abilita', in `skills/*.yaml`: i dati.",
+  "properties": {
+    "skill_id": {
+      "title": "Skill Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "spell",
+      "enum": [
+        "spell",
+        "skill"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "disabled": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": false,
+      "title": "Disabled"
+    },
+    "item_types": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "potion",
+              "scroll",
+              "wand",
+              "staff",
+              "ointment"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Item Types"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "levels": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "title": "Levels",
+      "type": "object"
+    },
+    "mana": {
+      "default": 0,
+      "title": "Mana",
+      "type": "integer"
+    },
+    "beats": {
+      "default": 0,
+      "title": "Beats",
+      "type": "integer"
+    },
+    "fail": {
+      "default": 0,
+      "title": "Fail",
+      "type": "integer"
+    },
+    "min_position": {
+      "default": "STANDING",
+      "title": "Min Position",
+      "type": "string"
+    },
+    "targets": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "violent": {
+      "default": false,
+      "title": "Violent",
+      "type": "boolean"
+    },
+    "max_learn": {
+      "default": 95,
+      "title": "Max Learn",
+      "type": "integer"
+    },
+    "saving": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Saving"
+    },
+    "element": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Element"
+    },
+    "effects": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Effects",
+      "type": "array"
+    },
+    "messages": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "default": {},
+      "title": "Messages",
+      "type": "object"
+    },
+    "handler": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Handler"
+    },
+    "affects": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Affects",
+      "type": "array"
+    },
+    "object_handler": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Object Handler"
+    },
+    "action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SkillAction"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "skill_id",
+    "name"
+  ],
+  "title": "LoaderSkill",
+  "type": "object"
+}

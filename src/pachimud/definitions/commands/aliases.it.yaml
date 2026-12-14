@@ -1,0 +1,256 @@
+# Verbi italiani come alias dei comandi: valgono in qualunque lingua del giocatore.
+# Un nome gia' preso da un altro comando, o che sarebbe l'abbreviazione di un comando esistente (`do` per `down`), non si registra:
+# l'inglese ha la precedenza. L'ordine delle voci e' quello in cui si applicano (conta per le abbreviazioni fra gli alias).
+commands:
+  # Movimento ed esplorazione
+  up: {lang_aliases: {it: [alto]}}
+  down: {lang_aliases: {it: [basso]}}
+  enter: {lang_aliases: {it: [entro]}}
+  exits: {lang_aliases: {it: [uscite]}}
+  follow: {lang_aliases: {it: [seguo]}}
+  mount: {lang_aliases: {it: [monto, cavalco]}}
+  unmount: {lang_aliases: {it: [smonto]}}
+  leave: {lang_aliases: {it: [esco]}}
+  run: {lang_aliases: {it: [corro]}}
+  sit: {lang_aliases: {it: [siedo]}}
+  stand: {lang_aliases: {it: [alzo]}}
+  rest: {lang_aliases: {it: [riposo]}}
+  sleep: {lang_aliases: {it: [dormo]}}
+  wake: {lang_aliases: {it: [sveglio]}}
+  look: {lang_aliases: {it: [guardo]}}
+  examine: {lang_aliases: {it: [esamino]}}
+  read: {lang_aliases: {it: [leggo]}}
+  consider: {lang_aliases: {it: [valuto]}}
+  scan: {lang_aliases: {it: [scorgo, osservo]}}
+  spy: {lang_aliases: {it: [spio]}}
+  sneak: {lang_aliases: {it: [muovo]}}
+  hide: {lang_aliases: {it: [nascondo, nascondersi]}}
+  find: {lang_aliases: {it: [cerco]}}
+  track: {lang_aliases: {it: [caccia]}}
+  dig: {lang_aliases: {it: [scavo]}}
+  climb: {lang_aliases: {it: [scalo]}}
+  swim: {lang_aliases: {it: [nuoto]}}
+  time: {lang_aliases: {it: [ora, data]}}
+  weather: {lang_aliases: {it: [tempo]}}
+  return: {lang_aliases: {it: [ritorno]}}
+  route: {lang_aliases: {it: [percorso]}}
+  tie: {lang_aliases: {it: [lego]}}
+  # Combattimento e gruppo
+  attack: {lang_aliases: {it: [attacco, uccido, colpisco]}}
+  bash: {lang_aliases: {it: [carico]}}
+  backstab: {lang_aliases: {it: [pugnalo]}}
+  kick: {lang_aliases: {it: [calcio]}}
+  rescue: {lang_aliases: {it: [soccorro]}}
+  assist: {lang_aliases: {it: [assisto]}}
+  disarm: {lang_aliases: {it: [disarmo]}}
+  doorbash: {lang_aliases: {it: [sfondo]}}
+  bellow: {lang_aliases: {it: [peana]}}
+  heroic: {lang_aliases: {it: [soccorso]}}
+  layhands: {lang_aliases: {it: [imposizione]}}
+  warcry: {lang_aliases: {it: [grido]}}
+  flee: {lang_aliases: {it: [fuggo, scappo]}}
+  breath: {lang_aliases: {it: [soffio]}}
+  throw: {lang_aliases: {it: [lancio]}}
+  fire: {lang_aliases: {it: [scocco]}}
+  load: {lang_aliases: {it: [incocco]}}
+  group: {lang_aliases: {it: [gruppo]}}
+  gtell: {lang_aliases: {it: [gdico]}}
+  gwho: {lang_aliases: {it: [gchi]}}
+  order: {lang_aliases: {it: [ordino]}}
+  guard: {lang_aliases: {it: [guardia]}}
+  # Oggetti, equipaggiamento, contenitori, negozi, banca e posta
+  take: {lang_aliases: {it: [prendo]}}
+  put: {lang_aliases: {it: [metto]}}
+  drop: {lang_aliases: {it: [lascio, poso]}}
+  give: {lang_aliases: {it: [dai]}}
+  inventory: {lang_aliases: {it: [inventario]}}
+  wear: {lang_aliases: {it: [indosso]}}
+  wield: {lang_aliases: {it: [impugno]}}
+  hold: {lang_aliases: {it: [tengo, tieni, afferro]}}
+  remove: {lang_aliases: {it: [rimuovo]}}
+  equipment: {lang_aliases: {it: [equipaggiamento]}}
+  eat: {lang_aliases: {it: [mangio]}}
+  drink: {lang_aliases: {it: [bevo]}}
+  sip: {lang_aliases: {it: [sorseggio]}}
+  taste: {lang_aliases: {it: [assaggio]}}
+  pour: {lang_aliases: {it: [svuoto]}}
+  fill: {lang_aliases: {it: [riempio]}}
+  recite: {lang_aliases: {it: [recito]}}
+  use: {lang_aliases: {it: [usa, uso]}}
+  open: {lang_aliases: {it: [apro]}}
+  close: {lang_aliases: {it: [chiudo]}}
+  lock: {lang_aliases: {it: [blocco]}}
+  unlock: {lang_aliases: {it: [sblocco]}}
+  pick: {lang_aliases: {it: [scassino]}}
+  pull: {lang_aliases: {it: [tiro]}}
+  push: {lang_aliases: {it: [spingo]}}
+  lift: {lang_aliases: {it: [sollevo]}}
+  turn: {lang_aliases: {it: [giro]}}
+  twist: {lang_aliases: {it: [torco]}}
+  cut: {lang_aliases: {it: [taglio]}}
+  carve: {lang_aliases: {it: [macello]}}
+  tan: {lang_aliases: {it: [scuoio]}}
+  buy: {lang_aliases: {it: [compro]}}
+  sell: {lang_aliases: {it: [vendo]}}
+  list: {lang_aliases: {it: [lista]}}
+  value: {lang_aliases: {it: [stima]}}
+  deposit: {lang_aliases: {it: [deposito]}}
+  withdraw: {lang_aliases: {it: [prelevo]}}
+  balance: {lang_aliases: {it: [bilancio, conto]}}
+  credit: {lang_aliases: {it: [accredito]}}
+  safebox: {lang_aliases: {it: [cassetta]}}
+  statement: {lang_aliases: {it: [rendiconto]}}
+  pay: {lang_aliases: {it: [pago]}}
+  offer: {lang_aliases: {it: [offerta]}}
+  rent: {lang_aliases: {it: [affitto]}}
+  mail: {lang_aliases: {it: [spedisco]}}
+  receive: {lang_aliases: {it: [ricevo]}}
+  check: {lang_aliases: {it: [controllo]}}
+  write: {lang_aliases: {it: [scrivo]}}
+  split: {lang_aliases: {it: [divido]}}
+  steal: {lang_aliases: {it: [rubo]}}
+  # Comunicazione e informazioni sui giocatori
+  say: {lang_aliases: {it: [dico]}}
+  ask: {lang_aliases: {it: [chiedo]}}
+  whisper: {lang_aliases: {it: [sussurro]}}
+  shout: {lang_aliases: {it: [urlo]}}
+  emote: {lang_aliases: {it: [faccio, fai]}}
+  noshout: {lang_aliases: {it: [nourla]}}
+  sending: {lang_aliases: {it: [invio]}}
+  telepathy: {lang_aliases: {it: [trasmetto]}}
+  who: {lang_aliases: {it: [chi]}}
+  whozone: {lang_aliases: {it: [chizona]}}
+  where: {lang_aliases: {it: [dove]}}
+  report: {lang_aliases: {it: [rapporto]}}
+  title: {lang_aliases: {it: [titolo]}}
+  pray: {lang_aliases: {it: [prego]}}
+  insult: {lang_aliases: {it: [insulto]}}
+  highfive: {lang_aliases: {it: [cinque]}}
+  afk: {lang_aliases: {it: [ldt]}}
+  # Abilita', incantesimi e poteri
+  cast: {lang_aliases: {it: [formulo]}}
+  memorize: {lang_aliases: {it: [memorizzo]}}
+  recall: {lang_aliases: {it: [richiamo]}}
+  practice: {lang_aliases: {it: [pratico]}}
+  skills: {lang_aliases: {it: [conoscenze]}}
+  sign: {lang_aliases: {it: [gesticolo]}}
+  disguise: {lang_aliases: {it: [camuffo]}}
+  canibalize: {lang_aliases: {it: [cannibalizzo]}}
+  adrenalize: {lang_aliases: {it: [adrenalizza]}}
+  shield: {lang_aliases: {it: [scudo]}}
+  flame: {lang_aliases: {it: [fiamme]}}
+  hypnotize: {lang_aliases: {it: [ipnotizzo]}}
+  scry: {lang_aliases: {it: [scruto]}}
+  meditate: {lang_aliases: {it: [medito]}}
+  mind: {lang_aliases: {it: [penso]}}
+  vis: {lang_aliases: {it: [visibile]}}
+  gain: {lang_aliases: {it: [livello]}}
+  levels: {lang_aliases: {it: [livelli]}}
+  # Social
+  kiss: {lang_aliases: {it: [bacio]}}
+  hkiss: {lang_aliases: {it: [baciamano]}}
+  smile: {lang_aliases: {it: [sorrido]}}
+  dance: {lang_aliases: {it: [danzo, ballo]}}
+  giggle: {lang_aliases: {it: [ridacchio]}}
+  shake: {lang_aliases: {it: [scuoto]}}
+  puke: {lang_aliases: {it: [vomito]}}
+  growl: {lang_aliases: {it: [ringhio]}}
+  scream: {lang_aliases: {it: [strillo]}}
+  comfort: {lang_aliases: {it: [conforto, consolo]}}
+  nod: {lang_aliases: {it: [annuisco]}}
+  sigh: {lang_aliases: {it: [sospiro]}}
+  sulk: {lang_aliases: {it: [broncio]}}
+  hug: {lang_aliases: {it: [abbraccio]}}
+  cuddle: {lang_aliases: {it: [coccolo]}}
+  cry: {lang_aliases: {it: [piango]}}
+  accuse: {lang_aliases: {it: [accuso]}}
+  grin: {lang_aliases: {it: [ghigno]}}
+  smirk: {lang_aliases: {it: [sogghigno]}}
+  bow: {lang_aliases: {it: [inchino]}}
+  applaud: {lang_aliases: {it: [applaudo]}}
+  blush: {lang_aliases: {it: [arrossisco]}}
+  burp: {lang_aliases: {it: [rutto]}}
+  cough: {lang_aliases: {it: [tossisco]}}
+  curtsey: {lang_aliases: {it: [riverisco]}}
+  frown: {lang_aliases: {it: [aggrotto]}}
+  stare: {lang_aliases: {it: [fisso]}}
+  groan: {lang_aliases: {it: [lamento]}}
+  lick: {lang_aliases: {it: [lecco]}}
+  love: {lang_aliases: {it: [amo]}}
+  nibble: {lang_aliases: {it: [mordicchio]}}
+  purr: {lang_aliases: {it: [fusa]}}
+  ruffle: {lang_aliases: {it: [arruffo]}}
+  shiver: {lang_aliases: {it: [brivido, rabbrividisco]}}
+  shrug: {lang_aliases: {it: [spallucce]}}
+  sing: {lang_aliases: {it: [canto]}}
+  slap: {lang_aliases: {it: [schiaffeggio]}}
+  sneeze: {lang_aliases: {it: [starnuto]}}
+  snore: {lang_aliases: {it: [russo]}}
+  spit: {lang_aliases: {it: [sputo]}}
+  squeeze: {lang_aliases: {it: [stringo]}}
+  strut: {lang_aliases: {it: [incedo]}}
+  thank: {lang_aliases: {it: [ringrazio]}}
+  wave: {lang_aliases: {it: [saluto]}}
+  whistle: {lang_aliases: {it: [fischio]}}
+  wiggle: {lang_aliases: {it: [sculetto]}}
+  wink: {lang_aliases: {it: [occhiolino, ammicco]}}
+  yawn: {lang_aliases: {it: [sbadiglio]}}
+  french: {lang_aliases: {it: [francese]}}
+  comb: {lang_aliases: {it: [pettino]}}
+  massage: {lang_aliases: {it: [massaggio]}}
+  tickle: {lang_aliases: {it: [solletico]}}
+  pat: {lang_aliases: {it: [pacca]}}
+  curse: {lang_aliases: {it: [impreco]}}
+  beg: {lang_aliases: {it: [mendico]}}
+  fume: {lang_aliases: {it: [ribollisco]}}
+  hop: {lang_aliases: {it: [zompo]}}
+  nudge: {lang_aliases: {it: [gomito]}}
+  ponder: {lang_aliases: {it: [pondero]}}
+  punch: {lang_aliases: {it: [pugno]}}
+  spank: {lang_aliases: {it: [sculaccio]}}
+  tackle: {lang_aliases: {it: [placca]}}
+  whine: {lang_aliases: {it: [piagnucolo]}}
+  worship: {lang_aliases: {it: [adoro, venero]}}
+  bonk: {lang_aliases: {it: [botta]}}
+  bite: {lang_aliases: {it: [mordo]}}
+  howl: {lang_aliases: {it: [ululo]}}
+  kneel: {lang_aliases: {it: [inginocchio]}}
+  flex: {lang_aliases: {it: [muscoli]}}
+  caress: {lang_aliases: {it: [accarezzo]}}
+  cheer: {lang_aliases: {it: [tifo]}}
+  jump: {lang_aliases: {it: [salto]}}
+  gasp: {lang_aliases: {it: [stupisco]}}
+  # Informazioni sul personaggio, configurazione e varie
+  score: {lang_aliases: {it: [condizione]}}
+  attribute: {lang_aliases: {it: [statistiche]}}
+  status: {lang_aliases: {it: [stato, incantesimi]}}
+  commands: {lang_aliases: {it: [comandi]}}
+  credits: {lang_aliases: {it: [crediti]}}
+  news: {lang_aliases: {it: [novita, "novita'"]}}
+  world: {lang_aliases: {it: [mondo]}}
+  wizlist: {lang_aliases: {it: [immortali]}}
+  typo: {lang_aliases: {it: [errore]}}
+  save: {lang_aliases: {it: [salvo]}}
+  quit: {lang_aliases: {it: [fine]}}
+  brief: {lang_aliases: {it: [brevi]}}
+  compact: {lang_aliases: {it: [compatte]}}
+  help: {lang_aliases: {it: [aiuto]}}
+  helpsearch: {lang_aliases: {it: [caiuto]}}
+  meal: {lang_aliases: {it: [consumo]}}
+  treat: {lang_aliases: {it: [offro]}}
+  set: {lang_aliases: {it: [imposto]}}
+  # Altri comandi e canale di zona
+  land: {lang_aliases: {it: [atterro]}}
+  light: {lang_aliases: {it: [luce]}}
+  compare: {lang_aliases: {it: [confronto]}}
+  colors: {lang_aliases: {it: [colori]}}
+  channels: {lang_aliases: {it: [canali]}}
+  followers: {lang_aliases: {it: [seguaci]}}
+  experience: {lang_aliases: {it: [esperienza]}}
+  gossip: {lang_aliases: {it: [parlo, chiacchiero]}}
+  nogossip: {lang_aliases: {it: [noparla]}}
+  mission: {lang_aliases: {it: [missione]}}
+  legends: {lang_aliases: {it: [leggende]}}
+  objectives: {lang_aliases: {it: [obiettivi]}}
+  # Cavalcature personali
+  steed: {lang_aliases: {it: [cavalcatura]}}

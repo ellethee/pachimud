@@ -1,0 +1,25 @@
+# Fuori dal contesto di build: segreti, dati locali, ambienti e cartelle di lavoro.
+.git
+.venv
+__pycache__
+*.py[oc]
+.env
+.env.*
+!.env.example
+pachimud.yaml
+*.db
+*.db-*
+*.db.bak*
+*.sqlite*
+*.log
+backup/
+export/
+avanzamento/
+docs/
+tests/
+tools/
+.claude/
+.archify/
+.pytest_cache
+*.code-workspace
+content/

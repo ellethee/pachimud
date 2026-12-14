@@ -1,0 +1,81 @@
+stop:
+  help:
+    usage: stop
+    description: Stops the spell studying in progress.
+  nothing: "You are not doing anything that can be stopped."
+land:
+  help:
+    usage: land
+    description: Return to the ground, ending the active flight spell.
+  not_flying: "You are not flying."
+  done: "You land on the ground."
+  room: "{player} lands on the ground."
+light:
+  help:
+    usage: light
+    description: Tells whether the room has at least one light source.
+  lit: "There is enough light to see."
+  dark: "It is dark here: there is no light source."
+compare:
+  help:
+    usage: compare <first object> <second object>
+    description: Compares two weapons or two armors you carry, at a glance.
+  usage: "Compare which objects? Use: compare <first> <second>."
+  not_found: "You do not carry one of the two objects."
+  mismatch: "You can only compare two weapons or two armors."
+  better: "At a glance {first} is better than {second}."
+  worse: "At a glance {first} is worse than {second}."
+  equal: "At a glance {first} and {second} are about the same."
+colors:
+  help:
+    usage: colors
+    description: Lists the colors and the $cSSTT codes used to color text.
+  header: "Color codes (form $cSSTT: SS background, TT text; the default is c0007):"
+  footer: "The background (00-07) combines only with text colors 08 to 15. Always close with c0007."
+  names:
+    black: black
+    red: red
+    green: green
+    ochre: ochre yellow
+    blue: blue
+    purple: purple
+    aqua: aqua green
+    light_gray: light gray
+    dark_gray: dark gray
+    bright_red: bright red
+    lime: lime green
+    light_yellow: light yellow
+    electric_blue: electric blue
+    cyclamen: cyclamen
+    sky_blue: sky blue
+    white: white
+channels:
+  help:
+    usage: channels
+    description: Lists the channels you hear and the ones you turned off.
+  header: "Communication channels:"
+  row: "  {channel}: {state}"
+  "on": "on"
+  "off": "off"
+  names:
+    say: say (room)
+    gossip: zone chat
+    shout: shout
+    auction: auction
+    tell: private messages
+followers:
+  help:
+    usage: followers
+    description: Summarizes your followers, with hit points and remaining duration.
+  none: "You have no followers."
+  header: "Your followers:"
+  row: "  {name}: HP {hp}/{hp_max}, duration {ticks} hours ({here})"
+  here: "here"
+  away: "away"
+experience:
+  help:
+    usage: experience
+    description: Experience gained and points missing to the next level for each class.
+  total: "Experience gained: {exp}."
+  row: "  {name} (level {level}): {missing} XP missing to the next level."
+  max: "  {name} (level {level}): maximum level reached."

@@ -1,0 +1,48 @@
+# Magia: un animale neutrale ti segue; druido 5, ranger 3. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: animal_friendship
+kind: spell
+item_types:
+- scroll
+- wand
+name: animal friendship
+description: Animal friendship.
+levels:
+  druid: 5
+  ranger: 4
+mana: 2
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_NONO
+violent: false
+fail: 0
+effects:
+- type: charm
+  kind: animal_friendship
+messages:
+  name:
+    it: Amicizia animali
+    en: animal friendship
+  once_a_day:
+    it: Puoi farlo solo una volta al giorno.
+    en: You can only do that once a day.
+  only_neutral:
+    it: Puoi farlo solo su animali neutrali.
+    en: You can only do that on neutral animals.
+  only_animals:
+    it: Puoi farlo solo su animali.
+    en: You can only do that on animals.
+  too_strong:
+    it: Ancora non hai abbastanza forza di volontà per incantare {target}.
+    en: You don't have enough willpower yet to charm {target}.
+  too_many:
+    it: '{target} guarda la dimensione del tuo gruppo e si rifiuta di seguirti!'
+    en: '{target} looks at the size of your party and refuses to follow you!'
+  too_many.room:
+    it: '{target} guarda la dimensione del gruppo di {player} e si rifiuta di seguirlo!'
+    en: '{target} looks at the size of {player}''s party and refuses to follow!'
+  ignores:
+    it: '{target} sembra ignorare i tuoi tentativi ammaliatori.'
+    en: '{target} seems to ignore your charming attempts.'

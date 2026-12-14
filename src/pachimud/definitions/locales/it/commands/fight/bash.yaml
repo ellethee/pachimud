@@ -1,0 +1,4 @@
+bash:
+  help:
+    usage: bash [bersaglio]
+    description: Butta a terra l'avversario con una spallata (guerrieri, paladini, ranger, barbari).

@@ -1,0 +1,4 @@
+springleap:
+  help:
+    usage: springleap [bersaglio]
+    description: Attacca da seduto con un calcio, rialzandoti (monaci).

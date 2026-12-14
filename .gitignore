@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+pachimud.db
+*.log
+*.db-shm
+*.db-wal
+*.sqlite3
+*.sqlite
+*.db
+*.db.bak*
+docs/razze.html
+
+# Diagrammi generati da archify
+.archify/
+backup/
+export/
+
+.claude/settings.local.json
+
+# Configurazione locale: si parte da pachimud.yaml.example
+pachimud.yaml
+
+# Docker: configurazione locale (si parte da .env.example)
+.env
+app.log.*
+.claude/worktrees/
+site/

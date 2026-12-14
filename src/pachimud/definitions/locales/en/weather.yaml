@@ -1,0 +1,93 @@
+weather:
+  months:
+    "0": "Month of the Winter"
+    "1": "Month of the White Wolf"
+    "2": "Month of the Great Frost"
+    "3": "Month of the Ancient Powers"
+    "4": "Month of the Great Lament"
+    "5": "Month of the Spring"
+    "6": "Month of the Nature"
+    "7": "Month of the Fertility"
+    "8": "Month of the Dragon"
+    "9": "Month of the Sun"
+    "10": "Month of the Heat"
+    "11": "Month of the Battle"
+    "12": "Month of the War of the Gods"
+    "13": "Month of the Shadows"
+    "14": "Month of the Long Shadows"
+    "15": "Month of the Primordial Darkness"
+    "16": "Month of the Evil"
+  weekdays:
+    "0": "the Day of Swords"
+    "1": "the Day of Bows"
+    "2": "the Day of Axes"
+    "3": "the Day of Hammers"
+    "4": "the Day of Battle"
+    "5": "the Day of Grace"
+    "6": "the Day of Peace"
+  moon:
+    new: new
+    waxing: waxing
+    full: full
+    waning: waning
+  moon_rise: "{B}The {phase} moon begins to rise over the horizon.{x}"
+  sun_rise: "{B}The sun begins to rise over the horizon.{x}"
+  day: "{B}The day has begun and the sunlight starts to shine.{x}"
+  sun_set: "{B}The sun slowly sinks beyond the eastern horizon.{x}"
+  night: "{B}The night has begun, spreading its dark veil.{x}"
+  moon_set_dark: "{B}A veil of darkness falls again as the moon sets.{x}"
+  moon_set: "{B}The moon slowly sets.{x}"
+  eclipse_on: "{B}The planets eclipse and hide the sun, spreading darkness throughout the land!{x}"
+  eclipse_off: "{B}The planets return to their normal orbit; the light will slowly return.{x}"
+  noon: "{B}The sun is right above you.{x}"
+  month:
+    "0": "{B}It is freezing outside.{x}"
+    "1": "{B}It is freezing outside.{x}"
+    "2": "{B}It is very cold.{x}"
+    "3": "{B}Today is a little less cold.{x}"
+    "4": "{B}Flowers begin to bloom.{x}"
+    "8": "{B}It is sultry outside.{x}"
+    "12": "{B}The wind begins to rise.{x}"
+    "13": "{B}It starts to get cold.{x}"
+    "14": "{B}The leaves begin to change colour.{x}"
+    "15": "{B}It is really cold.{x}"
+    "16": "{B}It is freezing outside.{x}"
+  sky:
+    "1": "{B}The sky is getting cloudy.{x}"
+    "3": "{B}The clouds are going away.{x}"
+    "2":
+      warm:
+        desert: "{B}A strong wind begins to blow across the land.{x}"
+        arctic: "{B}It starts to snow.{x}"
+        other: "{B}It starts to rain.{x}"
+      cold:
+        desert: "{B}A strong cold wind begins to blow across the land.{x}"
+        arctic: "{B}It starts to snow heavily.{x}"
+        other: "{B}It starts to snow.{x}"
+    "4":
+      warm:
+        desert: "{B}You are in the middle of a sandstorm.{x}"
+        arctic: "{B}You are in the middle of a snowstorm.{x}"
+        other: "{B}You are in the middle of a blinding thunderstorm.{x}"
+      cold:
+        desert: "{B}You are in the middle of a sandstorm.{x}"
+        arctic: "{B}You are in the middle of a snowstorm.{x}"
+        other: "{B}You are in the middle of a blizzard.{x}"
+    "5":
+      warm:
+        desert: "{B}The sandstorm slowly dies down.{x}"
+        arctic: "{B}The snowstorm slowly calms down.{x}"
+        other: "{B}The rainstorm slowly eases off.{x}"
+      cold:
+        desert: "{B}The sandstorm slowly dies down.{x}"
+        arctic: "{B}It has stopped snowing.{x}"
+        other: "{B}It has stopped snowing.{x}"
+    "6":
+      warm:
+        desert: "{B}The storm has died down, but the wind still blows hard.{x}"
+        arctic: "{B}The snowstorm has calmed down but it is still snowing.{x}"
+        other: "{B}The thunderstorm is over, but it is still raining.{x}"
+      cold:
+        desert: "{B}The storm has died down, but the wind still blows hard.{x}"
+        arctic: "{B}The snowstorm has calmed down but it is still snowing.{x}"
+        other: "{B}The blizzard has calmed down, but it is still snowing.{x}"

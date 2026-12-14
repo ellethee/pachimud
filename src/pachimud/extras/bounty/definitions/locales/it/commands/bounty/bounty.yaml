@@ -1,0 +1,17 @@
+ransom:
+  help:
+    usage: ransom
+    description: Paga le taglie che pendono su di te (solo nella guarnigione).
+  none: Non ci sono taglie sulla tua testa.
+  not_enough: "Non hai con te le monete per pagare la taglia: te ne servono {amount}."
+  paid: "Paghi {amount} monete: la taglia sulla tua testa viene cancellata e i cacciatori smettono di cercarti."
+hunters:
+  help:
+    usage: hunters
+    description: Elenca i cacciatori di taglie sulle tue tracce, dietro un piccolo obolo (solo nella guarnigione).
+  none: Nessun cacciatore di taglie è sulle tue tracce.
+  fee: "Per questa informazione serve un obolo di {fee} monete."
+  header: "I cacciatori di taglie sulle tue tracce:"
+  line: "  - {hunter}: taglia di {amount} monete (per {victim})"
+errors:
+  not_here: "Qui non puoi farlo: serve la guarnigione."

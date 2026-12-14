@@ -1,0 +1,36 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: remove_curse
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: remove curse
+description: Remove curse.
+levels:
+  cleric: 8
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- OBJ_INV
+- OBJ_EQUIP
+- OBJ_ROOM
+violent: false
+fail: 0
+effects:
+- type: object_unflags
+  flags:
+  - NODROP
+handler: remove_curse
+messages:
+  name:
+    it: Rimuovi maledizione
+    en: remove curse
+  target:
+    it: Ti senti meglio.
+    en: You feel better.
+  room:
+    it: '{target} brilla per un attimo di rosso, poi di blu.'
+    en: '{target} briefly glows red, then blue.'
+  object:
+    it: '{object} brilla per un attimo di blu.'
+    en: '{object} briefly glows blue.'

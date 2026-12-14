@@ -1,0 +1,47 @@
+"""Domande sulla wild per i comandi, la mappa e il GMCP: dove sono, quanto vedo, cosa c'e' attorno."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from pachimud.zone.room.enums import Direction
+
+from .blocks import STEPS, VIEW_RADIUS, VIEW_RADIUS_WIDE, WildBlock
+from pachimud.objectives import service
+
+if TYPE_CHECKING:
+    from pachimud.zone.room.room import Room
+
+
+def block_of(room: Room) -> tuple[WildBlock, int, int] | None:
+    """Il blocco di wild di una stanza e le sue coordinate `x`, `y`; `None` se non e' una cella di wild."""
+    if (wild := room.ext.get("wild")) is None:
+        return None
+    number, x, y = wild
+    return room.manager.rooms.ext["wild"].blocks[number], x, y
+
+
+def view_radius(ch: Any) -> tuple[int, int]:
+    """La visuale in wild: ampliata per chi ha completato l'obiettivo di profilo AVVENTURIERO."""
+
+    account = service.account_of(ch)
+    return VIEW_RADIUS_WIDE if account is not None and "avventuriero" in service.data(account)["done"] else VIEW_RADIUS
+
+
+def neighbours(block: WildBlock, x: int, y: int) -> dict[Direction, str]:
+    """Il nome del terreno nelle quattro direzioni (assenti quelle fuori dal blocco)."""
+    out: dict[Direction, str] = {}
+    for direction, (dx, dy) in STEPS.items():
+        if block.symbol(x + dx, y + dy) != " ":
+            terrain = block.model.terrains.get(block.model.rows[y + dy][x + dx])
+            out[direction] = terrain.name if terrain else "?"
+    return out
+
+
+def gmcp_info(room: Room) -> dict[str, int]:
+    """`Wild.Info`: `stanza_in_wild` (0/1), `settore` e `numero` (0 fuori dalla wild)."""
+    found = block_of(room)
+    if found is None:
+        return {"stanza_in_wild": 0, "settore": 0, "numero": 0}
+    sector, number = found[0].info(found[1], found[2])
+    return {"stanza_in_wild": 1, "settore": sector, "numero": number}

@@ -1,0 +1,4 @@
+read:
+  help:
+    usage: read <what>
+    description: Read something (same as look at).

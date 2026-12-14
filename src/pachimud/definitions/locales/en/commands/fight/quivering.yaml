@@ -1,0 +1,4 @@
+quivering:
+  help:
+    usage: quivering [target]
+    description: 'The vibrating palm: can slay a humanoid (level 30 monks, once a week).'

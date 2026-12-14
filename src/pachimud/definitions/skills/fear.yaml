@@ -1,0 +1,25 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fear
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: fear
+description: Fear.
+levels:
+  mage: 8
+  sorcerer: 8
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 40
+handler: fear
+messages:
+  name:
+    it: Paura
+    en: fear
+  resisted:
+    it: Ti senti spaventato, ma l'effetto svanisce.
+    en: You feel afraid, but the effect fades.

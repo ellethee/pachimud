@@ -1,0 +1,8 @@
+wimpy:
+  help:
+    usage: wimpy [hit points]
+    description: Sets the hit points below which you flee on your own (0 = never).
+  show: "You flee when you drop below {level} hit points."
+  set: "OK, you will flee below {level} hit points."
+  errors:
+    range: "The value must be between 0 and {max}."

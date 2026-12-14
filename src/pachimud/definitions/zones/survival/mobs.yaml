@@ -1,0 +1,39 @@
+# L'impiegato postale di serie (`postmaster: true`): con lui nella stanza funzionano `mail`, `check` e `receive`.
+# Giulietta, la receptionist (`receptionist: true`): con lei nella stanza funzionano `rent` e `offer`.
+mobs:
+- vnum: 3008
+  keywords: postmaster clerk impiegato postale
+  short_description: l'impiegato postale
+  long_description: L'impiegato postale e' qui, dietro il suo bancone.
+  detailed_description: Smista lettere con aria annoiata.
+  level: 20
+  thac0: 10
+  armor_class: 0
+  hp_dice: 20d8+0
+  damage_dice: 2d6+2
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: 1000
+  race_id: human
+  postmaster: true
+  flags:
+  - SENTINEL
+- vnum: 3005
+  keywords: giulietta receptionist
+  short_description: Giulietta
+  long_description: Giulietta e' qui a prendersi cura dei viandanti.
+  detailed_description: Seria e compassata, non commette errori...
+  level: 23
+  thac0: 0
+  armor_class: -1
+  hp_dice: 90d5+10
+  damage_dice: 1d8+2
+  gold: 2000
+  experience: 0
+  sex: FEMALE
+  alignment: 900
+  race_id: human
+  receptionist: true
+  flags:
+  - SENTINEL

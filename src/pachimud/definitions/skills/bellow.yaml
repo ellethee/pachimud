@@ -1,0 +1,39 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: bellow
+kind: skill
+name: bellow
+description: Bellow in fury.
+levels:
+  barbarian: 4
+  warrior: 4
+messages:
+  errors.silence:
+    it: Non riesci a rompere la barriera del silenzio qui.
+    en: You cannot seem to break the barrier of silence here.
+  errors.mana:
+    it: Non riesci a raccogliere abbastanza energia per un ruggito.
+    en: You just cannot get enough energy together for a bellow.
+  player.done:
+    it: Lanci un ruggito che ti fa tremare le ossa!
+    en: You let out a bellow that rattles your bones!
+  room.done:
+    it: '{player} lancia un ruggito che ti fa tremare le ossa.'
+    en: '{player} lets out a bellow that rattles your bones.'
+  player.stun:
+    it: Hai stordito {target}!
+    en: You stunned {target}!
+  room.stun:
+    it: '{player} stordisce {target} con un forte ruggito!'
+    en: '{player} stuns {target} with a loud bellow!'
+  player.scare:
+    it: Hai spaventato a morte {target} con il tuo ruggito!
+    en: You scared {target} to death with your bellow!
+  room.scare:
+    it: '{player} spaventa {target} con un forte ruggito!'
+    en: '{player} scared {target} with a loud bellow!'
+  player.fail:
+    it: Emetti uno squittio!
+    en: You let out a squalk!
+  room.fail:
+    it: '{player} emette uno squittio di ruggito, poi arrossisce.'
+    en: '{player} lets out a squalk of a bellow then blushes.'

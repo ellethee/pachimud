@@ -1,0 +1,45 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_dragon_breath
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from dragon breath
+description: Protection from dragon breath.
+mana: 200
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_DRAGON_BREATH
+  duration: level // 10
+  unless_affected:
+  - PROT_DRAGON_BREATH
+  already_to: caster
+messages:
+  name:
+    it: Protezione dai soffi
+    en: protection from dragon breath
+  already:
+    it: 'È già circondat{target_sexend} da un globo protettivo (tutti i soffi).'
+    en: 'They are already surrounded by a protective globe (all breath weapons).'
+  caster:
+    it: 'Evochi un globo protettivo (tutti i soffi) attorno a {target}.'
+    en: 'You summon a protective globe (all breath weapons) about {target}.'
+  target:
+    it: 'Un globo protettivo (tutti i soffi) ti circonda.'
+    en: 'A protective globe (all breath weapons) surrounds you.'
+  room:
+    it: '{player} evoca un globo protettivo (tutti i soffi) attorno a {target}.'
+    en: '{player} summons a protective globe (all breath weapons) around {target}.'
+  look:
+    it: '{target} è circondat{target_sexend} da un globo di protezione (tutti i soffi)'
+    en: '{target} is surrounded by a globe of protection (all breath weapons)'
+  wear_off:
+    it: 'Ti senti meno protett{sexend} dai soffi adesso.'
+    en: 'You feel the urge to avoid dragons now.'
+  expiring:
+    it: 'Il tuo potente globo contro i soffi inizia a pulsare fortemente.'
+    en: 'Your powerful globe against breaths starts to pulse strongly.'

@@ -1,0 +1,36 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: poison
+kind: spell
+item_types: [potion, wand, staff]
+name: poison
+description: Poison.
+element: poison
+levels:
+  cleric: 13
+  druid: 8
+mana: 10
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+- SELF_NONO
+violent: true
+fail: 60
+effects:
+- type: poison
+  duration: level * 2
+  save: para
+messages:
+  name:
+    it: Veleno
+    en: poison
+  look:
+    it: '{target} ha un aspetto molto malato.'
+    en: '{target} looks very ill.'
+  target:
+    it: Improvvisamente ti senti molto male.
+    en: You suddenly feel very sick.
+  resisted:
+    it: Ti gira un momento la testa, ma poi tutto passa.
+    en: Your head spins for a moment, but then it passes.

@@ -1,0 +1,3 @@
+# Alias e metadati dei comandi del gruppo 'boards' (Bacheche e note). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  write: {min_position: RESTING}

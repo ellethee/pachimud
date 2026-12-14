@@ -1,0 +1,42 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cell_adjustment
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: cell adjustment
+description: Cell adjustment.
+levels:
+  psi: 14
+mana: 100
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+handler: cell_adjustment
+messages:
+  name:
+    it: Guarigione psionica
+    en: cell adjustment
+  others:
+    it: Non puoi usare questa abilità sugli altri.
+    en: You cannot use this skill on others.
+  start:
+    it: Inizi il processo di alterazione delle cellule del tuo corpo.
+    en: You begin the process of altering your body's cells.
+  trance:
+    it: '{player} entra in una trance profonda.'
+    en: '{player} goes into a deep trance.'
+  full:
+    it: Guarisci completamente il tuo corpo.
+    en: You completely heal your body.
+  some:
+    it: Riesci a guarire una parte del tuo corpo con l'aggiustamento cellulare.
+    en: You manage to heal some of your body through cell adjustment.
+  exhausted:
+    it: Sei sopraffatto dalla stanchezza.
+    en: You are overcome by exhaustion.
+  exhausted.room:
+    it: '{player} crolla a terra esausto.'
+    en: '{player} slumps to the ground exhausted.'

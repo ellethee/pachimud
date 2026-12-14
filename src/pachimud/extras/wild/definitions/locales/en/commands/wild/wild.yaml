@@ -1,0 +1,20 @@
+area:
+  info:
+    wild: "You are in the wilderness: \"{name}\"."
+location:
+  help:
+    usage: location
+    description: Where you are - in the wilderness the block and the coordinates.
+  none: "You are not in any area."
+  zone: "You are in the area \"{name}\"."
+  wild: "You are in the wilderness, block {block} (\"{name}\"), {x} cells from the west edge and {y} from the north edge. Terrain: {terrain}."
+surroundings:
+  help:
+    usage: surroundings
+    description: The surroundings in the wilderness - the nearby terrain and the areas in sight.
+  not_wild: "You are not in the wilderness."
+  header: "You are in: {terrain}."
+  line: "To the {direction}: {terrain}."
+  area: "In sight: the area \"{name}\" ({where})."
+  steps: "{count} steps {direction}"
+  here: "right here"

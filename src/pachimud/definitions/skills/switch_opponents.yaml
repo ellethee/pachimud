@@ -1,0 +1,23 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: switch_opponents
+kind: skill
+name: switch opponents
+description: Switch opponents.
+levels:
+  paladin: 10
+  ranger: 10
+  monk: 10
+  barbarian: 10
+messages:
+  done:
+    it: Cambi avversario.
+    en: You switch opponents.
+  room:
+    it: '{player} cambia bersaglio.'
+    en: '{player} switches targets.'
+  no_room:
+    it: Non c'è spazio per cambiare!
+    en: There's no room to switch!
+  confused:
+    it: Provi a cambiare avversario, ma ti confondi!
+    en: You try to switch opponents, but you become confused!

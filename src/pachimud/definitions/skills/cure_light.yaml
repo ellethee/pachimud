@@ -1,0 +1,27 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cure_light
+kind: spell
+item_types: [potion, wand, staff, ointment]
+name: cure light wounds
+description: Cure light wounds.
+levels:
+  cleric: 1
+  druid: 2
+  paladin: 9
+mana: 5
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 10
+effects:
+- type: heal
+  amount: dice(1, 8)
+messages:
+  name:
+    it: Cura leggere
+    en: cure light wounds
+  heal:
+    it: Ti senti meglio!
+    en: You feel better!

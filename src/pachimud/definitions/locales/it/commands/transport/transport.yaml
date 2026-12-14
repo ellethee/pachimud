@@ -1,0 +1,6 @@
+route:
+  help:
+    usage: route
+    description: A bordo di una carrozza o di un battello mostra la linea, le fermate, dove ci si trova e il verso di marcia.
+  errors:
+    not_aboard: "Non sei su un mezzo di trasporto pubblico."

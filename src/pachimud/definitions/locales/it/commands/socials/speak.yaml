@@ -1,0 +1,9 @@
+speak:
+  help:
+    usage: speak <lingua>
+    description: Cambia la lingua in cui parli (common, elvish, halfling, dwarvish, orcish, giantish, ogre, gnomish, necromantic, draconic, reptilian, planar, ancient, mixed).
+  errors:
+    which: In quale lingua vuoi parlare?
+    unknown: Non è un linguaggio molto conosciuto.
+  player:
+    done: "Sei concentrato nel parlare {language}."

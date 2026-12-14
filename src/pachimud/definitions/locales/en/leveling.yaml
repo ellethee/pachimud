@@ -1,0 +1,9 @@
+leveling:
+  guild_first: "You must go to your guild before gaining more experience."
+  ready: "You are experienced enough to be a {title}."
+  go_to_guild: "You must visit your guild to advance a level."
+  not_enough_exp: "You haven't got enough experience!"
+  cannot_advance: "You are unable to advance further in this class."
+  raise_level: "You raise a level!"
+  level_lost: "Insufficient experience has cost you a level."
+  death_warning: "WARNING: your next death will cost you a level, unless you get at least {exp} more experience points."

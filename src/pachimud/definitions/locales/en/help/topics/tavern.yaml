@@ -1,0 +1,10 @@
+tavern:
+  title: Tavern
+  category: Survival
+  keywords: tavern, taverns, menu, meal, treat, taverna
+  text: |
+    In taverns you eat the dish of the day at the table, unlike shops where objects are bought and sold.
+    Table service is always available, all day long.
+    {G}menu{x}                    shows the dish of the day and its price.
+    {G}meal{x}                    orders and eats the dish: it fully satisfies you and clears hunger and thirst.
+    {G}treat meal|drink <name>{x} treats another character in the tavern to a meal or a drink.

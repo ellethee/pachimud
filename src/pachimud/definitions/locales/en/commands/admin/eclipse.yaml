@@ -1,0 +1,7 @@
+eclipse:
+  help:
+    usage: eclipse
+    description: "Toggles SYS_ECLIPS: the world stays dark and the sun does not rise."
+  player:
+    "on": "You summon the planets and force an eclipse!"
+    "off": "You part the planets and the sun shines through!"

@@ -1,0 +1,231 @@
+wear:
+  help:
+    usage: wear <item> [where] | wear all
+    description: Wears an item, or everything you can.
+  errors:
+    barbarian: "Eck! Not this! You sense the magic on {object} and throw it away in disgust!"
+    what: Wear what?
+    not_found: You don't seem to have a '{name}'.
+    no_place: You can't wear anything on a '{name}'.
+    cannot: You can't wear {object} there.
+    cannot_hold: You can't hold {object}.
+    not_suited: You are not the right person to use {object}.
+    restricted: You can't manage to use {object}.
+    only_females: Only females can use {object}.
+    level_low: "{object} requires a higher level than yours."
+    level_high: "{object} is only for those of a lower level than yours."
+    only_males: Only males can use {object}.
+    zapped: You are zapped by {object} and instantly drop it.
+    already_light: You are already using a light source.
+    two_handed_light: You can't wield a two-handed weapon and use a light source.
+    two_hands: You only have two hands.
+    already_wield: You are already wielding something.
+    hands_busy: You must first remove something from your hands.
+    too_weak: You are too weak even to use it with two hands.
+    too_heavy_one_hand: It is too heavy to use with one hand; you could use it with two, but your hands are busy.
+    already_hold: You are already using something.
+    two_handed_busy: You can't wield a two-handed weapon and use something else.
+    hands_full: Both your hands are busy!
+    shield_weapon: You can't use a shield, a weapon and hold another thing.
+    too_heavy_hold: It is too heavy to hold.
+    already_shield: You are already using a shield.
+    two_handed_shield: You can't wield a two-handed weapon and use a shield.
+    already_finger: You are already wearing something on your fingers.
+    already_neck: You are already wearing something around your neck.
+    already_body: You are already wearing something on your body.
+    already_head: You are already wearing something on your head.
+    already_legs: You are already wearing something on your legs.
+    already_feet: You are already wearing something on your feet.
+    already_hands: You are already wearing something on your hands.
+    already_arms: You are already wearing something on your arms.
+    already_about: You are already wearing something about your body.
+    already_waist: You are already wearing something around your waist.
+    already_wrist: You are already wearing something on your wrists.
+    already_back: You are already wearing something on your back.
+    already_eye: You are already wearing something over your eyes.
+    already_ear: You are already wearing something on your ears.
+  player:
+    light: You light {object}.
+    finger: You wear {object} on your finger.
+    neck: You put {object} around your neck.
+    body: You wear {object} on your body.
+    head: You put {object} on your head.
+    legs: You wear {object} on your legs.
+    feet: You wear {object} on your feet.
+    hands: You put {object} on your hands.
+    arms: You wear {object} on your arms.
+    about: You wrap yourself in {object}.
+    waist: You wrap {object} around your waist.
+    wrist: You wear {object} around your wrist.
+    wield: You wield {object}.
+    hold: You hold {object} in your hand.
+    shield: You use {object} as a shield.
+    back: You wear {object} on your back.
+    ear: You hang {object} from your ear.
+    eye: You put {object} over your eyes.
+  room:
+    barbarian: '{player} shudders and throws away {object}!'
+    light: '{player} lights {object}.'
+    finger: '{player} wears {object} on a finger.'
+    neck: '{player} puts {object} around the neck.'
+    body: '{player} wears {object} on the body.'
+    head: '{player} puts {object} on the head.'
+    legs: '{player} wears {object} on the legs.'
+    feet: '{player} puts {object} on the feet.'
+    hands: '{player} puts {object} on the hands.'
+    arms: '{player} wears {object} on the arms.'
+    about: '{player} wraps up in {object}.'
+    waist: '{player} wraps {object} around the waist.'
+    wrist: '{player} wears {object} around a wrist.'
+    wield: '{player} wields {object}.'
+    hold: '{player} holds {object} in a hand.'
+    shield: '{player} uses {object} as a shield.'
+    back: '{player} wears {object} on the back.'
+    ear: '{player} hangs {object} from an ear.'
+    eye: '{player} puts {object} over the eyes.'
+wield:
+  help:
+    usage: wield <item>
+    description: Wields a weapon.
+  errors:
+    what: Wield what?
+hold:
+  help:
+    usage: hold <item>
+    description: Holds an item in your hand (a light goes in the light slot).
+  errors:
+    what: Hold what?
+remove:
+  help:
+    usage: remove <item|number|all>
+    description: Takes off something you are using.
+  errors:
+    what: Remove what?
+    none: You are not using anything like that.
+    no_number: "It seems you do not have a {number}"
+    cursed: You can't let it go, it must be cursed!
+    full: You can't carry any more.
+  player:
+    done: You stop using {object}.
+  room:
+    done: '{player} stops using {object}.'
+    all: '{player} stops using their equipment.'
+equipment:
+  help:
+    usage: equipment
+    description: Shows what you are using.
+  player:
+    header: 'You are using:'
+    nothing: ' Nothing.'
+  other:
+    header: '{name} is using:'
+  where:
+    light: <used as light>
+    finger_l: <worn on left finger>
+    finger_r: <worn on right finger>
+    neck_1: <worn around neck>
+    neck_2: <worn around neck>
+    body: <worn on body>
+    head: <worn on head>
+    legs: <worn on legs>
+    feet: <worn on feet>
+    hands: <worn on hands>
+    arms: <worn on arms>
+    shield: <worn as shield>
+    about: <worn about body>
+    waist: <worn about waist>
+    wrist_l: <worn on left wrist>
+    wrist_r: <worn on right wrist>
+    wield: <wielded>
+    hold: <held>
+    back: <worn on back>
+    ear_l: <on left ear>
+    ear_r: <on right ear>
+    eyes: <worn on eyes>
+    face: <worn on face>
+    loaded: <loaded>
+eat:
+  help:
+    usage: eat <food>
+    description: Eats some food.
+  errors:
+    not_found: You can't find it!
+    refuses: Your stomach refuses to eat that!?!
+    too_full: You are too full to eat more!
+  player:
+    done: You eat {object}.
+    full: You are full.
+    strange: That tasted rather strange!!
+  room:
+    done: '{player} eats {object}.'
+    strange: '{player} coughs and utters some strange sounds.'
+drink:
+  help:
+    usage: drink <container|fountain>
+    description: Drinks from a container you carry, or from a fountain here.
+  errors:
+    not_found: You can't find it!
+    cannot: You can't drink from that!
+    sloshed: You're just sloshed.
+    too_full: Your stomach can't contain anymore!
+    empty: There's nothing in {object}.
+  player:
+    done: You drink the {liquid}.
+    drunk: You feel drunk.
+    not_thirsty: You do not feel thirsty.
+    full: You are full.
+    strange: Oops, it tasted rather strange ?!!?
+  room:
+    done: '{player} drinks {liquid} from {object}.'
+    sloshed: '{player} is too drunk to drink more.'
+    strange: '{player} chokes and utters some strange sounds.'
+
+sip:
+  help:
+    usage: sip <container>
+    description: A sip from a container you carry.
+  errors:
+    cannot: You can't sip from that!
+    drunk: You simply fail to reach your mouth!
+  player:
+    done: "It tastes like {liquid}."
+  room:
+    done: '{player} sips from {object}.'
+    drunk: '{player} tries to sip, but fails!'
+taste:
+  help:
+    usage: taste <food|container>
+    description: Taste some food or a sip from a container.
+  errors:
+    cannot: Taste that?!? Your stomach refuses!
+  player:
+    done: You taste {object}.
+    bad: Oops, it did not taste good at all!
+    gone: There is nothing left now.
+  room:
+    done: '{player} tastes {object}.'
+
+pour:
+  help:
+    usage: pour <container> <out|container>
+    description: Empty a container or pour its liquid into another.
+  errors:
+    what: What do you want to pour from?
+    cannot: You can't pour from that!
+    where: Where do you want it? Out or in what?
+    cannot_into: You can't pour anything into that.
+    same: You can't pour a container into itself.
+    other_liquid: There is already another liquid in it!
+    no_room: There is no room for more.
+  player:
+    out: You empty {object}.
+    done: "You pour the {liquid} into {object}."
+  room:
+    out: '{player} empties {object}.'
+fill:
+  help:
+    usage: fill <container>
+    description: Fill a container with water from a fountain here.
+  errors:
+    what: What do you want to fill?
+    no_fountain: There is no fountain here.

@@ -1,0 +1,42 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: esp
+kind: skill
+item_types: [scroll, wand, staff]
+name: esp
+description: Esp.
+levels:
+  psi: 1
+messages:
+  name:
+    it: ESP
+    en: esp
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Non hai il potere mentale per farlo!
+    en: You do not have the mental power to do this!
+  untrained:
+    it: Non sei in grado di usare questa abilità.
+    en: You are unable to use this skill.
+  energy:
+    it: Non hai abbastanza potere mentale per farlo.
+    en: You don't have enough mental power to do that.
+  already:
+    it: Stai già ascoltando i pensieri degli altri.
+    en: You're already listening to others' thoughts.
+  fail:
+    it: Non riesci ad aprire la mente per leggere i pensieri degli altri.
+    en: You failed to open your mind to read others' thoughts.
+  ok:
+    it: Apri la mente per leggere i pensieri degli altri.
+    en: You open your mind to read others' thoughts.
+  wear_off:
+    it: 'Finalmente smetti di ascoltare i pensieri degli altri.'
+    en: You no longer hear others' thoughts.
+  expiring:
+    it: 'Inizi a perdere l''abilita'' di leggere il pensiero degli altri.'
+    en: 'You start to lose the ability to read other people''s thoughts.'

@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_breath_acid
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from acid breath
+description: Protection from acid breath.
+levels:
+  cleric: 40
+  druid: 41
+mana: 50
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_BREATH_ACID
+  duration: level // 10
+  unless_affected:
+  - PROT_BREATH_ACID
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal soffio acido
+    en: protection from acid breath
+  already:
+    it: 'È già circondat{target_sexend} da un globo protettivo (acido).'
+    en: 'They are already surrounded by a protective globe (acid).'
+  caster:
+    it: 'Evochi un globo protettivo (acido) attorno a {target}.'
+    en: 'You summon a protective globe (acid) about {target}.'
+  target:
+    it: 'Evochi un globo per la protezione dal soffio d''acido attorno al tuo corpo.'
+    en: 'A protective globe (acid) surrounds you.'
+  room:
+    it: '{player} evoca un globo protettivo (acido) attorno a {target}.'
+    en: '{player} summons a protective globe (acid) around {target}.'
+  look:
+    it: '{target} è circondat{target_sexend} da un globo di protezione (acido)'
+    en: '{target} is surrounded by a globe of protection (acid)'
+  wear_off:
+    it: 'Pensi sia meglio evitare i draghi che soffiano acido adesso.'
+    en: 'You think it would be best to avoid acid breathing dragons now'
+  expiring:
+    it: 'Il tuo globo contro il soffio acido inizia a pulsare fortemente.'
+    en: 'Your globe against acid breath starts to pulse strongly.'

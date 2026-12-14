@@ -1,0 +1,6 @@
+# Alias e metadati dei comandi del gruppo 'stats' (Statistiche). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  attribute: {aliases: [attr]}
+  score: {aliases: [sc]}
+  status: {aliases: [st]}
+  stat: {aliases: [stats], min_level: 52}

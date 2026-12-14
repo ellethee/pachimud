@@ -1,0 +1,38 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: holy_warcry
+kind: skill
+name: holy warcry
+description: A holy war cry.
+levels:
+  paladin: 5
+messages:
+  errors.class:
+    it: Il tuo debole tentativo di grido di guerra fa ridere la vittima.
+    en: Your feeble attempt at a war cry makes your victim laugh at you.
+  errors.ashamed:
+    it: Ti vergogni troppo del tuo comportamento per lanciare un grido di guerra.
+    en: You're too ashamed of your behavior to warcry.
+  errors.peaceful:
+    it: Il tuo grido di guerra e' soffocato dalla tranquillita' di questa stanza.
+    en: Your warcry is completely silenced by the tranquility of this room.
+  errors.nobody:
+    it: Urli a squarciagola, peccato che la tua vittima non sia qui a sentirti.
+    en: You bellow at the top of your lungs, too bad your victim wasn't here to hear it.
+  errors.immortal:
+    it: Gli dei non sono impressionati da chi urla contro di loro.
+    en: The gods are not impressed by people shouting at them.
+  player.fail:
+    it: Il tuo possente grido di guerra esce dalla gola come un piccolo squittio.
+    en: Your mighty warcry emerges from your throat as a tiny squeak.
+  target.surprise:
+    it: '{player} ti sorprende con un doloroso grido di guerra!'
+    en: '{player} surprises you with a painful warcry!'
+  target.done:
+    it: Sei attaccato da {player} che lancia un eroico grido di guerra!
+    en: You are attacked by {player} who shouts a heroic warcry!
+  room.done:
+    it: '{player} urla un grido di guerra a {target} con tremenda furia!'
+    en: '{player} screams a warcry at {target} with a tremendous fury!'
+  player.done:
+    it: Ti getti in battaglia contro {target} con un sacro grido di guerra!
+    en: You fly into battle against {target} with a holy warcry!

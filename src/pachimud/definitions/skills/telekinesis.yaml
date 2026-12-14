@@ -1,0 +1,61 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: telekinesis
+kind: spell
+item_types: []
+name: telekinesis
+description: Telekinesis.
+levels:
+  psi: 35
+mana: 35
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- VIOLENT
+- FIGHT_VICT
+violent: true
+fail: 20
+handler: telekinesis
+messages:
+  name:
+    it: Telecinesi
+    en: telekinesis
+  direction:
+    it: Devi indicare una direzione!
+    en: You must supply a direction!
+  resist.you:
+    it: La tua mente si indebolisce e sei costretto a lasciare {target}!
+    en: Your mind weakens and you are forced to let go of {target}!
+  resist.victim:
+    it: '{player} prova a spostarti, ma la tua mente resiste!'
+    en: '{player} tries to move you, but your mind resists!'
+  resist.room:
+    it: '{player} prova a spostare {target} senza successo!'
+    en: '{player} tries to move {target} without success!'
+  shove.you:
+    it: Alzi {target} con la forza della tua mente e lo sposti lontano!
+    en: You lift {target} with the force of your mind and shove them away!
+  shove.victim:
+    it: '{player} ti alza con la forza della sua mente e ti sposta lontano!'
+    en: '{player} lifts you with the force of their mind and shoves you away!'
+  shove.room:
+    it: '{player} alza {target} con la forza della sua mente e lo sposta lontano!'
+    en: '{player} lifts {target} with the force of their mind and shoves them away!'
+  fail.you:
+    it: Non riesci a focalizzare la tua mente a sufficienza.
+    en: You cannot focus your mind enough.
+  fail.victim:
+    it: '{player} fallisce nello spostarti con la forza della sua mente!'
+    en: '{player} fails to move you with the force of their mind!'
+  fail.room:
+    it: '{player} cerca inutilmente di spostare {target} con la forza della sua mente.'
+    en: '{player} tries in vain to move {target} with the force of their mind.'
+  smash.you:
+    it: Sbatti {target} a terra con il solo pensiero!
+    en: You slam {target} to the ground with a mere thought!
+  smash.victim:
+    it: '{player} ti alza e ti sbatte a terra con il solo pensiero!'
+    en: '{player} lifts you and slams you to the ground with a mere thought!'
+  smash.room:
+    it: '{player} sbatte {target} a terra con il solo pensiero!'
+    en: '{player} slams {target} to the ground with a mere thought!'

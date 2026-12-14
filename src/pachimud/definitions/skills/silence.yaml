@@ -1,0 +1,41 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: silence
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: silence
+description: Silence.
+levels:
+  mage: 21
+  sorcerer: 21
+  cleric: 23
+  druid: 25
+mana: 30
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 100
+effects:
+- type: affect
+  name: SILENCE
+  duration: level
+  save: spell
+  join: true
+messages:
+  name:
+    it: Silenzio
+    en: silence
+  room:
+    it: '{target} smette di fare rumore!'
+    en: '{target} stops making noise!'
+  target:
+    it: Non riesci a sentire più nulla!
+    en: You can't hear anything anymore!
+  resisted:
+    it: Ti senti silenzioso per un momento, ma poi la sensazione passa.
+    en: You feel silent for a moment, but then the feeling passes.
+  wear_off:
+    it: Ti senti più rumoroso.
+    en: You feel louder.

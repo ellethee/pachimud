@@ -1,0 +1,25 @@
+close:
+  help:
+    usage: close <door or container> [direction]
+    description: Closes a door or a container.
+  player:
+    done: "Ok."
+  room:
+    object: "{player} closes {short}."
+    door_male: "{player} closes a {door} to the {direction}."
+    door_female: "{player} closes a {door} to the {direction}."
+    door_plain: "{player} closes the door to the {direction}."
+    door_secret: "{player} closes a secret passage."
+  other:
+    male: "The {door} to the {direction} closes quietly."
+    female: "The {door} to the {direction} closes quietly."
+    plain: "The door to the {direction} closes quietly."
+  errors:
+    not_container: "That is not a container."
+    already_closed: "But it is already closed!"
+    not_closable: "That is impossible."
+    not_door: "That is absurd."
+    already_closed_male: "It is already closed!"
+    already_closed_female: "It is already closed!"
+    other_cmd_male: "You can't CLOSE it that way!"
+    other_cmd_female: "You can't CLOSE it that way!"

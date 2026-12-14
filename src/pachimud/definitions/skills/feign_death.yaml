@@ -1,0 +1,20 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: feign_death
+kind: skill
+name: feign death
+description: Pretend to be dead.
+levels:
+  monk: 2
+messages:
+  errors.not_fighting:
+    it: Ma non stai combattendo con nessuno...
+    en: But you are not fighting anything...
+  errors.mounted:
+    it: Eh certo... mentre sei in sella.
+    en: Yeah... right... while mounted.
+  player.try:
+    it: Cerchi di fingere la tua morte.
+    en: You try to fake your own demise.
+  room.dead:
+    it: '{player} e'' morto! R.I.P.'
+    en: '{player} is dead! R.I.P.'

@@ -1,0 +1,21 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: backstab
+kind: skill
+name: backstab
+description: Backstab.
+element: pierce
+levels:
+  thief: 1
+messages:
+  errors.too_big:
+    it: '{target} è troppo grosso per essere pugnalato alla schiena.'
+    en: '{target} is too big to be stabbed in the back.'
+  errors.no_weapon:
+    it: Devi impugnare un'arma per riuscirci.
+    en: You need to wield a weapon to make it a success.
+  errors.wrong_weapon:
+    it: Solo le armi perforanti o da punta vanno bene per colpire alle spalle.
+    en: Only piercing or stabbing weapons can be used for backstabbing.
+  errors.busy:
+    it: Da qui non puoi raggiungere la sua schiena.
+    en: You can't reach their back from here.

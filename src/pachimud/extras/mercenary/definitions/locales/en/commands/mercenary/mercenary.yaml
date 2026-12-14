@@ -1,0 +1,17 @@
+hire:
+  help:
+    usage: hire <mercenary>
+    description: At the mercenary agency, hires a mercenary.
+  usage: "Usage: hire <mercenary>."
+  no_agency: "There is no mercenary agency here."
+  too_many_players: "There are already enough players online in your category ({max}): play with them."
+  no_such: "There is no such mercenary at the agency."
+  too_many: "You already have all the mercenaries you can have."
+  no_money: "You do not have enough gold coins to hire him."
+  hired: "You hire {name}: you pay {cost} gold coins (first hour and agency fee). He follows you now."
+dismiss:
+  help:
+    usage: dismiss <mercenary>
+    description: Fires a mercenary who follows you.
+  no_such: "You have no such mercenary."
+  done: "You dismiss {name}."

@@ -1,0 +1,35 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: strength
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: strength
+description: Strength.
+levels:
+  mage: 6
+  sorcerer: 6
+mana: 10
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: STRENGTH
+  duration: 2 * level
+  apply:
+    strength: number(1, 4)
+messages:
+  name:
+    it: Forza
+    en: strength
+  target:
+    it: Ti senti più forte.
+    en: You feel stronger.
+  room:
+    it: '{target} sembra più forte!'
+    en: '{target} seems stronger!'
+  wear_off:
+    it: Non ti senti più così forte.
+    en: You don't feel as strong.

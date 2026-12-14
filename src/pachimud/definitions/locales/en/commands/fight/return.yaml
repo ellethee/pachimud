@@ -1,0 +1,4 @@
+return:
+  help:
+    usage: return
+    description: Return to your original form after polymorph self.

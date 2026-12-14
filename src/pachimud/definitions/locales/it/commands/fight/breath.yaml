@@ -1,0 +1,4 @@
+breath:
+  help:
+    usage: breath [bersaglio]
+    description: Soffia su un bersaglio (solo chi ha un soffio, come un drago).

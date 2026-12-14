@@ -1,0 +1,7 @@
+# Lingua (Rettiloide): si impara dal maestro di lingue, la propria di razza si sa dall inizio.
+skill_id: lang_reptilian
+kind: skill
+name: reptilian
+description: The reptilian language.
+levels: {}
+messages: {}

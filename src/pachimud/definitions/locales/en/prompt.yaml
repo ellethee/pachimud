@@ -1,0 +1,12 @@
+prompt:
+  position:
+    dead: "dead"
+    mortally_wounded: "dying"
+    incapacitated: "down"
+    stunned: "stunned"
+    sleeping: "asleep"
+    resting: "resting"
+    sitting: "sitting"
+    fighting: "fighting"
+    standing: "standing"
+    mounted: "mounted"

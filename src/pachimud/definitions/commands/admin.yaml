@@ -1,0 +1,51 @@
+# Alias e metadati dei comandi del gruppo 'admin' (Amministrazione). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  reloadlocale: {aliases: [lload], min_level: 51}
+  reloadcode: {aliases: [cload], min_level: 51}
+  reloadzone: {aliases: [zload], min_level: 51}
+  resetzone: {aliases: [zreset], min_level: 51}
+  nohassle:
+    type: toggle
+    group: admin
+    description: "Attiva o disattiva `NO_HASSLE`: le trappole non scattano. Solo per gli immortali."
+    flag: nohassle
+    messages: {"on": commands.admin.nohassle.player.enabled, "off": commands.admin.nohassle.player.disabled}
+    before: racewar
+    min_level: 51
+  racewar: {min_level: 51}
+  nokill:
+    type: toggle
+    group: admin
+    description: "Attiva o disattiva `nokill`: con `nokill` nessuno puo' attaccare un altro giocatore."
+    flag: nokill
+    scope: server
+    messages: {"on": commands.admin.nokill.player.on, "off": commands.admin.nokill.player.off}
+    before: eclipse
+    min_level: 51
+  noportal:
+    type: toggle
+    group: admin
+    description: "Attiva o disattiva `interven portal`: nessuno puo' aprire portali (`portal`, `doorway`)."
+    flag: noportal
+    scope: server
+    messages: {"on": commands.admin.noportal.player.on, "off": commands.admin.noportal.player.off}
+    before: eclipse
+    min_level: 51
+  noastral:
+    type: toggle
+    group: admin
+    description: "Attiva o disattiva `interven astral`: nessuno puo' viaggiare nel piano astrale."
+    flag: noastral
+    scope: server
+    messages: {"on": commands.admin.noastral.player.on, "off": commands.admin.noastral.player.off}
+    before: eclipse
+    min_level: 51
+  nosummon:
+    type: toggle
+    group: admin
+    description: "Attiva o disattiva `interven summon`: nessuno puo' evocare (`summon`, incantesimo e potere psionico)."
+    flag: nosummon
+    scope: server
+    messages: {"on": commands.admin.nosummon.player.on, "off": commands.admin.nosummon.player.off}
+    min_level: 51
+  eclipse: {min_level: 51}

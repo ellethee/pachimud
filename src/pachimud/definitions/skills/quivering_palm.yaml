@@ -1,0 +1,26 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: quivering_palm
+kind: skill
+name: quivering palm
+description: The monk's deadly vibrating palm.
+levels:
+  monk: 30
+messages:
+  errors.who:
+    it: Su chi vuoi usare il favoloso palmo vibrante?
+    en: On whom do you want to use the fabulous quivering palm?
+  errors.close:
+    it: Non riesci ad avvicinarti abbastanza.
+    en: You can't get close enough.
+  errors.humanoid:
+    it: Rispondono alle vibrazioni solo gli umanoidi.
+    en: Only humanoids respond to the vibrations.
+  player.start:
+    it: Cominci a generare una vibrazione con il palmo della tua mano.
+    en: You begin to generate a vibration with the palm of your hand.
+  errors.once:
+    it: Puoi farlo solo una volta alla settimana.
+    en: You can only do this once a week.
+  player.fail:
+    it: La vibrazione si spegne inefficace.
+    en: The vibration dies out ineffectually.

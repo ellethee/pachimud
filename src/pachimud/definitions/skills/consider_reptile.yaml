@@ -1,0 +1,7 @@
+# Abilita': le insegna il maestro di lore (un mob con `teaches_skill_ids`), non una gilda; si possono anche assegnare (razza, estensione, immortale). I testi stanno qui, per lingua.
+skill_id: consider_reptile
+kind: skill
+name: consider reptile
+description: Knowledge of reptiles.
+levels: {}
+messages: {}

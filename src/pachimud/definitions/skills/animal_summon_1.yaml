@@ -1,0 +1,58 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: animal_summon_1
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: animal summon one
+description: Animal summon one.
+levels:
+  druid: 15
+  ranger: 20
+mana: 15
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+effects:
+- type: summon
+  mob_range:
+  - 9007
+  - 9011
+  count: 4
+  outdoors: true
+  charm: charisma
+  cooldown:
+    name: ANIMAL_SUM
+    ticks: 48
+messages:
+  name:
+    it: Evoca animali I
+    en: animal summon one
+  arrives:
+    it: '{player} arriva improvvisamente.'
+    en: '{player} suddenly arrives.'
+  tunnel:
+    it: Non c'è abbastanza spazio qui per evocarlo.
+    en: There isn't enough room in here to summon that.
+  failed:
+    it: L'evocazione è fallita.
+    en: The summons failed.
+  refuses:
+    it: '{target} guarda la dimensione del tuo gruppo e si rifiuta di seguirti!'
+    en: '{target} looks at the size of your party and refuses to follow you!'
+  refuses.room:
+    it: '{target} guarda la dimensione del gruppo di {player} e si rifiuta di seguirlo!'
+    en: '{target} looks at the size of {player}''s party and refuses to follow!'
+  outdoors:
+    it: Puoi farlo solo all'aperto.
+    en: You can only do this outdoors.
+  cooldown:
+    it: Puoi farlo solo ogni 48 ore.
+    en: You can only do this every 48 hours.
+  you:
+    it: Esegui il rituale dell'evocazione.
+    en: You perform the summoning ritual.
+  room:
+    it: '{player} esegue uno strano rituale.'
+    en: '{player} performs a strange ritual.'

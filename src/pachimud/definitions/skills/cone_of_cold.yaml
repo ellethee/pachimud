@@ -1,0 +1,62 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cone_of_cold
+kind: spell
+item_types: [scroll, wand]
+name: cone of cold
+description: Cone of cold.
+element: cold
+levels:
+  mage: 17
+  sorcerer: 17
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 40
+effects:
+- type: damage
+  amount: dice(level, 5)
+  area: true
+  save: spell
+messages:
+  name:
+    it: Raggio gelido
+    en: cone of cold
+  kill.you:
+    it: '{player} viene ridotto in un cubetto di ghiaccio dal tuo cono congelante.'
+    en: '{target} is reduced to an ice cube by your cone of cold.'
+  kill.victim:
+    it: Vieni ghiacciato fino alle ossa dal cono congelante di {player}.
+    en: You are frozen to the bone by {player}'s cone of cold.
+  kill.room:
+    it: '{player} uccide {target} con un cono congelante.'
+    en: '{player} kills {target} with a cone of cold.'
+  miss.you:
+    it: '{target} sorride al tuo cono congelante, e si sposta dalla traiettoria.'
+    en: '{target} smiles at your cone of cold and steps out of its path.'
+  miss.victim:
+    it: Ti sposti dalla traiettoria del cono congelante di {player}.
+    en: You step out of the path of {player}'s cone of cold.
+  miss.room:
+    it: '{target} schiva abilmente il cono congelante di {player}.'
+    en: '{target} skilfully dodges {player}''s cone of cold.'
+  hit.you:
+    it: Colpisci {target} con il tuo cono congelante.
+    en: You hit {target} with your cone of cold.
+  hit.victim:
+    it: '{player} ti colpisce con il suo cono congelante.. brrrrrrrrr.'
+    en: '{player} hits you with a cone of cold.. brrrrrrrrr.'
+  hit.room:
+    it: '{player} colpisce {target} con il suo cono congelante.'
+    en: '{player} hits {target} with a cone of cold.'
+  cast.you:
+    it: Un cono di aria gelida si apre davanti a te
+    en: A cone of freezing air fans out before you
+  cast.room:
+    it: '{player} lancia un cono di ghiaccio dalla punta delle dita!'
+    en: '{player} sends a cone of ice shooting from the fingertips!'
+  avoid:
+    it: Riesci ad evitare il cono!
+    en: You are able to avoid the cone!

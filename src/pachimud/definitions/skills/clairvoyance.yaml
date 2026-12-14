@@ -1,0 +1,41 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: clairvoyance
+kind: spell
+item_types: [scroll, wand, staff]
+name: clairvoyance
+description: Clairvoyance.
+levels:
+  psi: 8
+mana: 45
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: SCRYING
+  duration: '3'
+  unless_affected:
+  - SCRYING
+messages:
+  name:
+    it: Chiaroveggenza
+    en: clairvoyance
+  already:
+    it: Sei già chiaroveggente.
+    en: You are already clairvoyant.
+  target:
+    it: 'Apri gli occhi della tua mente ai paesaggi vicini.'
+    en: You open your mind's eye to nearby visions and sights.
+  room:
+    it: '{target} medita per un istante.'
+    en: '{target} meditates for a moment.'
+  wear_off:
+    it: 'Non riesci piu'' a concentrarti su visioni remote.'
+    en: Your clairvoyance fades.
+  look:
+    it: '{target} ha lo sguardo perso nelle visioni'
+    en: '{target} has a far-away look in the eyes'

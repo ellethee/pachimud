@@ -1,0 +1,38 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: blessing
+kind: skill
+name: blessing
+description: Request a blessing from your deity.
+levels:
+  paladin: 1
+messages:
+  errors.mana:
+    it: Non hai le risorse spirituali per farlo adesso.
+    en: You haven't the spiritual resources to do that now.
+  errors.once:
+    it: Puoi chiedere una benedizione alla tua divinita' solo una volta ogni 3 giorni.
+    en: You can only request a blessing from your deity once every 3 days.
+  player.fail:
+    it: Non riesci a ottenere la benedizione del tuo dio.
+    en: You fail to bestow your god's blessing.
+  errors.who:
+    it: CHI vuoi benedire?
+    en: WHO do you wish to bless?
+  player.despised:
+    it: Sei cosi' disprezzato dal tuo dio che ti punisce!
+    en: You are so despised by your god that he punishes you!
+  errors.nobody:
+    it: Non c'e' nessuno nel tuo gruppo da benedire.
+    en: There's no one in your group to bless.
+  target.holy:
+    it: Una sensazione sublime di potere sacro ti pervade!
+    en: An awesome feeling of holy power overcomes you!
+  room.done:
+    it: '{player} chiede alla sua divinita'' di benedire {target}!'
+    en: '{player} asks their deity to bless {target}!'
+  player.done:
+    it: Preghi per una benedizione su {target}!
+    en: You pray for a blessing on {target}!
+  target.done:
+    it: La divinita' di {player} ti benedice!
+    en: '{player}''s deity blesses you!'

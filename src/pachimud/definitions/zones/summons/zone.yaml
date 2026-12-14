@@ -1,0 +1,14 @@
+---
+# Prototipi di serie dei mob e degli oggetti che le magie evocano (elementali, golem, servitori, zombie, monsum, animal
+# summon, familiar, forme di polymorph self, pietre del conjure elemental): vedi README.md in questa cartella.
+zone_id: summons
+vnum: 9999
+name: Evocazioni (prototipi di serie)
+builder: PachiMud
+description: Solo prototipi riservati ai vnum evocati dalle magie; nessuna stanza e nessun reset.
+bottom_vnum: 0
+top_vnum: -1
+max_level: 1
+reset_mode: NEVER
+prototypes_only: true
+enabled: true

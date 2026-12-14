@@ -1,0 +1,40 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: faerie_fog
+kind: spell
+item_types: []
+name: faerie fog
+description: Faerie fog.
+levels:
+  druid: 10
+  cleric: 11
+  mage: 16
+mana: 15
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: faerie_fog
+messages:
+  name:
+    it: Nebbia fatata
+    en: faerie fog
+  cast.you:
+    it: Fai schioccare le dita e un banco di nebbia purpurea sgorga dalle tue mani.
+    en: You snap your fingers and a bank of purple fog billows forth.
+  cast.room:
+    it: '{player} fa schioccare le dita e un banco di nebbia purpurea sgorga dalle sue mani.'
+    en: '{player} snaps their fingers and a bank of purple fog billows forth.'
+  brief.victim:
+    it: Vieni svelato per un istante, ma sparisci di nuovo.
+    en: You are briefly revealed, but disappear again.
+  brief.room:
+    it: '{target} viene svelato per un istante, ma sparisce di nuovo.'
+    en: '{target} is briefly revealed, but disappears again.'
+  revealed.victim:
+    it: Vieni svelato!
+    en: You are revealed!
+  revealed.room:
+    it: '{target} viene svelato!'
+    en: '{target} is revealed!'

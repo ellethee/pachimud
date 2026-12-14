@@ -1,0 +1,182 @@
+skills:
+  swim:
+    help:
+      usage: swim
+      description: "Swim for a while, breathing under water (then you are exhausted)."
+  sign:
+    help:
+      usage: sign <message>
+      description: "Speak with hand signs: only those who know the skill understand."
+  tan:
+    help:
+      usage: tan <carcass> <shield|jacket|boots|gloves|leggings|sleeves|helmet|bag>
+      description: "Tan the hide of a carcass into armor (barbarians, warriors and rangers)."
+  disguise:
+    help:
+      usage: disguise
+      description: "Disguise yourself so mobs forget who you are (once a day)."
+  carve:
+    help:
+      usage: carve <corpse>
+      description: "Carve a ration from a corpse (rangers)."
+  spy:
+    help:
+      usage: spy
+      description: "You look beyond the exits (rangers)."
+  doorway:
+    help:
+      usage: doorway <chi>
+      description: "Opens a portal to a person and steps through."
+  portal:
+    help:
+      usage: portal <chi>
+      description: "Opens a portal to a person and brings your group."
+  summon:
+    help:
+      usage: summon <chi>
+      description: "Brings a person here."
+  canibalize:
+    help:
+      usage: canibalize <punti>
+      description: "Converts hit points into mana, doubled."
+  flame:
+    help:
+      usage: flame
+      description: "A flaming aura around you."
+  aura:
+    help:
+      usage: aura
+      description: "See auras (detect evil and detect magic)."
+  great:
+    help:
+      usage: great
+      description: "Enhanced sight (detect invisible, sense life, true sight)."
+  blast:
+    help:
+      usage: blast [chi]
+      description: "A blast of psionic energy against an enemy."
+  hypnotize:
+    help:
+      usage: hypnotize <chi>
+      description: "Hypnotizes a creature: it follows you for 36 ticks."
+  scry:
+    help:
+      usage: scry <chi>
+      description: "See the room of a distant person."
+  psinvis:
+    help:
+      usage: psinvis
+      description: "Psionic invisibility."
+  adrenalize:
+    help:
+      usage: adrenalize <chi>
+      description: "More damage, less accuracy and defence for 5 ticks."
+  meditate:
+    help:
+      usage: meditate
+      description: "Meditate: more mana for 2 ticks."
+  shield:
+    help:
+      usage: shield
+      description: "A psionic shield that improves AC."
+  esp:
+    help:
+      usage: esp
+      description: "Open your mind to others' thoughts."
+  mind:
+    help:
+      usage: mind 'power' [target]
+      description: Use a psionic power (psionicists only).
+  memorize:
+    help:
+      usage: memorize ['spell']
+      description: The sorcerer studies a spell; without arguments shows the spellbook.
+  recall:
+    help:
+      usage: recall 'spell' [target]
+      description: The sorcerer casts a memorized spell without using mana.
+  practice:
+    help:
+      usage: practice [skill]
+      description: 'At a guildmaster: list what you can practice or practice one.'
+    errors:
+      no_guildmaster: There is no guildmaster here.
+      unknown: You know nothing about that.
+      too_weak: You are not powerful enough to learn it.
+      master_too_weak: I am not powerful enough to teach you that.
+      no_practices: You cannot learn anything more for now.
+      nothing_more: I can teach you no more about this. You can only improve by using it.
+    player:
+      header: 'You have {count} practice sessions. You can practice:'
+      train: You practice for a while...
+      expert: You are an expert in this.
+  skills:
+    help:
+      usage: skills
+      description: List the skills and spells you know.
+    errors:
+      none: You do not know any skill yet.
+  how_good:
+    not_learned: (not learned)
+    awful: (awful)
+    bad: (bad)
+    poor: (poor)
+    average: (average)
+    fair: (fair)
+    good: (good)
+    very_good: (very good)
+    superb: (superb)
+  sneak:
+    help:
+      usage: sneak
+      description: Move silently for a while (repeat to stop). Thieves.
+  scan:
+    help:
+      usage: scan [direction]
+      description: Look into the nearby rooms to see who is there (immortals only; mortals use track).
+  first:
+    help:
+      usage: first aid
+      description: Dress your wounds as best you can (first aid). Paladins and rangers.
+  find:
+    help:
+      usage: find <food|water>
+      description: Search for something to eat or drink outdoors. Rangers.
+    errors:
+      usage: Find what?!?!?
+  allspells:
+    help:
+      usage: allspells
+      description: List all spells with their mana cost and each class's level.
+  hide:
+    help:
+      usage: hide
+      description: Hide in the shadows until your next command.
+  steal:
+    help:
+      usage: steal <item|coins> <victim>
+      description: Steals an item or some gold from someone in the room. Thieves.
+  cast:
+    help:
+      usage: cast '<spell>' [target]
+      description: 'Casts a spell: you need the class level, the mana and your concentration.'
+memorize:
+  header: "You can memorize one spell {per_spell} times.\r\nYou can memorize at most {total} spells in all.\r\nYou currently have {now} spells memorized.\r\n"
+  book: "Your spellbook holds these spells:"
+  start: "You open your spellbook and begin to read and meditate."
+  room: "{player} opens a spellbook and begins to read and meditate."
+  stop: "You stop memorizing and meditating."
+  errors:
+    fight: "I think you should go and fight..."
+    steal: "I think you should go and steal..."
+    meditate: "I think you should go and meditate..."
+    not_your_way: "This is not your way of casting spells..."
+    not_humanoid: "I am sorry but you do not have the right form."
+    too_many: "You cannot learn all these spells at the same time."
+    sit: "You cannot concentrate unless you sit down."
+    not_found: "You leaf through your spellbook but cannot find that spell."
+    not_memorizable: "This is not a spell that can be memorized."
+    not_learned: "You have not learned this spell in the right way."
+    too_weak: "You are not powerful enough to use this spell."
+    again: "You cannot memorize this spell any more."
+    mind_full: "Your mind cannot memorize any more spells!"

@@ -1,0 +1,4 @@
+quivering:
+  help:
+    usage: quivering [bersaglio]
+    description: 'Il palmo vibrante: puo'' uccidere un umanoide (monaci di livello 30, una volta alla settimana).'

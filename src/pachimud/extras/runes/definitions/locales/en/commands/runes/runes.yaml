@@ -1,0 +1,42 @@
+runes:
+  help:
+    usage: runes
+    description: Shows your accumulated runes and how many runed objects you own (rune).
+runed:
+  help:
+    usage: runed
+    description: Lists your runed objects (runati).
+  header: "Your runed objects:"
+  none: "  None."
+sacrifice:
+  help:
+    usage: sacrifice <object>
+    description: Sacrifices an object to the Immortals, irreversibly (sacrifico).
+  what: Sacrifice what?
+  nothing: You find nothing like that.
+  refused: You cannot sacrifice an object that is not yours.
+  me: "You sacrifice {what} to the Immortals."
+  room: "{player} sacrifices {what} to the Immortals."
+giverunes:
+  help:
+    usage: giverunes <name> <runes>
+    description: Immortals, gives or takes runes from a player.
+runeobject:
+  help:
+    usage: runeobject <name> <object>
+    description: Immortals, runes a player's object making it exclusively theirs.
+show: "You have {runes} runes and {objects} runed objects."
+give:
+  usage: "Usage: giverunes <name> <runes>"
+  nobody: There is nobody by that name.
+  done: "{player} now has {runes} runes."
+rune:
+  usage: "Usage: runeobject <name> <object>"
+  done: "{object} is now runed and exclusively owned by {player}."
+errors:
+  no_runes: The object is marked as not runable.
+  rare: Rare and legendary objects cannot be runed.
+  runed: The object is already runed.
+  reforged: Reforged objects cannot be runed.
+  clan: Clan objects cannot be runed.
+  reward: Prize objects given by the Immortals cannot be runed.

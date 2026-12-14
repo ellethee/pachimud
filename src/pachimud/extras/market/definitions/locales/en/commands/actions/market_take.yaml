@@ -1,0 +1,3 @@
+take:
+  player:
+    market_raw: "{object} is a market raw material: use `market collect`."

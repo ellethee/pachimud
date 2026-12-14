@@ -1,0 +1,62 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: ice_storm
+kind: spell
+item_types: [scroll, wand]
+name: ice storm
+description: Ice storm.
+element: cold
+levels:
+  mage: 11
+  sorcerer: 11
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 20
+effects:
+- type: damage
+  amount: dice(level, 4)
+  area: true
+  save: spell
+messages:
+  name:
+    it: Tempesta di ghiaccio
+    en: ice storm
+  kill.you:
+    it: '{target} viene frantumato in mille pezzi dalla tua tempesta di ghiaccio.'
+    en: You smash {target} into a thousand pieces with your ice storm.
+  kill.victim:
+    it: Vieni frantumato in mille pezzi dalla tempesta di ghiaccio di {player}.
+    en: You are smashed into a thousand pieces by {player}'s ice storm.
+  kill.room:
+    it: '{target} viene frantumato in mille pezzi dalla tempesta di ghiaccio di {player}.'
+    en: '{target} is smashed into a thousand pieces by {player}''s ice storm.'
+  miss.you:
+    it: '{target} riesce a ripararsi dalla tua tempesta di ghiaccio.'
+    en: '{target} manages to find shelter from your ice storm.'
+  miss.victim:
+    it: Cerchi di schivare la tempesta di ghiaccio creata da {player}.
+    en: You try to dodge the ice storm {player} created.
+  miss.room:
+    it: '{target} schiva la tempesta di ghiaccio di {player}.'
+    en: '{target} dodges the ice storm of {player}.'
+  hit.you:
+    it: Colpisci duramente {target} con la tua tempesta di ghiaccio.
+    en: You hit {target} hard with your ice storm.
+  hit.victim:
+    it: '{player} ti colpisce violentemente con una tempesta di ghiaccio.'
+    en: '{player} hits you violently with an ice storm.'
+  hit.room:
+    it: '{player} colpisce duramente {target} con una tempesta di ghiaccio.'
+    en: '{player} hits {target} hard with an ice storm.'
+  cast.you:
+    it: Evochi una tempesta di ghiaccio
+    en: You conjure a storm of ice
+  cast.room:
+    it: '{player} evoca una tempesta di ghiaccio!'
+    en: '{player} conjures an ice storm!'
+  avoid:
+    it: Riesci a schivare la tempesta!
+    en: You are able to dodge the storm!

@@ -1,0 +1,9 @@
+language:
+  help:
+    usage: language [codice]
+    description: Mostra o cambia la lingua dei messaggi.
+  player:
+    current: 'Lingua: {current}. Disponibili: {available}.'
+    changed: Lingua cambiata in {language}.
+  errors:
+    unknown: 'Lingua ''{code}'' sconosciuta. Disponibili: {available}.'

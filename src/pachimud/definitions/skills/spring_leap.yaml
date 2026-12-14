@@ -1,0 +1,60 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: spring_leap
+kind: skill
+name: spring leap
+description: Leap into a fight from the ground.
+levels:
+  monk: 1
+# Il comando `springleap` (`type: skill` in commands/fight.yaml) esegue questa azione (skill/actions.py, docs/estendere.md).
+action:
+  peaceful: true
+  ability: springleap
+  no_target: "skill:spring_leap.errors.who"
+  self_target: null  # prima la posizione, poi "contro te stesso" (il controllo `self` sotto)
+  checks:
+    - {if: "position > SITTING or not fighting", say: "skill:spring_leap.errors.position"}
+    - {if: self, say: "skill:spring_leap.errors.self"}
+    - {if: "attackers > 3", say: fight.skill.no_space}
+    - {if: "victim_attackers >= 3", say: "skill:spring_leap.errors.close"}
+  before:
+    - {type: message, key: leap}
+  roll: "number(1, 101)"
+  success:  # un calcio da meta' livello se colpisce, e ci si rialza
+    - {type: damage, amount: "level // 2", to_hit: true}
+    - {type: wait, who: victim, pulses: pulse, if: victim_alive}
+    - {type: wait, pulses: pulse}
+    - {type: position, position: STANDING}
+    - {type: update_pos}
+  failure:  # si rovina a terra
+    - {type: damage, amount: 0, if: victim_alive}
+    - {type: learn, cap: 90, if: victim_alive}
+    - {type: message, key: fail, if: victim_alive}
+    - {type: wait, pulses: "pulse * 3"}
+messages:
+  errors.who:
+    it: Spring-leap a chi?
+    en: Spring-leap at whom?
+  errors.position:
+    it: Non sei nella giusta posizione per farlo!
+    en: You are not in the right position for that!
+  errors.self:
+    it: Non mi va di scherzare oggi...
+    en: I don't feel like joking today...
+  errors.close:
+    it: Non riesci ad avvicinarti abbastanza.
+    en: You can't get close enough.
+  player.leap:
+    it: Sali a gamba tesa verso {target}.
+    en: You leap at {target} with a stiff leg.
+  target.leap:
+    it: '{player} salta a gamba tesa verso di te.'
+    en: '{player} leaps at you with a stiff leg.'
+  room.leap:
+    it: '{player} fa un''abile mossa allungando una gamba verso {target}.'
+    en: '{player} makes a skillful move, extending a leg toward {target}.'
+  player.fail:
+    it: Rovini a terra rumorosamente.
+    en: You crash to the ground noisily.
+  room.fail:
+    it: '{player} rovina a terra rumorosamente.'
+    en: '{player} crashes to the ground noisily.'

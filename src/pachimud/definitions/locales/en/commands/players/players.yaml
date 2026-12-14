@@ -1,0 +1,80 @@
+who:
+  help:
+    usage: who [-g] [name]
+    description: Lists the connected players (-g only the gods, a word to look up a name).
+  header:
+    all: "{m}                       Players on {server}\r\n                       ---------------------------{x}"
+    zone: "{m}Players\r\n-------{x}"
+  line: "{W}{label} {m}: {x}{name} {title}"
+  clan_captain: "Clan Leader"
+  zone_line: "{B}{name:<25} - {room}{x}"
+  afk: " {K}[AFK]{x}"
+  pkill: " {r}[PKILL]{x}"
+  total: "{m}Total visible players: {W}{count}{x}"
+  total_gods: "{m}Total visible deities: {W}{count}{x}"
+  rank:
+    newbie: Newbie
+    chump: Chump
+    medium: Medium
+    expert: Expert
+    adept: Adept
+    r51: Immortal
+    r52: Saint
+    r53: Creator
+    r54: Angel
+    r55: Demigod
+    r56: God
+    r57: Greater God
+    r58: God of Judgment
+    r59: Creator God
+    r60: God of Gods
+whozone:
+  help:
+    usage: whozone [name]
+    description: Lists the connected players in your zone.
+where:
+  help:
+    usage: where [name]
+    description: Where someone is (in your zone; immortals anywhere).
+  what: What are you looking for?
+  no_where: You cannot use where from here.
+  header: "Players:"
+  none: I can't find anything like that.
+  carried: carried by {who}
+  worn: worn by {who}
+  in_object: in {object}
+title:
+  help:
+    usage: title <title>
+    description: Changes the title shown after your name.
+  done: "Your title has been set to: <{title}>"
+  too_long: Line too long, truncated.
+save:
+  help:
+    usage: save
+    description: Saves your character.
+  done: Your image is now engraved on the tablets of the Gods.
+alias:
+  help:
+    usage: alias [number command]
+    description: Without arguments lists your aliases; with a number from 0 to 9 and a command it defines one (you use it by typing the number).
+  none: You have no aliases defined!
+  digits: Numbers between 0 and 9, please.
+  need_command: You must supply a command to alias.
+  nested: You can't use an alias inside an alias.
+  itself: You can't use the word 'alias' in an alias.
+  long: The alias must be shorter than 80 characters.
+prompt:
+  help:
+    usage: prompt [number | mask]
+    description: "Sets the prompt: a preset number or a mask (%h hit points, %H maximum, %m mana, %v movement, %g coins, %x exp to next level, %C opponent condition, %S protections)."
+  current: "Your current prompt is: {prompt}"
+  eh: Eh?
+  invalid: Invalid prompt number.
+whois:
+  help:
+    usage: whois <name>
+    description: Tells you whether a player with that name exists.
+  usage: "To check whether a player exists use: whois <name>"
+  not_found: There is no player with that name.
+  private: "{name} has no public email address."

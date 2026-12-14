@@ -1,0 +1,56 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fire_servant
+kind: spell
+item_types: [scroll, staff]
+name: fire servant
+description: Fire servant.
+levels:
+  druid: 35
+mana: 30
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+effects:
+- type: summon
+  mobs:
+  - 40
+  count: 1
+  outdoors: true
+  duration: 24
+  cooldown:
+    name: FIRE_SERVANT
+    ticks: 24
+messages:
+  name:
+    it: Servo di fuoco
+    en: fire servant
+  arrives:
+    it: '{player} appare attraverso una momentanea smagliatura del tessuto spazio-tempo.'
+    en: '{player} appears through a momentary rip in the fabric of space-time.'
+  tunnel:
+    it: Non c'è abbastanza spazio qui per evocarlo.
+    en: There isn't enough room in here to summon that.
+  failed:
+    it: Nessuno disponibile.
+    en: None available.
+  outdoors:
+    it: Puoi farlo solo all'aperto.
+    en: You can only do this outdoors.
+  cooldown:
+    it: Puoi farlo solo ogni 24 ore.
+    en: You can only do this every 24 hours.
+  refuses:
+    it: '{target} dice ''Non ho nessuna intenzione di confondermi con quella folla!'''
+    en: '{target} says ''No way I''m hanging with that crowd!'''
+  refuses.room:
+    it: '{target} dice ''Non ho nessuna intenzione di confondermi con quella folla!'''
+    en: '{target} says ''No way I''m hanging with that crowd!'''
+  you:
+    it: Esegui il rituale dell'evocazione.
+    en: You perform the summoning ritual.
+  room:
+    it: '{player} esegue uno strano rituale.'
+    en: '{player} performs a strange ritual.'

@@ -1,0 +1,45 @@
+# Magia: variante gelida di `missile magico`, stesso danno, elemento freddo. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cold_missile
+kind: spell
+item_types:
+- scroll
+- wand
+name: cold missile
+description: Cold missile.
+levels:
+  necromancer: 1
+element: cold
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 10
+effects:
+- type: damage
+  amount: dice(level // 2 + 1, 4) + level // 2 + 1
+messages:
+  name:
+    it: Missile freddo
+    en: cold missile
+  hit.you:
+    it: Il tuo missile freddo gela {target}.
+    en: Your cold missile chills {target}.
+  hit.victim:
+    it: Il missile freddo di {player} ti gela.
+    en: '{player}''s cold missile chills you.'
+  hit.room:
+    it: Il missile freddo di {player} gela {target}.
+    en: '{player}''s cold missile chills {target}.'
+  kill.you:
+    it: Il tuo missile freddo congela {target}.
+    en: Your cold missile freezes {target} solid.
+  kill.victim:
+    it: Il missile freddo di {player} ti congela.
+    en: '{player}''s cold missile freezes you solid.'
+  kill.room:
+    it: Il missile freddo di {player} congela {target}.
+    en: '{player}''s cold missile freezes {target} solid.'

@@ -1,0 +1,4 @@
+read:
+  help:
+    usage: read <cosa>
+    description: Leggi qualcosa (come look at).

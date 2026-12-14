@@ -1,0 +1,29 @@
+menu:
+  help:
+    usage: menu
+    description: Shows the tavern's dish of the day and its price.
+  dish: "The dish of the day is {dish}, at {price} coins."
+meal:
+  help:
+    usage: meal [meal]
+    description: Orders and eats the dish of the day, which fully satisfies hunger and thirst.
+  player: "You eat {dish} at the table and pay {price} coins. You feel completely full."
+  room: "{player} eats {dish} at the table."
+treat:
+  help:
+    usage: treat <meal|drink> <name>
+    description: Treats another character in the tavern to a meal or a drink.
+  usage: "What do you want to offer (meal or drink), and to whom?"
+  no_target: "You see nobody by that name to treat."
+  meal:
+    player: "You treat {target} to {dish} and pay {price} coins."
+    target: "{player} treats you to {dish}: you feel completely full."
+    room: "{player} treats {target} to {dish}."
+  drink:
+    player: "You buy {target} a drink and pay {price} coins."
+    target: "{player} buys you a drink: you are no longer thirsty."
+    room: "{player} buys {target} a drink."
+errors:
+  not_here: Sorry, but you can't do that here!
+  no_dish: There is no dish of the day in this tavern today.
+  no_money: "You don't have enough coins: it costs {price} coins."

@@ -1,0 +1,11 @@
+objectives:
+  help:
+    usage: objectives [pg]
+    description: "The objectives of your game profile and their progress; with a name, a comparison with another connected player."
+  header: "Objectives completed: {done} of {total} ({tracked} already measurable in this game)."
+  done: completed
+  progress: "{value}/{target}"
+  not_tracked: not measurable yet
+  compare: "{name}: you {mine} - {other} {theirs}"
+  nobody: There is no player with that name in the game.
+  unavailable: "This option (rare, ranking) is not available yet."

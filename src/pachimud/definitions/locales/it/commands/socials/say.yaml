@@ -1,0 +1,9 @@
+say:
+  help:
+    usage: say <messaggio>
+    description: Invia un messaggio a tutti nella stanza.
+  player:
+    message: "{c}Tu dici: {message}{x}"
+  room:
+    message: "{c}{sender} dice: {message}{x}"
+    unknown: "{c}{sender} parla una lingua che non riesci a capire.{x}"

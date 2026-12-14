@@ -1,0 +1,157 @@
+clanlist:
+  help:
+    usage: clanlist
+    description: Elenca i clan con sigla, membri e gloria (cllista).
+claninfo:
+  help:
+    usage: claninfo
+    description: Informazioni sul tuo clan e sulla tua posizione (clinfo).
+clanleave:
+  help:
+    usage: clanleave
+    description: Abbandona il tuo clan (clesci).
+clanadd:
+  help:
+    usage: clanadd <nome>
+    description: Aggiunge un personaggio al clan come aspirante, livello sociale 1 o 2 (claggiungi).
+clanmerc:
+  help:
+    usage: clanmerc <nome>
+    description: Aggiunge un mercenario fino al prossimo riavvio, livello sociale 1 o 2 (clmercenario).
+clanremove:
+  help:
+    usage: clanremove <nome>
+    description: Toglie un membro dal clan, solo comandanti (cltogli).
+clanlevel:
+  help:
+    usage: clanlevel <nome> <livello 1-10> <sociale|militare>
+    description: Cambia il livello sociale o militare di un membro, solo comandanti (clcambia).
+clantitle:
+  help:
+    usage: clantitle <livello 1-10> <sociale|militare> <titolo>
+    description: Imposta il titolo di un livello di clan, solo comandanti (cltitolo).
+clanvote:
+  help:
+    usage: clanvote <nome>
+    description: Vota un comandante come Capoclan, livello sociale 1 o 2 (clvoto).
+clanshout:
+  help:
+    usage: clanshout | clanshout imposta <testo>
+    description: Urla l'urlo del clan; il Capoclan lo imposta (clurlo).
+clansay:
+  help:
+    usage: clansay <frase>
+    description: Parla a tutti i membri del clan collegati, serve gloria 30 (cldico).
+noclan:
+  help:
+    usage: noclan
+    description: Disattiva o riattiva l'ascolto del canale di clan.
+clandiary:
+  help:
+    usage: clandiary [n | letto | scrivi]
+    description: Legge il diario di clan; il Capoclan vi scrive (cldiario).
+clanfound:
+  help:
+    usage: clanfound <sigla> <capoclan> <nome del clan>
+    description: Immortali, fonda un clan con il suo Capoclan.
+clandisband:
+  help:
+    usage: clandisband <sigla>
+    description: Immortali, scioglie un clan.
+clanglory:
+  help:
+    usage: clanglory <sigla> <punti>
+    description: Immortali, aggiunge o toglie punti gloria a un clan.
+list:
+  none: "Non c'e' nessun clan."
+  header: "Clan:"
+  row: "  [{tag}] {name}: {members} membri, gloria {glory} (record {record})"
+info:
+  header: "Clan {name} [{tag}]"
+  glory: "Gloria: {glory} (record storico {record})"
+  bank: "Banca dei punti esperienza: {xp}"
+  members: "Membri: {members}"
+  diary: "Diario: {notes} note, {unread} da leggere"
+  you: "Tu: livello sociale {social} {social_title}, livello militare {military} {military_title}"
+  captain_you: "Sei il Capoclan."
+  vote: "Il tuo voto per il Capoclan: {name}"
+  member: "  {name}: sociale {social}, militare {military} {flag}"
+  captain: "(Capoclan)"
+  mercenary: "(mercenario)"
+leave:
+  done: "Hai abbandonato il clan {clan}."
+add:
+  done: "{name} e' stato aggiunto al clan come aspirante."
+merc:
+  done: "{name} e' stato aggiunto al clan come mercenario fino al prossimo riavvio."
+remove:
+  done: "{name} e' stato tolto dal clan."
+level:
+  usage: "Uso: clanlevel <nome> <livello 1-10> <sociale|militare>"
+  done: "{name} e' ora di livello {level}."
+title:
+  usage: "Uso: clantitle <livello 1-10> <sociale|militare> <titolo>"
+  done: "Il titolo del livello {level} e' ora: {title}"
+vote:
+  done: "Hai votato {name} come Capoclan."
+shout:
+  usage: "Uso: clanshout imposta <testo>"
+  set: "Urlo di clan impostato."
+  none: "Il Capoclan non ha ancora impostato l'urlo di clan."
+  said: "{name} urla per il clan {clan}: '{text}'"
+say:
+  what: "Cosa vuoi dire al tuo clan?"
+  said: "[CLAN] {name}: {text}"
+channel:
+  muted: "Non ascolti piu' il canale di clan."
+  listening: "Ascolti di nuovo il canale di clan."
+found:
+  usage: "Uso: clanfound <sigla> <capoclan> <nome del clan>"
+  usage_disband: "Uso: clandisband <sigla>"
+  usage_glory: "Uso: clanglory <sigla> <punti>"
+  done: "Clan {tag} fondato."
+  disbanded: "Clan {tag} sciolto."
+  glory: "Gloria del clan {tag}: {glory}"
+diary:
+  intro: "Scrivi la nota del diario di clan."
+  written: "Nota aggiunta al diario."
+  all_read: "Tutte le note sono segnate come lette."
+  no_note: "Non c'e' una nota con questo numero."
+  none_unread: "Non ci sono note da leggere."
+  usage: "Uso: clandiary [n | letto | scrivi]"
+  note: "Nota {n}/{total} del {date}: {text}"
+  unread: "Il diario del tuo clan ha {count} note nuove."
+  captain: "{name} e' il nuovo Capoclan."
+  left: "{name} ha abbandonato il clan."
+  added: "{name} e' stato aggiunto al clan come aspirante."
+  mercenary: "{name} e' stato arruolato come mercenario."
+  removed: "{name} e' stato tolto dal clan."
+  social: "{name} e' passato al livello sociale {level}."
+  military: "{name} e' passato al livello militare {level}."
+  title: "Il titolo del livello {kind} {level} e' ora: {title}"
+  glory: "Gloria {delta}: ora {glory}."
+  captain_note: "Il Capoclan scrive: {text}"
+errors:
+  not_in_clan: "Non fai parte di nessun clan."
+  level: "Il tuo livello nel clan non basta per questo comando."
+  who: "Chi?"
+  target_not_member: "Quel personaggio non fa parte del tuo clan."
+  use_leave: "Per abbandonare il clan usa clanleave."
+  is_captain: "Il Capoclan non si puo' togliere dal clan con questo comando."
+  captain_only: "Solo il Capoclan puo' farlo."
+  glory: "Il tuo clan non ha abbastanza gloria: ne servono {glory}."
+  listening_off: "Hai disattivato il canale di clan: riattivalo con noclan."
+  no_such_clan: "Non esiste un clan con quella sigla."
+  no_such_player: "Non esiste un personaggio con quel nome."
+  target_in_clan: "Quel personaggio fa gia' parte di un clan."
+  clan_full: "Il clan ha gia' trenta membri."
+  too_many_aspirants: "Il clan ha gia' cinque aspiranti."
+  same_account: "Un giocatore puo' avere un solo personaggio in un clan."
+  mercenary_fixed: "I livelli di un mercenario non si possono cambiare."
+  bad_level: "I livelli vanno da 1 a 10."
+  captain_level: "Il Capoclan deve restare di livello sociale 1."
+  circle_full: "Il livello 1 e 2 sono gia' occupati da sei membri."
+  too_many_commanders: "Il clan ha gia' tre comandanti."
+  bad_candidate: "Si puo' votare solo un comandante (livello sociale 1) del tuo clan."
+  bad_tag: "La sigla deve essere una sola parola."
+  tag_taken: "Esiste gia' un clan con quella sigla."

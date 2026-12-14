@@ -1,0 +1,21 @@
+# Abilita' "conoscenza idiomi" (livello 1 per tutte le classi): chi la conosce vede un'etichetta con la lingua
+# in cui parla chi non capisce o capisce a fatica (mai per il Comune). Vedi `character/speech.py::language_tag`.
+skill_id: language_lore
+kind: skill
+name: language lore
+description: Tell which language is being spoken.
+levels:
+  barbarian: 1
+  cleric: 1
+  druid: 1
+  mage: 1
+  monk: 1
+  paladin: 1
+  psi: 1
+  ranger: 1
+  thief: 1
+  warrior: 1
+messages:
+  name:
+    it: Conoscenza idiomi
+    en: language lore

@@ -1,0 +1,34 @@
+class:
+  bardo:
+    name: Bardo
+    description: Un cantastorie che combatte e cura con la musica.
+race:
+  gnoll:
+    name: Gnoll
+    description: Predoni delle steppe dalla testa di iena, forti e rauchi.
+fight:
+  attack:
+    strum: {verb3: "pizzica", verb2: "Pizzichi", noun: "pizzicata"}  # il tipo d'attacco 14 (tables/attacks.yaml)
+pacco_esempio:
+  bardo:
+    saluto: "{player} accorda il liuto e canta per {target}."
+    cura: "{player} ti canta una ballata che chiude le tue ferite."
+  fischia:
+    you: "Fischietti un allegro motivetto."
+    room: "{player} fischietta un allegro motivetto."
+commands:
+  pacco:
+    nocanti:
+      help:
+        usage: nocanti
+        description: "Non ascolti (o torni ad ascoltare) i canti dei bardi."
+      "on": "D'ora in poi non ascolterai più i canti dei bardi."
+      "off": "Ora puoi ascoltare di nuovo i canti dei bardi."
+    fiordo:
+      help:
+        usage: fiordo
+        description: "Racconta la storia del fiordo."
+    spinta:
+      help:
+        usage: spinta [bersaglio]
+        description: "Spinge a terra l'avversario (bardi)."

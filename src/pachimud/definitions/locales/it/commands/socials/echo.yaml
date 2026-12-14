@@ -1,0 +1,8 @@
+echo:
+  help:
+    usage: echo <messaggio>
+    description: Invia un messaggio a tutti nella stanza, così com'è.
+  player:
+    message: '{message}'
+  room:
+    message: '{message}'

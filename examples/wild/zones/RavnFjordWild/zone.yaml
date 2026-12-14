@@ -1,0 +1,12 @@
+---
+# Le lande attorno a Ravnfjord: un blocco di wilderness di prova (10 x 10 celle), vedi `wild.yaml` e docs/wild.md.
+zone_id: ravnfjord_wild
+vnum: 401
+name: Le lande di Ravnfjord
+builder: Luca
+description: Un piccolo blocco di wilderness collegato al sentiero a est di Ravnfjord; le celle diventano stanze solo quando qualcuno ci passa.
+bottom_vnum: 2500000
+top_vnum: 2500909
+lifespan_minutes: 30
+reset_mode: NEVER
+enabled: true

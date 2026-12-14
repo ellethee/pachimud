@@ -1,0 +1,58 @@
+# Magia: `dice(livello, 10)` a tutti i nemici nella stanza, dimezzato dal tiro salvezza; mago e stregone 45. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: incendiary_cloud
+kind: spell
+item_types:
+- scroll
+- wand
+- staff
+name: incendiary cloud
+description: Incendiary cloud.
+element: fire
+levels:
+  mage: 45
+  sorcerer: 45
+mana: 60
+beats: 36
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 0
+effects:
+- type: damage
+  amount: dice(level, 10)
+  area: true
+  heat_blind: true
+  save: spell
+messages:
+  name:
+    it: Nube incendiaria
+    en: incendiary cloud
+  cast.you:
+    it: Dalle tue dita escono nubi ribollenti di gas incendiari.
+    en: Billowing clouds of incendiary gases pour from your fingertips.
+  cast.room:
+    it: Dalle dita di {player} escono nubi ribollenti di gas incendiari!
+    en: Billowing clouds of incendiary gases pour from {player}'s fingertips!
+  hit.you:
+    it: La tua nube incendiaria avvolge {target}.
+    en: Your incendiary cloud engulfs {target}.
+  hit.victim:
+    it: La nube incendiaria di {player} ti avvolge.
+    en: '{player}''s incendiary cloud engulfs you.'
+  hit.room:
+    it: La nube incendiaria di {player} avvolge {target}.
+    en: '{player}''s incendiary cloud engulfs {target}.'
+  kill.you:
+    it: La tua nube incendiaria consuma {target}.
+    en: Your incendiary cloud consumes {target}.
+  kill.victim:
+    it: La nube incendiaria di {player} ti consuma.
+    en: '{player}''s incendiary cloud consumes you.'
+  kill.room:
+    it: La nube incendiaria di {player} consuma {target}.
+    en: '{player}''s incendiary cloud consumes {target}.'
+  avoid:
+    it: Eviti i gas fumanti!
+    en: You avoid the smouldering gases!

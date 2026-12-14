@@ -1,0 +1,29 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: continual_light
+kind: spell
+item_types: [scroll]
+name: continual light
+description: Continual light.
+levels:
+  mage: 10
+  cleric: 26
+  druid: 16
+  sorcerer: 10
+mana: 10
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: continual_light
+messages:
+  name:
+    it: Luce continua
+    en: continual light
+  you:
+    it: Ti rigiri i pollici ed improvvisamente appare {object}.
+    en: You twiddle your thumbs and {object} suddenly appears.
+  room:
+    it: '{player} si rigira i pollici ed improvvisamente appare {object}.'
+    en: '{player} twiddles their thumbs and {object} suddenly appears.'

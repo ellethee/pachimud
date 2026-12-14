@@ -1,0 +1,161 @@
+# Login, character selection and creation (see server/login.py)
+login:
+  account_name: "Account name: "
+  account_invalid: "Invalid name: 3 to 15 characters, letters, digits and _, starting with a letter."
+  account_banned: "This account has been suspended."
+  password: "Password: "
+  password_invalid: "Wrong password."
+  password_short: "Password too short: at least {minimum} characters."
+  password_again: "Enter the password again: "
+  password_mismatch: "The passwords do not match."
+  password_current: "Current password: "
+  password_changed: "Done. The new password is active right away."
+  new_password: "Choose a password: "
+  success: "Logged in."
+  create_confirm: "The account '{name}' does not exist. Create it? (y/n): "
+  account_exists: "An account with this name already exists."
+  language_prompt: "Choose your language:"
+  yes_or_no: "Please answer yes or no."
+  too_many_tries: "Too many attempts. Goodbye."
+  locked: "Too many failed login attempts. Try again in about {minutes} minutes."
+  too_many_connections: "Too many connections from this address. Try again later."
+  too_many_accounts: "Too many accounts were created from this address recently. Try again later."
+  choice_prompt: "Choice (< to go back): "
+  choice_invalid: "Invalid choice."
+  select_character: "Select a character:"
+  select_prompt: "Number, name, n for a new character, 0 to exit (< to go back to login): "
+  new_character_entry: "n. New character"
+  no_characters: "You have no characters yet."
+  choice_prompt_help: "Choice (? for help, < to go back): "
+  exit_entry: "0. Exit"
+  replaced: "Another connection has taken your character."
+  reconnected_room: "{player} has reconnected."
+  delete_playing: "{character} is in the game: you cannot delete it now."
+  delete_pending: "{character} is being deleted from another connection: try again later."
+  load_failed: "Failed to load the character."
+  wizlock: "Sorry, the game is locked up for repair."
+  press_enter_after: "{text}\n\n[Press ENTER] "
+  motd: "Welcome to PachiMud!"
+  story: "PachiMud is a world of fjords and forests, still waiting for its story."
+  menu: |2-
+
+    Welcome, {character}.
+
+    0) Leave PachiMud.
+    1) Start playing.
+    2) Enter your character's description.
+    3) Read the story of PachiMud.
+    4) Change your password.
+    C) Delete this character!
+  menu_prompt: "Your choice: "
+  menu_invalid: "Wrong option."
+  description_prompt: "Write the text others will see when they look at you (max {limit} characters). End with a line containing only '@'."
+  description_old: "Old description:"
+  description_full: "Out of space, description closed."
+  delete_confirm: "Are you sure you want to delete {character}? (y/n): "
+  deleted: "{character} has been deleted."
+  hello: "Hello, {username}! You are playing {character}."
+character:
+  creating: "New character. Type < at any question to go back."
+  name_prompt: "Character name: "
+  name_invalid: "Name not allowed: 3 to 15 letters."
+  name_forbidden: "Invalid name. Please choose another one."
+  name_exists: "A character with this name already exists."
+  create_failed: "The character could not be created: try again later or tell an administrator."
+  name_confirm: "Is '{name}' really the name you want? (y/n): "
+  race_limits: "Level limits"
+  race_prompt: "Choose your race:"
+  sex_prompt: "Choose your sex:"
+  sex_male: "Male"
+  sex_female: "Female"
+  attrs_prompt: "Order your scores from highest to lowest, separated by spaces (str int wis dex con cha). Enter for the default: {default} "
+  attrs_invalid: "Not valid: write each of the six scores once (str int wis dex con cha)."
+  variant_prompt: "Do you want to be a {variant} instead of a {base}? (y/n): "
+  class_prompt: "Choose your class:"
+  creating_now: "Creating character..."
+race:
+  human:
+    name: Human
+    description: "Versatile and adaptable, known for resilience and ambition."
+  giant:
+    name: Giant
+    description: "Massive and powerful, known for strength and an imposing presence."
+  dwarf:
+    name: Dwarf
+    description: "Stout and hardy, known for craftsmanship and resilience."
+  elf:
+    name: Elf
+    description: "Graceful and intelligent, known for longevity and a bond with nature."
+  gold_elf:
+    name: Gold Elf
+    description: "Proud, scholarly elves with a gift for arcane lore."
+  wild_elf:
+    name: Wild Elf
+    description: "Elves of the deep forests, strong and fierce hunters."
+  gnome:
+    name: Gnome
+    description: "Small, clever tinkerers with a talent for magic."
+  halfling:
+    name: Halfling
+    description: "Small, nimble folk, quick and sly."
+  half_elf:
+    name: Half-Elf
+    description: "Born of two worlds, comfortable among elves and men alike."
+  half_orc:
+    name: Half-Orc
+    description: "Brutish but tough, scorned by many."
+  half_ogre:
+    name: Half-Ogre
+    description: "Huge and strong, slow of wit."
+  half_giant:
+    name: Half-Giant
+    description: "Towering and immensely strong, born to fight."
+  drow:
+    name: Drow
+    description: "Dark elves of the underworld, cunning and dexterous."
+  snake_man:
+    name: Snake-man
+    description: "Scaly humanoid with a forked tongue, devoted to the occult and resistant to poison."
+  dark_dwarf:
+    name: Dark dwarf
+    description: "Dark cousin of the dwarves of the deep, gifted in magic and mind powers."
+  half_dwarf:
+    name: Half-dwarf
+    description: "A mix of dwarven toughness and human versatility, rude but loyal."
+  half_gnome:
+    name: Half-gnome
+    description: "A cross between humans and gnomes, inventive and fond of the arcane arts."
+class:
+  cleric:
+    name: Cleric
+    description: "Specializes in divine magic and healing."
+  warrior:
+    name: Warrior
+    description: "Specializes in physical combat and martial prowess."
+  mage:
+    name: Mage
+    description: "Specializes in arcane magic and spellcasting."
+  thief:
+    name: Thief
+    description: "Specializes in stealth, agility and cunning."
+  druid:
+    name: Druid
+    description: "Draws on the power of nature and the wilds."
+  monk:
+    name: Monk
+    description: "An unarmed martial artist who trains body and mind."
+  barbarian:
+    name: Barbarian
+    description: "A fierce, hardy warrior who fights with raw strength."
+  sorcerer:
+    name: Sorcerer
+    description: "An innate spellcaster who shapes magic by will alone."
+  paladin:
+    name: Paladin
+    description: "A holy warrior who joins martial skill and divine power."
+  ranger:
+    name: Ranger
+    description: "A wilderness warrior skilled in tracking and the bow."
+  psi:
+    name: Psionist
+    description: "Wields the power of the mind."

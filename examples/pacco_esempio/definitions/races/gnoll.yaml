@@ -1,0 +1,21 @@
+# Una razza nuova. `class_max_level` elenca le classi che la razza ammette: una classe che manca vale 0 (non ammessa).
+race_id: gnoll
+name: Gnoll
+description: Predoni delle steppe dalla testa di iena.
+who_name: Gnoll
+mob_only: false
+form: [HUMANOID]
+parts: [HUMANOID]
+stats: {strength: 14, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 11, charisma: 0}
+max_stats: {strength: 19, dexterity: 17, constitution: 19, intelligence: 16, wisdom: 17, charisma: 15}
+extra_training_cap: 1
+default_language: common
+class_max_level:
+  "*": 0   # jolly: le classi non elencate (anche quelle dei pacchetti) non sono ammesse; con "*": 51 lo sarebbero a pieno livello
+  warrior: 51
+  barbarian: 51
+  ranger: 40
+  thief: 30
+  bardo: 45
+  mage: 20
+  cleric: 20

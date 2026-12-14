@@ -1,0 +1,4 @@
+# Alias e metadati dei comandi del gruppo 'mounts' (Cavalcature). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  steed: {min_position: RESTING}
+  tie: {min_position: STANDING}

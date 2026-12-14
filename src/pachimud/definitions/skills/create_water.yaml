@@ -1,0 +1,25 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: create_water
+kind: spell
+item_types: []
+name: create water
+description: Create water.
+levels:
+  cleric: 2
+  druid: 4
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- OBJ_INV
+- OBJ_EQUIP
+violent: false
+fail: 0
+object_handler: create_water
+messages:
+  name:
+    it: Crea acqua
+    en: create water
+  done:
+    it: Hai riempito d'acqua {object}.
+    en: You fill {object} with water.

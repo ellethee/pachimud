@@ -1,0 +1,9 @@
+gname:
+  help:
+    usage: gname <nome>
+    description: "Dai un nome al tuo gruppo (solo i capigruppo)."
+  errors:
+    not_head: "Non sei il capo di un gruppo."
+    alone: "Non puoi avere un gruppo con un solo giocatore!"
+  player:
+    set: "Il nome del tuo gruppo è ora: {name}"

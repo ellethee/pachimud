@@ -1,0 +1,21 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: green_slime
+kind: spell
+item_types: []
+name: green slime
+description: Green slime.
+levels:
+  druid: 26
+mana: 40
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 0
+handler: green_slime
+messages:
+  name:
+    it: Melma verde
+    en: green slime

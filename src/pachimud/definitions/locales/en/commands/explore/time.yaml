@@ -1,0 +1,14 @@
+time:
+  help:
+    usage: time
+    description: Tells the time and the date in the world.
+  clock:
+    midnight: "It is midnight, "
+    one_night: "It is one in the night, "
+    night: "It is {hour} in the night, "
+    morning: "It is {hour} in the morning, "
+    noon: "It is noon, "
+    one: "It is one o'clock, "
+    afternoon: "It is {hour} in the afternoon, "
+    evening: "It is {hour} in the evening, "
+  date: "The {day}th day of the {month}, in the year {year}."

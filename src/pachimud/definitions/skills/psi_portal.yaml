@@ -1,0 +1,57 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psi_portal
+kind: skill
+item_types: [scroll, wand, staff]
+name: psi portal
+description: Psi portal.
+levels:
+  psi: 32
+messages:
+  name:
+    it: Portale psionico
+    en: psi portal
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: La tua mente non è abbastanza sviluppata per farlo.
+    en: Your mind is not developed enough to do this.
+  untrained:
+    it: Non hai allenato la tua mente per farlo.
+    en: You have not trained your mind to do this.
+  nobody:
+    it: Non riesci a percepire quella persona da nessuna parte.
+    en: You can't sense that person anywhere.
+  fuzzy:
+    it: I piani sono confusi, non puoi aprire portali!
+    en: The planes are fuzzy, you cannot portal!
+  weak:
+    it: Non riesci a penetrare le aure che circondano quella persona.
+    en: You cannot penetrate the auras surrounding that person.
+  fail:
+    it: Non riesci ad aprire un portale in questo momento.
+    en: You fail to open a portal at this time.
+  fail_room:
+    it: '{player} evoca per un istante un portale, poi impreca mentre svanisce.'
+    en: '{player} briefly summons a portal, then curses as it disappears.'
+  ok:
+    it: Chiudi gli occhi, apri un portale e lo attraversi velocemente.
+    en: You close your eyes and open a portal and quickly step through.
+  ok_room:
+    it: '{player} chiude gli occhi e appare un portale scintillante!'
+    en: '{player} closes their eyes and a shimmering portal appears!'
+  through:
+    it: Attraversi il portale scintillante.
+    en: You step through the shimmering portal.
+  through_room:
+    it: '{player} attraversa il portale e sparisce!'
+    en: '{player} steps through the portal and disappears!'
+  out_room:
+    it: '{player} esce da un portale davanti a te!'
+    en: '{player} steps out of a portal before you!'
+  leader:
+    it: Ora che tutti i tuoi compagni sono passati, li segui e chiudi il portale.
+    en: Now that all your comrades are through, you follow them and close the portal.

@@ -1,0 +1,17 @@
+tell:
+  help:
+    usage: tell <target> <message>
+    description: Sends a private message to another player.
+  player:
+    sent: Message sent to {target}{afk}.
+    afk: " (who is AFK)"
+  target:
+    message: '{sender} tells you: {message}'
+  room:
+    message: '{sender} tells {target}'
+  errors:
+    not_found: There is nobody with that name.
+    self: Talking to yourself can be useful, sometimes...
+    too_far: That person is not close enough to hear you.
+    npc_busy: '{target} is still thinking about your last sentence.'
+    npc_silent: '{target} looks at you without answering.'

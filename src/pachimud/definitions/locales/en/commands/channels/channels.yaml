@@ -1,0 +1,136 @@
+errors:
+  noshout: You can't shout, talk or announce.
+  silenced: "Channels are banned for polymorphed characters. It may return after a bit."
+  charmed: You wouldn't want to annoy your master.
+  not_here: There is nobody with that name here...
+  sleeping: Shh, they are sleeping.
+  notell: "{target} isn't listening right now."
+afk: " (who is AFK)"
+shout:
+  help:
+    usage: shout <message>
+    description: Shouts to the whole game (costs 10 mana and 10 movement).
+  player:
+    said: "{R}You shout '{message}'{x}"
+  other:
+    said: "{R}[{W}{sender}{R}] shouts '{message}'{x}"
+  room:
+    raise: "{R}[{W}{sender}{R}] raises their head and shouts loudly{x}"
+  errors:
+    what: You want to shout? Fine! But WHAT??
+    tired: You don't have the strength to shout!
+gossip:
+  help:
+    usage: gossip <message>
+    description: Speaks on the zone channel (only people in the zone and immortals hear it).
+  player:
+    said: "{Y}You say '{message}'{x}"
+  other:
+    said: "{Y}[{W}{sender}{Y}] says to you all '{message}'{x}"
+  errors:
+    what: Gossip? But about WHAT!
+auction:
+  help:
+    usage: auction <message>
+    description: Announces on the auction channel.
+  player:
+    said: "{G}You announce '{message}'{x}"
+  other:
+    said: "{G}[{W}{sender}{G}] announces '{message}'{x}"
+  errors:
+    what: Announce? All right, but what?
+commune:
+  help:
+    usage: commune <message>
+    description: Communes among the immortals.
+  player:
+    said: "{B}You think '{message}'{x}"
+  other:
+    said: "{B}::{W}{sender}{B}:: '{message}'{x}"
+  errors:
+    what: Communing among the gods is fine, but WHAT?
+whisper:
+  help:
+    usage: whisper <target> <message>
+    description: Whispers to someone in the room.
+  player:
+    said: "{m}You whisper to {target}{afk}, '{message}'{x}"
+    self: It seems your ears aren't close enough to your mouth...
+  target:
+    said: "{m}[{W}{sender}{m}] whispers to you '{message}'{x}"
+  room:
+    said: "{m}{sender} whispers something to {target}.{x}"
+    self: "{m}{player} whispers silently to themselves.{x}"
+  errors:
+    usage: Whisper to whom? And what?
+ask:
+  help:
+    usage: ask <target> <question>
+    description: Asks someone in the room a question.
+  player:
+    said: "{c}You ask {target}{afk}, '{message}'{x}"
+    self: "{c}Besides the question, do you also know the answer?{x}"
+  target:
+    said: "{c}[{W}{sender}{c}] asks you '{message}'{x}"
+  room:
+    said: "{c}{sender} asks {target} a question.{x}"
+    self: "{c}[{W}{player}{c}] wonders about something... will they find the answer?{x}"
+  errors:
+    usage: Ask whom? And what?
+nogossip:
+  help:
+    usage: nogossip
+    description: Stops (or resumes) hearing the gossip channel.
+  player:
+    mute: From now on, you won't hear gossips.
+    hear: You can now hear gossips again.
+  errors:
+    only_gods: Only the gods can no-gossip someone else.
+noauction:
+  help:
+    usage: noauction
+    description: Stops (or resumes) hearing the auction channel.
+  player:
+    mute: From now on, you won't hear auctions.
+    hear: You can now hear auctions again.
+  errors:
+    only_gods: Only the gods can no-auction someone else.
+notell:
+  help:
+    usage: notell
+    description: Stops (or resumes) receiving private messages.
+  player:
+    mute: From now on, you won't hear tells.
+    hear: You can now hear tells again.
+  errors:
+    only_gods: Only the gods can no-tell someone else.
+deaf:
+  help:
+    usage: deaf
+    description: Stops (or resumes) hearing shouts.
+  player:
+    mute: From now on, you won't hear shouts.
+    hear: You can now hear shouts again.
+  errors:
+    only_gods: Only the gods can deafen someone else.
+noshout:
+  help:
+    usage: noshout [player]
+    description: Without arguments you stop hearing shouts; with a player, a god takes away their voice.
+  player:
+    mute: From now on, you won't hear shouts.
+    hear: You can now hear shouts again.
+    set: NOSHOUT set.
+    removed: NOSHOUT removed.
+  target:
+    mute: The gods take away your ability to shout!
+    hear: You can shout again.
+  errors:
+    not_found: Couldn't find any such creature.
+    object: "{target} might object to that... better not."
+    sorry: Sorry, you can't do that.
+
+sending:
+  help:
+    usage: sending <player> <message>
+    description: Sends a telepathic message to anyone in the world (needs the sending or messenger skill).

@@ -1,0 +1,27 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: find_water
+kind: skill
+name: find water
+description: Find water.
+levels:
+  ranger: 2
+  barbarian: 6
+messages:
+  errors.untrained:
+    it: Cerchi alla cieca qualsiasi cosa, ma non trovi nulla.
+    en: You search blindly for anything, but fail.
+  errors.outside:
+    it: Devi essere all'aperto.
+    en: You need to be outside.
+  player.fail:
+    it: Cerchi un ruscello o una pozza d'acqua ma non trovi nulla.
+    en: You search around for a stream or puddle of water but fail to find anything.
+  room.fail:
+    it: '{player} cerca e ricerca qualcosa da bere ma resta a mani vuote.'
+    en: '{player} searches and searches for something to drink but comes up empty.'
+  player.found:
+    it: Cerchi intorno e trovi acqua a sufficienza per riempire una tazza.
+    en: You search around and find enough water to fill a water cup.
+  room.found:
+    it: '{player} cerca qualcosa da bere e riesce a trovare un po'' d''acqua.'
+    en: '{player} searches the area for something to drink and manages to find a small amount of water.'

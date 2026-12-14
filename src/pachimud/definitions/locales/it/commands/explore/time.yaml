@@ -1,0 +1,14 @@
+time:
+  help:
+    usage: time
+    description: Dice che ora e che giorno è nel mondo.
+  clock:
+    midnight: "È mezzanotte, "
+    one_night: "È l'una di notte, "
+    night: "Sono le {hour} di notte, "
+    morning: "Sono le {hour} della mattina, "
+    noon: "È mezzogiorno, "
+    one: "È l'una, "
+    afternoon: "Sono le {hour} del pomeriggio, "
+    evening: "Sono le {hour} di sera, "
+  date: "Il {day}° giorno del {month}, nell'anno {year}."

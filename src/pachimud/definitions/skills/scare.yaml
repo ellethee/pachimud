@@ -1,0 +1,21 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: scare
+kind: spell
+name: scare
+description: Scare.
+levels:
+  mage: 4
+  sorcerer: 4
+mana: 3
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 10
+handler: scare
+messages:
+  name:
+    it: Spavento
+    en: scare

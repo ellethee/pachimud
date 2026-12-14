@@ -1,0 +1,7 @@
+noportal:
+  help:
+    usage: noportal
+    description: "Attiva o disattiva SYS_NOPORTAL: con noportal nessuno può aprire portali (magia portal e poteri psionici doorway e portal)."
+  player:
+    "on": "Scombini i piani: aprire portali è impossibile."
+    "off": "Rimetti in ordine i piani: i portali sono di nuovo permessi."

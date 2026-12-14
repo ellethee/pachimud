@@ -1,0 +1,19 @@
+# Nomi brevi del tastierino e dei pulsanti del client: valgono anche se sono l'abbreviazione di un comando inglese
+# (`o` per `open`, `f` per `flee`); un nome gia' preso da un comando resta suo. L'ordine e' quello in cui si applicano.
+commands:
+  west: {shortcuts: [o]}
+  up: {shortcuts: [a]}
+  down: {shortcuts: [b]}
+  look: {shortcuts: [g]}
+  status: {shortcuts: [inc]}
+  score: {shortcuts: [cond]}
+  examine: {shortcuts: [esa]}
+  take: {shortcuts: [p, pre]}
+  group: {shortcuts: [gr]}
+  gtell: {shortcuts: [gd]}
+  open: {shortcuts: [apri]}
+  close: {shortcuts: [chiudi]}
+  lock: {shortcuts: [blocca]}
+  unlock: {shortcuts: [sblocca]}
+  vis: {shortcuts: [visi]}
+  cast: {shortcuts: [f, fo, for, form, formu, formul]}

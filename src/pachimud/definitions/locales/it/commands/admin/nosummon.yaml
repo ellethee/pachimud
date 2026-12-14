@@ -1,0 +1,7 @@
+nosummon:
+  help:
+    usage: nosummon
+    description: "Attiva o disattiva SYS_NOSUMMON: con nosummon nessuno può evocare (incantesimo summon e potere psionico summon)."
+  player:
+    "on": "Una nebbia magica si spande sulla terra: le evocazioni sono impossibili."
+    "off": "Dissolvi la nebbia: le evocazioni sono di nuovo permesse."

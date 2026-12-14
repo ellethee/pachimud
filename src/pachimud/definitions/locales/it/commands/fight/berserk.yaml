@@ -1,0 +1,4 @@
+berserk:
+  help:
+    usage: berserk
+    description: Ti fa entrare in una furia omicida (barbari, in combattimento).

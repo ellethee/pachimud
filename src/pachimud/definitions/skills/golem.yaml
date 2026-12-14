@@ -1,0 +1,41 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: golem
+kind: spell
+item_types: [scroll]
+name: golem
+description: Golem.
+levels:
+  cleric: 15
+mana: 30
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: golem
+messages:
+  name:
+    it: Golem
+    en: golem
+  no_summon:
+    it: Poteri criptici bloccano la tua evocazione.
+    en: Cryptic powers block your summons.
+  tunnel:
+    it: "Strane forze si scontrano nel tuo cervello,\r\nle leggi della natura si piegano e si dissolvono davanti\r\nai tuoi occhi, strane idee lottano con piccole cose\r\npelose e verdi che si arrampicano sul tuo super-io...\r\n  Perdi un punto di sanità mentale.\r\n\r\n  OPS! Scusa, genere sbagliato.  :-)"
+    en: "Strange forces collide in your brain,\r\nLaws of nature twist, and dissapate before\r\nyour eyes, strange ideas wrestle with green furry\r\nthings, which are crawling up your super-ego...\r\n  You lose a sanity point.\r\n\r\n  OOPS!  Sorry, wronge Genre.  :-)"
+  pieces:
+    it: Non hai tutti i pezzi giusti!
+    en: You don't have all the correct pieces!
+  wave.you:
+    it: Agiti le mani sopra il mucchio di armature.
+    en: You wave your hands over the pile of armor.
+  wave.room:
+    it: '{player} agita la mano sopra un mucchio di armature a terra.'
+    en: '{player} waves their hand over a pile of armor on the floor.'
+  together.you:
+    it: '{target} viene assemblato in un attimo dai pezzi.'
+    en: '{target} is quickly assembled from the pieces.'
+  together.room:
+    it: Le armature volano insieme a formare una figura umanoide!
+    en: The armor flys together to form a humanoid figure!

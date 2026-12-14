@@ -1,0 +1,9 @@
+portal:
+  vanishes: "{object} svanisce in una nuvola di fumo!"
+  nowhere: "Il portale non porta da nessuna parte."
+  enters:
+    you: "Entri in {object} e vieni trasportato altrove."
+    room: "{player} entra in {object} e svanisce!"
+  appears: "{player} appare dal nulla!"
+corpse:
+  rots_carried: "{object} ti si decompone fra le mani: tutto quello che conteneva cade a terra."

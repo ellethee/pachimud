@@ -1,0 +1,43 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: mind_wipe
+kind: spell
+name: mind wipe
+description: Mind wipe.
+levels:
+  psi: 21
+mana: 20
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- VIOLENT
+- FIGHT_VICT
+violent: true
+fail: 0
+effects:
+- type: affect
+  name: FEEBLEMIND
+  shielded_by: MINDBLANK
+  duration: '24'
+  apply:
+    intelligence: -5
+    spellfail: 70
+  unless_affected:
+  - FEEBLEMIND
+handler: feeblemind
+messages:
+  name:
+    it: Cancella mente
+    en: mind wipe
+  look:
+    it: '{target} ha un''espressione rimbecillita e stupida'
+    en: '{target} has a dim and stupid expression'
+  already:
+    it: Sono già abbastanza stupidi così!
+    en: They are already dumb enough as it is!
+  target:
+    it: Ti senti davvero molto stupido.
+    en: You feel really really dumb.
+  wear_off:
+    it: Ti senti un po' meno stupido.
+    en: You feel a little less dumb.

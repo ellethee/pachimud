@@ -1,0 +1,15 @@
+bank:
+  title: Bank
+  category: Bank
+  keywords: bank, account, safebox, credit, statement, pay, deposit, withdraw
+  text: |
+    The bank offers a free current account and a safe-deposit box. The commands work only in banks.
+    {G}deposit <coins>{x}, {G}withdraw <coins>{x}   deposit and take out coins; {G}balance{x} shows the balance.
+    {G}credit <coins> <name>{x}   sends coins from your account to another character's account; the fee
+                               (free up to 5,000 coins) depends on the amount and on the profile and is
+                               withheld from the sum sent. Five transfers per day.
+    {G}safebox{x}                 shows the safe-deposit box; {G}safebox buy{x} buys one (2,000,000 coins, 2 objects).
+    {G}deposit <object>{x}, {G}withdraw <object>{x}  put objects in and take them out of the box.
+    {G}statement{x}               the full picture: balance, today's transfers and box.
+    {G}pay <mob> <coins> [name|follower|group]{x}  pays a mob, for yourself or for a group mate, a follower or the group.
+    If the coins you carry do not cover the inn, the account pays the rest; objects in the box always pay rent.

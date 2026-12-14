@@ -1,0 +1,4 @@
+door:
+  errors:
+    not_direction: "'{name}' non è una direzione."
+    not_there: "Non vedo {name} verso {direction}."

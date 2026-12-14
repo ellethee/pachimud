@@ -1,0 +1,61 @@
+position:
+  sit:
+    help:
+      usage: sit
+      description: "Makes you sit down."
+    player:
+      start: "You sit down."
+    room:
+      start: "{player} sits down."
+    errors:
+      already_sitting: "You are already sitting."
+      fighting: "Sit down while fighting? Are you crazy?"
+  stand:
+    help:
+      usage: stand
+      description: "Makes you stand up."
+    player:
+      start: "You stand up."
+    room:
+      start: "{player} stands up."
+    errors:
+      already_standing: "You are already standing."
+      fighting: "Did you think you could fight sitting down?"
+  rest:
+    help:
+      usage: rest
+      description: "Makes you rest: you recover faster."
+    player:
+      start: "You start to rest."
+    room:
+      start: "{player} starts to rest."
+    errors:
+      already_resting: "You are already resting."
+      fighting: "Rest while fighting? Are you crazy?"
+  sleep:
+    help:
+      usage: sleep
+      description: "Makes you sleep: you recover even faster, but you hear nothing."
+    player:
+      start: "You fall asleep."
+    room:
+      start: "{player} falls asleep."
+    errors:
+      already_sleeping: "You are already sleeping."
+      fighting: "Do you think sleeping will solve your problems?"
+  wake:
+    help:
+      usage: wake [creature]
+      description: "Wakes you up, or someone else."
+    player:
+      start: "You wake up."
+      cant_wake: "You can't wake up!"
+      already_awake: "You are already awake."
+      start_by_target: "You wake up {target}."
+    target:
+      cant_wake: "You can't wake {target} up!"
+      already_awake: "{target} is already awake."
+      start: "{player} wakes you up."
+    room:
+      start_by_player: "{target} is woken up by {player}."
+      start: "{player} wakes up."

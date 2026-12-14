@@ -1,0 +1,35 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: lay_on_hands
+kind: skill
+name: lay on hands
+description: Heal with the touch of your hands.
+levels:
+  paladin: 1
+messages:
+  errors.who:
+    it: Le tue mani non possono raggiungere quella persona.
+    en: Your hands cannot reach that person.
+  errors.once:
+    it: Hai gia' guarito una volta oggi.
+    en: You have already healed once today.
+  errors.not_hurt:
+    it: Non cercare di guarire chi non e' ferito!
+    en: Don't try to heal what ain't hurt!
+  player.fail:
+    it: Non riesci a invocare la tua divinita' adesso.
+    en: You cannot seem to call on your deity right now.
+  room.done:
+    it: '{player} impone le mani su {target}.'
+    en: '{player} lays hands on {target}.'
+  player.done:
+    it: Imponi le mani su {target}.
+    en: You lay hands on {target}.
+  target.done:
+    it: '{player} impone le mani su di te.'
+    en: '{player} lays hands on you.'
+  target.evil:
+    it: Sei troppo malvagio per trarre beneficio da questo trattamento.
+    en: You are too evil to benefit from this treatment.
+  room.evil:
+    it: '{target} e'' troppo malvagio per trarre beneficio da questo trattamento.'
+    en: '{target} is too evil to benefit from this treatment.'

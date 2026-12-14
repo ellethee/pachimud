@@ -1,0 +1,38 @@
+write:
+  help:
+    usage: write <titolo> | write <foglio> <penna>
+    description: Scrive un messaggio su una bacheca, oppure una nota su un foglio con una penna.
+  usage: "Scrivi su cosa e con cosa? (write <foglio> <penna>)"
+  intro: "Scrivi il tuo messaggio. Batti '@' quando hai finito."
+  note_intro: "Ok... puoi scrivere... finisci la nota con un @."
+  no_title: "Il contenuto della bacheca è stato memorizzato.\r\nPer scrivere un nuovo messaggio usa WRITE seguito da un titolo."
+  stored: "Il messaggio è stato memorizzato."
+read:
+  header: "Messaggio {number:2d} ({date}): {author:<15} -- {title}"
+  imagination: "Quel messaggio esiste solo nella tua immaginazione."
+  confused: "Provi a leggere un messaggio nella bacheca, ma\r\nnon riesci a comprenderne il significato.\r\n"
+remove:
+  done: "Messaggio cancellato."
+show:
+  usage: "Questa è una bacheca. Uso: READ/REMOVE <messg #>, WRITE <titolo>."
+  empty: "La bacheca è vuota."
+  empty_bang: "La bacheca è vuota!"
+  count: "Ci sono {count} messaggi in bacheca."
+  count_one: "C'è 1 messaggio in bacheca."
+  header: "Argomenti:"
+  confused: "Provi a leggere i messaggi nella bacheca, ma\r\nnon riesci a comprenderne il significato.\r\n"
+errors:
+  no_item: "Tu non hai nessun {name}."
+  not_pen: "Non puoi scrivere con {object}."
+  not_paper: "Non puoi scrivere su {object}."
+  already_written: "C'è già scritto sopra qualcosa."
+  write_level: "Prendi una penna per scrivere, ma ti rendi conto di non essere abbastanza\r\npotente per lasciare qualcosa di intelligente in QUESTA\r\nbacheca"
+  full: "La bacheca è piena."
+  empty: "La bacheca è vuota !"
+room:
+  writes: "{player} inizia a scrivere un messaggio."
+  writes_note: "{player} comincia a scrivere qualcosa."
+  studies: "{player} studia la bacheca."
+  removed: "{player} ha cancellato il messaggio numero {number}."
+  confused_list: "{player} prova a leggere i messaggi, ma sembra confus{player_sexend}."
+  confused_read: "{player} prova a leggere un messaggio, ma sembra confus{player_sexend}."

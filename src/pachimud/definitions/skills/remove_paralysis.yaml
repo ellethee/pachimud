@@ -1,0 +1,32 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: remove_paralysis
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: remove paralysis
+description: Remove paralysis.
+levels:
+  cleric: 6
+  druid: 9
+  paladin: 15
+mana: 10
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: false
+fail: 30
+effects:
+- type: remove_affect
+  names:
+  - PARALYSIS
+messages:
+  name:
+    it: Rimuovi paralisi
+    en: remove paralysis
+  target:
+    it: Un caldo tepore ti percorre il corpo.
+    en: A warm feeling runs through your body.
+  room:
+    it: '{target} sta meglio.'
+    en: '{target} looks better.'

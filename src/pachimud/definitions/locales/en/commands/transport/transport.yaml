@@ -1,0 +1,6 @@
+route:
+  help:
+    usage: route
+    description: Aboard a coach or ferry, shows the line, its stops, where you are and the direction of travel.
+  errors:
+    not_aboard: "You are not on a public transport."

@@ -1,0 +1,11 @@
+zone_id: eco_del_fiordo
+vnum: 777
+name: Eco del Fiordo
+builder: Pacco di esempio
+description: Una piccola zona di prova per il pacchetto di esempio.
+bottom_vnum: 77700
+top_vnum: 77799
+max_level: 20
+lifespan_minutes: 30
+reset_mode: ALWAYS
+climate: temperate

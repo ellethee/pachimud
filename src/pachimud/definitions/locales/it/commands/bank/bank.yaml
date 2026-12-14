@@ -1,0 +1,74 @@
+deposit:
+  help:
+    usage: deposit <monete|oggetto>
+    description: Versa monete in banca, o un oggetto nella cassetta di sicurezza (solo nelle banche).
+  thanks: Grazie.
+withdraw:
+  help:
+    usage: withdraw <monete|oggetto>
+    description: Ritira monete dalla banca, o un oggetto dalla cassetta di sicurezza (solo nelle banche).
+  thanks: Grazie.
+balance:
+  help:
+    usage: balance
+    description: Dice quante monete hai in banca (solo nelle banche).
+  show: "Il tuo saldo è {balance}."
+errors:
+  no_safebox: Non hai una cassetta di sicurezza.
+  box_full: "La tua cassetta di sicurezza può custodire solo {slots} oggetti."
+  no_item: Non trovi niente del genere.
+  cannot_part: "Non puoi separarti da {object} per qualche strano motivo!"
+  box_owned: Hai già una cassetta di sicurezza.
+  box_no_money: "Una cassetta di sicurezza costa {price} monete: non le hai con te."
+  not_here: Mi dispiace, ma non puoi farlo qui!
+  monk: I tuoi voti ti vietano di tenere ricchezze personali.
+  not_enough: Non hai abbastanza monete per questo!
+  not_enough_bank: Non hai abbastanza monete in banca per questo!
+  go_away: Vattene, mi dai fastidio.
+  regulations: "Mi dispiace, ma i regolamenti ci permettono di assicurare solo {cap} monete per livello."
+  cap_lowered: "Mi dispiace, ma non possiamo più custodire oltre 40000 monete per livello."
+  bank_full: Mi dispiace, ma il tuo conto non può custodire altre monete.
+  purse_full: Non puoi portare con te altre monete.
+credit:
+  help:
+    usage: credit <monete> <beneficiario>
+    description: Accredita monete dal tuo conto a quello di un altro personaggio (accredito); il costo dipende dalla somma e dal profilo e si trattiene dalla somma inviata. Cinque accrediti al giorno.
+  usage: "Quante monete vuoi accreditare e a chi?"
+  ok: "Ok."
+  taken: "La somma di {amount} monete è stata prelevata dal tuo conto."
+  sent: "A {player} sono state accreditate {amount} monete."
+  fee: "{fee} monete sono state trattenute quale costo dell'operazione."
+  received: "{player} ti ha accreditato {amount} monete sul conto."
+  daily_limit: "Hai già eseguito oggi {limit} accrediti: torna domani."
+  errors:
+    no_such_player: Non conosciamo nessun personaggio con quel nome.
+    self: Non ha senso accreditare monete a te stesso.
+    receiver: Il conto del beneficiario non può ricevere questa somma.
+safebox:
+  help:
+    usage: safebox [acquista]
+    description: Mostra il contenuto della tua cassetta di sicurezza in banca (cassetta); con `acquista` la compra.
+  none: "Non hai una cassetta di sicurezza: puoi acquistarla con 'cassetta acquista' per {price} monete."
+  header: "La tua cassetta di sicurezza ({used}/{slots}):"
+  empty: "  (vuota)"
+  bought: "Hai acquistato una cassetta di sicurezza per {price} monete: custodisce {slots} oggetti."
+  put: "Metti {object} nella cassetta di sicurezza."
+  taken: "Prendi {object} dalla cassetta di sicurezza."
+statement:
+  help:
+    usage: statement
+    description: Il quadro bancario completo (rendiconto) - saldo, tetto, accrediti di oggi e cassetta di sicurezza (solo nelle banche).
+  header: "Rendiconto della tua situazione bancaria:"
+  cap: "Il tuo conto può custodire al massimo {cap} monete."
+  no_cap: "Il tuo conto non ha limiti di deposito."
+  transfers: "Accrediti eseguiti oggi: {used} su {limit}."
+pay:
+  help:
+    usage: pay <mob> <monete> [personaggio|seguace|gruppo]
+    description: Paga monete a un mob (pago), per conto proprio, di un compagno di gruppo, di un seguace o di tutto il gruppo.
+  usage: "Chi vuoi pagare e quante monete? (pago <mob> <monete> [personaggio|seguace|gruppo])"
+  no_mob: "Non vedi nessuno da pagare."
+  no_payee: "Non c'è nessun compagno di gruppo o seguace chiamato '{who}'."
+  self: "Paghi {amount} monete a {mob}."
+  for: "Paghi {amount} monete a {mob} per conto di {who}."
+  group: "Paghi {amount} monete a {mob} per conto di tutto il gruppo ({who})."

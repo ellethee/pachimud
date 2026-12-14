@@ -1,0 +1,29 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: refresh
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: refresh
+description: Refresh.
+levels:
+  mage: 6
+  sorcerer: 6
+  cleric: 3
+  druid: 4
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: restore
+  stat: move
+  amount: max(dice(level, 4) + level, 20)
+messages:
+  name:
+    it: Ristora
+    en: refresh
+  target:
+    it: Ti senti meno stanco.
+    en: You feel less tired.

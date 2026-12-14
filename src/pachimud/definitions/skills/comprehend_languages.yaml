@@ -1,0 +1,41 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: comprehend_languages
+kind: spell
+item_types: []
+name: comprehend languages
+description: Comprehend languages.
+levels:
+  mage: 1
+  cleric: 3
+mana: 10
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: COMP_LANGUAGES
+  duration: max(3, level // 3)
+  unless_affected:
+  - COMP_LANGUAGES
+messages:
+  name:
+    it: Comprendere lingue
+    en: comprehend languages
+  target:
+    it: 'Tocchi le tue orecchie: quante cose ti eri perso!'
+    en: 'You touch your ears: you had missed so much!'
+  caster:
+    it: Tocchi con delicatezza le orecchie di {target}.
+    en: You gently touch {target}'s ears.
+  room:
+    it: '{player} tocca con delicatezza le orecchie di {target}.'
+    en: '{player} gently touches {target}''s ears.'
+  already:
+    it: '{target} capisce già ogni lingua.'
+    en: '{target} already understands every language.'
+  wear_off:
+    it: Non riesci più a capire le lingue sconosciute.
+    en: You can no longer understand unknown languages.

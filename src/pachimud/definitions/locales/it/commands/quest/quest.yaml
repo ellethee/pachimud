@@ -1,0 +1,61 @@
+quest:
+  help:
+    usage: quest [lista | info [quest]]
+    description: Quest di zona completate e in corso, e gli obiettivi di quelle in corso.
+  usage: "Uso: quest lista | quest info [quest]."
+  divine: "Le quest divine con il gruppo quest (quest dico, quest gruppo) non sono ancora disponibili."
+  done_header: "Quest di zona completate:"
+  done_line: "  - {name} ({count} volte)"
+  none: "  nessuna"
+  active_header: "Quest di zona in corso:"
+  active_line: "  - {name}"
+  no_active: "Non hai quest di zona in corso."
+  title: "Quest: {name}"
+  objective: "  [{mark}] {text} ({done}/{total})"
+mission:
+  help:
+    usage: mission chiedo|completa|tempo|info|rifiuto|statistiche|lista|compro <premio>
+    description: "Missioni degli assegnatari (da livello 6): chiedi, completa, rifiuta, controlla il tempo, le statistiche e i premi."
+  usage: "Uso: missione chiedo|completa|tempo|info|rifiuto|statistiche|lista|compro <premio>."
+  no_giver: "Qui non c'è nessuno che assegni missioni."
+  asked: "{giver} ti affida una missione. Hai {minutes} minuti (reali) per completarla."
+  refused:
+    level: "Per chiedere una missione devi avere almeno il livello {level}."
+    active: "Hai già una missione in corso (missione info)."
+    cooldown: "Devi aspettare ancora {minutes} minuti (reali) prima di chiedere una nuova missione."
+    nothing: "Per ora non ho nessun incarico per te."
+  info:
+    mob: "Sei in missione per uccidere {target}."
+    object: "Sei in missione per recuperare {target}."
+    zone: "Cerca {target} nella zona {zone}..."
+  none: "Non hai nessuna missione in corso."
+  other_giver: "Questa missione non l'hai ricevuta da me."
+  not_done: "Non hai ancora portato a termine la missione."
+  killed: "Hai messo a segno l'obiettivo della missione! Torna dall'assegnatario."
+  reward: "Ti sei meritato {points} punti missione e {gold} monete d'oro."
+  expired: "Il tempo è scaduto! Perdi {points} punti missione per non aver portato a termine l'incarico."
+  time_spent: "Sei in missione da {minutes} minuti."
+  time_left: "Ti rimangono {minutes} minuti (reali) per completare o rifiutare la missione."
+  time_wait: "Potrai chiedere una nuova missione tra {minutes} minuti (reali)."
+  time_free: "Non hai missioni in corso: puoi chiederne una."
+  how_to_refuse: "Se vuoi rifiutare la missione attuale scrivi MISSIONE RIFIUTO."
+  refused_by_you: "Rifiuti la missione e perdi {points} punti missione."
+  stats_header: "Le tue statistiche di missione:"
+  stats_points: "  Punti missione: {points} (massimo {max})"
+  stats_done: "  Missioni completate: {done} (uccisioni {mob}, recuperi {object})"
+  stats_failed: "  Missioni fallite: {failed}, rifiutate: {refused}"
+  list_header: "Ricompense disponibili da {giver}:"
+  list_line: "  {price:>6} pm: {name}  [{id}]"
+  list_empty: "  nessuna"
+  list_footer: "Per comprare una ricompensa scrivi MISSIONE COMPRO <premio>."
+  buy_usage: "Compri quale ricompensa? (missione compro <premio>)"
+  buy_unknown: "Quella ricompensa non c'è."
+  buy_points: "Non hai abbastanza punti missione."
+  bought: "Compri {object} per {price} punti missione."
+legends:
+  help:
+    usage: legends
+    description: Elenca le Leggende, chi ha completato tutte le quest di zona, e quelle decadute.
+  current: "Leggende attuali:"
+  decayed: "Leggende decadute (devono completare le quest nuove):"
+  nobody: "  nessuno"

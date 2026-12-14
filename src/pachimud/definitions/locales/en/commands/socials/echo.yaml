@@ -1,0 +1,8 @@
+echo:
+  help:
+    usage: echo <message>
+    description: Sends a message to everyone in the room, as is.
+  player:
+    message: '{message}'
+  room:
+    message: '{message}'

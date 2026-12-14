@@ -1,0 +1,29 @@
+open:
+  help:
+    usage: open <door or container> [direction]
+    description: Opens a door or a container.
+  player:
+    done: "Ok."
+  room:
+    object: "{player} opens {short}."
+    door_male: "{player} opens a {door}."
+    door_female: "{player} opens a {door}."
+    door_plain: "{player} opens the door."
+    door_secret: "{player} reveals a secret passage!"
+  other:
+    male: "The {door} is opened from the other side."
+    female: "The {door} is opened from the other side."
+    plain: "The door is opened from the other side."
+    secret: "A secret passage has been opened from the other side."
+  errors:
+    not_container: "That is not a container."
+    already_open: "But it is already open!"
+    not_closable: "You can't do that."
+    locked: "It seems to be locked."
+    not_door: "I'm afraid that's impossible."
+    already_open_male: "It is already open!"
+    already_open_female: "It is already open!"
+    locked_door_male: "It seems to be locked!"
+    locked_door_female: "It seems to be locked!"
+    other_cmd_male: "You can't OPEN it that way!"
+    other_cmd_female: "You can't OPEN it that way!"

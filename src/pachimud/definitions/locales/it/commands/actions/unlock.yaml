@@ -1,0 +1,19 @@
+unlock:
+  help:
+    usage: unlock <porta o contenitore> [direzione]
+    description: Sblocca una porta o un contenitore con la chiave giusta.
+  player:
+    done: "*Click*"
+  room:
+    object: "{player} sblocca {short}."
+    door_male: "{player} apre la serratura del {door}."
+    door_female: "{player} apre la serratura della {door}."
+    door_plain: "{player} sblocca la porta."
+    door_secret: "{player} sblocca la porta."
+  errors:
+    not_container: "Non è un contenitore."
+    not_door: "Questo è assurdo."
+    not_closed: "Niente da sbloccare, non è chiuso."
+    no_lock: "Non c'è nessuna serratura."
+    no_key: "Non hai la chiave giusta."
+    not_locked: "La serratura non è chiusa a chiave, dopo tutto."

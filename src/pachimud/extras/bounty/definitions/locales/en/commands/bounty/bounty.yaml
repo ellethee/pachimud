@@ -1,0 +1,17 @@
+ransom:
+  help:
+    usage: ransom
+    description: Pay the bounties on your head (only at the garrison).
+  none: There is no bounty on your head.
+  not_enough: "You do not carry enough coins to pay the bounty: you need {amount}."
+  paid: "You pay {amount} coins: the bounty on your head is cancelled and the hunters stop looking for you."
+hunters:
+  help:
+    usage: hunters
+    description: Lists the bounty hunters on your trail, for a small fee (only at the garrison).
+  none: No bounty hunter is on your trail.
+  fee: "This information costs a fee of {fee} coins."
+  header: "The bounty hunters on your trail:"
+  line: "  - {hunter}: bounty of {amount} coins (for {victim})"
+errors:
+  not_here: "You cannot do that here: you need the garrison."

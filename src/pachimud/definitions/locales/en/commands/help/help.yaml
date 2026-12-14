@@ -1,0 +1,21 @@
+help:
+  help:
+    usage: help [topic]
+    description: Shows the general help, or the help of a topic or command (also `?topic`).
+  player:
+    description: Category
+    commands: Commands
+    usage: usage
+    title: 'Available Commands:'
+  errors:
+    no_description: No description available.
+    no_help: No help available for {command}.
+helpsearch:
+  help:
+    usage: helpsearch [string]
+    description: Searches the help entries that contain a string; without a string it lists the categories.
+  player:
+    categories: "Help categories:"
+    found: "Help entries containing '{text}':"
+  errors:
+    none: "No help entry contains '{text}'."

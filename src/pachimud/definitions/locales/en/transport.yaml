@@ -1,0 +1,14 @@
+transport:
+  no_fare: "You need {fare} gold coins to board."
+  board:
+    room: "{player} boards {name}."
+  alight:
+    room: "{player} gets off {name}."
+  departs: "{name} departs."
+  arrives: "{name} arrives at the stop."
+  moving: "{name} departs and leaves the stop behind."
+  stopped: "{name} stops at: {stop}."
+  route:
+    header: "Line: {name}"
+    stop: " {mark} {stop}"
+    heading: "Heading to: {stop}"

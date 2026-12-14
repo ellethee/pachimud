@@ -1,0 +1,286 @@
+# Le pose del comando `pose`, per livello e classe.
+- level: 5
+  messages:
+    en:
+      mage:
+        poser: You sizzle with energy.
+        room: $n sizzles with energy.
+      cleric:
+        poser: You feel very holy.
+        room: $n looks very holy.
+      thief:
+        poser: You perform a small cardtrick.
+        room: $n plays around with some marked cards.
+      warrior:
+        poser: You show your bulging muscles.
+        room: $n shows $s bulging muscles.
+- level: 10
+  messages:
+    en:
+      mage:
+        poser: You nonchalantly turn into a butterfly, then return to your normal shape.
+        room: $n turns into a butterfly before resuming $s normal shape.
+      cleric:
+        poser: You nonchalantly turn wine into water.
+        room: $n turns wine into water - what a waste.
+      thief:
+        poser: You wiggle your ears alternately.
+        room: $n wiggles $s ears.
+      warrior:
+        poser: You skillfully crack nuts between your index fingers.
+        room: $n cracks nuts between $s fingers.
+- level: 15
+  messages:
+    en:
+      mage:
+        poser: Blue sparks fly from your fingers.
+        room: Blue sparks fly from $ns fingers.
+      cleric:
+        poser: A halo appears over your head.
+        room: A halo appears over $ns head - but the colour !!!
+      thief:
+        poser: You nimbly tie yourself into a knot.
+        room: $n ties $mself into a knot and needs help to get untangled.
+      warrior:
+        poser: You grizzle your teeth and look mean.
+        room: $n grizzles $s teeth and looks mean.
+- level: 20
+  messages:
+    en:
+      mage:
+        poser: You conjure red lights to dance in your eyes.
+        room: $n makes little red lights dance in $s eyes.
+      cleric:
+        poser: You recite words of wisdom first thought by your great god.
+        room: $n reads aloud from a childrens book.
+      thief:
+        poser: You juggle with a variaty of items such as daggers, apples, eyes etc.
+        room: $n juggles with daggers, apples, eyes, fishbones etc.
+      warrior:
+        poser: You hit your head with a blow that makes your eyes roll.
+        room: $n hits $s head with a blow that makes $s eyes roll helplessly around.
+- level: 23
+  messages:
+    en:
+      mage:
+        poser: A slimy green monster appears before you and bows.
+        room: $n conjures a slimy green monster. Truly bad taste.
+      cleric:
+        poser: You levitate from concentrating too hard on a prayer.
+        room: $n levitates to show off.
+      thief:
+        poser: You steal the underwear off every person in the room.
+        room: $n takes your underwear and turns it inside out before replacing it.
+      warrior:
+        poser: You munch a bottle to prove the strength of your teeth.
+        room: $n consumes a bottle to prove $s strength - but not $s brains !!
+- level: 25
+  messages:
+    en:
+      mage:
+        poser: You turn everybody momentarily into little pink elephants.
+        room: $n turns you into a little pink elephant - momentarily.
+      cleric:
+        poser: You are consulted by a heavenly beautiful angel.
+        room: A heavenly beautiful angel is talking to $n.
+      thief:
+        poser: You show your skills in a game of dice.
+        room: $n cheats in a game of dice.
+      warrior:
+        poser: You make 100 push-ups.
+        room: $n makes 100 push-ups - Ahh, the colour of $s face.
+- level: 28
+  messages:
+    en:
+      mage:
+        poser: A small ball of light dances on your fingertips.
+        room: $n makes a small lightball dance on $s fingerstips.
+      cleric:
+        poser: Your body begins to glow with an unearthly light.
+        room: $n's body begins to glow with an unearthly light.
+      thief:
+        poser: You count the money in everybody else's pockets.
+        room: $n counts your money and kindly asks you to check the result !
+      warrior:
+        poser: You make Schwarzenegger seem like a kid.
+        room: $n makes a poor imitation of Schwarzenegger.
+- level: 30
+  messages:
+    en:
+      mage:
+        poser: You transform yourself into a hairball.
+        room: $n turns into a hairball - cute.
+      cleric:
+        poser: A spotlight appears from nowhere and places you in the centre.
+        room: A spotlight spots $n.
+      thief:
+        poser: You balance a pocketknife on your tongue.
+        room: $n balances a pocketknife on $s tongue.
+      warrior:
+        poser: You juggle with granite boulders - watch your feet !!!!
+        room: $n juggles with granite boulders to show off - WATCH YOUR FEET !!!
+- level: 33
+  messages:
+    en:
+      mage:
+        poser: You rap in magical languages, causing lights to flicker and walls to tremble.
+        room: $n raps in strange magical languages, known only by $mself.
+      cleric:
+        poser: You make someone levitate.
+        room: You fleetly feel you fly as $n makes you levitate.
+      thief:
+        poser: You get coins from everybody's ears.
+        room: $n pulls your ears in an attempt to produce coins.
+      warrior:
+        poser: You squeeze water out of granite boulders.
+        room: $n squeezes water out of granite boulders.
+- level: 35
+  messages:
+    en:
+      mage:
+        poser: You make your head disappear.
+        room: $n loses $s head.
+      cleric:
+        poser: You conjure a breeze to cool your forehead.
+        room: $n conjures a minor storm and goes kite-flying.
+      thief:
+        poser: You hide behind your own shadow.
+        room: $n tries make $mself invisible - you tactfully ignore $m.
+      warrior:
+        poser: In lack of better, you use a spear as a toothpick.
+        room: $n picks $s teeth with a spear.
+- level: 38
+  messages:
+    en:
+      mage:
+        poser: You summon a fire elemental, nearly losing your hair in the process.
+        room: $n gets $s hair burnt by a fire elemental.
+      cleric:
+        poser: You conjure a cloud to relieve you from the sun.
+        room: $n is showered by a raincloud appearing from nowhere.
+      thief:
+        poser: You make greed dance with bloodlust in your eyes.
+        room: $ns eyes are filled with greed and bloodlust...
+      warrior:
+        poser: You sweep everybody off their feet in an attempt to hug them.
+        room: $n sweeps you off your feet, hugging the breath out of your lungs.
+- level: 40
+  messages:
+    en:
+      mage:
+        poser: You aim a fireball at the sky. The sky whimpers in terror.
+        room: $n lets a fireball explode in the sky. The sky whimpers in terror.
+      cleric:
+        poser: You part the great ocean...
+        room: $n parts a shallow pool and wades across with dry feet.
+      thief:
+        poser: You steal excalibur from a bag - nobody notices.
+        room: $n steals excalibur from his own bag.
+      warrior:
+        poser: You split a tree into two parts and grins broadly.
+        room: $n chops a branch off a tree and seems very proud of $mself.
+- level: 43
+  messages:
+    en:
+      mage:
+        poser: You force everybody to skip and dance.
+        room: $n makes you skip and dance with a flick of $s fingers.
+      cleric:
+        poser: A thundercloud bows in awe of you.
+        room: $n is soaked as a thundercloud bows over $m.
+      thief:
+        poser: You sneak into somebody's pocket and hide there.
+        room: $n tries to hide in your pocket.
+      warrior:
+        poser: You break a granite boulder into two.
+        room: $n breaks a chip off a granite boulder and roars with pleasure.
+- level: 45
+  messages:
+    en:
+      mage:
+        poser: You make the heaven green, the grass blue and fall down laughing.
+        room: $n makes heaven and grass change colour - weirdo !
+      cleric:
+        poser: You conjure a flaming cross.
+        room: $n conjures a flaming cross which quickly evaporates again.
+      thief:
+        poser: You slip fireworks into the pockets of everybody in the room.
+        room: Your pocket explodes with the fireworks $n has put there.
+      warrior:
+        poser: Your shirt-seams rip open from the force of your bulging muscles.
+        room: $n's shirt is torn by $s bulging muscles, - anybody have a needle ?
+- level: 48
+  messages:
+    en:
+      mage:
+        poser: With a sweep of your hand you turn everybody's clothes transparent.
+        room: $n turns everybody's clothes transparent, including $s own.
+      cleric:
+        poser: You summon a BALROG who glares balefully at you.
+        room: $n summons a balrog who seems rather annoyed with $m.
+      thief:
+        poser: You steal a book which, inscribed with large friendly letters, says DON'T PANIC
+        room: $n fiddles with a book whose cover says DON'T PANIC
+      warrior:
+        poser: You chop firewood with your bare hands.
+        room: $n struggles to break a match without getting splinters in $s hands.
+- level: 50
+  messages:
+    en:
+      mage:
+        poser: You create a black hole - OOPS, where did all the others go ?
+        room: $n creates a black hole and disappears.
+      cleric:
+        poser: You try to contact God, but he hangs up on you.
+        room: $n makes an obscene phonecall to God.
+      thief:
+        poser: You steal the ozone layer and get a good suntan.
+        room: $n steals the ozone layer and starts sprouting extra limbs, ears and toes.
+      warrior:
+        poser: You create a minor earthquake by stamping your feet.
+        room: Dust covers $n as $e tries to tapdance.
+- level: 51
+  messages:
+    en:
+      mage:
+        poser: You clone the world and take a close look at your other self.
+        room: $n looks into a mirror and thinks $e has cloned the world.
+      cleric:
+        poser: To prove your superiority you try out all your spells at the same time.
+        room: $n tries out all $s spells at the same time, causing a disaster.
+      thief:
+        poser: With few tools you skillfully open the door to the universe.
+        room: $n opens the doors to the universe. Close it, there's a cold draft !
+      warrior:
+        poser: You split atoms with your fingernails.
+        room: $n gets dirt under $s nails but doesn't seem to mind.
+- level: 59
+  messages:
+    en:
+      mage:
+        poser: You turn the world upside down and inside out.
+        room: $n turns the world upside down and inside out.
+      cleric:
+        poser: You summon the Milky-way, oh boy, what a great galaxy.
+        room: $n summons a Milky-way and eats it with great pleasure.
+      thief:
+        poser: You steal the universe, but have problems fitting it into your pocket.
+        room: $n steals the universe and tries to fit it into $s pocket.
+      warrior:
+        poser: You lift the world on your little finger and spin it around.
+        room: $n sends the whole world spinning.
+- level: 60
+  messages:
+    en:
+      mage:
+        poser: You recode the entire universe, and bring it back up before anyone notices.
+        room: $n rewrites the universe in the time it takes you to blink.
+      cleric:
+        poser: You summon Thor's hammer, pick it up, and use it to clean your teeth.
+        room: $n summons Thor's hammer, and picks his teeth with it.
+      thief:
+        poser: You steal every politician's mind, but they don't seem to notice.
+        room: $n steals the mind of every politician, but they don't seem to notice.
+      warrior:
+        poser: You lift up the universe, and find some change, which you quickly take.
+        room: $n lifts up the universe, and gleefully finds $s keys underneath.

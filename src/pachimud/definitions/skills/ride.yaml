@@ -1,0 +1,9 @@
+# Abilita': serve a salire in sella e a restare in sella; chi non la sa ha comunque una possibilita'.
+skill_id: ride
+kind: skill
+name: ride
+description: Ride a mount.
+levels:
+  ranger: 1
+  paladin: 1
+messages: {}

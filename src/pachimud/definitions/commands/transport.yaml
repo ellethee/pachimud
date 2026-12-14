@@ -1,0 +1,3 @@
+# Alias e metadati dei comandi del gruppo 'transport' (Trasporti pubblici). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  route: {min_position: RESTING}

@@ -1,0 +1,40 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: water_breath
+kind: spell
+item_types: [potion, wand, ointment]
+name: water breath
+description: Water breath.
+levels:
+  mage: 9
+  sorcerer: 9
+  druid: 6
+mana: 15
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: WATER_BREATH
+  duration: level + 3
+messages:
+  name:
+    it: Branchie
+    en: water breath
+  look:
+    it: '{target} ha un aspetto piuttosto pesciforme'
+    en: '{target} looks rather fishy'
+  target:
+    it: 'Per un attimo hai la sensazione di essere un pesce.'
+    en: You feel fishy!
+  room:
+    it: '{target} fa una faccia da pesce.'
+    en: '{target} makes a face like a fish.'
+  wear_off:
+    it: 'Tossisci e sputi un po'' d''acqua dai polmoni.'
+    en: You feel a tightness at your throat.
+  expiring:
+    it: 'La gola ti si stringe, tra un po'' non potrai piu'' respirare sott''acqua.'
+    en: 'Your throat tightens, soon you will not be able to breathe underwater.'

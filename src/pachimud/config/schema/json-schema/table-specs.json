@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "SpecEntry": {
+      "description": "Una voce di `tables/specs.yaml`. Tutti i campi hanno un default: uno strato dopo ne scrive solo alcuni.",
+      "properties": {
+        "implemented": {
+          "default": false,
+          "title": "Implemented",
+          "type": "boolean"
+        },
+        "requires": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "breath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Breath"
+        },
+        "description": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Description",
+          "type": "object"
+        }
+      },
+      "title": "SpecEntry",
+      "type": "object"
+    }
+  },
+  "description": "`tables/specs.yaml`: le spec per tipo, per nome.",
+  "properties": {
+    "mob": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SpecEntry"
+      },
+      "title": "Mob",
+      "type": "object"
+    },
+    "object": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SpecEntry"
+      },
+      "title": "Object",
+      "type": "object"
+    },
+    "room": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SpecEntry"
+      },
+      "title": "Room",
+      "type": "object"
+    }
+  },
+  "title": "SpecsFile",
+  "type": "object"
+}

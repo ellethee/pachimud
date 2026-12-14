@@ -1,0 +1,53 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: colour_spray
+kind: spell
+item_types: [scroll, wand]
+name: colour spray
+description: Colour spray.
+element: energy
+levels:
+  mage: 14
+  sorcerer: 14
+mana: 20
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 40
+effects:
+- type: damage
+  amount: 4 * level
+  save: spell
+messages:
+  name:
+    it: Arcobaleno di morte
+    en: colour spray
+  kill.you:
+    it: UCCIDI {target}! - non ti vergogni?
+    en: You KILL {target}! - aren't you ashamed?
+  kill.victim:
+    it: La tua testa si riempie di tutti i colori dell'arcobaleno prima di esplodere.
+    en: Your head fills with all the colours of the rainbow before exploding.
+  kill.room:
+    it: '{player} riduce {target} in un ammasso multicolore.'
+    en: '{player} reduces {target} to a multicoloured heap.'
+  miss.you:
+    it: Il tuo vento multicolore manca {target} - mondo crudele.
+    en: Your multicoloured wind misses {target} - cruel world.
+  miss.victim:
+    it: '{player} tenta senza successo di dare colore alla tua vita.'
+    en: '{player} tries unsuccessfully to add colour to your life.'
+  miss.room:
+    it: '{player} schizza colore dappertutto tranne che su {target}.'
+    en: '{player} splashes colour everywhere except on {target}.'
+  hit.you:
+    it: Il tuo arcobaleno privato colpisce {target} in faccia - WOWIE.
+    en: Your private rainbow hits {target} in the face - WOWIE.
+  hit.victim:
+    it: Un'improvvisa esplosione di colori ti fa barcollare.
+    en: A sudden burst of colours makes you stagger.
+  hit.room:
+    it: '{player} lancia colori a {target} che tenta vanamente di sfuggire.'
+    en: '{player} throws colours at {target}, who vainly tries to escape.'

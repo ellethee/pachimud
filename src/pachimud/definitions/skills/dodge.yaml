@@ -1,0 +1,21 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+# Passiva: riduce il danno dei colpi subiti; il monaco puo' schivare del tutto.
+skill_id: dodge
+kind: skill
+name: dodge
+description: Dodge.
+levels:
+  paladin: 15
+  ranger: 8
+  monk: 1
+  barbarian: 46
+messages:
+  dodged.you:
+    it: '{target} schiva il tuo attacco.'
+    en: '{target} dodges your attack.'
+  dodged.victim:
+    it: Schivi l'attacco di {player}.
+    en: You dodge {player}'s attack.
+  dodged.room:
+    it: '{target} schiva l''attacco di {player}.'
+    en: '{target} dodges {player}''s attack.'

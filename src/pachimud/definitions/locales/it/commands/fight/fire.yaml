@@ -1,0 +1,4 @@
+fire:
+  help:
+    usage: fire [<direzione> at] <bersaglio>
+    description: Spara il proiettile caricato nell'arma da lancio (anche `shoot`).

@@ -1,0 +1,51 @@
+objectives:
+  completed: "Obiettivo di profilo completato: {name}!"
+  items:
+    generale_d_armata: {name: "GENERALE D'ARMATA", desc: "raggiungi il livello di adepto con un personaggio"}
+    avventuriero: {name: "AVVENTURIERO", desc: "completa quest di zona dal livello 6 in poi"}
+    leggenda: {name: "LEGGENDA", desc: "raggiungi lo status di Leggenda con almeno un personaggio"}
+    fanatico: {name: "FANATICO", desc: "guadagna milioni di punti esperienza"}
+    mastro_ricercatore: {name: "MASTRO RICERCATORE", desc: "raccogli materie prime"}
+    sterminatore: {name: "STERMINATORE", desc: "uccidi avversari mob di livello minimo adepto"}
+    stacanovista: {name: "STACANOVISTA", desc: "totalizza giorni di accesso al gioco (anche non consecutivi)"}
+    cacciatore_di_draghi: {name: "CACCIATORE DI DRAGHI", desc: "uccidi un drago alato"}
+    braccio_destro: {name: "BRACCIO DESTRO", desc: "completa una missione"}
+    manigoldo_seriale: {name: "MANIGOLDO SERIALE", desc: "cancella una taglia da un tuo personaggio"}
+    signore_delle_giostre: {name: "SIGNORE DELLE GIOSTRE", desc: "termina una giostra di clan (con totale punteggio >= 200)"}
+    signore_della_guerra: {name: "SIGNORE DELLA GUERRA", desc: "termina una guerra tra clan (tot. punteggio >= 800, singolo >= 20)"}
+    guardiano_dimensionale: {name: "GUARDIANO DIMENSIONALE", desc: "termina una spedizione di clan (con almeno 5 scalpi)"}
+    gladiatore: {name: "GLADIATORE", desc: "vinci una sfida mortale (modalità pvp)"}
+    maestro_di_gilda: {name: "MAESTRO DI GILDA", desc: "pratica una conoscenza a livello impeccabile"}
+    sopravvissuto: {name: "SOPRAVVISSUTO", desc: "raggiungi il livello adepto senza mai morire"}
+    stilista: {name: "STILISTA", desc: "ottieni un oggetto runato"}
+    peter_pan: {name: "PETER PAN", desc: "ringiovanisci un personaggio"}
+    gambler: {name: "GAMBLER", desc: "sbanca la slot machine alla casa da gioco"}
+    committente: {name: "COMMITTENTE", desc: "assolda un mercenario adepto per 30 ore-mud e fagli fare esperienza"}
+    manipolatore_dei_quanti: {name: "MANIPOLATORE DEI QUANTI", desc: "teletrasportati con un tuo personaggio"}
+    scaccia_magico: {name: "SCACCIA MAGICO", desc: "disperdi le magie di un mob santato di livello 51+"}
+    mastro_artigiano: {name: "MASTRO ARTIGIANO", desc: "produci un oggetto al mercato"}
+    artificiere: {name: "ARTIFICIERE", desc: "disinnesca una trappola"}
+    predatore_di_anime: {name: "PREDATORE DI ANIME", desc: "preleva un'anima da un cadavere minimo medio (che non sia il tuo)"}
+    il_furore_di_ugarit: {name: "IL FURORE DI UGARIT", desc: "disarma un mob adepto"}
+    stalliere: {name: "STALLIERE", desc: "acquista una cavalcatura personale"}
+    cacciatore_di_nonmorti: {name: "CACCIATORE DI NONMORTI", desc: "uccidi un mob nonmorto di livello minimo adepto"}
+    cacciatore_di_infernali: {name: "CACCIATORE DI INFERNALI", desc: "uccidi un mob infernale di livello minimo adepto"}
+    cerusico: {name: "CERUSICO", desc: "guarisci 50+ pf a compagni di gruppo impegnati in combattimento"}
+    impalatore: {name: "IMPALATORE", desc: "pugnala alle spalle, con successo, un mob di livello adepto"}
+    gestore_di_maneggio: {name: "GESTORE DI MANEGGIO", desc: "acquista tipologie diverse di cavalcature personali"}
+    collezionista_di_rarita: {name: "COLLEZIONISTA DI RARITÀ", desc: "identifica per primo oggetti rari o leggendari differenti"}
+    gambero_rosso: {name: "GAMBERO ROSSO", desc: "consuma un pasto completo in una taverna"}
+    nababbo: {name: "NABABBO", desc: "raccogli milioni di monete proprie di un mob dal relativo cadavere"}
+    miracolato: {name: "MIRACOLATO", desc: "scappa da adepto da combat vs mob adepto quando i tuoi pf sono <10%"}
+    sarto: {name: "SARTO", desc: "scuoia o modella cadaveri di mob adepti"}
+    soccorritore: {name: "SOCCORRITORE", desc: "soccorri un pg in gruppo quando in combat vs mob adepto ha pf < 10%"}
+    alito_pesante: {name: "ALITO PESANTE", desc: "acquisisci la consapevolezza di un drago"}
+    manolesta: {name: "MANOLESTA", desc: "ruba monete ad un mob adepto"}
+    l_unione_fa_la_forza: {name: "L'UNIONE FA LA FORZA", desc: "guadagna milioni di punti esp. in un gruppo di pg (in stanza) >= 3"}
+    sperimentatore: {name: "SPERIMENTATORE", desc: "porta a termine un pg di combo particolare"}
+    vigilante: {name: "VIGILANTE", desc: "partecipa alla difesa da un'invasione"}
+    asportatore_di_scalpi: {name: "ASPORTATORE DI SCALPI", desc: "ottieni lo scalpo di un invasore"}
+    duro_e_puro: {name: "DURO E PURO", desc: "porta a liv. 50 un pg Gu/Ba/Ra/Pa senza mai ricevere velocità"}
+    assistente_fabbro: {name: "ASSISTENTE FABBRO", desc: "raccogli oggetti riforgiati (di livello >= 11)"}
+    bancario: {name: "BANCARIO", desc: "esegui accrediti bancari (piccoli, normali, medi, grandi, enormi)"}
+    svizzero: {name: "SVIZZERO", desc: "acquista una cassetta di sicurezza bancaria (liv. pg >= 21)"}

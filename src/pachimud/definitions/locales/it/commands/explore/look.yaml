@@ -1,0 +1,83 @@
+look:
+  help:
+    usage: look [at|in] [oggetto|direzione|mob|giocatore]
+    description: Mostra la stanza, un oggetto, un'uscita o un personaggio; `look in` mostra il contenuto di un contenitore.
+  player:
+    note_text: "C'è scritto sopra qualcosa:"
+    note_empty: "Non c'è scritto nulla."
+    drink_empty: "{short} è vuoto."
+    drink_full: "{short} è {fullness} di un liquido {color}."
+    nothing_special: Non vedi nulla di speciale.
+    nothing_special_char: Non vedi nulla di speciale in {target}.
+    nothing_special_obj: Non vedi nulla di speciale in {short}.
+    container_closed: "{short} è chiuso."
+    container_contents: "{short} ({where}):\r\n{items}"
+    not_container: "{short} non è un contenitore."
+    scry: "Guardando verso {direction} vedi..."
+  target:
+    looks_at_you: "{player} ti guarda."
+    aspect: "{target} è {height} e {weight}."
+    race: "{target} è un{target_sexend} {race}."
+    status: "{target} {status}"
+    mounting: "{target} è sopra a {mounted_on}."
+    ridden_by: "{target} è cavalcat{target_sexend} {ridden_by}."
+  room:
+    looks_at_room: "{player} guarda {target}."
+  other:
+    carried: trasporta
+    here: qui
+    worn: usa
+    unknown: qualcosa
+  errors:
+    in_what: "Guardare in che cosa?"
+    at_what: "Guardare a cosa?"
+    not_found: Non lo vedi qui intorno.
+    no_room: Non sei da nessuna parte.
+  fullness:
+    0: "con un po'"
+    1: "mezzo pieno"
+    2: "quasi pieno"
+    3: "pieno"
+  liquid_color:
+    water: "chiaro"
+    beer: "marrone"
+    wine: "chiaro"
+    ale: "marrone"
+    darkale: "scuro"
+    whisky: "dorato"
+    lemonade: "rosso"
+    firebrt: "verde"
+    localspc: "chiaro"
+    slime: "verde chiaro"
+    milk: "bianco"
+    tea: "marrone"
+    coffee: "nero"
+    blood: "verde"
+    saltwater: "chiaro"
+    coke: "nero"
+  heights:
+    extremely_tall: "altissimi{target_sexend}"
+    very_tall: "molto alt{target_sexend}"
+    tall: "alt{target_sexend}"
+    average_height: "di altezza media"
+    short: "bass{target_sexend}"
+    very_short: "molto bass{target_sexend}"
+  weights:
+    fat: "grass{target_sexend}"
+    large: "gross{target_sexend}"
+    sturdy: "robust{target_sexend}"
+    average_build: "di corporatura media"
+    thin: "magr{target_sexend}"
+    frail: "esile"
+  status:
+    excellent: "è in condizioni eccellenti."
+    few_scratches: "ha pochi graffi."
+    some_cuts: "ha alcuni tagli ed abrasioni."
+    injured: "è ferit{target_sexend}."
+    bleeding: "sanguina abbondantemente."
+    severe_wounds: "{r}ha grossi squarci aperti{!r}."
+    dying: "{R}sta morendo per le ferite ed i colpi ricevuti{!R}."
+  peek:
+    pockets: "\r\nGuardandogli nelle tasche, vedi:"
+    inventory: "\r\nInventario:"
+    nothing: "Nulla."

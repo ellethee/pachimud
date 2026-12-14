@@ -1,0 +1,11 @@
+objectives:
+  help:
+    usage: objectives [pg]
+    description: "Gli obiettivi del tuo profilo di gioco e il loro avanzamento; con un nome, il confronto con un altro giocatore connesso."
+  header: "Obiettivi completati: {done} di {total} ({tracked} già misurabili in questo gioco)."
+  done: completato
+  progress: "{value}/{target}"
+  not_tracked: non ancora misurabile
+  compare: "{name}: tu {mine} - {other} {theirs}"
+  nobody: Non c'è nessun giocatore con quel nome in gioco.
+  unavailable: "Questa opzione (rari, classifica) non è ancora disponibile."

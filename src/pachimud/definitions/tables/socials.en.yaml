@@ -1,0 +1,680 @@
+# Traduzioni inglesi dei social (i testi italiani sono in socials.yaml).
+kiss:
+  no_arg: Isn't there SOMEONE around you'd like to kiss? You'd better, you know???
+  found: You kiss $N gently.
+  others_found: $n kisses $N.
+  victim_found: $n kisses you gently.
+  not_found: Never around when you want them...
+  auto: Ah, lonely people...
+bounce:
+  no_arg: BOIINNNNNNGG!
+  others_no_arg: $n bounces around.
+smile:
+  no_arg: You smile happily.
+  others_no_arg: $n smiles happily.
+  found: You smile at $N.
+  others_found: $n beams a happy smile at $N.
+  victim_found: $n smiles at you.
+  not_found: There is no one by that name around.
+  auto: You smile to yourself.
+  others_auto: $n smiles to themselves.
+dance:
+  no_arg: Feeling solitary?
+  others_no_arg: $n sprays the room with a breakdance and nearly breaks their neck!
+  found: You lead $N onto the dance floor.
+  others_found: $n sweeps $N across the dance floor.
+  victim_found: $n sweeps you across the dance floor.
+  not_found: Eh, WHO?
+  auto: You skip and dance around all alone.
+  others_auto: $n tries a Fandango.
+cackle:
+  no_arg: You cackle gleefully.
+  others_no_arg: $n throws back their head and cackles with insane glee!
+laugh:
+  no_arg: You fall on the floor laughing.
+  others_no_arg: $n falls on the floor laughing.
+giggle:
+  no_arg: You giggle discreetly.
+  others_no_arg: $n giggles discreetly.
+shake:
+  no_arg: You shake your head.
+  others_no_arg: $n shakes their head.
+  found: You shake hands with $N.
+  others_found: $n shakes hands with $N.
+  victim_found: $n shakes your hand.
+  not_found: 'Sorry, son: they really don''t seem to be here.'
+  auto: You shake your own hands.
+  others_auto: $n shakes and quivers like jelly.
+puke:
+  no_arg: You puke.
+  others_no_arg: $n pukes.
+  found: You puke on $N.
+  others_found: $n pukes on $N.
+  victim_found: $n pukes on your clothes!
+  not_found: Again?
+  auto: You puke on yourself.
+  others_auto: $n pukes on their own clothes.
+growl:
+  no_arg: Grrrrrrrrrr...
+  others_no_arg: $n growls fiercely.
+scream:
+  no_arg: ARRRRRRRRRRGH!!!!!
+  others_no_arg: $n screams loudly!
+comfort:
+  no_arg: What's wrong, are you feeling sad?
+  found: You comfort $N.
+  others_found: $n comforts $N.
+  victim_found: $n comforts you.
+  not_found: Whom do you want to comfort?
+  auto: You try in vain to comfort yourself.
+nod:
+  no_arg: You nod solemnly.
+  others_no_arg: $n nods solemnly.
+  found: You nod at $N.
+  others_found: $n nods at $N.
+  victim_found: $n nods at you.
+  not_found: There is no one by that name around.
+  auto: You nod to yourself.
+  others_auto: $n nods to themselves.
+sigh:
+  no_arg: You sigh.
+  others_no_arg: $n sighs loudly.
+sulk:
+  no_arg: You sulk.
+  others_no_arg: $n retreats into a corner and sulks.
+hug:
+  no_arg: Whom do you want to hug?
+  found: You hug $N.
+  others_found: $n hugs $N.
+  victim_found: $n hugs you.
+  not_found: Excuse me? I don't see that person around here!
+  auto: You hug yourself.
+  others_auto: $n hugs themselves.
+snuggle:
+  no_arg: Who?
+  found: You snuggle $N.
+  others_found: $n snuggles $N.
+  victim_found: $n snuggles you.
+  not_found: They're not here.
+  auto: Mmmm...
+cuddle:
+  no_arg: WHO do you feel like cuddling today?
+  found: You cuddle $N affectionately.
+  others_found: $n cuddles $N affectionately.
+  victim_found: $n cuddles you affectionately.
+  not_found: They're not here.
+  auto: It certainly seems you like cuddles...   :)
+nuzzle:
+  no_arg: Whom would you like to nuzzle??
+  found: You nuzzle $N's neck gently.
+  others_found: $n nuzzles $N's neck gently.
+  victim_found: $n nuzzles your neck gently.
+  not_found: No.. they're not here...
+  auto: Excuse me? That's not possible!
+cry:
+  no_arg: Boo hoo hoo!....
+  others_no_arg: $n bursts into tears.
+  found: You cry on $N's shoulder.
+  others_found: $n cries on $N's shoulder.
+  victim_found: $n cries on your shoulder.
+  not_found: Who would that be?
+  auto: You cry over yourself.
+  others_auto: $n sobs quietly to themselves.
+poke:
+  no_arg: WHOM would you like to poke in the ribs?
+  found: You poke $N in the ribs.
+  others_found: $n pokes $N in the ribs.
+  victim_found: $n pokes you in the ribs.
+  not_found: You can't do that to someone who isn't here!
+  auto: You poke yourself in the ribs... you'll explain why later!
+  others_auto: $n pokes themselves in the ribs... Never seen such a clumsy person!
+accuse:
+  no_arg: Whom would you like to accuse??
+  found: You look accusingly at $N.
+  others_found: $n looks accusingly at $N.
+  victim_found: $n looks accusingly at you.
+  not_found: You want to accuse someone who isn't even here?
+  auto: You accuse yourself.
+  others_auto: $n seems to have a guilty conscience.
+grin:
+  no_arg: You grin evilly.
+  others_no_arg: $n grins evilly.
+bow:
+  no_arg: You bow deeply.
+  others_no_arg: $n bows deeply.
+  found: You bow deeply before $N.
+  others_found: $n bows deeply before $N.
+  victim_found: $n bows deeply before you.
+  not_found: Who would that be?
+  auto: You kiss your own toes.
+  others_auto: $n folds in half and kisses their toes. Looks like a compass.
+applaud:
+  no_arg: Clap, clap, clap.
+  others_no_arg: $n applauds happily.
+blush:
+  no_arg: Your cheeks are on fire.
+  others_no_arg: $n blushes.
+burp:
+  no_arg: You burp discreetly.
+  others_no_arg: $n burps loudly.
+chuckle:
+  no_arg: You chuckle under your breath.
+  others_no_arg: $n chuckles under their breath.
+clap:
+  no_arg: You clap your hands.
+  others_no_arg: $n shows their approval by clapping.
+cough:
+  no_arg: Hey, cover your mouth!
+  others_no_arg: $n coughs loudly.
+curtsey:
+  no_arg: You perform a graceful curtsey.
+  others_no_arg: $n gracefully performs a curtsey.
+fart:
+  no_arg: Hey, what happened to your good manners?
+  others_no_arg: $n lets out a thunderous fart!
+flip:
+  no_arg: You flip out.
+  others_no_arg: $n flips out... They seem out of their mind!
+fondle:
+  no_arg: WHO needs to be pampered?
+  found: You daintily pamper $N.
+  others_found: $n daintily pampers $N.
+  victim_found: $n daintily pampers you.
+  not_found: Daintily, you try to pamper someone who isn't here.
+  auto: You daintily pamper yourself. Bizarre, isn't it?
+  others_auto: $n daintily pampers themselves... Unbelievable!!
+frown:
+  no_arg: What's worrying you?
+  others_no_arg: $n frowns.
+gasp:
+  no_arg: You gasp in amazement.
+  others_no_arg: $n gasps in amazement.
+glare:
+  no_arg: You glare around you with a scowl.
+  others_no_arg: $n glares around with a scowl.
+  found: You fix $N with a cold stare.
+  others_found: $n stares coldly at $N.
+  victim_found: '$n fixes you with a cold stare: you shiver.'
+  not_found: You try to glare at someone who isn't here.
+  auto: You glare at your own feet. Suddenly they feel cold.
+  others_auto: $n stares coldly at their own feet. Who knows what they're thinking!
+groan:
+  no_arg: You groan loudly.
+  others_no_arg: $n groans loudly.
+grope:
+  no_arg: Toward whom do you intend to grope??
+  found: Well, what sort of noise do you expect?
+  others_found: $n gropes toward $N.
+  victim_found: $n gropes toward you.
+  not_found: Try with someone who is present.
+  auto: You grope yourself - Well..!
+  others_auto: $n gropes themselves - Well..!
+hiccup:
+  no_arg: '*HIC*'
+  others_no_arg: '$n has the hiccups: *HIC*'
+lick:
+  no_arg: You lick your lips and smile.
+  others_no_arg: $n licks their lips and smiles.
+  found: You lick $N.
+  others_found: $n licks $N.
+  victim_found: $n licks you.
+  not_found: 'Stop licking: there is no one by that name here.'
+  auto: You lick yourself.
+  others_auto: $n licks themselves. Well..!
+love:
+  no_arg: You love the whole world.
+  others_no_arg: $n loves everyone in the world.
+  found: You tell $N your truest feelings.
+  others_found: $n whispers something sweet to $N.
+  victim_found: $n whispers sweet words of love in your ear.
+  not_found: Too bad, your love isn't here...
+  auto: Well, we already know you love yourself (or are lucky!)
+  others_auto: $n loves themselves, can you believe it?
+moan:
+  no_arg: You start whining.
+  others_no_arg: $n starts whining.
+nibble:
+  no_arg: Whom would you like to nibble?
+  found: You nibble on $N's ear.
+  others_found: $n nibbles on $N's ear.
+  victim_found: $n nibbles on your ear.
+  not_found: What can I say? They're not here!
+  auto: You nibble on your own ear     (???????????????????)
+  others_auto: $n nibbles on their own ear (how on earth do they do it???).
+pout:
+  no_arg: Come on, don't take it badly!
+  others_no_arg: $n pouts.
+purr:
+  no_arg: MEOWWWWWW...
+  others_no_arg: $n purrs loudly... What satisfaction!
+ruffle:
+  no_arg: Why don't you say WHOSE hair you want to ruffle?
+  found: You playfully ruffle $N's hair.
+  others_found: $n playfully ruffles $N's hair.
+  victim_found: $n playfully ruffles your hair.
+  not_found: Rather difficult.
+  auto: You ruffle your own hair. You wonder how long before they think you've gone mad.
+  others_auto: $n ruffles their own hair. Looks like a scarecrow!
+shiver:
+  no_arg: Brrrrrrrrr.
+  others_no_arg: $n shivers.
+shrug:
+  no_arg: You shrug.
+  others_no_arg: $n shrugs dejectedly.
+sing:
+  no_arg: Your voice rises, clear and strong, in the crisp air.
+  others_no_arg: RUN FOR YOUR LIVES, QUICK!!! $n has started to sing!
+slap:
+  no_arg: Usually you slap SOMEONE!
+  found: You slap $N.
+  others_found: $n slaps $N.
+  victim_found: $n slaps you.
+  not_found: Why don't you slap someone who's in the same place you are??
+  auto: You slap yourself. Silly, isn't it?
+  others_auto: '$n slaps themselves: very strange...'
+smirk:
+  no_arg: You smirk.
+  others_no_arg: $n smirks.
+hkiss:
+  no_arg: You snap your fingers.
+  others_no_arg: $n snaps their fingers.
+sneeze:
+  no_arg: Gesundheit!
+  others_no_arg: $n sneezes.
+snicker:
+  no_arg: You snicker under your breath.
+  others_no_arg: $n snickers under their breath.
+sniff:
+  no_arg: Sadly, you sniff.
+  others_no_arg: $n sadly sniffs.
+snore:
+  no_arg: Zzzzzzzzzzzzzzzzz.
+  others_no_arg: $n snores loudly.
+spit:
+  no_arg: You spit over your left shoulder.
+  others_no_arg: $n spits over their left shoulder.
+  found: You spit in $N's face.
+  others_found: $n spits in $N's face.
+  victim_found: $n spits in your face.
+  not_found: Can you really spit that far?
+  auto: You shamefully spit in your own face.
+  others_auto: $n shamefully spits in their own face.
+squeeze:
+  no_arg: What? How? Why? When? But above all, WHO???
+  found: You squeeze $N passionately.
+  others_found: $n squeezes $N passionately.
+  victim_found: $n squeezes you passionately.
+  not_found: What? How? Why? When? WHO???
+  auto: You squeeze yourself... Try to relax a bit!
+  others_auto: $n squeezes themselves.
+stare:
+  no_arg: You stare at the sky.
+  others_no_arg: $n stares at the sky.
+  found: You gaze dreamily at $N and get lost in their eyes...
+  others_found: $n gazes dreamily at $N.
+  victim_found: $n gazes dreamily at you... lost in your eyes.
+  not_found: You look and look again, but you can't see that person.
+  auto: You gaze dreamily at yourself. What a narcissist.
+  others_auto: $n gazes dreamily at themselves. What a narcissist!
+strut:
+  no_arg: Strut your stuff.
+  others_no_arg: $n struts proudly..
+thank:
+  no_arg: You're welcome, don't mention it.
+  found: You thank $N heartily.
+  others_found: $n thanks $N heartily.
+  victim_found: $n thanks you heartily.
+  not_found: No one answers to that name here.
+  auto: You thank yourself, since no one else does.
+  others_auto: $n thanks themselves, since you didn't.
+twiddle:
+  no_arg: You patiently twiddle your thumbs.
+  others_no_arg: $n patiently twiddles their thumbs.
+wave:
+  no_arg: You wave cheerfully.
+  others_no_arg: $n waves cheerfully.
+  found: You wave cheerfully at $N.
+  others_found: $n waves cheerfully at $N.
+  victim_found: '$n waves cheerfully at you: have a nice trip!'
+  not_found: They didn't wait for your wave.
+  auto: Oh yes? Are you leaving? Say goodbye when you meet yourself!
+  others_auto: $n says goodbye to $n... what are they up to?
+whistle:
+  no_arg: You split the air with an appreciative whistle!
+  others_no_arg: $n deafens you with an appreciative whistle.
+wiggle:
+  no_arg: You wiggle your behind in a most appreciable way.
+  others_no_arg: $n wiggles their appreciable behind.
+  found: You wiggle for $N.
+  others_found: $n wiggles for $N.
+  victim_found: $n wiggles in front of you. What a sight!
+  not_found: Who, who? In front of whom do you want to wiggle?
+  auto: Try, try... It's physically impossible anyway!
+wink:
+  no_arg: Did something get in your eye?
+  others_no_arg: $n winks meaningfully.
+  found: You wink meaningfully at $N.
+  others_found: $n winks at $N.
+  victim_found: $n winks meaningfully at you.
+  not_found: There is no one by that name.
+  auto: You wink at yourself? What do you have in mind?
+  others_auto: $n winks to themselves... Who knows why...
+yawn:
+  no_arg: Are you overcome by invincible existential boredom or are you sleepy?
+  others_no_arg: $n yawns.
+snowball:
+  no_arg: WHOM do you want to throw a snowball at??
+  found: You hurl a snowball in $N's face.
+  others_found: $n creates a snowball out of thin air and throws it in $N's face.
+  victim_found: $n creates a snowball out of thin air and throws it in YOUR face!
+  not_found: You stand there with your snowball in hand because your victim isn't here.
+  auto: You create a snowball from nothing and smack it into your own face.
+  others_auto: $n creates a snowball from nothing and throws it in their own face.
+french:
+  no_arg: Kiss whom??
+  found: You kiss $N long and passionately, it seems it will never end...
+  others_found: $n kisses $N passionately.
+  victim_found: $n kisses you passionately on the mouth, slowly and for a long time.
+  not_found: Your heart is broken because that person isn't here.
+  auto: You firmly take yourself in your arms and try to kiss yourself on the mouth.
+  others_auto: $n clumsily tries to kiss themselves on the mouth.
+comb:
+  no_arg: You fix your hair...
+  others_no_arg: $n fixes their hair with graceful moves.
+  found: Patiently, you try to untangle $N's hair... what a mess!
+  others_found: $n patiently tries to untangle $N's hair.
+  victim_found: $n tries to comb your hair but only manages to pull it.
+  not_found: They're not here.
+  auto: You vainly try to fix your hair. You only manage to pull it.
+  others_auto: $n tries to put order in their tangled hair.
+massage:
+  no_arg: What do you want to massage, the air?
+  found: You gently massage $N's shoulders.
+  others_found: $n massages $N's shoulders.
+  victim_found: $n gently massages your shoulders - Mmmmhhhhhhhhhh...
+  not_found: Hard to massage someone from one room to another...
+  auto: Trying to massage your own shoulders you open new frontiers in Yoga.
+  others_auto: Trying to massage their own shoulders, $n shows you new Yoga positions.
+tickle:
+  no_arg: Whom do you want to tickle??
+  found: You tickle $N.
+  others_found: $n tickles $N.
+  victim_found: $n tickles you...  hee hee hee hee.
+  not_found: And who would that be??
+  auto: You tickle yourself... how funny!
+  others_auto: $n tickles themselves.
+pat:
+  no_arg: You'd better tell me WHO...
+  found: You pat $N warmly on the shoulder.
+  others_found: $n pats $N warmly on the shoulder.
+  victim_found: $n pats you warmly on the shoulder.
+  not_found: Who? What? How?.. But where is he?
+  auto: You pat yourself on the shoulder... very reassuring.
+  others_auto: $n pats themselves on the shoulder.
+curse:
+  no_arg: You swear loudly, vigorously and at length.
+  others_no_arg: '$n swears: #@*"*&^$$%@*&! !!!!!'
+beg:
+  no_arg: You beg the gods for mercy (Frankly, you don't have much hope! :->  )
+  others_no_arg: $n begs the gods for mercy and they roll on the floor laughing.
+  found: You desperately try to squeeze some money out of $N
+  others_found: $n asks $N for some money... (well, maybe more than "some"...)
+  victim_found: $n asks you for money. Politely you let them peek at your fortune.
+  not_found: No answer... maybe it's a way of refusing but more likely they're not here.
+  auto: Well??? Asking yourself for money won't help you much...
+cringe:
+  no_arg: You cringe in terror.
+  others_no_arg: $n cringes in terror!
+  found: You crawl away from $N.
+  others_found: $n crawls away from $N in terror.
+  victim_found: $n crawls away from you in terror.
+  not_found: I don't see anyone by that name... who terrifies you?
+  auto: Eh???
+daydream:
+  no_arg: You dream of the good old days.
+  others_no_arg: '$n seems absent: their eyes stare into space.'
+fume:
+  no_arg: Calm down, now... Count slowly to ten... SLOWLY, I said!
+  others_no_arg: $n grits their teeth and fumes with rage.
+  found: You glare at $N, fuming with rage.
+  others_found: $n glares at $N, fuming with rage.
+  victim_found: $n glares at you fuming with rage!
+  not_found: They're not here, go fume somewhere else!
+  auto: Go ahead... Hate yourself as much as you like!
+  others_auto: $n clenches their fists and stamps their feet, fuming with rage.
+grovel:
+  no_arg: You grovel in the dust.
+  others_no_arg: $n grovels in the dust.
+  found: You grovel in the dust before $N
+  others_found: $n grovels in the dust before $N.
+  victim_found: $n grovels in the dust before you.
+  not_found: Who?
+  auto: Frankly that seems rather silly...
+hop:
+  no_arg: You hop around happily.
+  others_no_arg: $n hops around happily.
+nudge:
+  no_arg: Wink, wink, nudge... and don't say any more!
+  others_no_arg: $n nudges you.
+  found: You nudge $N.
+  others_found: $n nudges $N.
+  victim_found: '$n nudges you: what the heck do they want?'
+  not_found: And who would that be?
+  auto: That seems pretty silly...
+peer:
+  no_arg: You peer around.
+  others_no_arg: $n peers around looking for something.
+  found: You peer at $N.
+  others_found: $n peers at $N.
+  victim_found: $n peers at you suspiciously.
+  not_found: Who?
+  auto: You peer at yourself.
+  others_auto: $n examines themselves carefully.
+point:
+  no_arg: You point at something at random and confuse everyone.
+  others_no_arg: $n points at Someone.
+  found: You point at $N, how rude.
+  others_found: $n points at $N.
+  victim_found: $n points at you... Oh, oh... now you've done it!
+  not_found: You point at nothing, how silly!
+  auto: You point at yourself.
+  others_auto: $n points at themselves.
+ponder:
+  no_arg: You ponder your problems.
+  others_no_arg: $n is pondering.
+  found: You ponder about $N.
+  others_found: $n studies $N intently.
+  victim_found: $n studies you intently.
+  not_found: You ponder the absence of their presence...
+  auto: I think, therefore I am.
+  others_auto: $n ponders their own existence.
+punch:
+  no_arg: With strength and precision, you throw a violent punch into the air. You hit it...
+  others_no_arg: $n punches the air.
+  found: You punch $N in the face.
+  others_found: $n punches $N in the face.
+  victim_found: $n punches you on the nose... Ouch! That Really HURTS!
+  not_found: And who would that be??
+  auto: You punch yourself on the head.
+  others_auto: $n punches themselves on the head.
+snarl:
+  no_arg: You snarl angrily.
+  others_no_arg: $n snarls angrily.
+  found: You snarl at $N.
+  others_found: $n snarls angrily at $N.
+  victim_found: '$n snarls at you... Come on: what have you done this time?'
+  not_found: Who??
+  auto: You snarl at yourself.
+  others_auto: $n snarls at themselves.
+spank:
+  no_arg: All right but who??
+  found: You spank $N
+  others_found: $n spanks $N.
+  victim_found: $n spanks you... Ouch!
+  not_found: Who?
+  auto: You turn VERY quickly and try to slap your own behind!
+  others_auto: $n turns VERY quickly and gives themselves a good spanking.
+steam:
+  no_arg: You feel yourself boiling with anger.
+  others_no_arg: $n boils with anger.
+  found: You boil with anger toward $N.
+  others_found: $n boils with anger toward $N.
+  victim_found: $n boils with anger toward YOU!
+  not_found: Who? Who? Who are you mad at??
+  auto: You boil with anger toward yourself.
+  others_auto: $n boils with anger toward themselves
+tackle:
+  no_arg: You set up an ambush, then pounce out of nowhere.
+  others_no_arg: $n sets up an ambush, then pounces out of nowhere.
+  found: You try to tackle $N but fail.
+  others_found: $n tries to tackle $N but fails.
+  victim_found: $n tries to tackle you but you skillfully dodge.
+  not_found: Who?
+  auto: What nonsense!
+taunt:
+  no_arg: Whom do you want to scold?
+  found: You scold $N so hard that they bounce all around.
+  others_found: $n scolds $N so hard that they end up bouncing all around.
+  victim_found: $n is scolding you harshly.
+  not_found: WHOM do you want to scold?
+  auto: You harshly scold yourself.
+  others_auto: $n tries to scold themselves.
+whine:
+  no_arg: You whine miserably.
+  others_no_arg: '$n whines miserably: a shiver runs down your spine.'
+worship:
+  no_arg: You perform your daily ritual of worship.
+  others_no_arg: $n is worshipping their one true god.
+  found: You grovel in the dust before $N.
+  others_found: $n worships $N.
+  victim_found: $n starts worshipping you.
+  not_found: Who?
+  auto: That seems pretty silly to me.
+yodel:
+  no_arg: You perform a loud Yodel.
+  others_no_arg: $n performs a fantastic Yodel, 'YO DE LAY HEE HOOOOOOOOOOOOOOOOO!'
+bonk:
+  no_arg: Yes... but who?
+  found: You bonk $N on the head.
+  others_found: $n bonks $N on the head.
+  victim_found: $n bonks you on the head.
+  not_found: No head by that name here!
+  auto: You bonk yourself on the head.
+  others_auto: $n bonks themselves all over the head.
+mosh:
+  no_arg: You whirl around madly.
+  others_no_arg: $n whirls around dancing madly.
+  found: You whirl wildly in circles with $N.
+  others_found: $n launches into a wild whirl with $N.
+  victim_found: $n takes your hand and whirls you madly around.
+  not_found: You perform a mad solitary whirl.
+  auto: You whirl madly around your own spine.
+  others_auto: $n launches into a wild yet solitary whirl...
+bite:
+  no_arg: Bite whom?
+  found: You bare your fangs and bite $N on the neck.
+  others_found: $n bares their fangs and bites $N on the neck.
+  victim_found: $n bares their fangs and nips you on the neck.
+  not_found: No necks by that name around.
+  auto: You try to bite yourself on the neck but fail (care to explain how you thought you'd manage?)
+  others_auto: $n tries in vain to bite themselves on the neck.
+raise:
+  no_arg: You raise an eyebrow.
+  others_no_arg: $n raises an eyebrow.
+  found: You raise an eyebrow, looking meaningfully at $N.
+  others_found: $n raises an eyebrow and looks meaningfully at $N.
+  victim_found: $n raises an eyebrow and looks meaningfully at you.
+  not_found: You raise an eyebrow and look meaningfully at yourself  (???)
+  auto: $n raises an eyebrow.
+tap:
+  no_arg: You tap your foot impatiently.
+  others_no_arg: $n taps their foot impatiently.
+liege:
+  no_arg: To whom do you want to show your submission?
+  found: You kneel before $N and pledge your vassalage to them.
+  others_found: $n kneels before $N and pledges vassalage to them.
+  victim_found: $n kneels before you and pledges vassalage to you.
+  not_found: No one by that name around.
+  auto: Tell me!... How do you plan to kneel before yourself?
+sneer:
+  no_arg: You sneer mockingly.
+  others_no_arg: $n sneers mockingly.
+  found: You sneer mockingly at $N.
+  others_found: $n sneers mockingly at $N.
+  victim_found: $n looks at you and sneers mockingly.
+  not_found: Eh? And who would that be?
+  auto: You sneer mockingly to yourself.
+  others_auto: $n sneers mockingly to themselves for some mysterious reason.
+howl:
+  no_arg: You howl at the moon.
+  others_no_arg: $n HOWLS at the moon.
+kneel:
+  no_arg: You kneel.
+  others_no_arg: $n kneels.
+  found: You kneel before $N.
+  others_found: $n kneels before $N.
+  victim_found: $n kneels before you.
+  not_found: It would be more effective if that person were here...
+  auto: Kneel before yourself? You really don't fear ridicule, do you?
+finger:
+  no_arg: You make a rude gesture at no one in particular.
+  others_no_arg: $n makes rude gestures all around.
+  found: You flip $N the bird.
+  others_found: $n flips $N the bird.
+  victim_found: $n flips you the bird!
+  not_found: Make a rude gesture at whom?
+  auto: You perform an elaborate rude gesture at yourself.
+  others_auto: $n flips themselves the bird... They study it carefully.
+pace:
+  no_arg: You are restless and can't stand still.
+  others_no_arg: $n paces up and down restlessly.
+tongue:
+  no_arg: You stick out your tongue.
+  others_no_arg: $n sticks out their tongue.
+  found: You stick your tongue out at $N.
+  others_found: $n sticks their tongue out at $N.
+  victim_found: $n sticks their tongue out at you.
+  not_found: Well, it would be more effective if that person were here...
+  auto: Tsk, tsk... You can't do that...
+flex:
+  no_arg: You pump your muscles and show off your biceps!
+  others_no_arg: $n pumps their muscles and shows off their biceps!
+ack:
+  no_arg: You make a strange gurgle and cough up something bizarre.
+  others_no_arg: You hear a strange gurgle... $n has coughed up a hairball!
+  found: You cough up a hairball on $N.
+  others_found: $n coughs up a hairball on $N.
+  victim_found: $n coughs up a hairball on you!
+eh:
+  no_arg: You cup a hand to your ear and look around
+  others_no_arg: $n cups a hand to their ear and shouts "EEH??"
+  found: 'You cup a hand to your ear and say: "EEH?"'
+  others_found: $n cups a hand to their ear and turns to $N. "EEH?"
+  victim_found: '$n cups a hand to their ear and turns to you: "What? What?"'
+  not_found: Clearly you can't hear what they say... they're not here!
+  auto: You can't even hear yourself talk?
+caress:
+  no_arg: Caress whom?
+  found: You caress $N lovingly.
+  others_found: $n caresses $N lovingly.
+  victim_found: $n caresses you lovingly.
+  not_found: They're not here!
+  auto: You caress yourself lovingly.
+  others_auto: $n caresses themselves lovingly... Ah, loneliness!.
+cheer:
+  no_arg: You cheer loudly!
+  others_no_arg: $n cheers loudly!
+  found: You cheer joyfully for $N!
+  others_found: $n cheers joyfully for $N!
+  victim_found: $n cheers joyfully for you.
+  not_found: For whom do you want to cheer?
+  auto: You cheer loudly for yourself!
+  others_auto: $n cheers loudly for themselves!
+jump:
+  no_arg: You jump high like a spring.
+  others_no_arg: $n leaps high like a kangaroo.
+  found: You leap onto $N's head.
+  others_found: $n leaps onto $N's head!
+  victim_found: $n jumps on you.
+  not_found: They would need to be present!
+  auto: You can't jump onto your own head!

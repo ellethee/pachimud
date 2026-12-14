@@ -1,0 +1,20 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: avoid_back_attack
+kind: skill
+name: avoid back attack
+description: Avoid back attack.
+levels:
+  barbarian: 1
+messages:
+  avoided.victim:
+    it: Ti accorgi del tentativo di attacco di {player} e lo eviti abilmente!
+    en: You notice {player}'s attempt to attack and skilfully avoid it!
+  avoided.room:
+    it: '{target} evita l''attacco alla schiena di {player}!'
+    en: '{target} avoids {player}''s back attack!'
+  missed.victim:
+    it: Non ti sei accorto dell'attacco alla schiena di {player}!
+    en: You did not notice {player}'s back attack!
+  missed.room:
+    it: '{target} non si accorge dell''attacco alla schiena di {player}!'
+    en: '{target} does not notice {player}''s back attack!'

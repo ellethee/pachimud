@@ -1,0 +1,43 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: polymorph_self
+kind: spell
+name: polymorph self
+description: Polymorph self.
+levels:
+  mage: 9
+  sorcerer: 9
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: polymorph_self
+affects:
+- POLY_SELF
+messages:
+  name:
+    it: Trasformazione
+    en: polymorph self
+  refuse:
+    it: 'Non vuoi davvero farlo.'
+    en: 'You don''t really want to do that.'
+  which:
+    it: 'Non trovi nessuna di queste forme.'
+    en: 'Couldn''t find any of those.'
+  fail:
+    it: 'Non riesci a evocare l''immagine di quella creatura.'
+    en: 'You couldn''t summon an image of that creature.'
+  change:
+    it: 'Le tue carni si sciolgono e si riformano nella figura di {form}'
+    en: 'Your flesh melts and reforms into the shape of {form}.'
+  change_room:
+    it: 'Le carni di {player} si sciolgono e si riformano nella figura di {form}'
+    en: '{player}''s flesh melts and reforms into the shape of {form}.'
+  wear_off:
+    it: 'Ritorni alla tua forma originale.'
+    en: 'You return to your original form.'
+  look:
+    it: '{target} ha preso la forma di un altro essere'
+    en: '{target} has taken another shape'

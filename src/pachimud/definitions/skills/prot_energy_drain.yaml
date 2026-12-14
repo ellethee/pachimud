@@ -1,0 +1,41 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_energy_drain
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from energy drain
+description: Protection from energy drain.
+levels:
+  cleric: 48
+mana: 40
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_ENERGY_DRAIN
+  duration: 3
+  apply:
+    immune: NEGATIVE
+  unless_affected:
+  - PROT_ENERGY_DRAIN
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal risucchio di energia
+    en: protection from energy drain
+  already:
+    it: 'Sei già protetto dal drenaggio di energia.'
+    en: 'You are already protected from energy drain.'
+  target:
+    it: 'Evochi uno scudo protettivo contro il risucchio di energia.'
+    en: 'You call forth a protective shield against energy drain.'
+  look:
+    it: '{target} è protett{target_sexend} dal drenaggio di energia'
+    en: '{target} is protected from energy drain'
+  wear_off:
+    it: 'Ti senti di nuovo timoroso delle creature vampiriche.'
+    en: 'You feel fearful of vampiric creatures again.'

@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: detect_evil
+kind: spell
+item_types: [potion, staff, ointment]
+name: detect evil
+description: Detect evil.
+levels:
+  cleric: 1
+  druid: 6
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: DETECT_EVIL
+  duration: level * 5
+  unless_affected:
+  - DETECT_EVIL
+messages:
+  name:
+    it: Individua male
+    en: detect evil
+  look:
+    it: 'Gli occhi di {target} brillano di bianco'
+    en: '{target}''s eyes glow white'
+  target:
+    it: 'Ti pizzicano gli occhi.'
+    en: 'Your eyes tingle.'
+  room:
+    it: 'Gli occhi di {target} brillano per un attimo di bianco.'
+    en: '{target}''s eyes briefly glow white.'
+  wear_off:
+    it: 'Noti che il rosso nella tua visuale scompare.'
+    en: 'You sense the red in your vision disappear.'

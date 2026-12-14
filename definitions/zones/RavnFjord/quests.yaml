@@ -1,0 +1,24 @@
+# Quest di zona di Ravnfjord (docs/quest.md). La da' la guardia della piazza (mob 400000) con un trigger `speech`.
+quests:
+  - id: ravn_topi
+    name: I topi del vicolo buio
+    description: >-
+      La guardia della piazza vuole che il vicolo buio a nord torni sicuro: due topi giganti si nascondono tra i rifiuti.
+      Quando hai finito, torna a riferirglielo.
+    requires:
+      level: 1
+    objectives:
+      - id: vicolo
+        type: visit
+        room: 400002
+        text: Raggiungi il Vicolo Buio.
+      - id: topi
+        type: kill
+        mob: 400002
+        count: 2
+        text: Uccidi due topi giganti.
+    rewards:
+      experience: 150
+      gold: 50
+      objects: [400030]
+    complete_message: La guardia ti stringe il braccio con un sorriso burbero.

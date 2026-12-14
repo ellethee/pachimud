@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_breath_fire
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from fire breath
+description: Protection from fire breath.
+levels:
+  cleric: 40
+  druid: 41
+mana: 50
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_BREATH_FIRE
+  duration: level // 10
+  unless_affected:
+  - PROT_BREATH_FIRE
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal soffio infuocato
+    en: protection from fire breath
+  already:
+    it: 'È già circondat{target_sexend} da un globo protettivo (del fuoco).'
+    en: 'They are already surrounded by a protective globe (fire).'
+  caster:
+    it: 'Evochi un globo protettivo (del fuoco) attorno a {target}.'
+    en: 'You summon a protective globe (fire) about {target}.'
+  target:
+    it: 'Evochi un globo per la protezione dal soffio infuocato attorno al tuo corpo.'
+    en: 'A protective globe (fire) surrounds you.'
+  room:
+    it: '{player} evoca un globo protettivo (del fuoco) attorno a {target}.'
+    en: '{player} summons a protective globe (fire) around {target}.'
+  look:
+    it: '{target} è circondat{target_sexend} da un globo di protezione (del fuoco)'
+    en: '{target} is surrounded by a globe of protection (fire)'
+  wear_off:
+    it: 'Pensi sia meglio evitare i draghi che soffiano fuoco adesso.'
+    en: 'You think it would be best to avoid fire breathing dragons now'
+  expiring:
+    it: 'Il tuo globo contro il soffio infuocato inizia a pulsare fortemente.'
+    en: 'Your globe against fire breath starts to pulse strongly.'

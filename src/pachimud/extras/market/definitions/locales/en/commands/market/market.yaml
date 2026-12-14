@@ -1,0 +1,77 @@
+market:
+  help:
+    usage: market <collect|produce|buy|sell|accept|listings|donate|keep|stall|who|stats|ranking> [arguments]
+    description: "The market (from level 6): collect <raw material>, produce <object>, buy|sell <object> <price>, accept <n>, listings, donate <object>, keep <object>, stall, who, stats, ranking. Production, listings and trades happen at the stalls."
+  usage: "What do you want to do? collect, produce, buy, sell, accept, listings, donate, keep, stall, who, stats, ranking."
+  new: new
+  used: used
+  roles:
+    "0": None
+    "1": Researcher
+    "2": Carver refiner
+    "3": Tanner refiner
+    "4": Smelter refiner
+    "5": Jeweller artisan
+    "6": Furrier artisan
+    "7": Blacksmith artisan
+    "8": Merchant
+  errors:
+    level: The market opens at level 6.
+    suspended: "Your Merchant licence is suspended: you can only collect, trade and donate until you close 5 transactions."
+    not_stalls: You must be at the stalls for that.
+    no_item: You find nothing like that.
+    not_raw: "That is not a raw material: use `take`."
+    full: Your stall is full.
+    no_recipe: You do not know how to produce that.
+    role: Your market role is not enough for this production.
+    missing: You are missing some components.
+    price: "An object and a price are needed, for example `market sell sword 500`."
+    merchant_only: Only a Merchant can do that with a merchant object.
+    not_merchant_good: Only merchant objects can be kept.
+    keep_limit: You have already kept the maximum for this licence.
+    no_listing: Which listing? See `market listings`.
+    self: It is your own listing.
+    gone: The object is no longer available.
+    no_gold: There is not enough money.
+    seller_full: The seller cannot carry any more coins.
+  collect:
+    ok: "You collect {object} into your stall."
+  produce:
+    ok: "You produce {object}."
+    recipe: "To produce {object} you need:"
+    ingredient: "  {qty} x {object}"
+  post:
+    ok: The listing is posted.
+    announce: "The Merchants' Guild representative announces: {player} has posted a new listing."
+  listings:
+    header: "=== LISTINGS (reset every 4 hours) ==="
+    none: There are no listings.
+    sell: "{own}{n:>2}. [{role}] {object} [{state}] for sale at {price} coins"
+    buy: "{own}{n:>2}. [{role}] {object} [{state}] wanted at {price} coins"
+  accept:
+    done: "Deal done: {object} for {price} coins."
+    wait: "{player} is not here: I let them know of your interest, meet to close the deal."
+    interested: "The Guild representative tells you: {player} is interested in your listing {n}."
+  donate:
+    ok: "You donate {object} to the Merchants' Guild."
+  keep:
+    ok: "You keep {object} for yourself."
+  stall:
+    header: "Your stall ({n}/{limit}):"
+  who:
+    header: "Market roles of those present:"
+    row: "  {name}: {role}"
+  stats:
+    role: "Your market role is: {role}."
+    points: "You have {points} market points."
+    next: "For the next role ({role}) you still need {points} market points and level {level}."
+    prestige: "Current prestige {prestige}, hall of gold record {best}."
+    activity: "Collected {collected}, produced {produced}, bought {bought}, sold {sold}."
+    licence_active: "Merchant licence since {since}: transactions {done}/{need}, objects kept {kept}/{keep}."
+    licence_suspended: "Merchant licence SUSPENDED (since {since}): transactions {done}/{need}, objects kept {kept}/{keep}."
+  ranking:
+    header: "=== MARKET RANKING ==="
+    current: "Normal ranking (current prestige)"
+    hall: "Hall of gold (highest prestige at licence end)"
+    row: "  {pos:>2}. {name} ({value})"
+    none: "  Nobody."

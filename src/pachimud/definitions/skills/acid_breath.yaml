@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: acid_breath
+kind: skill
+item_types: [potion, scroll]
+name: acid breath
+description: Breath weapon of monsters (acid).
+element: acid
+messages:
+  name:
+    it: Soffio acido
+    en: acid breath
+  kill.you:
+    it: 'Il tuo soffio di acido dissolve {target}!'
+    en: 'Your acid breath dissolves {target}!'
+  kill.victim:
+    it: 'Il soffio di acido di {player} ti dissolve!'
+    en: '{player}''s acid breath dissolves you!'
+  kill.room:
+    it: 'Il soffio di acido di {player} dissolve {target}!'
+    en: '{player}''s acid breath dissolves {target}!'
+  miss.you:
+    it: 'Il tuo soffio di acido non scalfisce {target}.'
+    en: 'Your acid breath leaves {target} unscathed.'
+  miss.victim:
+    it: 'Il soffio di acido di {player} non ti fa nulla.'
+    en: '{player}''s acid breath does nothing to you.'
+  miss.room:
+    it: 'Il soffio di acido di {player} non scalfisce {target}.'
+    en: '{player}''s acid breath leaves {target} unscathed.'
+  hit.you:
+    it: 'Il tuo soffio di acido corrode {target}.'
+    en: 'Your acid breath corrodes {target}.'
+  hit.victim:
+    it: 'Il soffio di acido di {player} ti corrode!'
+    en: '{player}''s acid breath corrodes you!'
+  hit.room:
+    it: 'Il soffio di acido di {player} corrode {target}.'
+    en: '{player}''s acid breath corrodes {target}.'

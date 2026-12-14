@@ -1,0 +1,5 @@
+bad_position: "Non puoi farlo con questa posizione: {target} non è in una posizione adatta."
+
+help:
+  usage: "{name} [bersaglio]"
+  description: "Un social: un messaggio predefinito per te, per chi è nella stanza e, se lo indichi, per il bersaglio."

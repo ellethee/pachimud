@@ -1,0 +1,5 @@
+# Un tipo d'attacco nuovo, senza Python: un'arma con `weapon_type: 14` (il liuto da battaglia del bardo) "pizzica" chi colpisce. Si
+# aggiunge al catalogo di serie (`definitions/tables/attacks.yaml` del nucleo) con un numero nuovo; i testi sono nei cataloghi del
+# pacchetto (`fight.attack.strum.*` in `locales/<lingua>/pacco_esempio.yaml`) e `pachimud validate` controlla che ci siano in ogni
+# lingua. Vedi docs/estendere.md.
+attacks: {14: strum}

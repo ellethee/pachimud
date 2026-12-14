@@ -1,0 +1,39 @@
+# Magia: CA e salvezza migliori all'armatura; mago e stregone 16. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: enchant_armor
+kind: spell
+item_types:
+- scroll
+name: enchant armor
+description: Enchant armor.
+levels:
+  mage: 16
+  sorcerer: 16
+mana: 100
+beats: 48
+min_position: STANDING
+targets:
+- OBJ_INV
+- OBJ_EQUIP
+violent: false
+fail: 0
+object_handler: enchant_armor
+messages:
+  name:
+    it: Incanta armatura 3
+    en: enchant armor
+  glow_blue:
+    it: '{object} brilla di blu.'
+    en: '{object} glows blue.'
+  glow_red:
+    it: '{object} brilla di rosso.'
+    en: '{object} glows red.'
+  glow_yellow:
+    it: '{object} brilla di giallo.'
+    en: '{object} glows yellow.'
+  no_further:
+    it: Questo oggetto non può contenere altri incantesimi.
+    en: This item may not hold further enchantments.
+  no_slot:
+    it: Questo oggetto non può essere incantato.
+    en: This item may not be enchanted.

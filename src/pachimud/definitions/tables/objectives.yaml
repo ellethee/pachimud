@@ -1,0 +1,55 @@
+# I 48 obiettivi di profilo.
+# `counter`: la grandezza che il gioco misura (la fa avanzare il codice con `objectives.add(ch, <counter>)`); senza, l'obiettivo
+# non si misura ancora. `target`: il traguardo finale (il livello V; per ora definito solo per quattro obiettivi): senza,
+# l'obiettivo conta ma non si completa. `distinct: true`: conta i personaggi distinti del profilo (`objectives.once`).
+# Nomi e descrizioni sono nei cataloghi di traduzione (`objectives.items.<id>.name` e `.desc`).
+# Uno strato dopo aggiunge un obiettivo con un id nuovo, ne ridefinisce i campi con uno che c'e' gia', lo toglie con `-id: ~`.
+objectives:
+  generale_d_armata:       {counter: adept_characters, target: 25, distinct: true}
+  avventuriero:            {counter: zone_quests, target: 50}
+  leggenda:                {counter: legend, target: 1, distinct: true}
+  fanatico:                {counter: experience, target: 50000000}
+  mastro_ricercatore:      {}
+  sterminatore:            {counter: adept_kills}
+  stacanovista:            {}
+  cacciatore_di_draghi:    {}
+  braccio_destro:          {counter: missions}
+  manigoldo_seriale:       {counter: bounties_cleared}
+  signore_delle_giostre:   {}
+  signore_della_guerra:    {}
+  guardiano_dimensionale:  {}
+  gladiatore:              {counter: duel_wins}
+  maestro_di_gilda:        {}
+  sopravvissuto:           {}
+  stilista:                {}
+  peter_pan:               {}
+  gambler:                 {}
+  committente:             {}
+  manipolatore_dei_quanti: {}
+  scaccia_magico:          {}
+  mastro_artigiano:        {}
+  artificiere:             {}
+  predatore_di_anime:      {}
+  il_furore_di_ugarit:     {}
+  stalliere:               {}
+  cacciatore_di_nonmorti:  {}
+  cacciatore_di_infernali: {}
+  cerusico:                {}
+  impalatore:              {}
+  gestore_di_maneggio:     {}
+  collezionista_di_rarita: {}
+  gambero_rosso:           {counter: meals}
+  nababbo:                 {}
+  miracolato:              {}
+  sarto:                   {}
+  soccorritore:            {}
+  alito_pesante:           {}
+  manolesta:               {}
+  l_unione_fa_la_forza:    {}
+  sperimentatore:          {}
+  vigilante:               {counter: invasion_defences}
+  asportatore_di_scalpi:   {counter: scalps_taken}
+  duro_e_puro:             {}
+  assistente_fabbro:       {}
+  bancario:                {counter: bank_credits}
+  svizzero:                {counter: safeboxes}

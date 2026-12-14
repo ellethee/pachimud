@@ -1,0 +1,4 @@
+layhands:
+  help:
+    usage: layhands <who>
+    description: Heals with the laying on of hands (paladins, once a day).

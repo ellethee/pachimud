@@ -1,0 +1,46 @@
+steed:
+  help:
+    usage: steed <lista|chiamo|congedo|nome|colore|statistiche|sacrificio> [argomenti]
+    description: Gestisce le tue cavalcature personali (cavalcatura).
+  usage: "Uso: cavalcatura lista | chiamo [nome] | congedo | nome <testo> | colore [numero] | statistiche | sacrificio <nome>."
+  unavailable: "Finimenti e assicurazione non sono ancora disponibili."
+  none: "Non hai nessuna cavalcatura personale."
+  no_money: "Ti servono {cost} monete d'oro."
+  state:
+    box: "al box"
+    active: "in circolazione"
+    dead: "morta"
+  list:
+    header: "Le tue cavalcature personali ({count}/{max}):"
+    line: "  - {name} [{state}]"
+  call:
+    not_here: "Puoi richiamare una cavalcatura solo in wilderness o ai box delle stalle."
+    arrived: "{name} arriva, pronta per essere montata."
+    room: "{name} arriva ai box."
+    which: "Quale cavalcatura vuoi chiamare? Vedi `cavalcatura lista`."
+    dead: "Quella cavalcatura è morta: va riacquistata dallo stalliere."
+    gone: "Quella cavalcatura non esiste più."
+  dismiss:
+    none: "Non hai nessuna cavalcatura personale attiva."
+    fighting: "Non puoi congedare la cavalcatura durante un combattimento."
+    done: "Rimandi {name} al suo box."
+  name:
+    usage: "Uso: cavalcatura nome <testo> (solo lettere, al massimo 20)."
+    done: "La tua cavalcatura ora si chiama {name}."
+  color:
+    header: "Colori disponibili:"
+    line: "  {number}. {color}"
+    done: "Il manto della tua cavalcatura ora è {color}."
+  stats: "{name} (colore {color}), livello {level}. Punti ferita {hp}/{hp_max}, movimento {mv}/{mv_max}."
+  sacrifice:
+    which: "Quale cavalcatura vuoi sacrificare? Vedi `cavalcatura lista`."
+    done: "Sacrifichi {name} agli Immortali: non tornerà più."
+tie:
+  help:
+    usage: tie <cavalcatura>
+    description: Lega le redini di una cavalcatura a un ramo o a una roccia (lego).
+  not_here: "Non vedi qui nessuna cavalcatura con quel nome."
+  cannot: "Non puoi legare {target}."
+  ridden: "{target} è montat{target_sexend}: non puoi legarl{target_sexend}."
+  done: "Leghi le redini di {target} a un ramo."
+  room: "{player} lega le redini di {target} a un ramo."

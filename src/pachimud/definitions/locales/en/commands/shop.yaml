@@ -1,0 +1,62 @@
+shop:
+  buy:
+    help:
+      usage: buy [number*]item
+      description: Buy an item from the shopkeeper (`buy 3*bread` buys three).
+    errors:
+      barbarian: You can't spend money on magical stuff.
+      too_many: You can't carry {object}, you have too many things in your hands.
+      too_heavy: You can't carry {object}, it weighs too much.
+      sold_out: I'm sorry, I have no more of those.
+    player:
+      have: "You now have {object} (*{num})."
+    room:
+      bought: "{player} buys {object}."
+  sell:
+    help:
+      usage: sell item
+      description: Sell an item to the shopkeeper.
+    errors:
+      no_drop: You can't let go of {object} for some strange reason!
+    player:
+      has: "{keeper} now has {object}."
+    room:
+      sold: "{player} sells {object}."
+  list:
+    help:
+      usage: list
+      description: Lists what the shopkeeper sells and the prices.
+    header: "This is what you can buy:"
+    nothing: "Nothing!"
+    line: "{item} for {price} gold coins."
+    of_liquid: "{item} of {liquid}"
+  value:
+    help:
+      usage: value item
+      description: Asks the shopkeeper how much they would pay for an item.
+  errors:
+    not_here: I'm sorry, but you can't do that here!
+  keeper:
+    says: "{keeper} says '{message}'"
+    tells: "{keeper} tells you '{message}'"
+    grin: "{keeper} grins happily."
+  defaults:
+    closed_not_yet: "I haven't opened yet today. Come back later."
+    closed_break: "I'm sorry, I'm on a break. Come back later."
+    closed_closed: "I'm sorry, I'm closed for today. Come back tomorrow."
+    closed_inventory: "I'm sorry, I'm closed for stocktaking. Come back later."
+    cannot_see: "I don't deal with those I can't see!"
+    ask_buy: "What would you like to buy?"
+    ask_sell: "What do you want to sell?"
+    ask_value: "What would you like appraised?"
+    value: "I'll give you {coins} gold coins for that!"
+    no_such_item1: "I haven't got that in stock - try list!"
+    no_such_item2: "You don't have anything like that."
+    do_not_buy: "I don't buy things like that."
+    missing_cash1: "I haven't got enough money to pay you."
+    missing_cash2: "If you have no money, you'll have to go!"
+    message_buy: "That'll be {coins} gold coins."
+    message_sell: "I'll give you {coins} gold coins."
+    attacked_warn: "Don't try that again!"
+    attacked_insult: "Get lost, you insect!"
+    no_magic: "No magic or mystical powers here, please."

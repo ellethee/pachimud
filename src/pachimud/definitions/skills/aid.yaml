@@ -1,0 +1,47 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: aid
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: aid
+description: Aid.
+levels:
+  cleric: 4
+mana: 5
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 10
+effects:
+- type: heal
+  amount: dice(1, 8)
+  unless_affected:
+  - AID
+- type: affect
+  name: AID
+  duration: 10
+  apply:
+    hitroll: 1
+messages:
+  name:
+    it: Aiuto divino
+    en: aid
+  look:
+    it: '{target} sembra aiutat{target_sexend} dalla benedizione divina'
+    en: '{target} seems aided by divine blessing'
+  already:
+    it: Già in effetto.
+    en: Already in effect.
+  heal:
+    it: Ti senti meglio!
+    en: You feel better!
+  room:
+    it: '{target} sembra aiutato dagli Dei.'
+    en: '{target} looks aided by the gods.'
+  target:
+    it: 'Sembri aiutat{sexend} dagli Dei.'
+    en: You look aided by the gods.
+  wear_off:
+    it: 'Non ti senti piu'' aiutat{sexend} dagli Dei.'
+    en: You don't feel so aided anymore.

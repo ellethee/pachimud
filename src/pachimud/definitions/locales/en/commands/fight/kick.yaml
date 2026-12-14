@@ -1,0 +1,4 @@
+kick:
+  help:
+    usage: kick [target]
+    description: Kicks your opponent (warriors, barbarians, rangers, paladins, monks).

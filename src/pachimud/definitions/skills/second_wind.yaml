@@ -1,0 +1,31 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: second_wind
+kind: spell
+item_types: [potion, staff]
+name: second wind
+description: Second wind.
+levels:
+  mage: 20
+  sorcerer: 20
+  cleric: 9
+  druid: 14
+  paladin: 35
+  ranger: 30
+mana: 5
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 25
+effects:
+- type: restore
+  stat: move
+  amount: dice(level, 8) + level
+messages:
+  name:
+    it: Nuovo vigore
+    en: second wind
+  target:
+    it: Ti senti meno stanco.
+    en: You feel less tired.

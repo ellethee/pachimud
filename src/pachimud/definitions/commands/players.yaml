@@ -1,0 +1,10 @@
+# Alias e metadati dei comandi del gruppo 'players' (Giocatori). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  who: {min_position: DEAD}
+  whozone: {min_position: DEAD}
+  where: {min_position: DEAD}
+  title: {min_position: DEAD, min_level: 20}
+  save: {min_position: SLEEPING}
+  whois: {min_position: DEAD}
+  alias: {min_position: SLEEPING}
+  prompt: {min_position: RESTING}

@@ -1,0 +1,36 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: protection_from_evil
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: protection from evil
+description: Protection from evil.
+levels:
+  cleric: 7
+  paladin: 20
+  ranger: 25
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROTECT_EVIL
+  duration: 24
+  unless_affected:
+  - PROTECT_EVIL
+messages:
+  name:
+    it: Protezione dal male
+    en: protection from evil
+  target:
+    it: 'Ti senti protett{sexend} dal male!'
+    en: You have a righteous feeling!
+  wear_off:
+    it: 'Ti senti meno protett{sexend} contro il male.'
+    en: You feel less protected from evil.
+  expiring:
+    it: 'Inizi a sentirti meno protett{sexend} contro il male.'
+    en: 'You start to feel less protected against evil.'

@@ -1,0 +1,14 @@
+transport:
+  no_fare: "Per salire servono {fare} monete d'oro."
+  board:
+    room: "{player} sale su {name}."
+  alight:
+    room: "{player} scende da {name}."
+  departs: "{name} riparte."
+  arrives: "{name} arriva alla fermata."
+  moving: "{name} riparte e si allontana dalla fermata."
+  stopped: "{name} si ferma a: {stop}."
+  route:
+    header: "Linea: {name}"
+    stop: " {mark} {stop}"
+    heading: "Direzione: {stop}"

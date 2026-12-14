@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: gas_breath
+kind: skill
+item_types: [potion, scroll]
+name: gas breath
+description: Breath weapon of monsters (gas).
+element: energy
+messages:
+  name:
+    it: Soffio gassoso
+    en: gas breath
+  kill.you:
+    it: 'Il tuo soffio di gas asfissia {target}!'
+    en: 'Your gas breath asphyxiates {target}!'
+  kill.victim:
+    it: 'Il soffio di gas di {player} ti asfissia!'
+    en: '{player}''s gas breath asphyxiates you!'
+  kill.room:
+    it: 'Il soffio di gas di {player} asfissia {target}!'
+    en: '{player}''s gas breath asphyxiates {target}!'
+  miss.you:
+    it: 'Il tuo soffio di gas non scalfisce {target}.'
+    en: 'Your gas breath leaves {target} unscathed.'
+  miss.victim:
+    it: 'Il soffio di gas di {player} non ti fa nulla.'
+    en: '{player}''s gas breath does nothing to you.'
+  miss.room:
+    it: 'Il soffio di gas di {player} non scalfisce {target}.'
+    en: '{player}''s gas breath leaves {target} unscathed.'
+  hit.you:
+    it: 'Il tuo soffio di gas soffoca {target}.'
+    en: 'Your gas breath chokes {target}.'
+  hit.victim:
+    it: 'Il soffio di gas di {player} ti soffoca!'
+    en: '{player}''s gas breath chokes you!'
+  hit.room:
+    it: 'Il soffio di gas di {player} soffoca {target}.'
+    en: '{player}''s gas breath chokes {target}.'

@@ -1,0 +1,40 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: mind_burn
+kind: spell
+item_types: [scroll, wand, staff]
+name: mind burn
+description: Mind burn.
+element: fire
+levels:
+  psi: 5
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 5
+effects:
+- type: damage
+  amount: dice(1, 4) + level // 2 + 1
+  area: true
+  heat_blind: true
+  save: spell
+  annul: true
+  announce: seared
+messages:
+  name:
+    it: Brucia mente
+    en: mind burn
+  cast.you:
+    it: Fiotti di fiamma scaturiscono dalla tua mente!
+    en: Gouts of flame shoot forth from your mind!
+  cast.room:
+    it: '{player} sprigiona fiotti di fiamma dalla sua mente!'
+    en: '{player} sends a gout of flame shooting from their mind!'
+  seared:
+    it: Vieni bruciato dalle fiamme ardenti!
+    en: You are seared by the burning flame!
+  avoid:
+    it: Riesci a schivare le fiamme!
+    en: You are able to avoid the flames!

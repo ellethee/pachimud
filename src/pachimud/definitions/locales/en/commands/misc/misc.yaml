@@ -1,0 +1,291 @@
+brief:
+  help:
+    usage: brief
+    description: Turns brief mode on or off (after moving, only the room name).
+  "on": "Brief mode on."
+  "off": "Brief mode off."
+compact:
+  help:
+    usage: compact
+    description: Turns compact mode on or off.
+  "on": "You are now in compact mode."
+  "off": "You are now in the uncompacted mode."
+commands:
+  help:
+    usage: commands
+    description: Lists the commands you can use.
+  menu: |-
+    Which category of commands do you want to list?
+      Usage:     COMMANDS <category number>
+    
+    The command categories are:
+     1) INFORMATION COMMANDS                     8) MAGIC COMMANDS
+     2) COMMUNICATION COMMANDS                   9) SKILL COMMANDS
+     3) MOVEMENT COMMANDS                       10) MENTAL POWER COMMANDS
+     4) OBJECT INTERACTION COMMANDS             11) SOCIAL COMMANDS
+     5) GENERAL COMBAT COMMANDS                 12) SETTINGS COMMANDS
+     6) GROUP COMMANDS                          13) MISCELLANEOUS COMMANDS
+     7) SPECIAL MODULE COMMANDS                  0) ALL
+    
+    For help on a single command, type HELP <command name>.
+  all: "List of the commands available to you from ALL categories:"
+  in_category: "List of the commands available to you in the category {name}:"
+  invalid: "Invalid command category: use a number from 0 to 13."
+  category:
+    1: "INFORMATION COMMANDS"
+    2: "COMMUNICATION COMMANDS"
+    3: "MOVEMENT COMMANDS"
+    4: "OBJECT INTERACTION COMMANDS"
+    5: "GENERAL COMBAT COMMANDS"
+    6: "GROUP COMMANDS"
+    7: "SPECIAL MODULE COMMANDS"
+    8: "MAGIC COMMANDS"
+    9: "SKILL COMMANDS"
+    10: "MENTAL POWER COMMANDS"
+    11: "SOCIAL COMMANDS"
+    12: "SETTINGS COMMANDS"
+    13: "MISCELLANEOUS COMMANDS"
+news:
+  help:
+    usage: news
+    description: What is new in the game.
+credits:
+  help:
+    usage: credits
+    description: Who made the game.
+info:
+  help:
+    usage: info
+    description: Information to get started.
+wizlist:
+  help:
+    usage: wizlist
+    description: The list of the Gods.
+world:
+  help:
+    usage: world
+    description: Information about the world; immortals also see the server metrics.
+  base: "{m}Base: {C}PachiMud{m} version {W}{version}{x}"
+  started: "{m}Start time: {W}{time}{x}"
+  now: "{m}Current time: {W}{time}{x}"
+  lag: "{m}Lag index: {W}{ms}{m} ms{x}"
+  flags: "{m}System flags: [{W}{flags}{m}]{x}"
+  rooms: "{m}Rooms in the world: {W}{count}{x}"
+  zones: "{m}Zones in the world: {W}{count}{x}"
+  mobs: "{m}Creatures in the game: {W}{count}{x}"
+  players: "{m}Players online: {W}{count}{x}"
+  metrics:
+    players: "{m}Players: {W}{players}{m} playing, {W}{linkdead}{m} link dead, peak {W}{peak_players}{x}"
+    commands: "{m}Commands: {W}{commands}{m} run, {W}{command_errors}{m} ended with an error{x}"
+    logins: "{m}Logins: {W}{logins}{m} successful, {W}{login_failures}{m} wrong passwords{x}"
+    saves: "{m}Character saves: {W}{saves}{m} successful, {W}{save_failures}{m} failed; seconds since the last success: {W}{last_save_age_s}{x}"
+    pulse: "{m}Pulse: p95 {W}{pulse_p95_ms}{m} ms, lag p95 {W}{lag_p95_ms}{m} ms, over {budget} ms: {W}{slow_pulses}{x}"
+    process: "{m}Up for {W}{uptime}{m}, memory {W}{rss_mb}{m} MB{x}"
+levels:
+  help:
+    usage: levels <class>
+    description: Experience and title of every level of a class.
+  which: "You must give a class!"
+  unknown: "I don't know {name}"
+  title: "LEVEL LIST OF THE {name} CLASS"
+
+report:
+  help:
+    usage: report
+    description: Tells the room how you are.
+  cannot: "Sorry, you can't do that now."
+  player: "{C}You say 'HP:{hp}% MANA:{mana}% MV:{mv}%'{x}"
+  room: "{C}[{W}{player}{C}] says 'HP:{hp}% MANA:{mana}% MV:{mv}%'{x}"
+bug:
+  help:
+    usage: bug <description>
+    description: Reports a bug.
+  what: "Pardon?"
+  done: "Ok."
+  error: "Could not open the report file."
+idea:
+  help:
+    usage: idea <text>
+    description: Suggests an idea.
+  what: "That doesn't sound like a good idea to me.. Sorry."
+  done: "Ok. Thanks."
+  error: "Could not open the report file."
+typo:
+  help:
+    usage: typo <text>
+    description: Reports a typo.
+  what: "I beg your pardon?"
+  done: "Ok. Thanks."
+  error: "Could not open the report file."
+qui:
+  help:
+    usage: qui
+    description: To leave you must write quit in full.
+  message: "You have to write quit - no less, to quit!"
+leave:
+  help:
+    usage: leave
+    description: Goes outside from an indoor room.
+  outside: "You are already outside, where do you want to go?"
+  none: "I see no exits to the outside."
+junk:
+  help:
+    usage: junk <object>
+    description: Throws an object away and earns a few coins.
+  what: "Junk what?"
+  cursed: "You can't let go of it, it must be CURSED!"
+  clan: "This object is reserved to another clan."
+  nothing: "You don't have anything like that."
+  reward: "You are awarded for outstanding performance."
+  player:
+    one: "You junk {what}."
+    many: "You junk {what} ({count})."
+  room: "{player} junks {what}."
+split:
+  help:
+    usage: split <coins>
+    description: Splits coins among the group members present.
+  what: "How much do you want to split?"
+  negative: "Don't try to cheat your group."
+  zero: "You split zero coins, but nobody notices."
+  poor: "You don't have that much gold."
+  alone: "What do you want to split, you are alone."
+  few: "There is little to split, there are too many of you."
+  done: "You split {amount} gold coins. Your share is {share} coins."
+  other: "{player} splits {amount} gold coins. Your share is {share} coins."
+gtell:
+  help:
+    usage: gtell <message>
+    description: Talks to your group, wherever they are.
+  what: "What do you want to tell the group?"
+  nogroup: "Maybe you should join a group first."
+  other: "{C}[{W}{sender}{C}] tells the group '{message}'{x}"
+  player: "{C}You tell the group '{message}'{x}"
+gwho:
+  help:
+    usage: gwho
+    description: Lists the groups of adventurers online.
+  header: "{W}[------- Groups of adventurers -------]{x}"
+  footer: "{W}[---------- End of list --------------]{x}"
+stopfight:
+  help:
+    usage: stopfight
+    description: Stop fighting.
+  none: "But you are not fighting!"
+  berserk: "All you can think about right now is your battle."
+  player: "You stop fighting."
+  room: "{player} stops fighting."
+highfive:
+  help:
+    usage: highfive <who>
+    description: Give someone a high five.
+  nobody: "I don't see anyone here like that."
+  player: "You give a hearty high five to {target}."
+  target: "{player} gives you a high five."
+  room: "{player} and {target} do a high five."
+insult:
+  help:
+    usage: insult <who>
+    description: Insult someone in the room.
+  nobody: "Sure you don't want to insult everybody?"
+  cant_hear: "Can't hear you!"
+  self: "You feel insulted."
+  player: "You insult {target}."
+  room: "{player} insults {target}."
+  target:
+    male_male: "{player} accuses you of fighting like a woman!"
+    male_other: "{player} says that women can't fight."
+    female_male: "{player} accuses you of having the smallest.... (brain?)"
+    female_other: "{player} tells you that you'd lose a beauty contest against a troll."
+    mother: "{player} says terrible things about your mother!"
+    lost: "{player} tells you to get lost!"
+pray:
+  help:
+    usage: pray <god> <prayer>
+    description: Pray to a god (once a day).
+  already: "You have already prayed today."
+  what: "You want to pray. Fine, but to whom? (pray <GodName> <prayer>)"
+  player: "You kneel down and start praying."
+  room: "{player} kneels down and starts praying."
+  god: "{C}[{W}{player}{C}] prays '{message}'{x}"
+telepathy:
+  help:
+    usage: telepathy <who> <thought>
+    description: Sends a thought to a player wherever they are (psionicists).
+  not_psi: "What do you think you are? A telepath?"
+  no_mana: "You don't have enough mental power."
+  who: "Who do you want to send your thought to?"
+  nobody: "There is nobody with that name here..."
+  self: "Your own thought echoes in your mind..."
+  asleep: "They are sleeping, shhh."
+  deaf: "{target} is not listening right now."
+  other: "{M}[{W}{sender}{M}] sends you the thought '{message}'{x}"
+  player: "{M}You send {target} the thought '{message}'{x}"
+run:
+  help:
+    usage: run <direction>
+    description: Runs in a direction as far as possible (costs movement).
+  which: "Which direction do you want to run?"
+  invalid: "Sorry, that is not a direction to run in."
+  too_tired: "You are too tired to run right now."
+  charmed: "You burst into tears at the thought of running away from {master}."
+  charmed_room: "{player} bursts into tears."
+  blocked: "Do you think you can run through things? Pick an open direction!"
+  start: "You pick up your heels and run as fast as you can!"
+  start_room: "Suddenly {player} picks up their heels and runs as fast as they can!"
+  stop: "Sorry, but you can't run any further."
+  stop_room: "{player} slows down to a stop, exhausted from the run."
+  tired: "You are too exhausted to run any more."
+  tired_room: "{player} slows down to a stop, out of breath from the run."
+resize:
+  help:
+    usage: resize <rows>
+    description: Sets the screen height.
+  low: "The screen height must be greater than 7."
+  high: "The screen height must be less than 50."
+  ok: "Ok."
+set:
+  help:
+    usage: set <what> <value>
+    description: Player settings (pkill, group name, autouscite, autodivisione, noconvoca, noseguimi, novelocita, noavvisizona, fuga).
+  header: "Your settings (imposto <name> si|no, imposto fuga <percent>):"
+  row: "  {name}: {value}"
+  "yes": "yes"
+  "no": "no"
+  value: "{name}: {value}."
+  flee_show: "You will flee on your own when your HP drop below {percent}%."
+  flee_off: "Automatic fleeing is off."
+  flee_set: "You will flee on your own when your HP drop below {percent}%."
+  flee_range: "The flee percentage goes from 0 (off) to 100."
+  refuses_summon: "{target} has disabled being summoned."
+  refuses_follow: "{target} does not want to be followed."
+  refuses_haste: "{target} has disabled the Haste spell on themselves."
+  to_what: "Set it to what? (Enable/On, Disable/Off)"
+  pkill_usage: "Use 'set pkill enable'. REMEMBER, ONCE YOU ENABLE PLAYERS KILLING YOU CANNOT GO BACK!"
+  pkill_read: "Read the help about PLAYERS KILLING."
+  pkill_gods: "PLAYERS KILLING can only be enabled by the higher Gods, for the moment."
+  unknown: "Unknown setting."
+guard:
+  help:
+    usage: guard
+    description: For mobs.
+  player: "Sorry, you can't just put your brain on autopilot!"
+  on_master: "{player} alertly watches you."
+  on_room: "{player} alertly watches {target}."
+  off_room: "{player} relaxes."
+brew:
+  help:
+    usage: brew
+    description: Not implemented yet.
+  message: "Not implemented yet."
+vis:
+  help:
+    usage: vis
+    description: You become visible again.
+pose:
+  help:
+    usage: pose
+    description: Strike a pose (mage, cleric, thief or warrior, level 6 or higher).
+  errors:
+    pardon: Pardon?
+    none: Sorry.. no pose messages for you yet.

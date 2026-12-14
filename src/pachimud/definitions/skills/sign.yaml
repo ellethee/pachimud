@@ -1,0 +1,34 @@
+# Abilita' (comando `sign`): parlare con i segni. Nessun maestro dedicato: tutte le classi la imparano
+# dal primo livello. I testi stanno qui, per lingua.
+skill_id: sign
+kind: skill
+name: sign
+description: Speak with hand signs.
+levels:
+  barbarian: 1
+  cleric: 1
+  druid: 1
+  mage: 1
+  monk: 1
+  paladin: 1
+  psi: 1
+  ranger: 1
+  sorcerer: 1
+  thief: 1
+  warrior: 1
+messages:
+  errors.what:
+    it: D'accordo, ma cosa vuoi dire?
+    en: All right, but what do you want to say?
+  errors.hands:
+    it: Sì giusto... ma con QUALI MANI?????????
+    en: Yeah right... but with WHAT HANDS?????????
+  room.message:
+    it: "{W}[{M}{sender}{W}], con i segni, dice '{message}'"
+    en: "{W}[{M}{sender}{W}], with signs, says '{message}'"
+  room.funny:
+    it: "{sender} muove le mani in modo molto buffo."
+    en: "{sender} moves their hands in a very funny way."
+  player.said:
+    it: "Tu hai detto '{message}'"
+    en: "You said '{message}'"

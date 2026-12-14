@@ -1,0 +1,34 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: sense_life
+kind: spell
+item_types: [potion, scroll, ointment]
+name: sense life
+description: Sense life.
+levels:
+  cleric: 4
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: SENSE_LIFE
+  duration: level * 5
+  unless_affected:
+  - SENSE_LIFE
+messages:
+  name:
+    it: Percepisci vita
+    en: sense life
+  target:
+    it: 'Senti i tuoi sensi migliorare.'
+    en: 'You feel your senses improve.'
+  room:
+    it: 'Gli occhi di {target} lampeggiano per un attimo.'
+    en: '{target}''s eyes flash briefly.'
+  wear_off:
+    it: 'I tuoi sensi non percepiscono piu'' forme di vita nascoste.'
+    en: 'You feel less aware of your surroundings.'

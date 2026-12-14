@@ -1,0 +1,19 @@
+lock:
+  help:
+    usage: lock <porta o contenitore> [direzione]
+    description: Chiude a chiave una porta o un contenitore, se hai la chiave giusta.
+  player:
+    done: "*Click*"
+  room:
+    object: "{player} chiude a chiave {short}."
+    door_male: "{player} chiude a chiave il {door}."
+    door_female: "{player} chiude a chiave la {door}."
+    door_plain: "{player} chiude a chiave la porta."
+    door_secret: "{player} chiude a chiave la porta."
+  errors:
+    not_container: "Non è un contenitore."
+    not_door: "Questo è assurdo."
+    close_first: "Prima devi chiudere."
+    no_lock: "Non c'è nessuna serratura."
+    no_key: "Non hai la chiave giusta."
+    already_locked: "La serratura è già chiusa a chiave."

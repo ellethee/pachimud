@@ -1,0 +1,4 @@
+throw:
+  help:
+    usage: throw <oggetto> [<direzione> at] <bersaglio>
+    description: Lancia un oggetto (un'arma fa il triplo del danno).

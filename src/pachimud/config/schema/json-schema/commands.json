@@ -1,0 +1,323 @@
+{
+  "$defs": {
+    "CommandEntry": {
+      "description": "Una voce di `commands:`: i metadati di un comando e, con `type`, il comando stesso. Tutti i campi sono facoltativi: manca = non\ncambia il valore del decoratore. Le chiavi `+aliases`/`-aliases` (e `+shortcuts`...) aggiungono o tolgono elementi.",
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "toggle",
+                "move",
+                "position",
+                "text",
+                "skill"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aliases"
+        },
+        "lang_aliases": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lang Aliases"
+        },
+        "shortcuts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shortcuts"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "min_position": {
+          "anyOf": [
+            {
+              "enum": [
+                "DEAD",
+                "MORTALLY_WOUNDED",
+                "INCAPACITATED",
+                "STUNNED",
+                "SLEEPING",
+                "RESTING",
+                "SITTING",
+                "FIGHTING",
+                "STANDING",
+                "MOUNTED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Position"
+        },
+        "waits": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Waits"
+        },
+        "internal": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Internal"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "group_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Description"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        },
+        "flag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flag"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "player",
+                "server"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "messages": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Messages"
+        },
+        "refuse_args": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Refuse Args"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "north",
+                "south",
+                "east",
+                "west",
+                "up",
+                "down"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "enum": [
+                "DEAD",
+                "MORTALLY_WOUNDED",
+                "INCAPACITATED",
+                "STUNNED",
+                "SLEEPING",
+                "RESTING",
+                "SITTING",
+                "FIGHTING",
+                "STANDING",
+                "MOUNTED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skill"
+        }
+      },
+      "title": "CommandEntry",
+      "type": "object"
+    }
+  },
+  "description": "Un file di `definitions/commands/`.",
+  "properties": {
+    "commands": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CommandEntry"
+      },
+      "title": "Commands",
+      "type": "object"
+    }
+  },
+  "title": "CommandsFile",
+  "type": "object"
+}

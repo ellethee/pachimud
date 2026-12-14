@@ -1,0 +1,10 @@
+tavern:
+  title: Taverna
+  category: Sopravvivenza
+  keywords: taverna, taverne, menu, consumo, offro, pasto
+  text: |
+    Nelle taverne si consuma al tavolo il piatto del giorno, a differenza dei negozi dove si comprano e vendono oggetti.
+    Il servizio al tavolo e' sempre disponibile, tutto il giorno.
+    {G}menu{x}                    mostra il piatto del giorno e il suo costo.
+    {G}consumo pasto{x}           ordina e consuma il piatto: sazia del tutto e azzera fame e sete.
+    {G}offro pasto|bere <nome>{x} offre un pasto o da bere a un altro personaggio presente in taverna.

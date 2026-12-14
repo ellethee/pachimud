@@ -1,0 +1,11 @@
+mercenary:
+  list:
+    header: "Available mercenaries (class, race, level, alignment, cost per mud hour):"
+    line: "  {name} - {cls}, {race}, level {level}, alignment {align}, {cost} gold coins an hour"
+    none: "There are no mercenaries available right now."
+  leaves: "{name} leaves."
+  left:
+    expired: "{name} has finished his service and leaves."
+    no_money: "You can no longer pay {name}: he leaves."
+groups:
+  mercenary: "Mercenaries"

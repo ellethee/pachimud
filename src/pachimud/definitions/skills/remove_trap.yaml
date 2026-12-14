@@ -1,0 +1,32 @@
+# Abilita' del ladro (`remove_trap`, `disarm <trappola>`); i testi sono per lingua (`messages`).
+skill_id: remove_trap
+kind: skill
+name: remove trap
+description: Disarm a trap.
+levels:
+  thief: 3
+messages:
+  errors.not_trap:
+    it: Quella non è una trappola!
+    en: That's no trap!
+  errors.sprung:
+    it: Quella trappola è già scattata!
+    en: That trap is already sprung!
+  errors.mounted:
+    it: Certo... come no... mentre sei in sella.
+    en: Yeah... right... while mounted.
+  errors.what:
+    it: Disarmare cosa?
+    en: Disarm what?
+  player.done:
+    it: <Click>
+    en: <Click>
+  room.done:
+    it: '{player} disinnesca {object}.'
+    en: '{player} disarms {object}.'
+  player.fail:
+    it: "<Click>\r\n(uh oh)"
+    en: "<Click>\r\n(uh oh)"
+  room.fail:
+    it: '{player} cerca di disinnescare {object}.'
+    en: '{player} attempts to disarm {object}.'

@@ -1,0 +1,40 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: detect_invisible
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: detect invisible
+description: Detect invisible.
+levels:
+  mage: 2
+  sorcerer: 2
+  cleric: 5
+  druid: 7
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: DETECT_INVIS
+  duration: level * 5
+  unless_affected:
+  - DETECT_INVIS
+messages:
+  name:
+    it: Vedi invisibile
+    en: detect invisible
+  look:
+    it: 'Gli occhi di {target} brillano di giallo'
+    en: '{target}''s eyes glow yellow'
+  target:
+    it: Ti pizzicano gli occhi.
+    en: Your eyes tingle.
+  room:
+    it: Gli occhi di {target} brillano per un attimo di giallo.
+    en: '{target}''s eyes briefly glow yellow.'
+  wear_off:
+    it: 'Non riesci piu'' a vedere le cose invisibili.'
+    en: You sense the red in your vision disappear.

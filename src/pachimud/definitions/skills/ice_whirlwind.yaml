@@ -1,0 +1,53 @@
+# Magia: danno ad area come `tempesta di ghiaccio`. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: ice_whirlwind
+kind: spell
+item_types:
+- scroll
+- staff
+name: ice whirlwind
+description: Ice whirlwind.
+element: cold
+mana: 40
+beats: 24
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 20
+effects:
+- type: damage
+  amount: dice(level, 4)
+  area: true
+  save: spell
+messages:
+  name:
+    it: Turbine di ghiaccio
+    en: ice whirlwind
+  cast.you:
+    it: Evochi un turbine di ghiaccio!
+    en: You conjure an ice whirlwind!
+  cast.room:
+    it: '{player} evoca un turbine di ghiaccio!'
+    en: '{player} conjures an ice whirlwind!'
+  hit.you:
+    it: La tua magia avvolge {target}.
+    en: Your magic engulfs {target}.
+  hit.victim:
+    it: La magia di {player} ti avvolge.
+    en: '{player}''s magic engulfs you.'
+  hit.room:
+    it: La magia di {player} avvolge {target}.
+    en: '{player}''s magic engulfs {target}.'
+  kill.you:
+    it: La tua magia uccide {target}.
+    en: Your magic kills {target}.
+  kill.victim:
+    it: La magia di {player} ti uccide.
+    en: '{player}''s magic kills you.'
+  kill.room:
+    it: La magia di {player} uccide {target}.
+    en: '{player}''s magic kills {target}.'
+  avoid:
+    it: Eviti la nube!
+    en: You avoid the cloud!

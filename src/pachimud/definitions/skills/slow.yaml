@@ -1,0 +1,45 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: slow
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: slow
+description: Slow.
+levels:
+  mage: 19
+  sorcerer: 19
+mana: 20
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: true
+fail: 0
+effects:
+- type: affect
+  name: SLOW
+  hold_immune: true
+  duration: level
+  unless_affected:
+  - SLOW
+messages:
+  name:
+    it: Lentezza
+    en: slow
+  ignore.you:
+    it: '{target} sembra ignorare il tuo incantesimo'
+    en: '{target} seems to ignore your spell'
+  ignore.victim:
+    it: '{player} ha appena cercato di rallentarti, ma lo hai ignorato.'
+    en: '{player} just tried to slow you, but you ignored it.'
+  look:
+    it: '{target} sembra rallentat{target_sexend}'
+    en: '{target} seems to be slowed'
+  already:
+    it: '{target} è già rallentato.'
+    en: '{target} is already slowed.'
+  target:
+    it: Ti senti molto lento!
+    en: You feel very slow!
+  wear_off:
+    it: Ti senti più veloce!
+    en: You feel faster!

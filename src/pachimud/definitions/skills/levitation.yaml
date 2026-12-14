@@ -1,0 +1,46 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: levitation
+kind: spell
+item_types: [scroll, wand, staff]
+name: levitation
+description: Levitation.
+levels:
+  psi: 10
+mana: 20
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: FLYING
+  duration: level * 2 // 10
+  unless_affected:
+  - FLYING
+messages:
+  name:
+    it: Levitazione
+    en: levitation
+  already:
+    it: Stai già levitando.
+    en: You are already levitating.
+  caster:
+    it: Sollevi {target} con un semplice pensiero.
+    en: You lift {target} with a simple thought.
+  target:
+    it: 'Ti sollevi in aria con la mente.'
+    en: You lift yourself with your mind.
+  room:
+    it: '{target} solleva il proprio corpo con un pensiero.'
+    en: '{target} lifts their own body with a thought.'
+  wear_off:
+    it: 'Discendi lievemente al suolo quando l''effetto della levitazione finisce.'
+    en: You stop levitating.
+  expiring:
+    it: 'Per un attimo hai una sensazione di caduta.'
+    en: 'For a moment you feel a sense of falling.'
+  look:
+    it: '{target} sta levitando'
+    en: '{target} is levitating'

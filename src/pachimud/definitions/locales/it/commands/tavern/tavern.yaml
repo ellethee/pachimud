@@ -1,0 +1,29 @@
+menu:
+  help:
+    usage: menu
+    description: Mostra il piatto del giorno della taverna e quanto costa.
+  dish: "Il piatto del giorno e' {dish}, al prezzo di {price} monete."
+meal:
+  help:
+    usage: meal [pasto]
+    description: Ordina e consuma il piatto del giorno (consumo pasto), che sazia del tutto la fame e la sete.
+  player: "Consumi {dish} al tavolo e paghi {price} monete. Ti senti completamente sazio."
+  room: "{player} consuma {dish} al tavolo."
+treat:
+  help:
+    usage: treat <pasto|bere> <nome>
+    description: Offre un pasto o da bere a un altro personaggio presente in taverna (offro).
+  usage: "Cosa vuoi offrire (pasto o bere) e a chi?"
+  no_target: "Non vedi nessuno con quel nome a cui offrire qualcosa."
+  meal:
+    player: "Offri {dish} a {target} e paghi {price} monete."
+    target: "{player} ti offre {dish}: ti senti completamente sazio."
+    room: "{player} offre {dish} a {target}."
+  drink:
+    player: "Offri da bere a {target} e paghi {price} monete."
+    target: "{player} ti offre da bere: non hai piu' sete."
+    room: "{player} offre da bere a {target}."
+errors:
+  not_here: Mi dispiace, ma non puoi farlo qui!
+  no_dish: Oggi in questa taverna non c'e' nessun piatto del giorno.
+  no_money: "Non hai abbastanza monete: servono {price} monete."

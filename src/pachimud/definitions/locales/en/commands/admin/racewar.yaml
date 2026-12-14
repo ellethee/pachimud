@@ -1,0 +1,9 @@
+racewar:
+  help:
+    usage: racewar <player>
+    description: "Toggles RACE_WAR on a player: two players who both have it can fight each other."
+  errors:
+    nobody: "No player by that name."
+  player:
+    "on": "{target} is now at war."
+    "off": "{target} is no longer at war."

@@ -1,0 +1,16 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: first_aid
+kind: skill
+name: first aid
+description: First aid.
+levels:
+  paladin: 8
+  ranger: 6
+  barbarian: 8
+messages:
+  player.try:
+    it: Cerchi di medicare alla meglio le tue ferite.
+    en: You try to dress your wounds as best you can.
+  errors.wait:
+    it: Devi aspettare ancora un po' prima di poter medicare ancora le tue ferite.
+    en: You must wait a while before you can dress your wounds again.

@@ -1,0 +1,13 @@
+mounts:
+  died: "Your mount {name} has died! You can buy it again from the stable master."
+  stable:
+    header: "Personal mounts for sale:"
+    line: "  {name} (level {level}) - {price} gold coins"
+    need_ride: "To handle personal mounts you need Ride at least {ride}%."
+    need_quest: "To handle personal mounts you must first complete the harness quest."
+    no_such: "The stable master has nothing like that."
+    already: "You already have {name}."
+    too_many: "You already have {max} personal mounts: sacrifice one."
+    no_money: "You need {price} gold coins."
+    bought: "You buy {name} for {price} gold coins. It is yours now: use `steed call`."
+    rebought: "You buy {name} again."

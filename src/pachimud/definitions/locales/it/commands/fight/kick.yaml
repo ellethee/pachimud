@@ -1,0 +1,4 @@
+kick:
+  help:
+    usage: kick [bersaglio]
+    description: Prende a calci l'avversario (guerrieri, barbari, ranger, paladini, monaci).

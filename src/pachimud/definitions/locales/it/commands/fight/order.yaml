@@ -1,0 +1,17 @@
+order:
+  help:
+    usage: order <chi|followers> <comando>
+    description: Ordina a un tuo seguace affascinato di fare qualcosa.
+  ok: Ok.
+  you: "{master} ti ordina di '{order}'."
+  room: "{player} dà un ordine a {target}."
+  room_all: "{player} impartisce l'ordine '{order}'."
+  indifferent: "{player} ha uno sguardo indifferente."
+  indifferent_me: Hai uno sguardo indifferente.
+  errors:
+    usage: Ordinare a chi di fare cosa?
+    not_here: Quella persona non è qui.
+    self: Soffri ovviamente di un disturbo di personalità multipla.
+    charmed: Il tuo superiore non approverebbe che tu dessi ordini.
+    quit: Oh, no! Non ci provare!
+    nobody: Nessuno qui è un tuo fedele suddito!

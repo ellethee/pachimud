@@ -1,0 +1,80 @@
+who:
+  help:
+    usage: who [-g] [nome]
+    description: Elenco dei giocatori collegati (-g solo gli dei, una parola per cercare un nome).
+  header:
+    all: "{m}                       Giocatori su {server}\r\n                       ---------------------------{x}"
+    zone: "{m}Giocatori\r\n---------{x}"
+  line: "{W}{label} {m}: {x}{name} {title}"
+  clan_captain: "CapoClan"
+  zone_line: "{B}{name:<25} - {room}{x}"
+  afk: " {K}[AFK]{x}"
+  pkill: " {r}[PKILL]{x}"
+  total: "{m}Totale giocatori visibili: {W}{count}{x}"
+  total_gods: "{m}Totale Divinità visibili: {W}{count}{x}"
+  rank:
+    newbie: Newbie
+    chump: Chump
+    medium: Medium
+    expert: Expert
+    adept: Adept
+    r51: Immortale
+    r52: Santo
+    r53: Creatore
+    r54: Angelo
+    r55: SemiDio
+    r56: Dio
+    r57: Dio superiore
+    r58: Dio del giudizio
+    r59: Dio creatore
+    r60: Dio degli Dei
+whozone:
+  help:
+    usage: whozone [nome]
+    description: Elenco dei giocatori collegati nella tua zona.
+where:
+  help:
+    usage: where [nome]
+    description: Dove si trova qualcuno (nella tua zona; gli immortali ovunque).
+  what: Cosa stai cercando ?
+  no_where: Da qui non puoi usare where.
+  header: "Giocatori:"
+  none: Non trovo niente del genere.
+  carried: trasportato da {who}
+  worn: usato da {who}
+  in_object: in {object}
+title:
+  help:
+    usage: title <titolo>
+    description: Cambia il titolo mostrato dopo il tuo nome.
+  done: "Il tuo titolo è ora: <{title}>"
+  too_long: Linea troppo lunga, ridotta.
+save:
+  help:
+    usage: save
+    description: Salva il personaggio.
+  done: La tua immagine è ora impressa sulle tavole degli Dei.
+alias:
+  help:
+    usage: alias [numero comando]
+    description: Senza argomenti elenca i tuoi alias; con un numero da 0 a 9 e un comando ne definisce uno (si usa scrivendo il numero).
+  none: Non hai nessun alias definito!
+  digits: Solo numeri da 0 a 9, per favore.
+  need_command: Devi dare anche il comando da associare.
+  nested: Non puoi usare un alias dentro un alias.
+  itself: Non puoi usare la parola 'alias' in un alias.
+  long: L'alias deve essere più corto di 80 caratteri.
+prompt:
+  help:
+    usage: prompt [numero | maschera]
+    description: "Imposta il prompt: un numero predefinito oppure una maschera (%h punti ferita, %H massimo, %m mana, %v movimento, %g monete, %x esperienza mancante, %C condizione dell'avversario, %S protezioni)."
+  current: "Il tuo prompt attuale è: {prompt}"
+  eh: Eh?
+  invalid: Numero di prompt non valido.
+whois:
+  help:
+    usage: whois <nome>
+    description: Dice se esiste un giocatore con quel nome.
+  usage: "Per sapere se esiste un giocatore usa: whois <nome>"
+  not_found: Non esiste un giocatore con quel nome.
+  private: "{name} non ha o non vuole rendere pubblico il suo indirizzo email."

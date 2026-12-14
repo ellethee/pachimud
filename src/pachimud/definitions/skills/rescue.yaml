@@ -1,0 +1,29 @@
+# Abilita'; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: rescue
+kind: skill
+name: rescue
+description: Take the place of an ally in a fight.
+levels:
+  warrior: 8
+  barbarian: 8
+  paladin: 8
+  ranger: 8
+messages:
+  errors.peaceful:
+    it: Qui nessuno dovrebbe aver bisogno di essere salvato.
+    en: No one should need rescuing here.
+  errors.nobody:
+    it: Ma nessuno sta combattendo {target}?
+    en: But nobody is fighting {target}?
+  player.done:
+    it: Banzai! Al salvataggio...
+    en: Banzai! To the rescue...
+  player.fail:
+    it: Non riesci a salvarlo.
+    en: You fail the rescue.
+  target.done:
+    it: Sei stato salvato da {player}, sei confuso!
+    en: You are rescued by {player}, you are confused!
+  room.done:
+    it: '{player} salva eroicamente {target}.'
+    en: '{player} heroically rescues {target}.'

@@ -1,0 +1,5 @@
+# Alias e metadati dei comandi del gruppo 'reception' (Locanda). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  offer: {min_position: STANDING}
+  rent: {min_position: STANDING}
+  forcerent: {min_position: DEAD, min_level: 57}

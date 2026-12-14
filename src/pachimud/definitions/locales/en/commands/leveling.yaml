@@ -1,0 +1,9 @@
+leveling:
+  gain:
+    help:
+      usage: gain
+      description: "At a guildmaster: raise a level if you have enough experience."
+    errors:
+      no_guildmaster: "There is no guildmaster here."
+      cannot_train: "I cannot train you, you must look for someone else."
+      not_ready: "{master} tells you 'You are not ready yet.'"

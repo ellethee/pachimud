@@ -1,0 +1,63 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: hypnosis
+kind: skill
+item_types: [scroll, wand, staff]
+name: hypnosis
+description: Hypnosis.
+levels:
+  psi: 2
+messages:
+  name:
+    it: Ipnosi
+    en: hypnosis
+  feeble:
+    it: Ehm, cos'è?
+    en: Er, what is that?
+  untrained:
+    it: Non hai ancora imparato la tecnica giusta.
+    en: You haven't learned the right technique yet.
+  peace:
+    it: C'è troppa pace qui per essere violenti.
+    en: There is too much peace here to be violent.
+  nobody:
+    it: Non c'è nessuno qui con quel nome.
+    en: There is nobody here with that name.
+  self:
+    it: Tu farai tutto quello che dirai.
+    en: You will do everything you say.
+  immortal:
+    it: Pah! Non penserai che questa sia una buona idea?
+    en: Pah! You do not think that is a good idea, do you?
+  rest:
+    it: Hai bisogno di riposo.
+    en: You need rest.
+  circle:
+    it: Non puoi farti seguire da chi ti sta già seguendo.
+    en: You cannot be followed by someone who is already following you.
+  stupid:
+    it: Non sprecare il tuo tempo con questa creatura così stupida.
+    en: Don't waste your time on a creature this stupid.
+  fail:
+    it: Il tuo tentativo di ipnosi è ridicolo.
+    en: Your attempt at hypnosis is ridiculous.
+  fail_room:
+    it: '{player} guarda negli occhi di {target}, {player} sembra addormentarsi!'
+    en: '{player} looks into {target}''s eyes, {player} seems to fall asleep!'
+  headache:
+    it: Probabilmente otterrai solo un gran mal di testa.
+    en: You will probably only get a big headache.
+  resist:
+    it: Non riesci a ipnotizzare {target}.
+    en: You fail to hypnotize {target}.
+  ok_room:
+    it: '{player} ipnotizza {target}!'
+    en: '{player} hypnotizes {target}!'
+  ok_you:
+    it: Hai ipnotizzato {target}!
+    en: You have hypnotized {target}!
+  ok_victim:
+    it: '{player} ti ha ipnotizzato!'
+    en: '{player} has hypnotized you!'
+  wear_off:
+    it: Esci dall'ipnosi.
+    en: You come out of the hypnosis.

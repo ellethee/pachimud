@@ -1,0 +1,37 @@
+# Magia: solo sulle creature (non su cibo e bevande): druido 1, ranger 3. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: detect_poison
+kind: spell
+item_types:
+- potion
+- scroll
+- ointment
+name: detect poison
+description: Detect poison.
+levels:
+  druid: 1
+  ranger: 4
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+handler: detect_poison
+messages:
+  name:
+    it: Individua veleno
+    en: detect poison
+  self.poisoned:
+    it: Senti del veleno nel tuo sangue.
+    en: You can sense poison in your blood.
+  self.healthy:
+    it: Ti senti in salute.
+    en: You feel healthy.
+  other.poisoned:
+    it: Senti che {target} è avvelenato.
+    en: You sense that {target} is poisoned.
+  other.healthy:
+    it: Non trovi alcun veleno nel sangue di {target}.
+    en: You don't find any poisons in {target}'s blood.

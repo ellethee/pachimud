@@ -1,0 +1,15 @@
+weather:
+  help:
+    usage: weather
+    description: Tells the weather outside, if you are outdoors.
+  errors:
+    indoors: You can't see the weather outside.
+  sky: "The sky is {sky} and{wind}."
+  skies:
+    "0": cloudless
+    "1": cloudy
+    "2": rainy
+    "3": lit by flashes of lightning
+  wind:
+    warm: " you feel a warm wind from the south"
+    rheumatism: " your rheumatism tells you the weather will change"

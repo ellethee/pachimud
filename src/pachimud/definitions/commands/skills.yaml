@@ -1,0 +1,36 @@
+# Alias e metadati dei comandi del gruppo 'skills' (Abilita'). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  scan: {aliases: [spot], min_level: 51, min_position: STANDING, waits: true}
+  first: {aliases: [firstaid], min_position: RESTING}
+  find: {min_position: STANDING}
+  spy: {min_position: STANDING}
+  swim: {min_position: STANDING}
+  sign: {min_position: RESTING}
+  carve: {min_position: STANDING}
+  tan: {min_position: STANDING}
+  disguise: {min_position: STANDING}
+  practice: {aliases: [prac, practise, pratica], min_position: RESTING}
+  skills: {aliases: [abilita], min_position: SLEEPING}
+  cast: {min_position: SITTING, waits: true}
+  allspells: {aliases: [spells]}
+  mind: {min_position: SITTING, waits: true}
+  memorize: {min_position: RESTING}
+  recall: {min_position: SITTING, waits: true}
+  doorway: {min_position: STANDING, waits: true}
+  portal: {min_position: STANDING, waits: true}
+  summon: {min_position: STANDING, waits: true}
+  canibalize: {min_position: STANDING, waits: true}
+  flame: {min_position: STANDING, waits: true}
+  aura: {min_position: RESTING, waits: true}
+  great: {min_position: RESTING, waits: true}
+  blast: {min_position: FIGHTING, waits: true}
+  hypnotize: {min_position: STANDING, waits: true}
+  scry: {min_position: RESTING, waits: true}
+  psinvis: {min_position: STANDING, waits: true}
+  adrenalize: {min_position: STANDING, waits: true}
+  meditate: {min_position: RESTING, waits: true}
+  shield: {min_position: STANDING, waits: true}
+  esp: {min_position: STANDING, waits: true}
+  sneak: {min_position: STANDING, waits: true}
+  hide: {aliases: [camouflage], min_position: STANDING, waits: true}
+  steal: {min_position: STANDING, waits: true}

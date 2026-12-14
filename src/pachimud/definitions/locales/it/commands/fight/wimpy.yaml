@@ -1,0 +1,8 @@
+wimpy:
+  help:
+    usage: wimpy [punti ferita]
+    description: Imposta sotto quanti punti ferita fuggi da solo (0 = mai).
+  show: "Fuggi quando scendi sotto i {level} punti ferita."
+  set: "Va bene, fuggirai sotto i {level} punti ferita."
+  errors:
+    range: "Il valore deve essere tra 0 e {max}."

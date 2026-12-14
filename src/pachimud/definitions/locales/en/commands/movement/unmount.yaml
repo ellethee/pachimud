@@ -1,0 +1,12 @@
+unmount:
+  help:
+    usage: unmount
+    description: Get off the creature you are riding.
+  player:
+    stop: You get off {target}.
+  target:
+    stop: '{player} gets off you.'
+  room:
+    stop: '{player} gets off {target}.'
+  errors:
+    not_mounted: You are not riding anything.

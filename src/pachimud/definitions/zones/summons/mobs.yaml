@@ -1,0 +1,2224 @@
+# I mob evocati dalle magie: non e' un mondo, solo prototipi.
+mobs:
+- vnum: 10
+  keywords: fire elemental
+  short_description: Un elementale del fuoco
+  long_description: Un enorme fuoco arde qui.
+  detailed_description: Ha una forma vagamente umana.
+  level: 8
+  thac0: 14
+  armor_class: 2
+  hp_dice: 8d8+0
+  damage_dice: 3d8+3
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 11
+  keywords: water elemental
+  short_description: Un elementale dell'acqua
+  long_description: Un grosso elementale dell'acqua è qui in piedi.
+  detailed_description: Ha una forma vagamente umana.
+  level: 8
+  thac0: 14
+  armor_class: 2
+  hp_dice: 8d8+0
+  damage_dice: 5d6+3
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 12
+  keywords: earth elemental
+  short_description: Un elementale della terra
+  long_description: Un grosso elementale della terra è qui in piedi.
+  detailed_description: Ha una forma vagamente umana.
+  level: 8
+  thac0: 14
+  armor_class: 2
+  hp_dice: 8d8+0
+  damage_dice: 4d8+3
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 13
+  keywords: air elemental
+  short_description: Un elementale dell'aria
+  long_description: Un piccolo tornado vortica qui.
+  detailed_description: Ha una forma vagamente umana.
+  level: 8
+  thac0: 14
+  armor_class: 2
+  hp_dice: 8d8+0
+  damage_dice: 2d10+3
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 38
+  keywords: armatura golem
+  short_description: Il golem armatura
+  long_description: Una armatura vuota e' in piedi immobile da un lato della caverna
+  detailed_description: 'Sembra un puzzle composto di pezzi di varie armature. Vedi chiaramente che il
+
+    suo interno e'' vuoto.'
+  level: 10
+  thac0: 10
+  armor_class: 10
+  hp_dice: 10d8+0
+  damage_dice: 1d4+0
+  gold: 0
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - NOCHASE
+  - SENTINEL
+- vnum: 40
+  keywords: fire elemental
+  short_description: Un elementale del fuoco
+  long_description: Un enorme fuoco arde qui.
+  detailed_description: Ha una forma vagamente umana.
+  level: 24
+  thac0: 4
+  armor_class: 2
+  hp_dice: 24d8+48
+  damage_dice: 3d8+6
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 41
+  keywords: earth elemental
+  short_description: Un elementale della terra
+  long_description: Un grosso elementale della terra è qui in piedi.
+  detailed_description: Ha una forma vagamente umana.
+  level: 24
+  thac0: 4
+  armor_class: 2
+  hp_dice: 24d8+48
+  damage_dice: 4d8+6
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 42
+  keywords: water elemental
+  short_description: Un elementale dell'acqua
+  long_description: Un grosso elementale dell'acqua è qui in piedi.
+  detailed_description: Ha una forma vagamente umana.
+  level: 24
+  thac0: 4
+  armor_class: 2
+  hp_dice: 24d8+48
+  damage_dice: 5d6+6
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 43
+  keywords: air elemental
+  short_description: Un elementale dell'aria
+  long_description: Un piccolo tornado vortica qui.
+  detailed_description: Ha una forma vagamente umana.
+  level: 24
+  thac0: 4
+  armor_class: 2
+  hp_dice: 24d8+48
+  damage_dice: 2d10+6
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+- vnum: 100
+  keywords: zombie
+  short_description: uno zombie
+  long_description: Uno zombie in putrefazione è qui in piedi, con aria assente.
+  detailed_description: 'I suoi occhi non mostrano segno di intelligenza o di libero arbitrio. È
+
+    solo la carne animata di un essere sfortunato.'
+  level: 2
+  thac0: 18
+  armor_class: 10
+  hp_dice: 2d8+0
+  damage_dice: 1d8+0
+  gold: 0
+  experience: 40
+  sex: NEUTRAL
+  alignment: 0
+  race_id: zombie
+  flags:
+  - SENTINEL
+  - NICE_THIEF
+- vnum: 221
+  keywords: bugbear
+  short_description: un bugbear
+  long_description: Un bugbear è qui in piedi.
+  detailed_description: 'È peloso e cattivo. Sembra un brutto tappeto ambulante. Probabilmente
+
+    non vuoi farlo infuriare.'
+  level: 3
+  thac0: 18
+  armor_class: 5
+  hp_dice: 3d8+6
+  damage_dice: 1d6+4
+  gold: 40
+  experience: 0
+  sex: MALE
+  alignment: -300
+  race_id: giant
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 222
+  keywords: beetle boring giant
+  short_description: Uno scarabeo trivellatore
+  long_description: Un gigantesco scarabeo trivellatore è qui.
+  detailed_description: Ha un lucido carapace nero.
+  level: 3
+  thac0: 18
+  armor_class: 5
+  hp_dice: 3d8+0
+  damage_dice: 2d4+0
+  gold: 40
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 223
+  keywords: ghoul
+  short_description: Un ghoul
+  long_description: Un ghoul è qui in piedi.
+  detailed_description: Puzza in modo orribile! E ha un aspetto peggiore!
+  level: 2
+  thac0: 18
+  armor_class: 6
+  hp_dice: 2d8+0
+  damage_dice: 1d4+0
+  gold: 20
+  experience: 2
+  sex: NEUTRAL
+  alignment: -1000
+  race_id: zombie
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 224
+  keywords: lucertola gigante
+  short_description: Una lucertola gigante
+  long_description: Un lucertolone dei ghiacci, si sta riposando qui.
+  detailed_description: Piuttosto grossa, forse e' il cucciolo di qualche nobile.
+  level: 6
+  thac0: 14
+  armor_class: 5
+  hp_dice: 6d8+50
+  damage_dice: 1d10+0
+  gold: 40
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: lizard
+  flags:
+  - SENTINEL
+  - SCAVENGER
+  - WIMPY
+- vnum: 225
+  keywords: wererat
+  short_description: Un ratto mannaro
+  long_description: Un ratto mannaro è qui in piedi e ti fissa intensamente.
+  detailed_description: 'È piccolo, ma MOLTO veloce. Una combinazione di ratto e uomo, alto circa
+
+    120 centimetri.'
+  level: 3
+  thac0: 18
+  armor_class: 6
+  hp_dice: 3d8+1
+  damage_dice: 1d8+0
+  gold: 50
+  experience: 0
+  sex: NEUTRAL
+  alignment: -300
+  race_id: unique
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 226
+  keywords: ogre
+  short_description: Un orco
+  long_description: Un orco è qui in piedi e ti sorride.
+  detailed_description: 'È piuttosto grosso e ha un aspetto cattivo. Sei ben consapevole dei suoi
+
+    enormi muscoli. Farlo infuriare non è una buona idea.'
+  level: 4
+  thac0: 18
+  armor_class: 5
+  hp_dice: 4d8+1
+  damage_dice: 1d6+6
+  gold: 50
+  experience: 0
+  sex: MALE
+  alignment: -400
+  race_id: giant
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 227
+  keywords: spider huge
+  short_description: Un ragno enorme
+  long_description: Un ragno enorme corre qua e là.
+  detailed_description: 'Sembra che questo ragno non avrebbe alcun problema a portare via dei
+
+    piccoli bambini.'
+  level: 2
+  thac0: 19
+  armor_class: 6
+  hp_dice: 2d8+2
+  damage_dice: 1d6+0
+  gold: 50
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 228
+  keywords: tick giant
+  short_description: Una zecca gigante
+  long_description: Una zecca gigante è qui.
+  detailed_description: 'Sembra una brutta succhiasangue. Mettine molte nella stessa stanza, e
+
+    formeranno un governo.'
+  level: 3
+  thac0: 18
+  armor_class: 3
+  hp_dice: 3d8+0
+  damage_dice: 1d10+0
+  gold: 50
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 229
+  keywords: weasel giant
+  short_description: Una donnola gigante
+  long_description: Una donnola gigante corre qua e là.
+  detailed_description: 'Si muove così in fretta che tutto quello che vedi è un pò di pelo, una
+
+    coda e almeno 4 zampe.'
+  level: 3
+  thac0: 18
+  armor_class: 6
+  hp_dice: 3d8+3
+  damage_dice: 2d6+0
+  gold: 50
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: wolf
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 230
+  keywords: drago nero giovane
+  short_description: Un giovane drago Nero
+  long_description: Un piccolo di drago nero sta qui, artigliando i muri!
+  detailed_description: E' piccolo come un pony, sembra impaurito
+  level: 2
+  thac0: 18
+  armor_class: 3
+  hp_dice: 2d8+6
+  damage_dice: 1d6+0
+  gold: 500
+  experience: 8
+  sex: NEUTRAL
+  alignment: 0
+  race_id: dragon
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SCAVENGER
+- vnum: 231
+  keywords: ape carniverous
+  short_description: Una scimmia carnivora
+  long_description: Una scimmia carnivora è qui in piedi.
+  detailed_description: Sembra che voglia sbucciarti, come una banana.
+  level: 5
+  thac0: 18
+  armor_class: 5
+  hp_dice: 5d8+0
+  damage_dice: 1d6+0
+  gold: 50
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: unique
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 232
+  keywords: blink dog
+  short_description: Un cane blink
+  long_description: Un cane blink è qui, e si teletrasporta a caso.
+  detailed_description: Non sta fermo abbastanza a lungo da poterlo guardare bene.
+  level: 4
+  thac0: 18
+  armor_class: 5
+  hp_dice: 4d8+0
+  damage_dice: 1d6+6
+  gold: 50
+  experience: 2
+  sex: MALE
+  alignment: 500
+  race_id: wolf
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 233
+  keywords: drago blu piccolo
+  short_description: Un piccolo drago blu
+  long_description: Un piccolo di drago blu si aggira per la zona
+  detailed_description: Sembra perso e confuso
+  level: 2
+  thac0: 18
+  armor_class: 2
+  hp_dice: 2d8+8
+  damage_dice: 1d7+0
+  gold: 500
+  experience: 8
+  sex: FEMALE
+  alignment: 0
+  race_id: dragon
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - WIMPY
+- vnum: 234
+  keywords: dwarf cleric
+  short_description: Un chierico nano
+  long_description: Un chierico nano è qui in piedi.
+  detailed_description: 'Sembra che qualcuno lo abbia usato come bersaglio per esercitarsi. Come un
+
+    formaggio svizzero.......'
+  level: 4
+  thac0: 18
+  armor_class: 2
+  hp_dice: 4d8+8
+  damage_dice: 2d4+0
+  gold: 60
+  experience: 2
+  sex: MALE
+  alignment: 0
+  race_id: dwarf
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 235
+  keywords: gargoyle
+  short_description: Un gargoyle
+  long_description: Un gargoyle è qui in piedi.
+  detailed_description: È grande quanto un uomo e ha coriacee ali da pipistrello.
+  level: 4
+  thac0: 18
+  armor_class: 5
+  hp_dice: 4d8+4
+  damage_dice: 1d6+0
+  gold: 50
+  experience: 2
+  sex: MALE
+  alignment: 0
+  race_id: song_bird
+  attacks: 2
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 236
+  keywords: ghast
+  short_description: Un ghast
+  long_description: Un ghast è qui.
+  detailed_description: Brutto e puzzolente oltre ogni descrizione.
+  level: 4
+  thac0: 18
+  armor_class: 4
+  hp_dice: 4d8+0
+  damage_dice: 1d6+0
+  gold: 50
+  experience: 2
+  sex: NEUTRAL
+  alignment: -1000
+  race_id: zombie
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 237
+  keywords: werewolf wolfman
+  short_description: Un lupo mannaro
+  long_description: Un lupo mannaro è qui in piedi.
+  detailed_description: Sembra feroce e malvagio.
+  level: 4
+  thac0: 18
+  armor_class: 5
+  hp_dice: 4d8+3
+  damage_dice: 2d4+0
+  gold: 50
+  experience: 2
+  sex: MALE
+  alignment: -500
+  race_id: unique
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 238
+  keywords: owlbear
+  short_description: Un orsogufo
+  long_description: Un orsogufo è qui in piedi.
+  detailed_description: Sembra un incrocio tra un grosso gufo e un grosso orso.
+  level: 5
+  thac0: 18
+  armor_class: 5
+  hp_dice: 5d8+2
+  damage_dice: 1d8+1
+  gold: 70
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: wolf
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 239
+  keywords: shadow
+  short_description: Un'ombra
+  long_description: Vedi un'ombra sul terreno.
+  detailed_description: Non sembra appartenere a nessuno.
+  level: 3
+  thac0: 18
+  armor_class: 7
+  hp_dice: 3d8+3
+  damage_dice: 1d4+1
+  gold: 50
+  experience: 2
+  sex: NEUTRAL
+  alignment: -500
+  race_id: zombie
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 240
+  keywords: toad poisonous
+  short_description: Un rospo velenoso
+  long_description: Un rospo velenoso saltella qua e là.
+  detailed_description: Sembra abbastanza grosso, e il veleno (sospetti) può essere letale.
+  level: 2
+  thac0: 18
+  armor_class: 7
+  hp_dice: 2d8+0
+  damage_dice: 1d4+1
+  gold: 50
+  experience: 4
+  sex: NEUTRAL
+  alignment: 0
+  race_id: lizard
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - WIMPY
+  - DEADLY
+- vnum: 241
+  keywords: elf assassin elven
+  short_description: Un'assassina Elfica
+  long_description: Un'assassina Elfica è qui in piedi.
+  detailed_description: È pericolosa da provocare.
+  level: 5
+  thac0: 16
+  armor_class: 3
+  hp_dice: 5d8+5
+  damage_dice: 1d8+2
+  gold: 50
+  experience: 0
+  sex: FEMALE
+  alignment: -100
+  race_id: elf
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 242
+  keywords: displacer beast
+  short_description: Una bestia distorcente
+  long_description: Una bestia distorcente è qui in piedi, ehm... da qualche parte
+  detailed_description: 'La bestia distorcente è una grossa creatura simile a un gatto con due
+
+    grossi tentacoli. Sposta magicamente la sua immagine, quindi è difficile
+
+    combatterla.'
+  level: 6
+  thac0: 16
+  armor_class: 0
+  hp_dice: 6d8+0
+  damage_dice: 2d4+0
+  gold: 50
+  experience: 2
+  sex: NEUTRAL
+  alignment: -100
+  race_id: wolf
+  attacks: 2
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 243
+  keywords: white dragon
+  short_description: Un drago bianco
+  long_description: Un giovane drago bianco adulto serpeggia qui intorno.
+  detailed_description: 'Una creatura bianca simile a una lucertola. Sembra abbastanza capace e
+
+    pronta a uccidere'
+  level: 6
+  thac0: 16
+  armor_class: 3
+  hp_dice: 6d8+0
+  damage_dice: 1d5+0
+  gold: 1050
+  experience: 10
+  sex: NEUTRAL
+  alignment: -300
+  race_id: dragon
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 244
+  keywords: leucrotta
+  short_description: Un leucrotta
+  long_description: Un leucrotta è qui in piedi.
+  detailed_description: Una disgustosa bestia simile a un cavallo, con una lunga lingua biforcuta
+  level: 6
+  thac0: 16
+  armor_class: 4
+  hp_dice: 6d8+1
+  damage_dice: 2d6+0
+  gold: 50
+  experience: 2
+  sex: NEUTRAL
+  alignment: -200
+  race_id: unique
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 245
+  keywords: lizard giant subterranean
+  short_description: Una lucertola gigante
+  long_description: Una lucertola sotterranea è qui in piedi.
+  detailed_description: Molto grande. Probabilmente potrebbe ingoiare un bambino grande.
+  level: 6
+  thac0: 16
+  armor_class: 5
+  hp_dice: 6d8+0
+  damage_dice: 2d6+2
+  gold: 60
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: lizard
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 246
+  keywords: wereboar
+  short_description: Un cinghiale mannaro
+  long_description: Un cinghiale mannaro è qui in piedi.
+  detailed_description: È una creatura umanoide, con grandi zanne
+  level: 7
+  thac0: 16
+  armor_class: 2
+  hp_dice: 7d8+3
+  damage_dice: 1d5+0
+  gold: 70
+  experience: 2
+  sex: NEUTRAL
+  alignment: -100
+  race_id: unique
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 247
+  keywords: minotaur
+  short_description: Il minotauro
+  long_description: Un minotauro è qui in piedi e sbuffa.
+  detailed_description: Un grosso uomo con la testa di toro.. Non il tipo con cui vuoi metterti contro.
+  level: 6
+  thac0: 16
+  armor_class: 6
+  hp_dice: 6d8+3
+  damage_dice: 2d4+0
+  gold: 100
+  experience: 0
+  sex: NEUTRAL
+  alignment: -200
+  race_id: giant
+  attacks: 2
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 248
+  keywords: serpente due-teste
+  short_description: Un serpnte a due-teste
+  long_description: Un serpente con due-teste ti si avvicina
+  detailed_description: Si trascina com mosse rapide ed imprevedibili
+  level: 6
+  thac0: 16
+  armor_class: 3
+  hp_dice: 6d8+0
+  damage_dice: 1d3+0
+  gold: 100
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: snake
+  attacks: 2
+  flags:
+  - NOCHASE
+  - SENTINEL
+  - SCAVENGER
+  - WIMPY
+- vnum: 249
+  keywords: serpente sonagli
+  short_description: un serpente a sonagli
+  long_description: Un serpente a sonagli agita la coda contento
+  detailed_description: Piuttosto grossetto...forse e' meglio andarsene...
+  level: 4
+  thac0: 18
+  armor_class: 5
+  hp_dice: 4d8+2
+  damage_dice: 1d3+0
+  gold: 150
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: snake
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - WIMPY
+  - DEADLY
+- vnum: 250
+  keywords: spider giant
+  short_description: Un ragno gigante
+  long_description: Un ragno gigante corre qua e là.
+  detailed_description: È largo circa 8 zampe, una nuova unità di misura... non piedi.
+  level: 4
+  thac0: 18
+  armor_class: 4
+  hp_dice: 4d8+4
+  damage_dice: 2d4+0
+  gold: 100
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 251
+  keywords: carrion crawler
+  short_description: Un carrion crawler
+  long_description: Un carrion crawler cerca cibo qui.
+  detailed_description: È una bestia grottesca, con numerose zampe e strani tentacoli
+  level: 3
+  thac0: 19
+  armor_class: 5
+  hp_dice: 3d8+1
+  damage_dice: 1d1+0
+  gold: 100
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  attacks: 8
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 252
+  keywords: erinyes
+  short_description: Un'erinni
+  long_description: Un'erinni è qui, e ripiega le sue ali da pipistrello.
+  detailed_description: Sembra una donna umana...con ali da pipistrello...una coda...e corna...
+  level: 6
+  thac0: 16
+  armor_class: 2
+  hp_dice: 6d8+6
+  damage_dice: 2d4+0
+  gold: 100
+  experience: 4
+  sex: NEUTRAL
+  alignment: -700
+  race_id: unique
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 253
+  keywords: hydra
+  short_description: L'idra
+  long_description: Un'idra a otto teste ti azzanna.. Otto volte!
+  detailed_description: È una grossa creatura simile a un drago, con otto teste.
+  level: 8
+  thac0: 15
+  armor_class: 5
+  hp_dice: 8d8+0
+  damage_dice: 1d8+0
+  gold: 800
+  experience: 2
+  sex: NEUTRAL
+  alignment: -200
+  race_id: dragon
+  attacks: 8
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 254
+  keywords: jackalwere
+  short_description: Il licantropo sciacallo
+  long_description: Un licantropo sciacallo ti guarda.. Ti senti assonnato
+  detailed_description: 'È una creatura simile a uno sciacallo, che ha assunto in parte la forma di
+
+    un uomo.'
+  level: 4
+  thac0: 18
+  armor_class: 4
+  hp_dice: 4d8+0
+  damage_dice: 2d4+0
+  gold: 400
+  experience: 4
+  sex: NEUTRAL
+  alignment: -400
+  race_id: unique
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 255
+  keywords: weretiger
+  short_description: Una tigre mannara
+  long_description: Una tigre mannara ti ringhia contro.
+  detailed_description: Una grossissima combinazione di tigre/uomo...
+  level: 6
+  thac0: 16
+  armor_class: 3
+  hp_dice: 6d8+2
+  damage_dice: 1d7+0
+  gold: 300
+  experience: 4
+  sex: NEUTRAL
+  alignment: -500
+  race_id: unique
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 256
+  keywords: manticore
+  short_description: una manticora
+  long_description: Una manticora è qui in piedi, con la coda che si agita.
+  detailed_description: È come un leone, ma con una coda irta di aculei.
+  level: 6
+  thac0: 16
+  armor_class: 4
+  hp_dice: 6d8+3
+  damage_dice: 1d5+0
+  gold: 300
+  experience: 0
+  sex: NEUTRAL
+  alignment: -500
+  race_id: wolf
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 257
+  keywords: ogre magi
+  short_description: Un orco magi
+  long_description: Un orco magi è qui in piedi, e si banchetta con carne umana.
+  detailed_description: È grosso e vagamente orientale.
+  level: 5
+  thac0: 18
+  armor_class: 4
+  hp_dice: 5d8+2
+  damage_dice: 1d12+0
+  gold: 300
+  experience: 2
+  sex: MALE
+  alignment: -500
+  race_id: giant
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 258
+  keywords: otyugh
+  short_description: Un otyugh
+  long_description: Un otyugh è accovacciato qui, con i tentacoli che si agitano.
+  detailed_description: Sembra proprio come suona il nome... BRUTTO.
+  level: 6
+  thac0: 16
+  armor_class: 3
+  hp_dice: 6d8+0
+  damage_dice: 1d7+0
+  gold: 500
+  experience: 0
+  sex: NEUTRAL
+  alignment: -100
+  race_id: unique
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 259
+  keywords: ettin
+  short_description: Un ettin
+  long_description: Un ettin è qui in piedi, con le due teste che guardano in tutte le direzioni.
+  detailed_description: È alto circa due metri e mezzo. Ti fissa con aria minacciosa
+  level: 8
+  thac0: 15
+  armor_class: 5
+  hp_dice: 8d8+2
+  damage_dice: 2d7+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -500
+  race_id: giant
+  flags:
+  - SENTINEL
+  - SCAVENGER
+  - NICE_THIEF
+  - WIMPY
+- vnum: 260
+  keywords: spider phase
+  short_description: Un ragno di fase
+  long_description: Un ragno di fase corre qua e là.
+  detailed_description: È largo circa 8 zampe, una nuova unità di misura... non piedi.
+  level: 5
+  thac0: 15
+  armor_class: 0
+  hp_dice: 5d8+4
+  damage_dice: 2d4+0
+  gold: 100
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 261
+  keywords: hill giant
+  short_description: un gigante delle colline
+  long_description: Un umanoide piuttosto grosso è qui in piedi, e si pulisce i denti
+  detailed_description: 'È alto circa tre metri, forse tre e mezzo. Porta una lancia che è
+
+    sostanzialmente più alta di te.'
+  level: 8
+  thac0: 12
+  armor_class: 4
+  hp_dice: 8d8+2
+  damage_dice: 2d8+6
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -500
+  race_id: giant
+  flags:
+  - SENTINEL
+  - SCAVENGER
+  - NICE_THIEF
+  - WIMPY
+- vnum: 262
+  keywords: troll
+  short_description: un troll
+  long_description: Un troll dalla pelle verde è qui. Ha un odore disgustoso.
+  detailed_description: 'È alto circa due metri. Non porta armi, ma il suo alito è abbastanza
+
+    forte da uccidere gli alberi.'
+  level: 6
+  thac0: 12
+  armor_class: 4
+  hp_dice: 6d8+6
+  damage_dice: 1d8+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -500
+  race_id: giant
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SENTINEL
+  - SCAVENGER
+  - NICE_THIEF
+  - WIMPY
+- vnum: 263
+  keywords: hydra
+  short_description: Un'idra
+  long_description: Un'idra a dieci teste è qui
+  detailed_description: Ha 10 teste..  Il solo lag basta a farti girare la testa.
+  level: 10
+  thac0: 10
+  armor_class: 5
+  hp_dice: 10d8+0
+  damage_dice: 1d8+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: dragon
+  attacks: 10
+  flags:
+  - SENTINEL
+- vnum: 264
+  keywords: giant fire
+  short_description: Un gigante del fuoco
+  long_description: Un gigantesco uomo dalla pelle rossa è qui in piedi
+  detailed_description: Sembra piuttosto cattivo e malvagio.
+  level: 11
+  thac0: 9
+  armor_class: 3
+  hp_dice: 11d8+5
+  damage_dice: 5d6+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -1000
+  race_id: giant
+  flags:
+  - SENTINEL
+- vnum: 265
+  keywords: mindflayer
+  short_description: Un mindflayer
+  long_description: Un mindflayer è qui in piedi, con aria piuttosto irritata
+  detailed_description: I suoi tentacoli si contorcono mentre fissa bramoso il tuo cervello
+  level: 8
+  thac0: 12
+  armor_class: 5
+  hp_dice: 8d8+4
+  damage_dice: 2d1+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -333
+  race_id: unique
+  flags:
+  - NOCHASE
+  - SENTINEL
+- vnum: 266
+  keywords: lamia
+  short_description: Una lamia
+  long_description: Una creatura metà donna e metà cavallo è qui
+  detailed_description: Sembra piuttosto cattiva
+  level: 9
+  thac0: 12
+  armor_class: 3
+  hp_dice: 9d8+0
+  damage_dice: 1d4+0
+  gold: 0
+  experience: 2
+  sex: FEMALE
+  alignment: -500
+  race_id: wolf
+  flags:
+  - NOCHASE
+  - SENTINEL
+- vnum: 267
+  keywords: devil bone
+  short_description: Un diavolo d'ossa
+  long_description: Una figura umanoide, fatta interamente di ossa, sta davanti a te
+  detailed_description: Sembra uno scheletro eccezionalmente viscido
+  level: 9
+  thac0: 12
+  armor_class: -1
+  hp_dice: 9d8+9
+  damage_dice: 3d4+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -1000
+  race_id: unique
+  flags:
+  - NOCHASE
+  - SENTINEL
+- vnum: 268
+  keywords: neo-otyugh
+  short_description: Un neo-otyugh
+  long_description: Un neo-otyugh è qui in piedi, con i tentacoli che si agitano
+  detailed_description: 'Sembra un grosso mucchio di mer......  schiuma da barba..
+
+    sì.. è proprio quello'
+  level: 9
+  thac0: 11
+  armor_class: 0
+  hp_dice: 9d8+3
+  damage_dice: 1d8+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -100
+  race_id: wolf
+  attacks: 3
+  flags:
+  - SENTINEL
+- vnum: 269
+  keywords: vrock demon
+  short_description: Il vrock
+  long_description: Il vrock è qui in piedi, in cerca di anime da rubare
+  detailed_description: Sembra un enorme uomo-avvoltoio.  bleah
+  level: 8
+  thac0: 12
+  armor_class: 0
+  hp_dice: 8d8+8
+  damage_dice: 1d6+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: -666
+  race_id: unique
+  attacks: 5
+  flags:
+  - NOCHASE
+  - SENTINEL
+- vnum: 270
+  keywords: slug giant
+  short_description: La lumaca gigante
+  long_description: Una lumaca gigante striscia qui, e ricopre di bava ogni superficie piana in vista
+  detailed_description: 'È davvero grossa, e piuttosto putrescente.   Il suo corpo grida
+
+    ''escargot, escargot!'''
+  level: 12
+  thac0: 9
+  armor_class: 8
+  hp_dice: 12d8+8
+  damage_dice: 1d12+0
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: unique
+  attacks: 2
+  flags:
+  - SENTINEL
+- vnum: 1008
+  keywords: bull
+  short_description: un toro
+  long_description: Un toro raspa il terreno e abbassa la testa.
+  detailed_description: 'Il toro è in ottima forma. Sembra un bel combattente, niente da prendere
+
+    alla leggera. Con le corna e gli zoccoli può attaccare praticamente
+
+    qualsiasi cosa.'
+  level: 6
+  thac0: 15
+  armor_class: 4
+  hp_dice: 6d8+24
+  damage_dice: 1d8+0
+  gold: 0
+  experience: 2
+  sex: MALE
+  alignment: 0
+  race_id: pig
+  flags:
+  - SENTINEL
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 1421
+  keywords: sapling young
+  short_description: Il giovane alberello, che cammina su delicate radici
+  long_description: Un alberello è qui in piedi, faccia a faccia con te.
+  detailed_description: Le sue radici sono piuttosto minute, e piccole parti sono fuori terra.
+  level: 6
+  thac0: 13
+  armor_class: 4
+  hp_dice: 6d8+18
+  damage_dice: 1d2+1
+  gold: 0
+  experience: 3
+  sex: NEUTRAL
+  alignment: 0
+  race_id: unique
+  attacks: 4
+- vnum: 3090
+  keywords: micio
+  short_description: il micio
+  long_description: Un piccolo micino e' qui
+  detailed_description: Un piccolo micino gioca contento qui...gasp che unghie!
+  level: 1
+  thac0: 20
+  armor_class: 9
+  hp_dice: 1d8+4
+  damage_dice: 1d4+0
+  gold: 0
+  experience: 1
+  sex: NEUTRAL
+  alignment: 400
+  race_id: wolf
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 3091
+  keywords: cucciolo
+  short_description: un cucciolo
+  long_description: un cucciolo di razza gioca qui per terra
+  detailed_description: Beh, dai denti non sembrerebbe tanto piccolo!
+  level: 1
+  thac0: 20
+  armor_class: 9
+  hp_dice: 1d8+6
+  damage_dice: 1d4+0
+  gold: 0
+  experience: 1
+  sex: NEUTRAL
+  alignment: 400
+  race_id: wolf
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 3092
+  keywords: piccione
+  short_description: un piccione
+  long_description: Un piccione zompetta attorno cercando cibo
+  detailed_description: Wow che becco!
+  level: 2
+  thac0: 19
+  armor_class: 8
+  hp_dice: 2d8+4
+  damage_dice: 1d6+0
+  gold: 0
+  experience: 1
+  sex: NEUTRAL
+  alignment: 400
+  race_id: wolf
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 3093
+  keywords: mastino
+  short_description: un Mastino
+  long_description: Un grosso mastino da guerra si aggira qui
+  detailed_description: Sembra affamato
+  level: 3
+  thac0: 18
+  armor_class: 7
+  hp_dice: 3d8+4
+  damage_dice: 1d7+0
+  gold: 0
+  experience: 1
+  sex: NEUTRAL
+  alignment: 400
+  race_id: wolf
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 3094
+  keywords: lupo
+  short_description: un lupo
+  long_description: Un lupo addestrato e' qui
+  detailed_description: Benche' addestrato..meglio girare al largo
+  level: 4
+  thac0: 17
+  armor_class: 6
+  hp_dice: 4d8+4
+  damage_dice: 1d6+0
+  gold: 0
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: wolf
+  attacks: 2
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 3724
+  keywords: roc
+  short_description: il roc
+  long_description: Un uccello volante molto grande. Sembra a caccia della sua cena.
+  detailed_description: L'uccello somiglia un po' a un'aquila ma è molto più grande!
+  level: 7
+  thac0: 14
+  armor_class: 6
+  hp_dice: 7d8+0
+  damage_dice: 3d6+3
+  gold: 60
+  experience: 0
+  sex: MALE
+  alignment: -300
+  race_id: song_bird
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 3752
+  keywords: wyvern
+  short_description: la viverna
+  long_description: Un piccolo drago volante con un pungiglione ti sta piombando addosso in picchiata!
+  detailed_description: 'La creatura è marrone scuro. I suoi occhi sono arancioni. Ha un grosso cattivo
+
+    pungiglione con cui cerca di trafiggerti!'
+  level: 8
+  thac0: 12
+  armor_class: 3
+  hp_dice: 8d8+7
+  damage_dice: 2d8+6
+  gold: 100
+  experience: 0
+  sex: FEMALE
+  alignment: -400
+  race_id: dragon
+  flags:
+  - AGGRESSIVE
+- vnum: 4005
+  keywords: orc
+  short_description: l'orco
+  long_description: Un grosso orco, davvero cattivo.
+  detailed_description: Ha un aspetto terribile.
+  level: 1
+  thac0: 19
+  armor_class: 5
+  hp_dice: 1d8+3
+  damage_dice: 1d8+0
+  gold: 30
+  experience: 4
+  sex: MALE
+  alignment: -500
+  race_id: orc
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 4101
+  keywords: troll
+  short_description: il troll
+  long_description: Un grosso troll dall'aria cattiva è qui.
+  detailed_description: Beh, sembra pericoloso.!
+  level: 6
+  thac0: 14
+  armor_class: 4
+  hp_dice: 6d8+6
+  damage_dice: 1d7+0
+  gold: 500
+  experience: 8
+  sex: MALE
+  alignment: -800
+  race_id: troll
+  attacks: 3
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+- vnum: 4113
+  keywords: ogre
+  short_description: l'ogre
+  long_description: Un ogre è qui in piedi, con un largo ghigno.
+  detailed_description: Sembra piuttosto soddisfatto di se'.
+  level: 4
+  thac0: 15
+  armor_class: 5
+  hp_dice: 4d8+4
+  damage_dice: 1d8+0
+  gold: 375
+  experience: 4
+  sex: NEUTRAL
+  alignment: -200
+  race_id: giant
+  attacks: 2
+  flags:
+  - SENTINEL
+  - SCAVENGER
+  - AGGRESSIVE
+- vnum: 5011
+  keywords: drider drow
+  short_description: Il drider
+  long_description: Il drider ti guarda con rabbia mentre sguaina la spada.
+  detailed_description: 'Questa creatura per metà ragno e per metà drow è un avversario
+
+    formidabile.'
+  level: 8
+  thac0: 12
+  armor_class: 2
+  hp_dice: 8d8+18
+  damage_dice: 2d4+5
+  gold: 20
+  experience: 4
+  sex: FEMALE
+  alignment: -1000
+  race_id: centipede
+  attacks: 3
+  flags:
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 5100
+  keywords: goblin slave
+  short_description: Lo schiavo goblin
+  long_description: Uno schiavo goblin giace qui addormentato.
+  detailed_description: L'indifeso goblin implora pietà.
+  level: 1
+  thac0: 20
+  armor_class: 9
+  hp_dice: 1d8+2
+  damage_dice: 1d5+0
+  gold: 0
+  experience: 1
+  sex: MALE
+  alignment: 100
+  race_id: goblin
+  flags:
+  - SENTINEL
+  - WIMPY
+- vnum: 5201
+  keywords: lamia beast
+  short_description: La lamia
+  long_description: Una strana lamia è qui in piedi in attesa del suo prossimo pasto.
+  detailed_description: 'Questa creatura ha il busto di una bellissima donna, ma il corpo
+
+    inferiore di una bestia a quattro zampe.  Si lecca le labbra mentre ti
+
+    guarda avidamente.'
+  level: 9
+  thac0: 11
+  armor_class: 5
+  hp_dice: 9d8+5
+  damage_dice: 2d4+1
+  gold: 150
+  experience: 4
+  sex: FEMALE
+  alignment: -300
+  race_id: wolf
+  attacks: 2
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 5310
+  keywords: crocodile nile
+  short_description: Il coccodrillo del Nilo
+  long_description: Il coccodrillo del Nilo ingoia l'ultimo boccone del suo antipasto di topo.
+  detailed_description: Scommetto che sei il prossimo!
+  level: 10
+  thac0: 10
+  armor_class: 5
+  hp_dice: 10d8+30
+  damage_dice: 1d10+9
+  gold: 0
+  experience: 1
+  sex: MALE
+  alignment: 0
+  race_id: unique
+  flags:
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 6100
+  keywords: warg vicious
+  short_description: il warg vizioso
+  long_description: Un warg vizioso è qui e ti ringhia contro con rabbia.
+  detailed_description: 'È un lupo eccezionalmente grosso dal fitto pelo nero.  La saliva gli
+
+    cola rapidamente dalle lunghe zanne bianche.  Sembra piuttosto
+
+    pericoloso e molto arrabbiato.'
+  level: 5
+  thac0: 16
+  armor_class: 5
+  hp_dice: 5d8+5
+  damage_dice: 1d6+0
+  gold: 0
+  experience: 4
+  sex: NEUTRAL
+  alignment: -350
+  race_id: wolf
+  attacks: 2
+  flags:
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 7000
+  keywords: fango mostrofango
+  short_description: Un orribile Mostrofango!
+  long_description: Il fango si solleva creando un orribile mostro!
+  detailed_description: Sembra tratto dall'ultimo film horror!!
+  level: 12
+  thac0: 9
+  armor_class: 2
+  hp_dice: 12d8+60
+  damage_dice: 2d7+1
+  gold: 150
+  experience: 5
+  sex: NEUTRAL
+  alignment: -351
+  race_id: unique
+  flags:
+  - SENTINEL
+  - META_AGG
+- vnum: 7001
+  keywords: bat
+  short_description: Il piccolo pipistrello
+  long_description: Il piccolo pipistrello dall'aria feroce è appeso al soffitto, ovviamente addormentato.
+  detailed_description: 'Non hai mai visto in tutta la tua vita una creaturina dall''aria così
+
+    cattiva, anche se sembra piuttosto tranquilla, appesa lì a dormire.
+
+    L''idea di svegliare questa crudele creatura non ti alletta.'
+  level: 1
+  thac0: 20
+  armor_class: 4
+  hp_dice: 1d8+2
+  damage_dice: 1d5+0
+  gold: 0
+  experience: 0
+  sex: NEUTRAL
+  alignment: -500
+  race_id: song_bird
+  flags:
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 7002
+  keywords: rat
+  short_description: Il Grande Ratto di Fogna
+  long_description: L'Enorme Ratto di Fogna dall'aria affamata è seduto qui
+  detailed_description: È grosso e ha un'aria molto affamata
+  level: 5
+  thac0: 16
+  armor_class: 5
+  hp_dice: 5d8+10
+  damage_dice: 2d4+0
+  gold: 40
+  experience: 2
+  sex: MALE
+  alignment: -1000
+  race_id: wolf
+  flags:
+  - AGGRESSIVE
+- vnum: 7040
+  keywords: red dragon
+  short_description: Il drago rosso
+  long_description: Il feroce drago Rosso ti fissa con rabbia
+  detailed_description: 'Il drago rosso ti fissa con rabbia, mentre si sveglia al tuo arrivo.
+
+    Dice ''Oh, umano, TU mi hai svegliato...Hsssss'', e mentre si avvicina,
+
+    ''Non si può MAI dormire in pace..Hssss''.'
+  level: 11
+  thac0: 8
+  armor_class: 0
+  hp_dice: 11d8+44
+  damage_dice: 2d8+2
+  gold: 10000
+  experience: 16
+  sex: MALE
+  alignment: -1000
+  race_id: dragon
+  attacks: 3
+  flags:
+  - SENTINEL
+  - AGGRESSIVE
+- vnum: 7200
+  keywords: master mind mindflayer
+  short_description: Il maestro mindflayer
+  long_description: Il maestro mindflayer è qui e ti guarda con aria malvagia.
+  detailed_description: 'È un umanoide alto due metri, vestito di un mantello viola, che
+
+    brandisce sopra la testa un bastone nero e viola come se stesse per
+
+    attaccarti da un momento all''altro.  Al centro della testa ha quattro
+
+    tentacoli dalle punte aguzze.'
+  level: 14
+  thac0: 7
+  armor_class: 0
+  hp_dice: 14d8+42
+  damage_dice: 3d4+4
+  gold: 0
+  experience: 6
+  sex: NEUTRAL
+  alignment: -800
+  race_id: unique
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+- vnum: 7201
+  keywords: senior mind mindflayer
+  short_description: L'anziano mindflayer
+  long_description: L'anziano mindflayer si aggira qui, in cerca di qualcosa di utile.
+  detailed_description: 'Questo è davvero un mostro agghiacciante, alto un metro e ottanta e
+
+    oltre.  Vestito di viola e nero, e porta una grossa mazza in mano. Al
+
+    centro della testa ha quattro grandi tentacoli dalle punte molto aguzze.'
+  level: 8
+  thac0: 13
+  armor_class: 2
+  hp_dice: 8d8+32
+  damage_dice: 2d4+3
+  gold: 200
+  experience: 4
+  sex: NEUTRAL
+  alignment: -600
+  race_id: unique
+  flags:
+  - NOCHASE
+  - SCAVENGER
+- vnum: 7202
+  keywords: junior mind mindflayer
+  short_description: Il giovane mindflayer
+  long_description: Il giovane mindflayer è qui e ti osserva con attenzione dall'angolo.
+  detailed_description: 'Questo mindflayer è alto un metro e ottanta.  Ha una piccola mazza alla
+
+    cintura ed è vestito di stoffa viola e nera.  Ha quattro piccoli
+
+    tentacoli al centro della testa.'
+  level: 6
+  thac0: 15
+  armor_class: 4
+  hp_dice: 6d8+24
+  damage_dice: 1d4+2
+  gold: 100
+  experience: 4
+  sex: NEUTRAL
+  alignment: -350
+  race_id: unique
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - WIMPY
+- vnum: 7203
+  keywords: wererat rat were
+  short_description: Il brutto wererat
+  long_description: Un brutto wererat è qui e ti guarda con uno strano lampo negli occhi.
+  detailed_description: 'Il wererat è alto circa un metro e venti.  Somiglia molto a un ratto,
+
+    tranne per il fatto che sta in piedi.'
+  level: 6
+  thac0: 15
+  armor_class: 3
+  hp_dice: 6d8+24
+  damage_dice: 1d5+2
+  gold: 20
+  experience: 3
+  sex: NEUTRAL
+  alignment: -700
+  race_id: unique
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 9001
+  keywords: spider creepy
+  short_description: Il ragno inquietante
+  long_description: Un ragno inquietante striscia in giro.
+  detailed_description: È lungo circa venticinque centimetri, con piccole zanne.
+  level: 2
+  thac0: 20
+  armor_class: 9
+  hp_dice: 2d8+0
+  damage_dice: 1d6+0
+  gold: 20
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  flags:
+  - SENTINEL
+- vnum: 9007
+  keywords: froth dog frothing rabid
+  short_description: Il cane schiumante
+  long_description: Un cane schiumante è qui, e si comporta come un rabbioso.
+  detailed_description: È grosso e la follia gli riempie gli occhi.
+  level: 3
+  thac0: 18
+  armor_class: 8
+  hp_dice: 3d8+0
+  damage_dice: 1d6+2
+  gold: 60
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: wolf
+  flags:
+  - SENTINEL
+- vnum: 9008
+  keywords: starv coyote
+  short_description: Il coyote affamato
+  long_description: Un coyote affamato è qui, a rosicchiare una radice.
+  detailed_description: È grosso e molto affamato
+  level: 4
+  thac0: 17
+  armor_class: 6
+  hp_dice: 4d8+0
+  damage_dice: 1d6+2
+  gold: 80
+  experience: 1
+  sex: MALE
+  alignment: 0
+  race_id: wolf
+  flags:
+  - SENTINEL
+- vnum: 9009
+  keywords: laugh hyena
+  short_description: La iena ridente
+  long_description: una iena ridente è qui, a ghignare e riposare.
+  detailed_description: È molto grossa e ha mascelle potenti
+  level: 4
+  thac0: 16
+  armor_class: 6
+  hp_dice: 4d8+0
+  damage_dice: 1d8+2
+  gold: 100
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: wolf
+  flags:
+  - SENTINEL
+- vnum: 9010
+  keywords: black norwegian parrot
+  short_description: Il Nero Norvegese
+  long_description: un pappagallo Nero Norvegese è qui, e gracchia con rabbia.
+  detailed_description: È grosso e sembra molto più attivo del blu norvegese.
+  level: 2
+  thac0: 19
+  armor_class: 8
+  hp_dice: 2d8+0
+  damage_dice: 1d4+2
+  gold: 25
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: song_bird
+  flags:
+  - SENTINEL
+- vnum: 9011
+  keywords: red norwegian parrot
+  short_description: Il Rosso Norvegese
+  long_description: Un pappagallo Rosso Norvegese è qui.
+  detailed_description: Una volta era nero, ma è ricoperto di sangue rosso vivo
+  level: 3
+  thac0: 17
+  armor_class: 7
+  hp_dice: 3d8+0
+  damage_dice: 1d4+0
+  gold: 50
+  experience: 0
+  sex: MALE
+  alignment: 0
+  race_id: song_bird
+  attacks: 2
+  flags:
+  - SENTINEL
+- vnum: 9014
+  keywords: large spider
+  short_description: Il grosso ragno
+  long_description: Un grosso ragno è qui, in cerca di cibo
+  detailed_description: 'È lungo circa sessanta centimetri, con zampe di novanta.  È coperto di
+
+    peli neri.'
+  level: 4
+  thac0: 16
+  armor_class: 7
+  hp_dice: 4d8+0
+  damage_dice: 1d5+1
+  gold: 50
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  attacks: 2
+  flags:
+  - SENTINEL
+- vnum: 9015
+  keywords: nasty scorpion
+  short_description: Lo scorpione cattivo
+  long_description: Uno scorpione dall'aria cattiva è qui, in cerca di cibo
+  detailed_description: È lungo circa novanta centimetri e ha un lungo pungiglione
+  level: 5
+  thac0: 15
+  armor_class: 6
+  hp_dice: 5d8+5
+  damage_dice: 1d6+1
+  gold: 100
+  experience: 1
+  sex: NEUTRAL
+  alignment: 0
+  race_id: centipede
+  attacks: 3
+  flags:
+  - SENTINEL
+- vnum: 9016
+  keywords: monkey spider
+  short_description: La scimmia ragno
+  long_description: La scimmia ragno è qui, a fare la sciocca.
+  detailed_description: È rapida e agile
+  level: 3
+  thac0: 17
+  armor_class: 3
+  hp_dice: 3d8+0
+  damage_dice: 1d4+1
+  gold: 20
+  experience: 1
+  sex: MALE
+  alignment: 0
+  race_id: unique
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9017
+  keywords: chimp nasty
+  short_description: Lo scimpanzè cattivo
+  long_description: Uno scimpanzè è qui, e ti ringhia contro con cattiveria.
+  detailed_description: È sudicio e viscido.
+  level: 4
+  thac0: 16
+  armor_class: 5
+  hp_dice: 4d8+4
+  damage_dice: 1d6+2
+  gold: 30
+  experience: 0
+  sex: MALE
+  alignment: -100
+  race_id: unique
+  attacks: 2
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9018
+  keywords: big gorilla
+  short_description: Il grosso gorilla
+  long_description: Un grosso gorilla è qui, in cerca di cibo.
+  detailed_description: È mansueta a meno che non venga provocata
+  level: 8
+  thac0: 12
+  armor_class: 3
+  hp_dice: 8d8+16
+  damage_dice: 2d5+5
+  gold: 30
+  experience: 0
+  sex: FEMALE
+  alignment: 900
+  race_id: unique
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9019
+  keywords: horned lizard
+  short_description: La lucertola cornuta
+  long_description: Una lucertola Cornuta è qui, in cerca di cibo.
+  detailed_description: È lunga circa novanta centimetri.
+  level: 3
+  thac0: 17
+  armor_class: 7
+  hp_dice: 3d8+0
+  damage_dice: 1d7+1
+  gold: 30
+  experience: 0
+  sex: NEUTRAL
+  alignment: 0
+  race_id: lizard
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9021
+  keywords: gila huge monster
+  short_description: L'enorme mostro di Gila
+  long_description: Un enorme mostro di Gila è qui. Attenzione al suo veleno!
+  detailed_description: È molto grazioso per essere una cosa cattiva.
+  level: 6
+  thac0: 15
+  armor_class: 4
+  hp_dice: 6d8+6
+  damage_dice: 2d4+6
+  gold: 100
+  experience: 2
+  sex: NEUTRAL
+  alignment: 0
+  race_id: lizard
+  flags:
+  - NOCHASE
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9022
+  keywords: bear brown
+  short_description: L'orso bruno
+  long_description: Un orso bruno è qui.
+  detailed_description: È grossa, ma carina.
+  level: 6
+  thac0: 16
+  armor_class: 6
+  hp_dice: 6d8+20
+  damage_dice: 1d5+4
+  gold: 50
+  experience: 1
+  sex: FEMALE
+  alignment: 100
+  race_id: wolf
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9023
+  keywords: bear black
+  short_description: L'orso nero
+  long_description: Un orso nero è qui.
+  detailed_description: È abbastanza grosso e dall'aspetto imponente.
+  level: 8
+  thac0: 14
+  armor_class: 4
+  hp_dice: 8d8+24
+  damage_dice: 2d4+2
+  gold: 150
+  experience: 1
+  sex: MALE
+  alignment: 0
+  race_id: wolf
+  attacks: 2
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9024
+  keywords: bear grizzly
+  short_description: L'orso grizzly
+  long_description: Un orso grizzly è qui, ha l'aria cattiva.
+  detailed_description: È molto grosso e sembra molto pericoloso se provocato.
+  level: 11
+  thac0: 13
+  armor_class: 0
+  hp_dice: 11d8+33
+  damage_dice: 2d6+3
+  gold: 100
+  experience: 2
+  sex: MALE
+  alignment: 0
+  race_id: pig
+  attacks: 2
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9025
+  keywords: tawny cougar
+  short_description: Il puma fulvo
+  long_description: Un puma fulvo è qui.
+  detailed_description: È piccolo e sembra quasi addomesticato.
+  level: 4
+  thac0: 16
+  armor_class: 6
+  hp_dice: 4d8+4
+  damage_dice: 1d7+4
+  gold: 20
+  experience: 2
+  sex: MALE
+  alignment: 0
+  race_id: wolf
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9026
+  keywords: young lion
+  short_description: Il giovane leone
+  long_description: Un giovane leone è qui.
+  detailed_description: Non si è ancora fatto una gran criniera.
+  level: 6
+  thac0: 16
+  armor_class: 5
+  hp_dice: 6d8+12
+  damage_dice: 2d4+5
+  gold: 200
+  experience: 3
+  sex: MALE
+  alignment: 0
+  race_id: wolf
+  attacks: 2
+  flags:
+  - SENTINEL
+  - SCAVENGER
+- vnum: 9191
+  keywords: orc
+  short_description: l'orco
+  long_description: Un brutto orco è qui in piedi.
+  detailed_description: Bleah..
+  level: 1
+  thac0: 18
+  armor_class: 6
+  hp_dice: 1d8+2
+  damage_dice: 2d4+0
+  gold: 0
+  experience: 2
+  sex: MALE
+  alignment: -200
+  race_id: orc
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - STAY_ZONE
+  - WIMPY
+- vnum: 9210
+  keywords: troglodyte trog
+  short_description: Un troglodita
+  long_description: Un piccolo troglodita se ne sta qui
+  detailed_description: Ha un odore ripugnante.
+  level: 1
+  thac0: 18
+  armor_class: 5
+  hp_dice: 1d8+1
+  damage_dice: 1d3+0
+  gold: 5
+  experience: 0
+  sex: FEMALE
+  alignment: 0
+  race_id: lizard
+  attacks: 3
+  flags:
+  - SCAVENGER
+  - WIMPY
+- vnum: 9211
+  keywords: gnoll
+  short_description: un gnoll
+  long_description: Un gnoll se ne sta qui, ha l'aria cattiva.
+  detailed_description: 'È vestito di stracci gialli e ha una faccia da cane.  Non è molto divertente
+
+    fissarlo così.  La gente ti sta guardando'
+  level: 2
+  thac0: 16
+  armor_class: 5
+  hp_dice: 2d8+5
+  damage_dice: 1d8+0
+  gold: 20
+  experience: 0
+  sex: MALE
+  alignment: -450
+  race_id: goblin
+  flags:
+  - NOCHASE
+  - SCAVENGER
+  - AGGRESSIVE
+  - WIMPY
+- vnum: 9406
+  keywords: guard frost giant
+  short_description: Una guardia
+  long_description: Una guardia dei giganti del gelo è qui, in attesa di intrusi
+  detailed_description: Ti guarda con attenzione, e flette i muscoli mentre ti avvicini
+  level: 11
+  thac0: 10
+  armor_class: 3
+  hp_dice: 11d8+6
+  damage_dice: 4d8+0
+  gold: 200
+  experience: 2
+  sex: MALE
+  alignment: -500
+  race_id: giant
+  flags:
+  - NOCHASE
+  - SENTINEL
+  - SCAVENGER
+  - AGGRESSIVE
+- vnum: 15830
+  keywords: mulichort
+  short_description: il Mulichort
+  long_description: Un Mulichort balza fuori dalla vasca e ti azzanna.
+  detailed_description: Si tratta di una specie di rettile cattivo!
+  level: 25
+  thac0: 0
+  armor_class: 2
+  hp_dice: 25d8+25
+  damage_dice: 2d6+5
+  gold: 0
+  experience: 1
+  sex: MALE
+  alignment: 0
+  race_id: lizard
+  attacks: 4
+  flags:
+  - SENTINEL
+  - AGGRESSIVE
+- vnum: 16034
+  keywords: gray goblin soldier
+  short_description: Un soldato goblin grigio
+  long_description: Un soldato goblin grigio sta qui, e si prepara alla battaglia
+  detailed_description: Sembra pronto a combattere.
+  level: 4
+  thac0: 17
+  armor_class: 6
+  hp_dice: 4d8+4
+  damage_dice: 1d8+1
+  gold: 30
+  experience: 0
+  sex: MALE
+  alignment: -100
+  race_id: goblin
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+- vnum: 20010
+  keywords: spider bird
+  short_description: il Ragno Uccellatore
+  long_description: Il Ragno Uccellatore schiocca le potenti mascelle.
+  detailed_description: Il Ragno Uccellatore ha mascelle molto potenti.
+  level: 10
+  thac0: 7
+  armor_class: 2
+  hp_dice: 10d8+40
+  damage_dice: 1d12+1
+  gold: 950
+  experience: 2
+  sex: FEMALE
+  alignment: -800
+  race_id: centipede
+  attacks: 2
+  flags:
+  - NOCHASE
+  - SENTINEL
+  - AGGRESSIVE
+- vnum: 21001
+  keywords: enfan blue
+  short_description: l'enfan blu
+  long_description: C'è un enfan qui. Indossa un abito blu.
+  detailed_description: Un piccolo essere simile a un bambino che si pavoneggia con aria altezzosa.
+  level: 9
+  thac0: 11
+  armor_class: 5
+  hp_dice: 9d8+9
+  damage_dice: 2d3+1
+  gold: 150
+  experience: 4
+  sex: NEUTRAL
+  alignment: -400
+  race_id: unique
+  attacks: 2
+  flags:
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 21004
+  keywords: enfan purple
+  short_description: l'enfan viola
+  long_description: C'è un enfan qui. Indossa un abito viola.
+  detailed_description: Un piccolo essere simile a un bambino che si pavoneggia con aria altezzosa.
+  level: 15
+  thac0: 4
+  armor_class: 1
+  hp_dice: 15d8+30
+  damage_dice: 2d6+4
+  gold: 400
+  experience: 4
+  sex: NEUTRAL
+  alignment: -800
+  race_id: unique
+  attacks: 2
+  flags:
+  - AGGRESSIVE
+  - STAY_ZONE
+- vnum: 21802
+  keywords: brontosaurus bronto dino dinosaur
+  short_description: Il brontosauro
+  long_description: Un brontosauro si staglia sopra di te.
+  detailed_description: 'Il brontosauro è un gigantesco erbivoro che a volte somiglia a una piccola
+
+    montagna erbosa.  Meglio non avvicinarsi troppo, potrebbe pestarti per sbaglio.'
+  level: 30
+  thac0: 1
+  armor_class: 5
+  hp_dice: 30d8+120
+  damage_dice: 3d6+9
+  gold: 0
+  experience: 2
+  sex: FEMALE
+  alignment: 0
+  race_id: lizard
+  flags:
+  - SENTINEL
+  - STAY_ZONE
+- vnum: 27411
+  keywords: roo hunter
+  short_description: Il Cacciatore Roo
+  long_description: Vedi un Cacciatore Roo.... Mio Dio! Quel Roo ha una pistola!
+  detailed_description: 'Un vero veterano di combattimento, se mai ne hai visto uno. Il suo compito è
+
+    intrufolarsi dietro le linee nemiche e tendere imboscate agli Aborigeni e ai
+
+    loro alleati da solo.'
+  level: 20
+  thac0: 0
+  armor_class: -1
+  hp_dice: 20d8+100
+  damage_dice: 2d6+4
+  gold: 500
+  experience: 2
+  sex: MALE
+  alignment: -500
+  race_id: unique
+  attacks: 2
+  flags:
+  - SCAVENGER
+  - AGGRESSIVE
+  - STAY_ZONE

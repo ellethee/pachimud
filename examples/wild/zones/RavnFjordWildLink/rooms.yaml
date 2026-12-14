@@ -1,0 +1,17 @@
+rooms:
+  - vnum: 400018
+    name: Sentiero verso la foresta
+    description: |
+      Un sentiero di terra battuta corre tra l'erba alta e rade macchie di cespugli.
+      L'aria porta il profumo di resina degli abeti lontani. Il rumore del villaggio
+      si perde alle tue spalle, e davanti il bosco si fa sempre più scuro.
+    sector_type: FIELD
+    exits:
+      north:
+        target_vnum: 2500209
+        description: |
+          A nord il sentiero si perde nelle lande aperte attorno al villaggio.
+      east:
+        target_vnum: 400019
+      west:
+        target_vnum: 400017

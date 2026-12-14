@@ -1,0 +1,33 @@
+# Magia: toglie `AGGRESSIVE` a un mob; mago 4, chierico 2, stregone 4, paladino 18. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: calm
+kind: spell
+item_types:
+- scroll
+- wand
+- staff
+name: calm
+description: Calm.
+levels:
+  mage: 4
+  cleric: 2
+  sorcerer: 4
+  paladin: 18
+mana: 15
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+handler: calm
+messages:
+  name:
+    it: Calma
+    en: calm
+  peace:
+    it: Senti la pace.
+    en: You sense peace.
+  calm:
+    it: Ti senti calmo.
+    en: You feel calm.

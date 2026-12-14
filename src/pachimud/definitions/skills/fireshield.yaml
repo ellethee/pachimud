@@ -1,0 +1,41 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fireshield
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: fireshield
+description: Fireshield.
+levels:
+  mage: 40
+  sorcerer: 40
+  cleric: 45
+  druid: 48
+mana: 40
+beats: 24
+min_position: STANDING
+targets:
+- SELF_ONLY
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: FIRESHIELD
+  duration: 3
+  unless_affected:
+  - FIRESHIELD
+messages:
+  name:
+    it: Scudo infuocato
+    en: fireshield
+  look:
+    it: '{target} è circondat{target_sexend} da fiamme rosse e luminose!'
+    en: '{target} is surrounded by glowing red flames!'
+  target:
+    it: Inizi a brillare di rosso.
+    en: You start glowing red.
+  room:
+    it: '{target} è circondato da un''aura rossa luminosa.'
+    en: '{target} is surrounded by a glowing red aura.'
+  wear_off:
+    it: 'L''aura rossa attorno al tuo corpo svanisce.'
+    en: The fiery aura around your body fades.

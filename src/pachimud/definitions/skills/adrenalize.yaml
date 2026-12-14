@@ -1,0 +1,51 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: adrenalize
+kind: skill
+item_types: [potion, scroll, wand, staff, ointment]
+name: adrenalize
+description: Adrenalize.
+levels:
+  psi: 20
+messages:
+  name:
+    it: Adrenalina
+    en: adrenalize
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Non sei uno psionico!
+    en: You're no psionicist!
+  untrained:
+    it: Non sai come dare energia alle persone.
+    en: You don't know how to energize people.
+  nobody:
+    it: Non riesci a trovare quella persona da nessuna parte.
+    en: You can't seem to find that person anywhere.
+  energy:
+    it: Non hai il potere mentale per farlo.
+    en: You don't have the mental power to do this.
+  fail:
+    it: Il tuo tentativo è fallito.
+    en: You've failed your attempt.
+  fail_room:
+    it: '{player} tocca leggermente la testa di {target}, poi sospira.'
+    en: '{player} touches {target}''s head lightly, then sighs.'
+  already:
+    it: Questa persona è già stata adrenalizzata!
+    en: This person was already adrenalized!
+  ok:
+    it: Ecciti le sostanze chimiche nel corpo di {target}!
+    en: You excite the chemicals in {target}'s body!
+  ok_room:
+    it: '{player} tocca {target} leggermente sulla fronte. {target} ha all''improvviso uno sguardo selvaggio!'
+    en: '{player} touches {target} lightly on the forehead. {target} suddenly gets a wild look in their eyes!'
+  ok_victim:
+    it: '{player} ti tocca leggermente sulla fronte, senti un''energia illimitata!'
+    en: '{player} touches you on the forehead lightly, you feel unlimited energy!'
+  wear_off:
+    it: 'La carica di adrenalina si esaurisce.'
+    en: The adrenaline wears off.

@@ -1,0 +1,19 @@
+# Altro incantesimo SOLO YAML: cura e ridona movimento (effetti `heal` e `restore`).
+skill_id: canto_di_riposo
+kind: spell
+name: canto di riposo
+description: Una ninna nanna che ristora.
+levels: {bardo: 5}
+mana: 15
+beats: 12
+min_position: STANDING
+targets: [CHAR_ROOM, SELF_ONLY]
+violent: false
+fail: 0
+effects:
+  - {type: heal, amount: "dice(level, 3) + 10"}
+  - {type: restore, stat: move, amount: "level * 2"}
+messages:
+  name: {it: canto di riposo, en: resting song}
+  heal: {it: Una dolce melodia ti rinfranca., en: A sweet melody refreshes you.}
+  target: {it: Ti senti meno stanco., en: You feel less tired.}

@@ -1,0 +1,29 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: goodberry
+kind: spell
+item_types: [scroll]
+name: goodberry
+description: Goodberry.
+levels:
+  druid: 4
+mana: 10
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: goodberry
+messages:
+  name:
+    it: Bacca fatata
+    en: goodberry
+  outdoors:
+    it: Questa magia deve essere usata all'aperto.
+    en: This spell must be used outdoors.
+  you:
+    it: Appare {object}.
+    en: '{object} suddenly appears.'
+  room:
+    it: Appare {object}.
+    en: '{object} suddenly appears.'

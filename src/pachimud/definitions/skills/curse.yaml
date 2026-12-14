@@ -1,0 +1,53 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: curse
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: curse
+description: Curse.
+levels:
+  mage: 13
+  sorcerer: 13
+  cleric: 12
+mana: 20
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- OBJ_ROOM
+- OBJ_INV
+- OBJ_EQUIP
+- FIGHT_VICT
+violent: true
+fail: 5
+effects:
+- type: affect
+  name: CURSE
+  duration: 168
+  apply:
+    hitroll: -1
+    saving_para: 1
+  save: spell
+  unless_affected:
+  - CURSE
+  alignment: -2
+- type: object_flags
+  flags:
+  - ANTI_GOOD
+  - NODROP
+  weapon_die: -1
+messages:
+  name:
+    it: Maledizione
+    en: curse
+  room:
+    it: '{target} rivela per un attimo un''aura rossa!'
+    en: '{target} briefly reveals a red aura!'
+  target:
+    it: Ti senti molto a disagio.
+    en: You feel very uncomfortable.
+  object:
+    it: '{object} brilla di rosso.'
+    en: '{object} glows red.'
+  wear_off:
+    it: Ti senti meno a disagio.
+    en: You feel less uncomfortable.

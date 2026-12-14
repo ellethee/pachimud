@@ -1,0 +1,62 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: firestorm
+kind: spell
+item_types: [scroll, staff]
+name: firestorm
+description: Firestorm.
+element: fire
+levels:
+  druid: 22
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: false
+fail: 30
+effects:
+- type: damage
+  amount: dice(2, 8) + level + 1
+  area: true
+  heat_blind: true
+  save: spell
+messages:
+  name:
+    it: Tempesta di fuoco
+    en: firestorm
+  kill.you:
+    it: Riduci {target} ad un mucchietto di cenere.
+    en: You reduce {target} to a little heap of ash.
+  kill.victim:
+    it: Vieni ridotto ad un mucchietto di cenere da {player}.
+    en: You are reduced to a little heap of ash by {player}.
+  kill.room:
+    it: '{player} riduce in cenere {target}.'
+    en: '{player} burns {target} to ashes.'
+  miss.you:
+    it: Manchi {target} con le tue mani ardenti.
+    en: You miss {target} with your burning hands.
+  miss.victim:
+    it: '{player} tenta di bruciarti con le sue mani ardenti, ma fortunatamente ti manca.'
+    en: '{player} tries to burn you with burning hands, but luckily misses.'
+  miss.room:
+    it: '{player} tenta di incenerire {target}, mancandol{target_sexend}.'
+    en: '{player} tries to scorch {target} and misses.'
+  hit.you:
+    it: Bruci {target}.
+    en: You burn {target}.
+  hit.victim:
+    it: Strilli dal dolore quando {player} ti brucia.
+    en: You scream with pain when {player} burns you.
+  hit.room:
+    it: '{target} grida dal dolore per le bruciature causate da {player}.'
+    en: '{target} screams in pain from the burns caused by {player}.'
+  cast.you:
+    it: Fiamme brucianti ti circondano!
+    en: Searing flame surround you!
+  cast.room:
+    it: '{player} scatena una tempesta di fuoco che turbina per la stanza!'
+    en: '{player} sends a firestorm whirling across the room!'
+  avoid:
+    it: Riesci ad evitare le fiamme!
+    en: You are able to avoid the flames!

@@ -1,0 +1,19 @@
+area:
+  help:
+    usage: area <lista|info>
+    description: Le aree di gioco - `lista` le elenca, `info` dice dove sei.
+  usage: "Uso: area lista | area info."
+  list:
+    header: "Elenco delle aree del mondo (a te disponibili):\n#  NOME                                     |     AUTORE     |  LIVELLO"
+  info:
+    none: "Non ti trovi in nessuna area."
+    zone: "Ti trovi nell'area: \"{name}\"."
+    level: "Il livello di gioco previsto è: {level}"
+    reset:
+      always: "La modalità di reset è: a ogni scadenza, anche con giocatori all'interno."
+      empty: "La modalità di reset è: se nessun giocatore è all'interno."
+      never: "La modalità di reset è: solo all'avvio del mondo."
+    language:
+      common: "In zona i mob parlano tutti la lingua comune."
+      own: "In zona i mob parlano ciascuno la propria lingua."
+    author: "Autore: {author}"

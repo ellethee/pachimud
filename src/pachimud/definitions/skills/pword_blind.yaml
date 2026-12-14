@@ -1,0 +1,27 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: pword_blind
+kind: spell
+name: power word blind
+description: Power word blind.
+levels:
+  mage: 16
+  sorcerer: 16
+mana: 10
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 20
+handler: pword_blind
+messages:
+  name:
+    it: Parola accecante
+    en: power word blind
+  target:
+    it: Sei cieco! Non vedi più nulla!
+    en: You are blind! You can't see anything anymore!
+  too_powerful:
+    it: È troppo potente per essere accecato in questo modo.
+    en: They are too powerful to blind this way.

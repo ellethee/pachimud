@@ -1,0 +1,46 @@
+steed:
+  help:
+    usage: steed <list|call|dismiss|name|color|stats|sacrifice> [arguments]
+    description: Manages your personal mounts.
+  usage: "Usage: steed list | call [name] | dismiss | name <text> | color [number] | stats | sacrifice <name>."
+  unavailable: "Harness and insurance are not available yet."
+  none: "You have no personal mount."
+  no_money: "You need {cost} gold coins."
+  state:
+    box: "in the box"
+    active: "out"
+    dead: "dead"
+  list:
+    header: "Your personal mounts ({count}/{max}):"
+    line: "  - {name} [{state}]"
+  call:
+    not_here: "You can only call a mount in the wilderness or at the stable boxes."
+    arrived: "{name} arrives, ready to be mounted."
+    room: "{name} arrives from the boxes."
+    which: "Which mount do you want to call? See `steed list`."
+    dead: "That mount is dead: buy it again from the stable master."
+    gone: "That mount no longer exists."
+  dismiss:
+    none: "You have no active personal mount."
+    fighting: "You cannot dismiss your mount during a fight."
+    done: "You send {name} back to its box."
+  name:
+    usage: "Usage: steed name <text> (letters only, at most 20)."
+    done: "Your mount is now called {name}."
+  color:
+    header: "Available colors:"
+    line: "  {number}. {color}"
+    done: "Your mount's coat is now {color}."
+  stats: "{name} (color {color}), level {level}. Hit points {hp}/{hp_max}, movement {mv}/{mv_max}."
+  sacrifice:
+    which: "Which mount do you want to sacrifice? See `steed list`."
+    done: "You sacrifice {name} to the Immortals: it will never return."
+tie:
+  help:
+    usage: tie <mount>
+    description: Ties a mount's reins to a branch or a rock.
+  not_here: "You do not see such a mount here."
+  cannot: "You cannot tie {target}."
+  ridden: "{target} is being ridden: you cannot tie it."
+  done: "You tie {target}'s reins to a branch."
+  room: "{player} ties {target}'s reins to a branch."

@@ -1,0 +1,23 @@
+reloadzone:
+  help:
+    usage: reloadzone [<vnum_zona>]
+    description: Ricarica la zona attuale o quella specificata dal vnum.
+
+  errors:
+    invalid_vnum: "Il vnum specificato non è valido."
+    failed: "Impossibile ricaricare la zona specificata."
+    not_found: "La zona specificata non è stata trovata."
+  player:
+    done: "La zona specificata è stata ricaricata."
+
+resetzone:
+  help:
+    usage: resetzone [<vnum_zona>]
+    description: Resetta la zona iattuale o quella specificata dal vnum.
+
+  errors:
+    invalid_vnum: "Il vnum specificato non è valido."
+    failed: "Impossibile resettare la zona specificata."
+    not_found: "La zona specificata non è stata trovata."
+  player:
+    done: "La zona specificata è stata resettata."

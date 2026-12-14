@@ -1,0 +1,61 @@
+mobs:
+  # Spec_proc in Python: `spec: bardo_del_fiordo` e' registrata da pacco_esempio/specs.py.
+  - vnum: 77700
+    keywords: bardo fiordo
+    short_description: il bardo del fiordo
+    long_description: Il bardo del fiordo accorda il suo liuto.
+    detailed_description: Un uomo allegro dalla barba intrecciata, con un liuto sulle ginocchia.
+    level: 8
+    thac0: 18
+    armor_class: 5
+    hp_dice: 4d8+20
+    damage_dice: 1d6+1
+    sex: MALE
+    flags: [SENTINEL]
+    race_id: human
+    class_id: bardo
+    spec: bardo_del_fiordo
+  # Trigger YAML: risponde a "fiordo" o "eco" e cambia risposta secondo la classe di chi parla.
+  - vnum: 77701
+    keywords: marinaio vecchio
+    short_description: il vecchio marinaio
+    long_description: Un vecchio marinaio rammendava una rete, seduto sul molo.
+    detailed_description: Un uomo segnato dal sale e dagli anni, con occhi che hanno visto molti fiordi.
+    level: 5
+    thac0: 19
+    armor_class: 8
+    hp_dice: 3d8+10
+    damage_dice: 1d4+1
+    sex: MALE
+    flags: [SENTINEL]
+    race_id: human
+    triggers:
+      - type: speech
+        argument: fiordo eco
+        actions:
+          - say Il fiordo ricorda tutto, $n.
+          - if: {class: bardo}
+            then:
+              - say Tu sei un bardo! Il suo eco rispondera' alla tua voce.
+              - emote si toglie il berretto davanti a $n
+              # condizione e azione scritte in Python: pacco_esempio/triggers.py
+              - if: {bardo_esperto: 5}
+                then:
+                  - eco $n canta come un veterano.
+            else:
+              - say Se solo sapessi cantare...
+      - type: greet
+        actions:
+          - say Benvenuto sul molo, $n.
+  # Bersaglio con mana per provare `risonanza`.
+  - vnum: 77702
+    keywords: gabbiano rauco
+    short_description: un gabbiano rauco
+    long_description: Un gabbiano rauco ti osserva dal bordo del molo.
+    detailed_description: Un grosso gabbiano grigio dal becco giallo e dallo sguardo storto.
+    level: 6
+    thac0: 19
+    armor_class: 7
+    hp_dice: 5d8+30
+    damage_dice: 1d4+1
+    race_id: bat

@@ -1,0 +1,16 @@
+# Abilita' (ranger dal livello 1); i testi stanno qui, per lingua (`messages`).
+skill_id: spy
+kind: skill
+name: spy
+description: Use the hunter's skills to look ahead.
+levels:
+  ranger: 9
+  barbarian: 9
+  thief: 4
+messages:
+  player.try:
+    it: Cerchi di usare le tue doti di cacciatore per guardare avanti.
+    en: You try to use your hunter's skills to look ahead.
+  errors.already:
+    it: Ti stai già comportando da cacciatore.
+    en: You are already acting like a hunter.

@@ -1,0 +1,26 @@
+# Incantesimo SOLO YAML, con effetti di serie: `damage` (col tiro salvezza) e `affect`.
+skill_id: nota_acuta
+kind: spell
+name: nota acuta
+description: Una nota che spacca i timpani.
+element: energy
+levels: {bardo: 3, mage: 12}
+mana: 12
+beats: 12
+min_position: FIGHTING
+targets: [CHAR_ROOM, FIGHT_VICT]
+violent: true
+fail: 10
+effects:
+  - {type: damage, amount: "dice(level, 4) + 2", save: spell}
+  - {type: affect, name: FAERIE_FIRE, duration: "level // 4", apply: {ac: 20}, save: spell}
+messages:
+  name: {it: nota acuta, en: shrill note}
+  hit.you: {it: 'Una nota acutissima colpisce {target}.', en: 'A piercing note hits {target}.'}
+  hit.victim: {it: 'La nota acuta di {player} ti trapana le orecchie.', en: "{player}'s shrill note drills your ears."}
+  hit.room: {it: 'La nota acuta di {player} fa sussultare {target}.', en: "{player}'s shrill note makes {target} flinch."}
+  miss.you: {it: 'La nota non raggiunge {target}.', en: 'The note does not reach {target}.'}
+  miss.victim: {it: 'La nota di {player} ti sfiora appena.', en: "{player}'s note barely grazes you."}
+  miss.room: {it: 'La nota di {player} si perde nel vento.', en: "{player}'s note fades in the wind."}
+  target: {it: Le orecchie ti fischiano., en: Your ears ring.}
+  wear_off: {it: Senti di nuovo bene., en: You can hear again.}

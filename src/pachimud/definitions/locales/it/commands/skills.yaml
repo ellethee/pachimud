@@ -1,0 +1,182 @@
+skills:
+  swim:
+    help:
+      usage: swim
+      description: "Nuoti per un po', respirando sott'acqua (poi sei esausto)."
+  sign:
+    help:
+      usage: sign <messaggio>
+      description: "Parli con i segni: lo capisce solo chi conosce l'abilità."
+  tan:
+    help:
+      usage: tan <carcassa> <shield|jacket|boots|gloves|leggings|sleeves|helmet|bag>
+      description: "Conci la pelle di una carcassa e ne ricavi un'armatura (barbari, guerrieri e ranger)."
+  disguise:
+    help:
+      usage: disguise
+      description: "Ti travesti: i mob dimenticano chi sei (una volta al giorno)."
+  carve:
+    help:
+      usage: carve <cadavere>
+      description: "Ricavi una razione da un cadavere (ranger)."
+  spy:
+    help:
+      usage: spy
+      description: "Guardi oltre le uscite (ranger)."
+  doorway:
+    help:
+      usage: doorway <chi>
+      description: "Apre un portale verso una persona e lo attraversa."
+  portal:
+    help:
+      usage: portal <chi>
+      description: "Apre un portale verso una persona e vi porta il gruppo."
+  summon:
+    help:
+      usage: summon <chi>
+      description: "Porta qui una persona."
+  canibalize:
+    help:
+      usage: canibalize <punti>
+      description: "Converte punti ferita in mana, al doppio."
+  flame:
+    help:
+      usage: flame
+      description: "Un'aura di fiamme intorno a te."
+  aura:
+    help:
+      usage: aura
+      description: "Vedi le aure (detect evil e detect magic)."
+  great:
+    help:
+      usage: great
+      description: "Vista potenziata (detect invisible, sense life, true sight)."
+  blast:
+    help:
+      usage: blast [chi]
+      description: "Esplosione di energia psionica contro un nemico."
+  hypnotize:
+    help:
+      usage: hypnotize <chi>
+      description: "Ipnotizza una creatura: ti segue per 36 tick."
+  scry:
+    help:
+      usage: scry <chi>
+      description: "Vedi la stanza di una persona lontana."
+  psinvis:
+    help:
+      usage: psinvis
+      description: "Invisibilità psionica."
+  adrenalize:
+    help:
+      usage: adrenalize <chi>
+      description: "Più danno, meno precisione e difesa per 5 tick."
+  meditate:
+    help:
+      usage: meditate
+      description: "Medita: più mana per 2 tick."
+  shield:
+    help:
+      usage: shield
+      description: "Uno scudo psionico che migliora la CA."
+  esp:
+    help:
+      usage: esp
+      description: "Apri la mente ai pensieri altrui."
+  mind:
+    help:
+      usage: mind 'potere' [bersaglio]
+      description: Usa un potere psionico (solo per gli psionici).
+  memorize:
+    help:
+      usage: memorize ['incantesimo']
+      description: Lo stregone studia un incantesimo; senza argomenti mostra il libro.
+  recall:
+    help:
+      usage: recall 'incantesimo' [bersaglio]
+      description: Lo stregone lancia un incantesimo memorizzato, senza usare mana.
+  practice:
+    help:
+      usage: practice [skill]
+      description: 'Dal maestro di gilda: elenca cosa puoi praticare o pratica una voce.'
+    errors:
+      no_guildmaster: Qui non c'è nessun maestro di gilda.
+      unknown: Non so nulla di questa voce.
+      too_weak: Non sei abbastanza potente per impararla.
+      master_too_weak: Non sono abbastanza potente per insegnartela.
+      no_practices: Non puoi imparare altro per ora.
+      nothing_more: Non posso più insegnarti nulla su questa voce. Puoi migliorare solo usandola.
+    player:
+      header: 'Hai a disposizione {count} sessioni di pratica. Puoi praticare:'
+      train: Ti alleni per un po'...
+      expert: Sei esperto in questa materia.
+  skills:
+    help:
+      usage: skills
+      description: Elenca le abilità e gli incantesimi che conosci.
+    errors:
+      none: Non conosci ancora nessuna abilità.
+  how_good:
+    not_learned: (non imparata)
+    awful: (pessima)
+    bad: (scarsa)
+    poor: (mediocre)
+    average: (media)
+    fair: (discreta)
+    good: (buona)
+    very_good: (molto buona)
+    superb: (superba)
+  sneak:
+    help:
+      usage: sneak
+      description: Ti muovi in silenzio per un po' (ripeti per smettere). Ladri.
+  scan:
+    help:
+      usage: scan [direzione]
+      description: Scruta le stanze vicine per vedere chi c'è (solo immortali; i mortali usano track).
+  first:
+    help:
+      usage: first aid
+      description: Medichi alla meglio le tue ferite (first aid). Paladini e ranger.
+  find:
+    help:
+      usage: find <food|water>
+      description: Cerchi qualcosa da mangiare o da bere all'aperto. Ranger.
+    errors:
+      usage: Trovare cosa?!?!?
+  allspells:
+    help:
+      usage: allspells
+      description: Elenca tutte le magie con il mana e il livello di ogni classe.
+  hide:
+    help:
+      usage: hide
+      description: Ti nascondi nell'ombra fino al prossimo comando.
+  steal:
+    help:
+      usage: steal <oggetto|coins> <vittima>
+      description: Ruba un oggetto o dell'oro a qualcuno nella stanza. Ladri.
+  cast:
+    help:
+      usage: cast '<magia>' [bersaglio]
+      description: 'Lancia una magia: servono il livello di classe, il mana e la concentrazione.'
+memorize:
+  header: "Puoi memorizzare un incantesimo fino a {per_spell} volte.\r\nAl massimo puoi memorizzare {total} incantesimi in tutto.\r\nAttualmente hai {now} incantesimi memorizzati.\r\n"
+  book: "Il tuo libro contiene i seguenti incantesimi:"
+  start: "Sfogli il tuo libro ed inizi a leggere e meditare."
+  room: "{player} sfoglia il suo libro ed inizia a leggere e meditare."
+  stop: "Smetti di memorizzare e meditare."
+  errors:
+    fight: "Credo che sia meglio che tu combatta..."
+    steal: "Credo che sia meglio che tu vada a rubare..."
+    meditate: "Credo che sia meglio che tu vada a meditare..."
+    not_your_way: "Questo non è il tuo modo di lanciare incantesimi..."
+    not_humanoid: "Mi dispiace ma non hai la forma giusta."
+    too_many: "Non riesci a imparare tutti questi incantesimi contemporaneamente."
+    sit: "Non riesci a concentrarti se non ti siedi."
+    not_found: "Sfogli il tuo libro ma non trovi quell'incantesimo."
+    not_memorizable: "Questo non è un incantesimo che può essere memorizzato."
+    not_learned: "Non hai imparato questo incantesimo nella maniera giusta."
+    too_weak: "Non sei così potente da poter usare questo incantesimo."
+    again: "Non puoi memorizzare ancora questo incantesimo."
+    mind_full: "La tua mente non riesce a memorizzare altri incantesimi!"

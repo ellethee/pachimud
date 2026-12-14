@@ -1,0 +1,60 @@
+# Gli oggetti usati dalle evocazioni.
+objects:
+- vnum: 5230
+  keywords: stone pale blue
+  short_description: Una pietra azzurro pallido
+  long_description: Una pietra azzurro pallido sta qui.
+  object_type: TREASURE
+  weight: 10
+  cost: 5500
+  rent: 2000
+  wear_flags:
+  - TAKE
+  - HOLD
+  extra_flags:
+  - MAGIC
+  affects:
+    STR: 1
+- vnum: 5233
+  keywords: stone red deep
+  short_description: Una pietra rosso intenso
+  long_description: Qualcuno ha lasciato qui una pietra rosso intenso.
+  object_type: TREASURE
+  weight: 10
+  cost: 5500
+  rent: 2000
+  wear_flags:
+  - TAKE
+  - HOLD
+  extra_flags:
+  - MAGIC
+  affects:
+    DEX: 1
+- vnum: 5239
+  keywords: stone grey dull
+  short_description: Una pietra grigio opaco
+  long_description: Riesci a malapena a distinguere una pietra grigio opaco per terra.
+  object_type: TREASURE
+  weight: 10
+  cost: 4000
+  rent: 2000
+  wear_flags:
+  - TAKE
+  - HOLD
+- vnum: 5243
+  keywords: stone clear
+  short_description: Una pietra trasparente
+  long_description: Una strana pietra trasparente giace ai tuoi piedi.
+  object_type: TREASURE
+  weight: 10
+  cost: 8900
+  rent: 3900
+  wear_flags:
+  - TAKE
+  - HOLD
+  extra_flags:
+  - MAGIC
+  - NODROP
+  affects:
+    AC: -10
+    MOVE: 5

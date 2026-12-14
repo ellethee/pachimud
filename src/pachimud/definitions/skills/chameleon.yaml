@@ -1,0 +1,27 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: chameleon
+kind: spell
+item_types: [scroll, wand, staff]
+name: chameleon
+description: Chameleon.
+levels:
+  psi: 8
+mana: 40
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+handler: chameleon
+messages:
+  name:
+    it: Camaleonte
+    en: chameleon
+  you:
+    it: Nascondi te stesso alle altre menti.
+    en: You hide yourself from other minds.
+  room:
+    it: Il corpo di {player} svanisce nei dintorni.
+    en: '{player}''s body fades into the surroundings.'

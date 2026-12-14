@@ -1,0 +1,42 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: entangle
+kind: spell
+item_types: []
+name: entangle
+description: Entangle.
+levels:
+  druid: 16
+mana: 25
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 0
+handler: entangle
+messages:
+  name:
+    it: Intralcia
+    en: entangle
+  outdoors_only:
+    it: Quest'incantesimo lo puoi fare solo all'aperto!
+    en: You can only cast this spell outdoors!
+  forest_only:
+    it: Quest'incantesimo lo puoi fare solo in una foresta.
+    en: You can only cast this spell in a forest.
+  resisted.you:
+    it: '{target} si divincola e sfugge a radici e liane.'
+    en: '{target} wriggles free of the roots and vines.'
+  resisted.victim:
+    it: Radici e liane cercano di avvolgerti, ma riesci a sfuggire.
+    en: Roots and vines try to wrap you, but you slip away.
+  caster:
+    it: Radici e liane escono dal terreno e avvolgono {target}.
+    en: Roots and vines burst from the ground and wrap {target}.
+  target:
+    it: Alcune radici e liane vengono fuori dal terreno e ti avvolgono.
+    en: Some roots and vines burst from the ground and wrap you.
+  room:
+    it: Alcune radici e liane vengono fuori dal terreno e avvolgono {target}.
+    en: Some roots and vines burst from the ground and wrap {target}.

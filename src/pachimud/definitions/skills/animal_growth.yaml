@@ -1,0 +1,47 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: animal_growth
+kind: spell
+item_types: [scroll, wand]
+name: animal growth
+description: Animal growth.
+levels:
+  druid: 35
+mana: 20
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_NONO
+violent: false
+fail: 40
+handler: growth
+affects:
+- ANIMAL_GROWTH
+messages:
+  name:
+    it: Crescita animale
+    en: animal growth
+  indoors:
+    it: Questa magia può essere lanciata solo all'aperto.
+    en: This spell can only be cast outdoors.
+  kind:
+    it: '{target} non è un animale.'
+    en: '{target} is not an animal.'
+  already:
+    it: '{target} è già stato fatto crescere.'
+    en: '{target} has already been made to grow.'
+  strong:
+    it: Non puoi fare diventare {target} più potente di te.
+    en: You cannot make {target} more powerful than you.
+  pc:
+    it: Non ti sembra di cattivo gusto farlo su un giocatore?
+    en: Don't you think that is in bad taste on a player?
+  target:
+    it: Raddoppi le tue dimensioni!
+    en: You double in size!
+  room:
+    it: '{player} raddoppia le sue dimensioni!'
+    en: '{player} doubles in size!'
+  wear_off:
+    it: Le tue dimensioni tornano normali.
+    en: You shrink back to your normal size.

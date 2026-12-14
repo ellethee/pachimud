@@ -1,0 +1,15 @@
+# Abilita' (comando `disguise`): travestirsi per far dimenticare ai mob chi sei. La insegna la
+# gilda dei barbari. Una volta al giorno (l'effetto dura 24 tick); con l'effetto un mob aggressivo ti ignora una volta su due.
+skill_id: disguise
+kind: skill
+name: disguise
+description: Disguise yourself so that the mobs forget who you are.
+levels:
+  barbarian: 10
+messages:
+  player.try:
+    it: Provi a travestirti.
+    en: You attempt to disguise yourself.
+  errors.once:
+    it: Puoi farlo solo una volta al giorno.
+    en: You can only do this once per day.

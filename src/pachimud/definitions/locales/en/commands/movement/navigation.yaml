@@ -1,0 +1,35 @@
+north:
+  help:
+    usage: north
+    description: Moves you north.
+south:
+  help:
+    usage: south
+    description: Moves you south.
+east:
+  help:
+    usage: east
+    description: Moves you east.
+west:
+  help:
+    usage: west
+    description: Moves you west.
+up:
+  help:
+    usage: up
+    description: Moves you up.
+down:
+  help:
+    usage: down
+    description: Moves you down.
+enter:
+  help:
+    usage: enter
+    description: Enters an exit.
+  errors:
+    no_target: Enter where?
+    not_found: I don't see {name} here.
+exits:
+  help:
+    usage: exits
+    description: Shows the exits of the room.

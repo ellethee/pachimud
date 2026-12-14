@@ -1,0 +1,7 @@
+examine:
+  help:
+    usage: examine <target>
+    description: Shows the detailed description of something.
+  inside: "When you look inside, you see:"
+  errors:
+    what: Examine what?

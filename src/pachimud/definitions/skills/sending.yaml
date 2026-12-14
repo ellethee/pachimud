@@ -1,0 +1,52 @@
+# Abilita' (comandi `sending`/`messenger`): un messaggio telepatico a distanza. E' l'incantesimo `invia pensiero`
+# (comando `invio`, livello 1 per mago, necromante, chierico, druido, paladino, ranger). I testi stanno qui, per lingua.
+skill_id: sending
+kind: skill
+name: sending
+description: Send a telepathic message to someone far away.
+levels:
+  mage: 1
+  cleric: 1
+  druid: 1
+  paladin: 1
+  ranger: 1
+messages:
+  name:
+    it: Invia pensiero
+    en: sending
+  errors.feeble:
+    it: Hu ? Cosa ?
+    en: Huh? What?
+  errors.unskilled:
+    it: Non hai idea di come si mandino messaggi.
+    en: You have no idea how to send messages.
+  errors.mana:
+    it: Non hai abbastanza potenza al momento.
+    en: You do not have enough power at the moment.
+  errors.fail:
+    it: Stai pensando ad altro ed il messaggio non parte.
+    en: Your mind wanders and the message does not go out.
+  errors.usage:
+    it: A chi vuoi mandare il messaggio, e quale ?
+    en: To whom do you want to send a message, and what?
+  errors.not_found:
+    it: Non riesci a percipire nessuno con questo nome.
+    en: You cannot sense anyone by that name.
+  errors.soundproof:
+    it: Non riesce a sentire nemmeno la sua voce, lì dentro.
+    en: They cannot even hear their own voice in there.
+  errors.notell:
+    it: Non sta ascoltando al momento.
+    en: They are not listening at the moment.
+  errors.linkdead:
+    it: Non può ricevere il tuo messaggio. Ha perso il senso della realtà.
+    en: They cannot receive your message. They have lost touch with reality.
+  player.sent:
+    it: "{M}Mandi a {target}{afk} il messaggio '{message}'{x}"
+    en: "{M}You send {target}{afk} the message '{message}'{x}"
+  target.received:
+    it: "{M}[{W}{sender}{M}] ti manda il messaggio '{message}'{x}"
+    en: "{M}[{W}{sender}{M}] sends you the message '{message}'{x}"
+  afk:
+    it: " (che è AFK)"
+    en: " (who is AFK)"

@@ -1,0 +1,31 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: enchant_weapon
+kind: spell
+item_types: [scroll]
+name: enchant weapon
+description: Enchant weapon.
+levels:
+  mage: 14
+  sorcerer: 14
+mana: 100
+beats: 48
+min_position: STANDING
+targets:
+- OBJ_INV
+- OBJ_EQUIP
+violent: false
+fail: 0
+object_handler: enchant_weapon
+messages:
+  name:
+    it: Incanta arma 3
+    en: enchant weapon
+  glow_blue:
+    it: '{object} brilla di blu.'
+    en: '{object} glows blue.'
+  glow_red:
+    it: '{object} brilla di rosso.'
+    en: '{object} glows red.'
+  glow_yellow:
+    it: '{object} brilla di giallo.'
+    en: '{object} glows yellow.'

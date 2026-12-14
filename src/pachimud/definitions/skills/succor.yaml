@@ -1,0 +1,28 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: succor
+kind: spell
+item_types: [wand, staff]
+name: succor
+description: Succor.
+levels:
+  mage: 24
+  cleric: 23
+  sorcerer: 24
+mana: 15
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: succor
+messages:
+  name:
+    it: Crea ritorno
+    en: succor
+  you:
+    it: Agiti la mano e crei {object}.
+    en: You wave your hand and create {object}.
+  room:
+    it: '{player} agita la mano e crea {object}.'
+    en: '{player} waves their hand, and creates {object}.'

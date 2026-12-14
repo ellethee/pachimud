@@ -1,0 +1,59 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: conjure_elemental
+kind: spell
+item_types: [scroll]
+name: conjure elemental
+description: Conjure elemental.
+levels:
+  mage: 16
+  cleric: 13
+  druid: 11
+  sorcerer: 16
+mana: 30
+beats: 24
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: conjure_elemental
+messages:
+  name:
+    it: Evoca elementale
+    en: conjure elemental
+  no_summon:
+    it: Poteri criptici bloccano la tua evocazione.
+    en: Cryptic powers block your summons.
+  tunnel:
+    it: "Strane forze si scontrano nel tuo cervello,\r\nle leggi della natura si piegano e si dissolvono davanti\r\nai tuoi occhi, strane idee lottano con piccole cose\r\npelose e verdi che si arrampicano sul tuo super-io...\r\n  Perdi un punto di sanità mentale.\r\n\r\n  OPS! Scusa, genere sbagliato.  :-)"
+    en: "Strange forces collide in your brain,\r\nLaws of nature twist, and dissapate before\r\nyour eyes, strange ideas wrestle with green furry\r\nthings, which are crawling up your super-ego...\r\n  You lose a sanity point.\r\n\r\n  OOPS!  Sorry, wronge Genre.  :-)"
+  no_type:
+    it: Non ci sono elementali di quel tipo disponibili.
+    en: There are no elementals of that type available.
+  no_stone:
+    it: Devi tenere in mano la pietra giusta.
+    en: You must be holding the correct stone.
+  wrong_item:
+    it: Devi avere l'oggetto giusto da sacrificare.
+    en: You must have the correct item to sacrifice.
+  smoke.you:
+    it: Fai un gesto e appare una nuvola di fumo.
+    en: You gesture, and a cloud of smoke appears.
+  smoke.room:
+    it: '{player} fa un gesto e appare una nuvola di fumo.'
+    en: '{player} gestures, and a cloud of smoke appears.'
+  bang.you:
+    it: '{object} esplode con un forte BANG!'
+    en: '{object} explodes with a loud BANG!'
+  bang.room:
+    it: '{object} esplode con un forte BANG!'
+    en: '{object} explodes with a loud BANG!'
+  emerges:
+    it: Dal fumo emerge {player}.
+    en: Out of the smoke, {player} emerges.
+  refuses:
+    it: '{target} rifiuta di stare con una folla della tua dimensione, ma ti ringrazia per il passaggio gratuito.'
+    en: '{target} refuses to hang out with crowd of your size, but thanks you for the free ride.'
+  refuses.room:
+    it: '{target} dice ''Non ho nessuna intenzione di stare con quella folla, ma grazie del passaggio''.'
+    en: '{target} says ''No way I''m hanging with that crowd, but thanks for the lift''.'

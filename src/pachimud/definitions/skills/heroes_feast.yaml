@@ -1,0 +1,23 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: heroes_feast
+kind: spell
+item_types: []
+name: heroes feast
+description: Heroes feast.
+levels:
+  cleric: 24
+mana: 50
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: heroes_feast
+messages:
+  name:
+    it: Banchetto degli eroi
+    en: heroes feast
+  feast:
+    it: Ti sazi con un magnifico banchetto!
+    en: You partake of a magnificent feast!

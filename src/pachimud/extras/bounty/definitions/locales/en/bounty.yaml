@@ -1,0 +1,10 @@
+fight:
+  bounty:
+    assigned: "You killed a character protected by the empire: {hunter} has been assigned to hunt you down (bounty of {amount} coins)."
+
+spec:
+  cacciatore_di_taglie:
+    room: "{player} shouts 'In the name of the empire, {target}, you are under arrest!'"
+
+groups:
+  bounty: "Bounties"

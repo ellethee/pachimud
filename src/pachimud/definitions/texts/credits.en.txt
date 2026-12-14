@@ -1,0 +1,1 @@
+PachiMud is a MUD written in Python, in the tradition of BenemMUD and DikuMUD.

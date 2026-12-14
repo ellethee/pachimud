@@ -1,0 +1,12 @@
+---
+# Prototipi di serie degli oggetti che le abilita' di sopravvivenza fanno trovare: vedi README.md in questa cartella.
+zone_id: survival
+vnum: 9998
+name: Sopravvivenza (prototipi di serie)
+builder: PachiMud
+description: Solo prototipi riservati ai vnum usati da find food, find water e carve; nessuna stanza e nessun reset.
+bottom_vnum: 0
+top_vnum: -1
+reset_mode: NEVER
+prototypes_only: true
+enabled: true

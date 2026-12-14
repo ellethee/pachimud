@@ -1,0 +1,19 @@
+unlock:
+  help:
+    usage: unlock <door or container> [direction]
+    description: Unlocks a door or a container with the right key.
+  player:
+    done: "*Click*"
+  room:
+    object: "{player} unlocks {short}."
+    door_male: "{player} unlocks the {door}."
+    door_female: "{player} unlocks the {door}."
+    door_plain: "{player} unlocks the door."
+    door_secret: "{player} unlocks the door."
+  errors:
+    not_container: "That is not a container."
+    not_door: "That is absurd."
+    not_closed: "Nothing to unlock, it isn't closed."
+    no_lock: "There is no lock."
+    no_key: "You don't have the right key."
+    not_locked: "The lock isn't locked, after all."

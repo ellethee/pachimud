@@ -1,0 +1,9 @@
+leveling:
+  guild_first: "Devi passare alla tua gilda prima di guadagnare ulteriore esperienza."
+  ready: "Sei abbastanza esperto per essere un {title}."
+  go_to_guild: "Devi passare dalla tua gilda per crescere di livello."
+  not_enough_exp: "Non hai abbastanza esperienza!"
+  cannot_advance: "Non puoi progredire oltre in questa classe."
+  raise_level: "Sali di livello!"
+  level_lost: "L'esperienza insufficiente ti è costata un livello."
+  death_warning: "ATTENZIONE: la tua prossima morte ti costerà un livello, a meno che tu non guadagni almeno altri {exp} punti esperienza."

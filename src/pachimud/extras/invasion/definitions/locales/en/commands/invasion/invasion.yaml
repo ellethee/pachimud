@@ -1,0 +1,27 @@
+invasions:
+  help:
+    usage: invasions info|stats|list|buy [reward]
+    description: Zone invasions, the scouts' reports, your statistics and, from the master smith, rewards in exchange for scalps.
+  usage: "Usage: invasions info | stats | list | buy <reward>."
+  info:
+    header: "The scouts' reports on today's invasions:"
+    none: "  No invasion has been reported."
+    ended: "  {time} - {zone}: the invasion is over."
+    active: "  {time} - {zone}: the invasion is under way!"
+    soon: "  {time} - {zone}: an invasion is being prepared."
+  stats:
+    header: "Your invasion statistics:"
+    scalps: "  Scalps you hold: {count}"
+    total: "  Scalps gained in all: {count}"
+    joined: "  Invasions you took part in: {count}"
+  list:
+    header: "Rewards you can buy with scalps:"
+    line: "  {id}: {name} ({cost} scalps)"
+    none: "The master smith has no rewards to offer."
+  buy:
+    usage: "Usage: invasions buy <reward>."
+    unknown: "There is no reward with that name."
+    not_enough: "You do not have enough scalps: you need {cost}."
+    bought: "You hand over {cost} scalps and receive {name}."
+  errors:
+    no_smith: "You need a master smith: there is none here."

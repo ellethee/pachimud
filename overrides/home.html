@@ -1,0 +1,41 @@
+{% extends "main.html" %}
+{% block tabs %}{{ super() }}{% endblock %}
+{% block content %}
+<section class="pf-hero">
+  <img class="pf-hero-logo" src="{{ 'assets/logo.svg' | url }}" alt="PachiMud" width="180" height="180">
+  <h1>PachiMud</h1>
+  <p class="pf-version">versione {{ config.extra.version }}</p>
+  <p>Server MUD in Python, in stile Diku: contenuti in YAML, estensioni in Python, personaggi in PostgreSQL o SQLite,
+     italiano e inglese.</p>
+  <div class="pf-badges"><span>Python</span><span>YAML</span><span>PostgreSQL</span><span>Telnet / GMCP</span><span>it / en</span><span>MIT</span></div>
+  <div class="pf-actions">
+    <a class="pf-btn pf-btn--primary" href="gestione-server/">Installazione</a>
+    <a class="pf-btn pf-btn--ghost" href="contenuti/">Creare contenuti</a>
+    <a class="pf-btn pf-btn--ghost" href="estendere/">Estensioni</a>
+  </div>
+  <div class="pf-code"><span class="c"># gioco, database ed editor web</span><br>
+<span class="p">$ </span>git clone https://github.com/ellethee/pachimud.git &amp;&amp; cd pachimud<br>
+<span class="p">$ </span>cp .env.example .env<br>
+<span class="p">$ </span>docker compose up -d --build</div>
+</section>
+<div class="pf-section">
+  <h2>Guida</h2>
+  <div class="pf-grid">
+    <a class="pf-card" href="gestione-server/"><strong>Gestire un server</strong><span>Dall'installazione agli aggiornamenti.</span></a>
+    <a class="pf-card" href="docker/"><strong>Docker</strong><span>PostgreSQL, gioco ed editor insieme.</span></a>
+    <a class="pf-card" href="contenuti/"><strong>Contenuti</strong><span>Zone, classi, abilità e il comando <code>pachimud validate</code>.</span></a>
+    <a class="pf-card" href="trigger/"><strong>Trigger</strong><span>Dare comportamento a mob, oggetti e stanze.</span></a>
+    <a class="pf-card" href="backup/"><strong>Backup</strong><span>Persistenza, arresto e ripristino.</span></a>
+    <a class="pf-card" href="sicurezza/"><strong>Sicurezza</strong><span>Login, limiti di connessione e protocolli.</span></a>
+  </div>
+  <h2>Riferimento</h2>
+  <div class="pf-grid">
+    <a class="pf-card" href="estendere/"><strong>Estendere</strong><span>L'API delle estensioni e i suoi registri.</span></a>
+    <a class="pf-card" href="gmcp/"><strong>GMCP</strong><span>I dati per i client grafici.</span></a>
+    <a class="pf-card" href="livectl-pachimud/"><strong>Controllo live</strong><span>Comandare un server acceso.</span></a>
+    <a class="pf-card" href="test/"><strong>Test</strong><span>La suite, i database di prova e i tipi.</span></a>
+    <a class="pf-card" href="prestazioni/"><strong>Prestazioni</strong><span>Misure e prova di carico.</span></a>
+    <a class="pf-card" href="changelog/"><strong>Changelog</strong><span>Cosa cambia a ogni rilascio.</span></a>
+  </div>
+</div>
+{% endblock %}

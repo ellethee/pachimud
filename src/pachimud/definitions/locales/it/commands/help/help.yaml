@@ -1,0 +1,21 @@
+help:
+  help:
+    usage: help [voce]
+    description: Mostra l'aiuto generale, quello di un argomento o di un comando (anche `?voce`).
+  player:
+    description: Categoria
+    commands: Comandi
+    usage: uso
+    title: 'Comandi disponibili:'
+  errors:
+    no_description: Nessuna descrizione disponibile.
+    no_help: Nessun aiuto disponibile per {command}.
+helpsearch:
+  help:
+    usage: helpsearch [stringa]
+    description: Cerca le voci di aiuto che contengono una stringa; senza stringa elenca le categorie.
+  player:
+    categories: "Categorie di aiuto:"
+    found: "Voci di aiuto che contengono '{text}':"
+  errors:
+    none: "Nessuna voce di aiuto contiene '{text}'."

@@ -1,0 +1,136 @@
+errors:
+  noshout: Non puoi gridare, parlare od annunciare.
+  silenced: "Il canale è chiuso a chi ha preso una forma. Potrebbe tornare tra un po'."
+  charmed: Non vorrai irritare il tuo maestro.
+  not_here: Non c'è nessuno con quel nome qui...
+  sleeping: Sta dormendo, shhh.
+  notell: "{target} non sta ascoltando adesso."
+afk: " (che è AFK)"
+shout:
+  help:
+    usage: shout <messaggio>
+    description: Grida a tutto il gioco (costa 10 di mana e 10 di movimento).
+  player:
+    said: "{R}Tu gridi '{message}'{x}"
+  other:
+    said: "{R}[{W}{sender}{R}] grida '{message}'{x}"
+  room:
+    raise: "{R}[{W}{sender}{R}] alza la testa e grida forte{x}"
+  errors:
+    what: Vuoi urlare ? Ottimo ! Ma COSA ??
+    tired: Non hai abbastanza forza per gridare !
+gossip:
+  help:
+    usage: gossip <messaggio>
+    description: Parla sul canale di zona (lo sentono solo in zona e gli immortali).
+  player:
+    said: "{Y}Tu dici '{message}'{x}"
+  other:
+    said: "{Y}[{W}{sender}{Y}] vi dice '{message}'{x}"
+  errors:
+    what: Parlare ? Ma di COSA !
+auction:
+  help:
+    usage: auction <messaggio>
+    description: Annuncia sul canale delle aste.
+  player:
+    said: "{G}Tu annunci '{message}'{x}"
+  other:
+    said: "{G}[{W}{sender}{G}] annuncia '{message}'{x}"
+  errors:
+    what: Annunciare ? D'accordo, ma che cosa ?
+commune:
+  help:
+    usage: commune <messaggio>
+    description: Comunica fra gli immortali.
+  player:
+    said: "{B}Tu pensi '{message}'{x}"
+  other:
+    said: "{B}::{W}{sender}{B}:: '{message}'{x}"
+  errors:
+    what: Comunicare fra gli Dei è ottimo, ma COSA ?
+whisper:
+  help:
+    usage: whisper <bersaglio> <messaggio>
+    description: Sussurra a qualcuno nella stanza.
+  player:
+    said: "{m}Tu sussurri a {target}{afk}, '{message}'{x}"
+    self: Sembra che le tue orecchie non siano abbastanza vicine alla bocca...
+  target:
+    said: "{m}[{W}{sender}{m}] ti sussurra '{message}'{x}"
+  room:
+    said: "{m}{sender} sussurra qualcosa a {target}.{x}"
+    self: "{m}{player} sussurra silenziosamente a se stesso.{x}"
+  errors:
+    usage: A chi vuoi sussurrare ? e cosa ?
+ask:
+  help:
+    usage: ask <bersaglio> <domanda>
+    description: Fa una domanda a qualcuno nella stanza.
+  player:
+    said: "{c}Tu chiedi a {target}{afk}, '{message}'{x}"
+    self: "{c}Oltre alla domanda, conosci anche la risposta ?{x}"
+  target:
+    said: "{c}[{W}{sender}{c}] ti chiede '{message}'{x}"
+  room:
+    said: "{c}{sender} fa una domanda a {target}.{x}"
+    self: "{c}[{W}{player}{c}] si chiede qualcosa... troverà la soluzione ?{x}"
+  errors:
+    usage: A chi vuoi chiedere... e cosa ?
+nogossip:
+  help:
+    usage: nogossip
+    description: Non ascolti più (o torni ad ascoltare) il canale gossip.
+  player:
+    mute: D'ora in poi non sentirai più i gossip.
+    hear: Ora puoi sentire di nuovo i gossip.
+  errors:
+    only_gods: Solo gli dei possono togliere i gossip a qualcun altro.
+noauction:
+  help:
+    usage: noauction
+    description: Non ascolti più (o torni ad ascoltare) il canale delle aste.
+  player:
+    mute: D'ora in poi non sentirai più le aste.
+    hear: Ora puoi sentire di nuovo le aste.
+  errors:
+    only_gods: Solo gli dei possono togliere le aste a qualcun altro.
+notell:
+  help:
+    usage: notell
+    description: Non ricevi più (o torni a ricevere) i messaggi privati.
+  player:
+    mute: D'ora in poi non sentirai più i tell.
+    hear: Ora puoi sentire di nuovo i tell.
+  errors:
+    only_gods: Solo gli dei possono togliere i tell a qualcun altro.
+deaf:
+  help:
+    usage: deaf
+    description: Non senti più (o torni a sentire) gli urli.
+  player:
+    mute: D'ora in poi non sentirai più gli urli.
+    hear: Ora puoi sentire di nuovo gli urli.
+  errors:
+    only_gods: Solo gli dei possono rendere sordo qualcun altro.
+noshout:
+  help:
+    usage: noshout [giocatore]
+    description: Senza argomenti non senti più gli urli; con un giocatore, un dio gli toglie la parola.
+  player:
+    mute: D'ora in poi non sentirai più gli urli.
+    hear: Ora puoi sentire di nuovo gli urli.
+    set: NOSHOUT impostato.
+    removed: NOSHOUT tolto.
+  target:
+    mute: Gli dei ti tolgono la capacità di gridare!
+    hear: Puoi gridare di nuovo.
+  errors:
+    not_found: Non trovo nessuno con quel nome.
+    object: "{target} potrebbe obiettare... meglio di no."
+    sorry: Mi dispiace, non puoi farlo.
+
+sending:
+  help:
+    usage: sending <giocatore> <messaggio>
+    description: Manda un messaggio telepatico a chiunque nel mondo (serve l'abilità sending o messenger).

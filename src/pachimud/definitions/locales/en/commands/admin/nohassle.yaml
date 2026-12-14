@@ -1,0 +1,7 @@
+nohassle:
+  help:
+    usage: nohassle
+    description: "Toggle NO_HASSLE: traps do not trigger."
+  player:
+    enabled: "NO_HASSLE on."
+    disabled: "NO_HASSLE off."

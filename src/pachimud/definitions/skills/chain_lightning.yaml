@@ -1,0 +1,46 @@
+# Magia: `dice(livello, 6)` al bersaglio e un dado in meno a ogni salto sugli altri nemici; mago, druido e stregone 25. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: chain_lightning
+kind: spell
+item_types:
+- scroll
+- wand
+- staff
+name: chain lightning
+description: Chain lightning.
+element: elec
+levels:
+  mage: 25
+  druid: 25
+  sorcerer: 25
+mana: 30
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 80
+handler: chain_lightning
+messages:
+  name:
+    it: Fulmine a catena
+    en: chain lightning
+  hit.you:
+    it: Il tuo fulmine a catena colpisce {target}.
+    en: Your chain lightning hits {target}.
+  hit.victim:
+    it: Il fulmine a catena di {player} ti attraversa.
+    en: '{player}''s chain lightning runs through you.'
+  hit.room:
+    it: Il fulmine a catena di {player} colpisce {target}.
+    en: '{player}''s chain lightning hits {target}.'
+  kill.you:
+    it: Il tuo fulmine a catena folgora {target}.
+    en: Your chain lightning strikes {target} dead.
+  kill.victim:
+    it: Il fulmine a catena di {player} ti folgora.
+    en: '{player}''s chain lightning strikes you dead.'
+  kill.room:
+    it: Il fulmine a catena di {player} folgora {target}.
+    en: '{player}''s chain lightning strikes {target} dead.'

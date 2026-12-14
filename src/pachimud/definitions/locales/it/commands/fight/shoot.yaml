@@ -1,0 +1,4 @@
+shoot:
+  help:
+    usage: shoot [<direzione> at] <bersaglio>
+    description: Come `fire`, ma solo in piedi e fuori dal combattimento.

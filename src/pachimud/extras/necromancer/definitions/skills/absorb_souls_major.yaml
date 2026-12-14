@@ -1,0 +1,30 @@
+# Magia: necromanzia con le anime del necromante (`character/souls.py`); i testi stanno qui, per lingua (`messages`).
+
+skill_id: absorb_souls_major
+kind: spell
+item_types: []
+name: absorb souls major
+description: Absorb souls major.
+levels:
+  necromancer: 31
+mana: 60
+beats: 12
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: absorb_souls_major
+messages:
+  name:
+    it: "Assorbi anime maggiore"
+    en: "absorb souls major"
+  few_souls:
+    it: "Non hai abbastanza anime immagazzinate (ne servono {cost})."
+    en: "You do not have enough stored souls ({cost} needed)."
+  healed:
+    it: "Assorbi l'energia di molte anime e ti senti molto meglio."
+    en: "You absorb the energy of many souls and feel much better."
+  room:
+    it: "{player} assorbe l'energia di molte anime."
+    en: "{player} absorbs the energy of many souls."

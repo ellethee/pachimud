@@ -1,0 +1,42 @@
+runes:
+  help:
+    usage: runes
+    description: Mostra le rune accumulate e il numero di oggetti runati che possiedi (rune).
+runed:
+  help:
+    usage: runed
+    description: Elenca i tuoi oggetti runati (runati).
+  header: "I tuoi oggetti runati:"
+  none: "  Nessuno."
+sacrifice:
+  help:
+    usage: sacrifice <oggetto>
+    description: Sacrifica un oggetto agli Immortali, in modo irreversibile (sacrifico).
+  what: Sacrificare cosa?
+  nothing: Non trovi niente del genere.
+  refused: Non puoi sacrificare un oggetto che non è tuo.
+  me: "Sacrifichi {what} agli Immortali."
+  room: "{player} sacrifica {what} agli Immortali."
+giverunes:
+  help:
+    usage: giverunes <nome> <rune>
+    description: Immortali, dà o toglie rune a un giocatore.
+runeobject:
+  help:
+    usage: runeobject <nome> <oggetto>
+    description: Immortali, runa un oggetto di un giocatore rendendolo di sua esclusiva proprietà.
+show: "Hai {runes} rune e {objects} oggetti runati."
+give:
+  usage: "Uso: giverunes <nome> <rune>"
+  nobody: Non c'è nessuno con questo nome.
+  done: "{player} ha ora {runes} rune."
+rune:
+  usage: "Uso: runeobject <nome> <oggetto>"
+  done: "{object} è ora runato e di esclusiva proprietà di {player}."
+errors:
+  no_runes: L'oggetto è marcato come non runabile.
+  rare: Gli oggetti rari e leggendari non si runano.
+  runed: L'oggetto è già runato.
+  reforged: Gli oggetti riforgiati non si runano.
+  clan: Gli oggetti di clan non si runano.
+  reward: Gli oggetti premio degli Immortali non si runano.

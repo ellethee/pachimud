@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_breath_elec
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from electric breath
+description: Protection from electric breath.
+levels:
+  cleric: 39
+  druid: 40
+mana: 50
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_BREATH_ELEC
+  duration: level // 10
+  unless_affected:
+  - PROT_BREATH_ELEC
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal soffio elettrico
+    en: protection from electric breath
+  already:
+    it: 'È già circondat{target_sexend} da un globo protettivo (elettrico).'
+    en: 'They are already surrounded by a protective globe (electric).'
+  caster:
+    it: 'Evochi un globo protettivo (elettrico) attorno a {target}.'
+    en: 'You summon a protective globe (electric) about {target}.'
+  target:
+    it: 'Evochi un globo per la protezione dal soffio elettrico attorno al tuo corpo.'
+    en: 'A protective globe (electric) surrounds you.'
+  room:
+    it: '{player} evoca un globo protettivo (elettrico) attorno a {target}.'
+    en: '{player} summons a protective globe (electric) around {target}.'
+  look:
+    it: '{target} è circondat{target_sexend} da un globo di protezione (elettrico)'
+    en: '{target} is surrounded by a globe of protection (electric)'
+  wear_off:
+    it: 'Pensi sia meglio evitare i draghi che soffiano elettricita'' adesso.'
+    en: 'You think it would be best to avoid electric breathing dragons now'
+  expiring:
+    it: 'Il tuo globo contro il soffio elettrico inizia a pulsare fortemente.'
+    en: 'Your globe against lightning breath starts to pulse strongly.'

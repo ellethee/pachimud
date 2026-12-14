@@ -1,0 +1,51 @@
+objectives:
+  completed: "Profile objective completed: {name}!"
+  items:
+    generale_d_armata: {name: "ARMY GENERAL", desc: "reach the adept level with a character"}
+    avventuriero: {name: "ADVENTURER", desc: "complete zone quests from level 6 onwards"}
+    leggenda: {name: "LEGEND", desc: "reach Legend status with at least one character"}
+    fanatico: {name: "FANATIC", desc: "earn millions of experience points"}
+    mastro_ricercatore: {name: "MASTER RESEARCHER", desc: "gather raw materials"}
+    sterminatore: {name: "EXTERMINATOR", desc: "kill mob opponents of at least adept level"}
+    stacanovista: {name: "WORKHORSE", desc: "total days of access to the game (not necessarily consecutive)"}
+    cacciatore_di_draghi: {name: "DRAGON HUNTER", desc: "kill a winged dragon"}
+    braccio_destro: {name: "RIGHT HAND", desc: "complete a mission"}
+    manigoldo_seriale: {name: "SERIAL SCOUNDREL", desc: "cancel a bounty from one of your characters"}
+    signore_delle_giostre: {name: "LORD OF THE JOUSTS", desc: "finish a clan joust (total score >= 200)"}
+    signore_della_guerra: {name: "LORD OF WAR", desc: "finish a war between clans (total score >= 800, single >= 20)"}
+    guardiano_dimensionale: {name: "DIMENSIONAL GUARDIAN", desc: "finish a clan expedition (with at least 5 scalps)"}
+    gladiatore: {name: "GLADIATOR", desc: "win a deadly challenge (pvp mode)"}
+    maestro_di_gilda: {name: "GUILD MASTER", desc: "practise a knowledge to the flawless level"}
+    sopravvissuto: {name: "SURVIVOR", desc: "reach the adept level without ever dying"}
+    stilista: {name: "STYLIST", desc: "obtain a runed object"}
+    peter_pan: {name: "PETER PAN", desc: "rejuvenate a character"}
+    gambler: {name: "GAMBLER", desc: "break the bank at the slot machine in the gaming house"}
+    committente: {name: "CLIENT", desc: "hire an adept mercenary for 30 mud-hours and let them gain experience"}
+    manipolatore_dei_quanti: {name: "QUANTUM MANIPULATOR", desc: "teleport with one of your characters"}
+    scaccia_magico: {name: "MAGIC DISPELLER", desc: "dispel the magic of a sanctified mob of level 51+"}
+    mastro_artigiano: {name: "MASTER CRAFTSMAN", desc: "produce an object at the market"}
+    artificiere: {name: "DEMOLITION EXPERT", desc: "disarm a trap"}
+    predatore_di_anime: {name: "SOUL PREDATOR", desc: "extract a soul from a corpse of at least medium level (not your own)"}
+    il_furore_di_ugarit: {name: "THE FURY OF UGARIT", desc: "disarm an adept mob"}
+    stalliere: {name: "STABLEMAN", desc: "buy a personal mount"}
+    cacciatore_di_nonmorti: {name: "UNDEAD HUNTER", desc: "kill an undead mob of at least adept level"}
+    cacciatore_di_infernali: {name: "INFERNAL HUNTER", desc: "kill an infernal mob of at least adept level"}
+    cerusico: {name: "SURGEON", desc: "heal 50+ hp to group mates engaged in combat"}
+    impalatore: {name: "IMPALER", desc: "successfully backstab an adept-level mob"}
+    gestore_di_maneggio: {name: "RIDING SCHOOL MANAGER", desc: "buy different kinds of personal mounts"}
+    collezionista_di_rarita: {name: "COLLECTOR OF RARITIES", desc: "be the first to identify different rare or legendary objects"}
+    gambero_rosso: {name: "RED SHRIMP", desc: "eat a full meal in a tavern"}
+    nababbo: {name: "NABOB", desc: "collect millions of a mob's own coins from its corpse"}
+    miracolato: {name: "MIRACLE SURVIVOR", desc: "flee as an adept from a fight against an adept mob when your hp are <10%"}
+    sarto: {name: "TAILOR", desc: "skin or shape corpses of adept mobs"}
+    soccorritore: {name: "RESCUER", desc: "rescue a grouped pg who has hp < 10% in a fight against an adept mob"}
+    alito_pesante: {name: "HEAVY BREATH", desc: "acquire the awareness of a dragon"}
+    manolesta: {name: "LIGHT FINGERS", desc: "steal coins from an adept mob"}
+    l_unione_fa_la_forza: {name: "UNITY IS STRENGTH", desc: "earn millions of exp points in a group of pgs (in the room) >= 3"}
+    sperimentatore: {name: "EXPERIMENTER", desc: "bring a particular combo pg to completion"}
+    vigilante: {name: "VIGILANTE", desc: "take part in the defence against an invasion"}
+    asportatore_di_scalpi: {name: "SCALP COLLECTOR", desc: "obtain the scalp of an invader"}
+    duro_e_puro: {name: "TOUGH AND PURE", desc: "bring a Gu/Ba/Ra/Pa pg to level 50 without ever receiving speed"}
+    assistente_fabbro: {name: "SMITH'S ASSISTANT", desc: "collect reforged objects (level >= 11)"}
+    bancario: {name: "BANKER", desc: "make bank transfers (small, normal, medium, large, huge)"}
+    svizzero: {name: "SWISS", desc: "buy a bank safe-deposit box (pg level >= 21)"}

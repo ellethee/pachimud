@@ -1,0 +1,47 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: veggie_growth
+kind: spell
+item_types: [scroll, wand]
+name: vegetable growth
+description: Vegetable growth.
+levels:
+  druid: 20
+mana: 20
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_NONO
+violent: false
+fail: 40
+handler: growth
+affects:
+- VEGGIE_GROWTH
+messages:
+  name:
+    it: Crescita vegetale
+    en: vegetable growth
+  indoors:
+    it: Puoi farlo solo all'aperto.
+    en: You can only do that outdoors.
+  kind:
+    it: Puoi farlo solo sulle piante.
+    en: You can only do that on plants.
+  already:
+    it: '{target} è già stato fatto crescere.'
+    en: '{target} has already been made to grow.'
+  strong:
+    it: Non puoi farlo più potente di te.
+    en: You cannot make it more powerful than you.
+  pc:
+    it: Non ti sembra di cattivo gusto farlo su un giocatore?
+    en: Don't you think that is in bad taste on a player?
+  target:
+    it: Raddoppi le tue dimensioni!
+    en: You double in size!
+  room:
+    it: '{player} raddoppia le sue dimensioni!'
+    en: '{player} doubles in size!'
+  wear_off:
+    it: Le tue dimensioni tornano normali.
+    en: You shrink back to your normal size.

@@ -1,0 +1,15 @@
+follow:
+  help:
+    usage: follow <bersaglio>
+    description: Segue un altro personaggio.
+  player:
+    start: Inizi a seguire {target}.
+  target:
+    start: '{player} inizia a seguirti.'
+  room:
+    start: '{player} inizia a seguire {target}.'
+  errors:
+    no_target: Non c'è nessuno da seguire.
+    charmed: "Il tuo unico desiderio è seguire {target}!"
+    already_following_target: Stai già seguendo {target}.
+    already_following_another: Non puoi seguire {target}. Stai già seguendo {current_target}.

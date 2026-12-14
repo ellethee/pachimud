@@ -1,0 +1,25 @@
+# Comandi dichiarati dal pacchetto, senza Python (`type:`). Valgono come quelli del nucleo: stessi campi, stessi controlli di
+# `pachimud validate`. Gli stessi campi (`aliases`, `+aliases`, `min_level`, `min_position`...) su un comando di serie ne cambiano i
+# metadati; i messaggi sono chiavi dei cataloghi (`locales/<lingua>/pacco_esempio.yaml`). Vedi docs/estendere.md.
+commands:
+  nocanti:
+    type: toggle                      # accende e spegne una preferenza del personaggio (`ch.preferences`)
+    group: pacco
+    group_description: Pacco di esempio
+    description: "Non ascolta (o torna ad ascoltare) i canti dei bardi."
+    flag: nocanti                     # il codice del pacchetto la legge con `"nocanti" in ch.preferences`
+    messages: {"on": commands.pacco.nocanti.on, "off": commands.pacco.nocanti.off}
+    lang_aliases: {it: [silenzio]}    # sempre attivo, ma non ruba mai il nome o l'abbreviazione di un comando esistente
+    min_position: DEAD
+  fiordo:
+    type: text                        # mostra `texts/fiordo.<lingua>.txt`, nella lingua di chi lo scrive
+    group: pacco
+    description: "La storia del fiordo."
+    min_position: SLEEPING
+  spinta:
+    type: skill                       # l'azione della skill del pacchetto (skills/spinta.yaml, `action:`): controlli, tiro, esiti
+    skill: spinta
+    group: pacco
+    description: "Spinge a terra l'avversario (bardi)."
+    min_position: FIGHTING            # come kick e bash: in piedi o in combattimento
+    waits: true                       # non si ripete finche' dura l'attesa dell'azione precedente

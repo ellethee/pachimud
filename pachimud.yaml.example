@@ -1,0 +1,111 @@
+# Esempio di configurazione: copialo in `pachimud.yaml` (che e' ignorato da git) e adattalo alla tua macchina.
+---
+server_name: PachiMud!
+definition_path: ./definitions
+welcome_message: "Welcome to {G}PachiMud!{x}"
+default_language: en
+database_url: "postgresql+asyncpg://UTENTE@localhost/pachimud"  # la password in ~/.pgpass, oppure ${PGPASSWORD} nell'URL
+start_room: 400000
+
+host: 0.0.0.0   # indirizzo di ascolto: 0.0.0.0 = tutte le interfacce, 127.0.0.1 = solo questa macchina
+port: 6001
+
+idle_timeout: 0
+
+exits_colors:
+  north: "B"
+  south: "R"
+  east: "G"
+  west: "Y"
+  up: "C"
+  down: "M"
+
+logging:
+  level: "INFO"        # DEBUG scrive anche i comandi dei giocatori: usalo solo per cercare un guaio
+  # file: app.log      # percorso del file di log (ruota da solo)
+  # max_bytes: 10485760  # dimensione massima di un file prima della rotazione (10 MB)
+  # backup_count: 5    # quante copie vecchie tenere
+  metrics_interval: 300  # secondi fra due righe `Metriche:` (INFO) con i numeri del server; 0 = nessuna (docs/osservabilita.md)
+
+# Alla creazione il giocatore sceglie l'ordine dei punteggi (invio = quello della classe, mostrato come suggerimento).
+# false: vale sempre attrs_priority della classe.
+choose_attrs_priority: false
+
+# Tiri salvezza dei mob in base alla classe (estensione: di base i mob hanno solo il bonus degli oggetti).
+# enable: false (default) | true (tutti i mob con class_id) | [cleric, mage] (solo quelle classi)
+mob_saving_throws:
+  enable: false
+
+# Mob che vivono nel mondo. `alive: false` li ferma tutti con un solo interruttore.
+mobs:
+  alive: true          # interruttore generale
+  wander: true         # i mob senza SENTINEL vagano (STAY_ZONE: restano nella zona; mai in stanze NO_MOB/DEATH ne' porte chiuse)
+  home_return: true    # un SENTINEL spostato torna alla stanza del reset
+  scavenge: true       # SCAVENGER raccoglie gli oggetti a terra (non nelle stanze PEACEFUL)
+  assist: true         # aiutano chi e' dei loro che combatte nella stanza; GUARDIAN difende il padrone
+  better_weapon: true  # in combattimento impugnano l'arma migliore
+  sleep_empty_zones: false  # true: i mob delle zone senza giocatori non vagano ne' raccolgono (risparmia CPU; false: sempre vivi)
+
+# Tetti contro i giri lunghi del loop (un solo thread: ogni giro oltre ~50 ms e' lag per tutti). Vedi docs/prestazioni.md.
+performance:
+  max_zone_resets_per_minute: 10   # zone resettate al massimo a ogni minuto, le altre aspettano (0 = nessun tetto)
+  save_concurrency: 8              # giocatori salvati in parallelo dal salvataggio periodico (task a parte)
+  save_timeout: 30                 # secondi massimi per un salvataggio e per le query del database (0 = nessun limite)
+  shutdown_timeout: 20             # secondi massimi dell'arresto (SIGTERM/SIGINT): salva tutti e chiude; poi esce comunque (0 = nessun limite)
+  gmcp_slices: 4                   # il GMCP del client grafico italiano va a 1/N dei giocatori a ogni pulse (a rotazione), non a tutti insieme
+  gc_freeze: true                  # dopo l'avvio il garbage collector non scandisce piu' definizioni e mondo iniziale (pause del loop piu' corte)
+
+# Trigger dei mob (`triggers:` nei YAML, docs/trigger.md): scripting alla MUDProg con limiti anti-loop.
+triggers:
+  enabled: true                 # interruttore generale
+  max_depth: 3                  # trigger dentro trigger (un mob che parla ne fa scattare un altro)
+  max_actions_per_pulse: 30     # azioni massime tra un giro dei mob e il successivo
+  max_give_exp: 10000000       # tetto di un solo mpgiveexp (oltre si taglia con un avviso nel log)
+  max_give_money: 1000000       # tetto di un solo mpgivemoney
+
+# Invasioni di zona (`invasion*.yaml`, docs/invasioni.md): calendario del giorno reale.
+invasions:
+  enabled: true
+  per_day: 4            # al massimo 4 al giorno (da 1 a questo numero, a caso)
+  warning_minutes: 5    # preavviso prima dell'inizio
+
+# Contenuti e codice aggiuntivi (vedi docs): le cartelle extra hanno la stessa struttura di `definitions` e si applicano
+# in ordine; un elemento con lo stesso id sostituisce l'esistente, con `extends: <id>` lo estende, uno nuovo si aggiunge.
+# `extensions` sono moduli Python da importare all'avvio (possono registrare comandi con @command).
+extra_definition_paths: []  # percorsi relativi: rispetto a questo file; i contenuti di serie di pachimud sono sempre caricati
+extensions: [pachimud.extras.mercenary, pachimud.extras.bounty, pachimud.extras.challenge, pachimud.extras.runes, pachimud.extras.necromancer, pachimud.extras.invasion, pachimud.extras.wild, pachimud.extras.market, pachimud.extras.clan]   # sistemi opzionali (docs/estensioni-opzionali.md): tolti da qui, il gioco non li ha
+
+# Difese contro gli abusi (docs/sicurezza.md). Tutto in memoria; `enabled: false` spegne ogni controllo.
+# L'IP e' quello del socket: dietro un proxy o la rete di Docker i client possono sembrare un solo indirizzo.
+security:
+  enabled: true
+  login_max_failures: 5          # password sbagliate dallo stesso IP (entro login_window) che lo bloccano
+  account_max_failures: 10       # password sbagliate per lo stesso account dallo stesso IP che bloccano la coppia
+  login_window: 600              # secondi in cui si contano gli errori
+  login_lockout: 300             # primo blocco in secondi (raddoppia a ogni blocco ripetuto)
+  login_lockout_max: 3600        # attesa massima
+  max_connections_per_ip: 10     # 0 = nessun limite
+  max_accounts_per_ip_hour: 5    # account creabili da un IP in un'ora (0 = nessun limite)
+  max_tracked: 2000              # indirizzi con errori di login tenuti in memoria (oltre: via le voci scadute, poi le piu' vecchie)
+  commands_per_second: 10        # 0 = nessun limite; gli immortali non sono limitati
+  command_burst: 30
+  flood_disconnect: 100          # comandi scartati di fila oltre i quali si chiude la connessione (0 = mai)
+  max_line_length: 1024
+  exempt_ips: ["127.0.0.1", "::1"]
+
+# Protocolli telnet opzionali (GMCP e' sempre offerto).
+protocols:
+  mccp: true                     # compressione dell'output (MCCP2) per i client che la chiedono
+  mssp:                          # dati per i siti di elenco dei MUD; NAME, PLAYERS, UPTIME, PORT, CODEBASE sono automatici
+    enabled: true
+    hostname: ""
+    website: ""
+    contact: ""                  # pubblico: mettilo solo se vuoi
+    language: Italian
+    created: 0                   # anno di apertura (0 = non indicarlo)
+    variables: {}                # altri campi (GENRE, FAMILY, GAMEPLAY...) o sostituzioni
+
+# `pachimud validate` e livectl `content.validate`: codici da non riportare e soglie del lint di stile (tutto facoltativo).
+# validate:
+#   ignore: [exit-one-way]
+#   style: {enabled: true, room_name_max: 80, description_min_lines: 3, description_max_lines: 8, description_width: 80, short_max: 40, long_max: 80}

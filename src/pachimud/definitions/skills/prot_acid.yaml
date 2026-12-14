@@ -1,0 +1,56 @@
+# Magia: come `protezione dal fuoco`/`dal freddo` per l'acido. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_acid
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- ointment
+name: protection from acid
+description: Protection from acid.
+levels:
+  cleric: 22
+  druid: 23
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_ACID
+  duration: level // 10
+  apply:
+    immune: ACID
+  unless_affected:
+  - PROT_ACID
+  already_to: caster
+messages:
+  name:
+    it: Protezione dall'acido
+    en: protection from acid
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dall''acido'
+    en: '{target} is surrounded by a protection from acid'
+  already:
+    it: È già protetto.
+    en: They are already protected.
+  caster:
+    it: Proteggi {target}.
+    en: You protect {target}.
+  target:
+    it: 'Evochi un globo per la protezione dall''acido attorno al tuo corpo.'
+    en: A protective globe against acid surrounds you.
+  room:
+    it: '{player} protegge {target}.'
+    en: '{player} protects {target}.'
+  wear_off:
+    it: 'Hai di nuovo paura dell''acido.'
+    en: You feel vulnerable to acid again.
+  expiring:
+    it: 'La tua protezione dall''acido inizia ad essere piu'' debole.'
+    en: 'Your protection from acid starts to weaken.'

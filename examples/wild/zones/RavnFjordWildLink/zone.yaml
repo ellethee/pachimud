@@ -1,0 +1,9 @@
+---
+# L'uscita a nord del sentiero di Ravnfjord verso il blocco di prova (`../RavnFjordWild`): sostituisce la stanza 400018 del mondo (che senza wild non ha l'uscita).
+zone_id: ravnfjord_wild_link
+vnum: 402
+name: Ravnfjord, uscita nelle lande
+builder: Luca
+bottom_vnum: 400018
+top_vnum: 400018
+extends_zone: 400

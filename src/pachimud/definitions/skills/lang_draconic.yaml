@@ -1,0 +1,7 @@
+# Lingua (Draconica): si impara dal maestro di lingue, la propria di razza si sa dall inizio.
+skill_id: lang_draconic
+kind: skill
+name: draconic
+description: The draconic language.
+levels: {}
+messages: {}

@@ -1,0 +1,38 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: mindblank
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: mindblank
+description: Mindblank.
+levels:
+  psi: 17
+mana: 50
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: MINDBLANK
+  duration: level * 2 // 10
+  unless_affected:
+  - MINDBLANK
+messages:
+  name:
+    it: Svuota mente
+    en: mindblank
+  already:
+    it: Sei già protetto.
+    en: You are already protected.
+  target:
+    it: 'Inizi a confondere i tracciati dei tuoi pensieri per proteggerti'
+    en: You scramble your thoughts, apparently emptying your mind.
+  room:
+    it: '{target} appare assorto in meditazione.'
+    en: '{target} appears lost in meditation.'
+  wear_off:
+    it: 'Non riesci piu'' a svuotare la tua mente.'
+    en: Your thoughts become clear again.

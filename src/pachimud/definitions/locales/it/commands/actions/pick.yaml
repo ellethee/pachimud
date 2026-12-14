@@ -1,0 +1,21 @@
+pick:
+  help:
+    usage: pick <porta o contenitore> [direzione]
+    description: Scassa la serratura di una porta o di un contenitore senza la chiave.
+  player:
+    done: "La serratura cede velocemente alla tua abilità."
+  room:
+    object: "{player} ha ragione della serratura di {short}."
+    door_male: "{player} forza abilmente la serratura del {door}."
+    door_female: "{player} forza abilmente la serratura della {door}."
+    door_plain: "{player} forza la serratura."
+    door_secret: "{player} forza la serratura."
+  errors:
+    not_thief: "Non sei un ladro!"
+    failed: "Non sei riuscito a forzare la serratura."
+    not_container: "Non è un contenitore."
+    not_door: "Questo è assurdo."
+    not_closed: "Ma se non è nemmeno chiuso!"
+    not_locked: "Ma non è chiuso a chiave!"
+    no_lock: "Non sembra esserci una serratura."
+    pickproof: "Non credo che riuscirai a forzare QUESTA serratura."

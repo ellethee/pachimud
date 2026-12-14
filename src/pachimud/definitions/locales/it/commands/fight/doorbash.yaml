@@ -1,0 +1,4 @@
+doorbash:
+  help:
+    usage: doorbash <porta> <direzione>
+    description: Sfonda una porta a spallate (barbari).

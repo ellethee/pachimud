@@ -1,0 +1,10 @@
+# Alias e metadati dei comandi del gruppo 'exits' (Uscite speciali). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  pull: {min_position: STANDING}
+  push: {min_position: STANDING}
+  lift: {min_position: STANDING}
+  turn: {min_position: STANDING}
+  twist: {min_position: STANDING}
+  dig: {min_position: STANDING}
+  cut: {min_position: STANDING}
+  climb: {min_position: STANDING}

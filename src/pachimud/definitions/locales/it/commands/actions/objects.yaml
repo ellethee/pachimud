@@ -1,0 +1,118 @@
+take:
+  help:
+    usage: take <oggetto>
+    description: Prendi un oggetto dall'ambiente circostante.
+  player:
+    fail: "Non puoi raccogliere {object}."
+    too_heavy: "Non puoi raccogliere {object}, è troppo pesante."
+    too_items: "Hai già troppa roba in inventario."
+    ego: "Non capisci neanche come prendere un oggetto potente come {object}."
+    barbarian: "Percepisci la magia su {object} e rabbrividisci disgustato."
+    clan: "Questo oggetto e' riservato a un altro clan: non puoi prendere {object}."
+    too_greedy: "Piano, non essere avido!"
+    too_items_container: "{container} non può contenere altri oggetti."
+    not_found: 'Non c''è nessun "{name}" qui.'
+    nothing_to_take: "Non c'è nulla da prendere."
+    container_empty: "Non c'è niente in {container}."
+    not_contained: '{container} non contiene nessun "{name}".'
+    all_from_all: "Non puoi prendere tutto da tutto."
+    one_container: "Puoi prendere gli oggetti da un solo contenitore alla volta."
+    money: "Ci sono {amount} monete d'oro."
+    done: "Prendi {object}."
+    done_from: "Prendi {object} da {container}."
+    must_open: "Prima dovresti aprire {container}."
+    one_corpse: "Puoi prendere un solo corpo alla volta."
+    money_one: "C'era una miserabile moneta."
+    money_many: "C'erano {amount} monete."
+
+  room:
+    barbarian: "{player} scuote la testa e si rifiuta di prendere {object}."
+    contains: "C'è {object} qui."
+    done: "{player} prende {object}."
+    fail: "{player} non può prendere {object}."
+    too_heavy: "{player} non può prendere {object}, è troppo pesante."
+    done_from: "{player} prende {object} da {container}."
+
+inventory:
+  help:
+    usage: inventory
+    description: Mostra gli oggetti presenti nel tuo inventario.
+  player:
+    contains: "Hai {object} nell'inventario."
+    done: "Metti {object} nell'inventario."
+    fail: "Non puoi mettere {object} nell'inventario."
+    too_heavy: "{object} è troppo pesante per l'inventario."
+    empty: "Il tuo inventario è vuoto."
+    list: "Stai trasportando:\r\n{items}"
+
+drop:
+  help:
+    usage: drop <oggetto>
+    description: Lascia cadere un oggetto dall'inventario nell'ambiente circostante.
+  player:
+    not_carried: "Non stai trasportando {object}."
+    not_found: 'Non hai nessun "{name}".'
+    cant: "Non puoi farlo."
+    gold_zero: "Non hai ben chiaro il valore dell'oro."
+    not_enough_gold: "Non hai tutte quelle monete!"
+    coin: "Posi una moneta."
+    coins: "Posi alcune monete."
+    all_done: "Posi tutto quello che hai."
+    nothing_to_drop: "Non hai nulla da posare."
+    done: "Posi {object}."
+    fail: "Non puoi posare {object}."
+    no_floor: "Non puoi lasciare {object} a terra."
+  room:
+    contains: "C'è {object} qui."
+    fail: "{player} non può lasciare cadere {object}."
+    too_heavy: "{player} non può lasciare cadere {object}, è troppo pesante."
+    coin: "{player} posa una moneta."
+    coins: "{player} posa alcune monete."
+    all_done: "{player} posa tutto quello che ha."
+    done: "{player} posa {object}."
+  other:
+    coin: "una moneta d'oro"
+    coins: "{amount} monete d'oro"
+put:
+  help:
+    usage: put <oggetto> <contenitore>
+    description: Metti un oggetto del tuo inventario in un contenitore.
+  player:
+    done: "Metti {object} in {container}."
+    itself: "Giocherelli un po' con {object} ma senza risultato."
+    too_full: "{object} non c'entra in {container}."
+    no_container: "{object} non può stare in nessun contenitore."
+    not_carried: "Non stai trasportando {object}."
+    no_drop: "Non puoi mettere {object} da nessuna parte."
+    closed: "{container} sembra chiuso."
+  room:
+    done: "{player} mette {object} in {container}."
+
+give:
+  help:
+    usage: give <oggetto|n coins> <chi>
+    description: Dà un oggetto a qualcuno che è qui.
+  player:
+    what: Dare cosa a chi?
+    not_found: Non sembra che tu abbia nulla del genere.
+    no_one: Non c'è nessuno con quel nome qui.
+    no_drop: Non puoi lasciarlo andare.
+    ok: Ok.
+    full_hands: "{victim} sembra avere le mani piene."
+    too_heavy: "{victim} non riesce a tenere {object}, pesa troppo."
+    done: "Dai {object} a {victim}."
+    received: "{giver} ti dà {object}."
+    barbarian: "Percepisci la magia su {object} e rifiuti l'offerta di {giver}."
+    asleep: "Forse è meglio non dare {object} a {victim} neanche se dorme."
+    ego_victim: "Hai quasi paura a prendere un oggetto potente come {object}."
+    eh: Eh?
+    bad_amount: Non hai ben chiaro il valore dell'oro.
+    no_gold: Non hai tutti quei soldi.
+    coins_who: A chi vuoi dare delle monete?
+    coins_done: "Dai {amount} monete d'oro a {victim}."
+    coins_received: "{giver} ti dà {amount} monete d'oro."
+  room:
+    done: '{player} dà {object} a {victim}.'
+    barbarian: '{player} scuote la testa e si rifiuta di prendere {object}.'
+    ego: '{player} rabbrividisce e rifiuta {object}.'
+    coins: '{player} dà alcune monete a {victim}.'

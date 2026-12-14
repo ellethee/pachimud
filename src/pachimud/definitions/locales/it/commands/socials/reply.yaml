@@ -1,0 +1,6 @@
+reply:
+  help:
+    usage: reply <messaggio>
+    description: Rispondi all'ultimo che ti ha scritto con tell.
+  errors:
+    nobody: Nessuno ti ha scritto di recente.

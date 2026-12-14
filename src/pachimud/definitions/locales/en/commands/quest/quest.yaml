@@ -1,0 +1,61 @@
+quest:
+  help:
+    usage: quest [list | info [quest]]
+    description: Completed and ongoing zone quests, and the objectives of ongoing ones.
+  usage: "Usage: quest lista | quest info [quest]."
+  divine: "Divine quests with the quest group (quest dico, quest gruppo) are not available yet."
+  done_header: "Completed zone quests:"
+  done_line: "  - {name} ({count} times)"
+  none: "  none"
+  active_header: "Zone quests in progress:"
+  active_line: "  - {name}"
+  no_active: "You have no zone quests in progress."
+  title: "Quest: {name}"
+  objective: "  [{mark}] {text} ({done}/{total})"
+mission:
+  help:
+    usage: mission chiedo|completa|tempo|info|rifiuto|statistiche|lista|compro <reward>
+    description: "Missions from mission givers (from level 6): ask, complete, refuse, check the time, statistics and rewards."
+  usage: "Usage: missione chiedo|completa|tempo|info|rifiuto|statistiche|lista|compro <reward>."
+  no_giver: "There is nobody here who gives out missions."
+  asked: "{giver} gives you a mission. You have {minutes} minutes (real time) to complete it."
+  refused:
+    level: "You need at least level {level} to ask for a mission."
+    active: "You already have a mission in progress (missione info)."
+    cooldown: "You must wait another {minutes} minutes (real time) before asking for a new mission."
+    nothing: "I have no task for you right now."
+  info:
+    mob: "You are on a mission to kill {target}."
+    object: "You are on a mission to recover {target}."
+    zone: "Look for {target} in the zone {zone}..."
+  none: "You have no mission in progress."
+  other_giver: "You did not get this mission from me."
+  not_done: "You have not completed the mission yet."
+  killed: "You have achieved the mission objective! Go back to the mission giver."
+  reward: "You have earned {points} mission points and {gold} gold coins."
+  expired: "Time is up! You lose {points} mission points for not completing the task."
+  time_spent: "You have been on a mission for {minutes} minutes."
+  time_left: "You have {minutes} minutes (real time) left to complete or refuse the mission."
+  time_wait: "You will be able to ask for a new mission in {minutes} minutes (real time)."
+  time_free: "You have no mission in progress: you can ask for one."
+  how_to_refuse: "If you want to refuse the current mission type MISSIONE RIFIUTO."
+  refused_by_you: "You refuse the mission and lose {points} mission points."
+  stats_header: "Your mission statistics:"
+  stats_points: "  Mission points: {points} (maximum {max})"
+  stats_done: "  Completed missions: {done} (kills {mob}, recoveries {object})"
+  stats_failed: "  Failed missions: {failed}, refused: {refused}"
+  list_header: "Rewards available from {giver}:"
+  list_line: "  {price:>6} pm: {name}  [{id}]"
+  list_empty: "  none"
+  list_footer: "To buy a reward type MISSIONE COMPRO <reward>."
+  buy_usage: "Which reward do you want to buy? (missione compro <reward>)"
+  buy_unknown: "There is no such reward."
+  buy_points: "You do not have enough mission points."
+  bought: "You buy {object} for {price} mission points."
+legends:
+  help:
+    usage: legends
+    description: Lists the Legends, who completed every zone quest, and the lapsed ones.
+  current: "Current Legends:"
+  decayed: "Lapsed Legends (they must complete the new quests):"
+  nobody: "  nobody"

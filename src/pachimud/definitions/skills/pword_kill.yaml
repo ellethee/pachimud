@@ -1,0 +1,52 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: pword_kill
+kind: spell
+item_types: [scroll]
+name: power word kill
+description: Power word kill.
+levels:
+  mage: 23
+  sorcerer: 23
+mana: 10
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 40
+handler: pword_kill
+messages:
+  name:
+    it: Parola assassina
+    en: power word kill
+  kill.you:
+    it: '{target} muore sul colpo quando sente la tua parola del potere.'
+    en: '{target} dies on the spot when hearing your word of power.'
+  kill.victim:
+    it: Senti una parola del potere e muori sul colpo.
+    en: You hear a word of power and die on the spot.
+  kill.room:
+    it: '{target} ascolta la parola del potere di {player}, poi piu'' nulla.'
+    en: '{target} hears the word of power of {player}, then nothing more.'
+  miss.you:
+    it: '{target} assorbe l''impatto della tua parola del potere con un sorrisetto furbo.'
+    en: '{target} absorbs the impact of your word of power with a sly grin.'
+  miss.victim:
+    it: Sorridi furbescamente quando {player} tenta di ucciderti con una sola parola.
+    en: You grin slyly as {player} tries to kill you with a single word.
+  miss.room:
+    it: '{target} sorride furbescamente, e ignora la parola del potere di {player}.'
+    en: '{target} grins slyly, and ignores the word of power of {player}.'
+  hit.you:
+    it: Fai vacillare {target} con la tua parola del potere.
+    en: You make {target} stagger with your word of power.
+  hit.victim:
+    it: Vacilli sotto l'impatto della parola del potere di {player}.
+    en: You stagger under the impact of {player}'s word of power.
+  hit.room:
+    it: '{player} fa vacillare {target} con una parola del potere.'
+    en: '{player} makes {target} stagger with a word of power.'
+  too_powerful:
+    it: Sono troppo potenti per essere distrutti in questo modo.
+    en: They are too powerful to destroy this way.

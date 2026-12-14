@@ -1,0 +1,3 @@
+take:
+  player:
+    market_raw: "{object} è una materia prima del mercato: usa `mercato raccolgo`."

@@ -1,0 +1,1352 @@
+# I social: un comando per voce, con i testi italiani.
+kiss:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Non c'e' in giro QUALCUNO cui dare un bacio? E' meglio, sai???
+      found: Baci dolcemente $N.
+      others_found: $n bacia $N.
+      victim_found: $n ti bacia dolcemente.
+      not_found: Mai nei paraggi quando vorresti...
+      auto: Eh, la gente sola...
+bounce:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: BOIINNNNNNGG!
+      others_no_arg: $n rimbalza di qua e di la'.
+smile:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Sorridi felice.
+      others_no_arg: $n sorride felice.
+      found: Sorridi a $N.
+      others_found: $n elargisce un gran sorriso a $N.
+      victim_found: $n ti sorride.
+      not_found: Nessuno con questo nome nei dintorni.
+      auto: Sorridi tra te e te.
+      others_auto: $n sorride tra se' e se'.
+dance:
+  aliases: []
+  position: standing
+  victim_min_position: 8
+  hide: true
+  messages:
+    it:
+      no_arg: In versione solitaria?
+      others_no_arg: $n azzarda un passo di breakdance e quasi si rompe il collo!
+      found: Conduci $N sulla pista da ballo.
+      others_found: $n vola con $N attraverso la pista da ballo.
+      victim_found: $n vola con te attraverso la pista da ballo.
+      not_found: Eh, CHI?
+      auto: Saltelli e balli da solo tutto intorno.
+      others_auto: $n si cimenta in un Fandango.
+cackle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Te la ridacchi allegramente.
+      others_no_arg: $n rovescia la testa e ridacchia come un matto!
+laugh:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti rotoli per terra dal ridere.
+      others_no_arg: $n si rotola per terra del ridere.
+giggle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ridacchi discretamente.
+      others_no_arg: $n ridacchia discretamente.
+shake:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Scuoti la testa.
+      others_no_arg: $n scuote la testa.
+      found: Stringi la mano di $N.
+      others_found: $n stringe la mano a $N.
+      victim_found: $n ti stringe la mano.
+      not_found: 'Scusa, figliolo: non mi sembra proprio che sia presente.'
+      auto: Ti stringi le mani da solo.
+      others_auto: $n si agita e trema come una gelatina.
+puke:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Vomiti.
+      others_no_arg: $n vomita.
+      found: Vomiti addosso a $N.
+      others_found: $n vomita addosso a $N.
+      victim_found: $n vomita sui tuoi vestiti!
+      not_found: Ancora?
+      auto: Ti vomiti addosso.
+      others_auto: $n vomita sui suoi stessi vestiti.
+growl:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Grrrrrrrrrr...
+      others_no_arg: $n ringhia ferocemente.
+scream:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: ARRRRRRRRRRGH!!!!!
+      others_no_arg: $n urla forte!
+comfort:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Che c'e', ti senti triste?
+      found: Conforti $N.
+      others_found: $n conforta $N.
+      victim_found: $n ti conforta.
+      not_found: Chi vuoi confortare?
+      auto: Cerchi vanamente di prestare conforto alla tua persona.
+nod:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Annuisci solennemente.
+      others_no_arg: $n annuisce solennemente.
+      found: Annuisci a $N.
+      others_found: $n annuisce a $N.
+      victim_found: $n ti annuisce.
+      not_found: Non c'e' nessuno con questo nome nei paraggi.
+      auto: Annuisci tra te e te.
+      others_auto: $n annuisce tra se' e se'.
+sigh:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sospiri.
+      others_no_arg: $n sospira forte.
+sulk:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Metti il broncio.
+      others_no_arg: $n si rifugia nell'angolino e mette il broncio.
+hug:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: true
+  messages:
+    it:
+      no_arg: Chi vuoi abbracciare?
+      found: Abbracci $N.
+      others_found: $n abbraccia $N.
+      victim_found: $n ti abbraccia.
+      not_found: Scusa, eh? Ma io, questa persona, qui intorno non la vedo!
+      auto: Ti abbracci.
+      others_auto: $n si abbraccia.
+snuggle:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: true
+  messages:
+    it:
+      no_arg: Chi?
+      found: Coccoli $N.
+      others_found: $n coccola $N.
+      victim_found: $n ti coccola.
+      not_found: Non c'e'.
+      auto: Mmmm...
+cuddle:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: true
+  messages:
+    it:
+      no_arg: CHI hai voglia di abbracciare, oggi?
+      found: Abbracci affettuosamente $N.
+      others_found: $n abbraccia affettuosamente $N.
+      victim_found: $n ti abbraccia affettuosamente.
+      not_found: Non c'e'.
+      auto: Mi sembra proprio che ami le coccole...   :)
+nuzzle:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: true
+  messages:
+    it:
+      no_arg: Chi vorresti annusare??
+      found: Annusi dolcemente il collo di $N.
+      others_found: $n annusa dolcemente il collo di $N.
+      victim_found: $n ti annusa dolcemente il collo.
+      not_found: No.. non c'e'...
+      auto: Scusa eh? Ma non e' possibile!
+cry:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Ueeeeeeeeeeeeeeeeee!....
+      others_no_arg: $n scoppia in lacrime.
+      found: Piangi sulla spalla di $N.
+      others_found: $n piange sulla spalla di $N.
+      victim_found: $n piange sulla tua  spalla.
+      not_found: Chi sarebbe?
+      auto: Ti piangi addosso.
+      others_auto: $n singhiozza quietamente tra se' e se'.
+poke:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: A CHI vorresti infilare un dito nelle costole?
+      found: Ficchi un dito nelle costole di $N.
+      others_found: $n ficca un dito nelle costole di $N.
+      victim_found: $n ti pianta un dito nelle costole.
+      not_found: Non puoi farlo a qualcuno che non c'e'!
+      auto: Ti ficchi un dito nelle costole... poi mi spiegherai perche'!
+      others_auto: $n si ficca un dito nelle costole...  Mai vista una persona cosi' impacciata!
+accuse:
+  aliases: []
+  position: sitting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Chi vorresti accusare??
+      found: Guardi con aria accusatoria $N.
+      others_found: $n guarda con aria accusatoria $N.
+      victim_found: $n ti guarda con aria accusatoria.
+      not_found: Vuoi accusare qualcuno che neanche c'e'?
+      auto: Ti accusi.
+      others_auto: $n sembra avere la coscienza sporca.
+grin:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sogghigni maleficamente.
+      others_no_arg: $n sogghigna maleficamente.
+bow:
+  aliases: []
+  position: standing
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Ti inchini profondamente.
+      others_no_arg: $n si inchina profondamente.
+      found: Ti inchini profondamente di fronte a $N.
+      others_found: $n si inchina profondamente di fronte a $N.
+      victim_found: $n si inchina profondamente di fronte a te.
+      not_found: 'Chi sarebbe? '
+      auto: Ti baci le dita dei piedi.
+      others_auto: $n si piega in due e si bacia le dita dei piedi. Sembra un compasso.
+applaud:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Clap, clap, clap.
+      others_no_arg: $n applaude festosamente.
+blush:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Le tue guance sono in fiamme.
+      others_no_arg: $n arrossisce.
+burp:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Rutti discretamente.
+      others_no_arg: $n rutta fragorosamente.
+chuckle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ridacchi di soppiatto.
+      others_no_arg: $n ridacchia di soppiatto.
+clap:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Batti le mani.
+      others_no_arg: $n mostra la sua approvazione battendo le mani.
+cough:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ehi, la mano davanti alla bocca!
+      others_no_arg: $n tossisce forte.
+curtsey:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti esibisci in una graziosa riverenza.
+      others_no_arg: $n, graziosamente, si esibisce in una riverenza.
+fart:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ehi, che fine hanno fatto le tue buone maniere?
+      others_no_arg: $n lascia andare una fragorosa scorreggia !
+flip:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Dai fuori da matto.
+      others_no_arg: $n da' fuori da matto... Sembra uscito di testa!
+fondle:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: CHI ha bisogno di essere vezzeggiato?
+      found: Vezzosamente vezzeggi $N.
+      others_found: $n vezzosamente vezzeggia $N.
+      victim_found: $n ti vezzeggia vezzosamente.
+      not_found: Vezzosamente, cerchi di vezzeggiare qualcuno che non e' presente.
+      auto: Vezzosamente ti vezzeggi tra te e te. Bizzarro, vero?
+      others_auto: $n si vezzeggia vezzosamente... Roba da non credere !!
+frown:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Che ti preoccupa ?
+      others_no_arg: $n aggrotta le sopracciglia.
+gasp:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti manca il fiato per lo stupore.
+      others_no_arg: A $n manca il fiato per lo stupore.
+glare:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Scruti intorno a te con aria torva.
+      others_no_arg: $n scruta intorno a se' con aria torva.
+      found: Pianti il tuo gelido sguardo negli occhi di $N.
+      others_found: $n fissa freddamente $N.
+      victim_found: '$n ti pianta negli occhi uno sguardo gelido: rabbrividisci.'
+      not_found: Cerchi di osservare torvamente qualcuno che non c'e'.
+      auto: Ti guardi torvamente i piedi. Improvvisamente li senti freddi.
+      others_auto: $n guarda freddamente i propri piedi. Chissa' cosa sta pensando!
+groan:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Gemi fortemente.
+      others_no_arg: $n geme fortemente.
+grope:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Verso chi intendi brancolare ??
+      found: Beh, che sorta di rumore ti aspetti?
+      others_found: $n brancola verso $N.
+      victim_found: $n brancola verso di te.
+      not_found: Prova con qualcuno che sia presente.
+      auto: Ti cerchi a tastoni - Mah..!
+      others_auto: $n si cerca a tastoni - Mah..!
+hiccup:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: '*HIC*'
+      others_no_arg: '$n ha il singhiozzo: *HIC*'
+lick:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti lecchi i baffi e sorridi.
+      others_no_arg: $n si lecca i baffi e sorride.
+      found: Lecchi $N.
+      others_found: $n lecca $N.
+      victim_found: $n ti lecca.
+      not_found: 'Smetti di leccare: qui non c''e'' nessuno con quel nome.'
+      auto: Ti lecchi.
+      others_auto: $n si lecca. Mah..!
+love:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ami il mondo intero.
+      others_no_arg: $n ama tutti quanti al mondo.
+      found: Comunichi i tuoi sentimenti piu' veri a $N.
+      others_found: $n sussurra dolcemente qualcosa a $N.
+      victim_found: $n ti sussurra all'orecchio dolci parole d'amore.
+      not_found: Peccato, il tuo amore non e' presente...
+      auto: Beh, lo sappiamo gia' che ti vuoi bene (o essere fortunato!)
+      others_auto: $n si ama, ci puoi credere ?
+moan:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti metti a frignare.
+      others_no_arg: $n si mette a frignare.
+nibble:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Chi vorresti rosicchiare?
+      found: Ti metti a rosicchiare l'orecchio di $N.
+      others_found: $n rosicchia l'orecchio di $N.
+      victim_found: $n ti rosicchia un orecchio.
+      not_found: Che ti devo dire? Non e' qui!
+      auto: Ti rosicchi un orecchio     (???????????????????)
+      others_auto: $n si rosicchia un orecchio (come diavolo fa???).
+pout:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Via, non prendertela a male!
+      others_no_arg: $n ha messo il muso.
+purr:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: MIAOOOOOO...
+      others_no_arg: $n fa rumorosamente le fusa... Che soddisfazione!
+ruffle:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Perche' non dici a CHI vuoi arruffare i capelli?
+      found: Giocosamente, arruffi i capelli di $N.
+      others_found: $n arruffa giocosamente i capelli di $N.
+      victim_found: $n ti arruffa giocosamente i capelli.
+      not_found: Piuttosto difficile.
+      auto: Ti arruffi i capelli. Ti chiedi tra quanto tempo penseranno che sei impazzito.
+      others_auto: $n si arruffa i capelli. Sembra Stanlio!
+shiver:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Brrrrrrrrr.
+      others_no_arg: $n rabbrividisce.
+shrug:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Alzi le spalle.
+      others_no_arg: $n alza le spalle sconsolatamente
+sing:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: La tua voce si leva, limpida e sonora, nell'aere tersa.
+      others_no_arg: FUGGITE TUTTI, PRESTO!!! $n ha cominciato a cantare!
+slap:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Di solito si schiaffeggia QUALCUNO!
+      found: Schiaffeggi $N.
+      others_found: $n tira una sberla a $N.
+      victim_found: $n ti tira una sberla.
+      not_found: Perche' non schiaffeggi qualcuno che sia nello stesso posto in cui ti trovi??
+      auto: Ti schiaffeggi. Sciocco, no?
+      others_auto: '$n si tira una sberla: molto strano...'
+smirk:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sorridi affettatamente.
+      others_no_arg: $n sorride affettatamente.
+hkiss:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Hai schioccato le dita.
+      others_no_arg: $n schiocca le dita.
+sneeze:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Gesundheit !
+      others_no_arg: $n starnutisce.
+snicker:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Te la ridi sotto i baffi.
+      others_no_arg: $n se la ride sotto i baffi.
+sniff:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Tristemente, tiri su con il naso.
+      others_no_arg: $n, tristemente, tira su con il naso.
+snore:
+  aliases: []
+  position: sleeping
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Zzzzzzzzzzzzzzzzz.
+      others_no_arg: $n russa sonoramente.
+spit:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sputi al di la' della tua spalla sinistra.
+      others_no_arg: $n sputa al di la' della propria spalla sinistra.
+      found: Sputi in faccia a $N.
+      others_found: $n sputa in faccia a $N.
+      victim_found: $n ti sputa in faccia.
+      not_found: Sei davvero capace di sputare cosi' lontano?
+      auto: Ti sputi vergognosamente in faccia.
+      others_auto: $n si sputa vergognosamente in faccia.
+squeeze:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Cosa? Come? Perche'? Quando? Ma, soprattutto, CHI???
+      found: Strizzi appassionatamente $N.
+      others_found: $n strizza appassionatamente $N.
+      victim_found: $n ti strizza appassionatamente.
+      not_found: Cosa? Come? Perche'? Quando? CHI???
+      auto: Ti strizzi... Prova a rilassarti un po'!
+      others_auto: $n si strizza.
+stare:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Fissi il cielo.
+      others_no_arg: $n fissa il cielo.
+      found: Osservi $N con aria sognante e ti perdi nei suoi occhi...
+      others_found: $n guarda $N con aria sognante.
+      victim_found: $n ti guarda con aria sognante... si perde nei tuoi occhi.
+      not_found: Guardi, guardi ancora, ma non riesci a vedere questa persona.
+      auto: Ti guardi con aria sognante. Gran narcisista.
+      others_auto: $n si guarda con aria sognante. Che gran narcisista!
+strut:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Pavoneggiati da te.
+      others_no_arg: $n si pavoneggia orgogliosamente..
+thank:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Prego, non c'e' di che.
+      found: Ringrazi $N di cuore.
+      others_found: $n ringrazia $N di cuore.
+      victim_found: $n ti ringrazia di cuore.
+      not_found: Nessuno che risponda a questo nome, qui.
+      auto: Ti ringrazi tra te e te, visto che nessun altro lo fa.
+      others_auto: $n si ringrazia tra se' e se', visto che tu non lo hai fatto.
+twiddle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Pazientemente, fai girare i pollici.
+      others_no_arg: $n, pazientemente fa girare i pollici.
+wave:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Saluti allegramente agitando la mano.
+      others_no_arg: $n saluta allegramente agitando la mano.
+      found: Saluti allegramente $N agitando la mano.
+      others_found: $n saluta allegramente $N agitando la mano.
+      victim_found: '$n ti saluta allegramente agitando la mano: buon viaggio!'
+      not_found: Non ha aspettato il tuo saluto.
+      auto: Ah, si? Te ne stai andando? SalutaTi quando Ti incontri!
+      others_auto: $n dice arrivederci a $n... che intenzioni ha?
+whistle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Laceri l'aria con un fischio di apprezzamento!
+      others_no_arg: $n ti assorda con un fischio di apprezzamento.
+wiggle:
+  aliases: []
+  position: standing
+  victim_min_position: 8
+  hide: false
+  messages:
+    it:
+      no_arg: Agiti le tue rotondita' posteriori in maniera notevolmente apprezzabile.
+      others_no_arg: $n agita le sue apprezzabili rotondita' posteriori.
+      found: Sculetti per $N.
+      others_found: $n sculetta per $N.
+      victim_found: $n ti sculetta di fronte. Che spettacolo!
+      not_found: Chi, chi? Di fronte a chi vuoi sculettare?
+      auto: Provaci, provaci... Tanto e' fisicamente impossibile!
+wink:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: false
+  messages:
+    it:
+      no_arg: Ti e' finito qualcosa nell'occhio?
+      others_no_arg: $n ammicca con intenzione.
+      found: Ammicchi con intenzione a $N.
+      others_found: $n ammicca a $N.
+      victim_found: $n ti ammicca con intenzione.
+      not_found: Non c'e' nessuno con quel nome.
+      auto: Ammicchi proprio a te? Che hai in mente?
+      others_auto: $n ammicca tra se' e se'... Chissa' perche'...
+yawn:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sei preda di una invincbile noia esistenziale o hai sonno?
+      others_no_arg: $n sbadiglia.
+snowball:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: A CHI vuoi tirare una palla di neve??
+      found: Scagli una palla di neve in faccia a $N.
+      others_found: $n crea dall'aria tersa una palla di neve e la tira in faccia a $N.
+      victim_found: $n crea dall'aria tersa una palla di neve e la tira in faccia a TE!
+      not_found: Te ne stai li' con la tua palla di neve in mano perche' la tua vittima non c'e'.
+      auto: Crei dal nulla una palla di neve e te la sbatti in faccia.
+      others_auto: $n crea dal nulla una palla di neve e se la tira in faccia.
+french:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Baciare chi??
+      found: Baci $N a lungo ed appassionatamente, ti sembra che non debba mai finire...
+      others_found: $n bacia appassionatamente $N.
+      victim_found: $n ti bacia appassionatamente in bocca, lentamente e a lungo.
+      not_found: Il tuo cuore e' straziato perche' questa persona non e' qui.
+      auto: Ti prendi con decisione tra le braccia e provi a baciarti in bocca.
+      others_auto: $n cerca goffamente di baciarsi in bocca.
+comb:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: 'Ti aggiusti i capelli... '
+      others_no_arg: $n si aggiusta i capelli con mosse aggraziate.
+      found: Pazientemente, cerchi di sciogliere i nodi nei capelli di $N... che casino!
+      others_found: $n cerca pazientemente di sciogliere i nodi nei capelli di $N.
+      victim_found: $n tenta di pettinarti ma riesce solo a tirarti i capelli.
+      not_found: Non c'e'. Non e' qui.
+      auto: Cerchi invano di aggiustarti i capelli. Riesci solo a tirarteli.
+      others_auto: $n cerca di mettere ordine nei suoi intricati capelli.
+massage:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Che vuoi massaggiare, l'aria?
+      found: Massaggi gentilmente le spalle a $N.
+      others_found: $n massaggia le spalle a $N.
+      victim_found: $n ti massaggia gentilmente le spalle - Mmmmhhhhhhhhhh...
+      not_found: Difficile massaggiare qualcuno da una stanza all'altra...
+      auto: Cercando di massaggiarti le spalle apri nuove frontiere allo Yoga.
+      others_auto: Cercando di massaggiarsi le spalle, $n ti mostra nuove posizioni Yoga.
+tickle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Chi vuoi solleticare??
+      found: Fai il solletico a $N.
+      others_found: $n fa il solletico a $N.
+      victim_found: $n ti fa il solletico...  hi hi hi hi.
+      not_found: E chi sarebbe??
+      auto: Ti solletichi... che divertente!
+      others_auto: $n si fa il solletico.
+pat:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: E' meglio se mi dici CHI...
+      found: Batti con simpatia la mano sulla spalla di $N.
+      others_found: $n batte con simpatia la mano sulla spalla di $N.
+      victim_found: $n ti batte con simpatia la mano sulla spalla.
+      not_found: Chi? cosa? come?.. Ma dov'e'?
+      auto: Ti batti la mano sulla spalla... molto rassicurante.
+      others_auto: $n si batte una mano sulla spalla.
+curse:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Imprechi con vigore, sonoramente e a lungo.
+      others_no_arg: '$n impreca : #@*"*&^$$%@*&! !!!!!'
+beg:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Implori l'indulgenza degli dei ( Francamente, non hai molte speranze! :->  )
+      others_no_arg: $n implora l'indulgenza degli dei e loro si rotolano per terra dal ridere.
+      found: Cerchi disperatamente di cavar quattrini a $N
+      others_found: $n chiede qualche soldo a $N... ( beh, forse piu' di "qualche"...)
+      victim_found: $n ti chiede del denaro. Cortesemente gli fai sbirciare la tua fortuna.
+      not_found: Nessuna risposta... forse e' un modo per rifiutare ma piu' probabilmente non e' qui.
+      auto: Beh??? ChiederTi del denaro non Ti aiutera' molto...
+cringe:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Ti raggrinzisci dal terrore.
+      others_no_arg: $n si raggrinzisce dal terrore!
+      found: Strisci via da $N.
+      others_found: $n, terrorizzato, striscia via da $N.
+      victim_found: $n, terrorizzato, striscia via da te.
+      not_found: Non vedo nessuno con questo nome... chi ti terrorizza?
+      auto: Eh???
+daydream:
+  aliases: []
+  position: sleeping
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Sogni i bei tempi che furono.
+      others_no_arg: '$n sembra assente: i suoi occhi fissano il vuoto.'
+fume:
+  aliases: []
+  position: resting
+  victim_min_position: 5
+  hide: true
+  messages:
+    it:
+      no_arg: Stai calmino, su... Conta lentamente fino a dieci... LENTAMENTE, ho detto!
+      others_no_arg: $n digrigna i denti e fuma di rabbia.
+      found: Fissi $N, fumando di rabbia.
+      others_found: $n fissa $N, fumando di rabbia.
+      victim_found: $n ti fissa fumando di rabbia!
+      not_found: Non c'e', vai a fumar di rabbia da un'altra parte!
+      auto: Fai pure... Odiati a volonta'!
+      others_auto: $n stringe i pugni e picchia i piedi per terra fumando di rabbia.
+grovel:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Strisci nella polvere.
+      others_no_arg: $n striscia nella polvere.
+      found: Strisci nella polvere dinnanzi a $N
+      others_found: $n striscia nella polvere dinnanzi a $N.
+      victim_found: $n striscia nella polvere dinnanzi a te.
+      not_found: Chi?
+      auto: Francamente mi sembra piuttosto sciocco...
+hop:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Saltelli felice di qua e di la'.
+      others_no_arg: $n saltella felice tutto intorno.
+nudge:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ammicca, ammicca, dai di gomito... e non dirmi altro!
+      others_no_arg: $n ti da' di gomito.
+      found: Dai di gomito a $N.
+      others_found: $n da' di gomito a $N.
+      victim_found: '$n ti da'' di gomito: che cavolo vorra''?'
+      not_found: E chi sarebbe?
+      auto: Mi pare abbastanza sciocco...
+peer:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Sbirci intorno.
+      others_no_arg: $n sbircia intorno cercando qualcosa.
+      found: Sbirci $N.
+      others_found: $n sbircia $N.
+      victim_found: $n ti sbircia sospettosamente.
+      not_found: Chi?
+      auto: Ti sbirci.
+      others_auto: $n si osserva attentamente.
+point:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Indichi qualcosa a caso e mandi tutti in confusione.
+      others_no_arg: $n indica Qualcuno.
+      found: Indichi $N, che maleducato.
+      others_found: $n indica $N.
+      victim_found: $n indica te... Oh, Oh... la frittata e' fatta!
+      not_found: Indichi il vuoto, che sciocchezza!
+      auto: Ti indichi.
+      others_auto: $n si indica.
+ponder:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Rifletti sui tuoi problemi.
+      others_no_arg: $n sta riflettendo.
+      found: Rifletti a proposito di $N.
+      others_found: $n studia intensamente $N.
+      victim_found: $n ti studia intensamente.
+      not_found: Rifletti sull'assenza della sua presenza...
+      auto: Pensi, quindi sei.
+      others_auto: $n riflette sulla propria esistenza.
+punch:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Con forza e precisione, sferri un violento cazzotto nell'aria. La colpisci...
+      others_no_arg: $n prende a pugni l'aria.
+      found: Sferri un pugno in faccia a $N.
+      others_found: $n sferra un pugno in faccia a $N.
+      victim_found: $n ti sferra un pugno sul naso... Ahi!, Fa Veramente MALE!
+      not_found: E chi sarebbe??
+      auto: Ti prendi a pugni in testa.
+      others_auto: $n si prende a pugni in testa.
+snarl:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Ringhi irosamente.
+      others_no_arg: $n ringhia irosamente.
+      found: Ringhi contro $N.
+      others_found: $n ringhia irosamente contro $N.
+      victim_found: '$n ti ringhia contro... Sentiamo: che hai combinato, stavolta?'
+      not_found: Chi??
+      auto: Ti ringhi contro.
+      others_auto: $n si ringhia contro.
+spank:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Va bene ma chi??
+      found: Sculacci $N
+      others_found: $n sculaccia $N.
+      victim_found: $n ti sculaccia... Ahi!
+      not_found: Chi?
+      auto: Ti giri MOLTO velocemente e cerchi di schiaffeggiarti il posteriore!
+      others_auto: $n si gira MOLTO velocemente e si somministra una buona sculacciata.
+steam:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti senti ribollire dall'ira.
+      others_no_arg: $n ribolle dall'ira.
+      found: Ribolli dall'ira nei confronti di $N.
+      others_found: $n ribolle dall'ira nei confronti di $N.
+      victim_found: $n ribolle dall'ira nei TUOI confroni!
+      not_found: Chi? Chi? Con chi ce l'hai??
+      auto: Ribolli dall'ira nei tuoi confronti.
+      others_auto: $n ribolle dall'ira nei propri confronti
+tackle:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Tendi un agguato, poi zompi fuori dal nulla.
+      others_no_arg: $n tende un agguato, poi zompa fuori dal nulla.
+      found: Cerchi di placcare $N ma fallisci.
+      others_found: $n cerca di placcare $N ma fallisce.
+      victim_found: $n cerca di placcarti ma tu schivi abilmente.
+      not_found: Chi?
+      auto: Che sciocchezza!
+taunt:
+  aliases: []
+  position: resting
+  victim_min_position: 6
+  hide: false
+  messages:
+    it:
+      no_arg: Chi vuoi sgridare?
+      found: Sgridi $N cosi' forte che rimbalza tutto intorno.
+      others_found: $n sgrida $N cosi' forte che finisce per rimbalzare tutto intorno.
+      victim_found: $n ti sta rimproverando aspramente.
+      not_found: CHI vuoi sgridare?
+      auto: Ti rimproveri aspramente da te.
+      others_auto: $n cerca di sgridarsi.
+whine:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Piagnucoli miserabilmente.
+      others_no_arg: '$n piagnucola miseramente: un brivido ti attraversa la spina dorsale.'
+worship:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Ti esibisci nel tuo quotidiano rituale di venerazione.
+      others_no_arg: $n sta adorando il suo unico vero dio.
+      found: Strisci nella polvere dinnanzi a $N.
+      others_found: $n adora $N.
+      victim_found: $n si mette ad adorarti.
+      not_found: Chi?
+      auto: A me sembra piuttosto sciocco.
+yodel:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Ti esibisci in un sonoro Yodel.
+      others_no_arg: $n si esibisce in un fantastico Yodel, 'YO DE LAY HEE HOOOOOOOOOOOOOOOOO!'
+bonk:
+  aliases: []
+  position: sitting
+  victim_min_position: 6
+  hide: false
+  messages:
+    it:
+      no_arg: Si... ma chi?
+      found: Dai una botta sulla testa di $N.
+      others_found: $n da' una botta in testa a $N.
+      victim_found: $n ti da' una botta in testa.
+      not_found: Nessuna testa con quel nome, qui!
+      auto: Ti dai botte sulla testa.
+      others_auto: $n si riempie la testa di botte.
+mosh:
+  aliases: []
+  position: fighting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Giri pazzamente in tondo.
+      others_no_arg: $n gira in tondo danzando pazzamente.
+      found: Giri selvaggiamente in tondo con $N.
+      others_found: $n si lancia in un selvaggio girotondo con $N.
+      victim_found: $n ti prende per mano e ti fa girare pazzamente intorno.
+      not_found: Esegui un pazzo girotondo in solitario.
+      auto: Giri pazzamente intorno alla tua stessa colonna vertebrale.
+      others_auto: $n si lancia in un selvaggio quanto solitario girotondo...
+bite:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Mordere chi?
+      found: Snudi le zanne e mordi $N sul collo.
+      others_found: $n snuda le zanne e morde $N sul collo.
+      victim_found: $n snuda le zanne e ti morsica sul collo.
+      not_found: Niente colli con quel nome, nei paraggi.
+      auto: Cerchi di morsicarti sul collo ma fallisci (mi spieghi come pensavi di riuscirci?)
+      others_auto: $n cerca invano di morsicarsi sul collo.
+raise:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sollevi un sopracciglio.
+      others_no_arg: $n solleva un sopracciglio.
+      found: Sollevi un sopracciglio guardando $N con intenzione.
+      others_found: $n solleva un sopracciglio e guarda $N con intenzione.
+      victim_found: $n solleva un sopracciglio e ti guarda con intenzione.
+      not_found: Sollevi un sopracciglio e ti guardi con intenzione  (???)
+      auto: $n solleva un sopracciglio.
+tap:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Picchietti il piede per terra con impazienza.
+      others_no_arg: $n picchietta il piede per terra con impazienza.
+liege:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: A chi vuoi manifestare la tua sottomissione?
+      found: Ti inginocchi di fronte a $N e fai atto di vassallaggio nei suoi confronti.
+      others_found: $n si inginocchia di fronte a $N e fa atto di vassallaggio nei suoi confronti.
+      victim_found: $n si inginocchia di fronte a te e fa atto di vassallaggio nei tuoi confronti.
+      not_found: Nessuno con questo nome nei paraggi.
+      auto: Racconta un po'!... Come intendi riuscire ad inginocchiarti di fronte a te?
+sneer:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sogghigni beffardamente.
+      others_no_arg: $n sogghigna beffardamente.
+      found: Sogghigni beffardamente a $N.
+      others_found: $n sogghigna beffardamente a $N.
+      victim_found: $n ti guarda e sogghigna beffardamente.
+      not_found: Boh? E chi sarebbe?.
+      auto: Sogghigni beffardamente tra te e te.
+      others_auto: $n sogghigna beffardamente tra se' e se' per qualche misteriosa ragione.
+howl:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ululi alla luna.
+      others_no_arg: $n ULULA alla luna.
+kneel:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti inginocchi.
+      others_no_arg: $n si inginocchia.
+      found: Ti inginocchi di fronte a $N.
+      others_found: $n si inginocchia di fronte a $N.
+      victim_found: $n si inginocchia di fronte a te.
+      not_found: Sarebbe piu' efficace se questa persona fosse presente...
+      auto: Inginocchiarti di fronte a te? Proprio non temi il ridicolo, vero?
+finger:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: true
+  messages:
+    it:
+      no_arg: Fai un gestaccio osceno a nessuno in particolare.
+      others_no_arg: $n fa gesti osceni tutto intorno a se'.
+      found: Mostri il dito medio a $N.
+      others_found: $n mostra il dito medio a $N.
+      victim_found: $n ti mostra il dito medio!
+      not_found: Fai un gestaccio a chi?
+      auto: Compi un elaborato gesto osceno nei tuoi stessi confronti.
+      others_auto: $n si mostra il dito medio... Lo osserva attentamente.
+pace:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Sei irrequieto e non riesci a stare fermo.
+      others_no_arg: $n cammina su e giu' senza pace.
+tongue:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Tiri fuori la lingua.
+      others_no_arg: $n tira fuori la lingua.
+      found: Mostri la lingua a $N.
+      others_found: $n mostra la lingua a $N.
+      victim_found: $n ti mostra la lingua.
+      not_found: Beh, sarebbe piu' efficace se questa persona fosse qui...
+      auto: Tsk, tsk... Non puoi farlo...
+flex:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Pompi i muscoli e mostri i bicipiti!
+      others_no_arg: $n pompa i muscoli e mostra i bicipiti!
+ack:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Emetti uno strano gorgoglio e rigurgiti qualcosa di bizzarro.
+      others_no_arg: Odi uno strano gorgoglio... $n ha rigurgitato un batuffolo di peli!
+      found: Rigurgiti un batuffolo di peli su $N.
+      others_found: $n rigurgita un batuffolo di peli su $N.
+      victim_found: $n rigurgita un batuffolo di peli su di te!
+eh:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Accosti una mano all'orecchio e ti guardi in giro
+      others_no_arg: $n si accosta una mano all'orecchio e grida "EEH??"
+      found: 'Accosti una  mano all''orecchio e dici: "EEH?"'
+      others_found: $n si accosta una mano all'orecchio e si rivolge a $N. "EEH?"
+      victim_found: '$n si accosta una mano all''orecchio e si rivolge a te: "Cosa? Cosa?"'
+      not_found: E' chiaro che non senti bene quel che dice... non e' qui!
+      auto: Manco riesci a sentirti parlare?
+caress:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Carezzare chi?
+      found: Carezzi amorevolmente $N.
+      others_found: $n carezza amorevolmente $N.
+      victim_found: $n ti carezza amorevolmente.
+      not_found: Non c'e', non e' qui!
+      auto: Ti carezzi amorevolmente.
+      others_auto: $n si accarezza amorevolmente... Ah, la solitudine!.
+cheer:
+  aliases: []
+  position: resting
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Ti rallegri rumorosamente!
+      others_no_arg: $n si rallegra rumorosamente!
+      found: Ti rallegri festosamente per $N!
+      others_found: $n si rallegra festosamente per $N!
+      victim_found: $n si rallegra festosamente per te.
+      not_found: Per chi ti vuoi rallegrare?
+      auto: Ti rallegri rumorosamente tra te e te!
+      others_auto: $n si rallegra rumorosamente tra se' e se'!
+jump:
+  aliases: []
+  position: standing
+  victim_min_position: 0
+  hide: false
+  messages:
+    it:
+      no_arg: Salti in alto come una molla.
+      others_no_arg: $n zompa in alto come un canguro.
+      found: Zompi sulla testa di $N.
+      others_found: $n zompa sulla testa di $N!
+      victim_found: $n ti salta addosso.
+      not_found: Bisognerebbe che fosse presente!
+      auto: Non puoi saltarti sulla testa!

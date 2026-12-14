@@ -1,0 +1,24 @@
+# Generato da docker/entrypoint.sh a ogni avvio del container (segnaposto con doppia chiocciola = variabile d'ambiente omonima).
+# Non modificarlo nel container: cambia le variabili in `.env` o questo template. La password del database NON e' qui:
+# `${PGPASSWORD}` (e le altre `${...}`) le espande il loader dall'ambiente.
+---
+server_name: "@@SERVER_NAME@@"
+welcome_message: "@@WELCOME_MESSAGE@@"
+default_language: @@DEFAULT_LANGUAGE@@
+definition_path: "@@DEFINITION_PATH@@"
+extra_definition_paths: @@EXTRA_DEFINITION_PATHS@@
+extensions: [pachimud.extras.mercenary, pachimud.extras.bounty, pachimud.extras.challenge, pachimud.extras.runes, pachimud.extras.necromancer, pachimud.extras.invasion, pachimud.extras.wild, pachimud.extras.market, pachimud.extras.clan]   # sistemi opzionali (docs/estensioni-opzionali.md)
+database_url: "postgresql+asyncpg://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}"
+start_room: @@START_ROOM@@
+port: 6001
+idle_timeout: @@IDLE_TIMEOUT@@
+pvp: @@PVP@@
+
+# Canale di controllo per l'editor (socket Unix in un volume condiviso, token in LIVECTL_TOKEN, almeno 32 caratteri).
+livectl:
+  enabled: @@LIVECTL_ENABLED@@
+  socket_path: "@@LIVECTL_SOCKET@@"
+  allow_write: @@LIVECTL_ALLOW_WRITE@@
+
+logging:
+  level: "@@LOG_LEVEL@@"

@@ -1,0 +1,29 @@
+open:
+  help:
+    usage: open <porta o contenitore> [direzione]
+    description: Apre una porta o un contenitore.
+  player:
+    done: "Ok."
+  room:
+    object: "{player} apre {short}."
+    door_male: "{player} apre un {door}."
+    door_female: "{player} apre una {door}."
+    door_plain: "{player} apre la porta."
+    door_secret: "{player} rivela un passaggio segreto!"
+  other:
+    male: "Il {door} è aperto dall'altro lato."
+    female: "La {door} è aperta dall'altro lato."
+    plain: "La porta è aperta dall'altro lato."
+    secret: "Un passaggio segreto è stato aperto dall'altro lato."
+  errors:
+    not_container: "Non è un contenitore."
+    already_open: "Ma è già aperto!"
+    not_closable: "Non puoi farlo."
+    locked: "Sembra chiuso a chiave."
+    not_door: "Ho paura che questo sia impossibile."
+    already_open_male: "È già aperto!"
+    already_open_female: "È già aperta!"
+    locked_door_male: "Sembra chiuso a chiave!"
+    locked_door_female: "Sembra chiusa a chiave!"
+    other_cmd_male: "Non puoi APRIRLO!"
+    other_cmd_female: "Non puoi APRIRLA!"

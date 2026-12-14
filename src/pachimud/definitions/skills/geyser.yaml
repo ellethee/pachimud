@@ -1,0 +1,33 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: geyser
+kind: skill
+item_types: [scroll, wand, staff]
+name: geyser
+description: Geyser (breath weapon of potions).
+levels:
+  druid: 15
+messages:
+  name:
+    it: Geyser
+    en: geyser
+  hit.you:
+    it: 'Il geyser erutta in una colonna di vapore e bolle {target}!'
+    en: 'The geyser erupts in a column of steam and scalds {target}!'
+  hit.victim:
+    it: 'Vieni ustionato dall''acqua bollente!!'
+    en: 'You are seared by the boiling water!!'
+  hit.room:
+    it: 'Il geyser di {player} scotta {target}.'
+    en: '{player}''s geyser scalds {target}.'
+  kill.you:
+    it: 'Il geyser cuoce {target}!'
+    en: 'The geyser cooks {target}!'
+  kill.victim:
+    it: 'L''acqua bollente ti uccide!'
+    en: 'The boiling water kills you!'
+  kill.room:
+    it: 'Il geyser di {player} cuoce {target}!'
+    en: '{player}''s geyser cooks {target}!'
+  immune:
+    it: 'Vieni quasi ustionato dall''acqua bollente!!'
+    en: 'You are almost seared by the boiling water!!'

@@ -1,0 +1,81 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psi_summon
+kind: skill
+item_types: []
+name: psi summon
+description: Psi summon.
+levels:
+  psi: 10
+messages:
+  name:
+    it: Evocazione psionica
+    en: psi summon
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: La tua mente non è abbastanza sviluppata per farlo.
+    en: Your mind is not developed enough to do this.
+  untrained:
+    it: Non hai allenato la tua mente per farlo.
+    en: You have not trained your mind to do this.
+  nobody:
+    it: Non riesci a percepire quella persona da nessuna parte.
+    en: You can't sense that person anywhere.
+  self:
+    it: Sei già nella stanza con te stesso!
+    en: You're already in the room with yourself!
+  locate:
+    it: La tua mente non riesce a localizzare questo individuo.
+    en: Your mind cannot seem to locate this individual.
+  mist:
+    it: Una nebbia mistica blocca i tuoi tentativi!
+    en: A mistical fog blocks your attemps!
+  focus:
+    it: Non riesci a concentrarti sul bersaglio.
+    en: You cannot seem to focus on the target.
+  here_blocked:
+    it: Magie arcane ti impediscono di evocare qui.
+    en: Arcane magics prevent you from summoning here.
+  here_focus:
+    it: Non riesci a concentrarti correttamente qui.
+    en: You cannot seem to focus correctly here.
+  strong:
+    it: La tua mente non è ancora abbastanza forte per evocare questo individuo.
+    en: Your mind is not yet strong enough to summon this individual.
+  saved:
+    it: Non sei riuscito a evocare {target}!
+    en: You failed to summon {target}!
+  saved_victim:
+    it: '{player} ha provato a evocarti!'
+    en: '{player} tried to summon you!'
+  fail:
+    it: Non sei riuscito ad aprire il portale per evocare questo individuo.
+    en: You have failed to open the portal to summon this individual.
+  fail_room:
+    it: '{player} sembra pensare con grande forza, poi sbuffa di rabbia.'
+    en: '{player} seems to think really hard then gasps in anger.'
+  resists:
+    it: '{target} resiste al tuo tentativo di evocazione!'
+    en: '{target} resists your attempt to summon!'
+  ok:
+    it: Apri un portale e fai comparire {target}!
+    en: You open a portal and bring forth {target}!
+  reeling:
+    it: Ha la testa che gira. Dagli un momento per riprendersi.
+    en: Their head is reeling. Give them a moment to recover.
+  vanish:
+    it: '{player} sparisce in un''onda di luce scintillante!'
+    en: '{player} disappears in a shimmering wave of light!'
+  victim:
+    it: Sei evocato da {player}!
+    en: You are summoned by {player}!
+  arrive:
+    it: '{player} evoca {target} dal nulla!'
+    en: '{player} summons {target} from nowhere!'
+  stunned:
+    it: '{target} giace a terra stordito!'
+    en: '{target} is lying on the ground stunned!'

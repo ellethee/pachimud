@@ -1,0 +1,42 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: flame_shroud
+kind: skill
+item_types: [scroll, wand, staff]
+name: flame shroud
+description: Flame shroud.
+levels:
+  psi: 15
+messages:
+  name:
+    it: Scudo di fiamme
+    en: flame shroud
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Non riusciresti nemmeno ad accendere un fiammifero!
+    en: You couldn't even light a match!
+  untrained:
+    it: Non hai studiato la psicocinetica.
+    en: You haven't studied your psychokinetics.
+  already:
+    it: Sei già circondato dalle fiamme.
+    en: You're already surrounded with flames.
+  energy:
+    it: Ti serve più energia psichica per tentare.
+    en: You'll need more psychic energy to attempt this.
+  fail:
+    it: Fallisci e eviti per un soffio di bruciarti.
+    en: You failed and barely avoided burning yourself.
+  fail_room:
+    it: '{player} spegne una piccola fiamma sul braccio.'
+    en: '{player} pats at a small flame on their arm.'
+  ok:
+    it: Evochi un'aura fiammeggiante per scoraggiare gli attaccanti.
+    en: You summon a flaming aura to deter attackers.
+  ok_room:
+    it: '{player} evoca un''aura fiammeggiante che lo circonda.'
+    en: '{player} summons a flaming aura that surrounds them.'

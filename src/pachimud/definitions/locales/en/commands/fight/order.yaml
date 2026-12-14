@@ -1,0 +1,17 @@
+order:
+  help:
+    usage: order <who|followers> <command>
+    description: Order one of your charmed followers to do something.
+  ok: Ok.
+  you: "{master} orders you to '{order}'."
+  room: "{player} gives {target} an order."
+  room_all: "{player} issues the order '{order}'."
+  indifferent: "{player} has an indifferent look."
+  indifferent_me: You have an indifferent look.
+  errors:
+    usage: Order who to do what?
+    not_here: That person isn't here.
+    self: You obviously suffer from Multiple Personality Disorder.
+    charmed: Your superior would not approve of you giving orders.
+    quit: Oh, no! Don't even try!
+    nobody: Nobody here is a loyal subject of yours!

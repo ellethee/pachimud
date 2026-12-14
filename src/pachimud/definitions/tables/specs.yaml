@@ -1,0 +1,46 @@
+# Il catalogo delle procedure speciali per tipo: `pachimud validate` controlla il campo
+# `spec:` di mob, oggetti e stanze, `pachimud json-schema` ne fa `specs.json` (la lista di scelta dell'editor). Il nome e' in
+# snake_case (`guardia_cittadina`). Una spec e':
+# - implementata (`implemented: true`, o con una funzione registrata da `@mob_special`... nel pacchetto o in un'estensione);
+# - un alias (`requires`: il comportamento esiste gia' in un campo del prototipo, ne basta uno: `campo` non vuoto, `flag:X`,
+#   `type:X` l'`object_type`; `validate` controlla che ci sia, `spec-field-missing`); `breath: <soffio>` equivale a `breath: [<soffio>]`
+#   del mob (se non ne ha);
+# - riservata (inerte): nome accettato ma senza effetto, `validate --strict` lo segnala come `spec-inert`.
+# Gli handler restano Python. Uno strato dopo aggiunge una spec con un nome nuovo, ne ridefinisce i campi, la toglie con `-nome: ~`;
+# i maestri condividono requisiti e descrizione con l'ancora YAML `&maestro`.
+mob:
+  agente_mercenari:           {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}
+  cacciatore_di_taglie:       {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}
+  fabbro:                     {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}
+  guardia_cittadina:          {implemented: true, description: {it: "Attacca chi e' stato segnato come assassino (`PLR_KILLER`).", en: "Attacks anyone marked as a killer (`PLR_KILLER`)."}}
+  locandiere:                 {requires: [receptionist], description: {it: "E' il locandiere: serve `receptionist: true`.", en: "The innkeeper: needs `receptionist: true`."}}
+  maestro_alchimista:         &maestro {requires: [teaches_class_ids, teaches_skill_ids, "flag:GUILDMASTER"], description: {it: "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.", en: "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."}}
+  maestro_araldica:           {<<: *maestro}
+  maestro_cacciatore:         {<<: *maestro}
+  maestro_conoscenze_oggetti: {<<: *maestro}
+  maestro_equitazione:        {<<: *maestro}
+  maestro_gilda:              {<<: *maestro}
+  maestro_magico:             {<<: *maestro}
+  maestro_marinaio:           {<<: *maestro}
+  maestro_mimo:               {<<: *maestro}
+  maestro_ofiologo:           {<<: *maestro}
+  maestro_ornitologo:         {<<: *maestro}
+  maestro_poliglotta:         {<<: *maestro}
+  maestro_sapiente:           {<<: *maestro}
+  maestro_specialista:        {<<: *maestro}
+  maestro_storia:             {<<: *maestro}
+  maestro_viandante:          {<<: *maestro}
+  negoziante:                 {requires: [shop], description: {it: "E' un negoziante: serve il campo `shop`.", en: "A shopkeeper: needs the `shop` field."}}
+  postino:                    {requires: [postmaster], description: {it: "E' il postino: serve `postmaster: true`.", en: "The postmaster: needs `postmaster: true`."}}
+  soffio_acido:               {breath: acid, description: {it: "Soffia in combattimento: equivale a `breath: [acid]`.", en: "Breathes in combat: same as `breath: [acid]`."}}
+  soffio_elettrico:           {breath: lightning, description: {it: "Soffia in combattimento: equivale a `breath: [lightning]`.", en: "Breathes in combat: same as `breath: [lightning]`."}}
+  soffio_gassoso:             {breath: gas, description: {it: "Soffia in combattimento: equivale a `breath: [gas]`.", en: "Breathes in combat: same as `breath: [gas]`."}}
+  soffio_gelido:              {breath: frost, description: {it: "Soffia in combattimento: equivale a `breath: [frost]`.", en: "Breathes in combat: same as `breath: [frost]`."}}
+  soffio_infuocato:           {breath: fire, description: {it: "Soffia in combattimento: equivale a `breath: [fire]`.", en: "Breathes in combat: same as `breath: [fire]`."}}
+  stalliere:                  {implemented: true, requires: [stable], description: {it: "Lo stalliere dei box: serve `stable` (cavalcature personali in vendita con `list` e `buy`).", en: "The stable master: needs `stable` (personal mounts sold with `list` and `buy`)."}}
+  velenoso:                   {implemented: true, description: {it: "In combattimento morde e avvelena.", en: "Bites and poisons in combat."}}
+object:
+  bacheca: {requires: ["type:BOARD"], description: {it: "L'oggetto e' una bacheca: serve `object_type: BOARD`.", en: "The object is a bulletin board: needs `object_type: BOARD`."}}
+room:
+  banca:       {requires: ["flag:BANK"], description: {it: "La stanza e' una banca: serve il flag `BANK`.", en: "The room is a bank: needs the `BANK` flag."}}
+  guarnigione: {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}

@@ -1,0 +1,7 @@
+nokill:
+  help:
+    usage: nokill
+    description: "Toggles SYS_NOKILL: with it on nobody can attack another player."
+  player:
+    "on": "Killing disabled."
+    "off": "Killing enabled."

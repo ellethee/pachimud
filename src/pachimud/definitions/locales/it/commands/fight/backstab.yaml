@@ -1,0 +1,4 @@
+backstab:
+  help:
+    usage: backstab <bersaglio>
+    description: Colpisce alle spalle con un'arma da taglio o da punta (solo i ladri, non in combattimento).

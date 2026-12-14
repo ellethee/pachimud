@@ -1,0 +1,2 @@
+trigger:
+  money: "You receive {gold} gold coins."

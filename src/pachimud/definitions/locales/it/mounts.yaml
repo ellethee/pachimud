@@ -1,0 +1,13 @@
+mounts:
+  died: "La tua cavalcatura {name} è morta! Puoi riacquistarla dallo stalliere."
+  stable:
+    header: "Cavalcature personali in vendita:"
+    line: "  {name} (livello {level}) - {price} monete d'oro"
+    need_ride: "Per gestire cavalcature personali serve Cavalcare almeno al {ride}%."
+    need_quest: "Per gestire cavalcature personali devi prima aver completato la quest dei finimenti."
+    no_such: "Lo stalliere non ha nulla del genere."
+    already: "Hai già {name}."
+    too_many: "Hai già {max} cavalcature personali: sacrificane una."
+    no_money: "Ti servono {price} monete d'oro."
+    bought: "Acquisti {name} per {price} monete d'oro. Ora è tua: usa `cavalcatura chiamo`."
+    rebought: "Riacquisti {name}."

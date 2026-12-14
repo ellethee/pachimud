@@ -1,0 +1,7 @@
+examine:
+  help:
+    usage: examine [oggetto]
+    description: Mostra la descrizione dettagliata di un oggetto specifico.
+  inside: "Quando ci guardi dentro, vedi:"
+  errors:
+    what: Esaminare cosa?

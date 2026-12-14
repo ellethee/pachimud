@@ -1,0 +1,4 @@
+blessing:
+  help:
+    usage: blessing <chi>
+    description: Chiedi la benedizione della tua divinita' per un compagno (paladini, una volta ogni tre giorni).

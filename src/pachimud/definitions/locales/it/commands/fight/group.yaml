@@ -1,0 +1,22 @@
+group:
+  help:
+    usage: group [nome]
+    description: Elenca il tuo gruppo, o accoglie (o caccia) uno che ti segue.
+  errors:
+    none: "Ma non fai parte di nessun gruppo?!"
+    nobody: "Nessuno con quel nome qui."
+    not_head: "Non puoi arruolare membri senza essere il capo di un gruppo."
+    must_follow: "{target} deve seguirti per entrare nel gruppo."
+  player:
+    header: "Il tuo gruppo è composto da:"
+    header_named: 'Il tuo gruppo "{name}" è composto da:'
+    formed: "Formi il gruppo di avventurieri <{name}>!"
+    member: "  {head} {name:<15} PF:{hp}% MANA:{mana}% MV:{move}%"
+    joined: "{target} ora fa parte del tuo gruppo."
+    kicked: "{target} è stato cacciato dal tuo gruppo!"
+  target:
+    joined: "Ora fai parte del gruppo di {player}."
+    kicked: "Non fai più parte del gruppo di {player}!"
+  room:
+    joined: "{target} ora fa parte del gruppo di {player}."
+    kicked: "{target} è stato cacciato dal gruppo di {player}!"

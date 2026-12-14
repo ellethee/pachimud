@@ -1,0 +1,10 @@
+emote:
+  help:
+    usage: emote <azione>
+    description: Descrive un'azione tua a tutta la stanza.
+  errors:
+    what: "Sì... ma cosa?"
+  player:
+    message: "{W}{sender} {message}{x}"
+  room:
+    message: "{W}{sender} {message}{x}"

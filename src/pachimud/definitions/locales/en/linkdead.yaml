@@ -1,0 +1,5 @@
+linkdead:
+  lost: "{player} loses touch with reality."
+  gone: "{player} fades into nothing."
+  tag: " (link dead)"
+  cannot_hear: "{target} cannot hear you: their connection dropped (link dead)."

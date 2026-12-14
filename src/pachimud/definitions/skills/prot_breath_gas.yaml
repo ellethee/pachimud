@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_breath_gas
+kind: spell
+item_types: [scroll, wand, staff, ointment]
+name: protection from gas breath
+description: Protection from gas breath.
+levels:
+  cleric: 37
+  druid: 38
+mana: 50
+beats: 24
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_BREATH_GAS
+  duration: level // 10
+  unless_affected:
+  - PROT_BREATH_GAS
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal soffio gassoso
+    en: protection from gas breath
+  already:
+    it: 'È già circondat{target_sexend} da un globo protettivo (di gas).'
+    en: 'They are already surrounded by a protective globe (gas).'
+  caster:
+    it: 'Evochi un globo protettivo (di gas) attorno a {target}.'
+    en: 'You summon a protective globe (gas) about {target}.'
+  target:
+    it: 'Evochi un globo per la protezione dal soffio di gas attorno al tuo corpo.'
+    en: 'A protective globe (gas) surrounds you.'
+  room:
+    it: '{player} evoca un globo protettivo (di gas) attorno a {target}.'
+    en: '{player} summons a protective globe (gas) around {target}.'
+  look:
+    it: '{target} è circondat{target_sexend} da un globo di protezione (di gas)'
+    en: '{target} is surrounded by a globe of protection (gas)'
+  wear_off:
+    it: 'Pensi sia meglio evitare i draghi che soffiano gas adesso.'
+    en: 'You think it would be best to avoid gas breathing dragons now'
+  expiring:
+    it: 'Il tuo globo contro il soffio gassoso inizia a pulsare fortemente.'
+    en: 'Your globe against gas breath starts to pulse strongly.'

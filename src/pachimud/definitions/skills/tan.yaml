@@ -1,0 +1,134 @@
+# Abilita' (comando `tan`): ricavare pelli e armature da un cadavere (barbari, guerrieri e ranger). La
+# insegnano le gilde di guerrieri e barbari. I testi stanno qui, per lingua; `hide.<tipo>` e `kind.<oggetto>` danno i nomi.
+skill_id: tan
+kind: skill
+name: tan
+description: Make hides and armor from a carcass.
+levels:
+  barbarian: 7
+  warrior: 7
+  ranger: 7
+messages:
+  errors.mounted:
+    it: Non da questa cavalcatura, non puoi!
+    en: Not from this mount you cannot!
+  errors.class:
+    it: Cosa credi di essere, un conciatore?
+    en: What do you think you are, a tanner?
+  errors.what:
+    it: Conciare cosa?
+    en: Tan what?
+  errors.kind:
+    it: Lo vedo, ma cosa vuoi farci?
+    en: I see that, but what do you wanna make?
+  errors.not_here:
+    it: Dov'è finita quella carcassa?
+    en: Where did that carcass go?
+  errors.unskilled:
+    it: Non sai come si concia una pelle.
+    en: You don't know how to tan a hide.
+  errors.not_corpse:
+    it: Mi dispiace, questa non è una carcassa.
+    en: Sorry, this is not a carcass.
+  errors.nothing_left:
+    it: Mi dispiace, della carcassa non è rimasto niente con cui fare un oggetto.
+    en: Sorry, nothing left of the carcass to make an item with.
+  errors.illegal:
+    it: Tipo di equipaggiamento non valido!
+    en: Illegal type of equipment!
+  player.fail:
+    it: Ti accanisci su {object} ma riesci solo a rovinare la pelle.
+    en: You hack at {object} but manage to only destroy the hide.
+  room.fail:
+    it: "{player} prova a scuoiare {object} per la pelle, ma la rovina."
+    en: "{player} tries to skin {object} for its hide, but destroys it."
+  player.done:
+    it: Ti accanisci su {object} e alla fine ottieni {kind}.
+    en: You hack at {object} and finally make the {kind}.
+  room.done:
+    it: "{player} scuoia {object} per la pelle."
+    en: "{player} skins {object} for its hide."
+  object.short:
+    it: "{kind} di {hide}"
+    en: "a {hide} {kind}"
+  object.long:
+    it: "{short} giace qui."
+    en: "{short} lies here."
+  kind.shield:
+    it: uno scudo
+    en: shield
+  kind.jacket:
+    it: una giacca
+    en: jacket
+  kind.boots:
+    it: un paio di stivali
+    en: pair of boots
+  kind.gloves:
+    it: un paio di guanti
+    en: pair of gloves
+  kind.leggings:
+    it: un paio di gambali
+    en: set of leggings
+  kind.sleeves:
+    it: un paio di maniche
+    en: set of sleeves
+  kind.helmet:
+    it: un elmo
+    en: helmet
+  kind.bag:
+    it: una borsa
+    en: bag
+  hide.leather:
+    it: cuoio
+    en: leather
+  hide.human:
+    it: cuoio umano
+    en: human leather
+  hide.elf:
+    it: pelle d'elfo
+    en: elf hide
+  hide.dwarf:
+    it: pelle di nano
+    en: dwarf hide
+  hide.halfling:
+    it: pelle di halfling
+    en: halfling hide
+  hide.gnome:
+    it: pelle di gnomo
+    en: gnome hide
+  hide.reptile:
+    it: pelle di rettile
+    en: reptile hide
+  hide.dragon:
+    it: pelle di drago
+    en: dragon hide
+  hide.rotting:
+    it: pelle marcescente
+    en: rotting hide
+  hide.orc:
+    it: pelle d'orco
+    en: orc hide
+  hide.goblin:
+    it: pelle di goblin
+    en: goblin hide
+  hide.insect:
+    it: pelle d'insetto
+    en: insectoid hide
+  hide.hairy:
+    it: cuoio peloso
+    en: hairy leather
+  hide.feathery:
+    it: pelle piumata
+    en: feathery hide
+  hide.giant:
+    it: pelle di gigante
+    en: giantish hide
+  hide.snake:
+    it: pelle di serpente
+    en: snake hide
+  hide.troll:
+    it: cuoio di troll
+    en: troll leather
+  hide.drow:
+    it: pelle di drow
+    en: drow hide

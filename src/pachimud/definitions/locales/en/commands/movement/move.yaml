@@ -1,0 +1,37 @@
+move:
+  help:
+    usage: <direction>
+    description: Moves you through an exit.
+  player:
+    moved: You move {direction}.
+    appears: You appear in the room.
+    disappears: You disappear from the room.
+  room:
+    left: '{player} leaves {direction}.'
+    entered: '{player} arrives from {direction}.'
+    appears: '{player} appears in the room.'
+    disappears: '{player} disappears from the room.'
+  no_fly:
+    lost: "You lose your flight: nothing can fly here."
+    denied: "Nothing can fly here."
+  stay_zone:
+    vanishes: "{object} vanishes: it cannot leave its zone."
+  fall:
+    you: "You lose your footing and plunge from the cloud!"
+    landed: "You land heavily."
+  errors:
+    no_exit: You can't go that way.
+    zone_level: "You are too experienced for this zone: you cannot enter it."
+    fighting: "No way! You are fighting!"
+    door_closed: The door is closed.
+    door_closed_male: The {door} is closed.
+    door_closed_female: The {door} is closed.
+    climb_only: You can only go that way by flying or climbing!
+    too_tired: You are too tired to move.
+    mount_exhausted: Your mount is exhausted.
+    need_boat: You need a boat to go in that direction.
+    need_fly: You need to fly to go that way!
+    need_gills: You would need gills to go that way!
+    mount_needs_fly_or_swim: Your mount needs to be able to fly or swim to go in that direction.
+    no_room: You are nowhere.
+    not_implemented: Not implemented yet.

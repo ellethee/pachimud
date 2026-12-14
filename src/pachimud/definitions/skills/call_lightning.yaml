@@ -1,0 +1,53 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: call_lightning
+kind: spell
+item_types: [potion, scroll, staff]
+name: call lightning
+description: Call lightning.
+element: elec
+levels:
+  cleric: 45
+  druid: 18
+mana: 20
+beats: 36
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 50
+handler: call_lightning
+messages:
+  name:
+    it: Chiama fulmine
+    en: call lightning
+  kill.you:
+    it: Il tuo colpo fulminante uccide {target}
+    en: Your lightning strike kills {target}.
+  kill.victim:
+    it: Vieni fulminato a morte dal lampo di luce lanciato da {player}
+    en: You are struck dead by the flash of light {player} threw.
+  kill.room:
+    it: Il cadavere di {target} sfrigola sotto l'impatto del fulmine lanciato da {player}
+    en: '{target}''s corpse sizzles under the impact of {player}''s lightning.'
+  miss.you:
+    it: Il tuo fulmine colpisce il terreno davanti a {target}, colpo a vuoto
+    en: Your lightning hits the ground in front of {target}; a clean miss.
+  miss.victim:
+    it: Un fulmine lanciato da {player} colpisce il terreno.
+    en: A lightning bolt thrown by {player} hits the ground.
+  miss.room:
+    it: '{target} fa uno scatto indietro giusto in tempo per schivare il fulmine di {player}'
+    en: '{target} jumps back just in time to dodge the lightning of {player}.'
+  hit.you:
+    it: Colpisci {target} con la tua scarica elettrica, bersaglio centrato
+    en: You hit {target} with your electric discharge; right on target.
+  hit.victim:
+    it: Vieni colpito dalla scarica elettrica di {player}, Ouch!
+    en: You are hit by {player}'s electric discharge, Ouch!
+  hit.room:
+    it: '{target} urla di dolore quando la scarica elettrica di {player} l{target_sexend} penetra'
+    en: '{target} screams in pain as {player}''s electric discharge strikes.'
+  no_weather:
+    it: Le condizioni atmosferiche adatte non ci sono.
+    en: The proper atmospheric conditions are not at hand.

@@ -1,0 +1,4 @@
+load:
+  help:
+    usage: load <missile>
+    description: Loads an arrow or bolt into the missile weapon you wield (also `notch`).

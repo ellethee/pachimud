@@ -1,0 +1,6 @@
+# Alias e metadati dei comandi del gruppo 'shop' (Negozi). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  buy: {min_position: STANDING}
+  sell: {min_position: STANDING}
+  list: {min_position: STANDING}
+  value: {min_position: RESTING}

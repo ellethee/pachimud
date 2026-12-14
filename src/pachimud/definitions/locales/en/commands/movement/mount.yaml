@@ -1,0 +1,29 @@
+mount:
+  help:
+    usage: mount <target>
+    description: Climb onto a rideable creature.
+  player:
+    snarl: "{target} snarls and attacks!"
+    dodge: "{target} moves out of the way, you fall on your butt."
+    start: You hop on {target}'s back.
+    fail: "You try to ride {target}, but fall on your butt."
+    fall: You lose control and fall off of {target}.
+    learn: You learn from your mistake.
+  target:
+    start: '{player} hops on your back!'
+    fail: '{player} tries to ride you, but falls on their butt.'
+    fall: '{player} loses control and falls off of you.'
+  room:
+    snarl: 'As {player} tries to mount {target}, {target} attacks!'
+    dodge: 'As {player} tries to mount {target}, {target} moves out of the way.'
+    start: '{player} hops on {target}''s back.'
+    fail: '{player} tries to ride {target}, but falls on their butt.'
+    fall: '{player} loses control and falls off of {target}.'
+  errors:
+    cannot_ride: You can't ride things!
+    not_standing: Your mount must be standing.
+    already_mounted: You can't mount {target}. You are already riding {current_mount}.
+    not_yours: '{target} is somebody else''s personal mount.'
+    tied: '{target} is tied up by somebody else and will not let you.'
+    not_rideable: You can't mount {target}.
+    already_ridden: '{target} is already ridden by {raider}.'

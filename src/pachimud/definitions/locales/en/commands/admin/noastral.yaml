@@ -1,0 +1,7 @@
+noastral:
+  help:
+    usage: noastral
+    description: "Toggles SYS_NOASTRAL: with noastral nobody can travel the astral plane (astral walk and probability travel)."
+  player:
+    "on": "You shift the astral planes and make astral travel impossible."
+    "off": "You shift the planes and allow astral travel."

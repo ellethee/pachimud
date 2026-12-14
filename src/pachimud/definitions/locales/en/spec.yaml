@@ -1,0 +1,6 @@
+spec:
+  velenoso:
+    victim: "{player} bites you!"
+    room: "{player} bites {target}!"
+  guardia_cittadina:
+    room: "{player} shouts 'Halt, murderer! In the name of the law!'"

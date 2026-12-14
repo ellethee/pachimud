@@ -1,0 +1,7 @@
+nokill:
+  help:
+    usage: nokill
+    description: "Attiva o disattiva SYS_NOKILL: con nokill nessuno può attaccare un altro giocatore."
+  player:
+    "on": "Uccisioni disattivate."
+    "off": "Uccisioni attivate."

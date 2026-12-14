@@ -1,0 +1,8 @@
+# Una linea di carrozza di esempio (`docs/trasporti.md`): dalla piazza di Ravnfjord al Vicolo Buio e a un'altra fermata.
+transports:
+  - id: ravn_linea1
+    name: Linea 1 di Ravnfjord
+    kind: coach
+    vehicle_room: 400090
+    stops: [400000, 400002, 400032]
+    stop_seconds: 12

@@ -1,0 +1,38 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psychic_impersonation
+kind: spell
+item_types: [scroll, wand, staff]
+name: psychic impersonation
+description: Psychic impersonation.
+levels:
+  psi: 3
+mana: 50
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PSYCHIC_IMPERSONATION
+  duration: level * 2 // 10
+  unless_affected:
+  - PSYCHIC_IMPERSONATION
+messages:
+  name:
+    it: Travestimento psichico
+    en: psychic impersonation
+  already:
+    it: Stai già provando a impersonare qualcun altro.
+    en: You are already trying to impersonate someone else.
+  target:
+    it: Modifichi i tuoi lineamenti con la sola concentrazione.
+    en: You change your features by concentration alone.
+  room:
+    it: I lineamenti di {target} cambiano sotto i tuoi occhi!
+    en: '{target}''s features change before your eyes!'
+  wear_off:
+    it: I tuoi lineamenti tornano normali.
+    en: Your features return to normal.

@@ -1,0 +1,38 @@
+# Abilita' (comando `carve`): ricavare razioni dai cadaveri (ranger). I testi stanno qui, per lingua.
+skill_id: ration
+kind: skill
+name: ration
+description: Carve rations from corpses.
+levels:
+  ranger: 2
+messages:
+  errors.unskilled:
+    it: Meglio lasciare il lavoro di coltello a chi lo sa fare.
+    en: Best leave the carving to the skilled.
+  errors.not_here:
+    it: Non c'è qui.
+    en: That's not here.
+  errors.not_corpse:
+    it: Non puoi affettarlo!
+    en: You can't carve that!
+  errors.no_meat:
+    it: Non è rimasta della buona carne.
+    en: There is no good meat left on it.
+  errors.mana:
+    it: Non hai la concentrazione per farlo.
+    en: You don't have the concentration to do this.
+  player.fail:
+    it: Non riesci a trovare i pezzi migliori del cadavere.
+    en: You can't seem to locate the choicest parts of the corpse.
+  player.done:
+    it: Affetti una bella razione.
+    en: You carve up a fat ration.
+  room.done:
+    it: "{player} affetta {object} e ne ricava una sana razione."
+    en: "{player} carves up {object} and creates a healthy ration."
+  object.short:
+    it: "una razione di {name}"
+    en: "a ration of {name}"
+  object.long:
+    it: "Una razione di {name} giace a terra."
+    en: "A ration of {name} is lying on the ground."

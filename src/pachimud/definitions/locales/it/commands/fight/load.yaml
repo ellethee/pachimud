@@ -1,0 +1,4 @@
+load:
+  help:
+    usage: load <proiettile>
+    description: Incocca una freccia o un dardo nell'arma da lancio che impugni (anche `notch`).

@@ -1,0 +1,8 @@
+reloadlocale:
+  help:
+    usage: reloadlocale
+    description: "Ricarica i cataloghi di traduzione senza riavviare il server."
+  player:
+    done: "Cataloghi ricaricati ({keys} chiavi)."
+  errors:
+    failed: "Ricarica fallita, restano i cataloghi precedenti: {error}"

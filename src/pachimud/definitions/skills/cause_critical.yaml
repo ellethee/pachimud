@@ -1,0 +1,52 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cause_critical
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: cause critical wounds
+description: Cause critical wounds.
+levels:
+  cleric: 16
+  druid: 16
+mana: 11
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 20
+effects:
+- type: damage
+  amount: dice(3, 8) + 3
+  to_hit: true
+messages:
+  name:
+    it: Causa critiche
+    en: cause critical wounds
+  kill.you:
+    it: Uccidi selvaggiamente {target}
+    en: You savagely kill {target}.
+  kill.victim:
+    it: '{player} ti infligge dei dolori atroci. Poi, piu'' nulla.'
+    en: '{player} inflicts atrocious pain on you. Then, nothing more.'
+  kill.room:
+    it: '{player} assale selvaggiamente {target}, che muore dal dolore'
+    en: '{player} savagely assaults {target}, who dies in agony.'
+  miss.you:
+    it: Non riesci a colpire {target}..
+    en: You can't hit {target}..
+  miss.victim:
+    it: L'incantesimo di {player} e' sprecato perche' tu schivi il colpo
+    en: '{player}''s spell is wasted because you dodge the blow.'
+  miss.room:
+    it: L'incantesimo di {player} e' sprecato perche' {target} schiva il colpo
+    en: '{player}''s spell is wasted because {target} dodges the blow.'
+  hit.you:
+    it: Il tocco della tua mano genera atroci dolori nel corpo di {target}
+    en: The touch of your hand causes atrocious pain in {target}'s body.
+  hit.victim:
+    it: Vieni quasi del tutto sopraffatto dal dolore non appena {player} ti tocca
+    en: You are almost overwhelmed by pain as {player} touches you.
+  hit.room:
+    it: '{target} strilla non appena {player} l{target_sexend} ferisce selvaggiamente'
+    en: '{target} screams as {player} savagely wounds the victim.'

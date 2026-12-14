@@ -1,0 +1,4 @@
+disarm:
+  help:
+    usage: disarm [target]
+    description: Knocks your opponent's weapon from their grasp (warriors, monks, barbarians, rangers, paladins).

@@ -1,0 +1,12 @@
+unmount:
+  help:
+    usage: unmount
+    description: Scendi dalla creatura cavalcabile che stai montando.
+  player:
+    stop: Scendi da {target}.
+  target:
+    stop: '{player} scende da te.'
+  room:
+    stop: '{player} scende da {target}.'
+  errors:
+    not_mounted: Non stai montando nessuna creatura.

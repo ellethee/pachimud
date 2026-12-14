@@ -1,0 +1,7 @@
+# Lingua: la lingua della razza si sa al 95%, le altre si imparano dal maestro di lore.
+skill_id: lang_ogre
+kind: skill
+name: ogre
+description: The ogre language.
+levels: {}
+messages: {}

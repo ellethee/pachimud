@@ -1,0 +1,7 @@
+# Lingua (Necromantica): si impara dal maestro di lingue, la propria di razza si sa dall inizio.
+skill_id: lang_necromantic
+kind: skill
+name: necromantic
+description: The necromantic language.
+levels: {}
+messages: {}

@@ -1,0 +1,38 @@
+# Magia: come `forza` ma ancora piu' forte (+5-9). Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: titans_strength
+kind: spell
+item_types:
+- potion
+- scroll
+- wand
+- staff
+- ointment
+name: titans strength
+description: Titans strength.
+mana: 30
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: TITANS_STRENGTH
+  duration: 2 * level
+  apply:
+    strength: number(5, 9)
+messages:
+  name:
+    it: Forza dei titani
+    en: titans strength
+  target:
+    it: Senti la forza di un titano scorrerti nei muscoli.
+    en: You feel the strength of a titan in your muscles.
+  room:
+    it: '{target} sembra incredibilmente più forte!'
+    en: '{target} seems incredibly stronger!'
+  wear_off:
+    it: Non hai più la forza di un titano.
+    en: You no longer have a titan's strength.

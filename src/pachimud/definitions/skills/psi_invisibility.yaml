@@ -1,0 +1,36 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: psi_invisibility
+kind: skill
+item_types: [scroll, wand, staff, ointment]
+name: psi invisibility
+description: Psi invisibility.
+levels:
+  psi: 1
+messages:
+  name:
+    it: Invisibilità psionica
+    en: psi invisibility
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Trovati un mago se vuoi diventare invisibile!
+    en: Get a mage if you want to go invisible!
+  untrained:
+    it: Non sei in grado di piegare la luce.
+    en: You are unable to bend light.
+  energy:
+    it: Non hai abbastanza potere mentale per nasconderti.
+    en: You don't have enough mental power to hide yourself.
+  already:
+    it: Sei già invisibile.
+    en: You're already invisible.
+  fail:
+    it: Non riesci a piegare la luce in questo momento.
+    en: You cannot seem to bend light right now.
+  fail_room:
+    it: '{player} svanisce brevemente alla vista.'
+    en: '{player} fades from view briefly.'

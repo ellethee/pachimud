@@ -1,0 +1,30 @@
+---
+resets:
+  mobs:
+    - mob_vnum: 400000
+      max_existing: 1
+      room_vnum: 400001
+      room_limit: 1
+      inventory:
+        - obj_vnum: 400000
+          max_existing: 1
+          if_flag: true
+          wear_slot: WIELD
+        - obj_vnum: 400001
+          max_existing: 1
+          if_flag: true
+          wear_slot: INVENTORY
+          contains:
+            - obj_vnum: 400002
+              max_existing: 1
+              if_flag: true
+
+objects:
+  - obj_vnum: 400000
+    max_existing: 1
+    room_vnum: 400001
+
+doors:
+  - room_vnum: 400001
+    direction: NORTH
+    state: OPEN

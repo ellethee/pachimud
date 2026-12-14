@@ -1,0 +1,17 @@
+tell:
+  help:
+    usage: tell <bersaglio> <messaggio>
+    description: Invia un messaggio privato a un altro giocatore.
+  player:
+    sent: Messaggio inviato a {target}{afk}.
+    afk: " (che è AFK)"
+  target:
+    message: '{sender} ti dice: {message}'
+  room:
+    message: '{sender} dice a {target}'
+  errors:
+    not_found: Non c'è nessuno con quel nome.
+    self: Parlare a se stessi può essere utile, a volte...
+    too_far: Quella persona non è abbastanza vicina per sentirti.
+    npc_busy: '{target} sta ancora pensando alla tua ultima frase.'
+    npc_silent: '{target} ti guarda senza rispondere.'

@@ -1,0 +1,7 @@
+# Lingua (Antica): si impara dal maestro di lingue, la propria di razza si sa dall inizio.
+skill_id: lang_ancient
+kind: skill
+name: ancient
+description: The ancient language.
+levels: {}
+messages: {}

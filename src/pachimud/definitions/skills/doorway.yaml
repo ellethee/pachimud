@@ -1,0 +1,48 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: doorway
+kind: skill
+item_types: [scroll, wand, staff]
+name: doorway
+description: Doorway.
+levels:
+  psi: 3
+messages:
+  name:
+    it: Porta dimensionale
+    en: doorway
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: La tua mente non è abbastanza sviluppata per farlo.
+    en: Your mind is not developed enough to do this.
+  untrained:
+    it: Non hai allenato la tua mente per farlo.
+    en: You have not trained your mind to do this.
+  nobody:
+    it: Non riesci a percepire quella persona da nessuna parte.
+    en: You can't sense that person anywhere.
+  fuzzy:
+    it: I piani sono confusi, non puoi aprire portali!
+    en: The planes are fuzzy, you cannot portal!
+  weak:
+    it: La tua mente non è abbastanza forte.
+    en: Your mind is not strong enough.
+  fail:
+    it: Non riesci ad aprire un portale in questo momento.
+    en: You cannot open a portal at this time.
+  fail_room:
+    it: '{player} sembra sparire per un istante, poi ritorna!'
+    en: '{player} seems to briefly disappear, then returns!'
+  ok:
+    it: Chiudi gli occhi, apri un portale e lo attraversi velocemente.
+    en: You close your eyes and open a portal and quickly step through.
+  ok_room:
+    it: '{player} chiude gli occhi e appare un portale scintillante! {player} lo attraversa e il portale svanisce!'
+    en: '{player} closes their eyes and a shimmering portal appears! {player} steps through and the portal disappears!'
+  arrive:
+    it: Un portale appare davanti a te e {player} lo attraversa!
+    en: A portal appears before you and {player} steps through!

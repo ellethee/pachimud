@@ -1,0 +1,32 @@
+# Abilita' di classe; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: heroic_rescue
+kind: skill
+name: heroic rescue
+description: Rescue a companion heroically.
+levels:
+  paladin: 15
+messages:
+  errors.peaceful:
+    it: Ma chi avrebbe bisogno di essere salvato in un posto cosi' tranquillo?
+    en: But who would need to be rescued in such a peaceful place?
+  errors.no_battle:
+    it: Ma qui non c'e' nessuna battaglia!?!?
+    en: But there is no battle here!?!?
+  player.fail:
+    it: Cerchi di farti largo fino alla prima linea, ma inciampi.
+    en: You try to plow your way to the front of the battle but stumble.
+  room.done:
+    it: '{player} balza eroicamente in prima linea!'
+    en: '{player} leaps heroically to the front of the battle!'
+  player.charge:
+    it: CARICA!! Ti lanci in prima linea come un treno in corsa!
+    en: CHARGE!! You streak to the front of the battle like a runaway train!
+  target.done:
+    it: '{player} balza in tuo soccorso, sei confuso!'
+    en: '{player} leaps to your rescue, you are confused!'
+  player.done:
+    it: Salvi {target}!
+    en: You rescue {target}!
+  errors.nobody:
+    it: Non riesci a capire chi salvare!
+    en: You can't seem to figure out whom to rescue!

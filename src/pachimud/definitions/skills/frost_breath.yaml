@@ -1,0 +1,38 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: frost_breath
+kind: skill
+item_types: [potion, scroll]
+name: frost breath
+description: Breath weapon of monsters (frost).
+element: cold
+messages:
+  name:
+    it: Soffio gelido
+    en: frost breath
+  kill.you:
+    it: 'Il tuo soffio di gelo congela {target}!'
+    en: 'Your frost breath freezes solid {target}!'
+  kill.victim:
+    it: 'Il soffio di gelo di {player} ti congela!'
+    en: '{player}''s frost breath freezes solid you!'
+  kill.room:
+    it: 'Il soffio di gelo di {player} congela {target}!'
+    en: '{player}''s frost breath freezes solid {target}!'
+  miss.you:
+    it: 'Il tuo soffio di gelo non scalfisce {target}.'
+    en: 'Your frost breath leaves {target} unscathed.'
+  miss.victim:
+    it: 'Il soffio di gelo di {player} non ti fa nulla.'
+    en: '{player}''s frost breath does nothing to you.'
+  miss.room:
+    it: 'Il soffio di gelo di {player} non scalfisce {target}.'
+    en: '{player}''s frost breath leaves {target} unscathed.'
+  hit.you:
+    it: 'Il tuo soffio di gelo gela {target}.'
+    en: 'Your frost breath freezes {target}.'
+  hit.victim:
+    it: 'Il soffio di gelo di {player} ti gela!'
+    en: '{player}''s frost breath freezes you!'
+  hit.room:
+    it: 'Il soffio di gelo di {player} gela {target}.'
+    en: '{player}''s frost breath freezes {target}.'

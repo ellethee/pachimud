@@ -1,0 +1,28 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: slow_poison
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: slow poison
+description: Slow poison.
+levels:
+  druid: 6
+  paladin: 10
+  ranger: 10
+mana: 20
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+handler: slow_poison
+messages:
+  name:
+    it: Rallenta veleno
+    en: slow poison
+  target:
+    it: Ti senti un po' meglio!
+    en: You feel a little better!
+  room:
+    it: '{target} sembra migliorare.'
+    en: '{target} seems to improve.'

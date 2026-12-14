@@ -1,0 +1,76 @@
+# Le tabelle di `wear`, `equipment` e degli `APPLY_*` degli oggetti indossati. La logica (scelta dello
+# slot, regole sulle mani, restrizioni) resta in Python (character/equipment.py). Le posizioni sono i nomi di `ObjectWearPosition`: sono
+# fisse nel codice (si salvano col personaggio), uno strato non ne aggiunge. I flag di indossabilita' sono quelli di `object_wear` in
+# flags.yaml, e i loro alias (`WAISTE`, `EARS`...) valgono anche qui.
+# Uno strato dopo aggiunge una voce a una mappa con una chiave nuova, la ridefinisce con una che c'e' gia', la toglie con `-chiave: ~`;
+# una lista si sostituisce intera, `+lista: [...]` aggiunge in coda e `-lista: [...]` toglie (config/tables.py).
+
+# Le parole di `wear <oggetto> <dove>` -> il flag che chiedono. Si possono abbreviare: vince la prima che combacia,
+# in quest'ordine.
+keywords:
+  finger: FINGER
+  neck: NECK
+  body: BODY
+  head: HEAD
+  legs: LEGS
+  feet: FEET
+  hands: HANDS
+  arms: ARMS
+  about: ABOUT
+  waist: WAIST
+  wrist: WRIST
+  wield: WIELD
+  hold: HOLD
+  shield: SHIELD
+  back: BACK
+  ears: EAR
+  eyes: EYE
+
+# L'ordine con cui `wear` (senza `<dove>`) sceglie lo slot: vince l'ultimo flag che l'oggetto ha. `BACK` vale
+# solo per i contenitori, `WIELD` solo per `wield`.
+chain: [HOLD, SHIELD, FINGER, NECK, WRIST, WAIST, ARMS, HANDS, FEET, LEGS, ABOUT, HEAD, BODY, WIELD, BACK, EYE, EAR]
+
+# Le posizioni di ogni flag: un indumento va nella prima libera. `WIELD`, `HOLD` e `SHIELD` hanno in piu' le regole sulle mani (Python).
+slots:
+  FINGER: [FINGER_L, FINGER_R]
+  NECK: [NECK_1, NECK_2]
+  WRIST: [WRIST_L, WRIST_R]
+  EAR: [EAR_L, EAR_R]
+  BODY: [BODY]
+  HEAD: [HEAD]
+  LEGS: [LEGS]
+  FEET: [FEET]
+  HANDS: [HANDS]
+  ARMS: [ARMS]
+  ABOUT: [ABOUT]
+  WAIST: [WAIST]
+  BACK: [BACK]
+  EYE: [EYES]
+  SHIELD: [SHIELD]
+  WIELD: [WIELD]
+  HOLD: [HOLD]
+
+# L'ordine di `equipment` e la numerazione di `remove <n>`.
+show_order: [LIGHT, FINGER_R, FINGER_L, NECK_1, NECK_2, BODY, HEAD, LEGS, FEET, HANDS, ARMS, SHIELD, ABOUT, WAIST, WRIST_R, WRIST_L, WIELD,
+             HOLD, BACK, EAR_R, EAR_L, EYES, FACE, LOADED]
+
+# `apply_ac`: quanto conta il valore di un'armatura in ogni posizione.
+armor_factor: {BODY: 3, HEAD: 2, LEGS: 2, FEET: 1, HANDS: 1, ARMS: 1, SHIELD: 1, BACK: 2, ABOUT: 3}
+
+# `ANTI_<nome>` dei flag degli oggetti che non e' l'id della classe -> id della classe (per il resto vale `ANTI_<ID CLASSE>`, anche
+# per le classi dei pacchetti).
+anti_classes: {FIGHTER: warrior, PSIONIST: psi}
+
+# `anti_barbarian_stuff`: un oggetto con uno di questi flag (alone, brusio, magico, benedetto, maledetto) non lo usa un barbaro.
+anti_barbarian: [GLOW, HUM, MAGIC, BLESS, NODROP, NO_DROP]
+
+# Gli `APPLY_*` che cambiano un punteggio o un massimo (`affect_modify`) -> l'attributo del personaggio; gli altri (CA, tiro per
+# colpire, danno, tiri salvezza) si leggono dagli oggetti indossati quando servono.
+stat_apply: {STR: strength, DEX: dexterity, CON: constitution, INT: intelligence, WIS: wisdom, CHR: charisma, HIT: hit_points_max,
+             MANA: mana_max, MOVE: move_max, CHAR_HEIGHT: height, CHAR_WEIGHT: weight}
+
+# `APPLY_BACKSTAB`... -> l'abilita' di cui cambiano la percentuale.
+skill_apply: {BACKSTAB: backstab, KICK: kick, SNEAK: sneak, HIDE: hide, BASH: bash, PICK: pick_lock, STEAL: steal, TRACK: hunt}
+
+# I bit `IMM_*` (`APPLY_IMMUNE`, `APPLY_SUSC`, `APPLY_M_IMMUNE`) -> `ResistanceFlags` (gli altri bit non hanno un equivalente).
+immunity: {1: FIRE, 2: COLD, 4: LIGHTNING, 8: ENERGY, 16: BASH, 32: PIERCE, 64: SLASH, 128: ACID, 256: POISON}

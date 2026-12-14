@@ -1,0 +1,121 @@
+# Il catalogo dei flag validi di stanze, mob, oggetti e uscite: `pachimud validate` li controlla, `pachimud json-schema` ne fa
+# `flags.json` (le liste di scelta dell'editor). Per ogni flag: il nome canonico (maiuscolo, con `_`), gli alias accettati dai YAML
+# (`STAY-ZONE`, `NOVOLO`...) e la descrizione per lingua. `implemented: false` segna un flag valido che il gioco non legge ancora
+# (inerte: `validate --strict` lo segnala come `flag-inert`); il default e' `true`.
+# `implies: [...]` (solo stanze): una stanza col flag ha anche questi (`SERVICE`).
+# Uno strato dopo (estensione, `extra_definition_paths`) aggiunge un flag con una chiave nuova, ne ridefinisce i campi con una che
+# c'e' gia' (`+aliases: [...]` aggiunge alias) e lo toglie con `-NOME: ~` (config/tables.py). I tipi sono fissi: room, mob,
+# object_extra, object_wear, exit.
+room:
+  DARK:          {description: {it: "Buia: servono sorgenti di luce.", en: "Dark: a light source is needed."}}
+  DEATH:         {description: {it: "Mortale: chi entra muore.", en: "Deadly: whoever enters dies."}}
+  NO_MOB:        {description: {it: "Vietata ai mob che vagano.", en: "Closed to wandering mobs."}}
+  INDOORS:       {description: {it: "Al chiuso: niente meteo, costo di movimento maggiore.", en: "Indoors: no weather, higher movement cost."}}
+  PEACEFUL:      {description: {it: "Pacifica: non si combatte.", en: "Peaceful: no fighting."}}
+  NO_STEAL:      {description: {it: "Non si ruba.", en: "No stealing."}}
+  NO_SUMMON:     {aliases: [NO_PORTALS, NOPORTALI], description: {it: "Niente evocazioni, portali o teletrasporti da e verso la stanza.", en: "No summoning, portals or teleports to or from the room."}}
+  NO_MAGIC:      {description: {it: "Niente magia (restano abilita' e poteri mentali).", en: "No magic (skills and mind powers still work)."}}
+  TUNNEL:        {description: {it: "Tunnel: ci stanno pochi personaggi e non ci si evoca.", en: "Tunnel: few characters fit and nobody can be summoned in."}}
+  PRIVATE:       {description: {it: "Privata: al massimo due personaggi.", en: "Private: at most two characters."}}
+  SILENCE:       {description: {it: "Silenziata: nessun suono.", en: "Silent: no sound."}}
+  NO_DEATH:      {description: {it: "Non si muore: si torna a meta' dei PF e si fugge.", en: "No dying: back to half hit points, then flee."}}
+  SAVE_ROOM:     {description: {it: "Gli oggetti a terra restano dopo il riavvio.", en: "Objects on the floor survive a reboot."}}
+  NO_TRACK:      {description: {it: "Il tracciamento si interrompe qui.", en: "Tracking stops here."}}
+  NO_MIND:       {description: {it: "Niente poteri mentali (restano magia e abilita').", en: "No mind powers (magic and skills still work)."}}
+  BRIGHT:        {description: {it: "Illuminata: si vede anche senza luce.", en: "Bright: visible without a light."}}
+  NO_ASTRAL:     {description: {it: "Niente viaggio astrale.", en: "No astral travel."}}
+  NO_REGAIN:     {description: {it: "Non si recuperano PF, mana e movimento.", en: "No regeneration."}}
+  NO_TAKE_ALL:   {description: {it: "`get all` non funziona (stanza delle donazioni).", en: "`get all` does not work (donation room)."}}
+  BANK:          {description: {it: "La stanza e' una banca.", en: "The room is a bank."}}
+  NO_WHERE:      {aliases: [NODOVE], description: {it: "Chi e' qui non puo' usare `where`.", en: "`where` cannot be used from here."}}
+  NO_POSITION:   {aliases: [NOPOSIZIONE], description: {it: "Chi e' qui non si trova con `where` da altre stanze.", en: "Whoever is here cannot be found with `where` from other rooms."}}
+  NO_FLY:        {aliases: [NOVOLO], description: {it: "Entrando si perde il volo e non si puo' riottenere.", en: "Flight is lost on entering and cannot be regained."}}
+  NO_DROPPING:   {aliases: [NOPOSO], description: {it: "Non si posano oggetti a terra.", en: "Nothing can be dropped on the floor."}}
+  NO_THROW:      {aliases: [NON_LANCIABILE], description: {it: "Non si lancia nulla.", en: "Nothing can be thrown."}}
+  NO_MOB_EXT:    {aliases: [VIETATA_AI_MOB_ESTESA], description: {it: "Vietata ai mob anche se inseguono o fuggono.", en: "Closed to mobs even when hunting or fleeing."}}
+  SERVICE:       {aliases: [SERVIZIO], implies: [NO_STEAL, NO_SUMMON, NO_MOB, NO_TRACK, INDOORS, PEACEFUL, NO_THROW, NO_DEATH, BRIGHT], description: {it: "Stanza di servizio: vale come NO_STEAL, NO_SUMMON, NO_MOB, NO_TRACK, INDOORS, PEACEFUL, NO_THROW, NO_DEATH, BRIGHT.", en: "Service room: counts as NO_STEAL, NO_SUMMON, NO_MOB, NO_TRACK, INDOORS, PEACEFUL, NO_THROW, NO_DEATH, BRIGHT."}}
+  ARENA:         {description: {it: "Arena: combattimento giocatore contro giocatore.", en: "Arena: player versus player combat."}}
+  TAVERN:        {aliases: [TAVERNA], description: {it: "Taverna: `menu`, `meal` (consumo) e `treat` (offro) servono il piatto del giorno del negoziante presente, sempre aperta.", en: "Tavern: `menu`, `meal` and `treat` serve the dish of the day of the shopkeeper present, always open."}}
+  MARKET_STALLS: {aliases: [BANCARELLE], description: {it: "Le bancarelle del mercato: qui si produce, si affiggono le inserzioni e si fanno le compravendite (`market`).", en: "The market stalls: here you produce, post listings and trade (`market`)."}}
+  TRANSPORT:     {aliases: [TRASPORTO], description: {it: "E' il mezzo di una linea di trasporto pubblico (carrozza, battello): si sale con `enter`, si scende con `leave`, `route` mostra la linea.", en: "The vehicle of a public transport line (coach, ferry): `enter` boards, `leave` gets off, `route` shows the line."}}
+mob:
+  SENTINEL:        {description: {it: "Sentinella: non vaga.", en: "Sentinel: does not wander."}}
+  NOCHASE:         {description: {it: "Non insegue chi fugge.", en: "Does not chase."}}
+  SCAVENGER:       {description: {it: "Spazzino: raccoglie gli oggetti a terra.", en: "Scavenger: picks up items on the floor."}}
+  NICE_THIEF:      {description: {it: "Tollera i ladri: non attacca chi lo deruba.", en: "Tolerates thieves."}}
+  AGGRESSIVE:      {description: {it: "Aggressivo: attacca i giocatori.", en: "Aggressive: attacks players."}}
+  STAY_ZONE:       {aliases: [STAY_AREA], description: {it: "Resta nella sua zona.", en: "Stays in its zone."}}
+  WIMPY:           {description: {it: "Vigliacco: fugge quando e' ferito.", en: "Wimpy: flees when hurt."}}
+  ANNOYING:        {description: {it: "Irritante: lo attaccano anche altri mob.", en: "Annoying: other mobs attack it."}}
+  IMMORTAL:        {description: {it: "Immortale: non si uccide.", en: "Immortal: cannot be killed."}}
+  DEADLY:          {description: {it: "Veleno mortale.", en: "Deadly poison."}}
+  META_AGG:        {aliases: [META_AGGRESSIVE], description: {it: "Molto aggressivo: attacca anche altri mob.", en: "Very aggressive: attacks mobs too."}}
+  GUARDIAN:        {aliases: [GUARDING], description: {it: "Fa la guardia al suo padrone.", en: "Guards its master."}}
+  HUGE:            {description: {it: "Enorme: solo i giganti lo pugnalano o lo buttano a terra; non si sposta con la mente.", en: "Huge: only giants can backstab or bash it; it cannot be moved with the mind."}}
+  MAGIC_USER:      {aliases: [MAGE], description: {it: "Si comporta da mago.", en: "Behaves as a mage."}}
+  WARRIOR:         {description: {it: "Si comporta da guerriero.", en: "Behaves as a warrior."}}
+  NO_OPINIONS:     {aliases: [NO_OPINIONI], description: {it: "Non prova mai odio ne' paura.", en: "Never feels hatred or fear."}}
+  NO_SUMMONABLE:   {aliases: [NON_CONVOCABILE], description: {it: "Non si puo' convocare.", en: "Cannot be summoned."}}
+  NO_PORTAL:       {aliases: [NON_PORTALABILE], description: {it: "Non consente portali su di se'.", en: "Allows no portals to itself."}}
+  PROTECTED:       {aliases: [PROTETTO], description: {it: "Se ucciso, il giocatore ha una taglia.", en: "A bounty falls on whoever kills it."}}
+  NO_QUEST_TARGET: {aliases: [NO_OBIETTIVO_MISSIONE], description: {it: "Non puo' essere l'obiettivo di una missione.", en: "Cannot be a quest target."}}
+  PERSONAL_MOUNT:  {aliases: [CAVALCATURA_PERSONALE], description: {it: "E' una cavalcatura personale.", en: "A personal mount."}}
+  GUILDMASTER:     {description: {it: "Maestro: sta al suo posto come un negoziante (non vaga); insegna chi ha `teaches_class_ids` o `teaches_skill_ids`.", en: "Guildmaster: stays at its post like a shopkeeper (does not wander); it teaches if it has `teaches_class_ids` or `teaches_skill_ids`."}}
+object_extra:
+  GLOW:           {description: {it: "Splende (luce e segnalazione).", en: "Glows."}}
+  HUM:            {description: {it: "Ronza (non per i ladri).", en: "Hums."}}
+  INVISIBLE:      {description: {it: "Invisibile.", en: "Invisible."}}
+  MAGIC:          {description: {it: "Magico.", en: "Magic."}}
+  NODROP:         {aliases: [NO_DROP], description: {it: "Maledetto: non si lascia.", en: "Cursed: cannot be dropped."}}
+  BLESS:          {description: {it: "Benedetto.", en: "Blessed."}}
+  ANTI_GOOD:      {description: {it: "Non lo usano i buoni.", en: "Not for good characters."}}
+  ANTI_EVIL:      {description: {it: "Non lo usano i malvagi.", en: "Not for evil characters."}}
+  ANTI_NEUTRAL:   {description: {it: "Non lo usano i neutrali.", en: "Not for neutral characters."}}
+  ANTI_CLERIC:    {description: {it: "Non lo usano i chierici.", en: "Not for clerics."}}
+  ANTI_MAGE:      {description: {it: "Non lo usano i maghi.", en: "Not for mages."}}
+  ANTI_THIEF:     {description: {it: "Non lo usano i ladri.", en: "Not for thieves."}}
+  ANTI_WARRIOR:   {aliases: [ANTI_FIGHTER], description: {it: "Non lo usano i guerrieri.", en: "Not for warriors."}}
+  BRITTLE:        {description: {it: "Fragile: si rovina di piu'.", en: "Brittle."}}
+  RESISTANT:      {description: {it: "Resistente.", en: "Resistant."}}
+  IMMUNE:         {description: {it: "Indistruttibile.", en: "Indestructible."}}
+  ANTI_MEN:       {description: {it: "Non lo usano gli uomini.", en: "Not for men."}}
+  ANTI_WOMEN:     {description: {it: "Non lo usano le donne.", en: "Not for women."}}
+  ANTI_BARBARIAN: {description: {it: "Non lo usano i barbari.", en: "Not for barbarians."}}
+  ANTI_RANGER:    {description: {it: "Non lo usano i ranger.", en: "Not for rangers."}}
+  ANTI_PALADIN:   {description: {it: "Non lo usano i paladini.", en: "Not for paladins."}}
+  ANTI_PSIONIST:  {aliases: [ANTI_PSI], description: {it: "Non lo usano gli psionici.", en: "Not for psionists."}}
+  ANTI_MONK:      {description: {it: "Non lo usano i monaci.", en: "Not for monks."}}
+  ANTI_DRUID:     {description: {it: "Non lo usano i druidi.", en: "Not for druids."}}
+  ONLY_CLASS:     {description: {it: "Solo per le classi nominate.", en: "Only for the named classes."}}
+  DIG:            {description: {it: "Si apre scavando.", en: "Opens by digging."}}
+  SCYTHE:         {description: {it: "Si taglia con la falce.", en: "Cut with a scythe."}}
+  NO_RUNES:       {aliases: [NON_RUNABILE], description: {it: "Non si modifica con le rune.", en: "Cannot be changed with runes."}}
+  STAY_IN_ZONE:   {aliases: [RESTA_IN_ZONA], description: {it: "Sparisce se portato fuori dalla sua zona.", en: "Vanishes when carried out of its zone."}}
+  NO_CONTAINERS:  {aliases: [NO_CONTENITORI], description: {it: "Non va in nessun contenitore.", en: "Cannot go into any container."}}
+  NO_FLOOR:       {aliases: [NO_POSO], description: {it: "Non si lascia a terra in nessun modo.", en: "Cannot be left on the floor in any way."}}
+  NO_IDENTIFY:    {aliases: [NON_IDENTIFICABILE], description: {it: "Non si identifica con l'incantesimo.", en: "Cannot be identified with the spell."}}
+  CLAN_ONLY:      {aliases: [RISERVATO_AD_UN_CLAN], description: {it: "Riservato a un clan.", en: "Reserved to a clan."}}
+  META_INVISIBLE: {aliases: [META_INVISIBILE], description: {it: "Lo vedono solo gli immortali.", en: "Visible only to immortals."}}
+object_wear:
+  TAKE:   {description: {it: "Si raccoglie.", en: "Can be picked up."}}
+  FINGER: {description: {it: "Al dito.", en: "On a finger."}}
+  NECK:   {description: {it: "Al collo.", en: "Around the neck."}}
+  BODY:   {description: {it: "Sul corpo.", en: "On the body."}}
+  HEAD:   {description: {it: "Sulla testa.", en: "On the head."}}
+  LEGS:   {description: {it: "Sulle gambe.", en: "On the legs."}}
+  FEET:   {description: {it: "Ai piedi.", en: "On the feet."}}
+  HANDS:  {description: {it: "Alle mani.", en: "On the hands."}}
+  ARMS:   {description: {it: "Alle braccia.", en: "On the arms."}}
+  SHIELD: {description: {it: "Come scudo.", en: "As a shield."}}
+  ABOUT:  {description: {it: "Attorno al corpo.", en: "About the body."}}
+  WAIST:  {aliases: [WAISTE], description: {it: "Alla vita.", en: "Around the waist."}}
+  WRIST:  {description: {it: "Al polso.", en: "On a wrist."}}
+  WIELD:  {description: {it: "Si impugna.", en: "Wielded."}}
+  HOLD:   {description: {it: "Si tiene in mano.", en: "Held."}}
+  BACK:   {description: {it: "Sulla schiena.", en: "On the back."}}
+  EAR:    {aliases: [EARS], description: {it: "All'orecchio.", en: "On an ear."}}
+  EYE:    {aliases: [EYES], description: {it: "Sugli occhi.", en: "On the eyes."}}
+exit:
+  NONE:      {description: {it: "Senza porta.", en: "No door."}}
+  CLOSABLE:  {description: {it: "Con porta che si apre e chiude.", en: "A door that opens and closes."}}
+  PICKPROOF: {description: {it: "Con porta che non si scassina.", en: "A door that cannot be picked."}}

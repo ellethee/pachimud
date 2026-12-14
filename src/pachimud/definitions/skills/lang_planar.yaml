@@ -1,0 +1,7 @@
+# Lingua (Extra-planare): si impara dal maestro di lingue, la propria di razza si sa dall inizio.
+skill_id: lang_planar
+kind: skill
+name: planar
+description: The planar language.
+levels: {}
+messages: {}

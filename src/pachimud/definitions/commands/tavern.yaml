@@ -1,0 +1,5 @@
+# Alias e metadati dei comandi del gruppo 'tavern' (Taverne). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  menu: {min_position: RESTING}
+  meal: {min_position: RESTING}
+  treat: {min_position: RESTING}

@@ -1,0 +1,254 @@
+# Oggetti 13 e 21 (`FOUND_WATER`, `FOUND_FOOD`), carta e penna di `write` (17005, 17006) e le bacheche 3097-3099.
+objects:
+- vnum: 13
+  keywords: bicchiere
+  short_description: un bicchiere
+  long_description: C'e' un bicchiere qui.
+  object_type: DRINKCON
+  capacity: 16
+  units: 16
+  liquid: water
+  weight: 1
+  cost: 0
+  wear_flags:
+  - TAKE
+- vnum: 21
+  keywords: berries roots food bacche radici
+  short_description: un mazzo di bacche e radici
+  long_description: Un mazzo di bacche e radici e' stato lasciato qui.
+  object_type: FOOD
+  hours: 12
+  weight: 1
+  cost: 0
+  wear_flags:
+  - TAKE
+- vnum: 17005
+  keywords: message note parchment pergamena nota
+  short_description: una pergamena
+  long_description: Un pezzetto di carta e' stato gettato qui.
+  object_type: NOTE
+  weight: 1
+  cost: 0
+  wear_flags:
+  - TAKE
+- vnum: 17006
+  keywords: pen quill scribing penna
+  short_description: una penna d'oca
+  long_description: Una penna d'oca da scrivere e' stata gettata qui.
+  object_type: PEN
+  weight: 1
+  cost: 0
+  wear_flags:
+  - TAKE
+- vnum: 3099
+  keywords: bacheca avvisi board bulletin
+  short_description: una bacheca per gli avvisi
+  long_description: C'e' una grande bacheca piena di avvisi appesa al muro.
+  object_type: BOARD
+  board_id: avvisi
+  min_read_level: 0
+  min_write_level: 1
+  min_remove_level: 51
+  weight: 1000
+  cost: 0
+- vnum: 3098
+  keywords: bacheca immortali board bulletin
+  short_description: una bacheca per gli avvisi
+  long_description: C'e' la Bacheca degli Immortali piena di avvisi appesa al muro.
+  object_type: BOARD
+  board_id: immortali
+  min_read_level: 51
+  min_write_level: 51
+  min_remove_level: 51
+  weight: 1000
+  cost: 0
+- vnum: 3097
+  keywords: bacheca avvisi board bulletin
+  short_description: una bacheca per gli avvisi
+  long_description: C'e' una grande bacheca piena di avvisi appesa al muro.
+  object_type: BOARD
+  board_id: skexie
+  min_read_level: 1
+  min_write_level: 1
+  min_remove_level: 51
+  weight: 1000
+  cost: 0
+- vnum: 5034
+  keywords: bow long arco lungo
+  short_description: un arco lungo
+  long_description: Un arco lungo giace qui a prendere polvere.
+  object_type: FIREWEAPON
+  strength: 1
+  range_bonus: 5
+  ammo_type: 1
+  weight: 20
+  cost: 18000
+  rent: 18000
+  wear_flags:
+  - TAKE
+  - WIELD
+- vnum: 16032
+  keywords: bow arco corto
+  short_description: un arco corto
+  long_description: Un arco corto e' qui.
+  object_type: FIREWEAPON
+  strength: 1
+  range_bonus: 0
+  ammo_type: 1
+  weight: 7
+  cost: 100
+  rent: 100
+  wear_flags:
+  - TAKE
+  - WIELD
+- vnum: 9438
+  keywords: crossbow heavy balestra pesante
+  short_description: una pesante balestra
+  long_description: Una pesante balestra giace qui.
+  object_type: FIREWEAPON
+  strength: 1
+  range_bonus: 5
+  ammo_type: 2
+  weight: 20
+  cost: 18000
+  rent: 18000
+  wear_flags:
+  - TAKE
+  - WIELD
+- vnum: 16010
+  keywords: arrow freccia
+  short_description: una freccia
+  long_description: Una freccia giace qui nella polvere.
+  object_type: MISSILE
+  break_chance: 1
+  dice_count: 1
+  die_size: 6
+  ammo_type: 1
+  weight: 1
+  cost: 1
+  rent: 1
+  wear_flags:
+  - TAKE
+- vnum: 9439
+  keywords: bolt dardo balestra
+  short_description: un dardo di balestra
+  long_description: Un dardo di balestra giace qui.
+  object_type: MISSILE
+  break_chance: 2
+  dice_count: 1
+  die_size: 6
+  ammo_type: 2
+  weight: 1
+  cost: 1
+  rent: 1
+  wear_flags:
+  - TAKE
+- vnum: 16011
+  keywords: bolt dardo
+  short_description: un dardo
+  long_description: Un dardo di balestra giace qui nella polvere.
+  object_type: MISSILE
+  break_chance: 2
+  dice_count: 1
+  die_size: 4
+  ammo_type: 2
+  weight: 1
+  cost: 2
+  rent: 0
+  wear_flags:
+  - TAKE
+- vnum: 14
+  keywords: bag small borsa piccola
+  short_description: una piccola borsa
+  long_description: C'e' una piccola borsa qui.
+  object_type: CONTAINER
+  weight: 1
+  cost: 0
+  rent: 5
+  max_weight: 20
+  wear_flags:
+  - TAKE
+- vnum: 67
+  keywords: shield scudo
+  short_description: uno scudo
+  long_description: Uno scudo giace qui.
+  object_type: ARMOR
+  weight: 4
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - SHIELD
+- vnum: 68
+  keywords: jacket breast giacca
+  short_description: una giacca
+  long_description: Una giacca giace qui.
+  object_type: ARMOR
+  weight: 30
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - ABOUT
+- vnum: 69
+  keywords: boots stivali
+  short_description: un paio di stivali
+  long_description: Un paio di stivali giace qui.
+  object_type: ARMOR
+  weight: 2
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - FEET
+- vnum: 70
+  keywords: gloves guanti
+  short_description: un paio di guanti
+  long_description: Un paio di guanti giace qui.
+  object_type: ARMOR
+  weight: 3
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - HANDS
+- vnum: 71
+  keywords: leggings gambali
+  short_description: un paio di gambali
+  long_description: Un paio di gambali giace qui.
+  object_type: ARMOR
+  weight: 8
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - LEGS
+- vnum: 72
+  keywords: sleeves maniche
+  short_description: un paio di maniche
+  long_description: Un paio di maniche giace qui.
+  object_type: ARMOR
+  weight: 3
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - ARMS
+- vnum: 73
+  keywords: helmet helm elmo
+  short_description: un elmo
+  long_description: Un elmo giace qui.
+  object_type: ARMOR
+  weight: 3
+  cost: 500
+  rent: 500
+  armor_class: 1
+  wear_flags:
+  - TAKE
+  - HEAD

@@ -1,0 +1,45 @@
+# Tabelle di progressione. Ogni fascia vale fino al livello `upto` compreso.
+# Uno strato di contenuti sostituisce l'intera chiave che ridefinisce.
+
+# 5.9.1: percentuale di esperienza persa alla morte (hole); 0 fino al livello 5, poi 10/15/20/25/30 e 10 al livello 50.
+death_hole:
+  - {upto: 5, value: 0}
+  - {upto: 10, value: 10}
+  - {upto: 20, value: 15}
+  - {upto: 30, value: 20}
+  - {upto: 40, value: 25}
+  - {upto: 49, value: 30}
+  - {upto: 50, value: 10}
+
+# 5.9.3: sopra `one_hp_above` si rinasce con 1 PF (mana e movimento restano); fino a quel livello PF, mana e movimento
+# tornano almeno al `floor_percent` % del massimo.
+respawn:
+  one_hp_above: 20
+  floor_percent: 50
+
+# 8.1.7: tetto di PE per uccisione: `base` da soli, piu' `per_member` per ogni altro membro, al massimo `max`.
+group_exp_cap:
+  base: 150000
+  per_member: 100000
+  max: 800000
+
+# 6.7.2: bonus al colpire "equivalente" per superare le immunita' alle armi: barbaro (anche con arma), monaco e
+# le altre classi (questi due solo a mani nude).
+to_hit_bonus:
+  barbarian:
+    - {upto: 10, value: 1}
+    - {upto: 20, value: 2}
+    - {upto: 30, value: 3}
+    - {upto: 44, value: 4}
+    - {upto: 50, value: 5}
+  monk:
+    - {upto: 6, value: 1}
+    - {upto: 14, value: 2}
+    - {upto: 24, value: 3}
+    - {upto: 34, value: 4}
+    - {upto: 50, value: 5}
+  other:
+    - {upto: 14, value: 1}
+    - {upto: 24, value: 2}
+    - {upto: 40, value: 3}
+    - {upto: 50, value: 4}

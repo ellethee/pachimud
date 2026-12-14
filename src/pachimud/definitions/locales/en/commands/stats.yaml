@@ -1,0 +1,83 @@
+stats:
+  attribute:
+    help:
+      usage: attribute
+      description: "Shows what you are carrying and your abilities."
+    player:
+      color: "{m}"
+      body: "You are {C}{age}{!C} years and {C}{months}{!C} months old, {C}{height}{!C} cm tall and weigh {C}{body_weight}{!C} kg."
+      weight: "You are carrying {C}{weight}{!C} of {C}{max_weight}{!C} weight units."
+      number: "You are carrying {C}{number}{!C} of {C}{max_number}{!C} items."
+      abilities: "You have {C}{strength}{!C} STR, {C}{intelligence}{!C} INT, {C}{wisdom}{!C} WIS, {C}{dexterity}{!C} DEX, {C}{constitution}{!C} CON, {C}{charisma}{!C} CHR."
+      bonus: "Your hit and damage bonuses are {C}{hit}{!C} and {C}{damage}{!C} respectively."
+      spells: "Your spellcasting ability is {C}{spell}{!C}."
+      active_spells_header: "Active spells:\r\n-------------------"
+      active_spell_line: "Spell: '{C}{spell}{!C}'"
+  score:
+    help:
+      usage: score
+      description: "Shows your sheet: race, class, points, alignment and experience."
+    player:
+      color: "{m}"
+      age: "You are {W}{age}{!W} years old."
+      played: "You have played for {W}{days}{!W} days and {W}{hours}{!W} hours."
+      race: "You are of the {W}{race}{!W} race."
+      levels: "Your levels: {W}{levels}{!W}"
+      alignment: "Your alignment is: {W}{alignment}{!W}"
+      next_level: "Exp to next level: {W}{exp}{!W}"
+  status:
+    help:
+      usage: status
+      description: "Shows hit points, mana, experience and gold."
+  stat:
+    help:
+      usage: stat [creature]
+      description: "Shows the technical sheet of a creature (or yours)."
+    color: "{m}"
+    sex:
+      neutral: "NEUTRAL"
+      male: "MALE"
+      female: "FEMALE"
+      both: "BOTH"
+    pc: "PC - Name: {name}, in room [{room}]"
+    mob: "MOB - Name: {name}, in room [{room}]"
+    vnum: "V-Number: [{vnum}]"
+    short: "Short description: {text}"
+    long: "Long description: {text}"
+    title: "Title: {text}"
+    class: "Classes: {classes}, levels: {levels}, alignment: [{alignment}]"
+    played: "Played: [{secs}] seconds, age: [{age}] years"
+    body: "Height: [{height}] cm, weight: [{body_weight}] kg"
+    abilities: "Stats: Str:[{strength}] Int:[{intelligence}] Ws:[{wisdom}] Dex:[{dexterity}] Con:[{constitution}] Ch:[{charisma}]"
+    points: "Mana:[{mana}/{max_mana}] Hit:[{hp}/{max_hp}] Move:[{move}/{max_move}]"
+    money: "Coins: [{gold}], Exp: [{exp}], hit bonus: [{hit}], damage bonus: [{damage}]"
+    mob_combat: "AC:[{ac}], THAC0:[{thac0}], bare hand damage: {dice}"
+    position: "Position: {position}, race: {race}"
+    conditions: "Thirst: {thirst}, Hunger: {hunger}, Drunk: {drunk}"
+    carry: "Carried weight: {weight} of {max_weight}, items: {number} of {max_number}, worn: {worn}"
+    master: "Follows: '{master}'"
+    followers: "Followers: {followers}"
+    flags: "Flags: {flags}"
+  vitals: "You have {W}{hp}{!W}({Y}{max_hp}{!Y}) hit, {W}{mana}{!W}({Y}{max_mana}{!Y}) mana and {W}{move}{!W}({Y}{max_move}{!Y}) movement points."
+  wealth: "You have {W}{exp}{!W} exp and {W}{gold}{!W} gold coins."
+  alignment:
+    evil: "You feel evil"
+    neutral: "You feel balanced"
+    good: "You feel good"
+  position:
+    dead: "You are dead."
+    mortally_wounded: "You are mortally wounded."
+    incapacitated: "You are incapacitated."
+    stunned: "You are stunned."
+    sleeping: "You are sleeping."
+    resting: "You are resting."
+    sitting: "You are sitting."
+    fighting: "You are fighting."
+    standing: "You are standing."
+    mounted: "You are mounted."
+  tier:
+    awful: "awful"
+    poor: "poor"
+    average: "average"
+    good: "good"
+    great: "excellent"

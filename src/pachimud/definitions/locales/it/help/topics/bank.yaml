@@ -1,0 +1,15 @@
+bank:
+  title: Banca
+  category: Banca
+  keywords: banca, conto, cassetta, accredito, rendiconto, pago, deposito, prelievo
+  text: |
+    La banca offre un conto corrente (gratuito) e una cassetta di sicurezza. I comandi funzionano solo nelle banche.
+    {G}deposito <monete>{x}, {G}prelevo <monete>{x}   versano e ritirano monete; {G}conto{x} dice il saldo.
+    {G}accredito <monete> <nome>{x}  invia monete dal tuo conto a quello di un altro personaggio; il costo
+                                  (gratis fino a 5.000 monete) dipende dalla somma e dal profilo e si trattiene
+                                  dalla somma inviata. Cinque accrediti al giorno.
+    {G}cassetta{x}                   mostra la cassetta di sicurezza; {G}cassetta acquista{x} la compra (2.000.000 monete, 2 oggetti).
+    {G}deposito <oggetto>{x}, {G}prelevo <oggetto>{x}  mettono e tolgono oggetti dalla cassetta.
+    {G}rendiconto{x}                 il quadro completo: saldo, accrediti di oggi e cassetta.
+    {G}pago <mob> <monete> [nome|seguace|gruppo]{x}  paga un mob, per conto proprio o di un compagno, di un seguace o del gruppo.
+    Se alla locanda non bastano le monete in tasca, il conto copre il resto; gli oggetti in cassetta si pagano sempre d'affitto.

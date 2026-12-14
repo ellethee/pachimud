@@ -1,0 +1,9 @@
+# Alias e metadati dei comandi del gruppo 'bank' (Banca). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  deposit: {min_position: STANDING}
+  withdraw: {min_position: STANDING}
+  balance: {min_position: STANDING}
+  credit: {min_position: STANDING}
+  safebox: {min_position: STANDING}
+  statement: {min_position: STANDING}
+  pay: {min_position: STANDING}

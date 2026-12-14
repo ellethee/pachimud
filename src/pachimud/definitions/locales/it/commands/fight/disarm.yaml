@@ -1,0 +1,4 @@
+disarm:
+  help:
+    usage: disarm [bersaglio]
+    description: Fa volare via l'arma dell'avversario (guerrieri, monaci, barbari, ranger e paladini).

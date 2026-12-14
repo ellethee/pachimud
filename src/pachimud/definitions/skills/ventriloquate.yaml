@@ -1,0 +1,35 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: ventriloquate
+kind: spell
+item_types: []
+name: ventriloquate
+description: Ventriloquate.
+levels:
+  mage: 1
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+handler: ventriloquate
+messages:
+  name:
+    it: Ventriloquo
+    en: ventriloquate
+  usage:
+    it: Cosa deve dire il bersaglio?
+    en: What should the target say?
+  said:
+    it: Le tue parole sembrano uscire dalla bocca di un altro.
+    en: Your words seem to come from someone else's mouth.
+  failed:
+    it: Qualcuno si è accorto del trucco.
+    en: Someone noticed the trick.
+  hear.fooled:
+    it: '{target} dice: ''{message}'''
+    en: '{target} says: ''{message}'''
+  hear.safe:
+    it: 'Qualcuno fa sembrare come se {target} dicesse: ''{message}'''
+    en: 'Someone makes it seem as if {target} said: ''{message}'''

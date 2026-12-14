@@ -1,0 +1,4 @@
+breath:
+  help:
+    usage: breath [target]
+    description: Breathe on a target (only for creatures with a breath weapon, like a dragon).

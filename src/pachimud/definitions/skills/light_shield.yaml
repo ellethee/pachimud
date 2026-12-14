@@ -1,0 +1,37 @@
+# Magia: come `armatura`: CA -20 per 24 tick. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: light_shield
+kind: spell
+item_types: []
+name: light shield
+description: Light shield.
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: LIGHT_SHIELD
+  duration: 24
+  apply:
+    ac: -20
+  annul: false
+messages:
+  name:
+    it: Scudo di luce
+    en: light shield
+  look:
+    it: '{target} è circondat{target_sexend} da uno scudo di luce'
+    en: '{target} is surrounded by a shield of light'
+  caster:
+    it: '{target} è protetto.'
+    en: '{target} is protected.'
+  target:
+    it: Uno scudo di luce ti circonda.
+    en: A shield of light surrounds you.
+  wear_off:
+    it: Lo scudo di luce svanisce.
+    en: Your shield of light fades.

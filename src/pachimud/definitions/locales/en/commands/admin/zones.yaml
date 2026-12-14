@@ -1,0 +1,23 @@
+reloadzone:
+  help:
+    usage: reloadzone [<zone_vnum>]
+    description: Reloads the current zone or the specified zone by its vnum.
+
+  errors:
+    invalid_vnum: "The specified vnum is not valid."
+    failed: "Failed to reload the specified zone."
+    not_found: "The specified zone was not found."
+  player:
+    done: "The specified zone has been reloaded."
+
+resetzone:
+  help:
+    usage: resetzone [<zone_vnum>]
+    description: Resets the current zone or the specified zone by its vnum.
+
+  errors:
+    invalid_vnum: "The specified vnum is not valid."
+    failed: "Failed to reset the specified zone."
+    not_found: "The specified zone was not found."
+  player:
+    done: "The specified zone has been reset."

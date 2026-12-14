@@ -1,0 +1,26 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: cure_critic
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: cure critical wounds
+description: Cure critical wounds.
+levels:
+  cleric: 16
+  druid: 16
+mana: 11
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 30
+effects:
+- type: heal
+  amount: dice(3, 8) + 3
+messages:
+  name:
+    it: Cura critiche
+    en: cure critical wounds
+  heal:
+    it: Ti senti meglio!
+    en: You feel better!

@@ -1,0 +1,36 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: scry
+kind: skill
+item_types: [scroll, wand, staff]
+name: scry
+description: Scry.
+levels:
+  psi: 7
+messages:
+  name:
+    it: Scorgere
+    en: scry
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: La tua mente non è abbastanza sviluppata per farlo.
+    en: Your mind is not developed enough to do this.
+  untrained:
+    it: Non hai allenato la tua mente per farlo.
+    en: You have not trained your mind to do this.
+  nobody:
+    it: Non riesci a percepire quella persona da nessuna parte.
+    en: You can't sense that person anywhere.
+  weak:
+    it: La tua mente non è ancora abbastanza forte.
+    en: Your mind is not yet strong enough.
+  fail:
+    it: Non riesci ad aprire una finestra in questo momento.
+    en: You cannot open a window at this time.
+  ok:
+    it: Chiudi gli occhi e immagini il tuo bersaglio.
+    en: You close your eyes and envision your target.

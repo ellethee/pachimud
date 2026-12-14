@@ -1,0 +1,51 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_cold
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: protection from cold
+description: Protection from cold.
+levels:
+  cleric: 20
+  druid: 21
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_COLD
+  duration: level // 10
+  apply:
+    immune: COLD
+  unless_affected:
+  - PROT_COLD
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal freddo
+    en: protection from cold
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dal freddo'
+    en: '{target} is surrounded by a protection from cold'
+  already:
+    it: È già circondato da un globo protettivo contro freddo.
+    en: They are already surrounded by a cold protective globe.
+  caster:
+    it: Evochi un globo protettivo contro freddo attorno a {target}.
+    en: You summon a cold protective globe about {target}.
+  target:
+    it: 'Evochi un globo per la protezione dal freddo attorno al tuo corpo.'
+    en: A cold protective globe surrounds you.
+  room:
+    it: '{player} evoca un globo protettivo contro freddo attorno a {target}.'
+    en: '{player} summons a cold protective globe about {target}.'
+  wear_off:
+    it: 'Hai di nuovo paura del freddo.'
+    en: You feel vulnerable to cold again.
+  expiring:
+    it: 'La tua protezione dal freddo inizia ad essere piu'' debole.'
+    en: 'Your protection from cold starts to weaken.'

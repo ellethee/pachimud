@@ -1,0 +1,9 @@
+racewar:
+  help:
+    usage: racewar <player>
+    description: "Attiva o toglie RACE_WAR a un giocatore: due giocatori che lo hanno possono combattersi."
+  errors:
+    nobody: "Nessun giocatore con quel nome."
+  player:
+    "on": "{target} ora è in guerra."
+    "off": "{target} non è più in guerra."

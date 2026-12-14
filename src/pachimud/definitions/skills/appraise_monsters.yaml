@@ -1,0 +1,44 @@
+# Magia; mana, attesa e durate sono valori prudenti da rivedere. I testi stanno qui, per lingua (`messages`).
+skill_id: appraise_monsters
+kind: spell
+item_types: []
+name: appraise monsters
+description: Appraise monsters.
+levels:
+  mage: 9
+mana: 15
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+handler: appraise
+messages:
+  name:
+    it: Valuta mostri
+    en: appraise monsters
+  not_monster:
+    it: Non è realmente un mostro.
+    en: It is not really a monster.
+  wrong_kind:
+    it: '{target} non appartiene alla categoria che sai valutare.'
+    en: '{target} is not in the category you can appraise.'
+  race:
+    it: '{target} è un esemplare di {race}.'
+    en: '{target} is a {race}.'
+  exp:
+    it: '{target} vale circa {value} punti esperienza.'
+    en: '{target} is worth about {value} experience points.'
+  level:
+    it: '{target} combatte più o meno come un guerriero di livello {value}.'
+    en: '{target} fights about like a level {value} warrior.'
+  hp:
+    it: '{target} ha probabilmente {value} punti ferita.'
+    en: '{target} probably has {value} hit points.'
+  attacks:
+    it: '{target} ha circa {value} attacchi per turno.'
+    en: '{target} has about {value} attacks per round.'
+  dice:
+    it: Ognuno fa circa {dice}d{size} punti di danno a mani nude.
+    en: Each does about {dice}d{size} bare-hand damage.

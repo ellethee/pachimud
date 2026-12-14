@@ -1,0 +1,18 @@
+# Incantesimo con un effetto NUOVO scritto in Python: `handler: risonanza` e' registrato da `@spell_handler("risonanza")` in
+# pacco_esempio/spells.py (senza registrazione si puo' scrivere anche `pacco_esempio.spells:risonanza`).
+skill_id: risonanza
+kind: spell
+name: risonanza
+description: Prosciuga il mana del bersaglio e lo trasforma in danno.
+levels: {bardo: 10, mage: 20}
+mana: 20
+beats: 12
+min_position: FIGHTING
+targets: [CHAR_ROOM, FIGHT_VICT]
+violent: true
+fail: 10
+handler: risonanza
+messages:
+  name: {it: risonanza, en: resonance}
+  drain: {it: 'Il mana di {target} vibra e si spezza!', en: "{target}'s mana vibrates and shatters!"}
+  none: {it: '{target} non ha mana da far risuonare.', en: '{target} has no mana to resonate.'}

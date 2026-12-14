@@ -1,0 +1,4 @@
+feign:
+  help:
+    usage: feign
+    description: Fake your own death to escape a fight (monks).

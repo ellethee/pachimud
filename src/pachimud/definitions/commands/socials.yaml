@@ -1,0 +1,8 @@
+# Alias e metadati dei comandi del gruppo 'socials' (Comunicazione). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  tell: {min_position: RESTING}
+  reply: {min_position: RESTING}
+  say: {aliases: ["'"], min_position: RESTING}
+  emote: {aliases: [":", ","], min_position: SLEEPING}
+  speak: {min_position: DEAD}
+  echo: {min_position: SLEEPING}

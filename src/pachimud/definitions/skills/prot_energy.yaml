@@ -1,0 +1,51 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_energy
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: protection from energy
+description: Protection from energy.
+levels:
+  cleric: 19
+  druid: 20
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_ENERGY
+  duration: level // 10
+  apply:
+    immune: ENERGY
+  unless_affected:
+  - PROT_ENERGY
+  already_to: caster
+messages:
+  name:
+    it: Protezione dalla energia
+    en: protection from energy
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dall''energia'
+    en: '{target} is surrounded by a protection from energy'
+  already:
+    it: È già circondato da un globo protettivo contro energia.
+    en: They are already surrounded by a energy protective globe.
+  caster:
+    it: Evochi un globo protettivo contro energia attorno a {target}.
+    en: You summon a energy protective globe about {target}.
+  target:
+    it: 'Evochi un globo per la protezione dall''energia attorno al tuo corpo.'
+    en: A energy protective globe surrounds you.
+  room:
+    it: '{player} evoca un globo protettivo contro energia attorno a {target}.'
+    en: '{player} summons a energy protective globe about {target}.'
+  wear_off:
+    it: 'Hai di nuovo paura dell''energia.'
+    en: You feel vulnerable to energy again.
+  expiring:
+    it: 'La tua protezione dal''energia inizia ad essere piu'' debole.'
+    en: 'Your protection from energy starts to weaken.'

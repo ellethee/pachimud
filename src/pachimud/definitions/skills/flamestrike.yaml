@@ -1,0 +1,52 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: flamestrike
+kind: spell
+item_types: [scroll, wand]
+name: flamestrike
+description: Flamestrike.
+element: fire
+levels:
+  cleric: 15
+mana: 15
+beats: 36
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 50
+effects:
+- type: damage
+  amount: dice(6, 8)
+  save: spell
+messages:
+  name:
+    it: Colpo di fuoco
+    en: flamestrike
+  kill.you:
+    it: La tua forza di fuoco riduce {target} ad un pezzo di carbone!
+    en: Your fire force reduces {target} to a lump of coal!
+  kill.victim:
+    it: Vieni avvolto dalla fiamme generate da {player}. E' sufficiente per carbonizzarti.
+    en: You are engulfed by the flames {player} generated. It is enough to char you.
+  kill.room:
+    it: '{player} lancia una colonna di fuoco a {target}, che passa a miglior vita'
+    en: '{player} hurls a pillar of fire at {target}, who passes on to a better place.'
+  miss.you:
+    it: Il tuo colpo liscia {target}, hai forse dimenticato di fare le tue preghiere?
+    en: Your blow misses {target}; did you forget to say your prayers?
+  miss.victim:
+    it: '{player} ti lancia un colonna di fuoco, ma tu riesci a spostarti dalla traiettoria'
+    en: '{player} hurls a pillar of fire at you, but you manage to step out of the way.'
+  miss.room:
+    it: '{target} schiva la colonna di fuoco generata da {player}'
+    en: '{target} dodges the pillar of fire {player} generated.'
+  hit.you:
+    it: Sorridi compiaciuto quando {target} si prende il tuo colpo in tutta la sua potenza.
+    en: You smile with satisfaction as {target} takes your blow in full.
+  hit.victim:
+    it: Ti prendi il colpo infuocato di {player} in tutta la sua potenza
+    en: You take the fiery blow from {player} in full.
+  hit.room:
+    it: '{target} si prende il colpo infuocato di {player} in tutta la sua potenza'
+    en: '{target} takes the fiery blow from {player} in full.'

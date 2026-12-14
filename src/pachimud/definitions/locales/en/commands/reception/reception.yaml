@@ -1,0 +1,47 @@
+offer:
+  help:
+    usage: offer
+    description: The receptionist tells you what keeping your equipment costs (inns only).
+rent:
+  help:
+    usage: rent
+    description: "Leave the game in storage: the receptionist keeps your equipment (inns only)."
+forcerent:
+  help:
+    usage: forcerent <name>|alldead
+    description: Put a player, or every link dead, into storage and take them out of the game.
+  who: "Force rent whom? (forcerent <name>|<alldead>)"
+  nobody: There is no one by that name in the world.
+  cannot: You can't forcerent them!
+  rented: "{player} is in storage and has left the game."
+  kept: "{player} has left the game, but could not be put in storage: their equipment stays as it is."
+  dead: "Link dead sent away: {count}."
+says: "{receptionist} tells you '{text}'"
+speech:
+  cost: "It will cost you {cost} coins per day."
+  rare_few: "You carry {count} rare items."
+  rare_some: "Hmm, you carry {count} rare items, nice."
+  rare_many: "You've got {count} rare items, great job."
+  rare_wow: "WOW! You carry {count} rare items, super job!"
+  poor: "Which I can see you can't afford."
+  god: "Well, since you're a God, I guess it's okay."
+  nothing: "But you are not carrying anything?"
+  limited: "Sorry, but I can't store more than {cap} limited items."
+  too_many: "Sorry, but I can't store more than {cap} items."
+  refused: "I can't keep {object}."
+  blind: "I just can't deal with people I can't see!"
+item: "{object:>40} : {cost:>7} coins per day {rare}"
+rare: "[RARE]"
+renting:
+  player: "{receptionist} puts your things in the safe and shows you to your room."
+  room: "{receptionist} shows {player} to their room."
+room:
+  bill: "{receptionist} hands {player} the bill."
+  tears: "{receptionist} bursts into tears."
+errors:
+  not_here: Sorry, but you can't do that here!
+  asleep: "{receptionist} isn't able to talk to you..."
+  monk: "Your vows forbid you to carry more than {cap} items."
+bill: "The bill for your stay is {amount} coins."
+bank_paid: "You did not carry enough coins: {amount} coins were taken from your bank account."
+sold: "You ran out of money. Your things have been sold."

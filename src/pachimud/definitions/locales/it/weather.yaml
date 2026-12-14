@@ -1,0 +1,93 @@
+weather:
+  months:
+    "0": "Mese dell'Inverno"
+    "1": "Mese del Lupo Bianco"
+    "2": "Mese della Grande Gelata"
+    "3": "Mese delle Antiche Forze"
+    "4": "Mese del Grande Pianto"
+    "5": "Mese della Primavera"
+    "6": "Mese della Natura"
+    "7": "Mese della Fertilità"
+    "8": "Mese del Drago"
+    "9": "Mese del Sole"
+    "10": "Mese del Caldo"
+    "11": "Mese della Battaglia"
+    "12": "Mese della Guerra fra gli Dei"
+    "13": "Mese delle Ombre"
+    "14": "Mese delle Ombre Lunghe"
+    "15": "Mese dell'Oscurità Primordiale"
+    "16": "Mese del Malvagio"
+  weekdays:
+    "0": "il Giorno delle Spade"
+    "1": "il Giorno degli Archi"
+    "2": "il Giorno delle Asce"
+    "3": "il Giorno dei Martelli"
+    "4": "il Giorno della Battaglia"
+    "5": "il Giorno della Grazia"
+    "6": "il Giorno della Pace"
+  moon:
+    new: nuova
+    waxing: crescente
+    full: piena
+    waning: calante
+  moon_rise: "{B}La luna {phase} comincia a sorgere dall'orizzonte.{x}"
+  sun_rise: "{B}Il sole comincia a sorgere dall'orizzonte.{x}"
+  day: "{B}Il giorno è iniziato e la luce del sole comincia a splendere.{x}"
+  sun_set: "{B}Il sole cala lentamente nell'orizzonte orientale.{x}"
+  night: "{B}La notte è iniziata stendendo il suo velo oscuro.{x}"
+  moon_set_dark: "{B}Un velo di oscurità cala nuovamente appena la luna tramonta.{x}"
+  moon_set: "{B}La luna tramonta lentamente.{x}"
+  eclipse_on: "{B}I pianeti si eclissano e nascondono il sole, spargendo oscurità su tutta la terra!{x}"
+  eclipse_off: "{B}I pianeti tornano alla loro orbita normale; la luce tornerà lentamente.{x}"
+  noon: "{B}Il sole è esattamente sopra di te.{x}"
+  month:
+    "0": "{B}Si gela qui fuori.{x}"
+    "1": "{B}Si gela qui fuori.{x}"
+    "2": "{B}Fa molto freddo.{x}"
+    "3": "{B}Oggi è un po' meno freddo.{x}"
+    "4": "{B}Cominciano a sbocciare i fiori.{x}"
+    "8": "{B}C'è un'afa qui fuori.{x}"
+    "12": "{B}Comincia ad alzarsi il vento.{x}"
+    "13": "{B}Comincia a far freddo.{x}"
+    "14": "{B}Le foglie cominciano a cambiare colore.{x}"
+    "15": "{B}Fa veramente freddo.{x}"
+    "16": "{B}Si gela qui fuori.{x}"
+  sky:
+    "1": "{B}Il cielo si sta annuvolando.{x}"
+    "3": "{B}Le nuvole se ne stanno andando.{x}"
+    "2":
+      warm:
+        desert: "{B}Un forte vento comincia a soffiare attraverso il paese.{x}"
+        arctic: "{B}Comincia a nevicare.{x}"
+        other: "{B}Inizia a piovere.{x}"
+      cold:
+        desert: "{B}Un forte vento freddo comincia a soffiare attraverso il paese.{x}"
+        arctic: "{B}Comincia a nevicare forte.{x}"
+        other: "{B}Comincia a nevicare.{x}"
+    "4":
+      warm:
+        desert: "{B}Sei nel mezzo di una tempesta di sabbia.{x}"
+        arctic: "{B}Sei nel mezzo di una tempesta di neve.{x}"
+        other: "{B}Sei nel mezzo di un accecante temporale.{x}"
+      cold:
+        desert: "{B}Sei nel mezzo di una tempesta di sabbia.{x}"
+        arctic: "{B}Sei nel mezzo di una tempesta di neve.{x}"
+        other: "{B}Sei nel mezzo di una tormenta.{x}"
+    "5":
+      warm:
+        desert: "{B}La tempesta di sabbia si placa lentamente.{x}"
+        arctic: "{B}La tempesta di neve si calma lentamente.{x}"
+        other: "{B}La tormenta di pioggia cala piano piano.{x}"
+      cold:
+        desert: "{B}La tempesta di sabbia si placa lentamente.{x}"
+        arctic: "{B}Ha smesso di nevicare.{x}"
+        other: "{B}Ha smesso di nevicare.{x}"
+    "6":
+      warm:
+        desert: "{B}La tempesta si è placata, ma il vento soffia ancora forte.{x}"
+        arctic: "{B}La tempesta di neve si è calmata ma nevica ancora.{x}"
+        other: "{B}Il temporale è finito, ma piove ancora.{x}"
+      cold:
+        desert: "{B}La tempesta si è placata, ma il vento soffia ancora forte.{x}"
+        arctic: "{B}La tempesta di neve si è calmata ma nevica ancora.{x}"
+        other: "{B}La tormenta si è calmata, ma nevica ancora.{x}"

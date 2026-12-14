@@ -1,0 +1,101 @@
+# PachiMud + PostgreSQL + pachimudeditor. Uso: copia `.env.example` in `.env`, compilalo, `docker compose up -d --build`.
+# Vedi docs/docker.md. PostgreSQL NON ha porte pubblicate: lo raggiungono solo gli altri servizi (rete `interna`).
+name: pachimud
+
+# Rotazione dei log del container (il driver json-file non ruota da solo): docs/docker.md, «Log, metriche e stato di salute».
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: ${LOG_MAX_SIZE:-10m}
+    max-file: "${LOG_MAX_FILES:-5}"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pachimud}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?imposta POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-pachimud}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    logging: *logging
+    networks: [interna]
+
+  pachimud:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: on-failure # `shutdown reboot` (75), crash e salvataggi falliti (1) ripartono; `shutdown` (0) resta spento. Al boot: docs/docker.md
+    stop_grace_period: 30s # SIGTERM -> il gioco avvisa, salva tutti ed esce entro performance.shutdown_timeout (20 s); poi Docker manda SIGKILL
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-pachimud}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?imposta POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-pachimud}
+      SERVER_NAME: ${SERVER_NAME:-PachiMud}
+      WELCOME_MESSAGE: ${WELCOME_MESSAGE:-} # vuoto = quello di serie dell'entrypoint (le graffe non stanno bene in un default di compose)
+      DEFAULT_LANGUAGE: ${DEFAULT_LANGUAGE:-en}
+      START_ROOM: ${START_ROOM:-400001}
+      IDLE_TIMEOUT: ${IDLE_TIMEOUT:-0}
+      PVP: ${PVP:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LIVECTL_TOKEN: ${LIVECTL_TOKEN:-}
+      LIVECTL_ALLOW_WRITE: ${LIVECTL_ALLOW_WRITE:-false}
+    ports:
+      - "${PACHIMUD_BIND:-0.0.0.0}:${PACHIMUD_PORT:-6001}:6001"
+    volumes:
+      - pachimud-content:/data/definitions
+      - pachimud-run:/run/pachimud
+      - ./content:/content:ro # contenuti extra (stessa struttura di `definitions/`), facoltativi
+    logging: *logging
+    networks: [interna]
+
+  pachimudeditor:
+    build:
+      context: ./docker
+      dockerfile: editor.Dockerfile
+      args:
+        EDITOR_SOURCE: ${EDITOR_SOURCE:-pypi}
+        EDITOR_VERSION: ${EDITOR_VERSION:-}
+        ADAPTER_VERSION: ${ADAPTER_VERSION:-}
+      additional_contexts:
+        editor_src: ${EDITOR_SRC_DIR:-./docker/empty}
+    restart: unless-stopped
+    depends_on:
+      pachimud:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-pachimud}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?imposta POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-pachimud}
+      SERVER_NAME: ${SERVER_NAME:-PachiMud}
+      LIVECTL_TOKEN: ${LIVECTL_TOKEN:-}
+    ports:
+      - "${EDITOR_BIND:-127.0.0.1}:${EDITOR_PORT:-8123}:8123"
+    volumes:
+      - editor-work:/work
+      - pachimud-content:/data/definitions
+      - pachimud-run:/run/pachimud
+    logging: *logging
+    networks: [interna]
+
+volumes:
+  pg-data:
+  pachimud-content:
+  pachimud-run:
+  editor-work:
+
+networks:
+  interna:

@@ -1,0 +1,157 @@
+clanlist:
+  help:
+    usage: clanlist
+    description: Lists the clans with tag, members and glory (cllista).
+claninfo:
+  help:
+    usage: claninfo
+    description: Information about your clan and your position in it (clinfo).
+clanleave:
+  help:
+    usage: clanleave
+    description: Leave your clan (clesci).
+clanadd:
+  help:
+    usage: clanadd <name>
+    description: Adds a character to the clan as an aspirant, social level 1 or 2 (claggiungi).
+clanmerc:
+  help:
+    usage: clanmerc <name>
+    description: Adds a mercenary until the next reboot, social level 1 or 2 (clmercenario).
+clanremove:
+  help:
+    usage: clanremove <name>
+    description: Removes a member from the clan, commanders only (cltogli).
+clanlevel:
+  help:
+    usage: clanlevel <name> <level 1-10> <sociale|militare>
+    description: Changes a member's social or military level, commanders only (clcambia).
+clantitle:
+  help:
+    usage: clantitle <level 1-10> <sociale|militare> <title>
+    description: Sets the title of a clan level, commanders only (cltitolo).
+clanvote:
+  help:
+    usage: clanvote <name>
+    description: Votes a commander as Clan Leader, social level 1 or 2 (clvoto).
+clanshout:
+  help:
+    usage: clanshout | clanshout set <text>
+    description: Shouts the clan shout; the Clan Leader sets it (clurlo).
+clansay:
+  help:
+    usage: clansay <text>
+    description: Talks to every connected clan member, needs 30 glory (cldico).
+noclan:
+  help:
+    usage: noclan
+    description: Turns the clan channel off or on again.
+clandiary:
+  help:
+    usage: clandiary [n | read | write]
+    description: Reads the clan diary; the Clan Leader writes in it (cldiario).
+clanfound:
+  help:
+    usage: clanfound <tag> <leader> <clan name>
+    description: Immortals, founds a clan with its Clan Leader.
+clandisband:
+  help:
+    usage: clandisband <tag>
+    description: Immortals, disbands a clan.
+clanglory:
+  help:
+    usage: clanglory <tag> <points>
+    description: Immortals, adds or removes glory points of a clan.
+list:
+  none: "There are no clans."
+  header: "Clans:"
+  row: "  [{tag}] {name}: {members} members, glory {glory} (record {record})"
+info:
+  header: "Clan {name} [{tag}]"
+  glory: "Glory: {glory} (all-time record {record})"
+  bank: "Experience bank: {xp}"
+  members: "Members: {members}"
+  diary: "Diary: {notes} notes, {unread} unread"
+  you: "You: social level {social} {social_title}, military level {military} {military_title}"
+  captain_you: "You are the Clan Leader."
+  vote: "Your vote for Clan Leader: {name}"
+  member: "  {name}: social {social}, military {military} {flag}"
+  captain: "(Clan Leader)"
+  mercenary: "(mercenary)"
+leave:
+  done: "You have left the clan {clan}."
+add:
+  done: "{name} has been added to the clan as an aspirant."
+merc:
+  done: "{name} has been added to the clan as a mercenary until the next reboot."
+remove:
+  done: "{name} has been removed from the clan."
+level:
+  usage: "Usage: clanlevel <name> <level 1-10> <sociale|militare>"
+  done: "{name} is now level {level}."
+title:
+  usage: "Usage: clantitle <level 1-10> <sociale|militare> <title>"
+  done: "The title of level {level} is now: {title}"
+vote:
+  done: "You voted {name} as Clan Leader."
+shout:
+  usage: "Usage: clanshout set <text>"
+  set: "Clan shout set."
+  none: "The Clan Leader has not set the clan shout yet."
+  said: "{name} shouts for the clan {clan}: '{text}'"
+say:
+  what: "What do you want to tell your clan?"
+  said: "[CLAN] {name}: {text}"
+channel:
+  muted: "You no longer hear the clan channel."
+  listening: "You hear the clan channel again."
+found:
+  usage: "Usage: clanfound <tag> <leader> <clan name>"
+  usage_disband: "Usage: clandisband <tag>"
+  usage_glory: "Usage: clanglory <tag> <points>"
+  done: "Clan {tag} founded."
+  disbanded: "Clan {tag} disbanded."
+  glory: "Glory of clan {tag}: {glory}"
+diary:
+  intro: "Write the clan diary note."
+  written: "Note added to the diary."
+  all_read: "All notes are marked as read."
+  no_note: "There is no note with that number."
+  none_unread: "There are no unread notes."
+  usage: "Usage: clandiary [n | read | write]"
+  note: "Note {n}/{total} of {date}: {text}"
+  unread: "Your clan diary has {count} new notes."
+  captain: "{name} is the new Clan Leader."
+  left: "{name} has left the clan."
+  added: "{name} has been added to the clan as an aspirant."
+  mercenary: "{name} has been hired as a mercenary."
+  removed: "{name} has been removed from the clan."
+  social: "{name} moved to social level {level}."
+  military: "{name} moved to military level {level}."
+  title: "The title of {kind} level {level} is now: {title}"
+  glory: "Glory {delta}: now {glory}."
+  captain_note: "The Clan Leader writes: {text}"
+errors:
+  not_in_clan: "You are not in a clan."
+  level: "Your clan level is not high enough for this command."
+  who: "Who?"
+  target_not_member: "That character is not in your clan."
+  use_leave: "To leave the clan use clanleave."
+  is_captain: "The Clan Leader cannot be removed with this command."
+  captain_only: "Only the Clan Leader can do that."
+  glory: "Your clan does not have enough glory: {glory} are needed."
+  listening_off: "You turned the clan channel off: turn it back on with noclan."
+  no_such_clan: "There is no clan with that tag."
+  no_such_player: "There is no character with that name."
+  target_in_clan: "That character is already in a clan."
+  clan_full: "The clan already has thirty members."
+  too_many_aspirants: "The clan already has five aspirants."
+  same_account: "A player can have only one character in a clan."
+  mercenary_fixed: "A mercenary's levels cannot be changed."
+  bad_level: "Levels go from 1 to 10."
+  captain_level: "The Clan Leader must stay at social level 1."
+  circle_full: "Levels 1 and 2 are already held by six members."
+  too_many_commanders: "The clan already has three commanders."
+  bad_candidate: "You can only vote for a commander (social level 1) of your clan."
+  bad_tag: "The tag must be a single word."
+  tag_taken: "A clan with that tag already exists."

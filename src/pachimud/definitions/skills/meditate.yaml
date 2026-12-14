@@ -1,0 +1,44 @@
+# Abilità psionica, un comando; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: meditate
+kind: skill
+item_types: [scroll, wand, staff]
+name: meditate
+description: Meditate.
+levels:
+  psi: 1
+affects:
+- MEDITATE
+messages:
+  name:
+    it: Meditare
+    en: meditate
+  feeble:
+    it: Eh? Cos'è?
+    en: Der, what is that?
+  headache:
+    it: Hai mal di testa. Meglio riposare prima di riprovare.
+    en: You have a headache. Better rest before you try this again.
+  no_psi:
+    it: Non sopporti di startene seduto ad aspettare così.
+    en: You can't stand sitting down and waiting like this.
+  untrained:
+    it: Non hai ancora imparato a svuotare la mente.
+    en: You haven't yet learned to clear your mind.
+  fail:
+    it: Non riesci a svuotare la mente in questo momento.
+    en: You can't clear your mind at this time.
+  ok:
+    it: Ti siedi e inizi a svuotare la mente.
+    en: You sit down and begin to clear your mind.
+  ok_room:
+    it: '{player} si siede e inizia a mormorare: ''Oooommmm... Ooooommmm.'''
+    en: '{player} sits down and begins humming, ''Oooommmm... Ooooommmm.'''
+  needs:
+    it: Il tuo corpo ha certi bisogni da soddisfare prima che tu possa meditare.
+    en: Your body has certain needs that have to be met before you can meditate.
+  already:
+    it: "La tua mente è già pronta a meditare: riposa e diventa un tutt'uno con la natura."
+    en: "Your mind is already prepared to meditate, so rest and become one with nature."
+  wear_off:
+    it: Senti di aver meditato tutto ciò che potevi per ora.
+    en: You feel you have meditated all that you can now.

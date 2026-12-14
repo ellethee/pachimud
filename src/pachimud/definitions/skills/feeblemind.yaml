@@ -1,0 +1,44 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: feeblemind
+kind: spell
+item_types: [potion, scroll, wand]
+name: feeblemind
+description: Feeblemind.
+levels:
+  mage: 34
+  sorcerer: 34
+mana: 30
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 70
+effects:
+- type: affect
+  name: FEEBLEMIND
+  shielded_by: MINDBLANK
+  duration: 24
+  apply:
+    intelligence: -5
+    spellfail: 70
+  unless_affected:
+  - FEEBLEMIND
+handler: feeblemind
+messages:
+  name:
+    it: Distruggi mente
+    en: feeblemind
+  look:
+    it: '{target} ha un''espressione rimbecillita e stupida'
+    en: '{target} has a dim and stupid expression'
+  already:
+    it: Sono già abbastanza stupidi così!
+    en: They are already dumb enough as it is!
+  target:
+    it: Ti senti davvero molto stupido.
+    en: You feel really really dumb.
+  wear_off:
+    it: Ti senti un po' meno stupido.
+    en: You feel a little less dumb.

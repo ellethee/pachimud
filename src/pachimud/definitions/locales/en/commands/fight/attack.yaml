@@ -1,0 +1,10 @@
+attack:
+  help:
+    usage: attack <target>
+    description: Attacks a character or creature (also kill, hit).
+  errors:
+    master: "{target} is just such a good friend, you simply can't hit them."
+    personal_mount: "You cannot attack a personal mount."
+    self: "You hit yourself... OUCH!"
+    busy: "You do the best you can!"
+    position: "You can't fight in this position."

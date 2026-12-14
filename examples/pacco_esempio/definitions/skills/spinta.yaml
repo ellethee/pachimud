@@ -1,0 +1,33 @@
+# Abilita' d'azione SOLO YAML (come `kick` e `bash` di serie): il comando `spinta` (commands/pacco.yaml, `type: skill`) esegue `action:`.
+# Il bersaglio e' la creatura nominata o, senza parola, chi combatte con te. Vocabolario completo in docs/estendere.md.
+skill_id: spinta
+kind: skill
+name: spinta
+description: Una spinta che butta a terra l'avversario.
+levels: {bardo: 5}
+action:
+  ability: spinta                    # la capacita' di classe: il bardo la ha (`+abilities` in classes/bardo.yaml), le altre classi no
+  checks:                            # in ordine: il primo vero manda il suo testo e ferma il comando
+    - {if: peaceful, say: fight.skill.peaceful}
+    - {if: "victim_mounted or attackers > 3", say: fight.skill.no_space}
+    - {if: too_big, say: "skill:spinta.errors.too_big"}
+  roll: "number(1, 101) + (victim_level - level) * 2"   # fallisce se supera la percentuale imparata
+  success:
+    - {type: damage, amount: "dice(1, 4)"}               # un colpo: anche da solo fa iniziare il combattimento
+    - {type: message, key: push, if: victim_alive}       # player.push, target.push, room.push
+    - {type: position, who: victim, position: SITTING, if: victim_alive}
+    - {type: wait, who: victim, pulses: pulse, if: victim_alive}
+    - {type: wait, pulses: "pulse * 2"}                   # due round prima di un'altra azione
+  failure:
+    - {type: damage, amount: 0}
+    - {type: message, key: stumble}
+    - {type: learn, cap: 90}                              # si impara sbagliando, fino al 90%
+    - {type: wait, pulses: "pulse * 2"}
+messages:
+  name: {it: spinta, en: shove}
+  errors.too_big: {it: '{target} è troppo grosso da spingere.', en: '{target} is too big to shove.'}
+  player.push: {it: 'Spingi {target} a terra!', en: 'You shove {target} to the ground!'}
+  target.push: {it: '{player} ti spinge a terra!', en: '{player} shoves you to the ground!'}
+  room.push: {it: '{player} spinge {target} a terra.', en: '{player} shoves {target} to the ground.'}
+  player.stumble: {it: Inciampi a vuoto., en: You stumble on thin air.}
+  room.stumble: {it: '{player} inciampa a vuoto.', en: '{player} stumbles on thin air.'}

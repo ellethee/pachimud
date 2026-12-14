@@ -1,0 +1,215 @@
+fight:
+  dam:
+    0: {you: "Manchi {target}.", victim: "{player} ti manca.", room: "{player} manca {target}."}
+    1: {you: "Ammacchi {target} {loc}.", victim: "{player} ti ammacca {loc}.", room: "{player} ammacca {target} {loc}."}
+    2: {you: "{verb2} appena {target} {loc}.", victim: "{player} ti {verb3} appena {loc}.", room: "{player} {verb3} appena {target} {loc}."}
+    3: {you: "{verb2} {target} {loc}.", victim: "{player} ti {verb3} {loc}.", room: "{player} {verb3} {target} {loc}."}
+    4: {you: "{verb2} duramente {target} {loc}.", victim: "{player} ti {verb3} duramente {loc}.", room: "{player} {verb3} duramente {target} {loc}."}
+    5: {you: "{verb2} molto duramente {target} {loc}.", victim: "{player} ti {verb3} molto duramente {loc}.", room: "{player} {verb3} molto duramente {target} {loc}."}
+    6: {you: "{verb2} {target} in modo eccellente {loc}.", victim: "{player} ti {verb3} in modo eccellente {loc}.", room: "{player} {verb3} in modo eccellente {target} {loc}."}
+    7: {you: "Massacri {target} con un {noun} {loc}!", victim: "{player} ti massacra con un {noun} {loc}!", room: "{player} massacra {target} con un {noun} {loc}!"}
+    8: {you: "Devasti {target} con un {noun} {loc}!", victim: "{player} ti devasta con un {noun} {loc}!", room: "{player} devasta {target} con un {noun} {loc}!"}
+  attack:
+    hit: {verb3: "colpisce", verb2: "Colpisci", noun: "colpo"}
+    pound: {verb3: "martella", verb2: "Martelli", noun: "martellata"}
+    pierce: {verb3: "trafigge", verb2: "Trafiggi", noun: "stoccata"}
+    slash: {verb3: "taglia", verb2: "Tagli", noun: "fendente"}
+    whip: {verb3: "frusta", verb2: "Frusti", noun: "frustata"}
+    claw: {verb3: "artiglia", verb2: "Artigli", noun: "artigliata"}
+    bite: {verb3: "morde", verb2: "Mordi", noun: "morso"}
+    sting: {verb3: "punge", verb2: "Pungi", noun: "puntura"}
+    crush: {verb3: "schiaccia", verb2: "Schiacci", noun: "schiacciata"}
+    cleave: {verb3: "fende", verb2: "Fendi", noun: "fendente"}
+    stab: {verb3: "pugnala", verb2: "Pugnali", noun: "pugnalata"}
+    smash: {verb3: "fracassa", verb2: "Fracassi", noun: "colpo fragoroso"}
+    smite: {verb3: "abbatte", verb2: "Abbatti", noun: "colpo possente"}
+    blast: {verb3: "investe", verb2: "Investi", noun: "raffica"}
+    strike: {verb3: "centra", verb2: "Centri", noun: "colpo preciso"}
+  hitloc:
+    body: "sul corpo"
+    left_leg: "alla gamba sinistra"
+    right_leg: "alla gamba destra"
+    left_arm: "al braccio sinistro"
+    right_arm: "al braccio destro"
+    shoulder: "alla spalla"
+    neck: "al collo"
+    left_foot: "al piede sinistro"
+    right_foot: "al piede destro"
+    left_hand: "alla mano sinistra"
+    right_hand: "alla mano destra"
+    chest: "al petto"
+    back: "alla schiena"
+    stomach: "allo stomaco"
+    head: "alla testa"
+  position:
+    mortal: {you: "Sei ferito a morte e morirai presto, se nessuno ti aiuta.", room: "{player} è ferito a morte e morirà presto, se nessuno lo aiuta."}
+    incap: {you: "Sei incapace di agire e morirai lentamente, se nessuno ti aiuta.", room: "{player} è incapace di agire e morirà lentamente, se nessuno lo aiuta."}
+    stunned: {you: "Sei stordito, ma probabilmente ti riprenderai.", room: "{player} è stordito, ma probabilmente si riprenderà."}
+  protect:
+    shield:
+      you: "Lo scudo di {target} devia il tuo missile magico!"
+      victim: "Il tuo scudo devia il missile magico di {player}!"
+      room: "Il missile magico di {player} è deviato dallo scudo di {target}!"
+    anti_magic:
+      you: "Il globo anti-magia di {target} ferma il tuo {spell}!"
+      victim: "Il tuo globo anti-magia ferma il {spell} di {player}!"
+      room: "{target} ridacchia come il {spell} di {player} muore sul suo globo anti-magia!"
+    minor:
+      you: "Il globo di {target} devia il tuo {spell}!"
+      victim: "Il tuo globo devia il {spell} di {player}!"
+      room: "{target} ridacchia come il {spell} di {player} sfrigola sul suo globo!"
+    major:
+      you: "Il globo di {target} devia completamente il tuo {spell}!"
+      victim: "Il tuo globo devia completamente il {spell} di {player}!"
+      room: "{target} ride come il {spell} di {player} rimbalza sul suo globo!"
+  no_death:
+    you: "La magia di questa stanza ti impedisce di morire e ti infonde nuova energia."
+    room: "La magia di questa stanza impedisce a {player} di morire e gli infonde nuova energia."
+  really_hurt: "Questo ha fatto davvero MALE!"
+  exp_pet: "Ricevi {exp} punti della parte di esperienza di {pet}."
+  exp: "Guadagni {exp} punti esperienza."
+  flee:
+    player: "Fuggi in preda al panico!"
+    room: "{player} va nel panico e fugge."
+    failed: "PANICO! Non sei riuscito a scappare!"
+    cannot: "Non puoi fuggire in questo stato!"
+  align:
+    stray: "Attenzione, stai deviando dalla giusta via."
+    step1: "La tua mancanza di fede è inquietante."
+    step2: "Se non riprendi presto la retta via sarai punito."
+    step3: "La tua mancanza di fede richiede una punizione!"
+    excommunicated:
+      druid: "Benem, patrono dei druidi, ti ha scomunicato per le tue eresie. D'ora in avanti sarai un semplice chierico."
+      paladin: "La tua infedeltà ti è costata la vocazione sacra. D'ora in avanti sarai un semplice guerriero."
+      ranger: "Hai tradito la via della natura. D'ora in avanti sarai un semplice guerriero."
+  weapon_immune:
+    level: "Il tuo colpo è inefficace contro {target}."
+    ignored: "{target} ignora il tuo stupido attacco."
+  no_pk: "Qui non puoi attaccare un altro giocatore."
+  wait: "Ti stai ancora riprendendo."
+  denied:
+    paralyzed: "Sei paralizzato, non puoi fare molto!"
+    dead: "Non puoi essere ancora qui. Sei MORTO!!!"
+    wounded: "Sei in una brutta posizione per poter fare qualunque cosa!"
+    stunned: "Tutto quello che puoi fare ora è guardare le stelle!"
+    sleeping: "Nei tuoi sogni o cosa?"
+    resting: "Nah... Sei troppo rilassato..."
+    sitting: "Prima forse dovresti alzarti, non credi?"
+    fighting: "Non puoi! Stai combattendo per la tua vita!"
+    standing: "Ho paura che tu non lo possa fare."
+  learned_from_mistake: "Impari dai tuoi errori."
+  skill:
+    wrong_class: "Non sai come si fa."
+    no_target: "Chi intendi?"
+    self: "Che spiritoso oggi..."
+    no_space: "Non puoi, non c'è spazio."
+    peaceful: "C'è troppa pace qui per essere violenti."
+    lore_bonus: "La tua conoscenza migliora il tuo attacco!"
+  dual:
+    dropped: "{item} ti cade dalle mani!"
+    dropped_room: "{item} cade dalle mani di {player}."
+    dropped_too: "...e ti casca anche {item}!"
+    dropped_too_room: "...e casca anche {item} a {player}."
+  breath:
+    inhale: "{player} si inarca e inspira profondamente"
+    breathe: "{player} soffia..."
+    sputter: "{player} soffia... tossisce e sputacchia..."
+    deflect:
+      you: "Il globo protettivo di {target} devia parte del tuo soffio!"
+      victim: "Il tuo globo protettivo devia parte del soffio di {player}!"
+      room: "{target} sorride mentre parte del soffio è deviato dal suo globo protettivo!"
+    burns: "{object} brucia."
+    shatters: "{object} va in frantumi."
+    none: "Non hai nessun soffio, testa di rapa."
+    who: "Soffiare su chi?"
+    peaceful: "Non sarebbe affatto carino."
+  shape:
+    not_changed: "Arglebargle, glop-glyf!?!"
+    fighting: "Non mentre combatti!"
+    back: "Ritorni alla tua forma originale."
+    back_room: "{player} riprende la sua forma originale."
+  ranged:
+    peaceful: "Mi dispiace ma c'è troppa pace lì per lanciarci qualcosa."
+    peaceful_target: "Qualcuno ha cercato di disturbare la tua pace."
+    load:
+      no_weapon: "Devi impugnare un'arma per lanciare proiettili."
+      too_weak: "Non sei abbastanza forte per usare un'arma così potente."
+      hands_full: "Hai le mani troppo piene per scaricare l'arma."
+      unload: "Prima togli {obj}."
+      unload_room: "{player} scarica {obj}."
+      which: "Che proiettile vuoi caricare?"
+      none: "Non hai niente del genere."
+      not_missile: "Non puoi lanciare {obj}."
+      mismatch: "Non puoi usare {obj} con l'arma che stai impugnando."
+      loaded: "Carichi {obj}."
+      loaded_room: "{player} carica {obj}."
+    fire:
+      no_weapon: "Devi impugnare un'arma per lanciare proiettili!"
+      usage: "Il giusto formato per fire (o shoot) è: fire [<direzione> at] <bersaglio>"
+      neither: "Quella non è né una direzione, né la descrizione di una creatura."
+      self: "Non puoi colpire te stesso!"
+      nobody: "Non vedi nessuno con quella descrizione."
+      not_loaded: "{weapon} non è caricata!"
+      launch_you: "Lanci {obj} verso {target}."
+      launch_room: "{player} lancia {obj}!"
+    throw:
+      usage: "Il giusto formato per throw è: throw <oggetto> [<direzione> at] <bersaglio>."
+      two_handed: "Non puoi impugnare un'arma a due mani e lanciare qualcosa."
+      two_hands: "Hai solo due mani."
+      underwater: "Non puoi lanciare nulla sott'acqua."
+      no_throw: "Qui non si può lanciare nulla."
+      nothing: "Non hai niente del genere!"
+      self: "Non puoi lanciare {obj} verso te stesso!"
+      nobody: "Non c'è nessuno qui intorno con quella descrizione."
+      cannot: "Non puoi lanciare {obj}."
+      launch_you: "Lanci {obj} verso {target}."
+      launch_room: "{player} lancia {obj}!"
+      friendly_you: "Lanci {obj}."
+      friendly_room: "{player} lancia {obj}!"
+    lands_short:
+      you: "{obj} cade fiaccamente in terra davanti a te."
+      room: "{obj} colpisce il terreno davanti a {player}."
+    breaks: "{obj} finisce in pezzi."
+    falls: "{obj} cade in terra."
+    flies_by: "{obj} passa veloce da {direction}!"
+    wall_far:
+      break: "{obj} vola da {direction}, colpisce una parete e finisce in pezzi."
+      drop: "{obj} vola da {direction}, colpisce una parete e cade in terra."
+    wall_near:
+      break: "{obj} colpisce una parete e finisce in pezzi."
+      drop: "{obj} colpisce una parete e cade in terra."
+    object_flies_from: "{obj} vola da {direction}."
+    object_flies_to: "{obj} vola verso {direction}."
+    object_lands: "{obj} vola da {direction} ed atterra qui."
+    object_wall: "{obj} vola da {direction} e colpisce una parete."
+    miss_far: "{obj} da {direction} sfiora {target}!"
+    miss_near: "{obj} sfiora {target}!"
+    miss_you: "{obj} sfiora {target}."
+    dodge_far: "{obj} da {direction} ti passa a pochi millimetri!"
+    dodge_near: "{player} lancia {obj} mancandoti di poco!"
+    hit_far: "{obj} da {direction} colpisce {target}!"
+    hit_near: "{obj} colpisce {target}!"
+    hit_victim_far: "{obj} da {direction} ti ha colpito!"
+    hit_victim_near: "{obj} ti ha colpito!"
+    hit_you: "{obj} colpisce {target}!"
+    annoyed: "{player} appare piuttosto contrariat{player_sexend}!"
+    charge_sees: "{player} vede {target} ed attacca!"
+    charge_sees_you: "{player} ti vede ed attacca!"
+    charge_gives_up: "{player} si guarda intorno scoraggiat{player_sexend}."
+  alive:
+    vanish: "{player} scompare in una nuvola di fumo."
+    appear: "Senti un gran botto ed in una nuvola di fumo appare {player}."
+    guardian_shout: "[{player}] urla 'Non toccare il mio maestro!'"
+    guardian_roar: "{player} ruggisce arrabbiat{player_sexend}!"
+  appear: "{player} appare improvvisamente!"
+  aggressive:
+    peaceful: "Non riesci a sfogare le tue tendenze violente."
+    roar: "{player} ruggisce impotente."
+  hatred:
+    immortal_hated: "Qualcuno ti sta odiando."
+    immortal_forgiven: "Qualcuno smette di odiarti."
+    challenge: "[{player}] ruggisce '{target}, che ne dici di uscire da qui per regolare i nostri conti in sospeso?'"
+    shout: "[{player}] urla 'Ti ucciderò!'"
+    roar: "{player} ruggisce."
+  pvp:
+    no_pkill: "Qui il PKILL è vietato: un altro giocatore si può combattere solo in arena."

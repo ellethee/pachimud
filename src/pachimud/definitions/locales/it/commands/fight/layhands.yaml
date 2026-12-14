@@ -1,0 +1,4 @@
+layhands:
+  help:
+    usage: layhands <chi>
+    description: Guarisce con l'imposizione delle mani (paladini, una volta al giorno).

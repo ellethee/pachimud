@@ -1,0 +1,32 @@
+# Potere psionico, si usa con `mind`; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: ultra_blast
+kind: spell
+item_types: [scroll, wand, staff]
+name: ultra blast
+description: Ultra blast.
+levels:
+  psi: 20
+mana: 60
+beats: 35
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- VIOLENT
+- FIGHT_VICT
+- IGNORE
+violent: true
+fail: 0
+handler: ultra_blast
+messages:
+  name:
+    it: Colpo estremo
+    en: ultra blast
+  cast.you:
+    it: Scateni un'enorme onda di energia psionica distruttiva!
+    en: You blast out a massive wave of destructive psionic energy!
+  cast.room:
+    it: '{player} scatena un''enorme onda di energia psionica distruttiva!'
+    en: '{player} blasts out a massive wave of destructive psionic energy!'
+  avoid:
+    it: Riesci a spostarti dall'enorme esplosione psionica!
+    en: You manage to get out of the way of the massive psionic blast!

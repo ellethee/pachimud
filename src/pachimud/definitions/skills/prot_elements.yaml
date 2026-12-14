@@ -1,0 +1,50 @@
+# Magia: unione di `prot fire`, `prot cold`, `prot elec` e dell'acido. Nessuna classe la impara da sola: si assegna con i comandi
+# degli dei. I testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_elements
+kind: spell
+item_types:
+- scroll
+- wand
+- staff
+- ointment
+name: protection from the elements
+description: Protection from the elements.
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_ELEMENTS
+  duration: level // 10
+  apply:
+    immune: FIRE|COLD|LIGHTNING|ACID
+  unless_affected:
+  - PROT_ELEMENTS
+  already_to: caster
+messages:
+  name:
+    it: Protezione dagli elementi
+    en: protection from the elements
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dagli elementi'
+    en: '{target} is surrounded by a protection from the elements'
+  already:
+    it: È già protetto.
+    en: They are already protected.
+  caster:
+    it: Proteggi {target}.
+    en: You protect {target}.
+  target:
+    it: Un globo protettivo contro gli elementi ti circonda.
+    en: A protective globe against the elements surrounds you.
+  room:
+    it: '{player} protegge {target}.'
+    en: '{player} protects {target}.'
+  wear_off:
+    it: Ti senti di nuovo vulnerabile agli elementi.
+    en: You feel vulnerable to the elements again.

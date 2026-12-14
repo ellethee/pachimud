@@ -1,0 +1,41 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: earthquake
+kind: spell
+item_types: [scroll, wand, staff]
+name: earthquake
+description: Earthquake.
+levels:
+  cleric: 15
+mana: 15
+beats: 24
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 30
+handler: earthquake
+messages:
+  name:
+    it: Terremoto
+    en: earthquake
+  cast.you:
+    it: La terra trema sotto i tuoi piedi!
+    en: The earth trembles beneath your feet!
+  cast.room:
+    it: '{player} fa tremare e sussultare la terra'
+    en: '{player} makes the earth tremble and shiver'
+  fall:
+    it: Cadi e ti fai male!!
+    en: You fall and hurt yourself!!
+  avoid:
+    it: Quasi cadi e ti fai male!!
+    en: You almost fall and hurt yourself!!
+  zone:
+    it: La terra trema...
+    en: The earth trembles...
+  hole.victim:
+    it: Vieni inghiottito da un enorme buco nel terreno!
+    en: You are sucked into a huge hole in the ground!
+  hole.room:
+    it: '{target} viene inghiottito da un enorme buco nel terreno!'
+    en: '{target} is sucked into a huge hole in the ground!'

@@ -1,0 +1,24 @@
+fight:
+  pvp:
+    no_pkill: "PKILL is forbidden: to challenge another player use the arena or a formal challenge (challenge)."
+  duel:
+    self: You cannot challenge yourself.
+    busy: You already have a challenge in progress with another player.
+    target_busy: "{target} is already busy with a challenge."
+    already: The challenge has already been declared definitively.
+    waiting: "Wait for {target}'s answer."
+    no_item: For a challenge you must stake an object that is in your inventory and that you can part with.
+    offered: "You challenge {target}, staking {object}. They have one minute to accept."
+    received: "{player} challenges you to a duel, staking {object}. To accept, within one minute, use challenge {player} <staked object>."
+    accepted: "You accept {target}'s challenge, staking {object}. Now {target} has one minute to confirm."
+    accepted_by: "{player} accepts your challenge, staking {object}. To confirm, within one minute, repeat: challenge {player}."
+    expired: "The challenge with {other} has expired."
+    declared: "The Herald announces: {a} and {b} will fight a deadly duel in {minutes} minutes!"
+    started: "The Herald announces: the challenge between {a} and {b} has begun!"
+    draw: "The Herald announces: the challenge between {a} and {b} ends without winners."
+    won: "The Herald announces: {winner} wins the challenge against {loser}!"
+    prize: "You obtain {object}, the object staked by your opponent."
+    no_quit: You cannot leave the game during a challenge.
+
+groups:
+  duel: "Challenges"

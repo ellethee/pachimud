@@ -1,0 +1,8 @@
+hunger:
+  title: Fame e sete
+  category: Sopravvivenza
+  keywords: fame, sete, mangiare, bere, cibo
+  text: |
+    Il personaggio ha fame e sete: rimanere senza cibo e acqua e' dannoso, soprattutto lontano da fonti di sostentamento.
+    {G}eat{x} (mangio) consuma un cibo; {G}drink{x} (bevo) beve da un recipiente o da una fontana.
+    Il cibo si compra dai negozianti, l'acqua si trova nelle fontane e nelle stanze con acqua da bere.

@@ -1,0 +1,17 @@
+hire:
+  help:
+    usage: hire <mercenario>
+    description: All'agenzia dei mercenari ingaggia un mercenario (assoldo).
+  usage: "Uso: assoldo <mercenario>."
+  no_agency: "Qui non c'è nessuna agenzia dei mercenari."
+  too_many_players: "Ci sono già abbastanza giocatori collegati della tua categoria ({max}): gioca con loro."
+  no_such: "In agenzia non c'è nessun mercenario con quel nome."
+  too_many: "Hai già tutti i mercenari che puoi avere."
+  no_money: "Non hai abbastanza monete d'oro per assoldarlo."
+  hired: "Assoldi {name}: paghi {cost} monete d'oro (prima ora e tassa dell'agenzia). Ora ti segue."
+dismiss:
+  help:
+    usage: dismiss <mercenario>
+    description: Licenzia un mercenario che ti segue (congedo).
+  no_such: "Non hai nessun mercenario con quel nome."
+  done: "Congedi {name}."

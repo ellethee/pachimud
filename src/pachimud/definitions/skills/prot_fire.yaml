@@ -1,0 +1,51 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: prot_fire
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: protection from fire
+description: Protection from fire.
+levels:
+  cleric: 21
+  druid: 22
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- SELF_ONLY
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: PROT_FIRE
+  duration: level // 10
+  apply:
+    immune: FIRE
+  unless_affected:
+  - PROT_FIRE
+  already_to: caster
+messages:
+  name:
+    it: Protezione dal fuoco
+    en: protection from fire
+  look:
+    it: '{target} è circondat{target_sexend} da una protezione dal fuoco'
+    en: '{target} is surrounded by a protection from fire'
+  already:
+    it: È già circondato da un globo protettivo contro fuoco.
+    en: They are already surrounded by a fire protective globe.
+  caster:
+    it: Evochi un globo protettivo contro fuoco attorno a {target}.
+    en: You summon a fire protective globe about {target}.
+  target:
+    it: 'Evochi un globo per la protezione dal fuoco attorno al tuo corpo.'
+    en: A fire protective globe surrounds you.
+  room:
+    it: '{player} evoca un globo protettivo contro fuoco attorno a {target}.'
+    en: '{player} summons a fire protective globe about {target}.'
+  wear_off:
+    it: 'Hai di nuovo paura del fuoco.'
+    en: You feel vulnerable to fire again.
+  expiring:
+    it: 'La tua protezione dal fuoco inizia ad essere piu'' debole.'
+    en: 'Your protection from fire starts to weaken.'

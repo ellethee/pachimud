@@ -1,0 +1,27 @@
+# Magia: necromanzia con le anime del necromante (`character/souls.py`); i testi stanno qui, per lingua (`messages`).
+
+skill_id: black_feast
+kind: spell
+item_types: []
+name: black feast
+description: Black feast.
+levels:
+  necromancer: 36
+mana: 40
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: black_feast
+messages:
+  name:
+    it: "Banchetto nero"
+    en: "black feast"
+  few_souls:
+    it: "Non hai abbastanza anime immagazzinate (ne servono {cost})."
+    en: "You do not have enough stored souls ({cost} needed)."
+  feast:
+    it: "Un macabro banchetto di anime ti ridona le forze."
+    en: "A macabre feast of souls restores your strength."

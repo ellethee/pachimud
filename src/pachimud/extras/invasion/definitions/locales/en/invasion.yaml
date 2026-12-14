@@ -1,0 +1,9 @@
+groups:
+  invasion: "Zone invasions"
+invasion:
+  soon: "The scouts warn: in about {minutes} minutes a horde of invaders will attack {zone}!"
+  started: "A horde of invaders has swept over {zone}: the area is under siege!"
+  ended: "The invasion of {zone} is over."
+  zone_warning: "Warning: this area is under invasion! The invaders are ravaging it ({zone})."
+  scalps_awarded: "For defending against the invasion you receive {count} scalps (you now have {total})."
+  scalps_none: "You took part in the defence against the invasion, but you have not gathered a whole scalp yet."

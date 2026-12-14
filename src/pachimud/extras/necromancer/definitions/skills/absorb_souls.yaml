@@ -1,0 +1,30 @@
+# Magia: necromanzia con le anime del necromante (`character/souls.py`); i testi stanno qui, per lingua (`messages`).
+
+skill_id: absorb_souls
+kind: spell
+item_types: []
+name: absorb souls
+description: Absorb souls.
+levels:
+  necromancer: 13
+mana: 20
+beats: 12
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: absorb_souls
+messages:
+  name:
+    it: "Assorbi anime"
+    en: "absorb souls"
+  few_souls:
+    it: "Non hai abbastanza anime immagazzinate (ne servono {cost})."
+    en: "You do not have enough stored souls ({cost} needed)."
+  healed:
+    it: "Assorbi l'energia di alcune anime e ti senti meglio."
+    en: "You absorb the energy of some souls and feel better."
+  room:
+    it: "{player} assorbe l'energia di alcune anime."
+    en: "{player} absorbs the energy of some souls."

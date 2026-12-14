@@ -1,0 +1,6 @@
+skill_id: dual_wield
+kind: skill
+name: dual wield
+description: Fight with a weapon in each hand.
+levels:  # nessun maestro la insegna: si assegna a mano (`skill_percentages`); il ranger la ha dal livello 1
+  ranger: 1

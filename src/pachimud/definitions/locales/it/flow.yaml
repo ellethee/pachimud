@@ -1,0 +1,3 @@
+flow:
+  current: "La corrente ti trascina verso {direction}."
+  countdown: "Il teletrasporto avverrà tra {count}..."

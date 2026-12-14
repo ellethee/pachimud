@@ -1,0 +1,35 @@
+# Stalliere con cavalcature personali (docs/cavalcature.md): contenuto di esempio.
+mobs:
+  - vnum: 400060
+    keywords: stalliere filbir
+    short_description: Filbir lo stalliere
+    long_description: Filbir, lo stalliere, cura le bestie ai box.
+    detailed_description: Un uomo tarchiato con la faccia che sa di fieno e cuoio.
+    level: 10
+    thac0: 15
+    armor_class: 5
+    hp_dice: 5d8+30
+    damage_dice: 1d6+2
+    sex: MALE
+    flags: [SENTINEL, IMMORTAL]
+    race_id: human
+    class_id: warrior
+    spec: stalliere
+    stable:
+      mounts:
+        - {mob: 400061, price: 500}
+      min_ride: 86
+  - vnum: 400061
+    keywords: cavallo guerra destriero
+    short_description: un destriero da guerra
+    long_description: Un destriero da guerra nitrisce con impazienza.
+    detailed_description: Un cavallo grande e forte, addestrato alla battaglia.
+    level: 10
+    thac0: 15
+    armor_class: 3
+    hp_dice: 8d10+50
+    damage_dice: 1d8+3
+    sex: MALE
+    flags: [PERSONAL_MOUNT]
+    race_id: horse
+    class_id: warrior
