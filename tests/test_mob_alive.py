@@ -533,3 +533,56 @@ def test_mob_affects_e_resistenze_del_prototipo() -> None:
     assert LoaderMob(**base).affects == []
     with pytest.raises(ValidationError):
         LoaderMob(**base, resistance=["FUOCO"])
+
+
+def engage(m: Mob, ch: Any) -> None:
+    m.fighting, ch.fighting = ch, m
+    m.position = ch.position = Position.FIGHTING
+
+
+def test_un_cacciatore_insegue_chi_fugge_e_poi_torna_a_casa(world: Any) -> None:
+    m = mob(world, flags=["HUNTING", "SENTINEL"])
+    ch = player(world)
+    ch.player.show_room = lambda **k: None  # la fuga mostra la stanza nuova
+    engage(m, ch)
+    assert combat.flee(ch) and ch.room is world.rooms[2] and m.quarry is ch
+    m.position = Position.STANDING
+    assert behavior.chase(m) and m.room is ch.room
+    assert behavior.chase(m) and m.fighting is ch  # raggiunto: lo attacca
+    combat.stop_all_fighting_with(m)
+    combat.stop_fighting(m)
+    behavior.stop_hunt(m)
+    assert behavior.home_return(m) and m.room is world.rooms[1]
+
+
+def test_quali_mob_inseguono_e_quando_rinunciano(world: Any) -> None:
+    plain, aggressive = mob(world), mob(world, flags=["AGGRESSIVE"])
+    guard_, wimp = mob(world, flags=["AGGRESSIVE", "SENTINEL"]), mob(world, flags=["HUNTING", "WIMPY"])
+    assert [behavior.hunts(m, "flag") for m in (plain, aggressive, guard_, wimp)] == [False] * 4
+    assert [behavior.hunts(m, "aggressive") for m in (plain, aggressive, guard_, wimp)] == [False, True, False, False]
+    assert [behavior.hunts(m, "all") for m in (plain, aggressive, guard_, wimp)] == [True, True, False, False]
+
+    ch = player(world, room=3)
+    hunter = mob(world, flags=["HUNTING"])
+    behavior.start_hunt(hunter, ch)
+    hunter.hunt_steps = 1
+    assert behavior.chase(hunter) and hunter.room is world.rooms[2]
+    assert not behavior.chase(hunter) and hunter.quarry is None and hunter.going_home  # passi finiti
+    behavior.start_hunt(hunter, ch)
+    world.rooms[3].zone_id = 2
+    assert not behavior.chase(hunter) and hunter.quarry is None  # fuori zona
+
+
+def test_un_pauroso_fugge_da_chi_e_molto_piu_forte(world: Any) -> None:
+    m = mob(world, flags=["AFRAID", "AGGRESSIVE"])
+    ch = player(world, class_levels={"warrior": 9})
+    assert not behavior.afraid_of(m, ch)
+    ch.class_levels = {"warrior": 10}
+    assert behavior.afraid_of(m, ch) and ch not in behavior.aggression_targets(m)
+    assert behavior._flee_in_fear(m) and m.room is world.rooms[2]
+
+
+def test_l_arma_conta_i_bonus_e_le_mani_nude_il_bonus_del_mob(world: Any) -> None:
+    stick: Any = NS(weapon_dice=(1, 3), affects={})
+    magic: Any = NS(weapon_dice=(1, 3), affects={"APPLY_DAMROLL": 4, "HITROLL": 9})
+    assert behavior.weapon_average(magic) == behavior.weapon_average(stick) + 4

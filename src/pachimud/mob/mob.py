@@ -79,6 +79,14 @@ class Mob(Creature):
     trigger_vars: dict[str, str] = field(default_factory=dict)
     """Variabili di stato dei trigger (`mpset`), solo in memoria."""
     """Indici dei trigger `hitprcnt` gia' scattati in questo combattimento."""
+    quarry: "Creature | None" = field(default=None, repr=False, compare=False)
+    """Chi il mob sta inseguendo (`mob/behavior.py`); non si salva."""
+    hunt_steps: int = 0
+    """Passi che restano all'inseguimento."""
+    hunt_rounds: int = 0
+    """Giri dei mob che restano all'inseguimento."""
+    going_home: bool = False
+    """Ha smesso di inseguire e torna alla stanza del reset."""
 
     @classmethod
     def from_proto(cls, proto: LoaderMob) -> "Mob":

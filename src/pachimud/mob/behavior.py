@@ -4,14 +4,15 @@ Un mob sveglio e libero (non combatte, non segue nessuno, non e' comandato da un
 - aiutare chi e' dei suoi che combatte nella stanza e, se `GUARDIAN`, difendere il padrone;
 - raccogliere gli oggetti a terra se e' `SCAVENGER`, non in una stanza `PEACEFUL`;
 - vagare se non e' `SENTINEL`, o tornare alla stanza del reset se e' un `SENTINEL` spostato;
+- inseguire chi e' fuggito da lui (`mobs.hunting`, di serie solo col flag `HUNTING`);
+- fuggire, col flag `AFRAID`, da un giocatore molto piu' forte (`mobs.afraid_levels`);
 mentre combatte impugna l'arma migliore. Gli interruttori sono in `mobs:` di `pachimud.yaml`.
 
 Scelte volute: i mob fissi (negozianti, banchieri, locandieri, maestri) non vagano mai
 anche se il costruttore ha dimenticato `SENTINEL`; un mob non attraversa porte chiuse (nemmeno quelle non chiuse a chiave
 ai mob umanoidi); uno `SCAVENGER` non frugra' nei cadaveri.
 
-shortcut: niente inseguimento di chi e' scappato in un'altra stanza ne' paura; la scelta dell'arma migliore non conta
-i bonus dell'arma (solo i dadi); la raccolta non controlla che il mob veda l'oggetto (buio); `wear all` degli scavenger
+shortcut: la raccolta non controlla che il mob veda l'oggetto (buio); `wear all` degli scavenger
 indossa quello che trova senza scegliere il migliore."""
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from typing import TYPE_CHECKING, Any
 from pachimud.character.enums import Position
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.riding import is_humanoid
-from pachimud.character.saving import no_hassle
+from pachimud.character.saving import max_level, no_hassle
 from pachimud.config.schema.pachimud import MobsConfig
 from pachimud.fight.breath import in_group
 from pachimud.fight.hatred import same_clan
@@ -57,7 +58,9 @@ log = logging.getLogger(__name__)
 GOOD = 350
 """Allineamento da 350 in su."""
 HOME_SEARCH_DEPTH = 1000
-"""Stanze che un mob fisso visita al massimo cercando la strada di casa."""
+"""Stanze che un mob visita al massimo cercando la strada di casa o della preda."""
+HUNT_ROUNDS = 12
+"""Giri dei mob di un inseguimento quando il server non ha configurazione (2 tick da 60 s, un giro ogni 10)."""
 WATER = {SectorType.WATER_SWIM, SectorType.WATER_NOSWIM, SectorType.UNDERWATER}
 _FIXTURE_FIELDS = ("shop", "is_banker", "postmaster", "receptionist", "teaches_class_ids", "teaches_skill_ids")
 
@@ -155,7 +158,7 @@ def home_return(mob: Creature) -> bool:
     strada ci si teletrasporta con una nuvola di fumo. Ritorna se ha agito."""
 
     home_vnum = getattr(mob, "home_vnum", None)
-    if "SENTINEL" not in _flags(mob) or home_vnum is None or mob.room.vnum == home_vnum or mob.following is not None:
+    if ("SENTINEL" not in _flags(mob) and not getattr(mob, "going_home", False)) or home_vnum is None or mob.room.vnum == home_vnum or mob.following is not None:
         return False
     direction = find_path(mob.room, lambda r: r.vnum == home_vnum, HOME_SEARCH_DEPTH)
     if direction is not None:
@@ -171,6 +174,82 @@ def home_return(mob: Creature) -> bool:
     finally:
         mob.silent_move = False  # type: ignore[attr-defined]
     mob.room.echo("fight.alive.appear", exclude=[mob], player=mob.name)
+    return True
+
+
+# ---------------------------------------------------------------- inseguire e aver paura
+
+
+def afraid_of(mob: Creature, other: Creature) -> bool:
+    """Un mob `AFRAID` (senza `NO_OPINIONS`) teme il giocatore che vede e che ha almeno `mobs.afraid_levels` livelli piu' di lui."""
+    flags = _flags(mob) if mob.is_mob else frozenset()
+    if "AFRAID" not in flags or "NO_OPINIONS" in flags or other.is_mob or no_hassle(other):
+        return False
+    return max_level(other) - mob.level >= settings(mob.srv).afraid_levels and can_see(mob, other)
+
+
+def _flee_in_fear(mob: Creature) -> bool:
+    """Fugge se nella stanza c'e' qualcuno che teme; ritorna se e' scappato."""
+    if "AFRAID" not in _flags(mob) or mob.is_affected("CHARM") or not any(afraid_of(mob, c) for c in mob.room.characters_present):
+        return False
+    return combat.flee(mob)
+
+
+def hunts(mob: Creature, mode: str) -> bool:
+    """Il mob insegue chi gli fugge, secondo `mobs.hunting` (`mode`). `HUNTING` vale in ogni modo tranne `off`; `aggressive` e
+    `all` non muovono chi sta al suo posto (`SENTINEL`, negozianti, maestri). `NOCHASE` e `WIMPY` non inseguono mai."""
+    flags = _flags(mob)
+    if mode == "off" or flags & {"NOCHASE", "WIMPY"} or mob.is_affected("CHARM") or mob.player is not None:
+        return False
+    if "HUNTING" in flags:
+        return True
+    if mode == "flag" or "SENTINEL" in flags or is_fixture(mob):
+        return False
+    return mode == "all" or bool(flags & {"AGGRESSIVE", "META_AGG"})
+
+
+def start_hunt(mob: Creature, prey: Creature) -> None:
+    """`prey` e' fuggita da `mob`: se il mob e' un cacciatore si mette sulle sue tracce (o ricomincia i limiti da capo)."""
+    cfg = settings(mob.srv)
+    if mob.is_dead or not cfg.alive or not hunts(mob, cfg.hunting):
+        return
+    server = getattr(mob.srv, "cfg", None)
+    pulse_tick, pulse_mobile = getattr(server, "pulse_tick", 0), getattr(server, "pulse_mobile", 0)
+    mob.quarry = prey  # type: ignore[attr-defined]
+    mob.hunt_steps = cfg.hunt_distance  # type: ignore[attr-defined]
+    mob.hunt_rounds = cfg.hunt_ticks * pulse_tick // pulse_mobile if pulse_tick and pulse_mobile else HUNT_ROUNDS  # type: ignore[attr-defined]
+
+
+def stop_hunt(mob: Creature) -> None:
+    """Rinuncia alla preda e torna verso la stanza del reset."""
+    mob.quarry, mob.going_home = None, True  # type: ignore[attr-defined]
+
+
+def chase(mob: Creature) -> bool:
+    """Un passo verso la preda, o l'attacco se e' nella stanza. Rinuncia se la preda non e' piu' in gioco, se e' uscita dalla zona,
+    se la strada e' chiusa o se ha finito passi o tempo. Ritorna `True` se il giro del mob e' speso cosi'."""
+    prey = getattr(mob, "quarry", None)
+    if prey is None:
+        return False
+    mob.hunt_rounds -= 1  # type: ignore[attr-defined]
+    there = prey.room
+    if there is None or there.is_void or prey not in there.characters_present or no_hassle(prey) or mob.position != Position.STANDING:
+        stop_hunt(mob)
+        return False
+    if there is mob.room:
+        if can_see(mob, prey) and not _peaceful(there):
+            combat.hit(mob, prey)
+        elif mob.hunt_rounds <= 0:  # type: ignore[attr-defined]
+            stop_hunt(mob)
+        return True
+    way = None
+    if mob.hunt_rounds >= 0 and mob.hunt_steps > 0 and there.zone_id == mob.room.zone_id and not (mob.move_max and mob.move_current < 1):  # type: ignore[attr-defined]
+        way = find_path(mob.room, lambda r: r is there, HOME_SEARCH_DEPTH, in_zone=True)
+    if way is None or not _can_enter(mob, mob.room.exits[way]):
+        stop_hunt(mob)
+        return False
+    mob.hunt_steps -= 1  # type: ignore[attr-defined]
+    move(mob, way.name.lower())
     return True
 
 
@@ -274,9 +353,10 @@ def guardian(mob: Creature) -> bool:
 
 
 def weapon_average(item: Object) -> float:
-    """Danno senza bonus: i dadi dell'arma, in media."""
+    """Danno medio dell'arma: i dadi piu' i suoi bonus al danno (`DAMROLL`, `HITNDAM`)."""
     count, size = item.weapon_dice
-    return count * (size + 1) / 2
+    bonus = sum(v for k, v in item.affects.items() if k.upper().removeprefix("APPLY_") in ("DAMROLL", "HITNDAM"))
+    return count * (size + 1) / 2 + bonus
 
 
 def better_weapon(mob: Creature) -> bool:
@@ -291,7 +371,7 @@ def better_weapon(mob: Creature) -> bool:
     if not weapons:
         return False
     best = max(weapons, key=weapon_average)
-    bare = mob.damage_dice_count * (mob.damage_die_size + 1) / 2  # type: ignore[attr-defined]
+    bare = mob.damage_dice_count * (mob.damage_die_size + 1) / 2 + mob.damage_bonus  # type: ignore[attr-defined]
     if bare > weapon_average(best):
         if wielded is not None:
             eq.remove(mob, ObjectWearPosition.WIELD)
@@ -318,6 +398,8 @@ def aggression_targets(mob: Creature) -> list[Creature]:
     out: list[Creature] = []
     for c in mob.room.characters_present:
         if c is mob or no_hassle(c) or in_group(mob, c) or same_clan(mob, c):
+            continue
+        if afraid_of(mob, c):
             continue
         if any(spare(mob, c) for spare in AGGRESSION_SPARES.values()):  # regole delle estensioni (gli invasori ignorano novizi e campioni)
             continue
@@ -365,6 +447,8 @@ def _live(mob: Creature, cfg: MobsConfig, awake_zones: frozenset[int] | None = N
     if mob.is_dead or room is None or room.is_void or mob.player is not None:
         return
     if mob.fighting is not None:
+        if _flee_in_fear(mob):
+            return
         spec.run("mob", mob, "fight")
         if mob.is_dead or mob.fighting is None:
             return
@@ -373,6 +457,8 @@ def _live(mob: Creature, cfg: MobsConfig, awake_zones: frozenset[int] | None = N
         return
     mob.fired_triggers.clear()  # i `hitprcnt` scattano una volta per combattimento
     if not is_free(mob, room):
+        return
+    if _flee_in_fear(mob) or chase(mob):
         return
 
     noise(mob)
@@ -385,6 +471,10 @@ def _live(mob: Creature, cfg: MobsConfig, awake_zones: frozenset[int] | None = N
         return
     if awake_zones is not None and room.zone_id not in awake_zones:
         return  # zona senza giocatori (`sleep_empty_zones`): niente da raccogliere ne' da cui vagare
+    if getattr(mob, "going_home", False):  # dopo un inseguimento torna a casa prima di riprendere la sua vita
+        if cfg.home_return and home_return(mob):
+            return
+        mob.going_home = False  # type: ignore[attr-defined]
     if cfg.scavenge:
         scavenge(mob)
     if mob.is_dead or mob.current_room_vnum is None or mob.fighting is not None:

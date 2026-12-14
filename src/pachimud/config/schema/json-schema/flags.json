@@ -356,6 +356,26 @@
       "implemented": true
     },
     {
+      "name": "HUNTING",
+      "aliases": [],
+      "description": {
+        "it": "Cacciatore: insegue chi gli fugge.",
+        "en": "Hunter: chases whoever flees from it."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "AFRAID",
+      "aliases": [],
+      "description": {
+        "it": "Pauroso: fugge da chi e' molto piu' forte.",
+        "en": "Afraid: flees from much stronger players."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
       "name": "SCAVENGER",
       "aliases": [],
       "description": {

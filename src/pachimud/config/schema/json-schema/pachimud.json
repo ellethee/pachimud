@@ -180,6 +180,35 @@
           "title": "Better Weapon",
           "type": "boolean"
         },
+        "hunting": {
+          "default": "flag",
+          "enum": [
+            "off",
+            "flag",
+            "aggressive",
+            "all"
+          ],
+          "title": "Hunting",
+          "type": "string"
+        },
+        "hunt_distance": {
+          "default": 10,
+          "minimum": 1,
+          "title": "Hunt Distance",
+          "type": "integer"
+        },
+        "hunt_ticks": {
+          "default": 2,
+          "minimum": 1,
+          "title": "Hunt Ticks",
+          "type": "integer"
+        },
+        "afraid_levels": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Afraid Levels",
+          "type": "integer"
+        },
         "sleep_empty_zones": {
           "default": false,
           "title": "Sleep Empty Zones",

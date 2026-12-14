@@ -44,6 +44,10 @@ mobs:
   scavenge: true       # SCAVENGER raccoglie gli oggetti a terra (non nelle stanze PEACEFUL)
   assist: true         # aiutano chi e' dei loro che combatte nella stanza; GUARDIAN difende il padrone
   better_weapon: true  # in combattimento impugnano l'arma migliore
+  hunting: flag        # chi insegue chi fugge: flag (solo i mob HUNTING) | aggressive | all | off
+  hunt_distance: 10    # passi al massimo di un inseguimento (mai fuori zona ne' oltre una porta chiusa)
+  hunt_ticks: 2        # e al massimo per tanti tick
+  afraid_levels: 5     # i mob AFRAID fuggono dai giocatori con almeno questi livelli in piu'
   sleep_empty_zones: false  # true: i mob delle zone senza giocatori non vagano ne' raccolgono (risparmia CPU; false: sempre vivi)
 
 # Tetti contro i giri lunghi del loop (un solo thread: ogni giro oltre ~50 ms e' lag per tutti). Vedi docs/prestazioni.md.

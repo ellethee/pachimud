@@ -35,6 +35,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Aggiunto
 
+- Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori
+  molto piu' forti; opzioni `hunt_distance`, `hunt_ticks`, `afraid_levels`.
 - API delle estensioni: `breath_weapon`, `shop_handler`, `command_interceptor` e i rispettivi `unregister_*`.
 - Classi: campi `spell_column` (colonne di `allspells`) e `letters` (lettere di `advance`); capacità `spellbook`,
   `spell_circle` e `golem_body` al posto degli id di classe scritti nel codice.
@@ -45,6 +47,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 - `reloadzone` rilegge anche quest, trasporti e invasioni (prima serviva riavviare).
 - L'elenco delle uscite di una stanza è tradotto: in italiano dice `Uscite:` (era `Exits:` per tutti).
+- Un mob sceglie l'arma contando anche i suoi bonus al danno: non impugna piu' un'arma peggiore dei suoi pugni.
 - livectl `info`: `players.connecting` conta chi è al login (era sempre 0).
 
 ### Cambiato

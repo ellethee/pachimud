@@ -13,6 +13,10 @@ mobs:
   scavenge: true       # SCAVENGER raccoglie gli oggetti a terra (MobScavenge)
   assist: true         # aiutare chi e' dei suoi (AssistFriend) e GUARDIAN (mobile_guardian)
   better_weapon: true  # in combattimento impugna l'arma migliore (FindABetterWeapon)
+  hunting: flag        # flag | aggressive | all | off (vedi «Inseguimento e paura»)
+  hunt_distance: 10
+  hunt_ticks: 2
+  afraid_levels: 5
   sleep_empty_zones: false  # true: i mob delle zone senza giocatori non vagano ne' raccolgono
 ```
 
@@ -35,6 +39,9 @@ abilita' (`HUGE`, `DEADLY`) non dipendono da qui.
 | `AGGRESSIVE` | attacca i giocatori (non quelli con `nohassle`) e i mob `ANNOYING` |
 | `META_AGG` | attacca chiunque veda che non sia della sua razza o del suo gruppo, mob compresi (non il padrone, non un giocatore con `nohassle`) |
 | `ANNOYING` | e' attaccato anche dai mob aggressivi |
+| `HUNTING` | insegue chi gli fugge |
+| `AFRAID` | fugge dai giocatori molto piu' forti |
+| `NOCHASE` | non insegue nessuno |
 | `GUARDIAN` | se e' un seguace affascinato difende il padrone da chi lo attacca (`guard`, `guard on`, `guard off` via `order`) |
 | `HUGE` | si pugnala e si butta a terra (`backstab`, `bash`) solo se si e' giganti; non si sposta con `telekinesis` |
 | `DEADLY` | il suo veleno (`poison`) uccide invece di avvelenare (danno `max(10, PF * 2)`) |
@@ -55,8 +62,21 @@ zona che il server non ha ancora caricato: le zone si caricano la prima volta ch
 - **Cadaveri:** uno `SCAVENGER` non frugra' nei cadaveri.
 - **Flag con alias:** `STAY_AREA` vale `STAY_ZONE`, `META_AGGRESSIVE` vale `META_AGG`, `GUARDING` vale `GUARDIAN` (catalogo dei flag,
   `content/flags.py`); minuscole e `-` valgono come `_`.
-- **Non ci sono:** l'inseguimento di chi e' scappato in un'altra stanza (`MobHunt`), la paura (`ACT_AFRAID`), i bonus dell'arma nel
-  confronto di `FindABetterWeapon`.
+
+## Inseguimento e paura
+
+Quando un giocatore fugge (`flee`) i mob che lo combattevano possono inseguirlo. `mobs.hunting` decide quali: `flag` (di serie:
+solo i mob `HUNTING`), `aggressive` (anche gli aggressivi), `all` (tutti), `off`. Con `aggressive` e `all` chi sta al suo posto
+(`SENTINEL`, negozianti, maestri) non si muove, se non ha `HUNTING`. `NOCHASE` e `WIMPY` non inseguono mai.
+
+L'inseguitore fa un passo a ogni giro dei mob lungo la strada piu' corta, al massimo `hunt_distance` passi (10) e `hunt_ticks`
+tick (2). Rinuncia se la preda esce dalla zona o dal gioco, o se la strada passa da una porta chiusa o da una stanza dove il mob
+non puo' entrare; poi torna alla stanza del reset (`home_return`). Se la preda fugge di nuovo i limiti ricominciano.
+
+Un mob `AFRAID` (senza `NO_OPINIONS`) fugge appena vede un giocatore che ha almeno `afraid_levels` livelli (5) piu' di lui, anche
+se sta combattendo, e non lo attacca.
+
+L'arma migliore si sceglie sul danno medio: dadi piu' `DAMROLL` e `HITNDAM` dell'arma, contro i dadi e il bonus delle mani nude.
 
 ## `home_vnum`
 

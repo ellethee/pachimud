@@ -4,8 +4,8 @@ Un mob che viene colpito (di persona o da lontano) si ricorda di chi l'ha fatto 
 la meta', lo attacca. Si ricorda solo in memoria, non si salva: se il server riparte tutti
 dimenticano. Un giocatore e' riconosciuto anche dopo un rientro, per nome.
 
-shortcut: manca la paura (il mob che fugge dal temuto) e gli odi di categoria (razza, sesso, classe...);
-La caccia verso un odiato in un'altra stanza non c'e': si arrabbia solo chi e' colpito da lontano (`charging`)."""
+shortcut: mancano gli odi di categoria (razza, sesso, classe...). L'odio non muove: insegue chi e' fuggito dal combattimento
+(`mob/behavior.py`) e chi ha sparato da lontano (`charging`)."""
 
 from __future__ import annotations
 
@@ -69,9 +69,11 @@ def rem_hated(mob: Creature, target: Creature) -> bool:
 
 
 def forget(target: Creature) -> None:
-    """Nessun mob odia piu' `target` (e' morto o e' uscito dal gioco)."""
+    """Nessun mob odia ne' insegue piu' `target` (e' morto o e' uscito dal gioco)."""
     manager = getattr(target.srv, "mob_manager", None)
     for mob in list(getattr(manager, "mobs", {}).values()):
+        if getattr(mob, "quarry", None) is target:
+            mob.quarry, mob.going_home = None, True
         if getattr(mob, "hated", None):
             rem_hated(mob, target)
 
@@ -90,6 +92,10 @@ def hatred_tick(mob: Creature) -> bool:
     if not getattr(mob, "hated", None) or mob.fighting or not combat.awake(mob) or mob.hit_points_current <= mob.hit_points_max // 2:
         return False
     if (victim := find_a_hatee(mob)) is None:
+        return False
+    from pachimud.mob.behavior import afraid_of  # in funzione: rompe un ciclo di import
+
+    if afraid_of(mob, victim):
         return False
     if PEACEFUL in {f.upper() for f in getattr(mob.room, "flags", ())}:
         mob.room.echo("fight.hatred.challenge", exclude=[mob], player=mob.name, target=victim.name)

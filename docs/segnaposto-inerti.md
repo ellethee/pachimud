@@ -67,13 +67,11 @@ Il nome e' in `spec_<CamelCase>`; l'elenco e' per tipo.
 | `NO_WALL` | nessun codice lo legge (Niente muro di forza ne' di anime.) |
 | `NO_ROOM_TRAPS` | nessuna logica di trappole su stanza lo legge; tolto anche dalle implicazioni di `SERVICE` (`SERVICE_FLAGS`) (Non si rilasciano trappole su stanza.) |
 
-### mob (32)
+### mob (30)
 
 | flag | motivo |
 |---|---|
 | `HATEFUL` | nessun codice lo legge (Odia chi gli somiglia.) |
-| `AFRAID` | nessun codice lo legge (Teme chi gli somiglia.) |
-| `HUNTING` | nessun codice lo legge (Sta cacciando qualcuno.) |
 | `POLYMORPHED` | nessun codice lo legge (E' una persona trasformata.) |
 | `ILLUSION` | nessun codice lo legge (E' un'illusione.) |
 | `GREET` | nessun codice lo legge (Saluta chi arriva.) |

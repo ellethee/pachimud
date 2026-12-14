@@ -612,9 +612,15 @@ def flee(ch: Creature) -> bool:
         direction = min(exits, key=lambda de: de[0])[0]
         ch.qrm(to_me="skill:retreat.player", to_room="skill:retreat.room",
                params={"direction": ch.t(f"directions.{direction.name.lower()}")})
+    pursuers = [] if ch.is_mob else [c for c in ch.room.characters_present if c.is_mob and c.fighting is ch]
     stop_all_fighting_with(ch)
     stop_fighting(ch)
     ch.move_to_room(ch.room.exits[direction].target_vnum, direction.name.lower())  # type: ignore[arg-type]
+    if pursuers:
+        from pachimud.mob.behavior import start_hunt  # in funzione: rompe un ciclo di import
+
+        for mob in pursuers:
+            start_hunt(mob, ch)
     if panic and victim is not None and not ch.is_mob and ave_level(ch) > 3 and has_ability(ch, "panic_flee"):
         from pachimud.character.leveling import gain_exp  # in funzione: rompe un ciclo di import
 

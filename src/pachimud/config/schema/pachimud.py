@@ -46,6 +46,15 @@ class MobsConfig(BaseModel):
     difende il padrone."""
     better_weapon: bool = True
     """Un mob che combatte impugna l'arma migliore che ha o che trova."""
+    hunting: Literal["off", "flag", "aggressive", "all"] = "flag"
+    """Chi insegue un giocatore che gli fugge: `flag` solo i mob `HUNTING`, `aggressive` anche gli aggressivi, `all` tutti,
+    `off` nessuno. `NOCHASE` e `WIMPY` non inseguono mai; si resta nella zona e non si aprono porte."""
+    hunt_distance: int = Field(default=10, ge=1)
+    """Passi al massimo di un inseguimento."""
+    hunt_ticks: int = Field(default=2, ge=1)
+    """Tick (`pulse_tick`) al massimo di un inseguimento."""
+    afraid_levels: int = Field(default=5, ge=0)
+    """Un mob `AFRAID` fugge dai giocatori che hanno almeno questi livelli piu' di lui."""
     sleep_empty_zones: bool = False
     """Estensione (risparmio di CPU): con `True` i mob delle zone senza giocatori non vagano e non raccolgono; restano fermi finche'
     arriva qualcuno. Con `False` (default) vivono sempre."""

@@ -41,6 +41,8 @@ room:
 mob:
   SENTINEL:        {description: {it: "Sentinella: non vaga.", en: "Sentinel: does not wander."}}
   NOCHASE:         {description: {it: "Non insegue chi fugge.", en: "Does not chase."}}
+  HUNTING:         {description: {it: "Cacciatore: insegue chi gli fugge.", en: "Hunter: chases whoever flees from it."}}
+  AFRAID:          {description: {it: "Pauroso: fugge da chi e' molto piu' forte.", en: "Afraid: flees from much stronger players."}}
   SCAVENGER:       {description: {it: "Spazzino: raccoglie gli oggetti a terra.", en: "Scavenger: picks up items on the floor."}}
   NICE_THIEF:      {description: {it: "Tollera i ladri: non attacca chi lo deruba.", en: "Tolerates thieves."}}
   AGGRESSIVE:      {description: {it: "Aggressivo: attacca i giocatori.", en: "Aggressive: attacks players."}}
