@@ -925,6 +925,77 @@
       "title": "Condition",
       "type": "object"
     },
+    "HarnessItem": {
+      "description": "Un finimento in vendita (`cavalcatura equipaggiamento`): uno per tipo su ogni cavalcatura, il nuovo sostituisce il vecchio.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "saddle",
+            "barding",
+            "bags"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "name": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Name",
+          "type": "object"
+        },
+        "price": {
+          "minimum": 0,
+          "title": "Price",
+          "type": "integer"
+        },
+        "hp": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Hp",
+          "type": "integer"
+        },
+        "mv": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Mv",
+          "type": "integer"
+        },
+        "armor": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Armor",
+          "type": "integer"
+        },
+        "ride": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ride",
+          "type": "integer"
+        },
+        "carry": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Carry",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "slot",
+        "name",
+        "price"
+      ],
+      "title": "HarnessItem",
+      "type": "object"
+    },
     "IfBlock": {
       "description": "`if`/`else`: se la condizione e' vera le azioni di `then`, altrimenti quelle di `else`.",
       "properties": {
@@ -1513,6 +1584,12 @@
           "minimum": 0,
           "title": "Price",
           "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Rent",
+          "type": "integer"
         }
       },
       "required": [
@@ -1562,6 +1639,39 @@
           "default": 0,
           "minimum": 0,
           "title": "Color Cost",
+          "type": "integer"
+        },
+        "gear": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HarnessItem"
+          },
+          "title": "Gear",
+          "type": "array"
+        },
+        "insurance_percent": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Insurance Percent",
+          "type": "integer"
+        },
+        "rune_hp": {
+          "default": 20,
+          "minimum": 0,
+          "title": "Rune Hp",
+          "type": "integer"
+        },
+        "rune_mv": {
+          "default": 20,
+          "minimum": 0,
+          "title": "Rune Mv",
+          "type": "integer"
+        },
+        "max_runes": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Max Runes",
           "type": "integer"
         }
       },

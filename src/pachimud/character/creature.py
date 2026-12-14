@@ -481,7 +481,8 @@ class Creature(Syncable):
     @property
     def max_carry_weight(self) -> int:
         """Peso massimo trasportabile, da forza e livello."""
-        return can_carry_weight(self.strength, self.level)
+        bonus = getattr(self.mounted_on, "carry_bonus", 0) if getattr(self.mounted_on, "mount_owner", None) == getattr(self, "name", None) else 0
+        return can_carry_weight(self.strength, self.level) + bonus
 
     @property
     def max_carry_number(self) -> int:

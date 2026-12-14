@@ -1,9 +1,9 @@
 steed:
   help:
-    usage: steed <lista|chiamo|congedo|nome|colore|statistiche|sacrificio> [argomenti]
+    usage: steed <lista|chiamo|congedo|nome|colore|statistiche|equipaggiamento|assicurazione|nutri|affitto|sacrificio> [argomenti]
     description: Gestisce le tue cavalcature personali (cavalcatura).
-  usage: "Uso: cavalcatura lista | chiamo [nome] | congedo | nome <testo> | colore [numero] | statistiche | sacrificio <nome>."
-  unavailable: "Finimenti e assicurazione non sono ancora disponibili."
+  usage: "Uso: cavalcatura lista | chiamo [nome] | congedo | nome <testo> | colore [numero] | statistiche | equipaggiamento [nome] | assicurazione [nome] | nutri <cibo> | affitto [nome] | sacrificio <nome>."
+  no_keeper: "Serve uno stalliere."
   none: "Non hai nessuna cavalcatura personale."
   no_money: "Ti servono {cost} monete d'oro."
   state:
@@ -27,6 +27,13 @@ steed:
   name:
     usage: "Uso: cavalcatura nome <testo> (solo lettere, al massimo 20)."
     done: "La tua cavalcatura ora si chiama {name}."
+    waiting: "Il nome {name} è già in attesa di approvazione."
+    pending: "Il nome {name} è in attesa dell'approvazione degli Immortali."
+    request: "{player} chiede il nome {name} per la sua cavalcatura: cavalcatura approva|rifiuta {player}."
+    approved: "Gli Immortali approvano: la tua cavalcatura si chiama {name}."
+    rejected: "Gli Immortali rifiutano il nome {name}: ti viene reso quanto pagato."
+    no_request: "Non c'è nessun nome in attesa per quel giocatore."
+    decided: "Hai deciso sul nome {name} di {player}."
   color:
     header: "Colori disponibili:"
     line: "  {number}. {color}"
@@ -35,6 +42,38 @@ steed:
   sacrifice:
     which: "Quale cavalcatura vuoi sacrificare? Vedi `cavalcatura lista`."
     done: "Sacrifichi {name} agli Immortali: non tornerà più."
+  gear:
+    worn: "Finimenti della tua cavalcatura:"
+    item: "  {slot}: {name}"
+    nothing: "  Nessuno."
+    sale: "Lo stalliere vende (cavalcatura equipaggiamento <nome>):"
+    price: "  {id}: {name} - {price} monete d'oro"
+    no_such: "Lo stalliere non ha finimenti del genere."
+    bought: "Compri {name} per {price} monete d'oro e lo metti alla tua cavalcatura."
+    slot:
+      saddle: "Sella"
+      barding: "Bardatura"
+      bags: "Borse"
+  insurance:
+    not_bank: "Le cavalcature si assicurano in banca."
+    which: "Quale cavalcatura vuoi assicurare? Vedi `cavalcatura lista`."
+    already: "Quella cavalcatura è già assicurata."
+    done: "Assicuri {name} per {cost} monete d'oro: se muore tornerà alla stalla con i suoi finimenti."
+  rent:
+    header: "Cavalcature in affitto, a ora di gioco (cavalcatura affitto <nome>):"
+    line: "  {name} - {price} monete d'oro l'ora"
+    done: "Affitti {name} per {price} monete d'oro l'ora. `cavalcatura congedo` la rende."
+    not_rentable: "Quella cavalcatura non si affitta."
+    busy: "Hai già una cavalcatura con te."
+    no_money: "Ti servono {cost} monete d'oro."
+    gone: "Quella cavalcatura non esiste più."
+    not_yours: "Non puoi farlo con una cavalcatura in affitto."
+    stats: "{name} (in affitto, {price} monete l'ora). Punti ferita {hp}/{hp_max}, movimento {mv}/{mv_max}."
+  feed:
+    what: "Non hai niente del genere da darle."
+    refuses: "{name} non lo mangia."
+    away: "La tua cavalcatura non è qui."
+    done: "Dai {food} a {name}: sembra rinvigorita."
 tie:
   help:
     usage: tie <cavalcatura>

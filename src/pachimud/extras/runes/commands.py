@@ -18,6 +18,7 @@ from pachimud.character.saving import is_immortal
 from pachimud.command.equipment import _find
 from pachimud.command.wiz import IMPLEMENTOR, _find_char
 from pachimud.common.helpers.numbers import is_int
+from pachimud.mount import personal
 from pachimud.extras.runes.service import all_objects, rune_object, runed_objects
 
 GROUP = "runes"
@@ -100,3 +101,30 @@ def runeobject(character: Creature, *words: str) -> None:
         character.message(character.t(f"{P}.errors.{err}"))
     else:
         character.message(character.t(f"{P}.rune.done", object=item.short_description, player=target.name))  # type: ignore[union-attr]
+
+
+@async_command("runemount", aliases=("runacavalcatura",), min_position=Position.RESTING)
+async def runemount(character: Creature, *_: str) -> None:
+    """Spende una runa sulla cavalcatura personale in circolazione: punti ferita e movimento in piu', per sempre. (runacavalcatura)
+    usage: runemount
+    """
+    ch = character
+    if not isinstance(ch, Character):
+        return
+    record = personal.active_record(ch)
+    state = ext_of(ch, "runes")
+    sold = personal.stable_of(record["mob"], ch.srv) if record else None
+    if record is None or sold is None or ch.active_mount is None:
+        ch.message(ch.t(f"{P}.mount.none"))
+    elif record.get("runes", 0) >= sold[0].max_runes:
+        ch.message(ch.t(f"{P}.mount.full", max=sold[0].max_runes))
+    elif state is None or state.runes < 1:
+        ch.message(ch.t(f"{P}.mount.no_runes"))
+    else:
+        state.runes -= 1
+        record["runes"] = record.get("runes", 0) + 1
+        record["rune_hp"] = record.get("rune_hp", 0) + sold[0].rune_hp
+        record["rune_mv"] = record.get("rune_mv", 0) + sold[0].rune_mv
+        personal.apply_bonuses(ch.active_mount, record)
+        ch.message(ch.t(f"{P}.mount.done", hp=sold[0].rune_hp, mv=sold[0].rune_mv, count=record["runes"], max=sold[0].max_runes))
+        await ch.save_instance()

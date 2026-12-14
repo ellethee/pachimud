@@ -1,0 +1,10 @@
+# Abilita': in sella gli attacchi si dimezzano; questa ne ridà una parte, tanta quanta la percentuale.
+skill_id: mounted_combat
+kind: skill
+name: mounted combat
+description: Fight from the saddle without losing attacks.
+levels:
+  warrior: 1
+  paladin: 1
+  ranger: 1
+messages: {}

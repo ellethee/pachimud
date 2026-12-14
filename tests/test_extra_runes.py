@@ -15,6 +15,7 @@ from pachimud import registries
 from pachimud.command.registry import COMMANDS
 from pachimud.extras import runes as extension_module
 from pachimud.extras.runes import service as runes
+from pachimud.mob.mob import Mob
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import GenericProto
 
@@ -118,3 +119,19 @@ def test_spenta_non_ci_sono_i_comandi(extension: None) -> None:
     assert {"runes", "runed", "sacrifice", "giverunes", "runeobject", "runati", "sacrifico"} <= set(COMMANDS)
     registries.unregister_module("pachimud.extras.runes")
     assert not {"runes", "runed", "sacrifice", "giverunes", "runeobject", "runati", "sacrifico"} & set(COMMANDS)
+
+
+def test_le_rune_potenziano_la_cavalcatura_fino_al_tetto(extension: None) -> None:
+    ann, said = _pg("Ann")
+    stable = NS(mounts=[NS(mob=61)], rune_hp=20, rune_mv=10, max_runes=1)
+    ann.srv = cast(Any, NS(mob_manager=NS(mobs_protos={60: NS(stable=stable)})))
+    ann.save_instance = cast(Any, lambda: asyncio.sleep(0))
+    horse = Mob(srv=ann.srv, name="Destriero", keywords="destriero", is_mob=True, hit_points_current=50, hit_points_max=50)
+    ann.personal_mounts = {"owned": [{"mob": 61}], "active": 0}
+    ann.active_mount = horse
+    state = ann.ext["runes"]
+    state.runes = 2
+    asyncio.run(cast(Any, COMMANDS["runemount"])(ann))
+    assert horse.hit_points_max == 70 and state.runes == 1 and ann.personal_mounts["owned"][0]["runes"] == 1
+    asyncio.run(cast(Any, COMMANDS["runemount"])(ann))
+    assert horse.hit_points_max == 70 and state.runes == 1 and said[-1].startswith("commands.runes.mount.full")

@@ -71,6 +71,9 @@ class Mob(Creature):
     ext: dict[str, Any] = field(default_factory=dict)
     """Dati delle estensioni: i campi del prototipo registrati con `mob_field` (copiati) e lo stato che l'estensione vi aggiunge."""
     mount_owner: str | None = None
+    rent_price: int = 0
+    ride_bonus: int = 0
+    carry_bonus: int = 0
     """Il nome del giocatore di cui e' la cavalcatura personale."""
     tied_by: str | None = None
     """Il nome di chi l'ha legato con `tie` (`lego`): fermo, non lo monta nessun altro."""

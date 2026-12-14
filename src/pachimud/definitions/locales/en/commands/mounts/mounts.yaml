@@ -1,9 +1,9 @@
 steed:
   help:
-    usage: steed <list|call|dismiss|name|color|stats|sacrifice> [arguments]
+    usage: steed <list|call|dismiss|name|color|stats|equipment|insurance|feed|rent|sacrifice> [arguments]
     description: Manages your personal mounts.
-  usage: "Usage: steed list | call [name] | dismiss | name <text> | color [number] | stats | sacrifice <name>."
-  unavailable: "Harness and insurance are not available yet."
+  usage: "Usage: steed list | call [name] | dismiss | name <text> | color [number] | stats | equipment [name] | insurance [name] | feed <food> | rent [name] | sacrifice <name>."
+  no_keeper: "You need a stable master."
   none: "You have no personal mount."
   no_money: "You need {cost} gold coins."
   state:
@@ -27,6 +27,13 @@ steed:
   name:
     usage: "Usage: steed name <text> (letters only, at most 20)."
     done: "Your mount is now called {name}."
+    waiting: "The name {name} is already waiting for approval."
+    pending: "The name {name} is waiting for the Immortals' approval."
+    request: "{player} asks to name their mount {name}: steed approve|reject {player}."
+    approved: "The Immortals approve: your mount is called {name}."
+    rejected: "The Immortals reject the name {name}: you get your money back."
+    no_request: "There is no name waiting for that player."
+    decided: "You have decided on {player}'s name {name}."
   color:
     header: "Available colors:"
     line: "  {number}. {color}"
@@ -35,6 +42,38 @@ steed:
   sacrifice:
     which: "Which mount do you want to sacrifice? See `steed list`."
     done: "You sacrifice {name} to the Immortals: it will never return."
+  gear:
+    worn: "Your mount's harness:"
+    item: "  {slot}: {name}"
+    nothing: "  Nothing."
+    sale: "The stable master sells (steed equipment <name>):"
+    price: "  {id}: {name} - {price} gold coins"
+    no_such: "The stable master has no such harness."
+    bought: "You buy {name} for {price} gold coins and put it on your mount."
+    slot:
+      saddle: "Saddle"
+      barding: "Barding"
+      bags: "Bags"
+  insurance:
+    not_bank: "Mounts are insured at the bank."
+    which: "Which mount do you want to insure? See `steed list`."
+    already: "That mount is already insured."
+    done: "You insure {name} for {cost} gold coins: if it dies it will return to the stable with its harness."
+  rent:
+    header: "Mounts for rent, per game hour (steed rent <name>):"
+    line: "  {name} - {price} gold coins an hour"
+    done: "You rent {name} for {price} gold coins an hour. `steed dismiss` returns it."
+    not_rentable: "That mount is not for rent."
+    busy: "You already have a mount with you."
+    no_money: "You need {cost} gold coins."
+    gone: "That mount no longer exists."
+    not_yours: "You cannot do that with a rented mount."
+    stats: "{name} (rented, {price} coins an hour). Hit points {hp}/{hp_max}, movement {mv}/{mv_max}."
+  feed:
+    what: "You have nothing like that to give."
+    refuses: "{name} will not eat that."
+    away: "Your mount is not here."
+    done: "You give {food} to {name}: it looks invigorated."
 tie:
   help:
     usage: tie <mount>

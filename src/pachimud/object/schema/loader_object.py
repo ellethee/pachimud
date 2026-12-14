@@ -203,6 +203,13 @@ class FoodProto(ObjectBaseProto):
     poisoned: bool = False
 
 
+class MountFoodProto(ObjectBaseProto):
+    """Cibo per cavalcature personali (`cavalcatura nutri`): i suoi `affects` valgono per `hours` ore di gioco."""
+
+    object_type: Literal["MOUNT_FOOD"]
+    hours: int = Field(default=24, ge=1)
+
+
 class MoneyProto(ObjectBaseProto):
     object_type: Literal["MONEY"]
     gold: int = 0
@@ -305,7 +312,7 @@ class GenericProto(ObjectBaseProto):
     object_type: Literal[
         "TREASURE", "WORN", "OTHER", "TRASH",
         "NOTE", "PEN", "BOAT", "TREE", "ROCK", "FOUNTAIN",
-        "LIFESAVER", "FURNISHING", "PRECIOUS", "RAW_MATERIAL", "PROCESSED_MATERIAL", "CRAFTED", "MERCHANT", "MOUNT_FOOD",
+        "LIFESAVER", "FURNISHING", "PRECIOUS", "RAW_MATERIAL", "PROCESSED_MATERIAL", "CRAFTED", "MERCHANT",
     ]  # fmt: skip
 
 
@@ -320,6 +327,7 @@ ObjectProto = Annotated[
     | ContainerProto
     | DrinkConProto
     | FoodProto
+    | MountFoodProto
     | MoneyProto
     | KeyProto
     | AudioProto

@@ -264,8 +264,8 @@ PIERCE SLASH`..., stesso formato delle razze; danno nullo / meta' / doppio, in a
 
 **Oggetti: altri tipi e metadati** — nuovi `object_type`: `PORTAL` (`duration` ore-mud, -1 = resta; `destination` vnum: `enter` lo attraversa, a
 tempo scompare), `BOOK` (`language`), `CORPSE` (`souls`), `OINTMENT` (`level max_uses uses spell`), `ALCHEMY` (`applies_to duration effect`) e, senza
-valori, `LIFESAVER FURNISHING PRECIOUS RAW_MATERIAL PROCESSED_MATERIAL CRAFTED MERCHANT MOUNT_FOOD` (solo dichiarati, senza comportamento, salvo
-`PORTAL`). Campi opzionali per ogni oggetto: `rent` (-1 = non affittabile; da 5000 raro, da 20000 leggendario: `rarity`), `durability` (-1 = eterna,
+valori, `LIFESAVER FURNISHING PRECIOUS RAW_MATERIAL PROCESSED_MATERIAL CRAFTED MERCHANT` (solo dichiarati, senza comportamento, salvo
+`PORTAL`); `MOUNT_FOOD` (`hours`, default 24, e `affects`) e' il cibo per cavalcature (`docs/cavalcature.md`). Campi opzionali per ogni oggetto: `rent` (-1 = non affittabile; da 5000 raro, da 20000 leggendario: `rarity`), `durability` (-1 = eterna,
 dichiarata), `min_level` / `max_level` (1-70, rifiutano `wear`/`wield`/`hold`), `sex` (`NEUTRAL MALE FEMALE`, dichiarato) e `material` (`METAL MINERAL ORGANIC`, dichiarato).
 
 **Clima** — `climate` (`temperate`|`desert`|`arctic`, il tempo che fa fuori) sta nella zona (default `temperate`) e, opzionale, in ogni stanza
@@ -274,7 +274,7 @@ dichiarata), `min_level` / `max_level` (1-70, rifiutano `wear`/`wield`/`hold`), 
 **Settore** — `sector_type` di una stanza (nome di `SectorType`, valori numerici fissi): `INSIDE`=0 `CITY` `FIELD` `FOREST` `HILLS` `MOUNTAIN`
 `WATER_SWIM` `WATER_NOSWIM` `FLYING` `UNDERWATER` `DESERT` `TREE` `DARKCITY`=12, `CLOUD`=13 (nuvola: si arriva
 anche senza volare, ma si cade nella stanza dell'uscita `down` con 3d6 danni), `TUNDRA`=14, `FORTRESS`=15, `ICE_WATER`=16 (acqua ghiacciata,
-non bevibile), `BEACH`=17, `JUNGLE`=18. Costo di movimento (`MOVEMENT_LOSS`): 2 4 2 6 3 5 nell'ordine, senza altre regole di terreno.
+non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`MOVEMENT_LOSS`): 2 4 2 6 3 5 nell'ordine, senza altre regole di terreno.
 
 **Tabelle** — `tables/` (nessun id: uno strato sostituisce il file o la voce con lo stesso nome):
 

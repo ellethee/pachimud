@@ -40,3 +40,12 @@ errors:
   reforged: Reforged objects cannot be runed.
   clan: Clan objects cannot be runed.
   reward: Prize objects given by the Immortals cannot be runed.
+runemount:
+  help:
+    usage: runemount
+    description: Spends a rune to empower the mount that is out (runacavalcatura).
+mount:
+  none: "You have no personal mount out."
+  full: "Your mount already has all the runes it can take ({max})."
+  no_runes: "You have no runes to spend."
+  done: "The rune merges with your mount: +{hp} hit points, +{mv} movement (runes {count}/{max})."

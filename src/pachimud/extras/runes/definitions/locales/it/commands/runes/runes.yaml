@@ -40,3 +40,12 @@ errors:
   reforged: Gli oggetti riforgiati non si runano.
   clan: Gli oggetti di clan non si runano.
   reward: Gli oggetti premio degli Immortali non si runano.
+runemount:
+  help:
+    usage: runemount
+    description: Spende una runa per potenziare la cavalcatura in circolazione (runacavalcatura).
+mount:
+  none: "Non hai nessuna cavalcatura personale in circolazione."
+  full: "La tua cavalcatura ha già tutte le rune che può avere ({max})."
+  no_runes: "Non hai rune da spendere."
+  done: "La runa si fonde con la tua cavalcatura: +{hp} punti ferita, +{mv} movimento (rune {count}/{max})."

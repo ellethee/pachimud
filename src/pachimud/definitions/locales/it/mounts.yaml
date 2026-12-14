@@ -1,5 +1,9 @@
 mounts:
   died: "La tua cavalcatura {name} è morta! Puoi riacquistarla dallo stalliere."
+  insured_died: "La tua cavalcatura {name} è morta, ma era assicurata: la ritrovi alla stalla con i suoi finimenti."
+  rent_died: "La cavalcatura che avevi in affitto, {name}, è morta."
+  rent_over: "Non puoi più pagare l'affitto: {name} torna alla stalla."
+  fled: "{name}, gravemente ferita, fugge alla stalla."
   stable:
     header: "Cavalcature personali in vendita:"
     line: "  {name} (livello {level}) - {price} monete d'oro"

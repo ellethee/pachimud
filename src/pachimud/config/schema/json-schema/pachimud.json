@@ -218,6 +218,18 @@
       "title": "MobsConfig",
       "type": "object"
     },
+    "MountsConfig": {
+      "description": "Cavalcature personali (`docs/cavalcature.md`).",
+      "properties": {
+        "name_approval": {
+          "default": false,
+          "title": "Name Approval",
+          "type": "boolean"
+        }
+      },
+      "title": "MountsConfig",
+      "type": "object"
+    },
     "MsspConfig": {
       "description": "MSSP (MUD Server Status Protocol): i dati che i siti di elenco dei MUD chiedono al server. `NAME`, `PLAYERS`,\n`UPTIME`, `PORT` e `CODEBASE` si ricavano da soli; il resto sta qui.",
       "properties": {
@@ -625,6 +637,9 @@
     },
     "invasions": {
       "$ref": "#/$defs/InvasionsConfig"
+    },
+    "mounts": {
+      "$ref": "#/$defs/MountsConfig"
     },
     "validate": {
       "additionalProperties": true,

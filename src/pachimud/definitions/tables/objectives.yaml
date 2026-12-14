@@ -31,12 +31,12 @@ objectives:
   artificiere:             {}
   predatore_di_anime:      {}
   il_furore_di_ugarit:     {}
-  stalliere:               {}
+  stalliere:               {counter: mounts_bought}
   cacciatore_di_nonmorti:  {}
   cacciatore_di_infernali: {}
   cerusico:                {}
   impalatore:              {}
-  gestore_di_maneggio:     {}
+  gestore_di_maneggio:     {counter: mount_kinds, distinct: true}
   collezionista_di_rarita: {}
   gambero_rosso:           {counter: meals}
   nababbo:                 {}

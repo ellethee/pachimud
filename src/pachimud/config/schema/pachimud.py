@@ -114,6 +114,13 @@ class InvasionsConfig(BaseModel):
     """Minuti di preavviso (messaggio al mondo e `imminente` nel GMCP) prima dell'inizio."""
 
 
+class MountsConfig(BaseModel):
+    """Cavalcature personali (`docs/cavalcature.md`)."""
+
+    name_approval: bool = False
+    """Il nome scelto con `cavalcatura nome` vale solo dopo che un immortale lo approva."""
+
+
 class SecurityConfig(BaseModel):
     """Difese contro gli abusi (`server/security.py`): tentativi di login, connessioni, creazione di account e raffiche di
     comandi. Tutto in memoria. `enabled: false` spegne ogni controllo. L'indirizzo e' quello del socket: dietro un proxy o
@@ -270,6 +277,7 @@ class PachimudConfig(BaseModel):
     performance: PerformanceConfig = Field(default_factory=PerformanceConfig)
     triggers: TriggersConfig = Field(default_factory=TriggersConfig)
     invasions: InvasionsConfig = Field(default_factory=InvasionsConfig)
+    mounts: MountsConfig = Field(default_factory=MountsConfig)
     content_validate: dict[str, Any] = Field(default_factory=dict, alias="validate")
     """La sezione `validate:` (`ignore` e `style`): soglie e codici di `pachimud validate` e di livectl `content.validate`
     (descritta da `content/options.py::ValidateOptions`; qui e' un dizionario perche' `content` importa la configurazione)."""

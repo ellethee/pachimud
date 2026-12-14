@@ -70,14 +70,15 @@ def add(ch: Any, counter: str, amount: int = 1, *, arena_ok: bool = False) -> No
     _check(ch, account, counter)
 
 
-def once(ch: Any, counter: str) -> None:
-    """Conta `ch` una sola volta per `counter` (es. un personaggio che arriva al livello adepto)."""
+def once(ch: Any, counter: str, key: str | None = None) -> None:
+    """Conta una sola volta per `counter` la chiave `key` (di default il nome di `ch`: un personaggio che arriva al livello adepto)."""
     account = account_of(ch)
     if account is None:
         return
     seen = data(account)["seen"].setdefault(counter, [])
-    if ch.name not in seen:
-        seen.append(ch.name)
+    key = ch.name if key is None else key
+    if key not in seen:
+        seen.append(key)
         add(ch, counter, arena_ok=True)
 
 

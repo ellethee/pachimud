@@ -247,7 +247,7 @@ resize:
 set:
   help:
     usage: set <cosa> <valore>
-    description: Impostazioni del giocatore (pkill, group name, autouscite, autodivisione, noconvoca, noseguimi, novelocita, noavvisizona, fuga).
+    description: Impostazioni del giocatore (pkill, group name, autouscite, autodivisione, noconvoca, noseguimi, novelocita, noavvisizona, senzagrafica, fuga).
   header: "Le tue impostazioni (imposto <nome> si|no, imposto fuga <percentuale>):"
   row: "  {name}: {value}"
   "yes": "si"

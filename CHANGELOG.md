@@ -39,6 +39,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   molto piu' forti; opzioni `hunt_distance`, `hunt_ticks`, `afraid_levels`.
 - Wilderness: diagonali, blocchi contigui (`neighbors`), mob a caso per terreno (`spawns`), flag `STAY_SECTOR`, impostazione
   `senzagrafica`, settore `ROAD`.
+- Cavalcature: finimenti (sella, bardatura, borse), assicurazione in banca, affitto a ore, cibo (`MOUNT_FOOD` con `hours`), rune
+  (`runacavalcatura`), abilità `mounted_combat`, fuga sotto il 25% dei punti ferita, approvazione dei nomi (`mounts.name_approval`),
+  conteggio degli obiettivi STALLIERE e GESTORE DI MANEGGIO; nome e colore si cambiano solo dallo stalliere (prima altrove erano gratis).
 - Trasporti: orario di servizio (`hours`) e tempo di viaggio fra le fermate (`travel`, `legs`).
 - API delle estensioni: `breath_weapon`, `shop_handler`, `command_interceptor` e i rispettivi `unregister_*`.
 - Classi: campi `spell_column` (colonne di `allspells`) e `letters` (lettere di `advance`); capacità `spellbook`,

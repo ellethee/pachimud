@@ -73,6 +73,10 @@ invasions:
   per_day: 4            # al massimo 4 al giorno (da 1 a questo numero, a caso)
   warning_minutes: 5    # preavviso prima dell'inizio
 
+# Cavalcature personali (docs/cavalcature.md).
+mounts:
+  name_approval: false  # true: il nome di una cavalcatura vale solo dopo l'approvazione di un immortale
+
 # Contenuti e codice aggiuntivi (vedi docs): le cartelle extra hanno la stessa struttura di `definitions` e si applicano
 # in ordine; un elemento con lo stesso id sostituisce l'esistente, con `extends: <id>` lo estende, uno nuovo si aggiunge.
 # `extensions` sono moduli Python da importare all'avvio (possono registrare comandi con @command).

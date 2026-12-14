@@ -3353,8 +3353,7 @@
             "RAW_MATERIAL",
             "PROCESSED_MATERIAL",
             "CRAFTED",
-            "MERCHANT",
-            "MOUNT_FOOD"
+            "MERCHANT"
           ],
           "title": "Object Type",
           "type": "string"
@@ -4251,6 +4250,214 @@
         "object_type"
       ],
       "title": "MoneyProto",
+      "type": "object"
+    },
+    "MountFoodProto": {
+      "additionalProperties": false,
+      "description": "Cibo per cavalcature personali (`cavalcatura nutri`): i suoi `affects` valgono per `hours` ore di gioco.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "MOUNT_FOOD",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "hours": {
+          "default": 24,
+          "minimum": 1,
+          "title": "Hours",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "MountFoodProto",
       "type": "object"
     },
     "OintmentProto": {
@@ -5740,7 +5947,7 @@
             "MERCHANT": "#/$defs/GenericProto",
             "MISSILE": "#/$defs/MissileProto",
             "MONEY": "#/$defs/MoneyProto",
-            "MOUNT_FOOD": "#/$defs/GenericProto",
+            "MOUNT_FOOD": "#/$defs/MountFoodProto",
             "NOTE": "#/$defs/GenericProto",
             "OINTMENT": "#/$defs/OintmentProto",
             "OTHER": "#/$defs/GenericProto",
@@ -5793,6 +6000,9 @@
           },
           {
             "$ref": "#/$defs/FoodProto"
+          },
+          {
+            "$ref": "#/$defs/MountFoodProto"
           },
           {
             "$ref": "#/$defs/MoneyProto"

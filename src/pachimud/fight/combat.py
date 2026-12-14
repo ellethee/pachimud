@@ -660,7 +660,7 @@ def learn_from_mistake(ch: Creature, skill_id: str, cap: int, silent: bool = Fal
 def attacks_per_round(ch: Creature) -> float:
     """Un mob ha il suo (`attacks`); un giocatore parte da 1 e riceve gli `attacks` della sua classe (guerrieri
     0.05 per livello fino al 30, monaco 1/16 per livello; con piu' classi quella che ne da' di piu', una `unarmed` solo se nessun'altra
-    ne da'); haste raddoppia, slow dimezza, a cavallo si dimezza (il monaco con un'arma impugnata ne ha 1)."""
+    ne da'); haste raddoppia, slow dimezza, a cavallo si dimezza salvo «Combattere a cavallo» (il monaco con un'arma impugnata ne ha 1)."""
     form = form_proto(ch)
     if ch.is_mob or form is not None:  # chi ha preso la forma di un mob (`polymorph self`) attacca come lui
         n = float(form.attacks if form is not None else getattr(ch, "attacks", 1))
@@ -674,7 +674,15 @@ def attacks_per_round(ch: Creature) -> float:
         n *= 2
     if ch.is_affected("SLOW"):
         n /= 2
-    return n / 2 if ch.mounted_on else n
+    return n * _mounted_factor(ch, ch.mounted_on) if ch.mounted_on else n
+
+
+def _mounted_factor(ch: Creature, horse: Creature) -> float:
+    """La parte di attacchi che resta in sella: meta', piu' quanto ne ridanno «Combattere a cavallo» e la sella."""
+    skill = getattr(ch, "skill_percentages", {}).get("mounted_combat", 0)
+    if skill and getattr(horse, "mount_owner", None) == getattr(ch, "name", None):
+        skill += getattr(horse, "ride_bonus", 0)
+    return 0.5 + min(100, skill) / 200
 
 
 def attack_round(ch: Creature, victim: Creature) -> None:
