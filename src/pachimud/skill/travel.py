@@ -65,7 +65,7 @@ def teleport(skill: LoaderSkill, caster: Creature, victim: Creature, level: int)
     destination = random.choice(rooms)
     who.move_to_room(destination.vnum)
     _echo(skill, who, "fade_in")
-    objectives.add(who, "teleports")  # MANIPOLATORE DEI QUANTI
+    objectives.add(caster, "teleports")  # MANIPOLATORE DEI QUANTI: conta per chi lancia, anche se sposta un altro
 
 
 @spell_handler("word_of_recall")

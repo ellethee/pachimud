@@ -51,3 +51,21 @@ def test_picking_up_a_reforged_object_counts_once(iw: Any, monkeypatch: Any) -> 
     iw.rooms[1].objects_present.append(high)
     actions_objects._move_taken(hero, high, None, {})  # lo stesso oggetto: gia' contato
     assert added == ["oggetti_riforgiati"]
+
+
+def test_a_reforged_armor_is_repaired_up_to_its_bonus(iw: Any) -> None:
+    """Rovinata dopo la riforgiatura (CA 12 -> 10) l'armatura non e' piu' "a posto": il fabbro la ripara contando anche il bonus.
+    L'armatura di prova deperisce del 10% a riparazione: 9 dopo la prima, piu' i 2 della riforgiatura, cioe' 11."""
+    hero = smith_room(iw)
+    armor = gear("armor", min_level=11)
+    hero.gold = 5000
+    hero.inventory.append(armor)
+    COMMANDS["reforge"](hero, "pezzo")
+    assert armor.armor_class == 12
+    from pachimud.extras.invasion import smith
+
+    assert smith.quote(hero, armor)[0] == "nothing"  # riforgiata e intatta
+    armor.overrides["armor_class"] = 10  # colpita da una trappola acida
+    outcome, points, _ = smith.quote(hero, armor)
+    assert (outcome, points) == ("ok", 1)
+    assert smith.repair(hero, armor)[0] == "ok" and armor.armor_class == 11

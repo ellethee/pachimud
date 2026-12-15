@@ -34,7 +34,7 @@ Dal mastro fabbro (`spec: fabbro`) anche:
 | Comando | Effetto |
 |---|---|
 | `ripara <oggetto>` (`repair`) | ripara a pagamento un'armatura (riporta la CA al massimo, meno `decay_percent` per ogni riparazione gia' fatta) o un'arma (rida' le facce perse al dado) |
-| `riforgia <oggetto>` (`reforge`) | riforgia a pagamento (`reforge_cost_percent` % del valore) un'armatura o un'arma con `min_level` 11 o piu', una volta per oggetto: `state["reforged"]`, +`reforge_armor_bonus` CA o +`reforge_weapon_bonus` facce al dado. Chi raccoglie (`get`/`loot`) un oggetto riforgiato di livello 11+ fa avanzare l'obiettivo ASSISTENTE FABBRO (una volta per oggetto: `state["reforge_counted"]`) |
+| `riforgia <oggetto>` (`reforge`) | riforgia a pagamento (`reforge_cost_percent` % del valore) un'armatura o un'arma con `min_level` 11 o piu', una volta per oggetto: `state["reforged"]`, +`reforge_armor_bonus` CA o +`reforge_weapon_bonus` facce al dado (se l'armatura si rovina, `repair` la riporta fino al valore riforgiato). Chi raccoglie (`get`/`loot`) un oggetto riforgiato di livello 11+ fa avanzare l'obiettivo ASSISTENTE FABBRO (una volta per oggetto: `state["reforge_counted"]`) |
 | `occhio` (`eye`) | Occhio del Fabbro: per `eye_ticks` tick riconosci a vista gli oggetti riforgiati (compare «È stato riforgiato» nella descrizione) |
 
 ## Configurazione (`pachimud.yaml`)

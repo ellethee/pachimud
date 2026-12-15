@@ -86,6 +86,17 @@ def test_teleport_counts(monkeypatch: pytest.MonkeyPatch) -> None:
     assert _counters(ch)["teleports"] == 1
 
 
+def test_teleport_counts_for_the_caster_not_the_victim(monkeypatch: pytest.MonkeyPatch) -> None:
+    caster, _ = _pg("Ann")
+    victim, _ = _pg("Bob")
+    caster.room.echo = victim.room.echo = lambda *a, **k: None  # type: ignore[attr-defined]
+    victim.srv.rooms = {2: NS(vnum=2, flags=[], is_void=False)}  # type: ignore[union-attr]
+    monkeypatch.setattr(type(victim), "move_to_room", lambda self, v: None)
+    monkeypatch.setattr(travel, "saves_spell", lambda *a, **k: False)
+    travel.teleport(NS(skill_id="teleport"), caster, victim, 10)  # type: ignore[arg-type]
+    assert _counters(caster).get("teleports") == 1 and not _counters(victim).get("teleports")
+
+
 def test_identifying_a_rare_object_counts_once_per_object() -> None:
     ch, _ = _pg()
     proto = NS(rarity="rare", vnum=7, object_type="TREASURE")

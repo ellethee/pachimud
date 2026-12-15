@@ -37,7 +37,7 @@ def quote(ch: Creature, obj: Object) -> tuple[str, int, int]:
         base = getattr(obj.proto, "max_armor_class", None) or obj.proto.armor_class  # type: ignore[union-attr]
         decay = obj.proto.decay_percent  # type: ignore[union-attr]
         target = max(1, base * (100 - decay * (obj.state.get("repairs", 0) + 1)) // 100) if decay else base
-        points = target - obj.armor_class
+        points = target + (cfg.reforge_armor_bonus if obj.is_reforged else 0) - obj.armor_class  # il bonus della riforgiatura si ripara anche lui
     elif kind == "WEAPON":
         base, points = max(1, obj.proto.die_size), obj.state.get("wear", 0)  # type: ignore[union-attr]
     else:
