@@ -56,7 +56,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   `maze` (labirinti generati a runtime), `mercenary` (agenzia a rotazione, comando `mercenari`), `gather` (raccolta di materie prime,
   `gather*.yaml`, comando `gather`/`raccogli`), `casino` (casa da gioco, comando `play`/`gioca`, spec `casa_da_gioco`) e `dragonlore`
   (consapevolezza del drago: -40% ai soffi fissi dopo aver pagato un saggio, spec `saggio_dei_draghi`, tabella `ext_dragonlore`).
-  Lo stato in memoria (guerre non a DB, giostre, spedizioni, montepremi del casino, scorte di `gather`) si azzera al riavvio.
+  Lo stato in memoria (giostre, spedizioni, scorte di `gather`) si azzera al riavvio.
 - Invasioni: riparazione dal fabbro, Occhio del Fabbro, assedio e riforgiatura (`riforgia`/`reforge`: +armatura o +dado d'arma una volta
   per oggetto, `reforge_*` in `InvasionsConfig`).
 - Obiettivi: ogni obiettivo ha un contatore, un traguardo (`target`) e una ricompensa (`reward`: `gold`, `quest_points`, `practices`,
@@ -92,7 +92,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Note di migrazione
 
-- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `rejuvenated_seconds` e altre, fino alla revisione `c9f5a1b3d7e2`):
+- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `ext_casino` (montepremi), `rejuvenated_seconds` e altre, fino alla revisione `d1a6b2c4e8f3`):
   `pachimud db upgrade` prima di avviare. Le estensioni nuove sono spente finché non le elenchi in `extensions`.
 - Gli obiettivi già completati restano tali e non danno la ricompensa. Un obiettivo il cui contatore ha già superato il nuovo traguardo si
   completa, e paga, alla prossima azione che fa avanzare quel contatore.

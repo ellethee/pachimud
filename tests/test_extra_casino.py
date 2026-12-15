@@ -1,5 +1,6 @@
 """Estensione `pachimud.extras.casino`: rulli, premi, jackpot progressivo, RTP, comando `play` e obiettivo GAMBLER."""
 
+import asyncio
 import importlib
 from collections.abc import Iterator
 from types import SimpleNamespace as NS
@@ -92,3 +93,61 @@ def test_play_checks(fake_world: Any) -> None:
 def test_objective_is_wired() -> None:
     o = next(o for o in objectives.OBJECTIVES if o.id == "gambler")
     assert o.counter == "jackpots" and o.target == 1
+
+
+@pytest.fixture
+def db() -> Any:
+    """Un DB in memoria con la tabella del montepremi."""
+    from contextlib import asynccontextmanager
+
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from pachimud.database.base import Base
+
+    engine = create_async_engine("sqlite+aiosqlite://")
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def setup() -> None:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+
+    asyncio.run(setup())
+
+    @asynccontextmanager
+    async def get_session():
+        async with factory() as session:
+            yield session
+
+    return NS(get_session=get_session, cfg=NS(extension_settings={}))
+
+
+def test_the_pool_survives_a_restart(db: Any) -> None:
+    async def scenario() -> tuple[int, int]:
+        await service.load_pool(db)  # DB vuoto: il seme
+        first = service.pool(service.Settings())
+        await service._save(db, 777)
+        await service._save(db, 812)  # la riga e' una sola: la seconda scrittura la aggiorna
+        service.reset_pool()  # il riavvio
+        await service.load_pool(db)
+        return first, service.pool(service.Settings())
+
+    assert asyncio.run(scenario()) == (500, 812)
+
+
+def test_play_saves_the_pool_in_the_background(fake_world: Any, db: Any) -> None:
+    _, room, _ = fake_world
+    room.spec = "casa_da_gioco"
+    c, _said = _pg(room)
+    db.room = lambda vnum: room
+    c.srv = cast(Any, db)
+
+    async def scenario() -> None:
+        service.RNG = cast(Any, Fixed("bar", "lemon", "bell"))
+        COMMANDS["play"](c, "100")
+        await asyncio.gather(*asyncio.all_tasks() - {asyncio.current_task()})
+        service.reset_pool()
+        await service.load_pool(db)
+
+    asyncio.run(scenario())
+    assert service.pool(service.Settings()) == 510
+

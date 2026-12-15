@@ -1,7 +1,7 @@
 ---
 type: Module
 title: Migrazioni alembic
-description: "Catena delle 50 revisioni alembic e come vengono applicate: src/pachimud/migrations/ e database/migrate.py"
+description: "Catena delle 51 revisioni alembic e come vengono applicate: src/pachimud/migrations/ e database/migrate.py"
 tags: [database, alembic, migrations]
 status: stable
 generated:
@@ -79,7 +79,8 @@ La catena parte da schemi vecchi; un DB nuovo NON la percorre: `pachimud db init
 | 47 | f1a5c9e3b7d2 | `trigger_vars` JSON |
 | 48 | a7d3e9c1b5f0 | `layout` JSON (client italiano) |
 | 49 | b8e4f0a2c6d1 | `player_character.rejuvenated_seconds` (ringiovanimento) |
-| 50 | c9f5a1b3d7e2 | tabella `ext_dragonlore` — HEAD |
+| 50 | c9f5a1b3d7e2 | tabella `ext_dragonlore` |
+| 51 | d1a6b2c4e8f3 | tabella `ext_casino` (montepremi) — HEAD |
 
 ## Flussi e invarianti
 - Spartiacque 42-43: da li' lo stato delle estensioni sta in tabelle `ext_<nome>` (`hooks.character_state`, `database/ext_state.py::CharacterExt`), non in colonne di `player_character`; la 42 copia solo righe con valori non di default.

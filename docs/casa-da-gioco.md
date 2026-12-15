@@ -21,7 +21,7 @@ Ritorno al giocatore teorico: premi della tabella 76,9% + quota di jackpot rimes
 - Tiro iniettabile: `service.RNG` (un `random.Random`) o parametro `rng` di `service.play`.
 
 ## Limiti
-- Il montepremi e' in memoria: riparte dal seme al riavvio del server ed e' unico per tutte le stanze.
+- Il montepremi e' unico per tutte le stanze e sta nella tabella `ext_casino`: sopravvive al riavvio (si salva dopo ogni partita, si rilegge all'avvio). Serve `pachimud db upgrade`.
 - Nessun limite di frequenza o di perdita per giocatore.
 
 L'esempio sta in `examples/eventi/zones/estensioni/` (sala da gioco, faglia con `expedition.yaml`, studio del saggio): per provarlo si mette `examples/eventi` in `extra_definition_paths`.

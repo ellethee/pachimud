@@ -1,7 +1,9 @@
-"""Regole della slot machine: rulli, tabella dei premi, jackpot progressivo in memoria, puntata (nessun comando qui)."""
+"""Regole della slot machine: rulli, tabella dei premi, jackpot progressivo (in memoria, salvato sul DB), puntata (nessun comando qui)."""
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import random
 from pathlib import Path
 from typing import Any
@@ -10,13 +12,15 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from pachimud import objectives
+from pachimud.extras.casino.models import CasinoPool
+from pachimud.extras.clan.rewards import spawn
 
 ROOM_SPEC = "casa_da_gioco"
 """Spec di stanza che abilita `play`."""
 RNG: random.Random = random.Random()
 """Sorgente dei tiri; i test la sostituiscono con una finta."""
 _pool: int | None = None
-# shortcut: il montepremi vive in memoria e riparte dal seme al riavvio del server, passare a una tabella `ext_casino` se deve sopravvivere.
+log = logging.getLogger(__name__)
 
 
 class Settings(BaseModel):
@@ -49,6 +53,35 @@ def pool(cfg: Settings) -> int:
     if _pool is None:
         _pool = cfg.jackpot_seed
     return _pool
+
+
+async def load_pool(srv: Any) -> None:
+    """All'avvio: rilegge il montepremi salvato (nessuna riga: si parte dal seme)."""
+    global _pool
+    async with srv.get_session() as s:
+        row = await s.get(CasinoPool, 1)
+    _pool = row.pool if row else None
+
+
+async def _save(srv: Any, value: int) -> None:
+    """Scrive il montepremi sul DB (la riga unica si crea alla prima volta)."""
+    async with srv.get_session() as s:
+        row = await s.get(CasinoPool, 1)
+        if row is None:
+            s.add(CasinoPool(id=1, pool=value))
+        else:
+            row.pool = value
+        await s.commit()
+
+
+def _persist(srv: Any, value: int) -> None:
+    """Salva il montepremi senza attendere; senza DB o senza ciclo di eventi (test, strumenti) non fa nulla."""
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:  # nessun ciclo di eventi in corso
+        return
+    if hasattr(srv, "get_session"):
+        spawn(_save(srv, value), "casino: montepremi non salvato")
 
 
 def reset_pool() -> None:
@@ -86,6 +119,7 @@ def play(ch: Any, bet: int, rng: random.Random | None = None) -> tuple[list[str]
     if jackpot:
         _pool = cfg.jackpot_seed
         objectives.add(ch, "jackpots")
+    _persist(ch.srv, pool(cfg))
     return reels, won, jackpot
 
 
