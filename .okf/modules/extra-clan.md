@@ -24,6 +24,7 @@ sources:
 | `models.py` | tabelle | `Clan`, `ClanMember`, `ClanDiary` |
 | `rules.py` | costanti pure | `MAX_MEMBERS`=30, `MAX_ASPIRANTS`=5, `MAX_CIRCLE`=6, `MAX_COMMANDERS`=3, `ASPIRANT`=10, `MERCENARY_SOCIAL`=9, `MERCENARY_MILITARY`=2, `GLORY_FOR_CHANNEL`=30, `GLORY_FOR_DISCOUNT`=400, `in_circle` |
 | `service.py` | tutta la logica async su DB; ritorna `str \| None` = chiave d'errore | `clan_by_tag`, `membership`, `all_clans`, `members`, `found`, `disband`, `add_member`, `remove_member`, `set_level`, `set_title`, `set_shout`, `set_vote`, `mark_diary_read`, `add_glory`, `run_election`, `startup_maintenance`, `sync_online`, `diary`, `diary_add` |
+| `rewards.py` | gloria e diario di fine evento, in comune a `joust`, `clanwar`, `expedition` (import del servizio pigro: i clan possono essere spenti) | `award`, `spawn` |
 | `commands.py` | comandi (tutti `async_command`) | vedi sotto |
 | `triggers.py` | condizioni trigger | `clan`, `clanlevel`, `milclanlevel` (`@trigger_condition`) |
 | `definitions/locales/{it,en}/commands/clan/clan.yaml` | testi | `commands.clan.*` (anche `commands.clan.diary.unread`, `diary.captain`) |
@@ -41,7 +42,7 @@ sources:
 - Il nucleo conserva: `CLAN_ONLY` con `clan_id` sugli oggetti, campo `clan` dei mob (`same_clan`), riga del `chi` del Capoclan.
 
 ## Punti di estensione
-Usato da altre estensioni tramite `service.membership/add_glory/diary_add` e dai campi `clan_*` del personaggio (`clanwar/service.py`, `joust/service.py`). Condizioni trigger `clan: sigla|none|[lista]`, `clanlevel: ">= 2"`, `milclanlevel`.
+Usato da altre estensioni tramite `service.membership/add_glory/diary_add` (e `rewards.award`) e dai campi `clan_*` del personaggio (`clanwar/service.py`, `joust/service.py`). Condizioni trigger `clan: sigla|none|[lista]`, `clanlevel: ">= 2"`, `milclanlevel`.
 
 ## Persistenza
 | tabella | colonne principali |

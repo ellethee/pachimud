@@ -7,10 +7,9 @@ dando gloria a nessuno), e il conteggio e' per uccisione del giocatore (un deces
 
 from __future__ import annotations
 
-import asyncio
-import logging
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from typing import Any
 
 from sqlalchemy import select
@@ -18,11 +17,14 @@ from sqlalchemy import select
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
+from pachimud.extras.clan.rewards import award as _reward
+from pachimud.extras.clan.rewards import spawn
 from pachimud.extras.clanwar.models import ClanWar
 from pachimud.extras.clanwar.settings import Settings, load
 from pachimud.fight.responsible import responsible
 
-log = logging.getLogger(__name__)
+_spawn = partial(spawn, label="guerra di clan: scrittura non riuscita")
+"""Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
 CIRCLE = 2
 """Chi dichiara o accetta: livello militare 1 o 2 (Cerchio di Guerra)."""
@@ -58,7 +60,6 @@ class War:
 
 WARS: list[War] = []
 """Le guerre non finite (in memoria, specchio della tabella)."""
-_TASKS: set[asyncio.Task[None]] = set()
 
 
 def now() -> datetime:
@@ -126,14 +127,6 @@ async def _save(srv: Any, w: War, ended: bool = False) -> None:
             row.ended_at = now()
         await s.commit()
         w.id = row.id
-
-
-def _spawn(coro: Any) -> None:
-    """Avvia il lavoro sul DB senza attenderlo; l'errore si registra (la guerra non si ferma per questo)."""
-    task = asyncio.get_running_loop().create_task(coro)
-    _TASKS.add(task)
-    task.add_done_callback(_TASKS.discard)
-    task.add_done_callback(lambda t: t.cancelled() or t.exception() is None or log.error("guerra di clan: scrittura non riuscita", exc_info=t.exception()))
 
 
 async def load_wars(srv: Any) -> None:
@@ -249,17 +242,6 @@ def finish(srv: Any, w: War) -> None:
         mine, theirs = (a, b) if tag == w.host else (b, a)
         note = srv.i18n.t(f"commands.clanwar.diary.{result}", other=w.other(tag).upper(), mine=mine, theirs=theirs, glory=abs(delta))
         _spawn(_reward(srv, tag, delta, note))
-
-
-async def _reward(srv: Any, tag: str, delta: int, note: str) -> None:
-    """Gloria e nota di diario al clan `tag` (sul DB)."""
-    from pachimud.extras.clan import service as clans  # in funzione: l'estensione dei clan puo' non essere accesa
-
-    clan = await clans.clan_by_tag(srv, tag)
-    if clan is not None:
-        if delta:
-            await clans.add_glory(srv, clan, delta)
-        await clans.diary_add(srv, clan.id, note)
 
 
 def update(srv: Any) -> None:

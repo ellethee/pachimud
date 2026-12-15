@@ -8,19 +8,21 @@ tornano con i reset della zona. shortcut: i morti in spedizione muoiono normalme
 
 from __future__ import annotations
 
-import asyncio
-import logging
 import time
 from dataclasses import dataclass, field
+from functools import partial
 from typing import Any
 
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.saving import is_immortal
+from pachimud.extras.clan.rewards import award as _reward
+from pachimud.extras.clan.rewards import spawn
 from pachimud.extras.expedition.schema import Expedition
 from pachimud.fight.responsible import responsible
 
-log = logging.getLogger(__name__)
+_spawn = partial(spawn, label="spedizione: gloria non assegnata")
+"""Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
 CIRCLE = 2
 """Chi lancia o chiude una spedizione: livello sociale 1 o 2 (Cerchio di Comando)."""
@@ -48,7 +50,6 @@ class Run:
 
 RUNS: list[Run] = []
 """Le spedizioni in corso (in memoria)."""
-_TASKS: set[asyncio.Task[None]] = set()
 
 
 def now() -> float:
@@ -168,25 +169,6 @@ def finish(srv: Any, r: Run, finisher: str) -> None:
         objectives.add(c, "expeditions_ended")
     note = srv.i18n.t(f"commands.expedition.diary.{'won' if won else 'lost'}", name=r.exp.name, total=r.total, goal=r.exp.goal, glory=glory)
     _spawn(_reward(srv, r.clan, glory, note))
-
-
-async def _reward(srv: Any, tag: str, glory: int, note: str) -> None:
-    """Gloria e nota di diario al clan `tag` (sul DB)."""
-    from pachimud.extras.clan import service as clans  # in funzione: l'estensione dei clan puo' non essere accesa
-
-    clan = await clans.clan_by_tag(srv, tag)
-    if clan is not None:
-        if glory:
-            await clans.add_glory(srv, clan, glory)
-        await clans.diary_add(srv, clan.id, note)
-
-
-def _spawn(coro: Any) -> None:
-    """Avvia il lavoro sul DB senza attenderlo; l'errore viene registrato."""
-    task = asyncio.get_running_loop().create_task(coro)
-    _TASKS.add(task)
-    task.add_done_callback(_TASKS.discard)
-    task.add_done_callback(lambda t: t.cancelled() or t.exception() is None or log.error("spedizione: gloria non assegnata", exc_info=t.exception()))
 
 
 def update(srv: Any) -> None:

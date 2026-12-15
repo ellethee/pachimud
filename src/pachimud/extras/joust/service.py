@@ -7,20 +7,22 @@ i disponibili dei due clan). shortcut: le giostre sono in memoria, un riavvio le
 
 from __future__ import annotations
 
-import asyncio
-import logging
 import time
 from dataclasses import dataclass, field
+from functools import partial
 from typing import Any
 
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.character.saving import is_immortal
+from pachimud.extras.clan.rewards import award as _reward
+from pachimud.extras.clan.rewards import spawn
 from pachimud.extras.joust.schema import Arena
 from pachimud.fight.responsible import responsible
 
-log = logging.getLogger(__name__)
+_spawn = partial(spawn, label="giostra: gloria non assegnata")
+"""Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
 CIRCLE = 2
 """Chi lancia o accetta una giostra: livello sociale 1 o 2 (Cerchio di Comando)."""
@@ -55,7 +57,6 @@ class Joust:
 
 JOUSTS: list[Joust] = []
 """Le giostre in corso (in memoria)."""
-_TASKS: set[asyncio.Task[None]] = set()
 
 
 def arenas(srv: Any) -> dict[str, Arena]:
@@ -252,25 +253,6 @@ def finish(srv: Any, j: Joust) -> None:
     for tag, other in ((host, guest), (guest, host)):
         note = srv.i18n.t(f"commands.joust.diary.{result[tag]}", other=other.upper(), mine=j.score[tag], theirs=j.score[other], glory=abs(delta[tag]))
         _spawn(_reward(srv, tag, delta[tag], note))
-
-
-async def _reward(srv: Any, tag: str, delta: int, note: str) -> None:
-    """Gloria e nota di diario al clan `tag` (sul DB)."""
-    from pachimud.extras.clan import service as clans  # in funzione: l'estensione dei clan puo' non essere accesa
-
-    clan = await clans.clan_by_tag(srv, tag)
-    if clan is not None:
-        if delta:
-            await clans.add_glory(srv, clan, delta)
-        await clans.diary_add(srv, clan.id, note)
-
-
-def _spawn(coro: Any) -> None:
-    """Avvia il lavoro sul DB senza attenderlo; l'errore viene registrato (le giostre non si fermano per questo)."""
-    task = asyncio.get_running_loop().create_task(coro)
-    _TASKS.add(task)
-    task.add_done_callback(_TASKS.discard)
-    task.add_done_callback(lambda t: t.cancelled() or t.exception() is None or log.error("giostra: gloria non assegnata", exc_info=t.exception()))
 
 
 def update(srv: Any) -> None:
