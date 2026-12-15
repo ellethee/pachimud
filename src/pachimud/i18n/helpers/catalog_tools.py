@@ -11,7 +11,10 @@ from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap
 from io import StringIO
 
+from pachimud.server.colors import is_color_tag
+
 TODO = "TODO"
+_PLACEHOLDER = re.compile(r"\{(\w+)\}")
 _KEY = re.compile(r"[a-z][a-z0-9_]*(\.[a-z0-9_]+)+")
 _PREFIX = re.compile(r"[a-z][a-z0-9_]*(\.[a-z0-9_]+)*\.")
 
@@ -168,3 +171,24 @@ def save(docs: dict[Path, CommentedMap], delete_empty: bool = True) -> None:
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(_dump(doc), encoding="utf-8")
+
+
+def placeholders(text: str) -> set[str]:
+    """Nomi dei segnaposto di `text` (le graffe raddoppiate sono letterali); le desinenze di genere (`sexend`,
+    `target_sexend`...) non contano: una lingua puo' non averne bisogno."""
+    names = _PLACEHOLDER.findall(text.replace("{{", "").replace("}}", ""))
+    return {n for n in names if not n.endswith("sexend") and not is_color_tag(n)}
+
+
+def diff_catalogs(catalogs: dict[str, dict[str, str]], default: str) -> list[tuple[str, str, str]]:
+    """Le differenze di ogni lingua dalla predefinita: `(tipo, lingua, chiave)` con tipo `missing`, `extra` o `placeholder`."""
+    base = catalogs.get(default, {})
+    found: list[tuple[str, str, str]] = []
+    for lang in sorted(catalogs):
+        if lang == default:
+            continue
+        cat = catalogs[lang]
+        found += [("missing", lang, key) for key in sorted(base.keys() - cat.keys())]
+        found += [("extra", lang, key) for key in sorted(cat.keys() - base.keys())]
+        found += [("placeholder", lang, key) for key in sorted(base.keys() & cat.keys()) if placeholders(base[key]) != placeholders(cat[key])]
+    return found

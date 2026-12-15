@@ -3,6 +3,7 @@
 Tutto o niente: si legge in oggetti nuovi e solo se va tutto bene si sostituiscono i registri del server. Non tocca
 giocatori connessi, mondo (zone, stanze, mob) e database."""
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -38,28 +39,32 @@ class ReloadError(Exception):
         self.issues = issues
 
 
-def _issues(srv: "PachimudServer", kinds: list[str], exc: Exception) -> list[dict[str, Any]]:
-    """Gli errori di `validate_content` nelle cartelle delle categorie chieste; se non ce n'e', l'eccezione stessa."""
+def _failed(exc: Exception, file: str | None = None) -> dict[str, Any]:
+    """Il problema `load-failed` per un'eccezione (stessa forma di `validate --json`)."""
+    return {"level": ERROR, "severity": ERROR, "code": "load-failed", "message": f"{type(exc).__name__}: {exc}", "file": file, "line": None}
+
+
+def _errors(srv: "PachimudServer", exc: Exception, wanted: Callable[[str], bool]) -> list[dict[str, Any]]:
+    """Gli errori di `validate_content` nei file per cui `wanted(file)` e' vero; se non ce n'e', l'eccezione stessa."""
     cfg = srv.cfg
     try:
         report = validate_content(cfg.definition_roots, cfg.default_language, list(cfg.extensions), cfg.start_room)
     except Exception:  # la validazione non deve nascondere l'errore vero
         report = None
+    found = [i.to_dict() for i in report.errors if i.file and wanted(i.file)] if report else []
+    return found or [_failed(exc)]
+
+
+def _issues(srv: "PachimudServer", kinds: list[str], exc: Exception) -> list[dict[str, Any]]:
+    """Gli errori di `validate_content` nelle cartelle delle categorie chieste; se non ce n'e', l'eccezione stessa."""
     folders = {f"/{FOLDERS[k]}/" for k in kinds}
-    found = [i.to_dict() for i in report.errors if i.file and any(f in i.file.replace("\\", "/") for f in folders)] if report else []
-    return found or [{"level": ERROR, "severity": ERROR, "code": "load-failed", "message": f"{type(exc).__name__}: {exc}", "file": None, "line": None}]
+    return _errors(srv, exc, lambda file: any(f in file.replace("\\", "/") for f in folders))
 
 
 def zone_issues(srv: "PachimudServer", zone: Any, exc: Exception) -> list[dict[str, Any]]:
     """Gli errori di `validate_content` nei file della zona (stessa forma di `content.reload`); se non ce n'e', l'eccezione stessa."""
-    cfg = srv.cfg
-    try:
-        report = validate_content(cfg.definition_roots, cfg.default_language, list(cfg.extensions), cfg.start_room)
-    except Exception:  # la validazione non deve nascondere l'errore vero
-        report = None
     roots = [p.resolve() for p in zone.paths]
-    found = [i.to_dict() for i in report.errors if i.file and any(r in Path(i.file).resolve().parents for r in roots)] if report else []
-    return found or [{"level": ERROR, "severity": ERROR, "code": "load-failed", "message": f"{type(exc).__name__}: {exc}", "file": None, "line": None}]
+    return _errors(srv, exc, lambda file: any(r in Path(file).resolve().parents for r in roots))
 
 
 def reload_content(srv: "PachimudServer", kind: str) -> dict[str, list[str]]:
@@ -77,8 +82,7 @@ def reload_content(srv: "PachimudServer", kind: str) -> dict[str, list[str]]:
             tables.apply_tables(srv.cfg.definition_roots)  # i cataloghi di tables/ delle estensioni
             return {"extensions": loaded}
         except Exception as exc:
-            issue = {"level": ERROR, "severity": ERROR, "code": "load-failed", "message": f"{type(exc).__name__}: {exc}", "file": None, "line": None}
-            raise ReloadError(str(exc), [issue]) from exc
+            raise ReloadError(str(exc), [_failed(exc)]) from exc
     try:
         if "races" in kinds:
             m = RaceManager(srv)
@@ -147,7 +151,7 @@ def _check_commands(srv: "PachimudServer") -> None:
     issues: list[dict[str, Any]] = []
 
     def add(path: Path, exc: Exception) -> None:
-        issues.append({"level": ERROR, "severity": ERROR, "code": "load-failed", "message": f"{type(exc).__name__}: {exc}", "file": str(path), "line": None})
+        issues.append(_failed(exc, str(path)))
 
     command_definitions.read_entries(srv.cfg.definition_roots, add)
     if issues:
@@ -163,7 +167,7 @@ def _apply_commands(srv: "PachimudServer") -> list[str]:
     except Exception as exc:
         COMMANDS.clear()
         COMMANDS.update(old)
-        raise ReloadError(str(exc), [{"level": ERROR, "severity": ERROR, "code": "load-failed", "message": f"{type(exc).__name__}: {exc}", "file": None, "line": None}]) from exc
+        raise ReloadError(str(exc), [_failed(exc)]) from exc
     return sorted(DECLARED)
 
 

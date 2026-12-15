@@ -9,7 +9,6 @@ import typer
 from ..config.loader import load_pachimud_config
 from ..config.paths import PACKAGED_DEFINITIONS
 from .translator import Translator
-from pachimud.server.colors import is_color_tag
 from ..command import discover_commands
 from ..command.definitions import declared_keys
 from ..command.registry import COMMANDS
@@ -19,7 +18,7 @@ from .helpers.catalog_tools import keys_in_code
 from .helpers.catalog_tools import flat_keys, load_lang
 from .helpers.catalog_tools import format_file, yaml_files
 from .helpers.catalog_tools import remove_key, save
-from .helpers.catalog_tools import TODO, add_key
+from .helpers.catalog_tools import TODO, add_key, diff_catalogs
 
 app = typer.Typer(no_args_is_help=True, help="Strumenti per i cataloghi di traduzione.")
 
@@ -33,21 +32,12 @@ _USED = (
 _REQUIRED_HELP = ("usage", "description")
 # chiavi costruite con `f"{kind}.{id}.name"` (nessuna parte fissa da riconoscere): una per ogni razza/classe definita
 _DATA_DRIVEN = ("race.", "class.")
-_PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 
 def _load(cfg_path: str) -> tuple[Translator, Path]:
     """Carica i cataloghi indicati dalla configurazione; ritorna anche la cartella dei sorgenti."""
     cfg = load_pachimud_config(cfg_path)
     return Translator.load([r / "locales" for r in cfg.definition_roots], cfg.default_language), Path(__file__).parent.parent
-
-
-def _placeholders(text: str) -> set[str]:
-    """Nomi dei segnaposto di `text` (le graffe raddoppiate sono letterali); le desinenze di genere (`sexend`,
-    `target_sexend`...) non contano: una lingua puo' non averne bisogno."""
-    names = _PLACEHOLDER.findall(text.replace("{{", "").replace("}}", ""))
-
-    return {n for n in names if not n.endswith("sexend") and not is_color_tag(n)}
 
 
 def _keys_used_in_code(src: Path) -> set[str]:
@@ -69,20 +59,10 @@ def check(
     tr, src = _load(cfg_path)
     base = tr.catalogs.get(tr.default, {})
     errors = 0
-    for lang in tr.languages:
-        if lang == tr.default:
-            continue
-        cat = tr.catalogs[lang]
-        for key in sorted(base.keys() - cat.keys()):
-            typer.echo(f"[{lang}] manca: {key}")
-            errors += 1
-        for key in sorted(cat.keys() - base.keys()):
-            typer.echo(f"[{lang}] in piu': {key}")
-            errors += 1
-        for key in sorted(base.keys() & cat.keys()):
-            if _placeholders(base[key]) != _placeholders(cat[key]):
-                typer.echo(f"[{lang}] segnaposto diversi: {key}")
-                errors += 1
+    labels = {"missing": "manca", "extra": "in piu'", "placeholder": "segnaposto diversi"}
+    for kind, lang, key in diff_catalogs(tr.catalogs, tr.default):
+        typer.echo(f"[{lang}] {labels[kind]}: {key}")
+        errors += 1
 
     logging.getLogger("pachimud.command.registry").setLevel(logging.WARNING)  # niente log di registrazione nell'output
     discover_commands()

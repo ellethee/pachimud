@@ -96,6 +96,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - I controlli dei trigger e dei programmi (azioni, condizioni, funzioni MUDProg, comandi `mp*`) sono in `content/triggercheck.py`: `validate.py` scende a circa 950 righe. Nessun codice o messaggio cambia.
 - `LOW_IMMORTAL` e `MAX_MORT` stanno solo in `character/saving.py`: tolte le copie scritte a mano in 7 moduli di comandi e abilita' (e tre `51`/`50` letterali).
 - `common/registry.resolve_ref`: un solo modo di risolvere un handler per nome o `pacchetto.modulo:funzione` (prima copiato in 4 punti: magie, handler di oggetto, negozi e `validate`).
+- `i18n/helpers/catalog_tools.diff_catalogs`: `locale check` e `validate` confrontano le lingue con lo stesso codice; in `content/reload.py` il problema `load-failed` e la raccolta degli errori hanno un solo helper (erano copiati 5 e 2 volte).
 - Tolto il comando `brew`, che rispondeva solo «Non ancora implementato».
 - `damage_stuff`: il danno perforante non rovina l'equipaggiamento (era già così, ora è documentato).
 - Tolta l'abilità `safe_fall`, che non faceva nulla.

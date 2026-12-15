@@ -48,7 +48,7 @@ from . import commandcheck, questcheck, stablecheck, style, summary, tablecheck,
 from .options import ValidateOptions
 from .report import ERROR, WARNING, Report, _exception_issue, _schema_issues, yaml_line
 from pachimud.config.loader import rebase_paths
-from pachimud.i18n.cli import _placeholders
+from pachimud.i18n.helpers.catalog_tools import diff_catalogs
 from pachimud.i18n.translator import Translator
 from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.liquids import load_liquids
@@ -254,18 +254,9 @@ def _check_locales(report: Report, roots: list[Path], default: str) -> dict[str,
     except Exception as exc:
         report.add(ERROR, "locale-load", f"{type(exc).__name__}: {exc}")
         return {}
-    base = tr.catalogs.get(tr.default, {})
-    for lang in tr.languages:
-        if lang == tr.default:
-            continue
-        cat = tr.catalogs[lang]
-        for key in sorted(base.keys() - cat.keys()):
-            report.add(ERROR, "locale-missing", f"[{lang}] manca la chiave {key}", f"locales/{lang}")
-        for key in sorted(cat.keys() - base.keys()):
-            report.add(ERROR, "locale-extra", f"[{lang}] chiave in piu': {key}", f"locales/{lang}")
-        for key in sorted(base.keys() & cat.keys()):
-            if _placeholders(base[key]) != _placeholders(cat[key]):
-                report.add(ERROR, "locale-placeholder", f"[{lang}] segnaposto diversi: {key}", f"locales/{lang}")
+    for kind, lang, key in diff_catalogs(tr.catalogs, tr.default):
+        text = {"missing": f"manca la chiave {key}", "extra": f"chiave in piu': {key}", "placeholder": f"segnaposto diversi: {key}"}[kind]
+        report.add(ERROR, {"missing": "locale-missing", "extra": "locale-extra", "placeholder": "locale-placeholder"}[kind], f"[{lang}] {text}", f"locales/{lang}")
     return tr.catalogs
 
 
