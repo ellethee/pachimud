@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from pachimud.config.schema.pachimud import TriggersConfig
-from pachimud.content import validate
+from pachimud.content import triggercheck, validate
 from pachimud.object.enums import ObjectWearPosition
 from pachimud.trigger import engine, mpcommands
 from pachimud.trigger.schema import Condition, IfBlock, Program, ProgramsFile, Trigger
@@ -269,7 +269,7 @@ def test_opened_and_objval(mp: Any) -> None:
 
 def _codes(*actions: Any, forms: dict[str, Any] | None = None, kind: str = "mob") -> list[str]:
     report = validate.Report()
-    validate._check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, forms or {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, forms or {})  # type: ignore[arg-type]
     return [i.code for i in report.issues]
 
 
@@ -294,9 +294,9 @@ def test_validate_duplicate_trigger_ids_and_programs() -> None:
     owner = NS(triggers=[Trigger(type="random", id="a", actions=["say x"]), Trigger(type="random", id="a", actions=["say y"]),
                          Trigger(type="speech", actions=["mpcall a", "mpcall b"])])
     report = validate.Report()
-    validate._check_triggers(report, "mob 1", "mob", owner, Path("f.yaml"), lambda *k: 1, {}, {}, "triggers", {"program": {"b": None}})
+    triggercheck.check_triggers(report, "mob 1", "mob", owner, Path("f.yaml"), lambda *k: 1, {}, {}, "triggers", {"program": {"b": None}})
     assert [i.code for i in report.issues] == ["trigger-id-duplicate"] * 2  # uno per ogni trigger con l'id ripetuto
     files = [(ProgramsFile.model_validate({"programs": [{"id": "p", "actions": ["mpcall p", "mpcall q"]}, {"id": "p", "actions": ["say x"]}]}), Path("p.yaml"))]
     report = validate.Report()
-    assert set(validate._check_programs(report, files, {}, {}, {})) == {"p"}
+    assert set(triggercheck.check_programs(report, files, {}, {}, {})) == {"p"}
     assert sorted(i.code for i in report.issues) == ["trigger-call-missing", "trigger-id-duplicate"]

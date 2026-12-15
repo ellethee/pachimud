@@ -22,7 +22,8 @@ Non c'e' import/export di zone qui: l'import dei contenuti sta altrove (vedi `/a
 | file | ruolo | simboli |
 |---|---|---|
 | `report.py` | modulo foglia: il rapporto condiviso da `validate.py`, dai `*check.py` e dai controlli delle estensioni (nessun import locale per rompere cicli; esportato anche da `pachimud.api`) | `Issue`, `Index`, `Report`, `ERROR`/`WARNING`, `yaml_line` |
-| `validate.py` (~1180 righe) | orchestratore e controlli su razze, classi, skill, zone, stanze, mob, oggetti, trigger, negozi, reset | `validate_content`, `_validate`, `roots_from_config`, `VirtualRooms`, `EFFECT_TYPES` |
+| `triggercheck.py` | controlli di trigger e programmi: azioni, condizioni, funzioni MUDProg, comandi `mp*` | `check_programs`, `check_all_triggers`, `check_actions`, `check_triggers` |
+| `validate.py` (~950 righe) | orchestratore e controlli su razze, classi, skill, zone, stanze, mob, oggetti, negozi, reset | `validate_content`, `_validate`, `roots_from_config`, `VirtualRooms`, `EFFECT_TYPES` |
 | `commandcheck.py` | `definitions/commands/*.yaml` (alias, `type:` dichiarati) | `check_commands` |
 | `tablecheck.py` | cataloghi di `tables/` (flag, objectives, specs, equipment, attacks) | `check_tables`, `Where` |
 | `zonecheck.py` | uscite, porte, raggiungibilita', mob/oggetti mai caricati, limiti reset | `check_exits`, `check_reachability`, `check_loaded`, `check_reset_limits` |

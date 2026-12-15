@@ -228,7 +228,7 @@ def attacks() -> dict[str, Any]:
 
 def classes() -> dict[str, Any]:
     """`hasmonoclass` con un numero o un id, con e senza il gestore delle classi del server; l'esito di `validate`."""
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
     from pachimud.trigger import functions as fn
     from pachimud.trigger.schema import Condition
 
@@ -244,7 +244,7 @@ def classes() -> dict[str, Any]:
     for v in values:
         report = validate.Report()
         fn_check = Condition.model_validate({"hasmonoclass": v})
-        validate._fn_names(report, "x", fn_check, FAKE, lambda *k: None, (), {"thief": 1, "bardo": 1}, lambda *a: None)
+        triggercheck._fn_names(report, "x", fn_check, FAKE, lambda *k: None, (), {"thief": 1, "bardo": 1}, lambda *a: None)
         found.append([v, _issues(report)])
     out["validate"] = found
     return out

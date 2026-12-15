@@ -546,11 +546,11 @@ def test_mp_numbers_are_ascii_digits() -> None:
 def test_validate_warns_when_mpgive_exceeds_the_cap() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
 
     report = validate.Report(triggers=TriggersConfig(max_give_exp=100))
     acts = ["mpgiveexp $n 100", "mpgiveexp $n 101 gmul", "mpgivemoney $n 2000000"]
-    validate._check_actions(report, "x", "mob", acts, Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "mob", acts, Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
     assert [(i.level, i.code) for i in report.issues] == [("warning", "trigger-give-capped")] * 2  # 101 px e 2.000.000 monete (tetto predefinito 1.000.000)
 
 
@@ -575,11 +575,11 @@ def test_mpcast_is_for_mobs_and_casts_with_target(mp: Any, monkeypatch: pytest.M
 def test_validate_new_mp_commands() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
 
     def codes(kind: str, *actions: str) -> list[str]:
         report = validate.Report()
-        validate._check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
         return [i.code for i in report.issues]
 
     assert codes("mob", "mpdamage $n 2d6 DANNO_DA_FUOCO", "mpheal $i 1d4", "mpgiveexp $n 10 gdiv", "mpgivemoney $n 5", "mpcast 'sleep' $n", "say $r $R") == []
@@ -593,11 +593,11 @@ def test_validate_accepts_variables_where_mp_commands_want_numbers() -> None:
     scritti restano controllati (sintassi, vnum esistenti, tetto `trigger-give-capped`), e cosi' gli errori che non sono di sintassi."""
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
 
     def codes(*actions: str) -> list[str]:
         report = validate.Report(triggers=TriggersConfig(max_give_exp=100))
-        validate._check_actions(report, "x", "mob", list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {},
+        triggercheck.check_actions(report, "x", "mob", list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {},
                                 {"room": {3001: 1}, "quest": {}})  # type: ignore[arg-type]
         return [i.code for i in report.issues]
 
@@ -646,13 +646,13 @@ def test_cansee_false_when_actor_is_hidden(mp: Any, monkeypatch: pytest.MonkeyPa
 def test_new_condition_comparisons_are_validated() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
 
     report = validate.Report()
     action = {"if": {"gold": "ricco", "position": "> 5", "alignment": "good"}, "then": ["mpecho x"]}
     from pachimud.trigger.schema import IfBlock
 
-    validate._check_actions(report, "x", "mob", [IfBlock.model_validate(action)], Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "mob", [IfBlock.model_validate(action)], Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
     assert [(i.code, i.message) for i in report.issues] == [("trigger-condition-invalid", "x: 'gold: ricco' non e' un numero o un confronto (es. '>= 10')")]
     with pytest.raises(ValidationError):
         Condition(alignment="boh")  # type: ignore[arg-type]
@@ -688,12 +688,12 @@ def test_or_block(mp: Any) -> None:
 def test_validate_checks_inside_or() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
     from pachimud.trigger.schema import IfBlock
 
     report = validate.Report()
     block = IfBlock.model_validate({"if": {"or": [{"level": ">= 3"}, {"boh": 1}, {"or": [{"gold": "x"}]}]}, "then": ["mpecho x"]})
-    validate._check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: len(k), ("t", 0), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: len(k), ("t", 0), {}, {}, {})  # type: ignore[arg-type]
     assert sorted((i.code, i.line) for i in report.issues) == [("trigger-condition-invalid", 9), ("trigger-condition-unknown", 6)]
 
 
@@ -909,11 +909,11 @@ def test_tutti_gruppo_forms_for_damage_transfer_force(mp: Any) -> None:
 def test_validate_knows_the_new_variables() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
 
     report = validate.Report()
     acts = ["mpecho $N $D $I $T $O $p $P $l $L $f $F $c $C $w $W $z $Z $@ $#", "mpecho $y"]
-    validate._check_actions(report, "x", "object", acts, Path("f.yaml"), lambda *k: 1, ("scripts", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "object", acts, Path("f.yaml"), lambda *k: 1, ("scripts", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
     assert [i.message for i in report.errors if i.code == "trigger-variable-unknown"] == ["x: la variabile '$y' non esiste"]
 
 
@@ -1031,7 +1031,7 @@ def test_block_command_is_collected(mp: Any) -> None:
 def test_f104_mp_syntax_and_validation() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
     from pachimud.trigger import mpcommands
 
     for line in ("mpopen 1 2 3", "mpclose 1 2", "mpcommand say ciao", "mpjunk mela", "mpscrap mela", "mpprendo mela sacco", "mpposo tutto",
@@ -1046,7 +1046,7 @@ def test_f104_mp_syntax_and_validation() -> None:
 
     def check(kind: str, *actions: str) -> list[str]:
         report = validate.Report()
-        validate._check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {"room": {}, "mob": {}, "object": {}})  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {"room": {}, "mob": {}, "object": {}})  # type: ignore[arg-type]
         return [i.code for i in report.errors]
 
     assert check("object", "mpopen 1 2 1", "mpclose 1 2", "mpaggressive Capo off", "mpposition Capo 6", "block $n", "mpechozone x", "mpasound x") == \
@@ -1154,13 +1154,13 @@ def test_f104_time_functions(mp: Any) -> None:
 def test_f104_conditions_are_validated() -> None:
     from pathlib import Path
 
-    from pachimud.content import validate
+    from pachimud.content import triggercheck, validate
 
     def errors(cond: dict[str, Any]) -> list[str]:
         report = validate.Report()
         block = IfBlock.model_validate({"if": cond, "then": ["mpecho x"]})
         forms: dict[str, dict[int, Any]] = {"room": {}, "mob": {50: 1}, "object": {60: 1}}
-        validate._check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: 1, ("t", 0), {}, {"thief": 1}, forms)  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: 1, ("t", 0), {}, {"thief": 1}, forms)  # type: ignore[arg-type]
         return [i.code for i in report.issues]
 
     assert errors({"mobexists": {50: "> 0"}, "ovnumhere": {60: "1"}, "otypehere": {"arma": "2"}, "stat": {"str": ">= 10"}, "isimmune": "FUOCO",
