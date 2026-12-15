@@ -3,7 +3,7 @@
 `hometown`: la stanza a cui riporta `word of recall`.
 
 Revision ID: b5d9e1f3a7c2
-Revises: a4f7c1d9b3e6
+Revises: b5d9f1a3c7e8
 Create Date: 2026-11-25 10:00:00.000000
 
 """
@@ -14,7 +14,7 @@ from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = 'b5d9e1f3a7c2'
-down_revision = "b5d9f1a3c7e8"
+down_revision: Union[str, Sequence[str], None] = 'b5d9f1a3c7e8'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

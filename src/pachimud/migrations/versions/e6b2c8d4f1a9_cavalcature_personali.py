@@ -1,7 +1,7 @@
 """cavalcature personali: colonna JSON personal_mounts del personaggio
 
 Revision ID: e6b2c8d4f1a9
-Revises: d4e7a1c9b358
+Revises: f2a8c5d1b7e4
 Create Date: 2026-11-26 18:00:00.000000
 
 """

@@ -1,7 +1,7 @@
 """clan: tabelle clan, clan_member e clan_diary
 
 Revision ID: a1c4e7b2d935
-Revises: b5d9e1f3a7c2
+Revises: d8f3b0e5c2a9
 Create Date: 2026-11-26 12:00:00.000000
 
 """

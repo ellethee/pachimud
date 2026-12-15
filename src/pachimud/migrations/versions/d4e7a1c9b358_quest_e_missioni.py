@@ -1,7 +1,7 @@
 """quest di zona e missioni: colonne JSON quests e missions del personaggio
 
 Revision ID: d4e7a1c9b358
-Revises: b5d9e1f3a7c2
+Revises: a1c4e7b2d935
 Create Date: 2026-11-26 12:00:00.000000
 
 """

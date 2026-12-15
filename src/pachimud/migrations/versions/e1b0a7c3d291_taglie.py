@@ -1,7 +1,7 @@
 """taglie e cacciatori: colonna JSON bounty del personaggio
 
 Revision ID: e1b0a7c3d291
-Revises: d4e7a1c9b358
+Revises: e6b2c8d4f1a9
 Create Date: 2026-11-26 15:00:00.000000
 
 """
