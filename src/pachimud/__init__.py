@@ -18,7 +18,7 @@ from .command.registry import COMMANDS
 from .config.logging import LOGGING_CONFIG, apply_logging_config
 from .i18n.cli import app as locale_app
 from .server.livectl import LivectlServer
-from .server.protocols import TelnetServerMccp2
+from .server.protocols import TelnetServerMccp2, proxied_server
 from .server.instance import get_server
 from .server.tick import Ticker
 from .server.metrics import METRICS_INTERVAL
@@ -103,7 +103,7 @@ async def run_server(cfg_path: str) -> int:
         encoding_errors="replace",
         timeout=pymud_server.cfg.idle_timeout,
         compression=pymud_server.cfg.protocols.mccp,  # MCCP2: lo offre a chi lo chiede (mai dentro TLS)
-        protocol_factory=TelnetServerMccp2,  # non MCCP3: in telnetlib3 5.0.2 perde dati (`server/protocols.py`)
+        protocol_factory=proxied_server(pymud_server.cfg.protocols.proxy_protocol_from) if pymud_server.cfg.protocols.proxy_protocol_from else TelnetServerMccp2,  # non MCCP3: in telnetlib3 5.0.2 perde dati (`server/protocols.py`)
     )
     pymud_server.ticker = ticker_obj = Ticker(pymud_server)
     if (metrics_every := int(pymud_server.cfg.logging.get("metrics_interval", METRICS_INTERVAL))) > 0:

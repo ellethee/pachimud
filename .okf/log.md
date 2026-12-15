@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-15
+* **Update**: PROXY protocol v1/v2 (protocols.proxy_protocol_from) and docs/scelte-di-progetto.md (design choices closed).
 * **Update**: new concept features/gmcp-italian.md (Char.Stats, Room.Chars/Objs, Shop.Objs, Char.Look, MP.Event, Config.Layout, Clan.War/Joust, Char.Eq wear details).
 
 ## 2026-12-14

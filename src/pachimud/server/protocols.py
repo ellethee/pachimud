@@ -2,6 +2,8 @@
 che offre solo MCCP2 (`TelnetServerMccp2`)."""
 
 import asyncio
+import ipaddress
+import struct
 from logging import getLogger
 from typing import TYPE_CHECKING, Any
 
@@ -31,6 +33,83 @@ class TelnetServerMccp2(TelnetServer):
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(writer_factory_encoding=_WriterNoMccp3, **kwargs)
+
+
+V2_SIGNATURE = b"\r\n\r\n\x00\r\nQUIT\n"
+"""Inizio dell'intestazione del protocollo PROXY v2."""
+MAX_V1 = 107
+"""Lunghezza massima di una riga PROXY v1 (specifica HAProxy)."""
+
+
+def parse_proxy_header(data: bytes) -> tuple[str, tuple[str, int] | None, int]:
+    """Legge l'intestazione del protocollo PROXY (v1 testo o v2 binario) all'inizio di `data`: `("ok", (ip, porta) o None, byte usati)`
+    (`None` per `LOCAL`/`UNKNOWN`: nessun indirizzo), `("more", None, 0)` se manca ancora qualcosa, `("bad", None, 0)` se non e' PROXY."""
+    if data.startswith(b"PROXY "):
+        end = data.find(b"\r\n", 0, MAX_V1)
+        if end < 0:
+            return ("more", None, 0) if len(data) < MAX_V1 else ("bad", None, 0)
+        parts = data[:end].decode("ascii", "replace").split(" ")
+        if len(parts) >= 6 and parts[1] in ("TCP4", "TCP6") and parts[5].isdigit():
+            try:
+                return "ok", (str(ipaddress.ip_address(parts[2])), int(parts[4])), end + 2
+            except ValueError:
+                return "bad", None, 0
+        return ("ok", None, end + 2) if parts[1:2] == ["UNKNOWN"] else ("bad", None, 0)
+    if len(data) < 16 and (V2_SIGNATURE.startswith(data[:12]) or b"PROXY ".startswith(data)):
+        return "more", None, 0
+    if data[:12] != V2_SIGNATURE:
+        return "bad", None, 0
+    ver_cmd, fam, length = data[12], data[13], struct.unpack("!H", data[14:16])[0]
+    if len(data) < 16 + length:
+        return "more", None, 0
+    body, used = data[16 : 16 + length], 16 + length
+    if ver_cmd >> 4 != 2 or ver_cmd & 0xF not in (0, 1):
+        return "bad", None, 0
+    if ver_cmd & 0xF == 0:  # LOCAL: controllo di salute del proxy
+        return "ok", None, used
+    if fam >> 4 == 1 and len(body) >= 12:
+        return "ok", (str(ipaddress.IPv4Address(body[0:4])), struct.unpack("!H", body[8:10])[0]), used
+    if fam >> 4 == 2 and len(body) >= 36:
+        return "ok", (str(ipaddress.IPv6Address(body[0:16])), struct.unpack("!H", body[32:34])[0]), used
+    return "ok", None, used
+
+
+def proxied_server(trusted: list[str]) -> type[TelnetServerMccp2]:
+    """Il server telnet che, se la connessione viene da uno degli indirizzi `trusted`, legge prima l'intestazione PROXY (v1 o v2) e
+    prende da li' l'IP del client. Da un indirizzo fidato senza intestazione valida la connessione si chiude; da un altro l'intestazione
+    non conta (resta l'IP del socket)."""
+
+    class TelnetServerProxy(TelnetServerMccp2):
+        """Vedi `proxied_server`."""
+
+        _proxy_buffer: bytes | None = None
+
+        def connection_made(self, transport: asyncio.BaseTransport) -> None:
+            """Dopo la connessione: se il socket e' del proxy fidato si attende l'intestazione."""
+            super().connection_made(transport)
+            peer = transport.get_extra_info("peername")
+            if peer and peer[0] in trusted:
+                self._proxy_buffer = b""
+
+        def data_received(self, data: bytes) -> None:
+            """Finche' manca l'intestazione PROXY accumula; poi passa il resto al server telnet."""
+            if self._proxy_buffer is None:
+                return super().data_received(data)
+            buf = self._proxy_buffer + data
+            status, src, used = parse_proxy_header(buf)
+            if status == "more":
+                self._proxy_buffer = buf
+                return None
+            self._proxy_buffer = None
+            if status == "bad":
+                log.warning("Connessione dal proxy %s senza intestazione PROXY valida: chiusa.", self.get_extra_info("peername"))
+                self._transport.close() if self._transport else None
+                return None
+            if src is not None:
+                self._extra["peername"] = src
+            return super().data_received(buf[used:]) if buf[used:] else None
+
+    return TelnetServerProxy
 
 
 def mssp_variables(server: "PachimudServer") -> dict[str, str | list[str]]:

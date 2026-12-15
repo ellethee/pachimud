@@ -51,8 +51,17 @@ L'indirizzo è quello del **socket**: telnet non ha header e quello che dice il 
   stesso (`telnet localhost`) può comparire con l'IP del gateway della rete Docker (es. `172.x.x.1`), non con `127.0.0.1`;
 - dietro un proxy TCP (HAProxy, nginx `stream`, un tunnel SSH) tutti i client sembrano **uno solo**: il limite per IP
   (`login_max_failures`, `max_connections_per_ip`, `max_accounts_per_ip_hour`) colpirebbe tutti insieme. In quel caso alza i
-  limiti per IP o metti l'IP del proxy in `exempt_ips` (e lascia il blocco per account, che non dipende dall'IP). Il
-  protocollo PROXY non è supportato.
+  limiti per IP o metti l'IP del proxy in `exempt_ips` (e lascia il blocco per account, che non dipende dall'IP). Meglio: usa il
+  **protocollo PROXY** (sotto).
+
+#### Protocollo PROXY (v1 e v2)
+
+`protocols.proxy_protocol_from: ["10.0.0.1"]` elenca gli indirizzi dei proxy che anteporranno l'intestazione PROXY (HAProxy `send-proxy` o
+`send-proxy-v2`, nginx `stream` con `proxy_protocol on`). Da quei socket il server legge l'intestazione prima del telnet e usa l'IP
+dichiarato per limiti, blocchi e log; senza intestazione valida chiude la connessione. Da qualunque altro indirizzo l'intestazione non conta
+(è solo testo): per questo l'elenco deve contenere solo proxy tuoi, e la porta del gioco non deve essere raggiungibile direttamente da
+fuori, altrimenti chi si collega ai proxy fidati dichiara l'IP che vuole. Vuoto (di serie) = spento. Non offre TLS: il terminatore
+TLS resta il proxy. Codice: `server/protocols.py` (`proxied_server`, `parse_proxy_header`).
 
 ## `protocols:`
 

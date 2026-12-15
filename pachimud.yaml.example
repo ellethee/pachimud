@@ -116,6 +116,7 @@ security:
 # Protocolli telnet opzionali (GMCP e' sempre offerto).
 protocols:
   mccp: true                     # compressione dell'output (MCCP2) per i client che la chiedono
+  proxy_protocol_from: []        # indirizzi dei proxy che anteporranno l'intestazione PROXY v1/v2 (es. ["10.0.0.1"]): l'IP del giocatore e' quello dichiarato
   mssp:                          # dati per i siti di elenco dei MUD; NAME, PLAYERS, UPTIME, PORT, CODEBASE sono automatici
     enabled: true
     hostname: ""

@@ -189,6 +189,11 @@ class MsspConfig(BaseModel):
 class ProtocolsConfig(BaseModel):
     """Protocolli telnet opzionali (GMCP e' sempre offerto)."""
 
+    proxy_protocol_from: list[str] = []
+    """Indirizzi dei proxy (HAProxy, nginx `stream` con `proxy_protocol on`) che anteporranno l'intestazione del protocollo PROXY v1/v2:
+    da questi socket l'IP del giocatore e' quello dell'intestazione (limiti per IP, ban e log), e senza intestazione la connessione si
+    chiude. Vuoto = spento. Mai un indirizzo raggiungibile da chiunque: chi lo usa puo' dichiarare l'IP che vuole."""
+
     mssp: MsspConfig = Field(default_factory=MsspConfig)
     mccp: bool = True
     """MCCP2: compressione dell'output per i client che la chiedono (disattivata dentro TLS)."""

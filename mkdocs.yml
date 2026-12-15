@@ -72,6 +72,7 @@ nav:
       - Backup e ripristino: backup.md
       - Sicurezza e protocolli: sicurezza.md
       - Osservabilità: osservabilita.md
+      - Scelte di progetto: scelte-di-progetto.md
   - Contenuti:
       - Creare e controllare: contenuti.md
       - Trigger: trigger.md

@@ -183,7 +183,7 @@ di salute e `livectl perf.stats` per un monitoraggio esterno: `docs/osservabilit
 - **TLS**: il gioco parla telnet in chiaro e non ha TLS proprio. Per offrirlo metti davanti un terminatore TLS (stunnel, HAProxy o
   nginx `stream`) su un'altra porta, che inoltra a `127.0.0.1:<porta>`. Attenzione: dietro un proxy tutti i client hanno l'IP del
   proxy, e `127.0.0.1` e' in `exempt_ips` di serie (niente limiti per IP). Leggi «Dietro un proxy o Docker» in `docs/sicurezza.md` e
-  scegli i limiti di conseguenza; il protocollo PROXY non e' supportato.
+  scegli i limiti di conseguenza, oppure attiva il protocollo PROXY (`protocols.proxy_protocol_from`, stesso documento).
 - **Canale live (`livectl`)**: e' un socket Unix, non una porta di rete; tienilo spento se non usi l'editor. Se lo accendi:
   `socket_path` assoluto in una cartella dell'utente del gioco, non leggibile da altri; `LIVECTL_TOKEN` di almeno 32 caratteri casuali
   (`openssl rand -hex 32`) solo nell'ambiente del processo; `allow_write: false` finche' non serve. Il gioco crea il socket con permessi
