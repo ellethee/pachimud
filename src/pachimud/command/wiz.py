@@ -18,7 +18,6 @@ from pachimud.zone.room.room import can_see
 from .registry import COMMANDS, command, command_interceptor, intercepted
 from pachimud.common.helpers.numbers import is_int, is_uint
 from .parser import parse
-from pachimud.character.saving import max_level
 from pachimud.common.helpers.target import find_item
 
 log = getLogger(__name__)
@@ -30,7 +29,6 @@ LOW_IMMORTAL = MAX_MORT + 1
 CREATOR = 52
 SAINT = 53
 DEMIGOD = 54
-LESSER_GOD = 55
 SILLYLORD = 58
 IMPLEMENTOR = 59
 """I livelli degli immortali."""

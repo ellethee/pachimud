@@ -278,7 +278,6 @@ def shopping_buy(keeper: Creature, ch: Creature, words: list[str]) -> None:
     ch.room.echo("commands.shop.buy.room.bought", exclude=[ch], player=ch.name, object=item.short_description)
     tell(keeper, ch, "message_buy", coins=total)
     ch.message(ch.t("commands.shop.buy.player.have", object=item.short_description, num=num))
-    delivered = 0
     for _ in range(num):
         if producing(shop, item):
             new = ch.srv.object_manager.get_new_instance(item.vnum)  # type: ignore[attr-defined]
@@ -293,7 +292,6 @@ def shopping_buy(keeper: Creature, ch: Creature, words: list[str]) -> None:
             ch.gold -= unit
         keeper.gold += unit
         ch.inventory.append(new)
-        delivered += 1
 
 
 def shopping_sell(keeper: Creature, ch: Creature, words: list[str]) -> None:

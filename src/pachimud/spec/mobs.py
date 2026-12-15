@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from pachimud.spec.registry import mob_special, room_special
+from pachimud.spec.registry import mob_special
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature

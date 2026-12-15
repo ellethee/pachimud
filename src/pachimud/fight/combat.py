@@ -22,7 +22,7 @@ from pachimud.fight import messages
 from pachimud.fight.nodeath import saved_by_room
 from pachimud.skill.memorize import interrupt_study
 from pachimud.fight.immunity import attack_element, pre_proc_dam, weapon_check
-from pachimud.character.saving import is_immortal, is_immortal_mob, max_level, no_hassle
+from pachimud.character.saving import is_immortal, is_immortal_mob, max_level
 from pachimud.common.helpers.dice import parse_dice, roll
 from pachimud.object.enums import ObjectWearPosition
 from pachimud.zone.room.flag_helpers import room_has_flag
@@ -370,7 +370,6 @@ def _unseat_after_hit(victim: Creature, dam: int) -> None:
 def _on_mob_killed(ch: Creature, victim: Creature) -> None:
     """Un mob ucciso da `ch`: esperienza, quest, missioni, obiettivi ed evento `kill` delle estensioni."""
     reward(ch, victim)
-    from pachimud.quest import missions, state
 
     state.on_kill(ch, victim)  # obiettivi `kill` delle quest (anche dei compagni di gruppo presenti)
     missions.on_kill(ch, victim)  # missioni di tipo mob
@@ -378,7 +377,6 @@ def _on_mob_killed(ch: Creature, victim: Creature) -> None:
     from pachimud.fight.responsible import responsible
 
     emit("kill", ch, victim)  # estensioni: taglie, invasioni...
-    from pachimud import objectives
     from pachimud.character.race.kinds import is_kind
 
     if (who := responsible(ch)) is not None and not any(victim.is_affected(a) for a in ("CHARM", "SLEEP", "PARALYSIS")):

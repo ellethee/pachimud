@@ -1,6 +1,5 @@
 from dataclasses import dataclass, field
 from collections.abc import MutableMapping
-from pathlib import Path
 from weakref import WeakValueDictionary
 
 from pachimud.common.helpers.area import area_from_filename

@@ -3,7 +3,6 @@ from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from logging import getLogger
-from pathlib import Path
 from random import random
 
 from pachimud.common.helpers.area import area_from_filename
@@ -405,7 +404,6 @@ class ZoneManager(BaseManager):
         self._reset_objects(zone, counts)
         self._reset_mobs(zone, counts)
         self._reset_doors(zone)
-        from pachimud.trigger import engine
 
         if first:
             engine.zone_event(self.srv, zone, "init")

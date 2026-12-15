@@ -1,6 +1,5 @@
 """Lo schema YAML delle quest di zona e dei mob assegnatari di missioni (file `quest*.yaml` nella cartella della zona)."""
 
-import re
 from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
@@ -8,7 +7,6 @@ from pydantic import BaseModel, Field, model_validator
 ObjectiveType = Literal["kill", "bring", "talk", "deliver", "visit"]
 ID_PATTERN = r"^\w+$"
 """Gli id di quest, obiettivi e premi: parole senza spazi (`ravn_topi`)."""
-ID_RE = re.compile(ID_PATTERN)
 
 
 class QuestObjective(BaseModel):

@@ -5,7 +5,7 @@ import inspect
 import time
 from datetime import UTC, datetime
 import re
-from logging import DEBUG, getLogger
+from logging import getLogger
 from typing import TYPE_CHECKING, Any, Self
 
 from pydantic import BaseModel

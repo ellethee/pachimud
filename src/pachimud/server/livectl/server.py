@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .commands import WRITE, Commands
-from .protocol import Err, check_keys, get_int, parse_request
+from .protocol import Err, check_keys, parse_request
 
 if TYPE_CHECKING:
     from pachimud.server.pachimud_server import PachimudServer
@@ -108,7 +108,7 @@ class LivectlServer:
 
     def _peer_uid(self, writer: asyncio.StreamWriter) -> int:
         sock = writer.get_extra_info("socket")
-        pid, uid, _gid = struct.unpack("3i", sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")))
+        _pid, uid, _gid = struct.unpack("3i", sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")))
         return uid
 
     async def _handle(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:

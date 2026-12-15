@@ -62,7 +62,6 @@ class Room:
     zone: "Zone | None" = None
     manager: ZoneManager = dataclasses.field(default=None)  # type: ignore
     exits: dict[Direction, "Exit"] = dataclasses.field(default_factory=dict)
-    incoming_exits: list["Exit"] = dataclasses.field(default_factory=list)
     extra_exits: dict[str, "Exit"] = dataclasses.field(default_factory=dict)
     """Uscite in direzioni che non stanno in `Direction` (le diagonali della wild), per nome."""
     extra_descriptions: list["RoomExtraDescription"] = dataclasses.field(default_factory=list)
@@ -402,12 +401,6 @@ def seen_as(viewer: Creature, actor: Creature) -> str:
     if actor.room is None or viewer.room is None or can_see(viewer, actor):
         return actor.name
     return viewer.t("someone")
-
-
-def _opponent(creature: Creature) -> str:
-    """Il nome di chi `creature` combatte (per `room.is_here.fighting`), o di chi cavalca."""
-    other = creature.fighting or creature.mounted_on
-    return other.name if other else ""
 
 
 @dataclasses.dataclass(slots=True)

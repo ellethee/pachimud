@@ -242,11 +242,6 @@ def eq_event(pos: P, item: Object, action: int) -> dict[str, Any]:
     }
 
 
-def eq_all(character: Character) -> list[dict[str, Any]]:
-    """`Char.Eq` di tutto l'equipaggiamento (risposta a `Char.Eq.GetAll`)."""
-    return [eq_event(pos, item, 1) for pos, item in character.equipped.items()]
-
-
 def eq_at(character: Character, index: int) -> list[dict[str, Any]]:
     """`Char.Eq` dello slot numero `index` (`Char.Eq.Get {posizione}`, indici 0-22 come `SLOTS`); vuoto se non c'e' nulla."""
     slots = list(SLOTS)

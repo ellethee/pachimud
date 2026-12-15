@@ -139,7 +139,6 @@ def must_recall(ch: Creature, skill: LoaderSkill) -> bool:
 
 def _may_cast(ch: Creature, skill: LoaderSkill, mode: str, immortal: bool) -> bool:
     """I controlli di `cast` su posizione, silenzio, tipo di lancio (`cast`/`recall`/`mind`) e classe; avvisa e ritorna falso se nega."""
-    from pachimud.skill.memorize import only_sorcerer
 
     if ch.position < Position[skill.min_position]:
         ch.message(ch.t(f"fight.denied.{_DENIED.get(ch.position, 'standing')}"))
@@ -183,7 +182,6 @@ def _cast_target(ch: Creature, skill: LoaderSkill, word: str) -> tuple[Any, Crea
 
 def _concentrate(ch: Creature, skill: LoaderSkill, mode: str, immortal: bool, cost: int) -> bool:
     """Mana (o magia memorizzata), parole, attesa e tiro di riuscita; falso (con l'avviso) se manca il mana o la concentrazione salta."""
-    from pachimud.skill.memorize import forget, is_memorized
 
     if mode == "recall":
         if not is_memorized(ch, skill.skill_id):
@@ -221,7 +219,6 @@ def _start_fight_after_cast(ch: Creature, skill: LoaderSkill, target: Creature) 
 def cast(ch: Creature, words: tuple[str, ...], mode: str = "cast") -> None:
     """`cast '<magia>' [bersaglio]` (`mode`: `cast`, `recall` per gli stregoni, `mind` per gli psionici): i controlli
     in ordine, poi tiro di riuscita ed effetti."""
-    from pachimud.skill.memorize import forget
     manager = ch.srv.skill_manager  # type: ignore[union-attr, attr-defined]
     if not words:
         ch.message(ch.t("skills.cast.errors.usage"))

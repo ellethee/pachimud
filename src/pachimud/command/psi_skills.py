@@ -59,7 +59,7 @@ def _gate(ch: Creature, sid: str, psi_only: bool = True, untrained: bool = True)
         _say(ch, sid, "no_psi")
     elif ch.is_affected("FEEBLEMIND"):
         _say(ch, sid, "feeble")
-    elif untrained and not (learned := ch.skill_percentages.get(sid, 0)):
+    elif untrained and not ch.skill_percentages.get(sid, 0):
         _say(ch, sid, "untrained")
     else:
         return ch.skill_percentages.get(sid, 0) if untrained else 100

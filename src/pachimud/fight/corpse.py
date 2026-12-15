@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from pachimud.character.equipment import unequip
 from pachimud.character.saving import max_level
-from pachimud.object.object import CORPSE_VNUM, Object, make_corpse_object, make_money
+from pachimud.object.object import Object, make_corpse_object, make_money
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature

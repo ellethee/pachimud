@@ -14,14 +14,11 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from pachimud.character.character import Character
 from pachimud import objectives
 from pachimud.fight.responsible import responsible
-
-if TYPE_CHECKING:
-    from pachimud.character.creature import Creature
 
 STEP_SECONDS = 60
 """Il tempo che ognuno dei passi ha per essere compiuto."""

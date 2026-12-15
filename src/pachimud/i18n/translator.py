@@ -149,5 +149,4 @@ class Translator:
             return template.format(**args)
         except (KeyError, IndexError) as e:
             log.warning("Errore durante il riempimento del template per '%s' (%s): %s", key, lang, e)
-            # log.warning("Segnaposto mancanti per '%s' (%s): %s", key, lang, args)
             return template

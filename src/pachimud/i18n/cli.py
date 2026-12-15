@@ -16,10 +16,10 @@ from ..command.registry import COMMANDS
 from ..social.actions import register_socials
 from ..social.loader import load_socials
 from .helpers.catalog_tools import keys_in_code
-from .helpers.catalog_tools import flat_keys, keys_in_code, load_lang
+from .helpers.catalog_tools import flat_keys, load_lang
 from .helpers.catalog_tools import format_file, yaml_files
-from .helpers.catalog_tools import flat_keys, load_lang, remove_key, save
-from .helpers.catalog_tools import TODO, add_key, flat_keys, load_lang, save
+from .helpers.catalog_tools import remove_key, save
+from .helpers.catalog_tools import TODO, add_key
 
 app = typer.Typer(no_args_is_help=True, help="Strumenti per i cataloghi di traduzione.")
 
@@ -31,7 +31,6 @@ _USED = (
 )
 # Ogni comando deve avere `commands.<gruppo>.<comando>.help.usage` e `.help.description`.
 _REQUIRED_HELP = ("usage", "description")
-_TODO = "TODO"
 # chiavi costruite con `f"{kind}.{id}.name"` (nessuna parte fissa da riconoscere): una per ogni razza/classe definita
 _DATA_DRIVEN = ("race.", "class.")
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
@@ -100,7 +99,7 @@ def check(
         typer.echo(f"[{tr.default}] usata nel codice ma non definita: {key}")
         errors += 1
     for lang in tr.languages:
-        for key in sorted(k for k, v in tr.catalogs[lang].items() if v == _TODO):
+        for key in sorted(k for k, v in tr.catalogs[lang].items() if v == TODO):
             typer.echo(f"[{lang}] da tradurre (TODO): {key}")
     if unused:
 

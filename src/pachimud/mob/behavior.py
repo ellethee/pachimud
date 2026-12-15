@@ -24,7 +24,6 @@ from random import choice, randint
 from typing import TYPE_CHECKING, Any
 
 from pachimud.character.enums import Position
-from pachimud.character.race.kinds import is_kind
 from pachimud.character.riding import is_humanoid
 from pachimud.character.saving import max_level, no_hassle
 from pachimud.config.schema.pachimud import MobsConfig

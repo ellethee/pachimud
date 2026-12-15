@@ -235,9 +235,6 @@ _NAMED_COLORS: dict[str, int] = {name: _nearest_xterm256(rgb) for name, rgb in _
 """Nome di colore -> indice xterm256 più vicino, calcolato una volta sola all'import."""
 
 _ATTRIBUTES: dict[str, str] = {
-    # "bold": "\x1b[1m",
-    # "blink": "\x1b[5m",
-    # "strike": "\x1b[9m",
     "bold": "\x1b[1m",
     "dim": "\x1b[2m",
     "italic": "\x1b[3m",  # Mudlet lo renderizza nativamente

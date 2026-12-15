@@ -19,8 +19,6 @@ from pachimud.hooks import quit_block
 GROUP = "reception"
 GROUP_DESCRIPTION = "Locanda"
 P = f"commands.{GROUP}"
-GREATER_GOD = 57
-"""Livello minimo di `forcerent`."""
 
 
 def receptionist_in_room(ch: Creature) -> Creature | None:

@@ -6,9 +6,6 @@ from pydantic import BaseModel, Field
 
 from pachimud.config.loader import load_yaml
 
-KEYS = ("no_arg", "others_no_arg", "found", "others_found", "victim_found", "not_found", "auto", "others_auto")
-"""I testi di un social, nell'ordine del file."""
-
 
 class Social(BaseModel):
     """Un social: come si chiama, da che posizione si usa e i suoi testi per lingua (`$n` chi agisce, `$N` il bersaglio)."""

@@ -18,7 +18,7 @@ from pachimud.object.object import Object
 from pachimud.zone.room.room import can_see
 
 from .registry import async_command, command
-from .wiz import CREATOR, DEMIGOD, IMPLEMENTOR, SAINT, _find_char, _keywords
+from .wiz import IMPLEMENTOR, _find_char, _keywords
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.common.helpers.target import find_item
 
@@ -28,8 +28,6 @@ GROUP = "wiz"
 GROUP_DESCRIPTION = "Immortali"
 P = f"commands.{GROUP}"
 
-GOD = 56
-"""Livello di `snoop`."""
 MAX_SHOW_LINES = 200
 """Righe di `show` oltre le quali l'elenco si tronca (senza impaginazione)."""
 

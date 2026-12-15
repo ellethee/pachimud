@@ -19,9 +19,7 @@ from pachimud.character.ability_tables import AbilityTables, load_ability_tables
 from pachimud.character.liquids import Liquid, load_liquids
 from pachimud.character.progression import ProgressionTables, load_progression
 from pachimud.social import Social, load_socials, register_socials
-from pachimud.character.classes.base_class import BaseClass
 from pachimud.character.classes.manager import ClassManager
-from pachimud.character.race.base_race import BaseRace
 from pachimud.character.race.manager import RaceManager
 from pachimud.command import discover_commands
 from pachimud.command.layers import apply_command_definitions
@@ -225,7 +223,7 @@ class PachimudServer:
     async def expire_linkdead(self) -> None:
         """Toglie dal mondo i link dead scaduti (`linkdead_timeout`); il personaggio e' gia' salvato."""
         now = time.monotonic()
-        for name, (character, since) in list(self.linkdead.items()):
+        for name, (_, since) in list(self.linkdead.items()):
             if now - since < self.cfg.linkdead_timeout:
                 continue
             await self.retire_linkdead(name, rent=True)
@@ -444,12 +442,6 @@ class PachimudServer:
     @property
     def version(self) -> str:
         return version("pachimud")
-
-    def pc_class(self, class_id: str) -> BaseClass:
-        return self.class_manager.classes[class_id]
-
-    def pc_race(self, race_id: str) -> BaseRace:
-        return self.race_manager.races[race_id]
 
     @property
     def start_room(self) -> int:

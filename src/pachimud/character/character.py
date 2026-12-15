@@ -37,7 +37,6 @@ from pachimud.server.instance import get_server
 from pachimud.server.metrics import METRICS
 
 if TYPE_CHECKING:
-    # from pachimud.account import Account
     from pachimud.server.player import Player
     from pachimud.zone.room.room import Room
 
@@ -211,7 +210,6 @@ class Character(Creature):
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     last_played_at: datetime | None = None
 
-    # account: Account
     current_room: Room | None = None
     """Not populated by `Syncable.load_from_db_and_create` (it isn't in
     `eager_load`) — stays `None` until something loads it explicitly.

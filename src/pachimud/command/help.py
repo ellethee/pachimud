@@ -86,7 +86,6 @@ class HelpEntry(NamedTuple):
     category: str
     keywords: tuple[str, ...]
     lines: list[str]
-    is_topic: bool
 
     def names(self) -> set[str]:
         """Tutti i nomi con cui la voce si chiama (minuscoli): id, titolo e parole chiave."""
@@ -110,14 +109,14 @@ def topic_entries(player: "Player") -> list[HelpEntry]:
         keywords = tuple(w.strip() for w in player.t(f"{key}.keywords").split(",") if w.strip())
         title = player.t(f"{key}.title")
         entries.append(HelpEntry(topic, title, player.t(f"{key}.category"), keywords,
-                                 [f"{{G}}{title}{{x}}", *player.t(f"{key}.text").rstrip().split("\n")], True))
+                                 [f"{{G}}{title}{{x}}", *player.t(f"{key}.text").rstrip().split("\n")]))
     return entries
 
 
 def command_entries(player: "Player") -> list[HelpEntry]:
     """Una voce per ogni comando: nome e alias come parole chiave, la categoria e' il suo gruppo."""
     return [HelpEntry(cmd.name, cmd.name, _group_description(player, cmd.group, cmd.group), (cmd.name, *cmd.aliases),
-                      _command_help(player, cmd), False) for cmd in local_commands()]
+                      _command_help(player, cmd)) for cmd in local_commands()]
 
 
 def all_entries(player: "Player") -> list[HelpEntry]:

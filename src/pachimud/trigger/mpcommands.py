@@ -729,7 +729,6 @@ def _cast_spell(name: str, args: list[str], ctx: Ctx) -> None:
 
 def _run_command(args: list[str], ctx: Ctx) -> None:
     """`mpcommand <comando>`: il mob esegue un comando normale, senza controlli di posizione."""
-    from pachimud.character.enums import Position
     from pachimud.command.registry import execute_command
 
     mob = ctx.owner
@@ -751,7 +750,6 @@ def _set_aggressive(args: list[str], ctx: Ctx) -> None:
 
 def _set_position(args: list[str], ctx: Ctx) -> None:
     """`mpposition <chi|self> <1-9>`: cambia la posizione di un personaggio vivo."""
-    from pachimud.character.enums import Position
 
     who = _target(ctx, args[0])
     if who is not None and not who.is_dead:

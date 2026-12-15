@@ -62,7 +62,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.skill.handlers import _OBJECT_HANDLERS, resolve_handler
 from pachimud.skill.expr import evaluate, variables
 from importlib import import_module
-from pachimud.skill import conjuring, object_spells
+from pachimud.skill import conjuring, object_spells  # noqa: F401  # registrano gli handler: l'ordine di import e' pinnato dallo snapshot dei registri
 from pachimud.mob.schema.loader_mob import LoaderMobsFile
 from pachimud.object.schema.loader_object import LoaderObjectsFile
 from pachimud.zone.room.schema.loader_room import LoaderRoomsFile
@@ -78,7 +78,6 @@ from pachimud.trigger.registry import ACTIONS, CONDITIONS
 from pachimud.trigger.schema import MOB_ONLY_MP, MP_VERBS, ROOM_VERBS, VAR_REF, VARIABLES, Condition, IfBlock
 from pachimud.character.race.enums import AffectedByFlags
 from pachimud.trigger import mpcommands
-from pachimud.trigger.schema import ROOM_VERBS
 from pachimud.trigger.schema import OWNER_TYPES
 from pachimud.content.flags import lookup, normalize, suggest
 from pachimud.object.enums import ObjectWearPosition
@@ -495,8 +494,6 @@ def _check_class(report: Report, cid: str, cls: Any, file: Path, playable: list[
                  languages: list[str], catalogs: dict[str, dict[str, str]], abilities: set[str], tables: dict[str, set[str]]) -> None:
     """Una classe: sigla e index unici, almeno una razza che la ammette, nomi tradotti, capacita' (`abilities`: quelle del motore e quelle
     delle azioni delle skill), rifiuto di `memorize` e regole in dati noti."""
-    from pachimud.character.classes.abilities import MEMORIZE_REFUSALS
-    from pachimud.character.race.schema.loader_race import class_limit
 
     if cls.abbreviation and cls.abbreviation.lower() in abbreviations:
         report.add(WARNING, "class-abbreviation-duplicate", f"la classe '{cid}' ha la stessa sigla ('{cls.abbreviation}') di '{abbreviations[cls.abbreviation.lower()]}'", file, yaml_line(file, ("abbreviation",)))
@@ -551,9 +548,6 @@ def _check_race(report: Report, rid: str, race: Any, file: Path, classes: dict[s
 def _check_definitions(report: Report, roots: list[Path], catalogs: dict[str, dict[str, str]]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Razze, classi e skill a strati: schema, riferimenti fra loro, handler ed effetti, traduzioni dei testi."""
     languages = sorted(catalogs)
-    from pachimud.character.classes.schema.loader_class import LoaderClass
-    from pachimud.character.race.schema.loader_race import LoaderRace
-    from pachimud.skill.schema.loader_skill import LoaderSkill
 
     from pachimud.character.classes.overlay import apply_race_overlay, apply_skill_overlay, load_class_overlays
 
@@ -735,7 +729,6 @@ class _Scan:
 
 def _load_zone_defs(report: Report, roots: list[Path]) -> list[_Zone]:
     """Le zone di tutti gli strati (`zone.yaml`): le disabilitate escono, `extends_zone` aggiunge cartelle alla zona estesa, a pari vnum vale l'ultima."""
-    from pachimud.zone.schema.loader_zone import LoaderZone
 
     zones: dict[int, _Zone] = {}
     for root in roots:
@@ -772,9 +765,6 @@ def _index_zones(report: Report, items: list[_Zone]) -> None:
 
 def _scan_prototypes(report: Report, z: _Zone, path: Path, local: dict[str, dict[int, Path]], scan: _Scan) -> None:
     """Stanze, mob e oggetti (`room*`, `mob*`, `obj*`) di una cartella della zona; avvisa dei vnum duplicati."""
-    from pachimud.mob.schema.loader_mob import LoaderMobsFile
-    from pachimud.object.schema.loader_object import LoaderObjectsFile
-    from pachimud.zone.room.schema.loader_room import LoaderRoomsFile
 
     patterns = (("room*.yaml", LoaderRoomsFile, "rooms", "stanza", scan.rooms), ("mob*.yaml", LoaderMobsFile, "mobs", "mob", scan.mobs), ("obj*.yaml", LoaderObjectsFile, "objects", "oggetto", scan.objects))
     for pattern, model, attr, kind, store in patterns:
@@ -794,10 +784,7 @@ def _scan_prototypes(report: Report, z: _Zone, path: Path, local: dict[str, dict
 
 def _scan_other_files(report: Report, z: _Zone, path: Path, scan: _Scan) -> None:
     """Reset, quest, trasporti, invasioni e wild di una cartella della zona, e i file che la zona non legge."""
-    from pachimud.quest.schema import LoaderQuestsFile
-    from pachimud.transport.schema import LoaderTransportsFile
     from pachimud.trigger.schema import ProgramsFile
-    from pachimud.zone.schema.loader_zone import LoaderResetFile
 
     if not z.model.prototypes_only:
         for file in sorted(path.rglob("reset*.yaml")):
@@ -851,7 +838,7 @@ def _check_zones(
     for kind in ZONE_FILES.values():
         if kind.provides_rooms and kind.check is not None:
             kind.check(report, scan.extra_files.get(kind.prefix, []), rooms)  # prima di `_check_rooms`: registra le celle come stanze
-    _check_rooms(report, rooms, objects, items)
+    _check_rooms(report, rooms, objects)
     _check_mobs(report, mobs, objects, rooms, races, classes, skills)
     _check_objects(report, objects, skills)
     quests = questcheck.check_quests(report, scan.quest_files, mobs, objects, rooms, classes)
@@ -877,7 +864,7 @@ def _check_zones(
     return items
 
 
-def _check_rooms(report: Report, rooms: dict[int, Any], objects: dict[int, Any], zones: list[_Zone]) -> None:
+def _check_rooms(report: Report, rooms: dict[int, Any], objects: dict[int, Any]) -> None:
     """Uscite verso stanze che esistono, chiavi che esistono, stanze dentro l'intervallo della loro zona."""
     for vnum, (zone, file, i, room) in rooms.items():
         if not zone.bottom_vnum <= vnum <= zone.top_vnum:
@@ -1009,7 +996,6 @@ def _check_actions(report: Report, where: str, kind: str, actions: list[Any], fi
 
 def _fn_numbers(c: Any, bad: Callable[..., None]) -> None:
     """Chiavi numeriche di una condizione: devono essere un numero o un confronto (`>= 3`); `objtype` anche un tipo di oggetto."""
-    from pachimud.trigger import functions as fn
     from pachimud.trigger.engine import CMP
 
     for key in (*fn.NUMBER_KEYS[:-1], *fn.CHAR_NUMBER_KEYS):
@@ -1022,7 +1008,6 @@ def _fn_numbers(c: Any, bad: Callable[..., None]) -> None:
 
 def _fn_counts(report: Report, where: str, c: Any, file: Path, at: Any, loc: tuple[Any, ...], forms: dict[str, dict[Any, Any]], bad: Callable[..., None]) -> None:
     """Le chiavi `vnum: confronto` (`mobexists`, `objexists`, `otypehere`...): confronto valido e vnum (o tipo) esistente."""
-    from pachimud.trigger import functions as fn
     from pachimud.trigger.engine import CMP
 
     for key in fn.COUNT_KEYS:
@@ -1043,7 +1028,6 @@ def _fn_counts(report: Report, where: str, c: Any, file: Path, at: Any, loc: tup
 
 def _fn_names(report: Report, where: str, c: Any, file: Path, at: Any, loc: tuple[Any, ...], classes: Any, bad: Callable[..., None]) -> None:
     """`stat`, tipi di danno (`isresistant`...), classe di `hasmonoclass` e vnum di `isholding`/`iswearing`."""
-    from pachimud.trigger import functions as fn
     from pachimud.trigger.engine import CMP
 
     for short, expr in (c.stat or {}).items():

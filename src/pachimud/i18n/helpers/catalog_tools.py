@@ -25,7 +25,7 @@ def _yaml() -> YAML:
     return y
 
 
-def _dump(data: Any, path: Path) -> str:
+def _dump(data: Any) -> str:
     """Testo YAML di `data` come lo scriverebbe il formatter."""
 
     out = StringIO()
@@ -39,7 +39,7 @@ def format_file(path: Path, write: bool = True) -> bool:
     data = _yaml().load(old)
     if data is None:
         return False
-    new = _dump(data, path)
+    new = _dump(data)
     if new == old:
         return False
     if write:
@@ -167,4 +167,4 @@ def save(docs: dict[Path, CommentedMap], delete_empty: bool = True) -> None:
             path.unlink(missing_ok=True)
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(_dump(doc, path), encoding="utf-8")
+        path.write_text(_dump(doc), encoding="utf-8")

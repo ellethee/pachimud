@@ -388,11 +388,6 @@ class Creature(Syncable):
                 params[f"{name.removesuffix('_gender')}_sexend"] = self.player.t(f"common.sexend.{value}")
         return self.player.t(key, **params, **kwargs)
 
-    @property
-    def has_free_hands(self) -> bool:
-        """Returns True if the creature has at least one free hand."""
-        return not any(pos in (ObjectWearPosition.HANDS, ObjectWearPosition.SHIELD) for pos in self.equipped)
-
     def take(self, item: Object, check: bool = True) -> bool:
         """Prende un oggetto; con `check=False` salta i limiti di carico (il chiamante li ha gia' valutati, ad esempio
         perche' l'oggetto esce da un contenitore che porta gia')."""
@@ -403,10 +398,6 @@ class Creature(Syncable):
             item,
         ]  # riassegnato: il dirty tracking di Character non vede le mutazioni
         return True
-
-    def can_wield(self) -> bool:
-        """True se la creatura ha almeno una mano libera per impugnare un'arma."""
-        return self.has_free_hands
 
     def can_wear(self, position: ObjectWearPosition | str) -> bool:
         """True se la creatura può indossare un oggetto nella posizione specificata."""
@@ -427,20 +418,6 @@ class Creature(Syncable):
         if not self.can_wear(position):
             return False
         self.equipped[position] = item
-        return True
-
-    def wield(self, item: Object) -> bool:
-        """Impugna un'arma se la creatura ha almeno una mano libera."""
-        if not self.can_wield():
-            return False
-        self.equipped[ObjectWearPosition.HANDS] = item
-        return True
-
-    def hold(self, item: Object) -> bool:
-        """Tiene un oggetto se la creatura ha almeno una mano libera."""
-        if not self.has_free_hands:
-            return False
-        self.equipped[ObjectWearPosition.HANDS] = item
         return True
 
     def equip(self, item: Object, position: ObjectWearPosition | str) -> bool:

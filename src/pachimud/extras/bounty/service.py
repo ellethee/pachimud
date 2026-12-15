@@ -11,15 +11,12 @@ Ambiguita' del manuale, risolte con le costanti qui sotto: l'importo della tagli
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.fight.combat import everyone, has_flag
 from pachimud.fight.responsible import responsible, vanish
-
-if TYPE_CHECKING:
-    from pachimud.character.creature import Creature
 
 HUNTER_SPEC = "cacciatore_di_taglie"
 """Nome (snake_case) della spec dei cacciatori."""

@@ -31,7 +31,6 @@ from pachimud.transport.service import alight
 from .movement import move
 from pachimud.common.helpers.target import find_item
 from pachimud.character.leveling import gain_exp
-from .movement import MOVE_COST, move
 from pachimud.zone.room.enums import Direction
 from pachimud.mob.behavior import has
 from pachimud.server.metrics import snapshot

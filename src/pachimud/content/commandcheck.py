@@ -21,7 +21,7 @@ from pydantic import ValidationError
 from pachimud.config.loader import YamlLoader
 
 if TYPE_CHECKING:
-    from pachimud.command.definitions import CommandEntry, CommandsFile
+    from pachimud.command.definitions import CommandEntry
 
     from .validate import Report
 

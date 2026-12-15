@@ -15,10 +15,8 @@ from pachimud.weather.state import SKY_RAINING
 from pachimud.zone.room.room import is_outside
 from random import randint
 from pachimud.skill.effects import _room, apply_affect
-from pachimud.skill.effects import apply_affect
-from pachimud.skill.effects import _room, revert_affect, run_object_effects
+from pachimud.skill.effects import revert_affect, run_object_effects
 from pachimud.fight.combat import attackers, set_fighting
-from pachimud.skill.effects import revert_affect
 from pachimud.character.race.kinds import is_kind
 
 if TYPE_CHECKING:
@@ -236,7 +234,6 @@ DISPEL_ORDER: tuple[tuple[str, bool], ...] = (
 )
 """Gli effetti che `dispel magic` sa togliere, in ordine; `True`: li toglie senza tiro salvezza (stone skin,
 curse, cecita', paralisi, veleno e le protezioni elementali no)."""
-DISPELLABLE = frozenset(name for name, _ in DISPEL_ORDER)
 _AGGRESSIVE = ("SANCTUARY", "FIRESHIELD")
 """Chi ha questi effetti, se e' un mob che non combatte, attacca chi li dissolve."""
 _ROOM_TEXT = ("SANCTUARY", "FIRESHIELD", "FAERIE_FIRE")

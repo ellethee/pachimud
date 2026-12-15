@@ -1,36 +1,5 @@
 from enum import IntEnum, auto
 
-# Dizionario di lookup per la forza (da 1 a 25)
-# Valori puramente indicativi basati sul bilanciamento ROM/Diku standard
-TABELLA_FORZA_CARRY = {
-    1: 3,
-    2: 5,
-    3: 7,
-    4: 10,
-    5: 15,
-    6: 20,
-    7: 25,
-    8: 30,
-    9: 35,
-    10: 40,
-    11: 45,
-    12: 50,
-    13: 55,
-    14: 60,
-    15: 65,
-    16: 70,
-    17: 80,
-    18: 100,
-    19: 130,
-    20: 160,
-    21: 200,
-    22: 250,
-    23: 310,
-    24: 380,
-    25: 450,
-}
-
-
 class ObjectType(IntEnum):
     """Il tipo di un oggetto, con gli stessi numeri e lo stesso ordine (`ITEM_*`).
 

@@ -17,7 +17,6 @@ from pachimud.character.enums import Position
 
 from .registry import command
 from pachimud.zone.room.enums import SectorType
-from pachimud.object.enums import ObjectType
 from pachimud.character.saving import max_level
 from pachimud.transport.service import board as board_transport
 

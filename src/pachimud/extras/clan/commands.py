@@ -255,7 +255,7 @@ async def noclan(character: Creature, *_: str) -> None:
     """Disattiva o riattiva l'ascolto del canale di clan.
     usage: noclan
     """
-    if (ctx := await _ctx(character, rules.ASPIRANT - 1)) is None:
+    if await _ctx(character, rules.ASPIRANT - 1) is None:
         return
     prefs = character.preferences if isinstance(character, Character) else []
     on = "noclan" not in prefs

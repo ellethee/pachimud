@@ -1,6 +1,5 @@
 from logging import getLogger
 
-from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.character.speech import LANGUAGES, always_understands, language_tag, spoken, understands
@@ -25,15 +24,13 @@ GROUP_DESCRIPTION = "Comunicazione"
 def room_message(
     character: "Creature",
     key: str,
-    exclude: list["Creature"] = [],
-    include: list["Creature"] = [],
     **params,
 ):
     """Manda `key` a chi e' nella stanza, tradotto nella lingua di ciascun destinatario."""
     if character.room.is_void:
         return
     for obj in (
-        o for o in character.room.characters_present if (o != character and o not in exclude) or o in include
+        o for o in character.room.characters_present if o != character
     ):
         args = {**params, **{k: seen_as(obj, character) for k in ("sender",) if k in params}}
         obj.message(obj.t(key, **args))
