@@ -69,6 +69,11 @@ def _move_taken(character: Creature, item: Object, container: Object | None, par
         to_room=f"commands.actions.take.room.done{suffix}",
         params=params,
     )
+    if not money and item.is_reforged and (item.proto.min_level or 0) >= 11 and not item.state.get("reforge_counted"):  # ASSISTENTE FABBRO: una volta per oggetto
+        from pachimud import objectives
+
+        item.state["reforge_counted"] = True
+        objectives.add(character, "oggetti_riforgiati")
     if money:
         if container is not None and container.is_corpse and not container.state.get("pc"):  # NABABBO: monete proprie di un mob
             from pachimud import objectives

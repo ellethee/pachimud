@@ -39,6 +39,24 @@
           "minimum": 1,
           "title": "Eye Ticks",
           "type": "integer"
+        },
+        "reforge_cost_percent": {
+          "default": 300,
+          "minimum": 0,
+          "title": "Reforge Cost Percent",
+          "type": "integer"
+        },
+        "reforge_armor_bonus": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Reforge Armor Bonus",
+          "type": "integer"
+        },
+        "reforge_weapon_bonus": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Reforge Weapon Bonus",
+          "type": "integer"
         }
       },
       "title": "InvasionsConfig",

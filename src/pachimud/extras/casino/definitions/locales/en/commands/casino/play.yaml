@@ -1,0 +1,20 @@
+play:
+  help:
+    usage: play [bet]
+    description: Play the slot machine of the gaming house with a bet in gold (the minimum by default).
+  reels: "You pull the lever: [ {reels} ] (bet {bet})."
+  win: "You win {amount} coins!"
+  jackpot: "JACKPOT! The slot machine breaks the bank and showers you with {amount} coins!"
+  lose: "No luck, the house takes it."
+  pool: "The jackpot pool is {amount} coins."
+symbols:
+  cherry: cherry
+  lemon: lemon
+  bell: bell
+  bar: BAR
+  seven: seven
+errors:
+  not_here: "There is no slot machine here: you need the gaming house."
+  usage: "Usage: play [bet]"
+  limits: "The bet must be between {min} and {max} coins."
+  poor: "You do not have {bet} coins to bet."

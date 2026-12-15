@@ -10,7 +10,7 @@ objectives:
   avventuriero:            {counter: zone_quests, target: 50, reward: {gold: 20000, quest_points: 10, practices: 3}}
   leggenda:                {counter: legend, target: 1, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
   fanatico:                {counter: experience, target: 50000000, reward: {gold: 20000, quest_points: 10, practices: 3}}
-  mastro_ricercatore:      {}
+  mastro_ricercatore:      {counter: raw_gathered, target: 200, reward: {gold: 20000, quest_points: 10, practices: 3}}
   sterminatore:            {counter: adept_kills, target: 100, reward: {gold: 20000, quest_points: 10, practices: 3}}
   stacanovista:            {counter: login_days, target: 100, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
   cacciatore_di_draghi:    {counter: dragon_kills, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
@@ -19,13 +19,13 @@ objectives:
   signore_delle_giostre:   {counter: joust_points, target: 200, reward: {gold: 20000, quest_points: 10, practices: 3}}
   signore_della_guerra:    {counter: wars_finished, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   flagello_dei_clan:       {counter: war_points, target: 100, reward: {gold: 20000, quest_points: 10, practices: 3}}
-  guardiano_dimensionale:  {}
+  guardiano_dimensionale:  {counter: expeditions_ended, target: 5, reward: {gold: 5000, quest_points: 3, practices: 1}}
   gladiatore:              {counter: duel_wins, target: 1, reward: {gold: 1000, quest_points: 1}}
   maestro_di_gilda:        {counter: mastered_skills, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   sopravvissuto:           {counter: adept_survivors, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   stilista:                {counter: runed_objects, target: 1, reward: {gold: 1000, quest_points: 1}}
-  peter_pan:               {}
-  gambler:                 {}
+  peter_pan:               {counter: rejuvenated, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  gambler:                 {counter: jackpots, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   committente:             {counter: mercenary_hires, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   manipolatore_dei_quanti: {counter: teleports, target: 1, reward: {gold: 1000, quest_points: 1}}
   scaccia_magico:          {counter: sanctuary_dispels, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
@@ -45,13 +45,13 @@ objectives:
   miracolato:              {counter: adept_desperate_flees, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   sarto:                   {counter: adept_skinned, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   soccorritore:            {counter: adept_group_rescues, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
-  alito_pesante:           {}
+  alito_pesante:           {counter: dragon_awareness, target: 1, reward: {gold: 20000, quest_points: 10, practices: 3}}
   manolesta:               {counter: adept_coin_thefts, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   l_unione_fa_la_forza:    {counter: group_exp, target: 1000000, reward: {gold: 20000, quest_points: 10, practices: 3}}
-  sperimentatore:          {}
+  sperimentatore:          {counter: combos_completed, target: 3, distinct: true, reward: {gold: 5000, quest_points: 3, practices: 1}}
   vigilante:               {counter: invasion_defences, target: 1, reward: {gold: 1000, quest_points: 1}}
   asportatore_di_scalpi:   {counter: scalps_taken, target: 1, reward: {gold: 1000, quest_points: 1}}
-  duro_e_puro:             {}
-  assistente_fabbro:       {}
+  duro_e_puro:             {counter: pure_fifties, target: 1, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  assistente_fabbro:       {counter: oggetti_riforgiati, target: 5, reward: {gold: 5000, quest_points: 3, practices: 1}}
   bancario:                {counter: bank_credits, target: 20, reward: {gold: 5000, quest_points: 3, practices: 1}}
   svizzero:                {counter: safeboxes, target: 1, reward: {gold: 1000, quest_points: 1}}

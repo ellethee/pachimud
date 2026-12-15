@@ -93,7 +93,7 @@ mounts:
 # in ordine; un elemento con lo stesso id sostituisce l'esistente, con `extends: <id>` lo estende, uno nuovo si aggiunge.
 # `extensions` sono moduli Python da importare all'avvio (possono registrare comandi con @command).
 extra_definition_paths: []  # percorsi relativi: rispetto a questo file; i contenuti di serie di pachimud sono sempre caricati
-extensions: [pachimud.extras.mercenary, pachimud.extras.bounty, pachimud.extras.challenge, pachimud.extras.runes, pachimud.extras.necromancer, pachimud.extras.invasion, pachimud.extras.wild, pachimud.extras.market, pachimud.extras.clan, pachimud.extras.maze, pachimud.extras.favor, pachimud.extras.joust, pachimud.extras.clanwar]   # sistemi opzionali (docs/estensioni-opzionali.md): tolti da qui, il gioco non li ha
+extensions: [pachimud.extras.mercenary, pachimud.extras.bounty, pachimud.extras.challenge, pachimud.extras.runes, pachimud.extras.necromancer, pachimud.extras.invasion, pachimud.extras.wild, pachimud.extras.market, pachimud.extras.clan, pachimud.extras.maze, pachimud.extras.favor, pachimud.extras.joust, pachimud.extras.clanwar, pachimud.extras.casino, pachimud.extras.expedition, pachimud.extras.gather, pachimud.extras.dragonlore]   # sistemi opzionali (docs/estensioni-opzionali.md): tolti da qui, il gioco non li ha
 
 # Difese contro gli abusi (docs/sicurezza.md). Tutto in memoria; `enabled: false` spegne ogni controllo.
 # L'IP e' quello del socket: dietro un proxy o la rete di Docker i client possono sembrare un solo indirizzo.

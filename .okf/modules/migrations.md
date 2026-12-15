@@ -1,7 +1,7 @@
 ---
 type: Module
 title: Migrazioni alembic
-description: "Catena delle 48 revisioni alembic e come vengono applicate: src/pachimud/migrations/ e database/migrate.py"
+description: "Catena delle 50 revisioni alembic e come vengono applicate: src/pachimud/migrations/ e database/migrate.py"
 tags: [database, alembic, migrations]
 status: stable
 generated:
@@ -27,7 +27,7 @@ La catena parte da schemi vecchi; un DB nuovo NON la percorre: `pachimud db init
 | `database/registry.py` | `CORE_MODEL_MODULES`, `load_models`, `extension_tables` |
 | `hooks.py` (`MODEL_MODULES`, `CHARACTER_STATES`) | tabelle delle estensioni visibili ad alembic |
 
-## Catena (da `down_revision`, dalla piu' vecchia; testa = n. 48)
+## Catena (da `down_revision`, dalla piu' vecchia; testa = n. 50)
 | n | revisione | cosa fa |
 |---|---|---|
 | 1 | 64f2026e1334 | create all table (schema iniziale: account, zone, mob_prototype...) |
@@ -77,7 +77,9 @@ La catena parte da schemi vecchi; un DB nuovo NON la percorre: `pachimud db init
 | 45 | d3f7a1c9e5b2 | tabella `ext_favor` |
 | 46 | e4b8c2d6f1a3 | tabella `clan_war` (+ indici host/guest/state) |
 | 47 | f1a5c9e3b7d2 | `trigger_vars` JSON |
-| 48 | a7d3e9c1b5f0 | `layout` JSON (client italiano) — HEAD |
+| 48 | a7d3e9c1b5f0 | `layout` JSON (client italiano) |
+| 49 | b8e4f0a2c6d1 | `player_character.rejuvenated_seconds` (ringiovanimento) |
+| 50 | c9f5a1b3d7e2 | tabella `ext_dragonlore` — HEAD |
 
 ## Flussi e invarianti
 - Spartiacque 42-43: da li' lo stato delle estensioni sta in tabelle `ext_<nome>` (`hooks.character_state`, `database/ext_state.py::CharacterExt`), non in colonne di `player_character`; la 42 copia solo righe con valori non di default.

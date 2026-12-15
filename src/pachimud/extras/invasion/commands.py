@@ -121,6 +121,24 @@ def repair(character: Creature, *words: str) -> None:
     character.message(character.t(f"{PS}.repair.{outcome}", name=item.short_description, price=price))
 
 
+@command("reforge", min_position=Position.STANDING, aliases=("riforgia",))
+def reforge(character: Creature, *words: str) -> None:
+    """Dal mastro fabbro, riforgia a pagamento un'armatura o un'arma di livello 11 o piu' (una volta sola).
+    usage: reforge <item>
+    """
+    if not _smith(character):
+        return
+    if not words:
+        character.message(character.t(f"{PS}.reforge.usage"))
+        return
+    item = find_item([*character.inventory, *character.equipped.values()], words[0])
+    if item is None:
+        character.message(character.t(f"{PS}.reforge.no_item"))
+        return
+    outcome, price = smith.reforge(character, item)
+    character.message(character.t(f"{PS}.reforge.{outcome}", name=item.short_description, price=price))
+
+
 @command("eye", min_position=Position.STANDING, aliases=("occhio",))
 def eye(character: Creature) -> None:
     """Dal mastro fabbro, per un po' riconosci a vista gli oggetti riforgiati (Occhio del Fabbro).

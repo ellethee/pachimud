@@ -7,6 +7,10 @@ from pachimud.character.creation import class_title, mana_limit, move_limit
 from pachimud.character.creature import Creature
 from pachimud.character.saving import is_immortal, max_level
 from pachimud import objectives
+from pachimud.objectives import combos
+
+PURE_CLASSES = frozenset({"warrior", "barbarian", "ranger", "paladin"})
+"""Le classi di DURO E PURO (Gu/Ba/Ra/Pa)."""
 
 MAX_PRACTICES = 100
 """Oltre questa soglia non si accumulano altre sessioni di pratica."""
@@ -128,6 +132,11 @@ def gain_level(character: Character, class_id: str) -> bool:
         objectives.once(character, "adept_characters")
         if not character.trigger_vars.get("deaths"):  # SOPRAVVISSUTO: mai morto prima di arrivarci
             objectives.once(character, "adept_survivors")
+        combo = frozenset(character.levels)
+        if combo in combos.PARTICULAR:  # SPERIMENTATORE: combo particolare portata all'adepto
+            objectives.once(character, "combos_completed", f"{character.name}:{'+'.join(sorted(combo))}")
+        if max_level(character) >= 50 and combo <= PURE_CLASSES and not character.trigger_vars.get("hasted"):  # DURO E PURO
+            objectives.once(character, "pure_fifties")
     return True
 
 

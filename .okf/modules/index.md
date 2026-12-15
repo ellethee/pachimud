@@ -19,10 +19,14 @@ Un concetto per pacchetto o gruppo di moduli di `src/pachimud/`: file chiave, fl
 - [Struttura di definitions/](definitions.md) — Cartelle dei contenuti YAML del pacchetto (classi, razze, skill, tabelle, comandi, locales, zone, testi) e regole di strato: src/pachimud/definitions/
 - [API per le estensioni, hook e registri](extension-api.md) — pachimud.api, hooks.py, extensions.py, registries.py, common/registry.py: punti di estensione Python e loro ciclo di vita
 - [Estensione bounty (taglie e cacciatori)](extra-bounty.md) — Taglie su uccisione di mob PROTECTED, cacciatori di taglie, comandi ransom/hunters; src/pachimud/extras/bounty/.
+- [Estensione casino (slot machine)](extra-casino.md) — Casa da gioco con slot machine, jackpot e obiettivo gambler; src/pachimud/extras/casino/.
 - [Estensione challenge](extra-challenge.md) — Sfide uno contro uno con oggetto in palio, PKILL ammesso durante la sfida; in src/pachimud/extras/challenge
 - [Estensione clan](extra-clan.md) — Clan: fondazione, livelli sociale e militare, diario, gloria, elezione Capiclan, canali; in src/pachimud/extras/clan
 - [Struttura dell'estensione clanwar](extra-clanwar.md) — Codice delle guerre di clan (War, WARS, tabella clan_war, settings, death_save); src/pachimud/extras/clanwar/.
+- [Estensione dragonlore (consapevolezza del drago)](extra-dragonlore.md) — Consapevolezza del drago: studio presso un saggio, resistenza ai soffi; src/pachimud/extras/dragonlore/.
+- [Estensione expedition (spedizioni di clan)](extra-expedition.md) — Spedizioni di clan in zone dimensionali con scalpi, comando expedition/spedizione; src/pachimud/extras/expedition/.
 - [Struttura dell'estensione favor](extra-favor.md) — Codice dell'estensione favor (divinita', favore, altare, trigger); src/pachimud/extras/favor/.
+- [Estensione gather (materie prime)](extra-gather.md) — Raccolta di materie prime con giacimenti da gather*.yaml, comando gather/raccogli; src/pachimud/extras/gather/.
 - [Estensione invasion: struttura del codice](extra-invasion.md) — Invasioni di zona: file, calendario, eventi, schema YAML, controlli validate; in src/pachimud/extras/invasion
 - [Struttura dell'estensione joust](extra-joust.md) — Codice delle giostre di clan (arene, squadre, death_save, GMCP Clan.Joust); src/pachimud/extras/joust/.
 - [Estensione market](extra-market.md) — Mercato: ruoli, punti, raccolta, produzione, bancarella, inserzioni, licenza di Mercante; in src/pachimud/extras/market

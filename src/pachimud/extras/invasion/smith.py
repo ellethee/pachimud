@@ -64,6 +64,32 @@ def repair(ch: Creature, obj: Object) -> tuple[str, int]:
     return "ok", price
 
 
+REFORGE_MIN_LEVEL = 11
+"""Livello (`min_level`) minimo dell'oggetto per essere riforgiato (e per far contare l'obiettivo a chi lo raccoglie)."""
+
+
+def reforge(ch: Creature, obj: Object) -> tuple[str, int]:
+    """Riforgia `obj` pagando il fabbro; ritorna `(esito, prezzo)`: `ok`, `no_money`, `not_reforgeable` (solo armature e armi), `too_low` (livello),
+    `already`. Il bonus (`reforge_armor_bonus` CA, `reforge_weapon_bonus` facce) e' un override dell'istanza e `state["reforged"]` lo segna."""
+    cfg, kind = _config(ch), obj.proto.object_type
+    if kind not in ("ARMOR", "WEAPON"):
+        return "not_reforgeable", 0
+    if obj.is_reforged:
+        return "already", 0
+    if (obj.proto.min_level or 0) < REFORGE_MIN_LEVEL:
+        return "too_low", 0
+    price = _price(ch, obj.proto.cost * cfg.reforge_cost_percent // 100)
+    if ch.gold < price:
+        return "no_money", price
+    ch.gold -= price
+    if kind == "ARMOR":
+        obj.overrides["armor_class"] = obj.armor_class + cfg.reforge_armor_bonus
+    else:
+        obj.overrides["die_size"] = obj.overrides.get("die_size", obj.proto.die_size) + cfg.reforge_weapon_bonus  # type: ignore[union-attr]
+    obj.state["reforged"] = True
+    return "ok", price
+
+
 def eye_price(ch: Creature) -> int:
     """Quanto costa l'Occhio del Fabbro a `ch`: tanto per livello, meno lo sconto del Carisma."""
     return _price(ch, ch.level * _config(ch).eye_cost_per_level)

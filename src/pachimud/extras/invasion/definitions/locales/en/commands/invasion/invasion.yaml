@@ -35,7 +35,7 @@ repair:
   nothing: "{name} needs no repair (or cannot be repaired any further)."
   no_money: "The smith wants {price} gold coins to repair {name}."
   ok: "The smith repairs {name} for {price} gold coins."
-eye:
+reye:
   help:
     usage: eye
     description: "At the master smith, lends you the Smith's Eye for a while: you spot reforged items at a glance."

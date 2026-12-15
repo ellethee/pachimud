@@ -1,0 +1,4 @@
+expedition:
+  help:
+    usage: "expedition [<id> | join | end]"
+    description: "Spedizione di clan: il Cerchio di Comando la lancia con l'id, i membri si uniscono con join, il Cerchio la chiude con end; senza argomenti vedi lo stato (spedizione)."

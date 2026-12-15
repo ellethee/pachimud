@@ -23,7 +23,7 @@ from pachimud.command.equipment import _find as find_item
 from pachimud.command.wiz import IMPLEMENTOR, _find_char as find_character
 from pachimud.command.registry import (async_command, command, command_interceptor, requires_level, unregister_command,
                                         unregister_command_interceptor)
-from pachimud.fight.breath import breath_weapon, unregister_breath_weapon
+from pachimud.fight.breath import breath_resistance, breath_weapon, unregister_breath_weapon
 from pachimud.shop.handlers import shop_handler, unregister_shop_handler
 from pachimud.common.helpers.dice import roll
 from pachimud.common.helpers.target import get_character_target
@@ -67,7 +67,7 @@ _WARNED: set[tuple[str, str]] = set()
 __all__ = [
     "IMPLEMENTOR", "CharacterExt", "character_state", "model_module", "character_deleter", "ext_of", "aggression_spare", "area_info", "apply_affect", "async_command", "gmcp_package", "object_field", "room_view", "take_refusal", "unregister_object_field", "zone_file", "zone_loader", "command", "death_rule", "death_save", "damage", "echo_room", "find_character", "find_item", "get_character_target", "group_mates", "heal", "isolated_registries", "mob_field", "mob_special", "on_event", "prompt_token", "pvp_allowed", "quit_blocker", "unregister_mob_field", "object_handler",
     "object_special", "responsible", "requires_level", "revert_affect", "roll", "room_special", "saves_spell", "spell_handler", "tell", "trigger_action",
-    "trigger_condition", "unregister_command", "breath_weapon", "command_interceptor", "shop_handler", "unregister_breath_weapon",
+    "trigger_condition", "unregister_command", "breath_weapon", "command_interceptor", "shop_handler", "unregister_breath_weapon", "breath_resistance",
     "unregister_command_interceptor", "unregister_shop_handler", "unregister_object_handler", "unregister_special", "unregister_spell_handler",
     "unregister_trigger_action", "unregister_trigger_condition", "vanish", "vitals_field",
 ]

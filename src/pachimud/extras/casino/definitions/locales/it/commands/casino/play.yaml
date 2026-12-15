@@ -1,0 +1,20 @@
+play:
+  help:
+    usage: play [puntata]
+    description: Gioca alla slot machine della casa da gioco con una puntata in oro (di serie la minima).
+  reels: "Tiri la leva: [ {reels} ] (puntata {bet})."
+  win: "Vinci {amount} monete!"
+  jackpot: "JACKPOT! La slot machine sbanca e ti rovescia addosso {amount} monete!"
+  lose: "Niente da fare, la casa incassa."
+  pool: "Il montepremi del jackpot è di {amount} monete."
+symbols:
+  cherry: ciliegia
+  lemon: limone
+  bell: campana
+  bar: BAR
+  seven: sette
+errors:
+  not_here: "Qui non c'è una slot machine: serve la casa da gioco."
+  usage: "Uso: play [puntata]"
+  limits: "La puntata deve essere tra {min} e {max} monete."
+  poor: "Non hai con te {bet} monete da puntare."

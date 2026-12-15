@@ -12,7 +12,7 @@ from alembic import command
 from pachimud.database import migrate
 
 SRC = Path(__file__).parent.parent / "src" / "pachimud"
-EXT = ("runes", "necromancer", "invasion", "market", "bounty", "challenge", "favor")
+EXT = ("runes", "necromancer", "invasion", "market", "bounty", "challenge", "favor", "dragonlore")
 
 
 def test_nucleo_non_importa_extras() -> None:

@@ -1,0 +1,12 @@
+---
+# Prototipi delle materie prime della zona di esempio `raccolta`: li crea il comando gather, nessun reset li carica.
+zone_id: raccolta-materie
+vnum: 9702
+name: Materie prime di raccolta (prototipi di esempio)
+builder: PachiMud
+description: Solo prototipi delle erbe, del minerale e del legname che l'esempio di raccolta fa trovare.
+bottom_vnum: 970200
+top_vnum: 970299
+reset_mode: NEVER
+prototypes_only: true
+enabled: true

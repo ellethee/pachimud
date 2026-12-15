@@ -1,0 +1,28 @@
+# Giacimenti di esempio: la cava vale per stanza, il bosco e il prato per tipo di terreno (ogni stanza di quel terreno).
+deposits:
+- id: cava_di_ferro
+  rooms: [970102]
+  yields:
+  - {vnum: 970203}
+  chance: 50
+  stock: 3
+  respawn: 900
+  wait: 16
+  move: 10
+- id: bosco
+  sectors: [FOREST]
+  yields:
+  - {vnum: 970204, weight: 2}
+  - {vnum: 970201}
+  stock: 5
+  respawn: 600
+- id: prati
+  sectors: [FIELD]
+  yields:
+  - {vnum: 970201, weight: 3}
+  - {vnum: 970202}
+  chance: 70
+  stock: 6
+  respawn: 300
+  wait: 8
+  move: 3

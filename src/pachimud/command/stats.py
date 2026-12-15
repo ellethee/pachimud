@@ -74,7 +74,7 @@ def attribute_cmd(character: Character, *_: str) -> None:
         character.t("commands.stats.attribute.player.color"),
         character.t(
             "commands.stats.attribute.player.body",
-            age=age_years(character.played) + age_bonus(character),
+            age=age_years(character.age_played) + age_bonus(character),
             months=age_months(character.played) % 12,  # solo i mesi oltre gli anni interi
             height=character.height,
             body_weight=character.weight,
@@ -127,7 +127,7 @@ def score_cmd(character: Character, *_: str) -> None:
     lines = [
         character.t("commands.stats.score.player.color"),
         character.t(
-            "commands.stats.score.player.age", age=age_years(character.played) + age_bonus(character)
+            "commands.stats.score.player.age", age=age_years(character.age_played) + age_bonus(character)
         ),
         character.t("commands.stats.score.player.race", race=race),
         _vitals(character),
@@ -184,7 +184,7 @@ def stat_lines(viewer: Creature, k: Creature) -> list[str]:
     )
     if pc:
         lines += [
-            t("commands.stats.stat.played", secs=pc.played, age=age_years(pc.played) + age_bonus(pc)),
+            t("commands.stats.stat.played", secs=pc.played, age=age_years(pc.age_played) + age_bonus(pc)),
             t("commands.stats.stat.body", height=pc.height, body_weight=pc.weight),
         ]
     lines += [

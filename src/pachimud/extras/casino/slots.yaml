@@ -1,0 +1,15 @@
+# Rulli e premi della slot machine. Il peso e' la frequenza del simbolo su ogni rullo (i tre rulli sono indipendenti).
+# Premi in multipli della puntata. Il jackpot (tre `jackpot_symbol`) paga invece il montepremi progressivo.
+jackpot_symbol: seven
+symbols:
+  cherry: 8
+  lemon: 6
+  bell: 4
+  bar: 2
+  seven: 1
+three_of_a_kind:
+  cherry: 4
+  lemon: 6
+  bell: 15
+  bar: 40
+two_cherries: 1

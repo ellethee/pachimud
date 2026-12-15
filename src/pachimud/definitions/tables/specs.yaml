@@ -42,5 +42,6 @@ mob:
 object:
   bacheca: {requires: ["type:BOARD"], description: {it: "L'oggetto e' una bacheca: serve `object_type: BOARD`.", en: "The object is a bulletin board: needs `object_type: BOARD`."}}
 room:
+  casa_da_gioco: {description: {it: "La stanza ha la slot machine: abilita `play` (estensione `casino`).", en: "The room has the slot machine: enables `play` (`casino` extension)."}}
   banca:       {requires: ["flag:BANK"], description: {it: "La stanza e' una banca: serve il flag `BANK`.", en: "The room is a bank: needs the `BANK` flag."}}
   guarnigione: {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}

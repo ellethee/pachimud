@@ -1,0 +1,11 @@
+---
+# Zona di esempio della raccolta (estensione `gather`): tre stanze di terreno diverso e le materie prime. Vedi docs/raccolta.md.
+zone_id: raccolta
+vnum: 9701
+name: Terre di raccolta (esempio)
+builder: PachiMud
+description: Un bosco, una cava e un prato dove si provano erbe, minerali e legname con il comando gather.
+bottom_vnum: 970100
+top_vnum: 970199
+reset_mode: NEVER
+enabled: true

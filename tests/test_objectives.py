@@ -36,7 +36,7 @@ def _clean() -> None:
 def test_catalog_has_the_49_objectives_of_the_manual() -> None:
     assert len(OBJECTIVES) == 49 and len(BY_ID) == 49
     assert all(o.target for o in OBJECTIVES if o.counter) and all(o.reward for o in OBJECTIVES if o.target)  # ogni obiettivo misurato ha traguardo e ricompensa
-    assert sorted(o.id for o in OBJECTIVES if not o.counter) == ["alito_pesante", "assistente_fabbro", "duro_e_puro", "gambler", "guardiano_dimensionale", "mastro_ricercatore", "peter_pan", "sperimentatore"]  # i sistemi che li producono non ci sono ancora
+    assert all(o.counter for o in OBJECTIVES)  # ora ogni obiettivo ha il sistema che lo produce
 
 
 def test_every_objective_has_name_and_description_in_both_languages() -> None:

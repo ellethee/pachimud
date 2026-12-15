@@ -22,6 +22,7 @@ from random import randint
 from pachimud.character.light import is_dark
 
 if TYPE_CHECKING:
+    from pachimud.character.character import Character
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
 
@@ -41,6 +42,8 @@ def apply_affect(target: Creature, name: str, duration: int, mods: dict[str, int
     if name == "FLYING" and room_has_flag(target.room, "NO_FLY"):  # `NOVOLO`: qui non si vola
         target.message(target.t("commands.movement.move.no_fly.denied"))
         return
+    if name == "HASTE" and not target.is_mob:
+        target.trigger_vars["hasted"] = "1"  # type: ignore[attr-defined]  # DURO E PURO: ha ricevuto velocita' (persiste con il personaggio)
     old = target.affect_mods.get(name, {})
     if join and name in target.affects:
         duration = (duration + target.affects[name]) // 2
@@ -170,6 +173,23 @@ def _fx_restore(skill: LoaderSkill, effect: dict, caster: Creature, target: Crea
     _tell(skill, "target", target)
 
 
+def _fx_rejuvenate(skill: LoaderSkill, effect: dict, caster: Creature, target: Creature, level: int, resisted: Resisted) -> None:
+    """Effetto `rejuvenate`: toglie `years` anni all'eta' del personaggio (mai sotto `START_AGE`); i mob non hanno eta'."""
+    from pachimud import objectives
+    from pachimud.character.body import SECS_PER_YEAR
+
+    if target.is_mob:
+        return
+    ch: Character = target  # type: ignore[assignment]
+    cut = min(evaluate(effect["years"], level=level) * SECS_PER_YEAR, ch.age_played)
+    if cut <= 0:
+        _tell(skill, "already", target)
+        return
+    ch.rejuvenated_seconds += cut
+    _tell(skill, "target", target)
+    objectives.add(caster, "rejuvenated")
+
+
 def _fx_summon(skill: LoaderSkill, effect: dict, caster: Creature, target: Creature, level: int, resisted: Resisted) -> None:
     """Effetto `summon`."""
     from pachimud.skill.summoning import summon
@@ -224,7 +244,7 @@ def _fx_cure_poison(skill: LoaderSkill, effect: dict, caster: Creature, target: 
 
 
 _EFFECTS: dict[str, Callable[[LoaderSkill, dict, Creature, Creature, int, Resisted], None]] = {
-    "damage": _fx_damage, "heal": _fx_heal, "affect": _fx_affect, "restore": _fx_restore, "summon": _fx_summon,
+    "damage": _fx_damage, "heal": _fx_heal, "affect": _fx_affect, "restore": _fx_restore, "rejuvenate": _fx_rejuvenate, "summon": _fx_summon,
     "charm": _fx_charm, "poison": _fx_poison, "remove_affect": _fx_remove_affect, "cure_poison": _fx_cure_poison,
 }
 """Gli effetti dei dati; `object_flag`/`object_flags`/`object_unflags` valgono solo per un oggetto bersaglio (`run_object_effects`)."""

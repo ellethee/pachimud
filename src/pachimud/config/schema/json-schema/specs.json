@@ -358,6 +358,15 @@
   ],
   "room": [
     {
+      "name": "casa_da_gioco",
+      "status": "inert",
+      "requires": [],
+      "description": {
+        "it": "La stanza ha la slot machine: abilita `play` (estensione `casino`).",
+        "en": "The room has the slot machine: enables `play` (`casino` extension)."
+      }
+    },
+    {
       "name": "banca",
       "status": "alias",
       "requires": [

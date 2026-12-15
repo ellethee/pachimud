@@ -1,0 +1,14 @@
+dragonlore:
+  help:
+    usage: "dragonlore [study]"
+    description: "Mostra la tua consapevolezza del drago; con study, davanti a un saggio dei draghi, la acquisisci (serve aver ucciso un drago e pagare)."
+  status:
+    unaware: "Non hai la consapevolezza del drago. Draghi uccisi: {slain}."
+    aware: "Hai la consapevolezza del drago: i soffi ti fanno il {reduction}% di danno in meno. Draghi uccisi: {slain}."
+  study:
+    ok: "Il saggio ti svela i segreti dei draghi: ora hai la consapevolezza del drago (-{reduction}% di danno dai soffi)."
+    already: "Hai già la consapevolezza del drago."
+    no_kill: "Il saggio scuote il capo: prima devi aver ucciso un drago (ne servono {needed})."
+    no_gold: "Il saggio chiede {fee} monete per la sua lezione."
+errors:
+  no_sage: "Qui non c'è nessun saggio dei draghi."

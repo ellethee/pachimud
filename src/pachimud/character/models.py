@@ -70,6 +70,8 @@ class PlayerCharacter(Base):
     """Peso corporeo in kg (0 = da assegnare dalla razza)."""
     played_seconds: Mapped[int] = mapped_column(default=0, nullable=False)
     """Secondi giocati nelle sessioni precedenti; la sessione in corso la somma `Character.played`."""
+    rejuvenated_seconds: Mapped[int] = mapped_column(default=0, nullable=False, server_default="0")
+    """Tempo giocato tolto dal ringiovanimento: l'eta' si calcola da `played_seconds - rejuvenated_seconds`."""
     known_skill_ids: Mapped[list[str]] = json_str_list_column(default=list, nullable=False)
     """Id delle abilità imparate (`learn`/`impara`), risolti sul registro delle abilità: non è una chiave esterna, le abilità sono contenuto YAML."""
     practices: Mapped[int] = mapped_column(default=0, nullable=False)

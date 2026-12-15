@@ -47,3 +47,5 @@ sources:
 `/features/invasions.md`, `/modules/extras-overview.md`, `/modules/zone.md`, `docs/invasioni.md`, `docs/estensioni-opzionali.md`.
 
 [^src]: extras/invasion/{__init__,setup,models,specs,check,schema,smith,commands,service}.py, config/schema/pachimud.py (InvasionsConfig)
+
+- **Riforgiatura**: comando `riforgia`/`reforge <oggetto>` (`commands.py`, regole in `smith.py::reforge`): serve il mastro fabbro nella stanza, solo ARMOR/WEAPON con `proto.min_level >= 11`, una volta per oggetto (`state["reforged"]`); costo `reforge_cost_percent` (300% del valore, meno lo sconto Carisma), bonus `reforge_armor_bonus` (+2 CA) e `reforge_weapon_bonus` (+1 faccia al dado) in `InvasionsConfig`. Obiettivo `assistente_fabbro` (`oggetti_riforgiati`, target 5) in `command/actions_objects.py::_move_taken`. Test: `tests/test_reforge.py`.

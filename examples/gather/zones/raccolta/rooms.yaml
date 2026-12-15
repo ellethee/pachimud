@@ -1,0 +1,32 @@
+rooms:
+- vnum: 970101
+  name: Il bosco di querce
+  description: |
+    Querce antiche chiudono il cielo con le loro chiome, e la luce arriva
+    sul terreno solo a macchie. Fra le radici crescono erbe e muschi, e
+    dappertutto giacciono rami caduti, buoni per farne legname. Un sentiero
+    porta a est, verso la cava.
+  sector_type: FOREST
+  exits:
+    east: {target_vnum: 970102}
+- vnum: 970102
+  name: La cava abbandonata
+  description: |
+    Una parete di roccia scavata si alza davanti a te, segnata dai colpi
+    di piccone di chi e' venuto prima. Dalla pietra spuntano ancora vene di
+    ferro ricche e intatte, e a terra restano cumuli di scarti. Il bosco e'
+    a ovest, un prato a est.
+  sector_type: MOUNTAIN
+  exits:
+    west: {target_vnum: 970101}
+    east: {target_vnum: 970103}
+- vnum: 970103
+  name: Il prato delle erbe
+  description: |
+    Un prato aperto e profumato si stende al sole, tutto punteggiato di
+    erbe medicinali e di fiori di campo. Qui chi se ne intende trova da
+    riempirsi le tasche in poco tempo. Alle tue spalle, a ovest, si apre
+    la cava.
+  sector_type: FIELD
+  exits:
+    west: {target_vnum: 970102}

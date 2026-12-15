@@ -29,7 +29,7 @@ def temp_specs():
 
 def test_the_catalog_has_every_spec_with_a_status() -> None:
     sizes = {kind: len(catalog(kind)) for kind in KINDS}
-    assert sizes == {"mob": 30, "object": 1, "room": 2}  # i 105 segnaposto inerti sono usciti (docs/segnaposto-inerti.md)
+    assert sizes == {"mob": 30, "object": 1, "room": 3}  # i 105 segnaposto inerti sono usciti (docs/segnaposto-inerti.md)
     assert "guardia_cittadina" in catalog("mob") and "guarnigione" in catalog("room") and "kraken" not in catalog("mob")
     assert {i.status for k in KINDS for i in catalog(k).values()} == {"implemented", "alias", "inert"}
     assert status("mob", "negoziante") == "alias" and status("mob", "kraken") is None and catalog("mob")["fabbro"].status == "inert" and status("mob", "nope") is None

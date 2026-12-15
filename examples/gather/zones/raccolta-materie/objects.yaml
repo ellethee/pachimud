@@ -1,0 +1,33 @@
+objects:
+- vnum: 970201
+  keywords: erba medica erba
+  short_description: un mazzetto di erba medica
+  long_description: Un mazzetto di erba medica e' stato lasciato qui.
+  object_type: RAW_MATERIAL
+  weight: 1
+  cost: 5
+  wear_flags: [TAKE]
+- vnum: 970202
+  keywords: radice amara radice
+  short_description: una radice amara
+  long_description: Una radice amara giace qui.
+  object_type: RAW_MATERIAL
+  weight: 1
+  cost: 8
+  wear_flags: [TAKE]
+- vnum: 970203
+  keywords: minerale ferro
+  short_description: un blocco di minerale di ferro
+  long_description: Un blocco di minerale di ferro e' stato lasciato qui.
+  object_type: RAW_MATERIAL
+  weight: 8
+  cost: 20
+  wear_flags: [TAKE]
+- vnum: 970204
+  keywords: legname tronco
+  short_description: un tronco di quercia
+  long_description: Un tronco di quercia e' stato lasciato qui.
+  object_type: RAW_MATERIAL
+  weight: 10
+  cost: 12
+  wear_flags: [TAKE]

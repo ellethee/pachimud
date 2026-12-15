@@ -42,6 +42,12 @@ PROTECTIONS = {"fire": "PROT_BREATH_FIRE", "frost": "PROT_BREATH_FROST", "acid":
 """L'effetto che protegge da ciascun soffio (oltre a `PROT_DRAGON_BREATH`, che li ferma tutti)."""
 
 
+_RESISTANCES: Registry[str, Callable[["Creature", str], int]] = Registry("breath_resistance")
+"""Regole di estensione che riducono i soffi: `(vittima, tipo) -> percentuale di danno tolta` (0..100)."""
+breath_resistance = _RESISTANCES.add
+"""Decoratore: registra una regola di resistenza ai soffi (le percentuali di tutte le regole si applicano in successione)."""
+
+
 def known_breaths() -> set[str]:
     """I nomi dei soffi registrati (quelli di serie e quelli delle estensioni)."""
     return set(_BREATHS)
@@ -100,6 +106,8 @@ def _fixed(ch: Creature, victim: Creature, level: int, kind: str) -> None:
         ch.qrm(to_me="fight.breath.deflect.you", to_target=(victim, "fight.breath.deflect.victim"),
                to_room="fight.breath.deflect.room")
         dam //= 4
+    for rule in list(_RESISTANCES.values()):
+        dam = dam * (100 - max(0, min(100, rule(victim, kind)))) // 100
     damage(ch, victim, dam, _skill(ch, f"{kind}_breath"))
 
 

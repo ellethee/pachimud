@@ -124,6 +124,12 @@ class InvasionsConfig(BaseModel):
     """Monete d'oro per livello di chi chiede l'Occhio del Fabbro (meno lo sconto del Carisma)."""
     eye_ticks: int = Field(default=24, ge=1)
     """Durata dell'Occhio del Fabbro, in tick (ore-mud)."""
+    reforge_cost_percent: int = Field(default=300, ge=0)
+    """Il mastro fabbro riforgia un oggetto (livello 11 o piu', una volta sola) per questa percentuale del suo valore (meno lo sconto del Carisma)."""
+    reforge_armor_bonus: int = Field(default=2, ge=0)
+    """Punti di CA in piu' di un'armatura riforgiata."""
+    reforge_weapon_bonus: int = Field(default=1, ge=0)
+    """Facce in piu' al dado di un'arma riforgiata."""
 
 
 class MountsConfig(BaseModel):

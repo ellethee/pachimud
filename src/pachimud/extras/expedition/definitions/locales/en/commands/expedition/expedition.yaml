@@ -1,0 +1,4 @@
+expedition:
+  help:
+    usage: "expedition [<id> | join | end]"
+    description: "Clan expedition: the Command Circle launches it by id, members join with join, the Circle ends it with end; with no arguments see the status (spedizione)."

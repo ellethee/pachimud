@@ -229,7 +229,7 @@ def who_checks(cond: Condition, who: Any, ctx: Ctx) -> list[bool]:
         out += [compare(expr, _count_vnum(items, str(arg))) for arg, expr in (getattr(cond, key) or {}).items()]
     for key, items in (("otypeinv", inv), ("otypewear", worn), ("otypecarry", [*inv, *worn])):
         out += [compare(expr, _count_type(items, str(arg))) for arg, expr in (getattr(cond, key) or {}).items()]
-    played = getattr(who, "played", None)
+    played = getattr(who, "age_played", getattr(who, "played", None))
     pct = lambda cur, top: cur * 100 // top if top > 0 else 0  # noqa: E731
     numbers = {
         "age": lambda: None if played is None else age_years(played) + _age_bonus(who),

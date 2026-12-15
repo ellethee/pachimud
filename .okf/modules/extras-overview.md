@@ -45,6 +45,10 @@ sources:
 | `clanwar` | guerre fra clan (richiede `clan`), tabella `clan_war`, `extension_settings.clanwar` | `/features/clanwar.md` |
 | `favor` | divinita' e favore divino (`devote`/`tribute`/`invoke`), spec `altare`, tabella `ext_favor` | `/features/favor.md` |
 | `invasion` | invasioni di zona giornaliere, scalpi, mastro fabbro, GMCP `Invasion.Info` | `/modules/extra-invasion.md`, `/features/invasions.md` |
+| `casino` | casa da gioco: slot machine e jackpot, spec di stanza `casa_da_gioco` | `/modules/extra-casino.md` |
+| `dragonlore` | consapevolezza del drago, resistenza ai soffi, tabella `ext_dragonlore` | `/modules/extra-dragonlore.md` |
+| `expedition` | spedizioni di clan con scalpi (richiede `clan`) | `/modules/extra-expedition.md` |
+| `gather` | raccolta di materie prime da `gather*.yaml` | `/modules/extra-gather.md` |
 | `joust` | giostre di clan N contro N in arena (richiede `clan`), nessuna tabella | `/features/joust.md` |
 | `market` | mercato: ruoli, raccolta, produzione, bancarella, inserzioni, licenza di Mercante | `/modules/extra-market.md` |
 | `maze` | labirinti generati a runtime da `mazes*.yaml`, azioni trigger `mpgenerate`/`mpdestroy`/`mpclean`, niente tabelle | `/features/mazes.md` |

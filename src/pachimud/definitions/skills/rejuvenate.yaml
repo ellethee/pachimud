@@ -1,0 +1,29 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: rejuvenate
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: rejuvenate
+description: Takes years off the target's age.
+levels:
+  cleric: 40
+  druid: 40
+mana: 100
+beats: 36
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: rejuvenate
+  years: 5
+messages:
+  name:
+    it: Ringiovanimento
+    en: rejuvenate
+  target:
+    it: Senti scorrere nelle vene una nuova giovinezza.
+    en: You feel the vigour of youth flow through your veins.
+  already:
+    it: Non hai anni da perdere, sei gia' nel fiore degli anni.
+    en: You have no years to lose; you are already in the prime of life.

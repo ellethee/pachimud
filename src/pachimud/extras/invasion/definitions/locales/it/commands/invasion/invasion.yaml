@@ -35,7 +35,7 @@ repair:
   nothing: "{name} non ha bisogno di riparazioni (o non si può riparare di più)."
   no_money: "Il fabbro vuole {price} monete d'oro per riparare {name}."
   ok: "Il fabbro ripara {name} per {price} monete d'oro."
-eye:
+reye:
   help:
     usage: occhio
     description: "Dal mastro fabbro, ti dà per un po' l'Occhio del Fabbro: riconosci a vista gli oggetti riforgiati (eye)."

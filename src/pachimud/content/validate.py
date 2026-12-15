@@ -88,15 +88,15 @@ from pachimud.trigger import functions as fn
 ERROR, WARNING = "error", "warning"
 EFFECT_TYPES = {
     "damage", "heal", "affect", "restore", "summon", "charm", "poison", "remove_affect",
-    "object_flag", "object_flags", "object_unflags", "cure_poison",
+    "object_flag", "object_flags", "object_unflags", "cure_poison", "rejuvenate",
 }  # fmt: skip
 """I tipi di effetto che `skill/effects.py` sa eseguire (da aggiornare insieme a `run_effects`)."""
 EFFECT_REQUIRED = {
-    "damage": ("amount",), "heal": ("amount",), "affect": ("name", "duration"), "restore": ("stat", "amount"), "poison": ("duration",),
+    "damage": ("amount",), "heal": ("amount",), "affect": ("name", "duration"), "restore": ("stat", "amount"), "poison": ("duration",), "rejuvenate": ("years",),
     "remove_affect": ("names",), "object_flag": ("flag",), "object_flags": ("flags",), "object_unflags": ("flags",),
 }  # fmt: skip
 """Le chiavi che un effetto deve avere (senza, `run_effects` solleverebbe `KeyError` al lancio)."""
-EFFECT_FORMULAS = ("amount", "duration", "max_minus")
+EFFECT_FORMULAS = ("amount", "duration", "max_minus", "years")
 """Le chiavi di un effetto che sono formule (`skill/expr.py`)."""
 
 

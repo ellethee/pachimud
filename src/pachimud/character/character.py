@@ -205,6 +205,8 @@ class Character(Creature):
     clan_captain: bool = field(default=False, repr=False, compare=False)
     played_seconds: int = 0
     """Secondi giocati fino all'ultimo salvataggio; per il totale con la sessione in corso vedi `played`."""
+    rejuvenated_seconds: int = 0
+    """Tempo giocato "tolto" dal ringiovanimento (effetto `rejuvenate`); mai oltre `played`, cosi' l'eta' non scende sotto `START_AGE`."""
     session_start: float = field(default_factory=time.monotonic, repr=False, compare=False)
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     last_played_at: datetime | None = None
@@ -243,6 +245,11 @@ class Character(Creature):
     def played(self) -> int:
         """Secondi giocati in tutto, sessione in corso compresa."""
         return self.played_seconds + int(time.monotonic() - self.session_start)
+
+    @property
+    def age_played(self) -> int:
+        """Tempo giocato che conta per l'eta': `played` meno il ringiovanimento (mai negativo)."""
+        return max(0, self.played - self.rejuvenated_seconds)
 
     def close_session(self) -> None:
         """Somma la sessione in corso al tempo giocato (al logout) e ne apre una nuova."""
