@@ -84,7 +84,7 @@ Salvataggio personaggi via `Character.save_to_db/save_if_dirty` (`/modules/chara
 
 ## Anomalie note
 - `player.py::Player`: dopo `gmcp_client` c'e' una docstring orfana sul campo `language` (il campo `language` e' dichiarato piu' su, la docstring e' fuori posto).
-- `PachimudServer._session` suggerisce `alembic upgrade head` per un DB non aggiornato, ma il comando del progetto e' `pachimud db upgrade`.
+- `PachimudServer._session` suggerisce `pachimud db upgrade` per un DB non aggiornato.
 
 ## Collegamenti
 `/modules/server-security.md`, `/modules/server-gmcp.md`, `/modules/config.md`, `/modules/database.md`, `/modules/i18n.md`, `/modules/common.md`, `/modules/cli.md`, `/modules/character.md`, `/modules/command-core.md`, `/modules/fight.md`; `docs/gestione-server.md`, `docs/osservabilita.md`, `docs/prestazioni.md`, `docs/livectl-pachimud.md`.

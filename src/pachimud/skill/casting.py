@@ -219,8 +219,8 @@ def _start_fight_after_cast(ch: Creature, skill: LoaderSkill, target: Creature) 
 
 
 def cast(ch: Creature, words: tuple[str, ...], mode: str = "cast") -> None:
-    """`cast '<magia>' [bersaglio]` (`mode`: `cast`, `recall` per gli stregoni, `mind` per gli psionici): i controlli di
-    i controlli in ordine, poi tiro di riuscita ed effetti."""
+    """`cast '<magia>' [bersaglio]` (`mode`: `cast`, `recall` per gli stregoni, `mind` per gli psionici): i controlli
+    in ordine, poi tiro di riuscita ed effetti."""
     from pachimud.skill.memorize import forget
     manager = ch.srv.skill_manager  # type: ignore[union-attr, attr-defined]
     if not words:

@@ -58,6 +58,8 @@ def reload_locale(character, *_: str) -> None:
         log.warning("Ricarica dei cataloghi fallita: %s", exc)
         character.message(character.t("commands.admin.reloadlocale.errors.failed", error=str(exc)))
         return
+    from . import help as help_module  # import locale: a livello di modulo cambierebbe l'ordine di registrazione dei comandi
+    help_module._help_tables.clear()  # la tabella dell'help e' in cache per lingua
     log.info("%s ha ricaricato i cataloghi (%s chiavi).", character.name, keys)
     character.message(character.t("commands.admin.reloadlocale.player.done", keys=keys))
 

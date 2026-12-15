@@ -66,7 +66,7 @@ class Syncable:
             value = getattr(row, f.name)
             converter = cls.field_converters.get(f.name)
             kwargs[f.name] = converter(value) if converter else value
-            log.info("Setting field %s to value %s", f.name, kwargs[f.name])
+            log.debug("Setting field %s to value %s", f.name, kwargs[f.name])
         return cls(**kwargs)
 
     def _to_row(self, row: Any) -> bool:

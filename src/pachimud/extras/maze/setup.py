@@ -18,12 +18,7 @@ def load_zone_mazes(zone: Any, manager: Any) -> None:
             models[model.id] = (model, zone)
 
 
-def _clean(srv: Any) -> None:
-    """Ogni secondo: le istanze vuote da troppo si distruggono."""
-    service.update(srv)
-
-
 def setup() -> None:
     """Idempotente: puo' essere richiamata dalla ricarica a caldo delle estensioni."""
     zone_file("mazes", LoaderMazeFile, check_maze)
-    on_event("second", _clean)
+    on_event("second", service.update)  # ogni secondo: le istanze vuote da troppo si distruggono

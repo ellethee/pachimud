@@ -81,6 +81,5 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 [/modules/skill.md](/modules/skill.md), [/modules/command-core.md](/modules/command-core.md), [/features/mounts.md](/features/mounts.md), [/features/quests.md](/features/quests.md).
 Docs: `docs/estendere.md`, `docs/contenuti.md`.
 
-Anomalie: molte docstring di `character.py` e `models.py` citano ancora `etemud`/`tbaMUD` (testo ereditato); `Creature.afk` ha la docstring spostata sopra `last_teller`.
 
 [^src]: character/creature.py, character.py, models.py, ext_state.py, regen.py, saving.py, leveling.py, equipment.py, rent.py, creation.py, preferences.py, prompt.py, control.py, compose.py, enums.py, progression.py, ability_tables.py e docstring dei moduli restanti; server/tick.py, hooks.py.

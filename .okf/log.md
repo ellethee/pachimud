@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-15
+* **Update**: modules/ aligned after fixes: removed dead code (BaseSkill, LoadableDefinition, CharacterClass, ZoneCommandType), maze handler is `service.update`, tbaMUD/etemud docstrings rewritten.
 * **Creation**: modules/ (49 concepts, one per package or group of `src/pachimud/` packages: command, character, server, config, database, skill, fight, spec, content, migrations, tests, zone/object/mob, quest, trigger, extras). Written from code by parallel agents; doc/code anomalies found are not fixed here.
 * **Update**: PROXY protocol v1/v2 (protocols.proxy_protocol_from) and docs/scelte-di-progetto.md (design choices closed).
 * **Update**: new concept features/gmcp-italian.md (Char.Stats, Room.Chars/Objs, Shop.Objs, Char.Look, MP.Event, Config.Layout, Clan.War/Joust, Char.Eq wear details).

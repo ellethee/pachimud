@@ -88,9 +88,9 @@ class Creature(Syncable):
     hidden: bool = False
     """Nascosto: vale fino al comando successivo o finche' non colpisce; non si salva."""
     afk: bool = False
+    """Lontano dalla tastiera: si toglie al comando successivo; non si salva."""
     last_teller: str = ""
     """Chi ti ha scritto per ultimo con `tell` (per `reply`): non si salva."""
-    """Lontano dalla tastiera: si toglie al comando successivo; non si salva."""
     hunting: "Creature | None" = None
     """La preda di `track`: `look` dice verso dove sono andate le sue tracce; non si salva."""
     charging: "Creature | None" = None

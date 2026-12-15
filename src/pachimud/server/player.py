@@ -73,6 +73,7 @@ class Player:
     character: Character
     account: Account | None = None
     language: str | None = None
+    """Lingua dei messaggi: quella dell'account, `None` finché non c'è un account o se non ne ha scelta una."""
     gmcp_supports: set[str]
     """Pacchetti GMCP che il client ha chiesto di ricevere (`Core.Supports.*`), in minuscolo e senza versione."""
     gmcp_italian: bool = False
@@ -108,7 +109,6 @@ class Player:
     """Ha usato `quit`: il personaggio esce dal mondo, non resta link dead."""
     gmcp_client: str | None = None
     """Nome e versione del client, da `Core.Hello`."""
-    """Lingua dei messaggi: quella dell'account, `None` finché non c'è un account o se non ne ha scelta una."""
 
     def __init__(self, server: PachimudServer, reader: ReaderType, writer: WriterType):
         self.server = server

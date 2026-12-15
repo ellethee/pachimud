@@ -108,10 +108,9 @@ class Character(Creature):
     `dexterity`/..., come `char_get_curr_stat` in ROM
     (`chars.c:475-489`), non uno snapshot salvato una tantum."""
     known_skill_ids: list[str] = field(default_factory=list)
-    """Ids of `etemud.content.models.Skill` entries this character has
-    learned (via `learn`/`impara`), resolved against `ServerState.
-    skill_registry` — like `class_id`/`race_id`, not a foreign key:
-    skills are static YAML content, not database rows."""
+    """Id delle abilità che il personaggio ha imparato (`learn`/`impara`), risolti
+    sul registro delle abilità: come `class_id`/`race_id`, non è una chiave esterna,
+    le abilità sono contenuto YAML e non righe del database."""
     practices: int = 0
     """Punti pratica accumulati, spendibili con `pratica`/`practice` per
     alzare la percentuale di riuscita di un'abilità conosciuta
@@ -120,54 +119,34 @@ class Character(Creature):
     skill_percentages: dict[str, int] = field(default_factory=dict)
     """Percentuale di riuscita (0-100) per id di `Skill` conosciuta, più
     la chiave sintetica `"backstab"` per il Ladro (non è un `Skill` di
-    contenuto, è un comando dedicato — vedi `etemud.server.commands.
-    cmd_backstab`). Una skill assente da questo dict ha percentuale 0
+    contenuto, è un comando dedicato, `backstab`). Una skill assente da questo dict ha percentuale 0
     (appena imparata, mai praticata)."""
     preferences: list[str] = field(default_factory=list)
-    """Names of the `PRF_*` toggles currently switched on (`etemud.server.preferences.
-    PREFERENCES`) — tbaMUD's `PRF_FLAGS(ch)` bitvector, one string per set bit, same shape as
-    `known_skill_ids`. Channel opt-outs are stored as their `no*` name (`notell`, `noshout`, ...),
-    like tbaMUD's own `PRF_NOTELL`/`PRF_NOSHOUT`/..."""
+    """Nomi delle preferenze (`PRF_*`) accese, una stringa per ciascuna. I canali spenti si
+    salvano col nome `no*` (`notell`, `noshout`, ...)."""
     hunger: int = 24
     thirst: int = 24
     full: int = 100
     drunk: int = 0
-    """`GET_COND(ch, HUNGER/THIRST/DRUNK)` (`src/structs.h:493-495`, `etemud.server.conditions`):
-    `hunger`/`thirst` start full at 24 and fall one point per regen tick, `drunk` starts sober at 0.
-    `-1` means the condition never changes."""
+    """Condizioni `HUNGER/THIRST/DRUNK`: `hunger`/`thirst` partono a 24 e scendono di un punto
+    a ogni tick di rigenerazione, `drunk` parte sobrio a 0. `-1` = la condizione non cambia mai."""
     speaks: str = "common"
     """Lingua parlata: quella della razza alla creazione."""
     poison_ticks: int = 0
     """Remaining ticks of poison (`AFF_POISON` duration): 2 damage and quartered regen per tick."""
     wimpy_level: int = 0
-    """HP threshold (0-500, `wimpy`/`impaurisciti`) below which the
-    character auto-flees a fight instead of taking the next hit —
-    `GET_WIMP_LEV` (`src/prefedit.c`, `MAX(0, MIN(number, 500))`); tbaMUD
-    exposes it through a preferences menu rather than a direct command,
-    simplified here to a single `cmd_wimpy`. `0` (the default) disables
-    it, matching tbaMUD's own "0 = off" convention — see
-    `etemud.server.combat._player_attempts_wimpy_flee`."""
+    """Soglia di PF (0-500, `wimpy`/`impaurisciti`) sotto la quale il personaggio fugge da solo
+    dal combattimento invece di subire il colpo successivo. `0` (predefinito) = spento."""
     is_player_killer: bool = False
-    """`PLR_KILLER` (`src/fight.c`'s `check_killer()`): set the first
-    time this character initiates a fight against another player
-    (`cmd_attack`, targeting a `PlayerCharacter` rather than a
-    mob) — a minimal, hardcoded stand-in for tbaMUD's
-    `CONFIG_PK_SETTING == CONFIG_PK_LIMITED` mode (etemud has no
-    server-config system to make PK "off"/"limited"/"unlimited"
-    switchable). Attacking an already-flagged killer never flags the
-    attacker in turn, same as the original — killing a known killer is
-    "fair game". `PLR_THIEF` (tbaMUD's other `check_killer`-exempt
-    flag, set by stealing from a player) is not ported: etemud's
-    `cmd_steal` only ever targets mobs, so nothing could set it."""
+    """`PLR_KILLER`: acceso la prima volta che il personaggio inizia un combattimento contro
+    un altro giocatore. Attaccare chi è già segnato non segna l'attaccante: uccidere un killer
+    noto è lecito."""
     title: str = ""
+    """Suffisso libero dopo il nome in `who`/`score` (stringa vuota = nessun titolo)."""
     aliases: dict[str, str] = field(default_factory=dict)
     """Gli alias `0`-`9` del giocatore: numero -> comando."""
     prompt: str = ""
     """Il prompt scelto con `prompt` (vuoto: quello predefinito)."""
-    """`GET_TITLE` (`do_title`, `src/act.other.c`): a free-text suffix shown after the
-    character's name in `who`/`score`, e.g. "Aldric the Brave". Empty string (not `None`,
-    matching tbaMUD's own `""` default) means no title set. `PLR_NOTITLE`/the `(`/`)`-forbidding
-    validation live in `etemud.server.commands.cmd_title`, not here."""
     description: str = ""
     """Testo che vede chi guarda il personaggio; lo scrive il giocatore dal menu di login."""
     active_quest_ids: list[str] = field(default_factory=list)
@@ -186,10 +165,7 @@ class Character(Creature):
     """`GET_QUESTPOINTS` — the running total of every completed quest's `Quest.
     quest_points_reward`, shown by `score`."""
     bank_gold: int = 0
-    """`GET_BANK_GOLD` (`SPECIAL(bank)`, `src/spec_procs.c`) — gold deposited at a banker mob
-    (`MobPrototype.is_banker`), separate from carried `gold`: safe from `spawn_player_corpse`'s
-    on-death gold wipe, exactly like a real tbaMUD bank balance. See `etemud.server.commands.
-    cmd_balance`/`cmd_deposit`/`cmd_withdraw`."""
+    """Oro depositato presso un banchiere (`MobPrototype.is_banker`), separato dall'oro portato: non si perde nello svuotamento alla morte."""
     kept_items: list[dict] = field(default_factory=list)
     """Voci di inventario/cassetta non ricreabili (vnum o posizione sconosciuti): si tengono e si risalvano, mai scartate."""
     safe_box: list[Object] | None = None

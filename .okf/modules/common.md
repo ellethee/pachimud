@@ -35,7 +35,6 @@ sources:
 | `stats_helper.py` | `generate_stats` (tiro dei punteggi) |
 | `area.py` | `AreaName`, `area_from_filename`, `filename_for_area` (`rooms_<area>.yaml`) |
 | `texts.py` | `read_text(roots, name, lang, default)`: `texts/<nome>.<lingua>.txt`, poi lingua predefinita, poi `<nome>.txt`; lo strato piu' in fondo vince |
-| `enums.py` | `CharacterClass` (IntEnum NONE/MAGE/CLERIC/THIEF/WARRIOR/MAX): nessun uso nel pacchetto (probabile codice morto, le classi sono YAML) |
 
 ## Test
 `tests/test_registries.py`, `test_registry_equivalence.py`, `registry_snapshot.py` (fotografia di confronto), `test_extensions.py`.
@@ -43,4 +42,4 @@ sources:
 ## Collegamenti
 `/modules/server.md`, `/modules/command-core.md`, `/modules/skill.md`; `docs/estendere.md`.
 
-[^src]: letti: `common/registry.py`, `common/enums.py`, `common/helpers/*.py` (firme), `registries.py` (intestazione), `hooks.py` (registri), `api.py` (intestazione).
+[^src]: letti: `common/registry.py`, `common/helpers/*.py` (firme), `registries.py` (intestazione), `hooks.py` (registri), `api.py` (intestazione).

@@ -23,7 +23,7 @@ Funzionamento: `/features/mazes.md`, `docs/labirinti.md`. Qui la mappa del codic
 | `build.py` | geometria | `STEPS`, `carve(width, height, rng)` (labirinto perfetto), `farthest(passages, start)` |
 | `service.py` | istanze | `BASE=900_000_000`, `SPAN=10_000`, `CHECK_EVERY=60`; `Instance`, `MazeState`; `state`, `of_model`, `generate`, `_populate`, `enter`, `occupied`, `destroy`, `instance_at`, `clean`, `update` |
 | `actions.py` | `@trigger_action`: `mpgenerate`, `mpdestroy`, `mpclean` | |
-| `setup.py` | agganci | `zone_file("mazes", LoaderMazeFile, check_maze)`, `@zone_loader load_zone_mazes`, `on_event("second", _clean)` |
+| `setup.py` | agganci | `zone_file("mazes", LoaderMazeFile, check_maze)`, `@zone_loader load_zone_mazes`, `on_event("second", service.update)` |
 | `check.py` | `validate` | `check_maze`; codici `maze-duplicate`, `maze-flag-unknown`, `maze-mob-missing`, `maze-object-missing`, `maze-exit-missing`, `maze-big` (warning, >1000 celle) |
 
 ## Flussi e invarianti

@@ -30,24 +30,12 @@ if TYPE_CHECKING:
 
 
 class PlayerCharacter(Base):
-    """A character a player logs in as. No inventory/equipment yet —
+    """Un personaggio con cui un giocatore entra: stato persistito di `Character`.
 
-    those belong to a future game-server layer once there's a live game
-    loop to enforce their rules; this model only covers what's needed
-    to plausibly authenticate as a character, know where it last was,
-    and carry the class/race/stats chosen at creation.
-
-    `class_id`/`race_id` are plain strings, not foreign keys: classes
-    and races are static YAML content loaded by `etemud.content`, not
-    database rows (see `etemud.content.loader`), so there is nothing
-    in this database for a foreign key to point at. Validity is
-    checked at character-creation time against the loaded content
-    registry, not by the database.
-
-    `current_room_vnum` is nullable because no starting-room logic exists
-    at this persistence-only layer; a future game server decides where
-    a freshly created character (or one whose room no longer exists)
-    ends up.
+    `class_id`/`race_id` sono stringhe, non chiavi esterne: classi e razze sono contenuto YAML
+    e non righe del database; la validità si controlla alla creazione sul registro caricato.
+    `current_room_vnum` è nullable: dove finisce un personaggio nuovo (o la cui stanza non
+    esiste più) lo decide il server di gioco.
     """
 
     __tablename__ = "player_character"
@@ -83,49 +71,28 @@ class PlayerCharacter(Base):
     played_seconds: Mapped[int] = mapped_column(default=0, nullable=False)
     """Secondi giocati nelle sessioni precedenti; la sessione in corso la somma `Character.played`."""
     known_skill_ids: Mapped[list[str]] = json_str_list_column(default=list, nullable=False)
-    """Ids of `etemud.content.models.Skill` entries this character has
-    learned (via `learn`/`impara`), resolved against `ServerState.
-    skill_registry` — like `class_id`/`race_id`, not a foreign key:
-    skills are static YAML content, not database rows."""
+    """Id delle abilità imparate (`learn`/`impara`), risolti sul registro delle abilità: non è una chiave esterna, le abilità sono contenuto YAML."""
     practices: Mapped[int] = mapped_column(default=0, nullable=False)
     """Punti pratica accumulati, spendibili con `pratica`/`practice` per
     alzare la percentuale di riuscita di un'abilità conosciuta
     (`skill_percentages`). Guadagnati a ogni livello via
     `class_tables.practices_per_level()`."""
     skill_percentages: Mapped[dict[str, int]] = json_int_dict_column(default=dict, nullable=False)
-    """Percentuale di riuscita (0-100) per id di `Skill` conosciuta, più
-    la chiave sintetica `"backstab"` per il Ladro (non è un `Skill` di
-    contenuto, è un comando dedicato — vedi `etemud.server.commands.
-    cmd_backstab`). Una skill assente da questo dict ha percentuale 0
-    (appena imparata, mai praticata)."""
+    """Percentuale di riuscita (0-100) per id di abilità conosciuta, più la chiave sintetica `"backstab"` per il Ladro (comando dedicato). Un'abilità assente vale 0 (imparata, mai praticata)."""
     alignment: Mapped[int] = mapped_column(default=0, nullable=False)
-    """-1000 (evil) to 1000 (good), tbaMUD's `GET_ALIGNMENT`, default
-    `0` (neutral) at creation — tbaMUD itself starts every new
-    character at alignment 0. Shifts on every kill (`etemud.server.
-    combat._handle_mob_damage`, ports `change_alignment()`) and gates
-    `ObjectPrototype.extra_flags`' `anti_good`/`anti_evil`/
-    `anti_neutral` in `cmd_wear` (`etemud.server.alignment.
-    is_forbidden_by_alignment`, ports `invalid_align()`). See
-    `etemud.server.alignment` for the good/evil/neutral thresholds."""
+    """Da -1000 (malvagio) a 1000 (buono), 0 = neutrale alla creazione. Cambia a ogni uccisione e decide i flag `anti_good`/`anti_evil`/`anti_neutral` degli oggetti che si indossano."""
     preferences: Mapped[list[str]] = json_str_list_column(default=list, nullable=False)
-    """Names of the `PRF_*` toggles currently switched on (`etemud.server.preferences.
-    PREFERENCES`) — tbaMUD's `PRF_FLAGS(ch)` bitvector, one string per set bit, same shape as
-    `known_skill_ids`. Channel opt-outs are stored as their `no*` name (`notell`, `noshout`, ...),
-    like tbaMUD's own `PRF_NOTELL`/`PRF_NOSHOUT`/..."""
+    """Nomi delle preferenze (`PRF_*`) accese, una stringa per ciascuna. I canali spenti si salvano col nome `no*` (`notell`, `noshout`, ...)."""
     position: Mapped[Position] = mapped_column(
         sa.Enum(Position, name="position_type"),  # `position` e' una parola riservata di PostgreSQL: non puo' nomare il tipo
         default=Position.STANDING,
         nullable=False,
     )
-    """`GET_POS(ch)`, minus the states etemud derives instead of storing: one of `Position.STANDING`,
-    `Position.SITTING`, `Position.RESTING`, `Position.SLEEPING` (`etemud.server.positions`). `FIGHTING` is never stored —
-    it's "standing while in `ServerState.fights`". Reset to `Position.STANDING` at login."""
+    """Posizione salvata: `STANDING`, `SITTING`, `RESTING` o `SLEEPING`. `FIGHTING` non si salva (è "in piedi mentre si combatte"). Al login torna `STANDING`."""
     hunger: Mapped[int] = mapped_column(default=24, nullable=False)
     thirst: Mapped[int] = mapped_column(default=24, nullable=False)
     drunk: Mapped[int] = mapped_column(default=0, nullable=False)
-    """`GET_COND(ch, HUNGER/THIRST/DRUNK)` (`src/structs.h:493-495`, `etemud.server.conditions`):
-    `hunger`/`thirst` start full at 24 and fall one point per regen tick, `drunk` starts sober at 0.
-    `-1` means the condition never changes."""
+    """Condizioni `HUNGER/THIRST/DRUNK`: `hunger`/`thirst` partono a 24 e scendono di un punto a ogni tick di rigenerazione, `drunk` parte sobrio a 0. `-1` = la condizione non cambia mai."""
     affects: Mapped[dict[str, int]] = json_int_dict_column(default=dict, nullable=False)
     """Effetti temporanei (es. `SLEEP`) con i tick che mancano alla fine."""
     affect_mods: Mapped[dict[str, dict[str, int]]] = mapped_column(sa.JSON, default=dict, nullable=False)
@@ -139,30 +106,11 @@ class PlayerCharacter(Base):
     poison_strength: Mapped[int] = mapped_column(default=0, nullable=False)
     """Forza tolta dal veleno in corso, da restituire alla fine."""
     wimpy_level: Mapped[int] = mapped_column(default=0, nullable=False)
-    """HP threshold (0-500, `wimpy`/`impaurisciti`) below which the
-    character auto-flees a fight instead of taking the next hit —
-    `GET_WIMP_LEV` (`src/prefedit.c`, `MAX(0, MIN(number, 500))`); tbaMUD
-    exposes it through a preferences menu rather than a direct command,
-    simplified here to a single `cmd_wimpy`. `0` (the default) disables
-    it, matching tbaMUD's own "0 = off" convention — see
-    `etemud.server.combat._player_attempts_wimpy_flee`."""
+    """Soglia di PF (0-500, `wimpy`/`impaurisciti`) sotto la quale il personaggio fugge da solo dal combattimento. `0` = spento."""
     is_player_killer: Mapped[bool] = mapped_column(default=False, nullable=False)
-    """`PLR_KILLER` (`src/fight.c`'s `check_killer()`): set the first
-    time this character initiates a fight against another player
-    (`cmd_attack`, targeting a `PlayerCharacter` rather than a
-    mob) — a minimal, hardcoded stand-in for tbaMUD's
-    `CONFIG_PK_SETTING == CONFIG_PK_LIMITED` mode (etemud has no
-    server-config system to make PK "off"/"limited"/"unlimited"
-    switchable). Attacking an already-flagged killer never flags the
-    attacker in turn, same as the original — killing a known killer is
-    "fair game". `PLR_THIEF` (tbaMUD's other `check_killer`-exempt
-    flag, set by stealing from a player) is not ported: etemud's
-    `cmd_steal` only ever targets mobs, so nothing could set it."""
+    """`PLR_KILLER`: acceso la prima volta che il personaggio inizia un combattimento contro un altro giocatore; attaccare chi è già segnato non segna l'attaccante."""
     title: Mapped[str] = mapped_column(default="", nullable=False)
-    """`GET_TITLE` (`do_title`, `src/act.other.c`): a free-text suffix shown after the
-    character's name in `who`/`score`, e.g. "Aldric the Brave". Empty string (not `None`,
-    matching tbaMUD's own `""` default) means no title set. `PLR_NOTITLE`/the `(`/`)`-forbidding
-    validation live in `etemud.server.commands.cmd_title`, not here."""
+    """Suffisso libero dopo il nome in `who`/`score` (stringa vuota = nessun titolo)."""
     aliases: Mapped[dict[str, str]] = mapped_column(sa.JSON, default=dict, nullable=False)
     """Gli alias (`alias`, da `0` a `9`): numero -> comando."""
     prompt: Mapped[str] = mapped_column(default="", nullable=False)
@@ -193,10 +141,7 @@ class PlayerCharacter(Base):
     """`GET_QUESTPOINTS` — the running total of every completed quest's `Quest.
     quest_points_reward`, shown by `score`."""
     bank_gold: Mapped[int] = mapped_column(default=0, nullable=False)
-    """`GET_BANK_GOLD` (`SPECIAL(bank)`, `src/spec_procs.c`) — gold deposited at a banker mob
-    (`MobPrototype.is_banker`), separate from carried `gold`: safe from `spawn_player_corpse`'s
-    on-death gold wipe, exactly like a real tbaMUD bank balance. See `etemud.server.commands.
-    cmd_balance`/`cmd_deposit`/`cmd_withdraw`."""
+    """Oro depositato presso un banchiere (`MobPrototype.is_banker`), separato dall'oro portato: non si perde nello svuotamento alla morte."""
     safe_box: Mapped[list[dict] | None] = mapped_column(sa.JSON, default=None, nullable=True)
     """La cassetta di sicurezza della banca (`cassetta`): `None` se non l'ha comprata, altrimenti gli oggetti custoditi nello stesso
     formato di `inventory` (senza `equipped_slot`)."""

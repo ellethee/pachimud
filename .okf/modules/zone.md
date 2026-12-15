@@ -29,7 +29,7 @@ sources:
 | `zone/lazy_rooms.py` | dict di stanze con fornitori | `LazyRooms` (`providers`, `ext`) |
 | `zone/pathfinding.py` | BFS fra stanze | `find_path` (usato da `command/track.py`) |
 | `zone/editor.py` | scrittura YAML di `redit` | `edit_room`, `create_room`, `free_vnum`, `save`, `EditError` |
-| `zone/enums.py` | `ZoneResetMode` (NEVER/EMPTY/ALWAYS); `ZoneCommandType` (lettere M/O/G/E/P/D/R stile ROM, non usato altrove) | |
+| `zone/enums.py` | `ZoneResetMode` (NEVER/EMPTY/ALWAYS) | |
 | `zone/room/manager.py` | `RoomManager` e' solo un segnaposto: usare `ZoneManager` | |
 
 ## Flussi e invarianti

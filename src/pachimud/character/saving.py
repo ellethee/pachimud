@@ -1,5 +1,6 @@
-from typing import TYPE_CHECKING
 """Tiro salvezza."""
+
+from typing import TYPE_CHECKING
 
 import random
 

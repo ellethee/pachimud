@@ -357,7 +357,7 @@ class PachimudServer:
             # un errore nel login non deve lasciare la connessione appesa, ne' chiuderla senza dire perche'
             log.exception("Login fallito (peer %s)", writer.get_extra_info("peername"))
             if "no such column" in str(exc) or "no such table" in str(exc):
-                log.error("Il database non e' aggiornato al codice: esegui `uv run alembic upgrade head`.")
+                log.error("Il database non e' aggiornato al codice: esegui `uv run pachimud db upgrade`.")
             writer.write(self.i18n.t("errors.login_failed").replace("\n", "\r\n") + "\r\n")
             writer.close()
             return

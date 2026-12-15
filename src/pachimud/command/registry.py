@@ -14,7 +14,6 @@ from pachimud.character.saving import max_level
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
-    from pachimud.character.enums import Position
 
 log = getLogger(__name__)
 

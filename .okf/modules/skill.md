@@ -32,7 +32,6 @@ per cio' che i dati non descrivono. Le magie con handler specifici sono in [/mod
 | `skill/followers.py` | seguaci e fascino | `charm`, `decharm`, `stop_follower`, `circle_follow`, `too_many_followers` |
 | `skill/summoning.py` | effetto `summon` | `summon`, `adopt`, `referenced_mob_vnums` |
 | `skill/syllables.py` | parole di potere | `garble` |
-| `skill/base_skill.py` | classe `BaseSkill` di retaggio (attributi stile C) | non usata dal caricamento (da verificare: probabile codice morto) |
 
 ## Struttura del YAML (`LoaderSkill`)
 - Comuni: `skill_id`, `kind` (`spell`|`skill`), `name` (quello che si digita), `description`, `levels: {classe: livello}`, `disabled`, `messages`.
@@ -93,4 +92,4 @@ Nessuna tabella propria: percentuali in `character.skill_percentages`, effetti i
 [/modules/fight.md](/modules/fight.md) (`damage`, `learn_from_mistake`, `set_wait`), [/modules/skill-spells.md](/modules/skill-spells.md), [/modules/command-core.md](/modules/command-core.md), [/modules/character.md](/modules/character.md),
 [/features/triggers.md](/features/triggers.md) (`mpcast`), [/features/mercenaries.md](/features/mercenaries.md); `docs/abilita-yaml.md`, `docs/estendere.md`, `docs/contenuti.md`.
 
-[^src]: letti `skill/{manager,handlers,expr,actions,casting,effects,memorize,base_skill,schema/loader_skill}.py`, `character/classes/overlay.py`, `definitions/skills/{bash,fireball}.yaml`, `docs/abilita-yaml.md`.
+[^src]: letti `skill/{manager,handlers,expr,actions,casting,effects,memorize,schema/loader_skill}.py`, `character/classes/overlay.py`, `definitions/skills/{bash,fireball}.yaml`, `docs/abilita-yaml.md`.

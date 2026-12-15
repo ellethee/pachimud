@@ -27,7 +27,6 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 | `config/paths.py` | primo strato | `PACKAGED_DEFINITIONS` |
 | `config/json_schema.py` | JSON Schema degli YAML | `SCHEMAS`, `export_json_schemas`, `DEFAULT_OUT_DIR` |
 | `config/logging.py` | logging | `LOGGING_CONFIG`, `apply_logging_config` |
-| `config/schema/loadable_definition.py` | base di definizioni caricabili (legge solo `definition_path`) | `LoadableDefinition` |
 
 ## Caricamento (`load_pachimud_config`)
 1. YAML con `YamlLoader`; `rebase_paths` risolve `definition_path` ed `extra_definition_paths` relativi rispetto alla cartella del file (cosi' `--cfg-path` funziona da ovunque).
@@ -56,7 +55,6 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 ## Trappole
 - `config` importa `pachimud.extensions` e non deve importare `content` a livello di modulo (ciclo): `load_pachimud_config` importa `unknown_keys` in funzione; `validate:` e' un dict per lo stesso motivo.
 - Il YAML duplicato (stessa chiave) e' un errore voluto, non un bug.
-- `LoadableDefinition.load_definition` usa `get_server().cfg.definition_path` (solo cartella principale, non gli strati): da verificare se e' ancora usato (nessun'altra occorrenza nel pacchetto al momento della lettura).
 
 ## Test
 `tests/test_layers.py`, `test_tables.py`, `test_unknown_keys.py`, `test_docker.py`, `test_example_pack.py`, `test_content.py`.
@@ -64,4 +62,4 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 ## Collegamenti
 `/architecture/content-layers.md`, `/modules/server.md`, `/modules/i18n.md`, `/modules/cli.md`, `/modules/content.md`; `docs/contenuti.md`, `docs/estendere.md`, `docs/gestione-server.md`.
 
-[^src]: letti: tutto `config/` (`schema/pachimud.py`, `loader.py`, `layers.py`, `tables.py`, `yaml_loader.py`, `paths.py`, `json_schema.py`, `logging.py`, `schema/loadable_definition.py`).
+[^src]: letti: tutto `config/` (`schema/pachimud.py`, `loader.py`, `layers.py`, `tables.py`, `yaml_loader.py`, `paths.py`, `json_schema.py`, `logging.py`).
