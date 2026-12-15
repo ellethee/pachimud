@@ -189,3 +189,14 @@ def test_shop_handlers_and_breaths_are_cleaned_up_like_the_other_registries() ->
         shop_handler("prova_negozio")(fake)
         breath_weapon("prova_soffio")(fake)
     assert "prova_negozio" not in SHOP_HANDLERS and "prova_soffio" not in _BREATHS and "fire" in _BREATHS
+
+
+def test_resolve_ref_finds_registered_names_and_module_paths() -> None:
+    """`resolve_ref`: un nome registrato, `modulo:funzione`, e `None` per il resto (senza eccezioni)."""
+    from pachimud.common.registry import resolve_ref
+
+    assert resolve_ref({"a": 1}, "a") == 1
+    assert resolve_ref({}, "os.path:join") is not None
+    assert resolve_ref({}, "os.path:nonesiste") is None
+    assert resolve_ref({}, "modulo_che_non_c_e:f") is None
+    assert resolve_ref({}, "semplice") is None

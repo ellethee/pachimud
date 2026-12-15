@@ -7,11 +7,10 @@ come `pacchetto.modulo:funzione`."""
 from __future__ import annotations
 
 from collections.abc import Callable
-from importlib import import_module
 from logging import getLogger
 from typing import TYPE_CHECKING
 
-from pachimud.common.registry import Registry
+from pachimud.common.registry import Registry, resolve_ref
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -38,13 +37,6 @@ def unregister_shop_handler(name: str) -> bool:
 
 def resolve_handler(ref: str) -> ShopHandler | None:
     """L'handler registrato come `ref`, o quello indicato da `pacchetto.modulo:funzione`; `None` (e un avviso) se non c'e'."""
-    if ref in _HANDLERS:
-        return _HANDLERS[ref]
-    module, _, attr = ref.partition(":")
-    if attr:
-        try:
-            return getattr(import_module(module), attr)
-        except (ImportError, AttributeError):
-            pass
-    log.warning("Handler di negozio sconosciuto: %s", ref)
-    return None
+    if (func := resolve_ref(_HANDLERS, ref)) is None:
+        log.warning("Handler di negozio sconosciuto: %s", ref)
+    return func

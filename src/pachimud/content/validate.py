@@ -59,9 +59,9 @@ from pachimud.character.classes.abilities import ABILITIES, MEMORIZE_REFUSALS, O
 from pachimud.character.classes.schema.loader_class import LoaderClass
 from pachimud.character.race.schema.loader_race import LoaderRace, class_limit
 from pachimud.skill.schema.loader_skill import LoaderSkill
+from pachimud.common.registry import resolve_ref
 from pachimud.skill.handlers import _OBJECT_HANDLERS, resolve_handler
 from pachimud.skill.expr import evaluate, variables
-from importlib import import_module
 from pachimud.skill import conjuring, object_spells  # noqa: F401  # registrano gli handler: l'ordine di import e' pinnato dallo snapshot dei registri
 from pachimud.mob.schema.loader_mob import LoaderMobsFile
 from pachimud.object.schema.loader_object import LoaderObjectsFile
@@ -439,7 +439,7 @@ def _check_skill(report: Report, sid: str, skill: Any, file: Path, classes: dict
     for key in _handler_message_keys(func):
         if skill.message(key) is None:
             report.add(WARNING, "handler-message-missing", f"skill '{sid}': l'handler '{skill.handler}' usa il messaggio '{key}' che 'messages:' non ha", file, yaml_line(file, ("messages",)))
-    if skill.object_handler and not _object_handler_exists(skill.object_handler, _OBJECT_HANDLERS):
+    if skill.object_handler and resolve_ref(_OBJECT_HANDLERS, skill.object_handler) is None:
         report.add(ERROR, "handler-missing", f"skill '{sid}': l'object_handler '{skill.object_handler}' non esiste", file, yaml_line(file, ("object_handler",)))
     for i, effect in enumerate(skill.effects):
         if effect.get("type") not in EFFECT_TYPES:
@@ -511,17 +511,6 @@ def _check_effect(report: Report, sid: str, i: int, effect: dict[str, Any], file
             except (ValueError, SyntaxError, TypeError, ZeroDivisionError) as exc:
                 report.add(ERROR, "effect-invalid", f"{where}: la formula '{key}: {effect[key]}' non e' valida ({exc})", file, yaml_line(file, ("effects", i, key)))
 
-
-def _object_handler_exists(ref: str, registered: dict[str, Any]) -> bool:
-    """L'`object_handler` e' registrato o indicato da `pacchetto.modulo:funzione` importabile."""
-
-    if ref in registered:
-        return True
-    module, _, attr = ref.partition(":")
-    try:
-        return bool(attr) and hasattr(import_module(module), attr)
-    except ImportError:
-        return False
 
 
 def _check_skill_translations(report: Report, roots: list[Path], skills: dict[str, Any]) -> None:

@@ -6,6 +6,7 @@ d'origine di una voce e' quello della funzione o della classe registrata (il nom
 
 from __future__ import annotations
 
+from importlib import import_module
 from typing import Any
 
 
@@ -62,6 +63,19 @@ class Registry[K, V](dict[K, V]):
 
 REGISTRIES: dict[str, Registry[Any, Any]] = {}
 """Tutti i registri per nome, nell'ordine in cui sono stati creati (l'ordine di import dei loro moduli)."""
+
+
+def resolve_ref(registry: dict[str, Any], ref: str) -> Any | None:
+    """Il valore registrato come `ref`, o quello indicato da `pacchetto.modulo:funzione`; `None` se non c'e' (nessun avviso)."""
+    if ref in registry:
+        return registry[ref]
+    module, _, attr = ref.partition(":")
+    if attr:
+        try:
+            return getattr(import_module(module), attr)
+        except (ImportError, AttributeError):
+            pass
+    return None
 
 
 def key_of(fn: Any) -> str:

@@ -7,11 +7,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from contextvars import ContextVar
-from importlib import import_module
 from logging import getLogger
 from typing import TYPE_CHECKING, Any
 
-from pachimud.common.registry import Registry
+from pachimud.common.registry import Registry, resolve_ref
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -56,16 +55,9 @@ def load_builtin_handlers() -> None:
 def resolve_handler(ref: str) -> SpellHandler | None:
     """L'handler registrato come `ref`, o quello indicato da `pacchetto.modulo:funzione`; `None` (e un avviso) se non c'e'."""
     load_builtin_handlers()
-    if ref in _HANDLERS:
-        return _HANDLERS[ref]
-    module, _, attr = ref.partition(":")
-    if attr:
-        try:
-            return getattr(import_module(module), attr)
-        except (ImportError, AttributeError):
-            pass
-    log.warning("Handler di magia sconosciuto: %s", ref)
-    return None
+    if (func := resolve_ref(_HANDLERS, ref)) is None:
+        log.warning("Handler di magia sconosciuto: %s", ref)
+    return func
 
 
 def run_handler(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
@@ -89,13 +81,7 @@ def run_object_handler(skill: LoaderSkill, caster: Creature, target: Any, level:
         return
     load_builtin_handlers()
     ref = skill.object_handler
-    func = _OBJECT_HANDLERS.get(ref)
-    if func is None and ":" in ref:
-        module, _, attr = ref.partition(":")
-        try:
-            func = getattr(import_module(module), attr)
-        except (ImportError, AttributeError):
-            pass
+    func = resolve_ref(_OBJECT_HANDLERS, ref)
     if func is None:
         log.warning("Handler di oggetto sconosciuto: %s", ref)
         return
