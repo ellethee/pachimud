@@ -50,9 +50,34 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   `spell_circle` e `golem_body` al posto degli id di classe scritti nel codice.
 - Trigger `act`: `$n` è chi ha fatto l'azione, quando si sa.
 - `BLOCCO` (haste e slow senza effetto) in GMCP `Char.Sri` e nella condizione `isimmune` dei trigger.
+- Estensioni di clan e di gioco, da accendere in `extensions` di `pachimud.yaml` (ognuna ha la sua pagina in `docs/`):
+  `clanwar` (guerre di clan, tabella `clan_war`, livello militare sul personaggio), `joust` (giostre di clan, arene in `joust*.yaml`),
+  `expedition` (spedizioni di clan, `expedition*.yaml`), `favor` (favori divini, `deities*.yaml`, comandi `devote`, `tribute`, `invoke`),
+  `maze` (labirinti generati a runtime), `mercenary` (agenzia a rotazione, comando `mercenari`), `gather` (raccolta di materie prime,
+  `gather*.yaml`, comando `gather`/`raccogli`), `casino` (casa da gioco, comando `play`/`gioca`, spec `casa_da_gioco`) e `dragonlore`
+  (consapevolezza del drago: -40% ai soffi fissi dopo aver pagato un saggio, spec `saggio_dei_draghi`, tabella `ext_dragonlore`).
+  Lo stato in memoria (guerre non a DB, giostre, spedizioni, montepremi del casino, scorte di `gather`) si azzera al riavvio.
+- Invasioni: riparazione dal fabbro, Occhio del Fabbro, assedio e riforgiatura (`riforgia`/`reforge`: +armatura o +dado d'arma una volta
+  per oggetto, `reforge_*` in `InvasionsConfig`).
+- Obiettivi: ogni obiettivo ha un contatore, un traguardo (`target`) e una ricompensa (`reward`: `gold`, `quest_points`, `practices`,
+  nel catalogo `tables/objectives.yaml`); nuova tabella `objective_combos.yaml` (combinazioni di classi dell'obiettivo SPERIMENTATORE).
+  Nuovo incantesimo `rejuvenate` (toglie anni di età, `Character.rejuvenated_seconds`) e memoria della velocità ricevuta
+  (`duro_e_puro`).
+- Editor delle stanze in gioco: `redit` scrive nei `rooms*.yaml`; `ingressowild` per le coordinate della wilderness.
+- Trigger: variabili persistenti dei giocatori, programmi richiamati con `mpcall`, `mpdelay`, `mplog`, `mpmovecorpse`, `mpobtadvance`,
+  `mpbreath`, `mphelpclan`, `mpfavor`, `mpgenerate`, `mpdestroy`, `mpclean` e nuove condizioni (`isfavorpc`, `isfavorprofile`, `clan`,
+  `clanlevel`, `milclanlevel`).
+- GMCP del client italiano: `Char.Stats`, `Room.Chars`, `Room.Objs`, `Shop.Objs`, `Char.Look`, `MP.Event`, `Config.Layout` (salvata
+  sul personaggio), `Clan.War`, `Clan.Joust`; dettagli in `Char.Eq` e la posizione in `Char.Inv`.
+- Protocollo PROXY v1/v2 da proxy fidati (`protocols.proxy_protocol_from`) e pagina `docs/scelte-di-progetto.md`.
+- API delle estensioni: registro `breath_resistance` (riduzione dei soffi fissi di un personaggio).
+- Bundle OKF (`.okf/`, un concetto per pacchetto in `.okf/modules/`).
 
 ### Corretto
 
+- `hunters` (bounty) legge l'id del cacciatore da `mob.ext`: prima dava un errore.
+- Un reset di zona con un oggetto che non esiste lo salta con un avviso (prima fermava il ripopolamento dell'intera zona).
+- `reloadlocale` ricarica anche l'help.
 - `reloadzone` rilegge anche quest, trasporti e invasioni (prima serviva riavviare).
 - L'elenco delle uscite di una stanza è tradotto: in italiano dice `Uscite:` (era `Exits:` per tutti).
 - Un mob sceglie l'arma contando anche i suoi bonus al danno: non impugna piu' un'arma peggiore dei suoi pugni.
@@ -60,11 +85,17 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- Tolto il comando `brew`, che rispondeva solo «Non ancora implementato».
+- `damage_stuff`: il danno perforante non rovina l'equipaggiamento (era già così, ora è documentato).
 - Tolta l'abilità `safe_fall`, che non faceva nulla.
 - In `allspells` la colonna dello stregone si intitola `So` (era `Sc`).
 
 ### Note di migrazione
 
+- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `rejuvenated_seconds` e altre, fino alla revisione `c9f5a1b3d7e2`):
+  `pachimud db upgrade` prima di avviare. Le estensioni nuove sono spente finché non le elenchi in `extensions`.
+- Gli obiettivi già completati restano tali e non danno la ricompensa. Un obiettivo il cui contatore ha già superato il nuovo traguardo si
+  completa, e paga, alla prossima azione che fa avanzare quel contatore.
 - Una classe nuova, non derivata con `extends` da quelle di serie, che deve avere colonna in `allspells`, lettera di `advance`,
   libro degli incantesimi o cerchio delle magie li dichiara con i campi e le capacità qui sopra.
 
