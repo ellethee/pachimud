@@ -183,18 +183,6 @@ def _parse_quest(name: str, args: list[str], bad: str) -> Parsed:
     return _outcome(ok, bad, [("quest", args[2])] if ok else None)
 
 
-def _parse_transfer(name: str, args: list[str], bad: str) -> Parsed:
-    """`mptransfer <chi|all|group> <stanza>`."""
-    ok = len(args) == 2 and args[1].isdecimal()
-    return _outcome(ok, bad, [("room", int(args[1]))] if ok else None)
-
-
-def _parse_goto(name: str, args: list[str], bad: str) -> Parsed:
-    """`mpgoto <stanza>`."""
-    ok = len(args) == 1 and args[0].isdecimal()
-    return _outcome(ok, bad, [("room", int(args[0]))] if ok else None)
-
-
 def _parse_at(name: str, args: list[str], bad: str) -> Parsed:
     """`mpat <stanza> <comando>`: il comando non puo' essere un comando MP."""
     if len(args) < 2 or not args[0].isdecimal():
@@ -221,6 +209,16 @@ def _parse_force(name: str, args: list[str], bad: str) -> Parsed:
     if args[1] in MP_VERBS:
         return "mpforce non puo' contenere un comando MP", []
     return None, []
+
+
+def _room_last(count: int) -> Parser:
+    """Un controllo per `count` argomenti l'ultimo dei quali e' un vnum di stanza (`mptransfer <chi> <stanza>`, `mpgoto <stanza>`...)."""
+
+    def parse(name: str, args: list[str], bad: str) -> Parsed:
+        ok = len(args) == count and args[-1].isdecimal()
+        return _outcome(ok, bad, [("room", int(args[-1]))] if ok else None)
+
+    return parse
 
 
 def _arity(*counts: int) -> Parser:
@@ -267,15 +265,9 @@ def _parse_advance(name: str, args: list[str], bad: str) -> Parsed:
     return _outcome(ok, bad, [("counter", args[1])] if ok else None)
 
 
-def _parse_corpse(name: str, args: list[str], bad: str) -> Parsed:
-    """`mpmovecorpse <chi> <stanza>`."""
-    ok = len(args) == 2 and args[1].isdecimal()
-    return _outcome(ok, bad, [("room", int(args[1]))] if ok else None)
-
-
 _PARSERS: dict[str, Parser] = {
     "mpsetvar": _parse_pvar, "mpaddvar": _parse_pvar, "mpunsetvar": _parse_pvar,
-    "mpcall": _parse_call, "mpdelay": _parse_delay, "mpbreath": _parse_breath, "mpobtadvance": _parse_advance, "mpmovecorpse": _parse_corpse,
+    "mpcall": _parse_call, "mpdelay": _parse_delay, "mpbreath": _parse_breath, "mpobtadvance": _parse_advance, "mpmovecorpse": _room_last(2),
     "mplog": lambda name, args, bad: _outcome(bool(args), bad), "mphelpclan": _arity(0),
     "mpset": _parse_var, "mpunset": _parse_var, "mpadd": _parse_var,
     "mpdamage": _parse_dice, "mpheal": _parse_dice,
@@ -289,8 +281,8 @@ _PARSERS: dict[str, Parser] = {
     "mpaggressive": _parse_aggressive,
     "mpposition": _parse_position,
     "mpquest": _parse_quest,
-    "mptransfer": _parse_transfer,
-    "mpgoto": _parse_goto,
+    "mptransfer": _room_last(2),
+    "mpgoto": _room_last(1),
     "mpat": _parse_at,
     "mpload": _parse_load,
     "mpforce": _parse_force,

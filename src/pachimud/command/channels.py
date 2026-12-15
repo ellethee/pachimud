@@ -4,6 +4,7 @@ from pachimud.common.helpers.online import find_online, online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
+from pachimud.character.preferences import pref_flags
 from pachimud.character.saving import MAX_MORT, is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.common.helpers.target import get_character_target
@@ -22,10 +23,6 @@ SHOUT_COST = 10
 """Mana e movimento che costa un `shout` ai mortali."""
 
 
-def _prefs(ch: Creature) -> list[str]:
-    return getattr(ch, "preferences", [])
-
-
 def _listeners(ch: Creature) -> list[Creature]:
     """I giocatori collegati (non link dead) diversi da `ch`."""
     return [c for c in online_characters(ch.srv) if c is not ch]
@@ -37,7 +34,7 @@ def _same_zone(a: Creature, b: Creature) -> bool:
 
 def _refused(ch: Creature, blocked: str | None = None) -> bool:
     """I rifiuti comuni dei canali: il personaggio con l'interruttore `blocked` o charmed, silenziato (soundproof)."""
-    if blocked and blocked in _prefs(ch):
+    if blocked and blocked in pref_flags(ch):
         ch.message(ch.t(f"commands.channels.errors.{blocked}"))
         return True
     if apply_soundproof(ch):
@@ -63,7 +60,7 @@ def shout(character: Creature, *message: str) -> None:
     """Grida a tutto il gioco (costa mana e movimento).
     usage: shout <messaggio>
     """
-    if "noshout" in _prefs(character):
+    if "noshout" in pref_flags(character):
         character.message(character.t("commands.channels.errors.noshout"))
         return
     if _refused(character):
@@ -79,7 +76,7 @@ def shout(character: Creature, *message: str) -> None:
     if not is_immortal(character):
         character.move_current -= SHOUT_COST
         character.mana_current -= SHOUT_COST
-    others = [o for o in _listeners(character) if "noshout" not in _prefs(o) and "deaf" not in _prefs(o) and not check_soundproof(o)]
+    others = [o for o in _listeners(character) if "noshout" not in pref_flags(o) and "deaf" not in pref_flags(o) and not check_soundproof(o)]
     _send(character, "shout", text, others)
 
 
@@ -88,7 +85,7 @@ def gossip(character: Creature, *message: str) -> None:
     """Parla sul canale di zona (solo chi e' nella stessa zona, e gli immortali).
     usage: gossip <messaggio>
     """
-    if "noshout" in _prefs(character):
+    if "noshout" in pref_flags(character):
         character.message(character.t("commands.channels.errors.noshout"))
         return
     if _refused(character):
@@ -98,7 +95,7 @@ def gossip(character: Creature, *message: str) -> None:
         return
     others = [
         o for o in _listeners(character)
-        if "nogossip" not in _prefs(o) and not check_soundproof(o)
+        if "nogossip" not in pref_flags(o) and not check_soundproof(o)
         and (_same_zone(character, o) or is_immortal(o) or is_immortal(character))
     ]
     _send(character, "gossip", " ".join(message), others)
@@ -109,7 +106,7 @@ def auction(character: Creature, *message: str) -> None:
     """Annuncia sul canale delle aste (come `gossip`, per chi non l'ha spento con `noauction`).
     usage: auction <messaggio>
     """
-    if "noshout" in _prefs(character):
+    if "noshout" in pref_flags(character):
         character.message(character.t("commands.channels.errors.noshout"))
         return
     if _refused(character):
@@ -119,7 +116,7 @@ def auction(character: Creature, *message: str) -> None:
         return
     others = [
         o for o in _listeners(character)
-        if "noshout" not in _prefs(o) and "noauction" not in _prefs(o) and not check_soundproof(o)
+        if "noshout" not in pref_flags(o) and "noauction" not in pref_flags(o) and not check_soundproof(o)
         and (_same_zone(character, o) or is_immortal(o) or is_immortal(character))
     ]
     _send(character, "auction", " ".join(message), others)
@@ -136,7 +133,7 @@ def commune(character: Creature, *message: str) -> None:
     if not message:
         character.message(character.t("commands.channels.commune.errors.what"))
         return
-    others = [o for o in _listeners(character) if is_immortal(o) and "noshout" not in _prefs(o)]
+    others = [o for o in _listeners(character) if is_immortal(o) and "noshout" not in pref_flags(o)]
     _send(character, "commune", " ".join(message), others)
 
 
@@ -168,7 +165,7 @@ def refuse_listener(speaker: Creature, victim: Creature) -> bool:
     """I rifiuti di `tell`/`whisper`/`ask`: bersaglio che dorme, che non ascolta (`notell`), link dead o senza udito."""
     if victim.position == Position.SLEEPING and not is_immortal(speaker):
         speaker.message(speaker.t("commands.channels.errors.sleeping"))
-    elif "notell" in _prefs(victim) and (not is_immortal(speaker) or (is_immortal(victim) and max_level(speaker) < max_level(victim))):
+    elif "notell" in pref_flags(victim) and (not is_immortal(speaker) or (is_immortal(victim) and max_level(speaker) < max_level(victim))):
         speaker.message(speaker.t("commands.channels.errors.notell", target=victim.name))
     elif isinstance(victim, Character) and victim.player is None:
         speaker.message(speaker.t("linkdead.cannot_hear", target=victim.name))
@@ -276,7 +273,7 @@ def sending(character: Creature, name: str | None = None, *message: str) -> None
             ch.message(ch.t("skill:sending.errors.not_found"))
         elif check_soundproof(victim):
             ch.message(ch.t("skill:sending.errors.soundproof"))
-        elif "notell" in _prefs(victim) and not is_immortal(ch):
+        elif "notell" in pref_flags(victim) and not is_immortal(ch):
             ch.message(ch.t("skill:sending.errors.notell"))
         elif isinstance(victim, Character) and victim.player is None:
             ch.message(ch.t("skill:sending.errors.linkdead"))

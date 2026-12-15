@@ -16,6 +16,7 @@ from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position, Sex
 from pachimud.character.classes.abilities import has_ability
+from pachimud.character.preferences import pref_flags
 from pachimud.character.saving import MAX_MORT, is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.fight.combat import group_members, set_wait, stop_fighting, violence_pulses
@@ -46,10 +47,6 @@ PRAYER_HOURS = 24
 """Durata, in tick, dell'effetto `PRAYER`: una preghiera al giorno."""
 STARTED_AT = time.time()
 """Istante di avvio del processo."""
-
-
-def _prefs(ch: Creature) -> list[str]:
-    return cast(list[str], getattr(ch, "preferences", []))
 
 
 @command("commands")
@@ -318,7 +315,7 @@ def gtell(character: Creature, *words: str) -> None:
         if member is character or not member.grouped or member.player is None or check_soundproof(member):
             continue
         member.message(member.t("commands.misc.gtell.other", sender=seen_as(member, character), message=text))
-    if "echo" in _prefs(character) or character.is_mob:
+    if "echo" in pref_flags(character) or character.is_mob:
         character.message(character.t("commands.misc.gtell.player", message=text))
 
 
@@ -404,7 +401,7 @@ def pray(character: Character, *words: str) -> None:
     if chance > randint(1, 101):
         for player in list(cast(Any, character.srv).pcs.values()):
             god = getattr(player, "character", None)
-            if god is not None and god is not character and max_level(god) > MAX_MORT and "noshout" not in _prefs(god):
+            if god is not None and god is not character and max_level(god) > MAX_MORT and "noshout" not in pref_flags(god):
                 god.message(god.t("commands.misc.pray.god", player=character.name, message=text))
     apply_affect(character, "PRAYER", PRAYER_HOURS, {})
 
@@ -433,13 +430,13 @@ def telepathy(character: Creature, *words: str) -> None:
             ch.message(t("commands.misc.telepathy.self"))
         elif victim.position == Position.SLEEPING and not is_immortal(ch):
             ch.message(t("commands.misc.telepathy.asleep", target=victim.name))
-        elif "notell" in _prefs(victim) and not is_immortal(ch):
+        elif "notell" in pref_flags(victim) and not is_immortal(ch):
             ch.message(t("commands.misc.telepathy.deaf", target=victim.name))
         else:
             if not gifted and not is_immortal(ch):
                 ch.mana_current -= 5
             victim.message(victim.t("commands.misc.telepathy.other", sender=seen_as(victim, ch), message=message))
-            if "echo" in _prefs(ch):
+            if "echo" in pref_flags(ch):
                 ch.message(t("commands.misc.telepathy.player", target=victim.name, message=message))
 
 

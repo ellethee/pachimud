@@ -22,7 +22,7 @@ YES = ("si", "s", "yes", "y", "on", "enable")
 NO = ("no", "n", "off", "disable")
 
 
-def _prefs(ch: Any) -> list[str]:
+def pref_flags(ch: Any) -> list[str]:
     """La lista delle preferenze del personaggio (vuota per un mob)."""
     return getattr(ch, "preferences", [])
 
@@ -30,20 +30,20 @@ def _prefs(ch: Any) -> list[str]:
 def is_on(ch: Any, name: str) -> bool:
     """Se l'impostazione `name` (una chiave di `FLAGS`) e' su SI per `ch`."""
     flag, default = FLAGS[name]
-    return (flag not in _prefs(ch)) if default else (flag in _prefs(ch))
+    return (flag not in pref_flags(ch)) if default else (flag in pref_flags(ch))
 
 
 def set_on(ch: Any, name: str, on: bool) -> None:
     """Imposta `name` a SI o NO (la lista si riassegna: il tracciamento delle modifiche non vede le mutazioni)."""
     flag, default = FLAGS[name]
     present = on != default  # preferenza presente quando il valore e' diverso dal default
-    prefs = [p for p in _prefs(ch) if p != flag]
+    prefs = [p for p in pref_flags(ch) if p != flag]
     ch.preferences = [*prefs, flag] if present else prefs
 
 
 def flee_percent(ch: Any) -> int:
     """La soglia di fuga automatica in percentuale dei punti ferita (0: disattivata)."""
-    for p in _prefs(ch):
+    for p in pref_flags(ch):
         if p.startswith(FLEE_PREFIX):
             return int(p.removeprefix(FLEE_PREFIX))
     return 0
@@ -51,7 +51,7 @@ def flee_percent(ch: Any) -> int:
 
 def set_flee_percent(ch: Any, percent: int) -> None:
     """Imposta la soglia di fuga (0-100; 0 la disattiva)."""
-    prefs = [p for p in _prefs(ch) if not p.startswith(FLEE_PREFIX)]
+    prefs = [p for p in pref_flags(ch) if not p.startswith(FLEE_PREFIX)]
     ch.preferences = [*prefs, f"{FLEE_PREFIX}{percent}"] if percent else prefs
 
 

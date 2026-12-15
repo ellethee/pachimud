@@ -9,6 +9,7 @@ from typing import Any, cast
 from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
+from pachimud.character.preferences import pref_flags
 from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal, max_level
 from pachimud.common.helpers.tasks import spawn
 from pachimud.fight.combat import stop_all_fighting_with, update_pos
@@ -32,10 +33,6 @@ DEMIGOD = 54
 SILLYLORD = 58
 IMPLEMENTOR = 59
 """I livelli degli immortali."""
-
-
-def _prefs(ch: Creature) -> list[str]:
-    return cast(list[str], getattr(ch, "preferences", []))
 
 
 def _keywords(c: Creature) -> list[str]:
@@ -119,7 +116,7 @@ def goto(character: Creature, *words: str) -> None:
     if "PRIVATE" in {f.upper() for f in srv.room(vnum).flags} and len(srv.room(vnum).characters_present) > 1:
         ch.message(ch.t("commands.wiz.goto.private"))
         return
-    _go(ch, vnum, "stealth" in _prefs(ch))
+    _go(ch, vnum, "stealth" in pref_flags(ch))
 
 
 @command("at")
@@ -208,7 +205,7 @@ def force(character: Creature, *words: str) -> None:
             if can_see(ch, victim):
                 ch.message(ch.t("commands.wiz.force.cannot"))
             continue
-        if "stealth" not in _prefs(ch):
+        if "stealth" not in pref_flags(ch):
             victim.message(victim.t("commands.wiz.force.victim", player=ch.name, command=line, player_gender=ch.gender))
         _run(victim, line)
     ch.message(ch.t("commands.wiz.ok"))
@@ -281,7 +278,7 @@ def restore(character: Creature, *words: str) -> None:
             victim.drunk = -1
     update_pos(victim)
     ch.message(ch.t("commands.wiz.restore.done"))
-    if isinstance(victim, Character) and "stealth" not in _prefs(ch):
+    if isinstance(victim, Character) and "stealth" not in pref_flags(ch):
         victim.message(victim.t("commands.wiz.restore.victim", player=ch.name))
 
 
@@ -385,7 +382,7 @@ def disconnect(character: Creature, *words: str) -> None:
 @command("stealth")
 def stealth(character: Character, *_: str) -> None:
     """Attiva o disattiva il modo furtivo: i tuoi spostamenti e i tuoi interventi non vengono annunciati."""
-    prefs = _prefs(character)
+    prefs = pref_flags(character)
     on = "stealth" not in prefs
     character.preferences = [*prefs, "stealth"] if on else [p for p in prefs if p != "stealth"]
     character.message(character.t(f"commands.wiz.stealth.{'on' if on else 'off'}"))
@@ -457,7 +454,7 @@ def freeze(character: Character, *words: str) -> None:
     elif max_level(victim) >= max_level(ch):
         ch.message(ch.t("commands.wiz.freeze.cannot"))
     else:
-        prefs = _prefs(victim)
+        prefs = pref_flags(victim)
         on = "frozen" not in prefs
         victim.preferences = [*prefs, "frozen"] if on else [p for p in prefs if p != "frozen"]
         victim.message(victim.t(f"commands.wiz.freeze.victim_{'on' if on else 'off'}"))
@@ -467,7 +464,7 @@ def freeze(character: Character, *words: str) -> None:
 @command_interceptor
 def frozen(character: Creature, func: Any, args: list[str]) -> bool:
     """Un giocatore congelato non puo' fare nulla."""
-    if "frozen" in _prefs(character):
+    if "frozen" in pref_flags(character):
         character.message(character.t("commands.wiz.freeze.blocked"))
         return True
     return False
@@ -545,7 +542,7 @@ def beep(character: Character, *words: str) -> None:
     """
     ch = character
     if not words:
-        prefs = _prefs(ch)
+        prefs = pref_flags(ch)
         off = "nobeep" not in prefs
         ch.preferences = [*prefs, "nobeep"] if off else [p for p in prefs if p != "nobeep"]
         ch.message(ch.t(f"commands.wiz.beep.{'off' if off else 'on'}"))
@@ -553,7 +550,7 @@ def beep(character: Character, *words: str) -> None:
     victim = next((c for c in _world(ch) if isinstance(c, Character) and c.name.lower().startswith(words[0].lower())), None)
     if victim is None:
         ch.message(ch.t("commands.wiz.beep.nobody"))
-    elif "nobeep" in _prefs(victim):
+    elif "nobeep" in pref_flags(victim):
         ch.message(ch.t("commands.wiz.beep.refused", target=victim.name))
     else:
         victim.write("\a")
