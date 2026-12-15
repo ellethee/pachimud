@@ -14,7 +14,7 @@ accepted: "Il clan {guest} accetta: la guerra {host} contro {guest} comincia il 
 refused: "Il clan {guest} rifiuta la guerra."
 expired: "La dichiarazione di guerra di {host} a {guest} è decaduta senza risposta."
 go: "Che la guerra {host} contro {guest} abbia inizio! Durerà {hours} ore."
-point: "Hai ucciso {victim}: il tuo clan ha {points} punti."
+point: "Hai ucciso {victim}. Punti del tuo clan: {points}."
 fallen: "Sei caduto in guerra. Torni alla stanza iniziale, senza perdite."
 ended: "La guerra tra {host} e {guest} è finita: {a} a {b}."
 diary:

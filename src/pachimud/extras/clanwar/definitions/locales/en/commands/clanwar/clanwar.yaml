@@ -14,7 +14,7 @@ accepted: "Clan {guest} accepts: the war {host} against {guest} starts on {at} (
 refused: "Clan {guest} refuses the war."
 expired: "The war declaration of {host} on {guest} lapsed unanswered."
 go: "Let the war {host} against {guest} begin! It will last {hours} hours."
-point: "You killed {victim}: your clan has {points} points."
+point: "You killed {victim}. Your clan's points: {points}."
 fallen: "You fell in war. You return to the starting room, with no losses."
 ended: "The war between {host} and {guest} is over: {a} to {b}."
 diary:

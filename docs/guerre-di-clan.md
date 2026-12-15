@@ -59,4 +59,7 @@ Il pacchetto `Clan.War` (`docs/gmcp.md`) dice al client grafico italiano stato, 
 - Resa anticipata, tregue, alleanze, guerre a piu' clan, classifica.
 - Le sigle dei clan sono testo nella tabella: un clan sciolto in guerra lascia la guerra, che finisce comunque (nessuna gloria a chi non c'e' piu').
 - Il conteggio e' per uccisione di un giocatore avversario: niente punti per chi muore senza un uccisore.
-- Non e' stata provata in un server vivo (solo test su un mondo finto e su un DB in memoria).
+- Provata in un server vivo (SQLite usa-e-getta, client telnet, tempi accorciati a mano nel DB): dichiarazione, accettazione, rifiuto del PKILL prima
+  dell'inizio e per chi non e' in guerra, inizio all'ora, due uccisioni (cadavere, punti e `kills` nel DB), riavvio del server a guerra in corso,
+  fine con gloria (+20 / mai sotto zero) e note di diario, pausa tra due guerre. Non provate dal vivo: modalita' `safe`, `no`/scadenza della
+  dichiarazione, gli obiettivi `flagello_dei_clan` e `signore_della_guerra`, le uccisioni con un seguace.
