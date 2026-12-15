@@ -14,7 +14,7 @@ from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import ability_level
-from pachimud.character.saving import MAX_MORT, is_immortal, is_immortal_mob, max_level, saves_spell
+from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal, is_immortal_mob, max_level, saves_spell
 from pachimud.command.consider import _hitroll
 from pachimud.command.registry import command
 from pachimud.fight.combat import can_fight, check_peaceful, damage, learn_from_mistake, set_fighting, set_wait, stop_fighting, update_pos, violence_pulses
@@ -31,7 +31,6 @@ if TYPE_CHECKING:
     from pachimud.zone.room.room import Room
 
 GROUP = "skills"
-LOW_IMMORTAL = 51
 
 
 def _say(ch: Creature, skill_id: str, key: str, **params: Any) -> None:

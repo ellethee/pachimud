@@ -13,6 +13,8 @@ if TYPE_CHECKING:
 SAVING_KINDS = ("para", "rod", "petri", "breath", "spell")
 MAX_MORT = 50
 """Livello massimo dei mortali: oltre si e' immortali e si salva sempre."""
+LOW_IMMORTAL = MAX_MORT + 1
+"""Il livello piu' basso di un immortale."""
 MAX_IMMORT = 60
 """Livello piu' alto del gioco (`MAX_IMMORT`, l'ultima riga delle tabelle d'esperienza)."""
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pachimud.character.saving import is_immortal, saves_spell
+from pachimud.character.saving import LOW_IMMORTAL, is_immortal, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, everyone, hit_or_miss
 from pachimud.skill.effects import _area, _group_mates, _tell
@@ -250,7 +250,7 @@ def _dispel_all(caster: Creature, victim: Creature, sure: bool) -> None:
             continue
         if always or sure or not saves_spell(victim, "spell"):
             revert_affect(victim, name)
-            if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= 51:  # SCACCIA MAGICO
+            if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= LOW_IMMORTAL:  # SCACCIA MAGICO
                 from pachimud import objectives
 
                 objectives.add(caster, "sanctuary_dispels")

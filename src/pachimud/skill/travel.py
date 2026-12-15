@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from pachimud import objectives
 from pachimud.character.enums import Position
 from pachimud.character.preferences import is_on
-from pachimud.character.saving import max_level, saves_spell
+from pachimud.character.saving import LOW_IMMORTAL, max_level, saves_spell
 from pachimud.fight.combat import can_fight, everyone, set_fighting, set_wait, violence_pulses
 from pachimud.object.object import make_portal, make_recall_scroll
 from pachimud.zone.room.flag_helpers import room_has_flag
@@ -27,7 +27,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-LOW_IMMORTAL = 51
 _NO_TELEPORT = ("PRIVATE", "TUNNEL", "NO_SUMMON", "NO_MAGIC")
 
 

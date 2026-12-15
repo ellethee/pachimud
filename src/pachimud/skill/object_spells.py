@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pachimud import objectives
-from pachimud.character.saving import is_immortal
+from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal
 from pachimud.object.object import Object, make_goodberry, make_light_ball, make_mushroom
 from pachimud.skill.handlers import object_handler, spell_handler
 from pachimud.weather import get_weather
@@ -20,7 +20,6 @@ if TYPE_CHECKING:
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
 MAX_OBJ_AFFECT = 5
-MAX_MORT = 50
 BIG_GUY = 60
 LIQUID_SLIME = "slime"
 
@@ -203,7 +202,7 @@ def dispel_magic_object(skill: LoaderSkill, caster: Creature, obj: Object, level
     if level >= 45:
         gone.add("MAGIC")
         obj.overrides["affects"] = {}
-    if level >= 51:
+    if level >= LOW_IMMORTAL:
         gone |= {"GLOW", "HUM", "ANTI_GOOD", "ANTI_EVIL", "ANTI_NEUTRAL"}
     gone &= flags
     obj.state["extra_flags"] = [f for f in obj.state.get("extra_flags", []) if f.upper() not in gone]

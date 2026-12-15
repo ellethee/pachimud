@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from pachimud.character.enums import Position
 from pachimud.character.equipment import unequip
 from pachimud.character.classes.abilities import classes_of
-from pachimud.character.saving import is_immortal, max_level, saves_spell
+from pachimud.character.saving import LOW_IMMORTAL, is_immortal, max_level, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, set_fighting, set_wait, violence_pulses
 from pachimud.object.damage import FIRE, item_save
@@ -27,7 +27,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-LOW_IMMORTAL = 51
 
 
 def _flag(victim: Creature, flag: str) -> bool:

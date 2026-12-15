@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from pachimud.character.race.kinds import is_kind
-from pachimud.character.saving import max_level, saves_spell
+from pachimud.character.saving import MAX_MORT, max_level, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import EVIL, GOOD, damage, flee, hit_or_miss
 from pachimud.skill.effects import _area, _tell
@@ -18,7 +18,6 @@ if TYPE_CHECKING:
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
 MAX_OBJ_AFFECT = 5
-MAX_MORT = 50
 BIG_GUY = 60
 ALIGNMENT_STEPS = (700, 350, 100, 25, -25, -100, -350, -700)
 """Le soglie di `know alignment`: sopra la prima `align.0`, ... sotto l'ultima `align.8`."""

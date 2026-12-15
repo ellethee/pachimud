@@ -12,7 +12,7 @@ from typing import Any
 
 from pachimud.character.classes.abilities import classes_of
 from pachimud.character.creature import Creature
-from pachimud.character.saving import is_immortal
+from pachimud.character.saving import MAX_MORT, is_immortal
 from pachimud.config.loader import load_yaml
 from pachimud.zone.room.room import seen_as
 
@@ -20,8 +20,6 @@ from .registry import command
 
 GROUP = "misc"
 GROUP_DESCRIPTION = "Comandi vari"
-IMMORTAL_LEVEL = 50
-"""`LOW_IMMORTAL - 1`: un immortale posa come un mortale di quel livello."""
 HE = {"male": ("his", "him"), "female": ("her", "her"), "other": ("its", "it")}
 
 
@@ -62,7 +60,7 @@ def pose_cmd(character: Creature, *_: str) -> None:
         if cls.poses:
             own[cls.poses] = max(own.get(cls.poses, 0), ch.levels.get(cid, 0))
     columns = list(poses[0]["messages"]["en"]) if poses else []
-    levels = {c: (IMMORTAL_LEVEL if is_immortal(ch) else own.get(c, 0)) for c in columns}
+    levels = {c: (MAX_MORT if is_immortal(ch) else own.get(c, 0)) for c in columns}
     usable = [c for c, lv in levels.items() if poses and lv > poses[0]["level"]]
     if ch.is_mob or not poses:
         ch.message(ch.t("commands.misc.pose.errors.pardon"))
