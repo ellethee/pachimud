@@ -9,7 +9,6 @@ shortcut: mancano gli odi di categoria (razza, sesso, classe...). L'odio non muo
 
 from __future__ import annotations
 
-from random import randint  # noqa: F401 - tenuto per i test che fissano il tiro
 from typing import TYPE_CHECKING
 
 from pachimud.character.character import Character
