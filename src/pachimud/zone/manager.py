@@ -99,7 +99,7 @@ class ZoneManager(BaseManager):
         return self.rooms.get(room_vnum, VOID_ROOM)
 
     def load_zone_rooms(self, zone: Zone) -> None:
-        for room_file in (f for path in zone.paths for f in sorted(path.rglob("room*.yaml"))):
+        for room_file in zone.files("room*.yaml"):
             rooms = load_yaml(room_file, LoaderRoomsFile)
             rooms.area = rooms.area or area_from_filename(room_file, room_file.stem)
             for room in rooms.rooms:
@@ -235,7 +235,7 @@ class ZoneManager(BaseManager):
         zone.resets.mobs.clear()
         zone.resets.objects.clear()
         zone.resets.doors.clear()
-        for rest_file in (f for path in zone.paths for f in sorted(path.rglob("reset*.yaml"))):
+        for rest_file in zone.files("reset*.yaml"):
             resets = load_yaml(rest_file, LoaderResetFile)
             resets.area = resets.area or area_from_filename(rest_file, rest_file.stem)
             zone.resets.objects.extend(

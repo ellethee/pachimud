@@ -86,6 +86,11 @@ class Zone:
     def paths(self) -> list[Path]:
         """La cartella della zona e quelle delle sue estensioni, in ordine di applicazione."""
         return [Path(self.path), *map(Path, self.extra_paths)]
+
+    def files(self, pattern: str) -> list[Path]:
+        """I file che corrispondono a `pattern` (`room*.yaml`...) in tutte le cartelle della zona, in ordine."""
+        return [f for path in self.paths for f in sorted(path.rglob(pattern))]
+
     rooms: dict[int, "Room"] = field(default_factory=dict)
     # objects_protos: dict[int, "ObjectProto"] = field(default_factory=dict)
     objects: MutableMapping[int, "Object"] = field(default_factory=WeakValueDictionary)  # debole: vedi `ObjectManager.objects`

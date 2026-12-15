@@ -10,7 +10,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from logging import getLogger
-from pathlib import Path
 from random import Random, choice, randint, sample
 from typing import TYPE_CHECKING, Any
 
@@ -86,16 +85,15 @@ def load_registry(zones: list[Any]) -> Registry:
     """Le invasioni e i premi dei `invasion*.yaml` nelle zone `zones`; un file errato e' loggato e saltato (lo segnala `validate`)."""
     reg = Registry()
     for zone in zones:
-        for path in zone.paths:
-            for file in sorted(Path(path).rglob("invasion*.yaml")):
-                try:
-                    data = load_yaml(file, LoaderInvasionsFile)
-                except Exception:
-                    log.exception("Invasioni: file %s non letto", file)
-                    continue
-                for proto in data.invasions:
-                    reg.invasions[proto.id] = Invasion(proto, zone.vnum, zone.name)
-                reg.rewards.update({r.id: r for r in data.rewards})
+        for file in zone.files("invasion*.yaml"):
+            try:
+                data = load_yaml(file, LoaderInvasionsFile)
+            except Exception:
+                log.exception("Invasioni: file %s non letto", file)
+                continue
+            for proto in data.invasions:
+                reg.invasions[proto.id] = Invasion(proto, zone.vnum, zone.name)
+            reg.rewards.update({r.id: r for r in data.rewards})
     return reg
 
 

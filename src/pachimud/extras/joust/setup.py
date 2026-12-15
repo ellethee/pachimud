@@ -13,7 +13,7 @@ from pachimud.extras.joust.schema import JoustFile
 def load_zone_arenas(zone: Any, manager: Any) -> None:
     """Registra le arene (`joust*.yaml`) della zona."""
     catalog = manager.rooms.ext.setdefault("joust", {})
-    for joust_file in (f for path in zone.paths for f in sorted(path.rglob("joust*.yaml"))):
+    for joust_file in zone.files("joust*.yaml"):
         for arena in load_yaml(joust_file, JoustFile).arenas:
             catalog[arena.id] = arena
 

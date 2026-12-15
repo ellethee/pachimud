@@ -16,7 +16,7 @@ from pachimud.extras.wild.spawn import spawn_wild
 def load_zone_wild(zone: Any, manager: Any) -> None:
     """Registra i blocchi di wild (`wild*.yaml`) della zona: le celle si creano su richiesta, tranne gli ingressi, che servono subito a far considerare la zona caricata."""
     cells = cells_of(manager.rooms)
-    for wild_file in (f for path in zone.paths for f in sorted(path.rglob("wild*.yaml"))):
+    for wild_file in zone.files("wild*.yaml"):
         for model in load_yaml(wild_file, LoaderWildFile).blocks:
             block = WildBlock(model, zone, manager)
             cells.blocks[model.block] = block

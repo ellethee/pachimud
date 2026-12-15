@@ -13,7 +13,7 @@ from pachimud.extras.favor.schema import DeityFile
 def load_zone_deities(zone: Any, manager: Any) -> None:
     """Registra le divinita' (`deities*.yaml`) della zona."""
     catalog = manager.rooms.ext.setdefault("favor", {})
-    for deity_file in (f for path in zone.paths for f in sorted(path.rglob("deities*.yaml"))):
+    for deity_file in zone.files("deities*.yaml"):
         for deity in load_yaml(deity_file, DeityFile).deities:
             catalog[deity.id] = deity
 

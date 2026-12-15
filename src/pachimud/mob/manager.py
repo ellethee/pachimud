@@ -26,7 +26,7 @@ class MobManager(BaseManager):
         return instance_id
 
     def load_zone_mobs(self, zone: "Zone") -> None:
-        for mob_file in (f for path in zone.paths for f in sorted(path.rglob("mob*.yaml"))):
+        for mob_file in zone.files("mob*.yaml"):
             mob_data = load_yaml(mob_file, LoaderMobsFile)
             mob_data.area = mob_data.area or area_from_filename(mob_file, mob_file.stem)
             for m in mob_data.mobs:

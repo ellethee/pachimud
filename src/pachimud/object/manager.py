@@ -27,7 +27,7 @@ class ObjectManager(BaseManager):
         return instance_id
 
     def load_zone_objects(self, zone: Zone) -> None:
-        for obj_file in (f for path in zone.paths for f in sorted(path.rglob("obj*.yaml"))):
+        for obj_file in zone.files("obj*.yaml"):
             obj = load_yaml(obj_file, LoaderObjectsFile)
             obj.area = obj.area or area_from_filename(obj_file, obj_file.stem)
             for o in obj.objects:

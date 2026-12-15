@@ -13,7 +13,7 @@ from pachimud.extras.expedition.schema import ExpeditionFile
 def load_zone_expeditions(zone: Any, manager: Any) -> None:
     """Registra le spedizioni (`expedition*.yaml`) della zona."""
     catalog = manager.rooms.ext.setdefault("expedition", {})
-    for file in (f for path in zone.paths for f in sorted(path.rglob("expedition*.yaml"))):
+    for file in zone.files("expedition*.yaml"):
         for exp in load_yaml(file, ExpeditionFile).expeditions:
             catalog[exp.id] = exp
 

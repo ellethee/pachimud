@@ -13,7 +13,7 @@ from pachimud.extras.gather.schema import GatherFile
 def load_zone_deposits(zone: Any, manager: Any) -> None:
     """Registra i giacimenti (`gather*.yaml`) della zona."""
     catalog = service.catalog(manager)
-    for gather_file in (f for path in zone.paths for f in sorted(path.rglob("gather*.yaml"))):
+    for gather_file in zone.files("gather*.yaml"):
         for deposit in load_yaml(gather_file, GatherFile).deposits:
             catalog[deposit.id] = deposit
 

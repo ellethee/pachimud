@@ -54,10 +54,9 @@ def _wild_file(ch: Creature, number: int) -> tuple[object, object] | None:
     from pachimud.config import load_yaml
 
     for zone in getattr(ch.room.manager, "zones", {}).values():
-        for path in zone.paths:
-            for file in sorted(path.rglob("wild*.yaml")):
-                if any(b.block == number for b in load_yaml(file, LoaderWildFile).blocks):
-                    return zone, file
+        for file in zone.files("wild*.yaml"):
+            if any(b.block == number for b in load_yaml(file, LoaderWildFile).blocks):
+                return zone, file
     return None
 
 
