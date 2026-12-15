@@ -19,7 +19,9 @@ from pachimud.skill.casting import _start_fight_after_cast
 from pachimud.skill.effects import run_effects, run_object_effects
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
-from .equipment import _find, gain_condition
+from pachimud.common.helpers.target import find_item
+
+from .equipment import gain_condition
 from .registry import command
 
 GROUP = "actions"
@@ -30,7 +32,7 @@ IMPOLITE = "commands.actions.use.errors.impolite"
 
 def _held_or_carried(ch: Creature, word: str) -> tuple[Object | None, bool]:
     """L'oggetto portato con quel nome o, in mancanza, quello tenuto in mano; e se e' quello tenuto."""
-    if (item := _find(ch.inventory, word)) is not None:
+    if (item := find_item(ch.inventory, word)) is not None:
         return item, False
     held = ch.equipped.get(P.HOLD)
     if held is not None and any(k.startswith(word.lower()) for k in held.keywords.lower().split()):
@@ -111,7 +113,7 @@ def recite_cmd(character: Creature, *words: str) -> None:
     if len(words) > 1:
         victim = get_character_target(ch, words[1])
         if victim is None:
-            obj = _find([*ch.inventory, *ch.room.objects_present, *ch.equipped.values()], words[1])
+            obj = find_item([*ch.inventory, *ch.room.objects_present, *ch.equipped.values()], words[1])
             if obj is None:
                 ch.message(ch.t("commands.actions.recite.errors.nothing"))
                 return
@@ -174,7 +176,7 @@ def _use_staff(ch: Creature, stick: Object) -> None:
 
 def _use_wand(ch: Creature, stick: Object, word: str) -> None:
     victim = get_character_target(ch, word) if word else None
-    obj = None if victim else _find([*ch.inventory, *ch.room.objects_present, *ch.equipped.values()], word) if word else None
+    obj = None if victim else find_item([*ch.inventory, *ch.room.objects_present, *ch.equipped.values()], word) if word else None
     if victim is None and obj is None:
         ch.message(ch.t("commands.actions.use.errors.point_what"))
         return

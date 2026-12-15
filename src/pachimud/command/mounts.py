@@ -16,7 +16,7 @@ from pachimud.zone.room.room import can_see
 from .registry import command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.riding import is_rideable
-from pachimud.command.equipment import _find
+from pachimud.common.helpers.target import find_item
 
 GROUP = "mounts"
 GROUP_DESCRIPTION = "Cavalcature"
@@ -292,7 +292,7 @@ def _feed(ch: Character, *words: str) -> None:
     """`cavalcatura nutri <cibo>`: la cavalcatura attiva mangia un cibo per cavalcature e ne ha gli effetti per un po'."""
     if (record := _active(ch)) is None:
         return
-    food = _find(ch.inventory, words[0]) if words else None
+    food = find_item(ch.inventory, words[0]) if words else None
     mob = ch.active_mount
     if food is None:
         ch.message(ch.t(f"{P}.steed.feed.what"))

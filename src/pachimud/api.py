@@ -19,14 +19,13 @@ from logging import getLogger
 from typing import TYPE_CHECKING
 
 from pachimud.character.saving import saves_spell
-from pachimud.command.equipment import _find as find_item
 from pachimud.command.wiz import IMPLEMENTOR, _find_char as find_character
 from pachimud.command.registry import (async_command, command, command_interceptor, requires_level, unregister_command,
                                         unregister_command_interceptor)
 from pachimud.fight.breath import breath_resistance, breath_weapon, unregister_breath_weapon
 from pachimud.shop.handlers import shop_handler, unregister_shop_handler
 from pachimud.common.helpers.dice import roll
-from pachimud.common.helpers.target import get_character_target
+from pachimud.common.helpers.target import find_item, get_character_target
 from pachimud.character.ext_state import ext_of
 from pachimud.database.ext_state import CharacterExt
 from pachimud.fight.combat import damage, update_pos

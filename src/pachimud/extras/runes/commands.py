@@ -15,7 +15,7 @@ from pachimud.character.character import Character, cap_counter
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.character.saving import is_immortal
-from pachimud.command.equipment import _find
+from pachimud.common.helpers.target import find_item
 from pachimud.command.wiz import IMPLEMENTOR, _find_char
 from pachimud.common.helpers.numbers import is_int
 from pachimud.mount import personal
@@ -54,10 +54,10 @@ def sacrifice(character: Creature, *words: str) -> None:
     if not words:
         ch.message(ch.t(f"{P}.sacrifice.what"))
         return
-    item = _find(ch.inventory, words[0])
+    item = find_item(ch.inventory, words[0])
     pool = ch.inventory
     if item is None:
-        item, pool = _find(ch.room.objects_present, words[0]), ch.room.objects_present
+        item, pool = find_item(ch.room.objects_present, words[0]), ch.room.objects_present
     if item is None:
         ch.message(ch.t(f"{P}.sacrifice.nothing"))
     elif eq.owner_refuses(ch, item) or eq.clan_refuses(ch, item):
@@ -94,7 +94,7 @@ def runeobject(character: Creature, *words: str) -> None:
     usage: runeobject <nome> <oggetto>
     """
     target = _find_char(character, words[0]) if words else None
-    item: Any = _find(all_objects(target), words[1]) if len(words) > 1 and target is not None else None
+    item: Any = find_item(all_objects(target), words[1]) if len(words) > 1 and target is not None else None
     if item is None:
         character.message(character.t(f"{P}.rune.usage"))
     elif (err := rune_object(item, target)) is not None:  # type: ignore[arg-type]

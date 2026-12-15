@@ -27,7 +27,7 @@ sources:
 ## Flussi e invarianti
 - `rune_block` restituisce: `no_runes` (extra `NO_RUNES`), `rare` (`proto.rarity != "common"`), `runed`, `reforged`, `clan` (`CLAN_ONLY` o `proto.clan_id`), `reward` (`state["reward"]`); `None` se runabile. I messaggi sono `commands.runes.errors.<chiave>`.
 - Resta nel nucleo il segno `state["runed"]`/`state["owner"]` (`Object.is_runed`, `character/equipment.py`: `owner_refuses`, `clan_refuses`; i mob non raccolgono oggetti runati).
-- `sacrifice`: cerca in inventario poi a terra (`command.equipment._find`), rifiuta se `owner_refuses`/`clan_refuses`, o `no_drop` se non immortale; rimuove l'oggetto.
+- `sacrifice`: cerca in inventario poi a terra (`common.helpers.target.find_item`), rifiuta se `owner_refuses`/`clan_refuses`, o `no_drop` se non immortale; rimuove l'oggetto.
 - `giverunes`: somma con `character.character.cap_counter` (colonna 32 bit), poi `target.save_instance()`.
 - `runemount`: consuma 1 rune e aggiorna il record in `pachimud.mount.personal` (`active_record`, `stable_of`, `apply_bonuses`); campi `runes`, `rune_hp`, `rune_mv` del record, tetto `max_runes` della scheda di stalla. Vedi `/features/mounts.md`.
 

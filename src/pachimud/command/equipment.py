@@ -1,7 +1,6 @@
 """Indossare, impugnare, tenere, togliere, mangiare e bere."""
 
 import re
-from collections.abc import Iterable
 from random import randint
 
 from pachimud.character import equipment as eq
@@ -15,18 +14,12 @@ from pachimud.skill.effects import run_effects
 
 from .registry import command
 from pachimud.common.helpers.numbers import is_uint
+from pachimud.common.helpers.target import find_item
 
 GROUP = "actions"
 GROUP_DESCRIPTION = "Azioni"
 MAX_CONDITION = 24
 """`hunger`/`thirst` vanno da 0 a 24; `-1` non cambia mai."""
-
-
-def _find(items: Iterable[Object], word: str) -> Object | None:
-    """Il primo oggetto con una parola chiave che inizia per `word`."""
-    return next(
-        (o for o in items if any(k.startswith(word.lower()) for k in o.keywords.lower().split())), None
-    )
 
 
 def _lang(ch: Creature) -> str | None:
@@ -50,7 +43,7 @@ def wear_cmd(character: Creature, *words: str) -> None:
         for item in list(ch.inventory):
             if flag := eq.choose_flag(item, allow_wield=True):
                 eq.wear(ch, item, flag, silent_all=True)
-    elif (item := _find(ch.inventory, words[0])) is None:
+    elif (item := find_item(ch.inventory, words[0])) is None:
         ch.message(ch.t("commands.actions.wear.errors.not_found", name=words[0]))
     elif len(words) > 1:
         flag = next((f for k, f in eq.KEYWORDS.items() if k.startswith(words[1].lower())), None)
@@ -70,7 +63,7 @@ def wield_cmd(character: Creature, *words: str) -> None:
     ch = character
     if not words:
         ch.message(ch.t("commands.actions.wield.errors.what"))
-    elif (item := _find(ch.inventory, words[0])) is None:
+    elif (item := find_item(ch.inventory, words[0])) is None:
         ch.message(ch.t("commands.actions.wear.errors.not_found", name=words[0]))
     else:
         eq.wear(ch, item, "WIELD")
@@ -82,7 +75,7 @@ def hold_cmd(character: Creature, *words: str) -> None:
     ch = character
     if not words:
         ch.message(ch.t("commands.actions.hold.errors.what"))
-    elif (item := _find(ch.inventory, words[0])) is None:
+    elif (item := find_item(ch.inventory, words[0])) is None:
         ch.message(ch.t("commands.actions.wear.errors.not_found", name=words[0]))
     else:
         eq.wear(ch, item, "LIGHT" if item.proto.object_type == "LIGHT" else "HOLD")
@@ -173,7 +166,7 @@ def equipment_cmd(character: Creature, *_: str) -> None:
 def eat_cmd(character: Creature, *words: str) -> None:
     """Mangia un cibo (`FOOD`): aumenta la sazieta' di tante ore quante ne ha; un cibo avvelenato avvelena."""
     ch = character
-    item = _find(ch.inventory, words[0]) if words else None
+    item = find_item(ch.inventory, words[0]) if words else None
     if item is None:
         ch.message(ch.t("commands.actions.eat.errors.not_found"))
     elif item.proto.object_type != "FOOD" and not is_immortal(ch):
@@ -210,8 +203,8 @@ def drink_cmd(character: Creature, *words: str) -> None:
     ch = character
     item = (
         (
-            _find(ch.inventory, words[0])
-            or _find([o for o in ch.room.objects_present if o.proto.object_type == "FOUNTAIN"], words[0])
+            find_item(ch.inventory, words[0])
+            or find_item([o for o in ch.room.objects_present if o.proto.object_type == "FOUNTAIN"], words[0])
         )
         if words
         else None
@@ -291,7 +284,7 @@ def _remove_liquid(item: Object, amount: int) -> None:
 def sip_cmd(character: Creature, *words: str) -> None:
     """Assaggia un sorso da un recipiente che porti: una sola unita'."""
     ch = character
-    item = _find(ch.inventory, words[0]) if words else None
+    item = find_item(ch.inventory, words[0]) if words else None
     if item is None:
         ch.message(ch.t("commands.actions.drink.errors.not_found"))
     elif item.proto.object_type != "DRINKCON":
@@ -308,7 +301,7 @@ def sip_cmd(character: Creature, *words: str) -> None:
 def taste_cmd(character: Creature, *words: str) -> None:
     """Assaggia un cibo (un'ora di sazieta', un boccone in meno) o un recipiente (come `sip`)."""
     ch = character
-    item = _find(ch.inventory, words[0]) if words else None
+    item = find_item(ch.inventory, words[0]) if words else None
     if item is None:
         ch.message(ch.t("commands.actions.drink.errors.not_found"))
     elif item.proto.object_type == "DRINKCON":
@@ -337,7 +330,7 @@ def taste_cmd(character: Creature, *words: str) -> None:
 def pour_cmd(character: Creature, *words: str) -> None:
     """`pour <recipiente> out` lo svuota, `pour <recipiente> <altro>` versa il liquido nell'altro."""
     ch = character
-    src = _find(ch.inventory, words[0]) if words else None
+    src = find_item(ch.inventory, words[0]) if words else None
     if not words:
         ch.message(ch.t("commands.actions.pour.errors.what"))
     elif src is None:
@@ -355,7 +348,7 @@ def pour_cmd(character: Creature, *words: str) -> None:
             params={"object": src.short_description},
         )
         _remove_liquid(src, src.units)
-    elif (dst := _find(ch.inventory, words[1])) is None:
+    elif (dst := find_item(ch.inventory, words[1])) is None:
         ch.message(ch.t("commands.actions.drink.errors.not_found"))
     elif dst.proto.object_type != "DRINKCON":
         ch.message(ch.t("commands.actions.pour.errors.cannot_into"))
@@ -401,7 +394,7 @@ def _transfer(
 def fill_cmd(character: Creature, *words: str) -> None:
     """Riempie d'acqua un recipiente che porti, da una fontana nella stanza (estensione)."""
     ch = character
-    dst = _find(ch.inventory, words[0]) if words else None
+    dst = find_item(ch.inventory, words[0]) if words else None
     fountain = next((o for o in ch.room.objects_present if o.proto.object_type == "FOUNTAIN"), None)
     if not words:
         ch.message(ch.t("commands.actions.fill.errors.what"))

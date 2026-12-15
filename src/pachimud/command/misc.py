@@ -29,7 +29,7 @@ from .registry import COMMANDS, command
 from pachimud.common.helpers.numbers import is_int, is_uint
 from pachimud.transport.service import alight
 from .movement import move
-from .equipment import _find
+from pachimud.common.helpers.target import find_item
 from pachimud.character.leveling import gain_exp
 from .movement import MOVE_COST, move
 from pachimud.zone.room.enums import Direction
@@ -238,7 +238,7 @@ def junk(character: Character, *words: str) -> None:
         count_limit, word = int(word.split(".", 1)[0]), word.split(".", 1)[1]
     value = count = 0
     while count_limit != 0:
-        item = _find(character.inventory, word)
+        item = find_item(character.inventory, word)
         if item is None:
             break
         if item.no_drop and not is_immortal(character):

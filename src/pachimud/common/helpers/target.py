@@ -1,4 +1,5 @@
 import re
+from collections.abc import Iterable
 from typing import NamedTuple, TypeVar, cast
 
 from pachimud.character.character import Character
@@ -54,6 +55,11 @@ def _get_target(
         elif act is None:
             return o if not force_list else [o]
     return results if multiple else None  # senza `multiple` il non trovato e' `None`, non `[]`
+
+
+def find_item(items: Iterable[Object], word: str) -> Object | None:
+    """Il primo oggetto con una parola chiave che inizia per `word` (senza maiuscole)."""
+    return next((o for o in items if any(k.startswith(word.lower()) for k in o.keywords.lower().split())), None)
 
 
 def get_character_target(character: Creature, target: str) -> Creature | None:
