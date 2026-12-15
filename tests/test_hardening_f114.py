@@ -86,3 +86,13 @@ def test_player_input_never_goes_through_isdigit() -> None:
     guarded = ["command/redit.py", "command/equipment.py", "trigger/engine.py", "extras/casino/commands.py", "extras/clanwar/commands.py",
                "extras/joust/commands.py", "extras/wild/commands.py", "extras/favor/triggers.py"]
     assert [f for f in guarded if ".isdigit()" in (root / f).read_text()] == []
+
+
+def test_online_helpers_skip_connecting_players_and_match_names() -> None:
+    """`online_characters` salta chi e' al login (senza personaggio); `find_online` cerca per nome, esatto o per inizio."""
+    from pachimud.common.helpers.online import find_online, online_characters
+
+    ada, boris = NS(name="Ada"), NS(name="Boris")
+    srv = NS(pcs={1: NS(character=ada), 2: NS(character=None), 3: NS(), 4: NS(character=boris)})
+    assert online_characters(srv) == [ada, boris] and online_characters(NS()) == []
+    assert find_online(srv, "ada") is ada and find_online(srv, "bor") is None and find_online(srv, "bor", prefix=True) is boris

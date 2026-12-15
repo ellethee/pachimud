@@ -16,6 +16,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
+from pachimud.api import online_characters
 from pachimud.character.character import Character
 from pachimud import objectives
 from pachimud.fight.responsible import responsible
@@ -101,7 +102,7 @@ def _tell(ch: Character, key: str, **kw: Any) -> None:
 
 def _everyone_online(srv: Any) -> list[Character]:
     """I giocatori connessi."""
-    return [p.character for p in srv.pcs.values() if getattr(p, "character", None)]
+    return online_characters(srv)
 
 
 def announce(srv: Any, key: str, **kw: Any) -> None:

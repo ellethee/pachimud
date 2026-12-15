@@ -6,6 +6,7 @@ import inspect
 from logging import getLogger
 from typing import Any, cast
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.saving import MAX_MORT, is_immortal, max_level
@@ -45,7 +46,7 @@ def _keywords(c: Creature) -> list[str]:
 def _world(ch: Creature) -> list[Creature]:
     """Tutte le creature nel mondo: giocatori collegati e mob."""
     srv = cast(Any, ch.srv)
-    pcs = [p.character for p in list(srv.pcs.values()) if getattr(p, "character", None) is not None]
+    pcs = online_characters(srv)
     return [c for c in (*pcs, *srv.mobs.values()) if getattr(c, "room", None) is not None and not c.room.is_void]
 
 

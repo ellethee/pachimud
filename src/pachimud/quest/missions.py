@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from .registry import get_book
 from .schema import LoaderMissionGiver
+from pachimud.common.helpers.online import online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.saving import max_level
@@ -209,9 +210,8 @@ def is_done(ch: "Character", mission: dict[str, Any]) -> bool:
 
 def _online(ch: "Character", names: list[str]) -> list["Character"]:
     """I personaggi connessi con quei nomi (gli assenti non ricevono nulla)."""
-    pcs = getattr(ch.srv, "pcs", {})
     wanted = {n.lower() for n in names}
-    return [p.character for p in pcs.values() if getattr(p, "character", None) is not None and p.character.name.lower() in wanted]
+    return [c for c in online_characters(ch.srv) if c.name.lower() in wanted]
 
 
 def _grant(who: "Character", pts: int, gold: int) -> None:

@@ -1,5 +1,6 @@
 """Canali e comunicazioni: shout, gossip, auction, commune, whisper, ask e i loro interruttori."""
 
+from pachimud.common.helpers.online import find_online, online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
@@ -27,8 +28,7 @@ def _prefs(ch: Creature) -> list[str]:
 
 def _listeners(ch: Creature) -> list[Creature]:
     """I giocatori collegati (non link dead) diversi da `ch`."""
-    pcs = getattr(ch.srv, "pcs", {})
-    return [p.character for p in list(pcs.values()) if getattr(p, "character", None) is not None and p.character is not ch]
+    return [c for c in online_characters(ch.srv) if c is not ch]
 
 
 def _same_zone(a: Creature, b: Creature) -> bool:
@@ -226,8 +226,7 @@ def noshout(character: Creature, name: str | None = None, *_: str) -> None:
     if not name:
         _toggle(character, "noshout")
         return
-    pcs = getattr(character.srv, "pcs", {})
-    target = next((p.character for p in pcs.values() if p.character.name.lower().startswith(name.lower())), None)
+    target = find_online(character.srv, name, prefix=True)
     if target is None:
         character.message(character.t("commands.channels.noshout.errors.not_found"))
     elif max_level(target) >= max_level(character):

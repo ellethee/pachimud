@@ -23,6 +23,7 @@ from functools import lru_cache
 from random import choice, randint
 from typing import TYPE_CHECKING, Any
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.character.enums import Position
 from pachimud.character.riding import is_humanoid
 from pachimud.character.saving import max_level, no_hassle
@@ -492,7 +493,7 @@ YIELD_EVERY = 500
 
 def _awake_zones(srv: Any) -> frozenset[int]:
     """Le zone dove c'e' almeno un giocatore (anche link dead): `mobs.sleep_empty_zones`."""
-    characters = [p.character for p in srv.pcs.values() if getattr(p, "character", None)]
+    characters = online_characters(srv)
     characters += [c for c, _ in getattr(srv, "linkdead", {}).values()]
     return frozenset(c.room.zone_id for c in characters)
 

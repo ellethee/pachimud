@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from logging import getLogger
 from random import random
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.common.helpers.area import area_from_filename
 from pachimud.config.loader import load_yaml
 from pachimud.object.object import Object
@@ -272,7 +273,7 @@ class ZoneManager(BaseManager):
         for room in self.rooms.values():
             yield from walk(room.objects_present)
         holders = [*self.srv.mob_manager.mobs.values()]
-        holders += [p.character for p in self.srv.pcs.values() if getattr(p, "character", None)]
+        holders += online_characters(self.srv)
         for holder in holders:
             yield from walk([*holder.inventory, *holder.equipped.values()])
 

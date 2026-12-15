@@ -9,6 +9,7 @@ from random import randint
 from statistics import fmean
 from typing import Any, cast
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.character import equipment as eq
 from pachimud.character import preferences as settings
 from pachimud.character.character import Character
@@ -423,7 +424,7 @@ def telepathy(character: Creature, *words: str) -> None:
     elif len(words) < 2:
         ch.message(t("commands.misc.telepathy.who"))
     else:
-        pcs = [p.character for p in cast(Any, ch.srv).pcs.values() if getattr(p, "character", None) is not None]
+        pcs = online_characters(ch.srv)
         victim = next((c for c in pcs if c.name.lower().startswith(words[0].lower()) and can_see(ch, c)), None)
         message = " ".join(words[1:])
         if victim is None:

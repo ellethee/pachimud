@@ -8,6 +8,7 @@ from collections.abc import Awaitable, Callable
 from logging import getLogger
 from typing import TYPE_CHECKING
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.fight.combat import mobile_activity_async, perform_violence_async
 from pachimud.character.regen import tick_character, tick_mob
 from pachimud.object.damage import decay_all
@@ -110,7 +111,7 @@ class Ticker:
                 tick_mob(mob)
             except Exception:  # una creatura rotta non ferma il tick di tutte le altre
                 log.exception("tick: errore per il mob %r", getattr(mob, "name", mob))
-        carriers = [c for p in self.server.pcs.values() if (c := getattr(p, "character", None)) is not None]
+        carriers = online_characters(self.server)
         carriers += [c for c, _ in self.server.linkdead.values()]
         decay_all(self.server.zone_manager.rooms.values(), [*self.server.mobs.values(), *carriers])
         for player in list(self.server.pcs.values()):
@@ -214,7 +215,7 @@ class Ticker:
                     log.exception("salvataggio periodico di %r fallito", getattr(character, "name", "?"))
                     failed.append(getattr(character, "name", "?"))
 
-        characters = [p.character for p in list(self.server.pcs.values()) if getattr(p, "character", None) is not None]
+        characters = online_characters(self.server)
         characters += [c for c, _ in list(self.server.linkdead.values())]  # anche i link dead: un crash non li perde
         await asyncio.gather(*(save(c) for c in characters))
         self.save_alerts.report("characters", failed)

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import Any, cast
 
+from pachimud.common.helpers.online import find_online
 from pachimud.character import rent as rent_mod
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -150,7 +151,7 @@ async def forcerent_cmd(character: Creature, *words: str) -> None:
             await _retire(victim)
         ch.message(ch.t(f"{P}.forcerent.dead", count=len(victims)))
         return
-    victim = next((p.character for p in srv.pcs.values() if getattr(p, "character", None) and p.character.name.lower().startswith(words[0].lower())), None)
+    victim = find_online(srv, words[0], prefix=True)
     if victim is None:
         victim = next((c for n, (c, _) in srv.linkdead.items() if n.lower().startswith(words[0].lower())), None)
     if victim is None:

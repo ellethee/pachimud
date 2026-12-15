@@ -14,6 +14,7 @@ from typing import Any
 
 from sqlalchemy import select
 
+from pachimud.api import online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
@@ -93,7 +94,7 @@ def _tell(ch: Any, key: str, **kw: Any) -> None:
 
 def online(srv: Any) -> list[Character]:
     """I giocatori connessi."""
-    return [p.character for p in srv.pcs.values() if getattr(p, "character", None)]
+    return online_characters(srv)
 
 
 def clan_online(srv: Any, tag: str, circle: bool = False) -> list[Character]:

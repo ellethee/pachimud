@@ -7,6 +7,7 @@ import logging
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Any
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import MAX_COUNTER, Character
 from pachimud.character.classes.abilities import classes_of
 from pachimud.character.creature import Creature
@@ -181,7 +182,7 @@ async def balance(character: Character, *_: str) -> None:
 def _online(ch: Character, name: str) -> Character | None:
     """Il personaggio `name` (senza badare alle maiuscole) se e' nel mondo: connesso o link dead."""
     srv, wanted = ch.srv, name.lower()
-    found = [p.character for p in srv.pcs.values() if getattr(p, "character", None)]
+    found = online_characters(srv)
     found += [c for c, _ in srv.linkdead.values()]
     return next((c for c in found if c.name.lower() == wanted), None)
 

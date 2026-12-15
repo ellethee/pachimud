@@ -2,6 +2,7 @@
 
 from typing import Any, cast
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.prompt import PRESETS
@@ -150,7 +151,7 @@ def where(character: Creature, *words: str) -> None:
         character.message(character.t("commands.players.where.no_where"))
         return
     name = " ".join(words)
-    pcs = [p.character for p in srv.pcs.values() if getattr(p, "character", None) is not None]
+    pcs = online_characters(srv)
     candidates = [*pcs, *srv.mobs.values()]
     found = [
         c for c in candidates

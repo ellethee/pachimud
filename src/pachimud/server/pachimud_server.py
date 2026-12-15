@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from telnetlib3._types import ReaderType
 from telnetlib3.stream_writer import TelnetWriterUnicode as WriterType
 
+from pachimud.common.helpers.online import online_characters
 from pachimud.character.ability_tables import AbilityTables, load_ability_tables
 from pachimud.character.liquids import Liquid, load_liquids
 from pachimud.character.progression import ProgressionTables, load_progression
@@ -284,7 +285,7 @@ class PachimudServer:
                     log.error("Salvataggio di %s interrotto: arresto oltre il tempo massimo.", name)
                     raise
 
-        characters = [p.character for p in list(self.pcs.values()) if getattr(p, "character", None)]
+        characters = online_characters(self)
         characters += [character for character, _ in list(self.linkdead.values())]
         await asyncio.gather(*(save(c) for c in characters))
         return failed

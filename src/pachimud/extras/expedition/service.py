@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
+from pachimud.api import online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.saving import is_immortal
@@ -89,8 +90,7 @@ def _tell(ch: Any, key: str, **kw: Any) -> None:
 
 def members_online(srv: Any, tag: str) -> list[Character]:
     """I membri connessi del clan `tag`, in ordine di nome."""
-    people = (p.character for p in srv.pcs.values() if getattr(p, "character", None))
-    return sorted((c for c in people if clan_of(c) == tag), key=lambda c: c.name)
+    return sorted((c for c in online_characters(srv) if clan_of(c) == tag), key=lambda c: c.name)
 
 
 def _announce(srv: Any, r: Run, key: str, **kw: Any) -> None:
