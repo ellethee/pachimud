@@ -4,7 +4,7 @@ PachiMud: MUD server in Python, DikuMUD tradition. **Reference behaviour is the 
 other MUD families without deciding it first. Content (classes, races, skills, zones, tables, locales) is YAML data under
 `src/pachimud/definitions/`, overridable via `definition_path`, `extra_definition_paths` and Python extensions (`pachimud.extensions`).
 Details live in `docs/` (start from `docs/contenuti.md`, `docs/estendere.md`); don't repeat them here.
-Feature and architecture notes: start from `.okf/index.md` (OKF bundle), open only the concept you need; update it when a feature changes.
+Feature, architecture and code-structure notes: start from `.okf/index.md` (OKF bundle); `.okf/modules/` has one concept per package (key files, flows, extension points, tests). Read the matching concept BEFORE opening code, open only what you need; update it when the code it describes changes.
 
 The web editor is a separate repo, `/dati/luca/muds/pachimudeditor`; it uses `../pachimud` only for equivalence tests.
 

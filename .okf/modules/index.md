@@ -1,0 +1,57 @@
+# Moduli del codice
+
+Un concetto per pacchetto o gruppo di moduli di `src/pachimud/`: file chiave, flussi, punti di estensione, persistenza, test.
+
+- [Account](account.md) — Modello Account (login, password Argon2id, lingua, obiettivi di profilo) in account/
+- [Classi e razze del personaggio](character-classes-races.md) — BaseClass/BaseRace, manager a strati, capacita' di classe e overlay in character/classes e character/race
+- [Persistenza del personaggio](character-persistence.md) — PlayerCharacter, salvataggio dirty/atomico, link_for_save, stati delle estensioni (Character.ext) in character/models.py, character.py, ext_state.py
+- [Creature e Character: il personaggio in memoria](character.md) — Base Creature (PC e mob), Character giocatore, regole di tick, equipaggiamento, livelli, pensione e tabelle in src/pachimud/character/
+- [CLI pachimud (typer)](cli.md) — Punto d'ingresso src/pachimud/__init__.py: comandi serve, db *, json-schema, validate, new, locale *; avvio/arresto del server e codici d'uscita.
+- [Comandi: immortali e amministrazione](command-admin.md) — Comandi degli immortali (wiz, wiz_god), amministrazione/ricarica, editor stanze redit, trigger dei mob; src/pachimud/command.
+- [Comandi: combattimento e abilita](command-combat.md) — Comandi di combattimento, abilita' di classe, psionici, ladri, campo, armi da lancio, oggetti magici, memorize, order; src/pachimud/command.
+- [Comandi: nucleo (registry, injection, YAML)](command-core.md) — Registro dei comandi, parser, injection degli argomenti, definizioni YAML a strati, comandi dichiarati, help e pager; src/pachimud/command e definitions/commands.
+- [Comandi: sociale, informazioni e sessione](command-social.md) — Comandi di canali, posta, bacheche, social, giocatori, stati, sessione, quest, obiettivi, locanda e varie; src/pachimud/command.
+- [Comandi: mondo (movimento, oggetti, negozi, banca)](command-world.md) — Comandi di movimento, esplorazione, porte e contenitori, oggetti, equipaggiamento, negozio, banca, taverna, trasporti e cavalcature; src/pachimud/command.
+- [Common: Registry e helper condivisi](common.md) — Registry (base di ogni punto di estensione) e helper (target, dadi, task, aree, testi, numeri); in src/pachimud/common/.
+- [Configurazione e strati di contenuti](config.md) — PachimudConfig (Pydantic), caricamento di pachimud.yaml, strati di definizioni a deep_merge, cataloghi tables/, logging, JSON Schema; in src/pachimud/config/.
+- [Validazione e strumenti sui contenuti](content.md) — pachimud validate, ricarica a caldo (reload), scaffold (pachimud new), cataloghi di flag e lint di stile: src/pachimud/content/
+- [Database: engine, migrazioni, backup, copia](database.md) — Engine asincrono SQLAlchemy (SQLite/PostgreSQL), Base, registro dei modelli, Syncable, alembic, db init/upgrade/copy/backup/promote; in src/pachimud/database/.
+- [Struttura di definitions/](definitions.md) — Cartelle dei contenuti YAML del pacchetto (classi, razze, skill, tabelle, comandi, locales, zone, testi) e regole di strato: src/pachimud/definitions/
+- [API per le estensioni, hook e registri](extension-api.md) — pachimud.api, hooks.py, extensions.py, registries.py, common/registry.py: punti di estensione Python e loro ciclo di vita
+- [Estensione bounty (taglie e cacciatori)](extra-bounty.md) — Taglie su uccisione di mob PROTECTED, cacciatori di taglie, comandi ransom/hunters; src/pachimud/extras/bounty/.
+- [Estensione challenge](extra-challenge.md) — Sfide uno contro uno con oggetto in palio, PKILL ammesso durante la sfida; in src/pachimud/extras/challenge
+- [Estensione clan](extra-clan.md) — Clan: fondazione, livelli sociale e militare, diario, gloria, elezione Capiclan, canali; in src/pachimud/extras/clan
+- [Struttura dell'estensione clanwar](extra-clanwar.md) — Codice delle guerre di clan (War, WARS, tabella clan_war, settings, death_save); src/pachimud/extras/clanwar/.
+- [Struttura dell'estensione favor](extra-favor.md) — Codice dell'estensione favor (divinita', favore, altare, trigger); src/pachimud/extras/favor/.
+- [Estensione invasion: struttura del codice](extra-invasion.md) — Invasioni di zona: file, calendario, eventi, schema YAML, controlli validate; in src/pachimud/extras/invasion
+- [Struttura dell'estensione joust](extra-joust.md) — Codice delle giostre di clan (arene, squadre, death_save, GMCP Clan.Joust); src/pachimud/extras/joust/.
+- [Estensione market](extra-market.md) — Mercato: ruoli, punti, raccolta, produzione, bancarella, inserzioni, licenza di Mercante; in src/pachimud/extras/market
+- [Struttura dell'estensione maze](extra-maze.md) — Codice dei labirinti a runtime (build, istanze, azioni trigger mpgenerate/mpdestroy/mpclean); src/pachimud/extras/maze/.
+- [Struttura dell'estensione mercenary](extra-mercenary.md) — Codice dei mercenari (agenzia, assoldo, paga oraria, campi mob mercenary/agency); src/pachimud/extras/mercenary/.
+- [Estensione necromancer (anime e magie)](extra-necromancer.md) — Classe Necromante, anime immagazzinate, magie di necromanzia in YAML+Python; src/pachimud/extras/necromancer/.
+- [Estensione runes (rune e oggetti runati)](extra-runes.md) — Rune come punti merito, oggetti runati personali, sacrifice, runemount; src/pachimud/extras/runes/.
+- [Estensione wild](extra-wild.md) — Wilderness: blocchi di celle create su richiesta da wild*.yaml, mappa, GMCP Wild.Info; in src/pachimud/extras/wild
+- [Estensioni opzionali, convenzioni ed elenco](extras-overview.md) — Struttura comune di pachimud.extras.* (register, setup, models, api, tabelle ext_*, extension_settings) e una riga per ogni estensione
+- [Combattimento: colpi, danno, round, soffi, tiro a distanza](fight.md) — Motore di combattimento (hit, damage, round, fuga, odio, resistenze, soffi dei mob, proiettili); src/pachimud/fight/
+- [Localizzazione (i18n)](i18n.md) — Translator, cataloghi YAML a strati per lingua, segnaposto, preposizioni articolate, comandi pachimud locale; in src/pachimud/i18n/.
+- [Messaggi: bacheche e posta](messages.md) — BoardStore (bacheche con copia in memoria) e posta fra giocatori su DB in messages/
+- [Migrazioni alembic](migrations.md) — Catena delle 48 revisioni alembic e come vengono applicate: src/pachimud/migrations/ e database/migrate.py
+- [Mob e comportamento dei mob vivi](mob.md) — Prototipi LoaderMob, istanza Mob (Creature), giro dei mob vivi (vagare, inseguire, raccogliere, aiutare, aggressione); in src/pachimud/mob/
+- [Cavalcature personali (codice)](mount.md) — Schema dello stalliere e stato delle cavalcature personali del personaggio (acquisto, richiamo, box, morte, affitto); in src/pachimud/mount/
+- [NPC: dialogo con LLM](npc.md) — Dialogue: risposte dei mob con persona tramite LLM locale (Ollama/OpenAI-compatibile) in npc/dialogue.py
+- [Oggetti, trappole e danno all'equipaggiamento](object.md) — Prototipi YAML (unione discriminata per object_type), istanze Object, trappole, danno/marcimento degli oggetti; in src/pachimud/object/
+- [Obiettivi di profilo](objectives.md) — Catalogo (tables/objectives.yaml) e avanzamento degli obiettivi sull'account: src/pachimud/objectives/
+- [Quest di zona e missioni (codice)](quest.md) — Schema YAML, registro per server, stato per personaggio delle quest e missioni degli assegnatari; in src/pachimud/quest/
+- [GMCP: router, supports, pacchetti](server-gmcp.md) — Struttura del GMCP: GMCPRouter, route Core.* e *.Get, Core.Supports, payload e sync del client italiano; in server/gmcp/.
+- [Difese del server (security)](server-security.md) — Throttle dei login, limite connessioni per IP, creazione account, secchio dei comandi, tetti su righe, GMCP e buffer; in server/security.py.
+- [Server di gioco: connessione, Player, Ticker](server.md) — PachimudServer (stato globale, avvio/arresto, link dead), Player (una connessione), Login, Ticker a pulse, metriche, MSSP/MCCP/PROXY, colori; in src/pachimud/server/.
+- [Negozi e negozianti](shop.md) — Un mob con shop: nel YAML e' un negoziante; prezzi col Carisma, orari in ora mud, scorte, handler Python; in src/pachimud/shop/
+- [Magie con handler Python](skill-spells.md) — Handler Python delle magie che i dati YAML non descrivono: elenco per modulo in src/pachimud/skill/
+- [Skill e magie: dati YAML, lancio, effetti, azioni](skill.md) — Come una skill/magia e' definita (definitions/skills/*.yaml), caricata (SkillManager), lanciata (cast) ed eseguita (effects, action, handler); src/pachimud/skill/
+- [Social](social.md) — Emote predefiniti da YAML (tables/socials*.yaml), caricamento e registrazione come comandi in social/
+- [Spec proc: procedure speciali di mob, oggetti, stanze](spec.md) — Registro, catalogo YAML e smistamento degli eventi delle spec_proc (spec:); src/pachimud/spec/
+- [Mappa dei test](tests.md) — Organizzazione di tests/: file di supporto, fixture, snapshot di equivalenza (tests/data/*.json.gz), marker e convenzioni
+- [Trasporti pubblici (carrozze e battelli)](transport.md) — Linee di mezzi che vanno avanti e indietro tra fermate, in YAML transport*.yaml; stato in memoria, un giro al secondo; in src/pachimud/transport/
+- [Motore dei trigger (struttura del codice)](trigger.md) — Schema, motore, condizioni, comandi MP, programmi e registro di estensione dei trigger di mob, oggetti e stanze; in src/pachimud/trigger/
+- [Orologio di gioco, meteo, luce ed eventi](weather.md) — Tempo mud dall'orologio reale, meteo a pressione, luce globale, bus di eventi (hour, kill, death...) per mob ed estensioni; in src/pachimud/weather/
+- [Zone, stanze e reset](zone.md) — Caricamento pigro di zone e stanze da YAML, reset periodici, correnti/teletrasporti, SAVE_ROOM, editor redit; in src/pachimud/zone/

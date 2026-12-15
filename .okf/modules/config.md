@@ -1,0 +1,67 @@
+---
+type: Module
+title: Configurazione e strati di contenuti
+description: "PachimudConfig (Pydantic), caricamento di pachimud.yaml, strati di definizioni a deep_merge, cataloghi tables/, logging, JSON Schema; in src/pachimud/config/."
+tags: [config, yaml, layers]
+status: stable
+generated:
+  by: claude-code/sonnet-5.5
+  at: "2026-12-15T12:00:00Z"
+sources:
+  - id: src
+    resource: /src/pachimud/config/
+---
+# Configurazione e strati di contenuti
+
+## Scopo
+Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.yaml` -> `PachimudConfig`); (2) il meccanismo degli **strati di contenuti** (cartelle `definitions` sovrapposte, fuse per id). La panoramica dei livelli e' in `/architecture/content-layers.md`.
+
+## File chiave
+| file | ruolo | simboli |
+|---|---|---|
+| `config/schema/pachimud.py` | modello della configurazione | `PachimudConfig` e sotto-modelli: `LivectlConfig`, `MobsConfig`, `MobSavingThrowsConfig`, `PerformanceConfig`, `TriggersConfig`, `InvasionsConfig`, `MountsConfig`, `SecurityConfig`, `MsspConfig`, `ProtocolsConfig`, `LlmConfig` |
+| `config/loader.py` | lettura del file | `load_pachimud_config`, `load_yaml`, `rebase_paths` |
+| `config/layers.py` | strati di definizioni | `deep_merge`, `load_layered` |
+| `config/tables.py` | cataloghi `definitions/tables/*.yaml` | `register`, `apply_tables`, `read`, `parse`, `trial`, `current_roots`, `MODELS` |
+| `config/yaml_loader.py` | lettore YAML sicuro | `YamlLoader` (chiave doppia = errore) |
+| `config/paths.py` | primo strato | `PACKAGED_DEFINITIONS` |
+| `config/json_schema.py` | JSON Schema degli YAML | `SCHEMAS`, `export_json_schemas`, `DEFAULT_OUT_DIR` |
+| `config/logging.py` | logging | `LOGGING_CONFIG`, `apply_logging_config` |
+| `config/schema/loadable_definition.py` | base di definizioni caricabili (legge solo `definition_path`) | `LoadableDefinition` |
+
+## Caricamento (`load_pachimud_config`)
+1. YAML con `YamlLoader`; `rebase_paths` risolve `definition_path` ed `extra_definition_paths` relativi rispetto alla cartella del file (cosi' `--cfg-path` funziona da ovunque).
+2. `TypeAdapter(PachimudConfig).validate_python`.
+3. Chiavi sconosciute (`content.keycheck.unknown_keys`) = avviso con suggerimento "forse volevi", **non** errore.
+- `database_url`: `${VAR}` espanso dall'ambiente (variabile mancante = errore, meglio che password vuota); con `+asyncpg` `sslmode=` diventa `ssl=`.
+- `PachimudConfig.definition_roots` (property): ordine di applicazione = `PACKAGED_DEFINITIONS`, `definitions_path` delle estensioni, `definition_path`, `extra_definition_paths`; duplicati contati una volta. E' la lista usata da tabelle, classi, razze, skill, comandi, zone, locales.
+- `content_validate` ha alias `validate`; `logging` e `exits_colors` hanno alias omonimo; `extension_settings` e' un dict per nome breve di estensione (ognuna lo valida col proprio modello).
+- Sezioni principali: `host/port`, `idle_timeout`, `linkdead_timeout`, `pulse_ms/pulse_tick/pulse_save/pulse_violence/pulse_mobile/pulse_zone`, `secs_per_mud_hour`, `time_epoch`, `start_room`, `default_language`, `database_url`, `pvp`, `choose_attrs_priority`, `reports_dir`, `performance`, `security`, `protocols`, `livectl`, `llm`, `mobs`, `triggers`, `invasions`, `mounts`. Aggiungere un'impostazione di nucleo = campo con default nel modello giusto + riga in `pachimud.yaml.example` + `uv run pachimud json-schema`.
+
+## Strati (`layers.py`)
+- `load_layered(roots, subdir, id_key, pattern="*.yaml", skip_dotted, on_error, origins)`: legge `<root>/<subdir>/*.yaml` in ordine; stesso id = sostituzione; `extends: <id>` = fusione sopra quell'elemento (poi `extends` sparisce); `skip_dotted` ignora `nome.lingua.yaml`; `on_error` raccoglie invece di fermare (usato da `validate`); `origins` ricorda il file che ha definito l'id.
+- `deep_merge(base, patch)`: dict fusi campo per campo, liste e scalari sostituiti; `+campo: [..]` aggiunge senza doppioni, `-campo: [..]` toglie, `-campo: ~` elimina il campo (o la voce di un catalogo).
+
+## Cataloghi `tables/` (`tables.py`)
+- Un modulo che usa un catalogo chiama `register(nome, ModelloPydantic, installa)`: legge subito gli strati correnti, valida e chiama `installa` (aggiorna dict/liste **sul posto**: chi li ha importati vede i valori nuovi).
+- `apply_tables(roots)` (chiamata da `PachimudServer.__init__` e dalle ricariche) rilegge tutto: tutto-o-niente, se un file e' errato restano i valori di prima. `trial(roots, on_error)` applica per un blocco e ripristina (usato da `validate`). Letture in cache per (percorso, mtime).
+- I cataloghi si controllano con `content/tablecheck.py`; gli schemi di tutti i `MODELS` finiscono in `table-<nome>.json`.
+
+## JSON Schema (`json_schema.py`)
+`SCHEMAS` mappa nome file -> modello (pachimud, character-class, race, zone, rooms, mobs, objects, quests, programs, transports, resets, skill); `export_json_schemas` aggiunge `commands`, `table-*`, i file di zona delle estensioni (`hooks.ZONE_FILES`), i campi mob/oggetto delle estensioni (`MOB_FIELDS`, `OBJECT_FIELDS`), `flags.json`, `specs.json`. Cartella di default `config/schema/json-schema/`. CLI: `pachimud json-schema [--cfg-path]` (`/modules/cli.md`).
+
+## Logging (`logging.py`)
+`LOGGING_CONFIG` (console INFO + file `app.log` rotante, handler file `delay=True`); `apply_logging_config(cfg.logging)` regola `level`, `file`, `max_bytes`, `backup_count`; `metrics_interval` e' letto da `run_server`.
+
+## Trappole
+- `config` importa `pachimud.extensions` e non deve importare `content` a livello di modulo (ciclo): `load_pachimud_config` importa `unknown_keys` in funzione; `validate:` e' un dict per lo stesso motivo.
+- Il YAML duplicato (stessa chiave) e' un errore voluto, non un bug.
+- `LoadableDefinition.load_definition` usa `get_server().cfg.definition_path` (solo cartella principale, non gli strati): da verificare se e' ancora usato (nessun'altra occorrenza nel pacchetto al momento della lettura).
+
+## Test
+`tests/test_layers.py`, `test_tables.py`, `test_unknown_keys.py`, `test_docker.py`, `test_example_pack.py`, `test_content.py`.
+
+## Collegamenti
+`/architecture/content-layers.md`, `/modules/server.md`, `/modules/i18n.md`, `/modules/cli.md`, `/modules/content.md`; `docs/contenuti.md`, `docs/estendere.md`, `docs/gestione-server.md`.
+
+[^src]: letti: tutto `config/` (`schema/pachimud.py`, `loader.py`, `layers.py`, `tables.py`, `yaml_loader.py`, `paths.py`, `json_schema.py`, `logging.py`, `schema/loadable_definition.py`).
