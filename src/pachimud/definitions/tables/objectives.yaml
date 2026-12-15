@@ -1,6 +1,6 @@
 # I 49 obiettivi di profilo (48 del manuale e `flagello_dei_clan` delle guerre di clan).
 # `counter`: la grandezza che il gioco misura (la fa avanzare il codice con `objectives.add(ch, <counter>)`); senza, l'obiettivo
-# non si misura ancora. `target`: il traguardo finale (il livello V; per ora definito solo per quattro obiettivi): senza,
+# non si misura ancora. `target`: il traguardo finale (il livello V; definito solo per gli obiettivi di cui la descrizione dice il numero o che sono un singolo atto): senza,
 # l'obiettivo conta ma non si completa. `distinct: true`: conta i personaggi distinti del profilo (`objectives.once`).
 # Nomi e descrizioni sono nei cataloghi di traduzione (`objectives.items.<id>.name` e `.desc`).
 # Uno strato dopo aggiunge un obiettivo con un id nuovo, ne ridefinisce i campi con uno che c'e' gia', lo toglie con `-id: ~`.
@@ -13,13 +13,13 @@ objectives:
   sterminatore:            {counter: adept_kills}
   stacanovista:            {}
   cacciatore_di_draghi:    {}
-  braccio_destro:          {counter: missions}
-  manigoldo_seriale:       {counter: bounties_cleared}
+  braccio_destro:          {counter: missions, target: 1}
+  manigoldo_seriale:       {counter: bounties_cleared, target: 1}
   signore_delle_giostre:   {counter: joust_points, target: 200}
   signore_della_guerra:    {}
   flagello_dei_clan:       {counter: war_points, target: 100}
   guardiano_dimensionale:  {}
-  gladiatore:              {counter: duel_wins}
+  gladiatore:              {counter: duel_wins, target: 1}
   maestro_di_gilda:        {}
   sopravvissuto:           {}
   stilista:                {}
@@ -32,14 +32,14 @@ objectives:
   artificiere:             {}
   predatore_di_anime:      {}
   il_furore_di_ugarit:     {}
-  stalliere:               {counter: mounts_bought}
+  stalliere:               {counter: mounts_bought, target: 1}
   cacciatore_di_nonmorti:  {}
   cacciatore_di_infernali: {}
   cerusico:                {}
   impalatore:              {}
   gestore_di_maneggio:     {counter: mount_kinds, distinct: true}
   collezionista_di_rarita: {}
-  gambero_rosso:           {counter: meals}
+  gambero_rosso:           {counter: meals, target: 1}
   nababbo:                 {}
   miracolato:              {}
   sarto:                   {}
@@ -48,9 +48,9 @@ objectives:
   manolesta:               {}
   l_unione_fa_la_forza:    {}
   sperimentatore:          {}
-  vigilante:               {counter: invasion_defences}
-  asportatore_di_scalpi:   {counter: scalps_taken}
+  vigilante:               {counter: invasion_defences, target: 1}
+  asportatore_di_scalpi:   {counter: scalps_taken, target: 1}
   duro_e_puro:             {}
   assistente_fabbro:       {}
   bancario:                {counter: bank_credits}
-  svizzero:                {counter: safeboxes}
+  svizzero:                {counter: safeboxes, target: 1}

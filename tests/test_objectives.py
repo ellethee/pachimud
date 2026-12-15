@@ -35,7 +35,8 @@ def _clean() -> None:
 
 def test_catalog_has_the_49_objectives_of_the_manual() -> None:
     assert len(OBJECTIVES) == 49 and len(BY_ID) == 49
-    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000, "signore_delle_giostre": 200, "flagello_dei_clan": 100}
+    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000, "signore_delle_giostre": 200, "flagello_dei_clan": 100,
+                                                                     "braccio_destro": 1, "manigoldo_seriale": 1, "gladiatore": 1, "stalliere": 1, "gambero_rosso": 1, "vigilante": 1, "asportatore_di_scalpi": 1, "svizzero": 1}
 
 
 def test_every_objective_has_name_and_description_in_both_languages() -> None:
@@ -85,7 +86,7 @@ def test_command_lists_and_compares() -> None:
     a, said = _pg("Uno")
     b, _ = _pg("Due", account=Account(username="v", password_hash="x"))
     a.srv.pcs = {"Due": NS(character=b)}  # type: ignore[union-attr]
-    objectives.add(a, "missions", 3)
+    objectives.add(a, "adept_kills", 3)  # senza traguardo: niente avviso di completamento prima dell'elenco
     cmd.objectives_cmd(a)
     assert said[0].startswith("commands.objectives.objectives.header") and len(said) == 1 + 2 * 49  # una riga per l'obiettivo e la descrizione
     cmd.objectives_cmd(a, "Due")

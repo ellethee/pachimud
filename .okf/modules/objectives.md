@@ -35,7 +35,7 @@ Contatori e traguardi per **account** (non per personaggio): ogni azione di qual
 - Struttura di `Account.objectives` (JSON): `{"counters": {}, "seen": {}, "done": {}}`.
 - **Salvataggio**: `add`/`once` marcano `DIRTY[account.id]`; `flush()` (chiamata da `server/tick.py` nel giro di salvataggio e da `server/pachimud_server.py` all'arresto, dopo i personaggi) fa `UPDATE account SET objectives`; in errore rimette in `DIRTY` e ritorna i nomi falliti; su `BaseException` (arresto) rimette tutto.
 - Chi produce contatori (grep `objectives.add`/`once`): `fight/combat.py`, `command/quests.py`, `quest/missions.py`, `quest/state.py`, `mount/personal.py`, `command/bank.py`, `command/tavern.py`, `extras/{bounty,clanwar,invasion,joust,wild}`; le estensioni aggiungono obiettivi con id nuovi nel loro `definitions_path`.
-- Nota: `add` accetta anche contatori senza voce nel catalogo (es. `bank_credits`, `safeboxes`, `meals` in `command/bank.py`/`tavern.py`): si contano ma nessun obiettivo li legge.
+- Con `target: 1` (un solo atto, come dice la descrizione): `braccio_destro`, `manigoldo_seriale`, `gladiatore`, `stalliere`, `gambero_rosso`, `vigilante`, `asportatore_di_scalpi`, `svizzero`. Hanno il contatore ma non il traguardo (non si completano): `sterminatore`, `bancario`, `gestore_di_maneggio` (il numero non sta nella descrizione). Gli altri obiettivi non hanno ancora un contatore.
 - Contatori noti (da YAML): `adept_characters`, `zone_quests`, `legend`, `experience`, `adept_kills`, `missions`, `bounties_cleared`, `joust_points`, `war_points`, `duel_wins`, `mounts_bought`, `mount_kinds`.
 
 ## Punti di estensione
