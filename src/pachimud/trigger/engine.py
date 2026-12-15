@@ -567,7 +567,17 @@ def fire(owner: Any, type_: str, actor: Creature | None = None, text: str = "", 
     finally:
         _depth -= 1
         _active.discard(id(owner))
+    if fired and type_ in ("listen", "speech", "tell") and getattr(owner, "is_mob", False) and actor is not None:
+        _gmcp_event(owner, actor, type_)
     return fired
+
+
+def _gmcp_event(mob: Any, actor: Creature, type_: str) -> None:
+    """`MP.Event` per il client grafico italiano di chi ha parlato: un mob ha reagito (`listen`/`speech` 2, `tell` 4)."""
+    from pachimud.server.gmcp import italian  # in funzione: rompe un ciclo di import
+
+    data = italian.look_event("mob", getattr(mob, "vnum", 0), getattr(mob, "short_description", "") or mob.name)
+    italian.emit(actor, "MP.Event", {"evento": italian.MP_EVENTS[type_], "elemento": data["tipo"], "vnum": data["vnum"], "descr": data["descr"]})
 
 
 def fight_objects(who: Creature, other: Creature, type_: str, holder: Creature) -> None:

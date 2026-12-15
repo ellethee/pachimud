@@ -49,9 +49,13 @@ Prima dell'inizio non c'e' PKILL. La morte per altre cause (veleno, mob) non da'
 
 `Character.clan_military` (livello militare, riempito da `sync_online` come `clan_social`) e la sezione generica `extension_settings`.
 
+## GMCP
+
+Il pacchetto `Clan.War` (`docs/gmcp.md`) dice al client grafico italiano stato, avversario, punti e minuti della guerra del suo clan.
+
 ## Non fatto
 
-- Resa anticipata, tregue, alleanze, guerre a piu' clan, classifica; GMCP `Clan.War` (resta tra i pacchetti da fare).
+- Resa anticipata, tregue, alleanze, guerre a piu' clan, classifica.
 - Le sigle dei clan sono testo nella tabella: un clan sciolto in guerra lascia la guerra, che finisce comunque (nessuna gloria a chi non c'e' piu').
 - Il conteggio e' per uccisione di un giocatore avversario: niente punti per chi muore senza un uccisore.
 - Non e' stata provata in un server vivo (solo test su un mondo finto e su un DB in memoria).

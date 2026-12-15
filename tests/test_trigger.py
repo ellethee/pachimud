@@ -52,6 +52,19 @@ def test_fire_expands_variables(done: list[tuple[str, ...]]) -> None:
     assert done == [("say", "Ciao", "Luca,", "dici", "aiuto", "$")]
 
 
+def test_mp_event_per_il_client_italiano(done: list[tuple[str, ...]]) -> None:
+    sent: list[tuple[str, Any]] = []
+    speaker = NS(name="Luca", player=NS(gmcp_italian=True, send_gmcp=lambda package, data=None, force=False: sent.append((package, data))))
+    mob = FakeMob(trig())
+    mob.is_mob, mob.vnum, mob.short_description = True, 4001, "il vecchio bardo"  # type: ignore[attr-defined]
+    assert engine.fire(mob, "speech", speaker, "ciao")  # type: ignore[arg-type]
+    assert sent == [("MP.Event", {"evento": 2, "elemento": "mob", "vnum": 4001, "descr": "il vecchio bardo"})]
+    speaker.player.gmcp_italian = False
+    sent.clear()
+    engine.fire(mob, "speech", speaker, "ciao")  # type: ignore[arg-type]
+    assert sent == []
+
+
 def test_other_types_do_not_fire(done: list[tuple[str, ...]]) -> None:
     assert not engine.fire(FakeMob(trig()), "greet")  # type: ignore[arg-type]
     assert done == []

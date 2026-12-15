@@ -274,6 +274,8 @@ class Player:
             self.send_message(self.t("commands.explore.look.errors.no_room"))
             return
         exits = not moved or self.character is not ch or is_on(ch, "autouscite")  # `imposto autouscite`: dopo un movimento
+        if self.gmcp_italian and self.character is ch:  # prima del testo: il client le legge alla riga delle uscite
+            italian.send_room_lists(self)
         self.write(ch.room.show(ch, brief=moved and "brief" in getattr(ch, "preferences", ()), exits=exits) + "\r\n")
 
         follow_trace(ch)

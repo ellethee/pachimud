@@ -217,6 +217,8 @@ class PlayerCharacter(Base):
     """Missioni degli assegnatari: punti, statistiche, pausa e missione in corso (`quest/missions.py`)."""
     trigger_vars: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
     """Variabili persistenti dei trigger (`mpsetvar`, `mpaddvar`; condizione `pvar`): nome -> testo, al massimo 50 da 200 caratteri."""
+    layout: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """`Config.Layout` del client grafico italiano: `interfaccia` (0-2), `profilo` (40 caratteri) e `chiave_univoca` (64), impostati dal client."""
     personal_mounts: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
     """Cavalcature personali (`docs/cavalcature.md`): `{"owned": [{"mob": vnum, "name": str, "color": str, "dead": bool, "hp": int|None,
     "mv": int|None, "parked": ts|None}], "active": indice|None}`."""

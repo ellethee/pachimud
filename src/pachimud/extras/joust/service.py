@@ -307,3 +307,22 @@ def stats_line(ch: Character) -> tuple[str, dict[str, Any]] | None:
     left = max(0, int(j.until - now()))
     return f"status_{j.stage}", {"host": j.host.upper(), "guest": j.guest.upper(), "a": j.score.get(j.host, 0), "b": j.score.get(j.guest, 0),
                                  "seconds": left, "minutes": left // 60}
+
+
+STAGES = {"offer": "offerta", "prepare": "preparazione", "fight": "combattimento"}
+"""Fase della giostra -> parola di `Clan.Joust.fase`."""
+
+
+def gmcp_info(player: Any) -> dict[str, Any]:
+    """`Clan.Joust` (client grafico italiano): la giostra in cui e' il clan del giocatore; fuori da una giostra `in_corso` 0, `nessuna` e il resto vuoto.
+    `in_piedi` conta chi non e' ancora eliminato nelle due squadre; `minuti` e' il tempo alla fine della fase."""
+    ch = player.character
+    tag = clan_of(ch)
+    j = involved(tag) if tag else None
+    if tag is None or j is None:
+        return {"in_corso": 0, "fase": "nessuna", "arena": "", "clan": tag or "", "avversario": "", "punti": 0, "punti_avversario": 0,
+                "in_piedi": 0, "in_piedi_avversario": 0, "minuti": 0}
+    other = j.guest if tag == j.host else j.host
+    return {"in_corso": int(j.stage == "fight"), "fase": STAGES.get(j.stage, j.stage), "arena": j.arena.name, "clan": tag.upper(), "avversario": other.upper(),
+            "punti": j.score.get(tag, 0), "punti_avversario": j.score.get(other, 0), "in_piedi": j.standing(tag), "in_piedi_avversario": j.standing(other),
+            "minuti": max(0, int(j.until - now())) // 60}

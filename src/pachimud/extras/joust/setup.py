@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from pachimud.api import command_interceptor, death_save, on_event, pvp_allowed, quit_blocker, zone_file, zone_loader
+from pachimud.api import command_interceptor, death_save, gmcp_package, on_event, pvp_allowed, quit_blocker, zone_file, zone_loader
 from pachimud.config.loader import load_yaml
 from pachimud.extras.joust import service
 from pachimud.extras.joust.check import check_arenas
@@ -27,3 +27,4 @@ def setup() -> None:
     command_interceptor(service.intercept)
     on_event("second", service.update)
     on_event("login", service.rescue)
+    gmcp_package("Clan.Joust")(service.gmcp_info)

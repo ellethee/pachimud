@@ -290,3 +290,20 @@ def stats_line(ch: Character) -> tuple[str, dict[str, Any]] | None:
     left = max(0, int((target - now()).total_seconds()))
     return f"status_{w.state}", {"host": w.host.upper(), "guest": w.guest.upper(), "a": w.score.get(w.host, 0), "b": w.score.get(w.guest, 0),
                                  "hours": left // 3600, "minutes": left % 3600 // 60}
+
+
+WAR_STATES = {"offer": "offerta", "scheduled": "programmata", "active": "attiva"}
+"""Stato della guerra -> parola di `Clan.War.stato`."""
+
+
+def gmcp_info(player: Any) -> dict[str, Any]:
+    """`Clan.War` (client grafico italiano): la guerra in cui e' il clan del giocatore; fuori da una guerra `in_corso` 0, `nessuna` e il resto vuoto.
+    `minuti` e' il tempo all'inizio (guerra programmata) o alla fine (guerra attiva), in minuti."""
+    ch = player.character
+    tag = clan_of(ch)
+    w = involved(tag) if tag else None
+    if tag is None or w is None:
+        return {"in_corso": 0, "stato": "nessuna", "clan": tag or "", "avversario": "", "punti": 0, "punti_avversario": 0, "minuti": 0}
+    target = w.end_at if w.state == "active" else w.start_at
+    return {"in_corso": int(w.state == "active"), "stato": WAR_STATES.get(w.state, w.state), "clan": tag.upper(), "avversario": w.other(tag).upper(),
+            "punti": w.score.get(tag, 0), "punti_avversario": w.score.get(w.other(tag), 0), "minuti": max(0, int((target - now()).total_seconds())) // 60}

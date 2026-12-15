@@ -13,11 +13,11 @@ import zlib
 from typing import TYPE_CHECKING, Any
 
 from pachimud.character.enums import Sex
-from pachimud.character.equipment import equip_bonus, mods_mask
+from pachimud.character.equipment import equip_bonus, flags as wear_flags, mods_mask
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.saving import max_level
 from pachimud.hooks import GMCP_PACKAGES, VITALS_FIELDS
-from pachimud.fight.combat import armor_class, group_members, tables
+from pachimud.fight.combat import armor_class, group_members, has_flag, tables
 from pachimud.fight.immunity import holds_immune
 from pachimud.object.enums import ObjectWearPosition as P
 
@@ -76,6 +76,17 @@ RESISTANCES = {
     ResistanceFlags.ACID: "ACIDO", ResistanceFlags.POISON: "VELENO", ResistanceFlags.NEGATIVE: "RISUCCHIO", ResistanceFlags.CHARM: "INCANTARE",
 }
 """`ResistanceFlags` -> nome di `Char.Sri`; `BLOCCO` viene da `holds_immune`; SONNO, GAS, ELEMENTI, SILENZIO e VORPAL nel gioco non li concede niente."""
+WEAR_NUMBERS = {"FINGER": 1, "NECK": 3, "BODY": 5, "HEAD": 6, "LEGS": 7, "FEET": 8, "HANDS": 9, "ARMS": 10, "SHIELD": 11, "ABOUT": 12,
+                "WAIST": 13, "WRIST": 14, "BACK": 18, "EAR": 19, "EYE": 21, "EYES": 21}
+"""Flag di indossabilita' -> numero di `posizione` di `Char.Inv`, `Room.Objs` e `Shop.Objs` (il client sceglie l'icona; -1 = non si indossa)."""
+WEAR_LOSS = (("perfetto", "eccellenti"), ("leggera", "buoni"), ("media", "scarsi"), ("grave", "rotti"))
+"""Fasce di usura -> (`usura`, `danneggiamento`) di `Char.Eq`: nessuna perdita, meno di un terzo, meno di due terzi, oltre."""
+LOOK_TYPES = {"room": "stanza", "mob": "mob", "object": "oggetto", "player": "giocatore"}
+"""Chi si guarda -> `tipo` di `Char.Look` e di `MP.Event.elemento`."""
+MP_EVENTS = {"listen": 2, "speech": 2, "tell": 4}
+"""Trigger -> `MP.Event.evento` (2 ascolta, 4 tell; l'8 e' il gossip, che PachiMud non ha come trigger)."""
+MOB_PEACEFUL, MOB_GENERIC, MOB_AGGRESSIVE, PC_MORTAL, PC_IMMORTAL = 3, 2, 4, 0, 1
+"""`Room.Chars.id`: 0 mortale, 1 immortale, 2 mob generico, 3 mob pacifico, 4 mob aggressivo."""
 DEATH_BODY = 1
 """`Char.Death.tipo`: 1 corpo, 2 ossa, 3 resti, 4 tentacolo (PachiMud lascia sempre il cadavere)."""
 
@@ -196,17 +207,39 @@ def char_sri(character: Character) -> list[dict[str, str]]:
     return out + ([{"nome": "BLOCCO", "tipo": "immunita'"}] if holds_immune(character) else [])
 
 
+def wear_loss(item: Object) -> float:
+    """Quanto e' rovinato `item` da 0 a 1: un'arma ha perso `state["wear"]` facce del dado, un'armatura punti di CA."""
+    if item.proto.object_type == "ARMOR":
+        base = getattr(item.proto, "armor_class", 0) or 0
+        return min(1.0, max(0, base - item.armor_class) / base) if base > 0 else 0.0
+    sides = getattr(item.proto, "die_size", 0) or 0
+    return min(1.0, item.state.get("wear", 0) / sides) if sides > 0 else 0.0
+
+
+def wear_band(item: Object) -> tuple[str, str]:
+    """(`usura`, `danneggiamento`) di `Char.Eq` dalla perdita di `wear_loss`."""
+    loss = wear_loss(item)
+    return WEAR_LOSS[0 if loss <= 0 else 1 if loss < 1 / 3 else 2 if loss < 2 / 3 else 3]
+
+
+def wear_number(item: Object) -> int:
+    """`posizione` dell'oggetto per il client (dove si indossa), -1 se non si indossa."""
+    return next((WEAR_NUMBERS[f] for f in sorted(wear_flags(item)) if f in WEAR_NUMBERS), -1)
+
+
+def yes_no(value: bool) -> str:
+    """`si` o `no` (`runato`, `riforgiato`, `trattato`)."""
+    return "si" if value else "no"
+
+
 def eq_event(pos: P, item: Object, action: int) -> dict[str, Any]:
-    """`Char.Eq`: `azione` 1 indossato, 2 tolto. PachiMud non ha usura ne' rune: `danneggiamento` `eccellenti`, `usura` `perfetto`, `no` gli altri."""
+    """`Char.Eq`: `azione` 1 indossato, 2 tolto; usura e danneggiamento dalla perdita dell'oggetto, `runato`/`riforgiato`/`trattato` dai suoi flag."""
+    wear, damage = wear_band(item)
     return {
-        "azione": action, "posizione": SLOTS.get(pos, pos.name.lower()), "oggetto": item.short_description, "danneggiamento": "eccellenti",
-        "usura": "perfetto", "riforgiato": "no", "runato": "no", "trattato": "no", "tipo": object_type(item),
+        "azione": action, "posizione": SLOTS.get(pos, pos.name.lower()), "oggetto": item.short_description, "danneggiamento": damage,
+        "usura": wear, "riforgiato": yes_no(item.is_reforged), "runato": yes_no(item.is_runed), "trattato": yes_no(item.is_treated),
+        "tipo": object_type(item),
     }
-
-
-def eq_snapshot(character: Character) -> dict[str, Object]:
-    """Gli oggetti indossati per nome dello slot."""
-    return {SLOTS.get(pos, pos.name.lower()): item for pos, item in character.equipped.items()}
 
 
 def eq_all(character: Character) -> list[dict[str, Any]]:
@@ -222,9 +255,77 @@ def eq_at(character: Character, index: int) -> list[dict[str, Any]]:
     return [eq_event(pos, item, 1)] if pos is not None and item is not None else []
 
 
+def object_row(item: Object) -> dict[str, Any]:
+    """Una riga di `Char.Inv`, `Room.Objs` e `Shop.Objs`: nome, tipo e dove si indossa (`posizione`, -1 se non si indossa)."""
+    return {"oggetto": item.short_description, "tipo": object_type(item), "posizione": wear_number(item)}
+
+
 def char_inv(character: Character) -> list[dict[str, Any]]:
-    """`Char.Inv`: l'inventario; `posizione` e' il numero d'ordine (da 1), il formato non e' noto."""
-    return [{"oggetto": item.short_description, "tipo": object_type(item), "posizione": i} for i, item in enumerate(character.inventory, 1)]
+    """`Char.Inv`: l'inventario, un oggetto per riga (il client conta i doppioni)."""
+    return [object_row(item) for item in character.inventory]
+
+
+def char_stats(character: Character) -> dict[str, Any]:
+    """`Char.Stats`: i sei punteggi (`for`, `int`, `sag`, `des`, `cos`, `car`); `f_agg` (forza eccezionale) non esiste in PachiMud: 0."""
+    return {"for": character.strength, "f_agg": 0, "int": character.intelligence, "sag": character.wisdom, "des": character.dexterity,
+            "cos": character.constitution, "car": character.charisma}
+
+
+def _shown(viewer: Creature) -> Any:
+    """Le funzioni di visibilita' (importate qui: rompono un ciclo)."""
+    from pachimud.character.light import can_see_obj
+    from pachimud.zone.room.room import can_see
+    return can_see_obj, can_see
+
+
+def room_objs(character: Character) -> list[dict[str, Any]]:
+    """`Room.Objs`: gli oggetti a terra che `character` vede (come `Room.show`)."""
+    can_see_obj, _ = _shown(character)
+    return [object_row(o) for o in character.room.objects_present if can_see_obj(character, o)]
+
+
+def _mob_kind(mob: Creature) -> int:
+    """`Room.Chars.id` di un mob: 4 aggressivo, 3 con un negozio (pacifico), 2 generico."""
+    from pachimud.shop.keeper import shop_of  # in funzione: rompe un ciclo di import
+
+    return MOB_AGGRESSIVE if has_flag(mob, "AGGRESSIVE") else MOB_PEACEFUL if shop_of(mob) is not None else MOB_GENERIC
+
+
+def room_chars(character: Character) -> list[dict[str, Any]]:
+    """`Room.Chars`: chi c'e' nella stanza oltre a `character`; `personaggio` e' l'inizio della riga che il client vede (la descrizione
+    lunga di un mob in piedi, altrimenti il nome)."""
+    from pachimud.character.saving import is_immortal
+    from pachimud.character.enums import Position
+
+    _, can_see = _shown(character)
+    rows = []
+    for c in character.room.characters_present:
+        if c is character or c.ridden_by is not None or not can_see(character, c):
+            continue
+        long_text = getattr(c, "long_description", "")
+        standing = c.position == Position.STANDING and c.fighting is None and c.mounted_on is None
+        name = long_text if c.is_mob and long_text and standing else (getattr(c, "short_description", "") or c.name)
+        kind = _mob_kind(c) if c.is_mob else PC_IMMORTAL if is_immortal(c) else PC_MORTAL
+        rows.append({"personaggio": name, "id": kind, "sesso": min(int(c.sex), 2)})
+    return rows
+
+
+def shop_objs(keeper: Creature, character: Creature) -> list[dict[str, Any]]:
+    """`Shop.Objs`: le merci che `character` vede in vendita, come `list`."""
+    can_see_obj, _ = _shown(character)
+    return [object_row(o) for o in keeper.inventory if can_see_obj(character, o) and o.cost > 0]
+
+
+def look_event(kind: str, vnum: int, text: str) -> dict[str, Any]:
+    """`Char.Look` e `MP.Event`: `tipo` (stanza, mob, oggetto, giocatore), `vnum` e `descr` (il nome da cui il client sceglie l'immagine)."""
+    return {"tipo": LOOK_TYPES[kind], "vnum": vnum, "descr": text}
+
+
+def emit(character: Any, package: str, data: Any) -> None:
+    """Manda un pacchetto subito (un evento, non uno stato) a `character` se il suo client e' quello italiano."""
+    player = getattr(character, "player", None)
+    if player is not None and getattr(player, "gmcp_italian", False):
+        player.send_gmcp(package, data, force=True)
 
 
 def affect_name(character: Character, name: str) -> str:
@@ -311,6 +412,21 @@ def char_dpm(character: Character) -> list[dict[str, Any]]:
     return [{"nome": n, "percentuale": 100 * d // total} for n, d in sorted(shares.items(), key=lambda kv: -kv[1]) if d]
 
 
+def send_room_lists(player: Player) -> None:
+    """`Room.Chars` e `Room.Objs` della stanza di `player`, se sono cambiati (il client li legge quando arriva la riga delle uscite)."""
+    character = player.character
+    if character is None or character.room.is_void:
+        return
+    player.send_changed("Room.Chars", room_chars(character))
+    player.send_changed("Room.Objs", room_objs(character))
+
+
+def layout_payload(character: Character) -> dict[str, Any]:
+    """`Config.Layout`: `interfaccia` (0 senza interfaccia grafica per non vedenti, 1 normale), `profilo` e `chiave_univoca` (scelti dal client)."""
+    stored = getattr(character, "layout", None) or {}
+    return {"interfaccia": stored.get("interfaccia", 1), "profilo": stored.get("profilo", ""), "chiave_univoca": stored.get("chiave_univoca", "")}
+
+
 def sync(player: Player) -> None:
     """Manda i pacchetti cambiati dall'ultima volta: `Player.gmcp_sent` ricorda l'ultimo valore. Chiamata dal ticker
     (`Ticker.gmcp`, un secondo) e dopo ogni `*.Get`."""
@@ -328,20 +444,21 @@ def sync(player: Player) -> None:
     send("World.Weather", world_weather(player))
     send("Char.Sri", char_sri(character))
     send("Char.Inv", char_inv(character))
+    send("Char.Stats", char_stats(character))
+    send_room_lists(player)
+    send("Config.Layout", layout_payload(character))
     send("Char.Groups", char_groups(character))
     dpm = char_dpm(character) if character.fighting is not None or character.grouped else []
     send("Char.Dpm", dpm)
     if character.fighting is None and not any(getattr(m, "fighting", None) for m in group_members(character)):
         player.gmcp_damage.clear()  # fine del combattimento: il prossimo parte da zero
-    now_eq = eq_snapshot(character)
-    for slot, item in now_eq.items():
-        if player.gmcp_eq.get(slot) is not item:
-            pos = next(p for p, n in SLOTS.items() if n == slot)
-            player.send_gmcp("Char.Eq", eq_event(pos, item, 1), force=True)
-    for slot, item in player.gmcp_eq.items():
+    now_eq: dict[str, dict[str, Any]] = {str(SLOTS.get(pos, pos.name.lower())): eq_event(pos, item, 1) for pos, item in character.equipped.items()}
+    for slot, event in now_eq.items():  # indossato o cambiato (usura, rune...)
+        if player.gmcp_eq.get(slot) != event:
+            player.send_gmcp("Char.Eq", event, force=True)
+    for slot, event in player.gmcp_eq.items():
         if slot not in now_eq:
-            pos = next(p for p, n in SLOTS.items() if n == slot)
-            player.send_gmcp("Char.Eq", eq_event(pos, item, 2), force=True)
+            player.send_gmcp("Char.Eq", {**event, "azione": 2}, force=True)
     player.gmcp_eq = now_eq
     for ev in affect_events(character, player.gmcp_affects, player.gmcp_warned):
         player.send_gmcp("Char.Affects", ev, force=True)

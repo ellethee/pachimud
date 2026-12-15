@@ -62,6 +62,15 @@ def _started(c: dict[str, Any], size: int = 2) -> Any:
     return joust.JOUSTS[0]
 
 
+def test_pacchetto_gmcp_clan_joust(clans: dict[str, Any]) -> None:
+    pg = clans["pg"]
+    assert joust.gmcp_info(NS(character=pg["Ada"]))["fase"] == "nessuna"
+    _started(clans)
+    data = joust.gmcp_info(NS(character=pg["Ada"]))
+    assert (data["fase"], data["arena"], data["clan"], data["avversario"], data["in_piedi"], data["in_piedi_avversario"], data["in_corso"]) == (
+        "preparazione", "Il Foro", "AA", "BB", 2, 2, 0)
+
+
 def test_schema_rifiuta_campi_sconosciuti_e_dimensione_zero() -> None:
     with pytest.raises(ValidationError):
         Arena.model_validate({**ARENA, "max_size": 0})

@@ -75,7 +75,7 @@ def test_autouscite_shows_the_exits_once_after_moving(monkeypatch) -> None:
     room = NS(is_void=False, show=lambda ch, brief=False, exits=True: "stanza" + (" Exits: n" if exits else ""), show_exits=lambda ch: "Exits: n")
     ch: Any = NS(room=room, preferences=[])
     out: list[str] = []
-    fake: Any = NS(actor=ch, character=ch, write=out.append, send_room_info=lambda: None)
+    fake: Any = NS(actor=ch, character=ch, write=out.append, send_room_info=lambda: None, gmcp_italian=False)
     counts = []
     for moved, autoexits in ((True, True), (True, False), (False, False)):
         settings.set_on(ch, "autouscite", autoexits)

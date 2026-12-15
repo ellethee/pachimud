@@ -17,9 +17,11 @@ Si inviano solo se il client li ha chiesti con `Core.Supports.*` (chi chiede `Ch
 Il client si riconosce (`Player.gmcp_italian`) quando:
 
 - chiede con `Core.Supports.Set/Add` un pacchetto che solo lui usa (`Char.Base`, `Char.Affects`, `Char.Eq`, `Char.Inv`, `Char.Groups`,
-  `Char.Dpm`, `Char.Death`, `Char.Sri`, `World.Time`, `World.Weather`);
+  `Char.Dpm`, `Char.Death`, `Char.Sri`, `Char.Stats`, `Char.Look`, `Room.Chars`, `Room.Objs`, `Shop.Objs`, `MP`, `Config.Layout`,
+  `Clan.War`, `Clan.Joust`, `World.Time`, `World.Weather`);
 - manda una richiesta `Char.Status.Get`, `Char.Affects.Get`, `Char.Eq.GetAll`, `Char.Eq.Get {posizione}`, `World.Time.Get`,
-  `World.Weather.Get`, `Invasion.Info.Get` o `Char.Sri.Get` (rimandano lo stato corrente).
+  `World.Weather.Get`, `Invasion.Info.Get`, `Char.Sri.Get`, `Char.Stats.Get`, `Room.Chars.Get`, `Room.Objs.Get` o `Config.Layout.Get`
+  (rimandano lo stato corrente) oppure `Config.Layout.Set`.
 
 Da allora riceve anche i pacchetti sotto, **senza bisogno di `Core.Supports`**; gli altri client non vedono nulla di piu'.
 `Char.Vitals`, `Char.Status` e `Room.Info` restano un pacchetto solo con i campi di PachiMud piu' quelli italiani (nessun duplicato).
@@ -37,8 +39,17 @@ Un ticker (`Ticker.gmcp`, ogni secondo, `server/tick.py`) confronta lo stato di 
 | `World.Weather` | `meteo` | 0 limpido, 1 nuvole, 2 pioggia, 3 fulmini |
 | `Room.Info` | in piu' `znum` | numero (vnum) della zona |
 | `Char.Affects` | `id, azione, nome` | evento singolo: 1 attivo, 2 in scadenza (ultimo tick, una volta), 3 scaduto o tolto; `nome` minuscolo, senza accenti (nome italiano della magia); `id` e' un numero stabile ricavato dall'effetto (PachiMud non ha id numerici). Non viene rimandato a ogni tick |
-| `Char.Eq` | `azione, posizione, oggetto, danneggiamento, usura, riforgiato, runato, trattato, tipo` | `azione` 1 indossato, 2 tolto; `posizione` = nome dello slot; PachiMud non ha usura, rune ne' riforgiatura: `eccellenti`, `perfetto`, `no`, `no`, `no` |
-| `Char.Inv` | array `{oggetto, tipo, posizione}` | `posizione` = numero d'ordine (da 1) |
+| `Char.Eq` | `azione, posizione, oggetto, danneggiamento, usura, riforgiato, runato, trattato, tipo` | `azione` 1 indossato, 2 tolto; `posizione` = nome dello slot. `usura` (`perfetto`, `leggera`, `media`, `grave`) e `danneggiamento` (`eccellenti`, `buoni`, `scarsi`, `rotti`) vengono dalla perdita dell'oggetto (un'arma ha perso facce del dado, un'armatura punti di CA: meno di un terzo, meno di due terzi, oltre); `riforgiato`, `runato`, `trattato` sono `si`/`no` dai flag dell'oggetto. Si rimanda un `Char.Eq` anche quando cambia uno di questi dettagli di un oggetto gia' indossato |
+| `Char.Inv` | array `{oggetto, tipo, posizione}` | un oggetto per riga (il client conta i doppioni); `posizione` e' dove si indossa (1 dito, 3 collo, 5 corpo, 6 testa, 7 gambe, 8 piedi, 9 mani, 10 braccia, 11 scudo, 12 avvolto, 13 vita, 14 polso, 18 schiena, 19 orecchio, 21 occhi), -1 se non si indossa: il client ne sceglie l'icona |
+| `Char.Stats` | `for, f_agg, int, sag, des, cos, car` | i sei punteggi; `f_agg` (forza eccezionale) sempre 0, PachiMud non la ha |
+| `Room.Objs` | array `{oggetto, tipo, posizione}` | gli oggetti a terra che si vedono, come `Char.Inv`; si invia prima del testo della stanza (a ogni `show_room`) e quando cambiano |
+| `Room.Chars` | array `{personaggio, id, sesso}` | chi si vede nella stanza oltre a te: `personaggio` e' l'inizio della riga come la vede il client (descrizione lunga di un mob in piedi, altrimenti il nome); `id` 0 giocatore, 1 immortale, 2 mob, 3 mob con negozio, 4 mob aggressivo; `sesso` 0 neutro, 1 maschio, 2 femmina |
+| `Shop.Objs` | array `{oggetto, tipo, posizione}` | le merci in vendita, inviate subito prima del testo di `list` |
+| `Char.Look` | `tipo, vnum, descr` | evento a `look`/`examine`/`read` su qualcuno o qualcosa: `tipo` `stanza` (`look` senza bersaglio), `mob`, `giocatore` o `oggetto`; `descr` e' il nome (descrizione breve), il client lo usa per scegliere l'immagine |
+| `MP.Event` | `evento, elemento, vnum, descr` | evento quando un mob reagge con un trigger a chi ha parlato: `evento` 2 (`speech`, `listen`) o 4 (`tell`); `elemento` `mob`; l'8 (gossip) non c'e' perche' PachiMud non ha il trigger |
+| `Config.Layout` | `interfaccia, profilo, chiave_univoca` | la configurazione che il client ha mandato con `Config.Layout.Set` (campi facoltativi: `interfaccia` 0-2, `profilo` fino a 40 caratteri, `chiave_univoca` fino a 64), salvata sul personaggio (colonna `layout`, serve `db upgrade`) e rimandata al login; `interfaccia` 0 e' l'interfaccia per non vedenti, 1 la normale |
+| `Clan.War` | `in_corso, stato, clan, avversario, punti, punti_avversario, minuti` | estensione `clanwar` (formato di PachiMud, non verificato col client): la guerra del clan del giocatore; `stato` `nessuna`, `offerta`, `programmata` o `attiva`; `minuti` all'inizio (programmata) o alla fine (attiva) |
+| `Clan.Joust` | `in_corso, fase, arena, clan, avversario, punti, punti_avversario, in_piedi, in_piedi_avversario, minuti` | estensione `joust` (formato di PachiMud, non verificato col client): la giostra del clan del giocatore; `fase` `nessuna`, `offerta`, `preparazione` o `combattimento`; `in_piedi` chi non e' eliminato nelle due squadre |
 | `Char.Groups` | array `{nome, ruolo, pf, mn, mv, flags, classe, avversario, stato, vnum}` | ruolo 0 alleato, 1 nemico, 2 tuo avversario; `pf/mn/mv` solo per gli alleati; vuoto fuori da gruppo e combattimento |
 | `Char.Dpm` | array `{nome, percentuale}` | quota di danno dei membri del gruppo nel combattimento in corso |
 | `Char.Death` | `tipo` | sempre 1 (corpo) |
@@ -48,6 +59,7 @@ Un ticker (`Ticker.gmcp`, ogni secondo, `server/tick.py`) confronta lo stato di 
 
 Le soglie delle fasce di `armatura` e di `b_colpire`/`b_danno` sono approssimate.
 
-### Non fatti (sistemi assenti in PachiMud)
+### Non fatto
 
-`Clan.War`, `Clan.Joust`, `MP`, `Config.Layout`, `Shop.Objs`, `Room.Chars`, `Room.Objs`, `Char.Look`, `Char.Stats`.
+- `Char.Look` per le uscite e per le stanze viste da lontano; `MP.Event` 8 (gossip); `Char.Stats.f_agg`.
+- Nessuna prova con un client reale: i formati sono stati letti nei suoi script (`Char.Stats`, `Char.Look`, `MP.Event`, `Config.Layout`, `Room.Chars`, `Room.Objs`, `Shop.Objs`, `Char.Inv`); i valori di `Char.Look.tipo` (a parte `stanza`), di `Room.Chars.id` per i mob di PachiMud e i due pacchetti `Clan.*` sono scelti da noi.

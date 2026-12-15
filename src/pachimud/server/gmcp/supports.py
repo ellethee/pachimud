@@ -12,5 +12,6 @@ def package_supported(package: str, supports: set[str]) -> bool:
 
 SUPPORT_PACKAGES = frozenset({
     "char.base", "char.affects", "char.eq", "char.inv", "char.groups", "char.dpm", "char.death", "char.sri", "world.time", "world.weather",
+    "char.stats", "char.look", "room.chars", "room.objs", "shop.objs", "mp", "config.layout", "clan.war", "clan.joust",
 })
 """Pacchetti (minuscoli, senza versione) che solo il client italiano chiede: bastano per riconoscerlo."""

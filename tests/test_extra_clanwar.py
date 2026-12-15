@@ -189,6 +189,14 @@ def test_promemoria_al_login_e_riga_di_stato(world: dict[str, Any]) -> None:
     war.remind(pg["Cy"])  # non solleva nulla
 
 
+def test_pacchetto_gmcp_clan_war(world: dict[str, Any]) -> None:
+    pg = world["pg"]
+    assert war.gmcp_info(NS(character=pg["Ada"])) == {"in_corso": 0, "stato": "nessuna", "clan": "aa", "avversario": "", "punti": 0, "punti_avversario": 0, "minuti": 0}
+    assert run(war.propose(pg["Ada"], "bb", 48)) is None
+    offer = war.gmcp_info(NS(character=pg["Cy"]))
+    assert offer["stato"] == "offerta" and offer["clan"] == "BB" and offer["avversario"] == "AA" and offer["in_corso"] == 0 and offer["minuti"] == 48 * 60
+
+
 @pytest.fixture
 def db() -> Any:
     """Un DB in memoria con la tabella delle guerre."""

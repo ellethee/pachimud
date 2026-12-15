@@ -1,6 +1,7 @@
 """Routing GMCP: i pacchetti `Core.Supports.*` portano un array di stringhe."""
 
 import asyncio
+from typing import Any
 from types import SimpleNamespace
 
 import pytest
@@ -9,7 +10,7 @@ from pachimud.character.character import Character
 from pachimud.server.gmcp import gmcp_router
 
 
-def _dispatch(player: SimpleNamespace, package: str, data) -> bool:
+def _dispatch(player: Any, package: str, data) -> bool:
     return asyncio.run(gmcp_router.dispatch(package, data, player))
 
 
@@ -210,3 +211,82 @@ def test_italian_groups_and_dpm() -> None:
     player.gmcp_italian = True
     c.record_damage(ch, 12)
     assert c.char_dpm(ch) == [{"nome": "Luca", "percentuale": 100}]
+
+
+def test_italian_inventory_position_stats_and_objects(make_object) -> None:
+    from pachimud.server.gmcp import italian as c
+
+    player, ch, room = _player()
+    ring = make_object(short_description="un anello", wear_flags=["TAKE", "FINGER"])
+    stone = make_object(short_description="un sasso")
+    ch.inventory.extend([ring, stone])
+    assert c.char_inv(ch) == [{"oggetto": "un anello", "tipo": "SPAZZATURA", "posizione": 1}, {"oggetto": "un sasso", "tipo": "SPAZZATURA", "posizione": -1}]
+    ch.strength, ch.intelligence, ch.wisdom, ch.dexterity, ch.constitution, ch.charisma = 16, 12, 11, 14, 15, 9
+    assert c.char_stats(ch) == {"for": 16, "f_agg": 0, "int": 12, "sag": 11, "des": 14, "cos": 15, "car": 9}
+    room.objects_present, room.characters_present = [ring], [ch]
+    assert c.room_objs(ch) == [{"oggetto": "un anello", "tipo": "SPAZZATURA", "posizione": 1}]
+    assert c.room_chars(ch) == []  # chi guarda non c'e'
+
+
+def test_italian_room_chars_and_look_events() -> None:
+    from pachimud.character.enums import Sex
+    from pachimud.mob.mob import Mob
+    from pachimud.server.gmcp import italian as c
+
+    player, ch, room = _player()
+    player.gmcp_italian = True
+    orc = Mob(name="orco", sex=Sex.MALE, hit_points_current=5, hit_points_max=5)
+    orc.is_mob, orc.long_description = True, "Un orco ringhia qui."
+    orc.room = room
+    room.characters_present = [ch, orc]
+    assert c.room_chars(ch) == [{"personaggio": "Un orco ringhia qui.", "id": 2, "sesso": 1}]
+    c.send_room_lists(player)
+    names = [n for n, _ in player.writer.sent]  # type: ignore[attr-defined]
+    assert names == ["Room.Chars", "Room.Objs"]
+    c.emit(ch, "Char.Look", c.look_event("mob", 12, "un orco"))
+    assert player.writer.sent[-1] == ("Char.Look", {"tipo": "mob", "vnum": 12, "descr": "un orco"})  # type: ignore[attr-defined]
+    player.gmcp_italian = False
+    player.writer.sent.clear()  # type: ignore[attr-defined]
+    c.emit(ch, "Char.Look", {})
+    assert player.writer.sent == []  # type: ignore[attr-defined]
+
+
+def test_italian_eq_wear_bands_and_changes(make_object) -> None:
+    from pachimud.object.enums import ObjectWearPosition as P
+    from pachimud.server.gmcp import italian as c
+
+    player, ch, _ = _player()
+    player.gmcp_italian = True
+    from pachimud.object.object import Object
+    from pachimud.object.schema.loader_object import WeaponProto
+
+    sword = Object(WeaponProto(vnum=2, keywords="spada", short_description="una spada", long_description="x", object_type="WEAPON",
+                               wear_flags=["TAKE", "WIELD"], dice_count=1, die_size=6))
+    ch.equipped[P.WIELD] = sword
+    c.sync(player)
+    sent: list = player.writer.sent  # type: ignore[attr-defined]
+    eq = [d for n, d in sent if n == "Char.Eq"]
+    assert eq[0]["usura"] == "perfetto" and eq[0]["danneggiamento"] == "eccellenti" and eq[0]["runato"] == "no" and eq[0]["azione"] == 1
+    sent.clear()
+    sword.state["wear"] = 4
+    sword.state["runed"] = True
+    c.sync(player)
+    eq = [d for n, d in sent if n == "Char.Eq"]
+    assert len(eq) == 1 and eq[0]["usura"] == "grave" and eq[0]["danneggiamento"] == "rotti" and eq[0]["runato"] == "si"
+    sent.clear()
+    del ch.equipped[P.WIELD]
+    c.sync(player)
+    assert [(d["azione"], d["usura"]) for n, d in sent if n == "Char.Eq"] == [(2, "grave")]
+
+
+def test_italian_layout_is_saved_on_the_character() -> None:
+    from pachimud.server.gmcp import italian as c
+
+    player, ch, _ = _player()
+    assert c.layout_payload(ch) == {"interfaccia": 1, "profilo": "", "chiave_univoca": ""}
+    assert _dispatch(player, "Config.Layout.Set", {"interfaccia": 0, "profilo": "ada"})
+    assert player.gmcp_italian and ch.layout == {"interfaccia": 0, "profilo": "ada"}
+    assert ("Config.Layout", {"interfaccia": 0, "profilo": "ada", "chiave_univoca": ""}) in player.writer.sent  # type: ignore[attr-defined]
+    assert not _dispatch(player, "Config.Layout.Set", {"interfaccia": 9})  # fuori dai limiti
+    assert not _dispatch(player, "Config.Layout.Set", {"profilo": "x" * 41})
+    assert ch.layout["interfaccia"] == 0

@@ -147,6 +147,19 @@ def _peek_inventory(character: Creature, target: Creature) -> None:
     )
 
 
+def _gmcp_look(character: Creature, target: object) -> None:
+    """`Char.Look` per il client grafico italiano: chi o cosa si guarda (mob, giocatore, oggetto)."""
+    from pachimud.server.gmcp import italian  # in funzione: rompe un ciclo di import
+
+    if isinstance(target, Creature):
+        kind, name = ("mob", getattr(target, "short_description", "") or target.name) if target.is_mob else ("player", target.name)
+    elif isinstance(target, Object):
+        kind, name = "object", target.short_description
+    else:
+        return
+    italian.emit(character, "Char.Look", italian.look_event(kind, getattr(target, "vnum", 0), name))
+
+
 def look_at(character: Creature, target: object) -> None:
     """Mostra la descrizione di `target`, o "nulla di speciale" se manca.
     Guardare una creatura avvisa lei e la stanza; `LookInside` mostra il contenuto di un contenitore."""
@@ -157,6 +170,7 @@ def look_at(character: Creature, target: object) -> None:
         look_inside(character, target.box)
         return
     params = get_param(character, target)  # type: ignore[arg-type]
+    _gmcp_look(character, target)
     if isinstance(target, Creature):
         params["height"] = _height_description(character, target)
         params["weight"] = _weight_description(character, target)
@@ -218,6 +232,9 @@ def look(character: WithPlayer, target: MaybeThing = None, *_: str) -> None:
     """
     if target is None:
         character.player.show_room()
+        from pachimud.server.gmcp import italian  # in funzione: rompe un ciclo di import
+
+        italian.emit(character, "Char.Look", italian.look_event("room", character.room.vnum, character.room.name))
     else:
         look_at(character, target)
 

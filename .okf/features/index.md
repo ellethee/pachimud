@@ -10,3 +10,4 @@
 - [Guerre di clan](clanwar.md)
 - [Labirinti](mazes.md)
 - [Trigger](triggers.md)
+- [GMCP del client italiano](gmcp-italian.md)

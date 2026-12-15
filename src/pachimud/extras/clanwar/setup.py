@@ -1,6 +1,6 @@
 """Gli agganci dell'estensione al nucleo (solo `pachimud.api`): tabella, regole su PKILL e morte, caricamento all'avvio, giro al secondo."""
 
-from pachimud.api import death_save, model_module, on_event, pvp_allowed
+from pachimud.api import death_save, gmcp_package, model_module, on_event, pvp_allowed
 from pachimud.extras.clanwar import service
 
 
@@ -13,3 +13,4 @@ def setup() -> None:
     on_event("death", service.on_death)
     on_event("second", service.update)
     on_event("login", service.remind)
+    gmcp_package("Clan.War")(service.gmcp_info)

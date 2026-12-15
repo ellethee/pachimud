@@ -53,6 +53,10 @@ Ogni punto fa avanzare il contatore `joust_points` del profilo: l'obiettivo **SI
 Un solo aggancio nuovo: `death_save(fn(vittima, assassino) -> bool)` in `pachimud.api` (come `death_rule`, ma prima della morte): se una regola ritorna
 vero il giocatore non muore (nessun cadavere ne' perdita); la giostra lo usa per eliminare. Vale per ogni morte che passa da `saved_by_room`.
 
+## GMCP
+
+Il pacchetto `Clan.Joust` (`docs/gmcp.md`) dice al client grafico italiano fase, arena, punti e chi e' ancora in piedi nelle due squadre.
+
 ## Non fatto
 
 - `clstorico` (lo storico e' nelle note di diario), spedizioni, scommesse, spettatori, classifica dei clan.

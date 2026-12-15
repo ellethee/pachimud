@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-15
+* **Update**: new concept features/gmcp-italian.md (Char.Stats, Room.Chars/Objs, Shop.Objs, Char.Look, MP.Event, Config.Layout, Clan.War/Joust, Char.Eq wear details).
+
 ## 2026-12-14
 * **Update**: new concept features/triggers.md (persistent player vars, mpcall/programs, mpdelay, new MP commands and conditions).
 * **Update**: new concept features/clanwar.md (clan wars, extension_settings, clan_war table).

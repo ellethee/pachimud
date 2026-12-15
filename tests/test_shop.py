@@ -79,6 +79,20 @@ def test_list_mostra_il_pane_e_il_prezzo() -> None:
     assert "commands.shop.list.header" in said[0] and "'price': 11" in said[1] and "'item': 'il pane'" in said[1]
 
 
+def test_list_manda_shop_objs_al_client_italiano() -> None:
+    w, room, keeper = world()
+    c, _ = player(w, room)
+    sent: list[tuple[str, Any]] = []
+    c.player.gmcp_italian = True  # type: ignore[attr-defined]
+    c.player.send_gmcp = lambda package, data=None, force=False: sent.append((package, data))  # type: ignore[attr-defined]
+    COMMANDS["list"](c)
+    assert sent == [("Shop.Objs", [{"oggetto": "il pane", "tipo": "CIBO", "posizione": -1}])]
+    sent.clear()
+    c.player.gmcp_italian = False  # type: ignore[attr-defined]
+    COMMANDS["list"](c)
+    assert sent == []
+
+
 def test_comprare_piu_pezzi_di_un_oggetto_prodotto() -> None:
     w, room, keeper = world()
     c, said = player(w, room, gold=100)
