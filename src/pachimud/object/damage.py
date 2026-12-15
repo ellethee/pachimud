@@ -29,7 +29,10 @@ ITEM_SAVE_THROWS = (
 _ELEMENT = {"fire": FIRE, "cold": COLD, "energy": BLOW, "acid": ACID}
 """Danni elementali delle trappole -> tipo di danno agli oggetti."""
 _BLOW_THRESHOLD = {"blunt": 10, "slash": 30}
-"""Soglia di danno sopra cui un colpo fisico puo' rovinare un oggetto indossato."""
+"""Soglia di danno sopra cui un colpo fisico puo' rovinare un oggetto indossato.
+
+`pierce` non c'e' di proposito: il perforante non rovina mai l'equipaggiamento (lo fissa `test_traps.py`).
+"""
 _MAX_ARMOR_WEAR = 75
 
 
