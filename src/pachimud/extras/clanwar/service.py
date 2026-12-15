@@ -26,6 +26,8 @@ log = logging.getLogger(__name__)
 
 CIRCLE = 2
 """Chi dichiara o accetta: livello militare 1 o 2 (Cerchio di Guerra)."""
+WARLORD_TOTAL, WARLORD_SINGLE = 800, 20
+"""SIGNORE DELLA GUERRA: punteggio del suo clan e uccisioni personali minime alla fine della guerra."""
 LIVE = ("offer", "scheduled", "active")
 """Gli stati di una guerra non ancora finita."""
 
@@ -42,6 +44,8 @@ class War:
     start_at: datetime
     end_at: datetime
     score: dict[str, int] = field(default_factory=dict)
+    kills: dict[str, int] = field(default_factory=dict)
+    """Le uccisioni di ogni giocatore (nome) in questa guerra; in memoria, un riavvio le azzera (shortcut)."""
 
     def side(self, tag: str | None) -> str | None:
         """`tag` se e' uno dei due clan."""
@@ -195,6 +199,7 @@ def score(victim: Any, killer: Any) -> bool:
     tag = str(clan_of(who))
     w.score[tag] = w.score.get(tag, 0) + 1
     objectives.add(who, "war_points", arena_ok=True)
+    w.kills[who.name] = w.kills.get(who.name, 0) + 1
     _spawn(_save(victim.srv, w))
     _tell(who, "point", victim=victim.name, points=w.score[tag])
     return True
@@ -235,6 +240,8 @@ def finish(srv: Any, w: War) -> None:
     a, b = w.score.get(w.host, 0), w.score.get(w.guest, 0)
     winner = None if a == b else w.host if a > b else w.guest
     for c in online(srv):
+        if (tag := clan_of(c)) in (w.host, w.guest) and w.score.get(str(tag), 0) >= WARLORD_TOTAL and w.kills.get(c.name, 0) >= WARLORD_SINGLE:
+            objectives.add(c, "wars_finished", arena_ok=True)  # SIGNORE DELLA GUERRA
         _tell(c, "ended", host=w.host.upper(), guest=w.guest.upper(), a=a, b=b)
     for tag in (w.host, w.guest):
         result = "draw" if winner is None else "won" if winner == tag else "lost"

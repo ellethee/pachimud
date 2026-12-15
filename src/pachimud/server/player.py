@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import inspect
 import time
+from datetime import UTC, datetime
 import re
 from logging import DEBUG, getLogger
 from typing import TYPE_CHECKING, Any, Self
@@ -442,12 +443,14 @@ class Player:
     async def _on_enter(self) -> None:
         """All'ingresso in gioco: carica le bacheche (una volta per server) e avvisa se c'e' posta in attesa."""
 
+        from pachimud import objectives  # in funzione: rompe un ciclo di import
         from pachimud.weather.events import emit_async  # in funzione: rompe un ciclo di import
 
         try:
             await boards.store(self.server).ensure_loaded(self.server)
             if await mail.has_mail(self.server, self.character.name):
                 self.tell(self.t("commands.mail.login"))
+            objectives.once(self.character, "login_days", key=datetime.now(UTC).date().isoformat())  # STACANOVISTA
             await emit_async("enter", self.character)  # estensioni: il clan si sincronizza e avvisa delle note non lette
         except Exception:  # un DB lento o rotto non deve impedire di giocare
             log.exception("Bacheche e posta non disponibili per %s", self.character.name)

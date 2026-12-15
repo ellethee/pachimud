@@ -148,8 +148,13 @@ def _fx_heal(skill: LoaderSkill, effect: dict, caster: Creature, target: Creatur
     new = target.hit_points_current + evaluate(effect["amount"], level=level)
     if "max_minus" in effect and new >= limit:
         new = limit - evaluate(effect["max_minus"], level=level)
+    healed = min(limit, new) - target.hit_points_current
     target.hit_points_current = min(limit, new)
     update_pos(target)
+    if healed > 0 and target.fighting is not None and target in _group_mates(caster):  # CERUSICO
+        from pachimud import objectives
+
+        objectives.add(caster, "group_healed_in_combat", healed)
     _tell(skill, "heal", target)
 
 

@@ -379,10 +379,17 @@ def _on_mob_killed(ch: Creature, victim: Creature) -> None:
 
     emit("kill", ch, victim)  # estensioni: taglie, invasioni...
     from pachimud import objectives
+    from pachimud.character.race.kinds import is_kind
 
     if (who := responsible(ch)) is not None and not any(victim.is_affected(a) for a in ("CHARM", "SLEEP", "PARALYSIS")):
         if max(victim.levels.values(), default=victim.level) >= 41:  # STERMINATORE: mob di livello minimo adepto
             objectives.add(who, "adept_kills")
+            if is_kind(victim, "undead"):  # CACCIATORE DI NONMORTI
+                objectives.add(who, "adept_undead_kills")
+            if is_kind(victim, "demon"):  # CACCIATORE DI INFERNALI
+                objectives.add(who, "adept_demon_kills")
+        if (victim.race_id or "").lower() == "dragon":  # CACCIATORE DI DRAGHI
+            objectives.add(who, "dragon_kills")
 
 
 def _after_hit(victim: Creature, dam: int) -> None:
@@ -506,6 +513,10 @@ def group_gain(ch: Creature, victim: Creature) -> None:
         diff = abs(top - max(m.levels.values(), default=m.level))
         exp = 1 if diff >= 45 else exp // 10 if diff >= 40 else exp // 5 if diff >= 30 else exp // 3 if diff >= 20 else exp // 2 if diff >= 10 else exp
         m.message(m.t("fight.exp", exp=exp))
+        if sum(1 for x in members if not x.is_mob) >= 3:  # L'UNIONE FA LA FORZA: gruppo di almeno tre pg in stanza
+            from pachimud import objectives
+
+            objectives.add(m, "group_exp", exp)
         gain_exp(m, exp)  # type: ignore[arg-type]
         change_alignment(m, victim)
 
@@ -616,6 +627,10 @@ def flee(ch: Creature) -> bool:
     stop_all_fighting_with(ch)
     stop_fighting(ch)
     ch.move_to_room(ch.room.exits[direction].target_vnum, direction.name.lower())  # type: ignore[arg-type]
+    if victim is not None and victim.is_mob and max_level(victim) >= 41 and max_level(ch) >= 41 and ch.hit_points_current * 10 < ch.hit_points_max:
+        from pachimud import objectives  # MIRACOLATO: fuga da adepto, ferito sotto il 10%, da un mob adepto
+
+        objectives.add(ch, "adept_desperate_flees")
     if pursuers:
         from pachimud.mob.behavior import start_hunt  # in funzione: rompe un ciclo di import
 

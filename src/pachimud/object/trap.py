@@ -179,6 +179,9 @@ def remove_trap(character: "Creature", trap: Object) -> bool:
     if randint(1, 101) < learned:
         character.qrm(to_me="skill:remove_trap.player.done", to_room="skill:remove_trap.room.done", params=params)
         trap.state["charges"] = 0
+        from pachimud import objectives  # import tardivo: evita cicli
+
+        objectives.add(character, "traps_disarmed")  # ARTIFICIERE
         set_wait(character, violence_pulses(character) * 3)
     else:
         character.qrm(to_me="skill:remove_trap.player.fail", to_room="skill:remove_trap.room.fail", params=params)

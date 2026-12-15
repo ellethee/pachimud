@@ -149,6 +149,10 @@ def _steal_coins(ch: Creature, victim: Creature, percent: int) -> tuple[bool, bo
     victim.gold -= gold
     ch.gold += gold
     ch.message(ch.t("skill:steal.player.bingo", gold=gold))
+    if victim.is_mob and max_level(victim) >= 41:  # MANOLESTA: monete a un mob di livello minimo adepto
+        from pachimud import objectives
+
+        objectives.add(ch, "adept_coin_thefts")
     return False, True
 
 

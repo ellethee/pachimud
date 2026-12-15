@@ -1,56 +1,57 @@
 # I 49 obiettivi di profilo (48 del manuale e `flagello_dei_clan` delle guerre di clan).
 # `counter`: la grandezza che il gioco misura (la fa avanzare il codice con `objectives.add(ch, <counter>)`); senza, l'obiettivo
-# non si misura ancora. `target`: il traguardo finale (il livello V; definito solo per gli obiettivi di cui la descrizione dice il numero o che sono un singolo atto): senza,
-# l'obiettivo conta ma non si completa. `distinct: true`: conta i personaggi distinti del profilo (`objectives.once`).
+# non si misura ancora. `target`: il traguardo finale (il livello V): senza,
+# l'obiettivo conta ma non si completa. `reward`: cosa riceve il personaggio che lo completa (`gold`, `quest_points`, `practices`; una volta sola per profilo).
+# `distinct: true`: conta i personaggi distinti del profilo (`objectives.once`).
 # Nomi e descrizioni sono nei cataloghi di traduzione (`objectives.items.<id>.name` e `.desc`).
 # Uno strato dopo aggiunge un obiettivo con un id nuovo, ne ridefinisce i campi con uno che c'e' gia', lo toglie con `-id: ~`.
 objectives:
-  generale_d_armata:       {counter: adept_characters, target: 25, distinct: true}
-  avventuriero:            {counter: zone_quests, target: 50}
-  leggenda:                {counter: legend, target: 1, distinct: true}
-  fanatico:                {counter: experience, target: 50000000}
+  generale_d_armata:       {counter: adept_characters, target: 25, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  avventuriero:            {counter: zone_quests, target: 50, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  leggenda:                {counter: legend, target: 1, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  fanatico:                {counter: experience, target: 50000000, reward: {gold: 20000, quest_points: 10, practices: 3}}
   mastro_ricercatore:      {}
-  sterminatore:            {counter: adept_kills}
-  stacanovista:            {}
-  cacciatore_di_draghi:    {}
-  braccio_destro:          {counter: missions, target: 1}
-  manigoldo_seriale:       {counter: bounties_cleared, target: 1}
-  signore_delle_giostre:   {counter: joust_points, target: 200}
-  signore_della_guerra:    {}
-  flagello_dei_clan:       {counter: war_points, target: 100}
+  sterminatore:            {counter: adept_kills, target: 100, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  stacanovista:            {counter: login_days, target: 100, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  cacciatore_di_draghi:    {counter: dragon_kills, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  braccio_destro:          {counter: missions, target: 1, reward: {gold: 1000, quest_points: 1}}
+  manigoldo_seriale:       {counter: bounties_cleared, target: 1, reward: {gold: 1000, quest_points: 1}}
+  signore_delle_giostre:   {counter: joust_points, target: 200, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  signore_della_guerra:    {counter: wars_finished, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  flagello_dei_clan:       {counter: war_points, target: 100, reward: {gold: 20000, quest_points: 10, practices: 3}}
   guardiano_dimensionale:  {}
-  gladiatore:              {counter: duel_wins, target: 1}
-  maestro_di_gilda:        {}
-  sopravvissuto:           {}
-  stilista:                {}
+  gladiatore:              {counter: duel_wins, target: 1, reward: {gold: 1000, quest_points: 1}}
+  maestro_di_gilda:        {counter: mastered_skills, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  sopravvissuto:           {counter: adept_survivors, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  stilista:                {counter: runed_objects, target: 1, reward: {gold: 1000, quest_points: 1}}
   peter_pan:               {}
   gambler:                 {}
-  committente:             {}
-  manipolatore_dei_quanti: {}
-  scaccia_magico:          {}
-  mastro_artigiano:        {}
-  artificiere:             {}
-  predatore_di_anime:      {}
-  il_furore_di_ugarit:     {}
-  stalliere:               {counter: mounts_bought, target: 1}
-  cacciatore_di_nonmorti:  {}
-  cacciatore_di_infernali: {}
-  cerusico:                {}
-  impalatore:              {}
-  gestore_di_maneggio:     {counter: mount_kinds, distinct: true}
-  collezionista_di_rarita: {}
-  gambero_rosso:           {counter: meals, target: 1}
-  nababbo:                 {}
-  miracolato:              {}
-  sarto:                   {}
-  soccorritore:            {}
+  committente:             {counter: mercenary_hires, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  manipolatore_dei_quanti: {counter: teleports, target: 1, reward: {gold: 1000, quest_points: 1}}
+  scaccia_magico:          {counter: sanctuary_dispels, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  mastro_artigiano:        {counter: market_products, target: 1, reward: {gold: 1000, quest_points: 1}}
+  artificiere:             {counter: traps_disarmed, target: 1, reward: {gold: 1000, quest_points: 1}}
+  predatore_di_anime:      {counter: souls_taken, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  il_furore_di_ugarit:     {counter: adept_disarms, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  stalliere:               {counter: mounts_bought, target: 1, reward: {gold: 1000, quest_points: 1}}
+  cacciatore_di_nonmorti:  {counter: adept_undead_kills, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  cacciatore_di_infernali: {counter: adept_demon_kills, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  cerusico:                {counter: group_healed_in_combat, target: 50, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  impalatore:              {counter: adept_backstabs, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  gestore_di_maneggio:     {counter: mount_kinds, target: 3, distinct: true, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  collezionista_di_rarita: {counter: rarities_identified, target: 10, distinct: true, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  gambero_rosso:           {counter: meals, target: 1, reward: {gold: 1000, quest_points: 1}}
+  nababbo:                 {counter: mob_corpse_gold, target: 1000000, reward: {gold: 20000, quest_points: 10, practices: 3}}
+  miracolato:              {counter: adept_desperate_flees, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  sarto:                   {counter: adept_skinned, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  soccorritore:            {counter: adept_group_rescues, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
   alito_pesante:           {}
-  manolesta:               {}
-  l_unione_fa_la_forza:    {}
+  manolesta:               {counter: adept_coin_thefts, target: 1, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  l_unione_fa_la_forza:    {counter: group_exp, target: 1000000, reward: {gold: 20000, quest_points: 10, practices: 3}}
   sperimentatore:          {}
-  vigilante:               {counter: invasion_defences, target: 1}
-  asportatore_di_scalpi:   {counter: scalps_taken, target: 1}
+  vigilante:               {counter: invasion_defences, target: 1, reward: {gold: 1000, quest_points: 1}}
+  asportatore_di_scalpi:   {counter: scalps_taken, target: 1, reward: {gold: 1000, quest_points: 1}}
   duro_e_puro:             {}
   assistente_fabbro:       {}
-  bancario:                {counter: bank_credits}
-  svizzero:                {counter: safeboxes, target: 1}
+  bancario:                {counter: bank_credits, target: 20, reward: {gold: 5000, quest_points: 3, practices: 1}}
+  svizzero:                {counter: safeboxes, target: 1, reward: {gold: 1000, quest_points: 1}}

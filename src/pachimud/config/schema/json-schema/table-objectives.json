@@ -32,9 +32,38 @@
           "default": false,
           "title": "Distinct",
           "type": "boolean"
+        },
+        "reward": {
+          "$ref": "#/$defs/RewardEntry"
         }
       },
       "title": "ObjectiveEntry",
+      "type": "object"
+    },
+    "RewardEntry": {
+      "additionalProperties": false,
+      "description": "La ricompensa di un obiettivo: solo queste tre voci, che il personaggio che lo completa riceve una volta sola.",
+      "properties": {
+        "gold": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "quest_points": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Quest Points",
+          "type": "integer"
+        },
+        "practices": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Practices",
+          "type": "integer"
+        }
+      },
+      "title": "RewardEntry",
       "type": "object"
     }
   },

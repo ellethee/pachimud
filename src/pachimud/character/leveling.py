@@ -126,6 +126,8 @@ def gain_level(character: Character, class_id: str) -> bool:
     if max_level(character) >= 41:  # GENERALE D'ARMATA: un personaggio del profilo arriva alla categoria Adepto (41-50)
 
         objectives.once(character, "adept_characters")
+        if not character.trigger_vars.get("deaths"):  # SOPRAVVISSUTO: mai morto prima di arrivarci
+            objectives.once(character, "adept_survivors")
     return True
 
 

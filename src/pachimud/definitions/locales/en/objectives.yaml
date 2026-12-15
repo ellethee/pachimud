@@ -1,5 +1,7 @@
 objectives:
   completed: "Profile objective completed: {name}!"
+  reward: "Reward: {rewards}."
+  reward_names: {gold: "gold coins", quest_points: "quest points", practices: "practice sessions"}
   items:
     generale_d_armata: {name: "ARMY GENERAL", desc: "reach the adept level with a character"}
     avventuriero: {name: "ADVENTURER", desc: "complete zone quests from level 6 onwards"}

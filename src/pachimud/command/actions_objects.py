@@ -70,6 +70,10 @@ def _move_taken(character: Creature, item: Object, container: Object | None, par
         params=params,
     )
     if money:
+        if container is not None and container.is_corpse and not container.state.get("pc"):  # NABABBO: monete proprie di un mob
+            from pachimud import objectives
+
+            objectives.add(character, "mob_corpse_gold", item.gold)
         character.message(character.t("commands.actions.take.player.money_one" if item.gold == 1 else "commands.actions.take.player.money_many", amount=item.gold))
         if container is not None and container.is_corpse and is_on(character, "autodivisione") and len(group_members(character)) > 1:
             COMMANDS["split"](character, str(item.gold))  # `imposto autodivisione`: le monete del cadavere al gruppo

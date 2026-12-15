@@ -158,7 +158,7 @@ async def test_periodic_save_failures_alert_the_immortals_once_and_on_recovery(r
     assert text.count("periodic save failed") == 3 and text.count("saved again") == 3, text
     assert re.search(r"failed for the characters: [^.]*Ann", text) and re.search(r"saved again: the characters [^.]*Ann", text)
     assert f"failed for the SAVE_ROOM rooms: {START_ROOM}." in text
-    assert "failed for the objectives of the accounts: ann." in text and "saved again: the objectives of the accounts ann." in text
+    assert re.search(r"failed for the objectives of the accounts: [^.]*ann", text) and re.search(r"saved again: the objectives of the accounts [^.]*ann", text)  # al login `stacanovista` segna anche altri account
     assert (await _gold(cfg))["Ann"] == 500
     ann_client.send("save")
     assert "Sysmess" not in await ann_client.expect("engraved on the tablets")

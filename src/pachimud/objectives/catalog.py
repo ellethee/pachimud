@@ -7,9 +7,9 @@ Ogni obiettivo ha un `counter` (la grandezza che il gioco misura, `None` se il s
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from pachimud.config import tables
 
@@ -22,6 +22,17 @@ class Objective:
     counter: str | None = None
     target: int | None = None
     distinct: bool = False
+    reward: dict[str, int] = field(default_factory=dict)
+    """Cosa riceve il personaggio che completa l'obiettivo: `gold`, `quest_points`, `practices` (vedi `RewardEntry`)."""
+
+
+class RewardEntry(BaseModel):
+    """La ricompensa di un obiettivo: solo queste tre voci, che il personaggio che lo completa riceve una volta sola."""
+
+    model_config = ConfigDict(extra="forbid")
+    gold: int = Field(default=0, ge=0)
+    quest_points: int = Field(default=0, ge=0)
+    practices: int = Field(default=0, ge=0)
 
 
 class ObjectiveEntry(BaseModel):
@@ -33,6 +44,8 @@ class ObjectiveEntry(BaseModel):
     """Il traguardo finale (livello V); senza, l'obiettivo conta ma non si completa."""
     distinct: bool = False
     """Conta i personaggi distinti del profilo (`objectives.once`)."""
+    reward: RewardEntry = Field(default_factory=RewardEntry)
+    """Ricompensa al completamento (nessuna se omessa)."""
 
 
 class ObjectivesFile(BaseModel):
@@ -49,7 +62,7 @@ BY_COUNTER: dict[str, list[Objective]] = {}
 
 def _install(table: ObjectivesFile) -> None:
     """Copia il catalogo letto nella lista e negli indici."""
-    OBJECTIVES[:] = [Objective(oid, e.counter, e.target, e.distinct) for oid, e in table.objectives.items()]
+    OBJECTIVES[:] = [Objective(oid, e.counter, e.target, e.distinct, e.reward.model_dump(exclude_defaults=True)) for oid, e in table.objectives.items()]
     BY_ID.clear()
     BY_ID.update({o.id: o for o in OBJECTIVES})
     BY_COUNTER.clear()

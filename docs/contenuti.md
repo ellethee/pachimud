@@ -294,7 +294,7 @@ con `definitions_path`, `definition_path`, `extra_definition_paths`: `config/tab
 | File | Cosa contiene | Dove si usa |
 |---|---|---|
 | `flags.yaml` | i flag validi per tipo (`room`, `mob`, `object_extra`, `object_wear`, `exit`): `aliases`, `origin`, `description: {lingua: testo}`, `implemented` (default `true`), `implies` (solo stanze) | `validate`, `flags.json`, alias dei flag di stanze, mob e oggetti (anche quelli di `wear`) |
-| `objectives.yaml` | `objectives: {id: {counter, target, distinct}}`, nell'ordine in cui si mostrano | il comando degli obiettivi e il loro avanzamento |
+| `objectives.yaml` | `objectives: {id: {counter, target, distinct, reward: {gold, quest_points, practices}}}`, nell'ordine in cui si mostrano; `reward` va una volta sola al personaggio che completa l'obiettivo | il comando degli obiettivi e il loro avanzamento |
 | `specs.yaml` | le spec_proc per tipo (`mob`, `object`, `room`): `implemented`, `requires`, `breath`, `description` | `validate`, `specs.json`, il soffio dei mob con una `soffio_*` |
 | `equipment.yaml` | `keywords`, `chain`, `slots`, `show_order`, `armor_factor`, `anti_classes`, `anti_barbarian`, `stat_apply`, `skill_apply`, `immunity` | `wear`, `equipment`, `remove`, CA, `APPLY_*` degli oggetti |
 | `attacks.yaml` | `attacks: {weapon_type: tipo}`, `locations`, `favoured`, `damage_levels` | i messaggi di colpo (`fight.attack.<tipo>.*`, `fight.hitloc.<punto>`, `fight.dam.<livello>.*` nei cataloghi) |

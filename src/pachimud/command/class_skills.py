@@ -111,6 +111,10 @@ def _disarm(ch: Creature, victim: Creature) -> None:
     weapon = unequip(victim, ObjectWearPosition.WIELD) if ObjectWearPosition.WIELD in victim.equipped else None
     if weapon is not None:
         victim.room.objects_present.append(weapon)
+        if victim.is_mob and max_level(victim) >= 41:  # IL FURORE DI UGARIT: mob di livello minimo adepto
+            from pachimud import objectives
+
+            objectives.add(ch, "adept_disarms")
         ch.qrm(to_me="skill:disarm.player.done", to_target=(victim, "skill:disarm.target.done"), to_room="skill:disarm.room.done",
                params={"object": weapon.short_description, "target": victim.name})
     else:

@@ -22,6 +22,8 @@ ABSORB_COST, ABSORB_MAJOR_COST = 2, 8
 """Anime richieste da `assorbi anime` e `assorbi anime maggiore`."""
 REST_MIN_SOULS = 6
 """`riposo inviolato`: minimo di anime per lanciarlo (le usa tutte)."""
+MIN_OBJECTIVE_LEVEL = 21
+"""PREDATORE DI ANIME: livello minimo del cadavere (categoria "medio")."""
 _NO_SOUL_KINDS = ("undead", "demon")
 """shortcut: "dotato di anima" non ha una definizione precisa; qui non ce l'hanno i cadaveri di non morti e infernali."""
 
@@ -42,6 +44,10 @@ def _take_soul(skill: LoaderSkill, caster: Creature, corpse: Object) -> bool:
         return False
     corpse.state["soul_taken"] = True
     _tell(skill, "taken", caster)
+    if corpse.state.get("level", 0) >= MIN_OBJECTIVE_LEVEL and not (corpse.state.get("pc") and caster.name.lower() in corpse.keywords.lower().split()):
+        from pachimud import objectives  # in funzione: rompe un ciclo di import
+
+        objectives.add(caster, "souls_taken")  # PREDATORE DI ANIME
     return True
 
 

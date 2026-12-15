@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.creature import Creature
@@ -83,6 +84,7 @@ def practice_cmd(character: Character, *words: str) -> None:
             character.skill_percentages[skill.skill_id] = percent
         if percent >= skill.max_learn:
             character.message(character.t("commands.skills.practice.player.expert"))
+            objectives.once(character, "mastered_skills", f"{character.name}:{skill.skill_id}")  # MAESTRO DI GILDA
 
 
 @command("skills")

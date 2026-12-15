@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from pachimud import objectives
 from pachimud.character.saving import is_immortal
 from pachimud.object.object import Object, make_goodberry, make_light_ball, make_mushroom
 from pachimud.skill.handlers import object_handler, spell_handler
@@ -118,6 +119,9 @@ def identify(skill: LoaderSkill, caster: Creature, obj: Object, level: int) -> N
     if obj.has_extra("NO_IDENTIFY"):  # `NON IDENTIFICABILE`
         caster.message(t("unidentifiable"))
         return
+    if proto.rarity != "common" and not obj.state.get("identified"):  # COLLEZIONISTA DI RARITA': il primo a identificarlo
+        obj.state["identified"] = True
+        objectives.once(caster, "rarities_identified", str(proto.vnum))
     lines = [t("informed"), t("object", name=obj.keywords.split()[0] if obj.keywords else obj.short_description,
                               type=proto.object_type.lower())]
     flags = ", ".join(f.lower() for f in obj.extra_flags)

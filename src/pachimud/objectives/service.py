@@ -2,8 +2,8 @@
 perche' contano le azioni di tutti i personaggi del profilo. `add` e `once` li fanno avanzare e completano gli obiettivi arrivati al
 traguardo; le modifiche si salvano sul DB al giro di salvataggio (`flush`). Le azioni in arena non contano, salvo la vittoria in sfida.
 
-shortcut: le ricompense non si applicano (i sistemi che le usano - rune, cavalcature, mercenari... - non sono qui): l'obiettivo si segna
-completato con la data e il giocatore ne e' avvisato."""
+Al completamento il personaggio che lo raggiunge riceve la ricompensa del catalogo (`reward`: oro, punti quest, pratiche), una volta sola
+per profilo; l'obiettivo si segna completato con la data."""
 
 from __future__ import annotations
 
@@ -57,6 +57,19 @@ def _check(ch: Any, account: Any, counter: str) -> None:
         if obj.target is not None and obj.id not in data(account)["done"] and value(account, obj) >= obj.target:
             data(account)["done"][obj.id] = time.strftime("%Y-%m-%d")
             ch.message(ch.t("objectives.completed", name=ch.t(f"objectives.items.{obj.id}.name")))
+            _reward(ch, obj)
+
+
+def _reward(ch: Any, obj: Objective) -> None:
+    """Dà a `ch` la ricompensa dell'obiettivo `obj` e glielo dice."""
+    if not obj.reward:
+        return
+    parts = []
+    for key, attr in (("gold", "gold"), ("quest_points", "quest_points"), ("practices", "practices")):
+        if amount := obj.reward.get(key, 0):
+            setattr(ch, attr, getattr(ch, attr) + amount)
+            parts.append(f"{amount} {ch.t(f'objectives.reward_names.{key}')}")
+    ch.message(ch.t("objectives.reward", rewards=", ".join(parts)))
 
 
 def add(ch: Any, counter: str, amount: int = 1, *, arena_ok: bool = False) -> None:

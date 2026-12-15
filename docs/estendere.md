@@ -275,7 +275,7 @@ fight:
 
 Altri esempi: un flag (`flags.yaml`: `room: {ECHO: {description: {it: ..., en: ...}}}`, il codice del pacchetto lo legge con
 `room_has_flag(room, "ECHO")` di `pachimud.zone.room.flag_helpers`), un obiettivo (`objectives.yaml`: `objectives: {cantastorie: {counter: songs,
-target: 100}}`, avanzato da `pachimud.objectives.add(ch, "songs")`, nome e descrizione in `objectives.items.cantastorie.name`/`.desc`), un flag di indossabilita' con il suo slot
+target: 100, reward: {gold: 5000}}}`, avanzato da `pachimud.objectives.add(ch, "songs")`, nome e descrizione in `objectives.items.cantastorie.name`/`.desc`), un flag di indossabilita' con il suo slot
 (`flags.yaml` `object_wear: {TAIL: ...}` piu' `equipment.yaml` `keywords: {tail: TAIL}`, `+chain: [TAIL]`, `slots: {TAIL: [BACK]}`: le
 posizioni sono quelle di `ObjectWearPosition`, fisse nel codice). `pachimud validate` controlla schema, doppioni e riferimenti (flag, slot,
 testi in ogni lingua) con file e riga. Regole e campi: «Cataloghi del nucleo» in `docs/contenuti.md`.

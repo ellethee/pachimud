@@ -35,8 +35,8 @@ def _clean() -> None:
 
 def test_catalog_has_the_49_objectives_of_the_manual() -> None:
     assert len(OBJECTIVES) == 49 and len(BY_ID) == 49
-    assert {o.id: o.target for o in OBJECTIVES if o.target} == {"generale_d_armata": 25, "avventuriero": 50, "leggenda": 1, "fanatico": 50_000_000, "signore_delle_giostre": 200, "flagello_dei_clan": 100,
-                                                                     "braccio_destro": 1, "manigoldo_seriale": 1, "gladiatore": 1, "stalliere": 1, "gambero_rosso": 1, "vigilante": 1, "asportatore_di_scalpi": 1, "svizzero": 1}
+    assert all(o.target for o in OBJECTIVES if o.counter) and all(o.reward for o in OBJECTIVES if o.target)  # ogni obiettivo misurato ha traguardo e ricompensa
+    assert sorted(o.id for o in OBJECTIVES if not o.counter) == ["alito_pesante", "assistente_fabbro", "duro_e_puro", "gambler", "guardiano_dimensionale", "mastro_ricercatore", "peter_pan", "sperimentatore"]  # i sistemi che li producono non ci sono ancora
 
 
 def test_every_objective_has_name_and_description_in_both_languages() -> None:
@@ -54,7 +54,7 @@ def test_counters_are_shared_by_the_whole_profile_and_complete_at_the_target() -
     b, _ = _pg("Due", account=a.player.account)  # type: ignore[union-attr]
     objectives.add(a, "legend")
     objectives.add(b, "zone_quests", 49)
-    assert "legend" in svc.data(a.player.account)["counters"] and "objectives.completed" in said[-1]  # type: ignore[union-attr]
+    assert "legend" in svc.data(a.player.account)["counters"] and any(s.startswith("objectives.completed") for s in said)  # type: ignore[union-attr]
     objectives.add(a, "zone_quests")
     assert svc.data(b.player.account)["done"].keys() == {"leggenda", "avventuriero"}  # type: ignore[union-attr]
     assert svc.level(BY_ID["avventuriero"], 50) == 5 and svc.level(BY_ID["avventuriero"], 49) == 0
@@ -168,3 +168,15 @@ def test_command_keys_exist_in_the_real_italian_catalog() -> None:
     for part in ("header", "compare", "nobody", "unavailable", "progress"):
         key = f"{cmd.P}.{part}"
         assert t.t(key, lang="it", done=1, total=2, tracked=1, name="a", mine="b", other="c", theirs="d", value=1, target=2) != key
+
+
+def test_completing_an_objective_gives_its_reward_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    """La ricompensa va al personaggio che completa l'obiettivo, una sola volta, anche se un altro del profilo continua a contare."""
+    obj = BY_ID["stalliere"]
+    monkeypatch.setitem(BY_ID, "stalliere", type(obj)(obj.id, obj.counter, 1, False, {"gold": 500, "quest_points": 2, "practices": 1}))
+    monkeypatch.setitem(svc.BY_COUNTER, "mounts_bought", [BY_ID["stalliere"]])
+    a, said = _pg("Uno")
+    objectives.add(a, "mounts_bought")
+    objectives.add(a, "mounts_bought")
+    assert (a.gold, a.quest_points, a.practices) == (500, 2, 1)
+    assert sum(s.startswith("objectives.reward") for s in said) == 1

@@ -253,6 +253,10 @@ def _dispel_all(caster: Creature, victim: Creature, sure: bool) -> None:
             continue
         if always or sure or not saves_spell(victim, "spell"):
             revert_affect(victim, name)
+            if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= 51:  # SCACCIA MAGICO
+                from pachimud import objectives
+
+                objectives.add(caster, "sanctuary_dispels")
             victim.message(victim.t(f"skill:dispel_magic.effect.{name}"))
             if name in _ROOM_TEXT:
                 victim.room.echo(f"skill:dispel_magic.room.{name}", exclude=[victim], target=victim.name)

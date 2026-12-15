@@ -646,6 +646,8 @@ class Creature(Syncable):
 
         if self.player or isinstance(self, Character):  # anche un link dead (senza `player`) rinasce
 
+            if hasattr(self, "trigger_vars"):
+                self.trigger_vars["deaths"] = "1"  # type: ignore[attr-defined]  # segna che ha gia' perso la vita (SOPRAVVISSUTO); persiste con il personaggio
             table = progression_of(self)
             top = max(self.levels.values(), default=self.level)
             if hasattr(self, "class_defs") and not no_hole:

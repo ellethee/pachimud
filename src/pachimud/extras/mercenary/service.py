@@ -35,6 +35,8 @@ GENERATED = "mercenary_generated"
 AGENCY_HOURS = "agency_hours"
 """Chiave di `Mob.ext` dell'agente: ore-mud passate dall'ultima rotazione (il campo `agency:` e' in `Mob.ext["agency"]`)."""
 MAX_LEVEL = 70
+OBJECTIVE_HOURS = 30
+"""COMMITTENTE: ore-mud di servizio del mercenario per contare l'assoldo. shortcut: l'esperienza del mercenario e il livello adepto non si controllano."""
 
 
 def online_same_category(ch: Creature) -> int:
@@ -169,6 +171,10 @@ def hour(srv: Any) -> None:
         assert state is not None
         owner = owners.get(state["owner"])
         state["hours"] += 1
+        if state["hours"] == OBJECTIVE_HOURS and owner is not None:
+            from pachimud import objectives  # in funzione: rompe un ciclo di import
+
+            objectives.add(owner, "mercenary_hires")  # COMMITTENTE
         if owner is None:
             dismiss(mob)
         elif state["hours"] >= MAX_HOURS:

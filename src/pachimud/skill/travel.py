@@ -10,6 +10,7 @@ from __future__ import annotations
 import random
 from typing import TYPE_CHECKING
 
+from pachimud import objectives
 from pachimud.character.enums import Position
 from pachimud.character.preferences import is_on
 from pachimud.character.saving import max_level, saves_spell
@@ -64,6 +65,7 @@ def teleport(skill: LoaderSkill, caster: Creature, victim: Creature, level: int)
     destination = random.choice(rooms)
     who.move_to_room(destination.vnum)
     _echo(skill, who, "fade_in")
+    objectives.add(who, "teleports")  # MANIPOLATORE DEI QUANTI
 
 
 @spell_handler("word_of_recall")

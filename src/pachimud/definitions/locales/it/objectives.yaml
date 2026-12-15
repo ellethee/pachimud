@@ -1,5 +1,7 @@
 objectives:
   completed: "Obiettivo di profilo completato: {name}!"
+  reward: "Ricompensa: {rewards}."
+  reward_names: {gold: "monete d'oro", quest_points: "punti quest", practices: "pratiche"}
   items:
     generale_d_armata: {name: "GENERALE D'ARMATA", desc: "raggiungi il livello di adepto con un personaggio"}
     avventuriero: {name: "AVVENTURIERO", desc: "completa quest di zona dal livello 6 in poi"}

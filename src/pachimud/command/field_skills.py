@@ -180,6 +180,10 @@ def _tan(ch: Creature, corpse: object, kind: str) -> None:
     race, level = corpse.state["race"], corpse.state["level"]  # type: ignore[attr-defined]
     hide, halve = hides.hide_for(race)
     acapply, acbonus = hides.armor_values(level, halve, kind, max((c.tan_bonus for c in classes_of(ch).values()), default=0))
+    if level >= 41:  # SARTO: cadavere di un mob di livello minimo adepto
+        from pachimud import objectives
+
+        objectives.add(ch, "adept_skinned")
     corpse.state["level"] = 0  # type: ignore[attr-defined]
     try:
         item = ch.srv.object_manager.get_new_instance(hides.KINDS[kind][0])  # type: ignore[union-attr, attr-defined]

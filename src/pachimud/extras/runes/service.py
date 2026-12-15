@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pachimud import objectives
 from pachimud.character.creature import Creature
 from pachimud.object.object import Object
 
@@ -41,4 +42,5 @@ def rune_object(item: Object, owner: Creature) -> str | None:
     if (err := rune_block(item)) is not None:
         return err
     item.state.update(runed=True, owner=owner.name.lower())
+    objectives.add(owner, "runed_objects")  # STILISTA
     return None
