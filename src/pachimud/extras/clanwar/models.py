@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime
 
+import sqlalchemy as sa
 from sqlalchemy.orm import Mapped, mapped_column
 
 from pachimud.database.base import Base
@@ -25,3 +26,5 @@ class ClanWar(Base):
     ended_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None, nullable=True)
     score_host: Mapped[int] = mapped_column(default=0, nullable=False)
     score_guest: Mapped[int] = mapped_column(default=0, nullable=False)
+    kills: Mapped[dict[str, int]] = mapped_column(sa.JSON, default=dict, server_default="{}", nullable=False)
+    """Le uccisioni di ogni giocatore (nome) in questa guerra."""

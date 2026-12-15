@@ -32,6 +32,7 @@ Funzionamento: `/features/clanwar.md`, `docs/guerre-di-clan.md`. Qui la mappa de
 - Modalita' `pk`: `on_death` conta il punto (morte normale). Modalita' `safe`: `saver` (`death_save`) conta il punto, ripristina PF, porta a `srv.start_room`. `score` vale solo tra clan in guerra `active` (`active_between`) e per uccisione di un `Character` (responsabile via `fight.responsible`); aggiorna l'obiettivo `war_points`.
 - `allows_pvp` (`pvp_allowed`): PKILL solo tra i due clan in guerra attiva.
 - Scritture DB senza attendere: `_spawn` crea un task e registra l'errore. Gloria e diario via `extras.clan.service` (`clan_by_tag`, `add_glory`, `diary_add`).
+- `War.kills` (uccisioni per giocatore, per `signore_della_guerra`) e' la colonna JSON `clan_war.kills`: si salva a ogni punto e si rilegge all'avvio.
 - Le sigle dei clan sono testo senza FK (shortcut: un clan sciolto lascia la guerra).
 
 ## Persistenza

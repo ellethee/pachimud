@@ -223,10 +223,11 @@ def test_le_guerre_vive_si_scrivono_e_si_ricaricano_all_avvio(db: Any) -> None:
     run(war._save(db, w))
     assert w.id == 1
     w.score["aa"] = 3
+    w.kills["Ada"] = 3
     run(war._save(db, w))
     war.WARS.clear()
     run(war.load_wars(db))
-    assert [(x.id, x.state, x.score) for x in war.WARS] == [(1, "active", {"aa": 3, "bb": 1})]
+    assert [(x.id, x.state, x.score, x.kills) for x in war.WARS] == [(1, "active", {"aa": 3, "bb": 1}, {"Ada": 3})]
     ended = war.War(0, "aa", "bb", "ended", T0, T0, T0)
     run(war._save(db, ended, ended=True))
     war.WARS.clear()
@@ -254,4 +255,21 @@ def test_migrazione_e_modelli_danno_le_stesse_colonne(tmp_path: Path) -> None:
         con = sqlite3.connect(url.removeprefix("sqlite+aiosqlite:///"))
         return sorted((c[1], not c[3]) for c in con.execute("pragma table_info(clan_war)"))
 
-    assert cols(init_url) == cols(chain_url) and len(cols(init_url)) == 10
+    assert cols(init_url) == cols(chain_url) and len(cols(init_url)) == 11
+
+
+def test_la_migrazione_aggiunge_kills_a_una_tabella_vecchia(tmp_path: Path) -> None:
+    from alembic import command
+
+    url = f"sqlite+aiosqlite:///{tmp_path / 'old.db'}"
+    cfg = migrate.alembic_config(url)
+    command.upgrade(cfg, "d1a6b2c4e8f3")
+    con = sqlite3.connect(tmp_path / "old.db")
+    con.execute("drop table clan_war")  # `upgrade` crea le tabelle mancanti dopo la catena: la rifaccio com'era prima della colonna
+    con.execute("create table clan_war (id integer primary key, host varchar not null)")
+    con.execute("insert into clan_war (id, host) values (1, 'aa')")
+    con.commit()
+    command.upgrade(cfg, "head")
+    assert con.execute("select kills from clan_war").fetchall() == [("{}",)]
+    command.downgrade(cfg, "d1a6b2c4e8f3")
+    assert "kills" not in [c[1] for c in con.execute("pragma table_info(clan_war)")]

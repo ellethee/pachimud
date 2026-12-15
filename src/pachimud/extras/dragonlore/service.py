@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 from pachimud import objectives
-from pachimud.api import breath_resistance, on_event
+from pachimud.api import breath_resistance, breath_warning, on_event
 from pachimud.fight.responsible import responsible
 
 RACE = "dragon"
@@ -19,6 +19,10 @@ REDUCTION = 40
 """Percentuale di danno dei soffi tolta a chi e' consapevole."""
 SLAIN_NEEDED = 1
 """Draghi da aver ucciso prima di poter studiare."""
+
+GROUP = "dragonlore"
+P = f"commands.{GROUP}"
+"""Prefisso delle chiavi dei testi."""
 
 
 def on_kill(killer: Any, victim: Any) -> None:
@@ -54,7 +58,14 @@ def resistance(victim: Any, kind: str) -> int:
     return REDUCTION if is_aware(victim) else 0
 
 
+def warn(breather: Any, victim: Any) -> None:
+    """Regola di `breath_warning`: chi ha la consapevolezza riconosce il soffio che sta per arrivare."""
+    if is_aware(victim) and hasattr(victim, "tell"):
+        victim.tell(victim.t(f"{P}.warning", name=breather.name))
+
+
 def setup() -> None:
     """Idempotente: puo' essere richiamata dalla ricarica a caldo delle estensioni."""
     on_event("kill", on_kill)
     breath_resistance(resistance)
+    breath_warning(warn)

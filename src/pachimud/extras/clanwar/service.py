@@ -47,7 +47,7 @@ class War:
     end_at: datetime
     score: dict[str, int] = field(default_factory=dict)
     kills: dict[str, int] = field(default_factory=dict)
-    """Le uccisioni di ogni giocatore (nome) in questa guerra; in memoria, un riavvio le azzera (shortcut)."""
+    """Le uccisioni di ogni giocatore (nome) in questa guerra (salvate nella riga `clan_war`)."""
 
     def side(self, tag: str | None) -> str | None:
         """`tag` se e' uno dei due clan."""
@@ -112,6 +112,7 @@ def _row(w: War, row: ClanWar) -> ClanWar:
     """Copia la guerra viva nella riga della tabella."""
     row.host, row.guest, row.state, row.declared_at, row.start_at, row.end_at = w.host, w.guest, w.state, w.declared_at, w.start_at, w.end_at
     row.score_host, row.score_guest = w.score.get(w.host, 0), w.score.get(w.guest, 0)
+    row.kills = dict(w.kills)
     return row
 
 
@@ -134,7 +135,7 @@ async def load_wars(srv: Any) -> None:
     load(srv)
     async with srv.get_session() as s:
         rows = (await s.execute(select(ClanWar).where(ClanWar.state.in_(LIVE)))).scalars().all()
-    WARS[:] = [War(r.id, r.host, r.guest, r.state, r.declared_at, r.start_at, r.end_at, {r.host: r.score_host, r.guest: r.score_guest}) for r in rows]
+    WARS[:] = [War(r.id, r.host, r.guest, r.state, r.declared_at, r.start_at, r.end_at, {r.host: r.score_host, r.guest: r.score_guest}, dict(r.kills or {})) for r in rows]
 
 
 async def recently_ended(srv: Any, a: str, b: str, cfg: Settings) -> bool:

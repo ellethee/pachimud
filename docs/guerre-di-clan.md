@@ -42,8 +42,9 @@ Prima dell'inizio non c'e' PKILL. La morte per altre cause (veleno, mob) non da'
 ## Punti, gloria, obiettivo
 
 - Fine: il vincitore guadagna `glory_win`, lo sconfitto perde `glory_loss`; pareggio: nulla. Una nota nel **diario** di ciascun clan (`cldiario`) e' lo storico.
-- Ogni punto fa avanzare il contatore `war_points`: l'obiettivo **FLAGELLO DEI CLAN** (`flagello_dei_clan`) si completa a 100 punti totali. L'obiettivo del manuale
-  `signore_della_guerra` (punteggio 800 / singolo 20) resta senza regola: non e' collegato a questa guerra.
+- Ogni punto fa avanzare il contatore `war_points`: l'obiettivo **FLAGELLO DEI CLAN** (`flagello_dei_clan`) si completa a 100 punti totali. L'obiettivo
+  `signore_della_guerra` si completa a fine guerra per chi e' online nel suo clan, se il clan ha almeno 800 punti e lui almeno 20 uccisioni (`WARLORD_TOTAL`,
+  `WARLORD_SINGLE`). Le uccisioni di ciascuno sono nella colonna `clan_war.kills`, quindi un riavvio a meta' guerra non le perde.
 
 ## Nel nucleo
 

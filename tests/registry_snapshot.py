@@ -147,7 +147,7 @@ def tables() -> dict[str, dict[Any, Any]]:
         "aggression_spare": hooks.AGGRESSION_SPARES, "zone_loader": hooks.ZONE_LOADERS, "room_view": hooks.ROOM_VIEWS,
         "take_refusal": hooks.TAKE_REFUSALS, "area_info": hooks.AREA_INFOS, "character_state": hooks.CHARACTER_STATES,
         "model_module": hooks.MODEL_MODULES, "character_deleter": hooks.CHARACTER_DELETERS, "trigger_condition": triggers.CONDITIONS,
-        "trigger_action": triggers.ACTIONS, "shop_handler": shop._HANDLERS, "breath_weapon": breath._BREATHS, "breath_resistance": breath._RESISTANCES,
+        "trigger_action": triggers.ACTIONS, "shop_handler": shop._HANDLERS, "breath_weapon": breath._BREATHS, "breath_resistance": breath._RESISTANCES, "breath_warning": breath._WARNINGS,
     }
 
 

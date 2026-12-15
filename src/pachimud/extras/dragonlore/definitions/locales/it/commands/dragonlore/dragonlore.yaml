@@ -2,6 +2,7 @@ dragonlore:
   help:
     usage: "dragonlore [study]"
     description: "Mostra la tua consapevolezza del drago; con study, davanti a un saggio dei draghi, la acquisisci (serve aver ucciso un drago e pagare)."
+  warning: "{name} inspira a fondo: riconosci i segni del soffio in arrivo e ti prepari."
   status:
     unaware: "Non hai la consapevolezza del drago. Draghi uccisi: {slain}."
     aware: "Hai la consapevolezza del drago: i soffi ti fanno il {reduction}% di danno in meno. Draghi uccisi: {slain}."

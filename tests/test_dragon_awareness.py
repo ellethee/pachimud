@@ -59,6 +59,18 @@ def test_i_consapevoli_resistono_ai_soffi() -> None:
     assert service.resistance(c, "fire") == service.REDUCTION
 
 
+def test_solo_i_consapevoli_sono_avvisati_del_soffio() -> None:
+    said: list[str] = []
+    dragon = NS(name="Drago")
+    victim = NS(ext={"dragonlore": NS(aware=False)}, tell=said.append, t=lambda key, **kw: f"{key} {kw['name']}")
+    assert service.warn in breath._WARNINGS.values()  # registrata dall'estensione
+    service.warn(dragon, victim)
+    assert said == []
+    victim.ext["dragonlore"].aware = True
+    service.warn(dragon, victim)
+    assert said == ["commands.dragonlore.warning Drago"]
+
+
 def test_obiettivo_cablato() -> None:
     obj = next(o for o in objectives.OBJECTIVES if o.counter == "dragon_awareness")
     assert obj.target == 1

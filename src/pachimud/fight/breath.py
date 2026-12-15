@@ -48,6 +48,12 @@ breath_resistance = _RESISTANCES.add
 """Decoratore: registra una regola di resistenza ai soffi (le percentuali di tutte le regole si applicano in successione)."""
 
 
+_WARNINGS: Registry[str, Callable[["Creature", "Creature"], None]] = Registry("breath_warning")
+"""Regole di estensione che avvisano un presente prima del soffio: `(chi soffia, presente)`; l'avviso lo scrive la regola."""
+breath_warning = _WARNINGS.add
+"""Decoratore: registra una regola di avviso dei soffi in arrivo (si chiama per ogni presente non immortale, dopo l'inspirazione)."""
+
+
 def known_breaths() -> set[str]:
     """I nomi dei soffi registrati (quelli di serie e quelli delle estensioni)."""
     return set(_BREATHS)
@@ -192,6 +198,8 @@ def breathe(ch: Creature, target: Creature, cost: int, func: BreathFunc | None) 
     ch.room.echo("fight.breath.inhale", exclude=[ch], actor=ch, player=ch.name)
     others = [t for t in ch.room.characters_present if t is not ch and not is_immortal(t)]
     for other in others:
+        for rule in list(_WARNINGS.values()):
+            rule(ch, other)
         _fear(ch, other)
     victims = choose_victims(ch, target)
     if func is not None and others:  # la lista di `choose_victims` non e' mai vuota (c'e' chi soffia), anche se non colpisce nessuno

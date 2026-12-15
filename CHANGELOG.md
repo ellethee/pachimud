@@ -70,7 +70,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - GMCP del client italiano: `Char.Stats`, `Room.Chars`, `Room.Objs`, `Shop.Objs`, `Char.Look`, `MP.Event`, `Config.Layout` (salvata
   sul personaggio), `Clan.War`, `Clan.Joust`; dettagli in `Char.Eq` e la posizione in `Char.Inv`.
 - Protocollo PROXY v1/v2 da proxy fidati (`protocols.proxy_protocol_from`) e pagina `docs/scelte-di-progetto.md`.
-- API delle estensioni: registro `breath_resistance` (riduzione dei soffi fissi di un personaggio).
+- API delle estensioni: registri `breath_resistance` (riduzione dei soffi fissi di un personaggio) e `breath_warning` (avviso a chi sta per essere colpito).
 - Bundle OKF (`.okf/`, un concetto per pacchetto in `.okf/modules/`).
 
 ### Corretto
@@ -92,7 +92,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Note di migrazione
 
-- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `ext_casino` (montepremi), `rejuvenated_seconds` e altre, fino alla revisione `d1a6b2c4e8f3`):
+- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `ext_casino` (montepremi), `clan_war.kills`, `rejuvenated_seconds` e altre, fino alla revisione `e2b7c3d5f9a4`):
   `pachimud db upgrade` prima di avviare. Le estensioni nuove sono spente finché non le elenchi in `extensions`.
 - Gli obiettivi già completati restano tali e non danno la ricompensa. Un obiettivo il cui contatore ha già superato il nuovo traguardo si
   completa, e paga, alla prossima azione che fa avanzare quel contatore.
