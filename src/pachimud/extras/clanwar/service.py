@@ -14,7 +14,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from pachimud.api import online_characters
+from pachimud.api import clan_of, online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
@@ -68,11 +68,6 @@ def now() -> datetime:
     return datetime.now(UTC)
 
 
-def clan_of(ch: Any) -> str | None:
-    """La sigla (minuscola) del clan di `ch`."""
-    return getattr(ch, "clan_id", None)
-
-
 def in_circle(ch: Any) -> bool:
     """`ch` e' del Cerchio di Guerra (livello militare 1 o 2) del suo clan."""
     return clan_of(ch) is not None and (getattr(ch, "clan_military", None) or 99) <= CIRCLE
@@ -92,14 +87,9 @@ def _tell(ch: Any, key: str, **kw: Any) -> None:
     ch.message(ch.t(f"commands.clanwar.{key}", **kw))
 
 
-def online(srv: Any) -> list[Character]:
-    """I giocatori connessi."""
-    return online_characters(srv)
-
-
 def clan_online(srv: Any, tag: str, circle: bool = False) -> list[Character]:
     """I membri connessi del clan `tag` (solo il Cerchio di Guerra con `circle`)."""
-    return [c for c in online(srv) if clan_of(c) == tag and (not circle or in_circle(c))]
+    return [c for c in online_characters(srv) if clan_of(c) == tag and (not circle or in_circle(c))]
 
 
 def _announce(srv: Any, w: War, key: str, **kw: Any) -> None:
@@ -234,7 +224,7 @@ def finish(srv: Any, w: War) -> None:
     cfg = load(srv)
     a, b = w.score.get(w.host, 0), w.score.get(w.guest, 0)
     winner = None if a == b else w.host if a > b else w.guest
-    for c in online(srv):
+    for c in online_characters(srv):
         if (tag := clan_of(c)) in (w.host, w.guest) and w.score.get(str(tag), 0) >= WARLORD_TOTAL and w.kills.get(c.name, 0) >= WARLORD_SINGLE:
             objectives.add(c, "wars_finished", arena_ok=True)  # SIGNORE DELLA GUERRA
         _tell(c, "ended", host=w.host.upper(), guest=w.guest.upper(), a=a, b=b)

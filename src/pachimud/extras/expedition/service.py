@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
-from pachimud.api import online_characters
+from pachimud.api import clan_of, members_online, send_to_room
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.saving import is_immortal
@@ -74,11 +74,6 @@ def catalog(srv: Any) -> dict[str, Expedition]:
     return manager.rooms.ext.setdefault("expedition", {})
 
 
-def clan_of(ch: Any) -> str | None:
-    """La sigla (minuscola) del clan di `ch`."""
-    return getattr(ch, "clan_id", None)
-
-
 def of_clan(tag: str | None) -> Run | None:
     """La spedizione del clan `tag`."""
     return next((r for r in RUNS if r.clan == tag), None)
@@ -88,24 +83,10 @@ def _tell(ch: Any, key: str, **kw: Any) -> None:
     ch.message(ch.t(f"commands.expedition.{key}", **kw))
 
 
-def members_online(srv: Any, tag: str) -> list[Character]:
-    """I membri connessi del clan `tag`, in ordine di nome."""
-    return sorted((c for c in online_characters(srv) if clan_of(c) == tag), key=lambda c: c.name)
-
-
 def _announce(srv: Any, r: Run, key: str, **kw: Any) -> None:
     """Un annuncio ai membri connessi del clan."""
     for c in members_online(srv, r.clan):
         _tell(c, key, **kw)
-
-
-def _send(ch: Character, vnum: int) -> None:
-    """Porta `ch` nella stanza `vnum` smettendo di combattere."""
-    from pachimud.fight.combat import stop_all_fighting_with  # in funzione: rompe un ciclo di import
-
-    stop_all_fighting_with(ch)
-    ch.fighting = None
-    ch.move_to_room(vnum)
 
 
 def launch(ch: Character, exp_id: str) -> str | None:
@@ -134,7 +115,7 @@ def join(ch: Character) -> str | None:
     if ch.room is None or ch.room.is_void or is_immortal(ch) or ch.fighting is not None:
         return "busy_you"
     r.origin[ch.name] = ch.room.vnum
-    _send(ch, r.exp.room)
+    send_to_room(ch, r.exp.room)
     _tell(ch, "joined", name=r.exp.name, seconds=max(0, int(r.until - now())))
     return None
 
@@ -172,7 +153,7 @@ def finish(srv: Any, r: Run, finisher: str) -> None:
     people = {c.name: c for c in members_online(srv, r.clan)}
     for name, vnum in r.origin.items():
         if (c := people.get(name)) is not None and c.room is not None and not c.room.is_void:
-            _send(c, vnum)
+            send_to_room(c, vnum)
     won = r.total >= r.exp.goal
     glory = r.exp.glory_scalp * r.total + (r.exp.glory_win if won else 0)
     _announce(srv, r, "ended", name=r.exp.name, total=r.total, goal=r.exp.goal, result=srv.i18n.t(f"commands.expedition.{'success' if won else 'failure'}"))

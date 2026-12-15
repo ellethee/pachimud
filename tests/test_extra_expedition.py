@@ -39,13 +39,13 @@ def _pg(world: Any, room: Any, name: str, tag: str, social: int = 10) -> Charact
 
 @pytest.fixture
 def world(fake_world: Any, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
-    """Un clan `aa` (Ada capo, Bo) e un mondo con la spedizione `faglia`; `_send` annota dove vanno, gloria e obiettivi sono registrati."""
+    """Un clan `aa` (Ada capo, Bo) e un mondo con la spedizione `faglia`; `send_to_room` annota dove vanno, gloria e obiettivi sono registrati."""
     srv, room, other = fake_world
     srv.pcs, srv.zone_manager = {}, NS(rooms=NS(ext={}))
     srv.i18n = NS(t=lambda k, **a: k)
     exp.catalog(srv)["faglia"] = Expedition.model_validate(DEF)
     moves: list[tuple[str, int]] = []
-    monkeypatch.setattr(exp, "_send", lambda ch, vnum: moves.append((ch.name, vnum)))
+    monkeypatch.setattr(exp, "send_to_room", lambda ch, vnum: moves.append((ch.name, vnum)))
     rewards: list[tuple[str, int]] = []
     monkeypatch.setattr(exp, "_spawn", lambda coro: None)
     monkeypatch.setattr(exp, "_reward", lambda srv, tag, glory, note: rewards.append((tag, glory)))

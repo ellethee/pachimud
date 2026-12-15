@@ -41,13 +41,13 @@ def _pg(world: Any, room: Any, name: str, tag: str, social: int = 10) -> tuple[C
 
 @pytest.fixture
 def clans(fake_world: Any, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
-    """Un mondo con un'arena e due clan: `aa` (Ada capo, Bo) e `bb` (Cy capo, Di); `_send` annota dove vanno."""
+    """Un mondo con un'arena e due clan: `aa` (Ada capo, Bo) e `bb` (Cy capo, Di); `send_to_room` annota dove vanno."""
     world, room, other = fake_world
     world.pcs, world.zone_manager = {}, NS(rooms=NS(ext={}))
     world.i18n = NS(t=lambda k, **a: k + "".join(f" {v}" for v in a.values()))
     joust.arenas(world)["foro"] = Arena.model_validate(ARENA)
     moves: list[tuple[str, int]] = []
-    monkeypatch.setattr(joust, "_send", lambda ch, vnum: (moves.append((ch.name, vnum)), setattr(ch, "room", {1: room, 2: other}[vnum]))[0])
+    monkeypatch.setattr(joust, "send_to_room", lambda ch, vnum: (moves.append((ch.name, vnum)), setattr(ch, "room", {1: room, 2: other}[vnum]))[0])
     rewards: list[tuple[str, int]] = []
     monkeypatch.setattr(joust, "_spawn", lambda coro: None)
     monkeypatch.setattr(joust, "_reward", lambda srv, tag, delta, note: rewards.append((tag, delta)))

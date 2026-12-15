@@ -31,6 +31,7 @@ sources:
 | `target.py` | risoluzione dei bersagli per i comandi: `get_character_target`, `get_object_target`, `get_carried_target`, `get_take_target/get_drop_target/get_put_target`, `get_exit_target`, `get_look_target`, `get_equipped_target`, `get_object_extra`, `get_room_extra`, `get_param`, tuple `TakeTarget`, `DropGold`, `LookMissing`, `LookInside` |
 | `numbers.py` | `is_int`, `is_uint` |
 | `online.py` | `online_characters(srv)`, `find_online(srv, nome, prefix=)`: i giocatori collegati (anche per i finti dei test: basta `srv.pcs`) |
+| `online.py` (cont.) | `clan_of`, `members_online(srv, tag)`, `send_to_room(ch, vnum)`: il clan, i suoi membri connessi, lo spostamento fuori dal combattimento |
 | `dice.py` | `parse_dice`, `roll` |
 | `enum_helpers.py` | `get_orred_flag`, `validate_enum_name` |
 | `stats_helper.py` | `generate_stats` (tiro dei punteggi) |

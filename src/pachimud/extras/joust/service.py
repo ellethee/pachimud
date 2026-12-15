@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
-from pachimud.api import online_characters
+from pachimud.api import clan_of, members_online, online_characters, send_to_room
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
@@ -81,11 +81,6 @@ def now() -> float:
     return time.monotonic()
 
 
-def clan_of(ch: Any) -> str | None:
-    """La sigla (minuscola) del clan di `ch`."""
-    return getattr(ch, "clan_id", None)
-
-
 def involved(tag: str) -> Joust | None:
     """La giostra in cui e' coinvolto il clan `tag`."""
     return next((j for j in JOUSTS if tag in (j.host, j.guest)), None)
@@ -98,16 +93,6 @@ def playing(ch: Any) -> Joust | None:
 
 def _tell(ch: Any, key: str, **kw: Any) -> None:
     ch.message(ch.t(f"commands.joust.{key}", **kw))
-
-
-def online(srv: Any) -> list[Character]:
-    """I giocatori connessi."""
-    return online_characters(srv)
-
-
-def members_online(srv: Any, tag: str) -> list[Character]:
-    """I membri connessi del clan `tag`, in ordine di nome."""
-    return sorted((c for c in online(srv) if clan_of(c) == tag), key=lambda c: c.name)
 
 
 def leaders_online(srv: Any, tag: str) -> list[Character]:
@@ -185,18 +170,9 @@ def begin(srv: Any, j: Joust) -> str | None:
     for tag, room in ((j.host, j.arena.room_a), (j.guest, j.arena.room_b)):
         for c in j.teams[tag]:
             j.origin[c.name] = c.room.vnum
-            _send(c, room)
+            send_to_room(c, room)
             _tell(c, "entered", arena=j.arena.name, seconds=j.arena.prepare)
     return None
-
-
-def _send(ch: Character, vnum: int) -> None:
-    """Porta `ch` nella stanza `vnum` smettendo di combattere."""
-    from pachimud.fight.combat import stop_all_fighting_with  # in funzione: rompe un ciclo di import
-
-    stop_all_fighting_with(ch)
-    ch.fighting = None
-    ch.move_to_room(vnum)
 
 
 def eliminate(j: Joust, victim: Character, killer: Any) -> None:
@@ -204,7 +180,7 @@ def eliminate(j: Joust, victim: Character, killer: Any) -> None:
     who, tag = responsible(killer), j.side(victim)
     j.fallen.add(victim.name)
     victim.hit_points_current, victim.position = victim.hit_points_max, Position.STANDING
-    _send(victim, j.origin.get(victim.name, victim.srv.start_room))
+    send_to_room(victim, j.origin.get(victim.name, victim.srv.start_room))
     _tell(victim, "eliminated")
     other = j.guest if tag == j.host else j.host
     if isinstance(who, Character) and j.side(who) == other and j.stage == "fight":
@@ -253,14 +229,14 @@ def finish(srv: Any, j: Joust) -> None:
         for c in people:
             home = j.origin.get(c.name, srv.start_room)
             if c.name not in j.fallen and c.room is not None and not c.room.is_void and home is not None:
-                _send(c, home)
+                send_to_room(c, home)
     host, guest = j.host, j.guest
     lost = {t: len(j.teams[t]) - j.standing(t) for t in (host, guest)}
     rank = {t: (j.score[t], -lost[t]) for t in (host, guest)}
     winner = None if rank[host] == rank[guest] else host if rank[host] > rank[guest] else guest
     result = {t: "draw" if winner is None else "won" if winner == t else "lost" for t in (host, guest)}
     delta = {t: j.arena.glory_win if result[t] == "won" else -j.arena.glory_loss if result[t] == "lost" else 0 for t in (host, guest)}
-    for c in online(srv):
+    for c in online_characters(srv):
         _tell(c, "ended", a=host.upper(), b=guest.upper(), pa=j.score[host], pb=j.score[guest])
     for tag, other in ((host, guest), (guest, host)):
         note = srv.i18n.t(f"commands.joust.diary.{result[tag]}", other=other.upper(), mine=j.score[tag], theirs=j.score[other], glory=abs(delta[tag]))
