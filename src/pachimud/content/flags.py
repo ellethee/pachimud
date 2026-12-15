@@ -94,6 +94,12 @@ def normalize(value: str) -> str:
     return value.strip().upper().replace("-", "_").replace(" ", "_")
 
 
+def canonical(kind: str, value: str) -> str:
+    """Il nome canonico del flag `value` di `kind` (minuscole, `-` e alias valgono lo stesso); se non e' nel catalogo, solo normalizzato."""
+    info = lookup(kind, value)
+    return info.name if info else normalize(value)
+
+
 def lookup(kind: str, value: str) -> FlagInfo | None:
     """Il flag di `kind` con questo nome o alias (`None` se non esiste)."""
     wanted, flags = normalize(value), catalog(kind)

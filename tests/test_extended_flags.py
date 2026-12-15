@@ -86,3 +86,17 @@ def test_servizio_implica_gli_altri_flag() -> None:
 
     room = Room.load_from_proto(RoomProto(vnum=1, name="s", description="d", flags=["SERVIZIO"]))
     assert len(IMPLIES["SERVICE"]) == 9 and all(room_has_flag(room, f) for f in IMPLIES["SERVICE"])
+
+
+def test_i_flag_di_stanza_e_di_mob_si_normalizzano_alla_creazione() -> None:
+    """`no-summon`, `mage` e gli alias valgono come il nome canonico anche nei test scritti a mano (`"NO_SUMMON" in room.flags`)."""
+    from pachimud.mob.mob import Mob
+    from pachimud.mob.schema.loader_mob import LoaderMob
+    from pachimud.zone.room.schema.loader_room import RoomProto
+
+    room = Room.load_from_proto(RoomProto(vnum=1, name="s", description="d", flags=["no-summon", "SERVIZIO"]))
+    assert "NO_SUMMON" in room.flags and "SERVICE" in room.flags
+    mob = Mob.from_proto(LoaderMob(
+        vnum=2, keywords="x", short_description="x", long_description="x", detailed_description="x", level=1, thac0=18, armor_class=5,
+        hp_dice="1d4+1", damage_dice="1d4+0", sex="MALE", area="porto", flags=["mage", "stay-zone"]))
+    assert {"MAGIC_USER", "STAY_ZONE"} <= set(mob.flags)

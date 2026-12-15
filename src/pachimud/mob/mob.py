@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position, Sex
 from pachimud.character.race.enums import ResistanceFlags
+from pachimud.content.flags import canonical
 from pachimud.common.helpers.enum_helpers import get_orred_flag
 from pachimud.common.helpers.dice import parse_dice, roll
 from pachimud.mount.schema import StableProto
@@ -133,7 +134,7 @@ class Mob(Creature):
             damage_dice_count=dmg_count,
             damage_die_size=dmg_size,
             damage_bonus=dmg_bonus,
-            flags=list(proto.flags),
+            flags=[canonical("mob", f) for f in proto.flags],
             position=Position[proto.position],
             default_position=Position[proto.position],
             clan_id=proto.clan_id,

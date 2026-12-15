@@ -76,6 +76,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- I flag di stanza e di mob si normalizzano alla creazione (`no-summon`, `mage` e gli alias valgono come il nome canonico): prima `validate` li accettava ma i controlli scritti a mano nel gioco li ignoravano.
 - Un numero scritto con una cifra non ASCII (per esempio `²`) non fa piu' fallire i comandi `remove <n>`, `scava`, `crea` (redit), la scommessa del casino, `clanwar`, `joust`, `wildlink` e `mpfavor`, ne' i trigger `bribe`/`hour`: usano `is_uint`/`is_int`.
 - `hunters` (bounty) legge l'id del cacciatore da `mob.ext`: prima dava un errore.
 - Un reset di zona con un oggetto che non esiste lo salta con un avviso (prima fermava il ripopolamento dell'intera zona).
@@ -90,6 +91,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- `content/report.py` (`Issue`, `Index`, `Report`, `ERROR`/`WARNING`, `yaml_line`) e' un modulo foglia: `validate.py`, i controlli e quelli delle estensioni lo importano in cima (tolti 46 import locali); `Report`, `Issue`, `ERROR`, `WARNING` e `yaml_line` sono esportati anche da `pachimud.api`, cosi' il `check=` di `zone_file` si scrive con la sola API.
 - Tolto il comando `brew`, che rispondeva solo «Non ancora implementato».
 - `damage_stuff`: il danno perforante non rovina l'equipaggiamento (era già così, ora è documentato).
 - Tolta l'abilità `safe_fall`, che non faceva nulla.

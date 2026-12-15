@@ -10,7 +10,7 @@ from tabulate import tabulate
 
 from .enums import Direction, DoorFlag, SectorType
 from .flag_helpers import canonical_flag, room_has_flag
-from pachimud.content.flags import IMPLIES
+from pachimud.content.flags import IMPLIES, canonical
 from .schema.loader_room import RoomCurrent, RoomTeleport
 from pachimud.character.compose import Composed
 from pachimud.character.race.kinds import is_kind
@@ -121,7 +121,7 @@ class Room:
             description=proto.description,
             sector_type=SectorType[proto.sector_type],
             enabled=proto.enabled,
-            flags=list(proto.flags),
+            flags=[canonical("room", f) for f in proto.flags],
             heal_rate=proto.heal_rate,
             mana_rate=proto.mana_rate,
             climate=proto.climate,
