@@ -1,0 +1,11 @@
+brew:
+  help:
+    usage: "brew [recipe]"
+    description: "Brews a potion from a recipe, using up the ingredients you carry (distilla). With no argument it lists the recipes."
+entry: "{id}: {name} (level {level}, {mana} mana)"
+none: "You know no recipes."
+unknown: "You do not know the recipe '{id}'."
+level: "This recipe needs level {level}."
+mana: "You do not have enough mana."
+missing: "You lack some ingredients for {name}."
+done: "You brew patiently and end up with {object}."

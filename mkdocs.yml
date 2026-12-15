@@ -82,6 +82,7 @@ nav:
   - Estensioni:
       - Estendere PachiMud: estendere.md
       - Sistemi opzionali: estensioni-opzionali.md
+      - "Esempio: il comando brew": esempio-brew.md
       - GMCP: gmcp.md
       - Canale di controllo live: livectl-pachimud.md
   - Meccaniche:

@@ -1,0 +1,11 @@
+brew:
+  help:
+    usage: "brew [ricetta]"
+    description: "Distilla una pozione da una ricetta, consumando gli ingredienti che porti (distilla). Senza argomenti elenca le ricette."
+entry: "{id}: {name} (livello {level}, {mana} mana)"
+none: "Non conosci nessuna ricetta."
+unknown: "Non conosci la ricetta '{id}'."
+level: "Per questa ricetta serve il livello {level}."
+mana: "Non hai abbastanza mana."
+missing: "Ti mancano degli ingredienti per {name}."
+done: "Distilli con pazienza e ottieni {object}."

@@ -70,6 +70,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - GMCP del client italiano: `Char.Stats`, `Room.Chars`, `Room.Objs`, `Shop.Objs`, `Char.Look`, `MP.Event`, `Config.Layout` (salvata
   sul personaggio), `Clan.War`, `Clan.Joust`; dettagli in `Char.Eq` e la posizione in `Char.Inv`.
 - Protocollo PROXY v1/v2 da proxy fidati (`protocols.proxy_protocol_from`) e pagina `docs/scelte-di-progetto.md`.
+- Esempio di estensione `examples/brew` (comando `brew`, ricette in `brew*.yaml`, controllo in `validate`, testi it/en), spiegato in `docs/esempio-brew.md` e provato dai test.
 - API delle estensioni: registri `breath_resistance` (riduzione dei soffi fissi di un personaggio) e `breath_warning` (avviso a chi sta per essere colpito).
 - Bundle OKF (`.okf/`, un concetto per pacchetto in `.okf/modules/`).
 
@@ -78,6 +79,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - `hunters` (bounty) legge l'id del cacciatore da `mob.ext`: prima dava un errore.
 - Un reset di zona con un oggetto che non esiste lo salta con un avviso (prima fermava il ripopolamento dell'intera zona).
 - I testi di `market`, `gather`, `expedition` e `duel` (e di `dragonlore`) comparivano come chiavi grezze (`commands.market.usage`): erano nel file sotto la chiave sbagliata. Un test controlla che ogni testo chiesto dalle estensioni esista.
+- Le spedizioni (`expedition*.yaml`) e le arene delle giostre (`joust*.yaml`) si trovavano solo dopo che qualcuno aveva visitato la loro zona (le zone si caricano a richiesta): `expedition <id>` rispondeva «nessuna spedizione» e `joust` «nessuna arena libera». Ora si leggono i file di tutte le zone al primo uso.
+- Nello stato di `expedition` e `joust` il tempo diceva «28 minuti e 1715 secondi»: i secondi erano il totale, non il resto.
 - `reloadlocale` ricarica anche l'help.
 - `reloadzone` rilegge anche quest, trasporti e invasioni (prima serviva riavviare).
 - L'elenco delle uscite di una stanza è tradotto: in italiano dice `Uscite:` (era `Exits:` per tutti).

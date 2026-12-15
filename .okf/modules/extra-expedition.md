@@ -24,6 +24,7 @@ Il Cerchio di Comando (livello sociale 1 o 2) lancia una spedizione in una zona 
 
 - Obiettivo `guardiano_dimensionale`: contatore `expeditions_ended`, target 5; sale quando chi chiude ha almeno `MIN_SCALPS` = 5 scalpi suoi.
 - Limiti: solo in memoria, nessun divieto di fuga, nessuna morte sicura, `expedition.yaml` di esempio in `examples/eventi/`.
-- Test: `tests/test_extra_expedition.py`.
+- Il catalogo (`service.catalog`) legge i `expedition*.yaml` di TUTTE le zone al primo uso: le zone si caricano solo quando qualcuno ne visita una stanza, e `expedition <id>` va lanciato da qualunque posto.
+- Test: `tests/test_extra_expedition.py`, `tests/test_example_eventi.py` (catalogo senza visitare la zona).
 
 [^src]: letti `extras/expedition/*`, `docs/spedizioni-di-clan.md`.

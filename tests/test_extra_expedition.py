@@ -147,6 +147,7 @@ def test_stato_e_rientro_al_login(world: dict[str, Any], monkeypatch: pytest.Mon
     _running(world, monkeypatch)
     line = exp.stats_line(pg["Ada"])
     assert line is not None and line[0] == "status_run" and line[1]["goal"] == 6
+    assert line[1]["seconds"] == line[1]["minutes"] * 60 + line[1]["rest"]  # il testo dice "M minuti e R secondi": R e' il resto, non il totale
     exp.RUNS.clear()
     moved: list[int] = []
     monkeypatch.setattr(Character, "room", NS(vnum=2, is_void=False), raising=False)

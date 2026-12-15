@@ -60,8 +60,19 @@ JOUSTS: list[Joust] = []
 
 
 def arenas(srv: Any) -> dict[str, Arena]:
-    """Le arene caricate, per id."""
-    return srv.zone_manager.rooms.ext.setdefault("joust", {})
+    """Le arene, per id. Le zone si caricano solo quando qualcuno ne visita una stanza: la prima volta si leggono i file di tutte,
+    cosi' una giostra si lancia anche se nessuno e' mai stato nella zona dell'arena."""
+    manager = srv.zone_manager
+    if not manager.rooms.ext.get("joust_scanned"):
+        manager.rooms.ext["joust_scanned"] = True
+        from pachimud.extras.joust.setup import load_zone_arenas  # in funzione: setup importa questo modulo
+
+        if hasattr(manager, "load_zones"):  # i gestori finti dei test non hanno zone
+            if not manager.zones:
+                manager.load_zones()
+            for zone in list(manager.zones.values()):
+                load_zone_arenas(zone, manager)
+    return manager.rooms.ext.setdefault("joust", {})
 
 
 def now() -> float:
@@ -288,7 +299,7 @@ def stats_line(ch: Character) -> tuple[str, dict[str, Any]] | None:
         return None
     left = max(0, int(j.until - now()))
     return f"status_{j.stage}", {"host": j.host.upper(), "guest": j.guest.upper(), "a": j.score.get(j.host, 0), "b": j.score.get(j.guest, 0),
-                                 "seconds": left, "minutes": left // 60}
+                                 "seconds": left, "minutes": left // 60, "rest": left % 60}
 
 
 STAGES = {"offer": "offerta", "prepare": "preparazione", "fight": "combattimento"}

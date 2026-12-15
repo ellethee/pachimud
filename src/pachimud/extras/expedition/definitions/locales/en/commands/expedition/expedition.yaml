@@ -5,7 +5,7 @@ expedition:
 usage: "Usage: expedition [<id> | join | end]."
 none: "Your clan has no expedition going on."
 status_gather: "Expedition {name}: gathering, {people} participants, {seconds} seconds left to join."
-status_run: "Expedition {name}: scalps {total}/{goal} (yours: {mine}), {minutes} minutes and {seconds} seconds left."
+status_run: "Expedition {name}: scalps {total}/{goal} (yours: {mine}), {minutes} minutes and {rest} seconds left."
 launched: "{leader} has launched the expedition {name}: you have {seconds} seconds to join with 'expedition join'."
 joined: "You join the expedition {name}: it starts in {seconds} seconds."
 go: "The expedition begins! You have {minutes} minutes to take {goal} scalps."

@@ -1,0 +1,28 @@
+# Gli ingredienti e la pozione dell'esempio `brew` (docs/esempio-brew.md).
+objects:
+- vnum: 970551
+  keywords: radice mandragora radice
+  short_description: una radice di mandragora
+  long_description: Una radice di mandragora e' stata lasciata qui.
+  object_type: RAW_MATERIAL
+  weight: 1
+  cost: 10
+  wear_flags: [TAKE]
+- vnum: 970552
+  keywords: fiala acqua
+  short_description: una fiala d'acqua di sorgente
+  long_description: Una fiala d'acqua di sorgente giace qui.
+  object_type: RAW_MATERIAL
+  weight: 1
+  cost: 2
+  wear_flags: [TAKE]
+- vnum: 970553
+  keywords: pozione cura
+  short_description: una pozione di cura leggera
+  long_description: Una piccola pozione rossa e' stata lasciata qui.
+  object_type: POTION
+  weight: 1
+  cost: 60
+  level: 10
+  spells: [cure_light]
+  wear_flags: [TAKE]

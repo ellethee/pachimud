@@ -1,0 +1,12 @@
+---
+# Zona di esempio dell'estensione `brew`: il file delle ricette (`brew.yaml`) e i prototipi degli oggetti (nessun reset li carica). Vedi docs/esempio-brew.md.
+zone_id: pozioni-ingredienti
+vnum: 9706
+name: Ingredienti di distillazione (prototipi di esempio)
+builder: PachiMud
+description: "Le ricette di `brew` e i prototipi che usano: due ingredienti e la pozione prodotta dalla ricetta `cura`."
+bottom_vnum: 970550
+top_vnum: 970599
+reset_mode: NEVER
+prototypes_only: true
+enabled: true

@@ -38,6 +38,8 @@ Funzionamento: `/features/joust.md`, `docs/giostre.md`. Qui la mappa del codice 
 ## Test
 `tests/test_extra_joust.py` (GMCP Clan.Joust, schema, sfida, rifiuto/scadenza, accettazione, preparazione/PKILL, eliminazione, fine, tempo, blocchi, rescue, estensione spenta, `death_save`).
 
+- Le arene (`service.arenas`) si leggono da TUTTE le zone al primo uso (le zone si caricano a richiesta): `joust` funziona anche se nessuno ha mai visitato la zona dell'arena. Test: `tests/test_example_eventi.py`.
+
 ## Collegamenti
 `/features/joust.md`, `/features/gmcp-italian.md`, `/modules/fight.md`, `/modules/extra-clanwar.md`; `docs/giostre.md`.
 

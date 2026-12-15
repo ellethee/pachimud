@@ -6,6 +6,8 @@ gli effetti di magia che i dati non descrivono e i comandi sono moduli Python. U
 (`tests/test_example_pack.py`): una classe, una razza, tre incantesimi, una spec_proc, un trigger YAML con una condizione e un'azione scritte in
 Python, un comando e una zona di 4 stanze. Il codice dell'estensione importa solo da `pachimud.api` (vedi sotto).
 
+Un esempio piu' piccolo, centrato su un file di zona con ricette YAML e il suo controllo in `validate`, e' `docs/esempio-brew.md`.
+
 I sistemi opzionali di serie (`pachimud.extras.*`, es. i mercenari) sono estensioni di questo tipo: `docs/estensioni-opzionali.md`.
 
 ## Abilitare un pacchetto

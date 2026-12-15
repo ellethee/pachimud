@@ -58,8 +58,19 @@ def now() -> float:
 
 
 def catalog(srv: Any) -> dict[str, Expedition]:
-    """Le spedizioni caricate, per id."""
-    return srv.zone_manager.rooms.ext.setdefault("expedition", {})
+    """Le spedizioni, per id. Le zone si caricano solo quando qualcuno ne visita una stanza: la prima volta si leggono i file di tutte,
+    cosi' una spedizione si lancia anche se nessuno e' mai stato nella sua zona."""
+    manager = srv.zone_manager
+    if not manager.rooms.ext.get("expedition_scanned"):
+        manager.rooms.ext["expedition_scanned"] = True
+        from pachimud.extras.expedition.setup import load_zone_expeditions  # in funzione: setup importa questo modulo
+
+        if hasattr(manager, "load_zones"):  # i gestori finti dei test non hanno zone
+            if not manager.zones:
+                manager.load_zones()
+            for zone in list(manager.zones.values()):
+                load_zone_expeditions(zone, manager)
+    return manager.rooms.ext.setdefault("expedition", {})
 
 
 def clan_of(ch: Any) -> str | None:
@@ -203,4 +214,4 @@ def stats_line(ch: Character) -> tuple[str, dict[str, Any]] | None:
         return None
     left = max(0, int(r.until - now()))
     return f"status_{r.stage}", {"name": r.exp.name, "total": r.total, "goal": r.exp.goal, "mine": r.scalps.get(ch.name, 0),
-                                 "seconds": left, "minutes": left // 60, "people": len(r.origin)}
+                                 "seconds": left, "minutes": left // 60, "rest": left % 60, "people": len(r.origin)}
