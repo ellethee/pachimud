@@ -20,6 +20,7 @@ from pachimud.zone.room.room import can_see
 from .registry import async_command, command
 from .wiz import CREATOR, DEMIGOD, IMPLEMENTOR, SAINT, _find_char, _keywords
 from pachimud.common.helpers.numbers import is_uint
+from pachimud.common.helpers.target import find_item
 
 log = getLogger(__name__)
 
@@ -187,7 +188,7 @@ LONG_FIELDS = ("long", "description")
 def _object_here(ch: Creature, word: str) -> Object | None:
     """Un oggetto nell'inventario, indossato o a terra, per parola chiave."""
     pool = [*ch.inventory, *ch.equipped.values(), *ch.room.objects_present]
-    return next((o for o in pool if any(k.startswith(word.lower()) for k in o.keywords.lower().split())), None)
+    return find_item(pool, word)
 
 
 @async_command("string")

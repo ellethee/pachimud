@@ -17,7 +17,7 @@ from .args import MultipleCarried, MultipleItem, MultiPutCarries
 from .registry import COMMANDS, command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.trigger import engine
-from pachimud.common.helpers.target import get_character_target
+from pachimud.common.helpers.target import find_item, get_character_target
 
 GROUP = "actions"
 GROUP_DESCRIPTION = "Azioni"
@@ -250,7 +250,7 @@ def give_cmd(character: Creature, *words: str) -> None:
     if is_uint(words[0]):
         _give_coins(ch, int(words[0]), *words[1:])
         return
-    item = next((o for o in ch.inventory if any(k.startswith(words[0].lower()) for k in o.keywords.lower().split())), None)
+    item = find_item(ch.inventory, words[0])
     if item is None:
         ch.message(ch.t("commands.actions.give.player.not_found"))
     elif (victim := get_character_target(ch, words[1])) is None:

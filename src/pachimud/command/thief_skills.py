@@ -11,7 +11,7 @@ from pachimud.character.creature import Creature
 from pachimud.character.carry import can_carry_number, can_carry_weight
 from pachimud.character.enums import Position
 from pachimud.character.saving import is_immortal, max_level
-from pachimud.common.helpers.target import get_character_target
+from pachimud.common.helpers.target import find_item, get_character_target
 from pachimud.fight.combat import (
     ave_level, awake, check_peaceful, has_flag, hit, learn_from_mistake, set_wait, tables, violence_pulses,
 )
@@ -169,7 +169,7 @@ def _steal_worn(ch: Creature, victim: Creature, worn: tuple[Any, Any]) -> bool:
 
 def _steal_item(ch: Creature, victim: Creature, what: str, percent: int) -> tuple[bool, bool]:
     """Ruba un oggetto dall'inventario o indossato: (scoperto, riuscito)."""
-    item = next((o for o in victim.inventory if any(k.startswith(what) for k in o.keywords.lower().split())), None)
+    item = find_item(victim.inventory, what)
     if item is None:
         worn = next(((p, o) for p, o in victim.equipped.items() if any(k.startswith(what) for k in o.keywords.lower().split())), None)
         if worn is None:

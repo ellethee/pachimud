@@ -7,7 +7,7 @@ from pachimud.character.preferences import is_on
 from pachimud.character.saving import is_immortal
 from pachimud.character.riding import dismount, is_humanoid, is_rideable, mount_ego_check, ride_check
 from pachimud.fight.combat import hit, set_wait, violence_pulses
-from pachimud.common.helpers.target import get_exit_target, get_param
+from pachimud.common.helpers.target import find_item, get_exit_target, get_param
 from pachimud.object.object import Object
 from pachimud.object.trap import check_move
 from pachimud.zone.room.enums import Direction, DoorFlag
@@ -173,8 +173,7 @@ def board(character: Creature, word: str) -> bool:
 
 def _find_portal(character: Creature, word: str) -> Object | None:
     """Il portale (`portal_to` nello stato) della stanza che ha `word` tra le parole chiave."""
-    return next((o for o in character.room.objects_present if "portal_to" in o.state
-                 and any(k.startswith(word.lower()) for k in o.keywords.lower().split())), None)
+    return find_item((o for o in character.room.objects_present if "portal_to" in o.state), word)
 
 
 def _enter_portal(character: Creature, gate: Object) -> None:

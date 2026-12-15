@@ -13,6 +13,7 @@ from pachimud.skill.effects import revert_affect
 from pachimud.skill.memorize import stop_learning
 
 from .registry import COMMANDS, command
+from pachimud.common.helpers.target import find_item
 
 GROUP = "general"
 GROUP_DESCRIPTION = "Comandi generali"
@@ -64,11 +65,7 @@ def light(character: Creature, *_: str) -> None:
 
 def _carried(character: Creature, word: str) -> Object | None:
     """Il primo oggetto portato o indossato con una parola chiave che inizia per `word`."""
-    word = word.lower()
-    for item in (*character.inventory, *character.equipped.values()):
-        if any(k.startswith(word) for k in item.keywords.lower().split()):
-            return item
-    return None
+    return find_item((*character.inventory, *character.equipped.values()), word)
 
 
 def _power(item: Object) -> float | None:

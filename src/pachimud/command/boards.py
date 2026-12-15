@@ -13,6 +13,7 @@ from pachimud.object.object import Object
 
 from .registry import async_command, command_interceptor
 from pachimud.common.helpers.numbers import is_uint
+from pachimud.common.helpers.target import find_item
 from pachimud.common.helpers.tasks import spawn
 
 if TYPE_CHECKING:
@@ -36,12 +37,6 @@ def _id(board: Object) -> str:
     return getattr(board.proto, "board_id", "") or str(board.vnum)
 
 
-def _find(items: list[Object], word: str) -> Object | None:
-    """Il primo oggetto con una parola chiave che comincia per `word`."""
-    word = word.lower()
-    return next((o for o in items if any(k.startswith(word) for k in o.keywords.lower().split())), None)
-
-
 @async_command("write")
 async def write_cmd(character: Creature, *words: str) -> None:
     """Scrive su una bacheca (`write <titolo>`) o su un foglio con una penna (`write <foglio> <penna>`).
@@ -51,8 +46,8 @@ async def write_cmd(character: Creature, *words: str) -> None:
     if not isinstance(ch, Character) or ch.player is None:
         return
     args = [w for w in words if w.lower() not in FILLER]
-    paper = _find(ch.inventory, args[0]) if args else None
-    pen = _find(ch.inventory, args[1]) if len(args) > 1 else None
+    paper = find_item(ch.inventory, args[0]) if args else None
+    pen = find_item(ch.inventory, args[1]) if len(args) > 1 else None
     is_note = paper is not None and pen is not None and paper.proto.object_type == "NOTE" and pen.proto.object_type == "PEN"
     if (board := board_in_room(ch)) is not None and not is_note:  # la bacheca prende ogni `write`, ma carta e penna in mano valgono
         await _write_board(ch, board, " ".join(words))

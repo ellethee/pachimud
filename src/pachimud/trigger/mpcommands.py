@@ -28,6 +28,7 @@ from pachimud.fight.immunity import pre_proc_dam
 from pachimud.quest import state
 from pachimud.quest.registry import get_book
 from pachimud.character.enums import Position
+from pachimud.common.helpers.target import find_item
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -494,7 +495,7 @@ def _purge(args: list[str], ctx: Ctx) -> bool:
             if who.is_mob:
                 _extract(who)
             return True
-        obj = next((o for o in room.objects_present if o is not mob and any(k.startswith(args[0].lower()) for k in o.keywords.lower().split())), None)
+        obj = find_item((o for o in room.objects_present if o is not mob), args[0])
         if obj is not None:
             room.objects_present.remove(obj)
         return True

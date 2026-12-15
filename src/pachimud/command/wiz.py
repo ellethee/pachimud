@@ -19,6 +19,7 @@ from .registry import COMMANDS, command, command_interceptor, intercepted
 from pachimud.common.helpers.numbers import is_int, is_uint
 from .parser import parse
 from pachimud.character.saving import max_level
+from pachimud.common.helpers.target import find_item
 
 log = getLogger(__name__)
 
@@ -247,7 +248,7 @@ def purge(character: Creature, *words: str) -> None:
             room.echo("commands.wiz.purge.victim", exclude=[ch, victim], player=ch.name, target=victim.name)
             _extract(victim)
         else:
-            obj = next((o for o in room.objects_present if any(k.startswith(words[0].lower()) for k in o.keywords.lower().split())), None)
+            obj = find_item(room.objects_present, words[0])
             if obj is None:
                 ch.message(ch.t("commands.wiz.purge.nothing"))
                 return
