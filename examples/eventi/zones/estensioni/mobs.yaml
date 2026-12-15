@@ -31,3 +31,19 @@ mobs:
   sex: NEUTRAL
   alignment: -300
   race_id: human
+- vnum: 970312
+  keywords: drago minore
+  short_description: un drago minore
+  long_description: Un drago minore sonnecchia fra i detriti, con le narici che fumano.
+  detailed_description: Poco piu' di un cavallo, ma le scaglie sono rosse come brace e il petto scalda l'aria.
+  level: 20
+  thac0: 5
+  armor_class: 0
+  hp_dice: 20d10+200
+  damage_dice: 2d6+4
+  gold: 200
+  experience: 2000
+  sex: NEUTRAL
+  alignment: -200
+  race_id: dragon
+  spec: soffio_infuocato

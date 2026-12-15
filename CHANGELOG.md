@@ -77,6 +77,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 - `hunters` (bounty) legge l'id del cacciatore da `mob.ext`: prima dava un errore.
 - Un reset di zona con un oggetto che non esiste lo salta con un avviso (prima fermava il ripopolamento dell'intera zona).
+- I testi di `market`, `gather`, `expedition` e `duel` (e di `dragonlore`) comparivano come chiavi grezze (`commands.market.usage`): erano nel file sotto la chiave sbagliata. Un test controlla che ogni testo chiesto dalle estensioni esista.
 - `reloadlocale` ricarica anche l'help.
 - `reloadzone` rilegge anche quest, trasporti e invasioni (prima serviva riavviare).
 - L'elenco delle uscite di una stanza è tradotto: in italiano dice `Uscite:` (era `Exits:` per tutti).

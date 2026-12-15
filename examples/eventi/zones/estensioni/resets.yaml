@@ -12,3 +12,7 @@ resets:
       room_vnum: 970304
       max_existing: 4
       room_limit: 2
+    - mob_vnum: 970312
+      room_vnum: 970304
+      max_existing: 1
+      room_limit: 1

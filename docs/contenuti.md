@@ -25,7 +25,7 @@ Ogni cartella ha la stessa struttura:
 | `tables/*.yaml` | punteggi, liquidi, social (`socials.<lingua>.yaml`), forme di `polymorph self`, pose; i cataloghi del nucleo: flag, obiettivi, spec_proc, equipaggiamento, tipi d'attacco (sezione «Cataloghi del nucleo») | — |
 | `texts/<nome>.<lingua>.txt` | testi lunghi (`info`, `news`, `credits`, `wizlist`) | — |
 | `commands/*.yaml` | alias e metadati dei comandi, e comandi dichiarati senza Python (sezione «Comandi») | nome del comando |
-| `locales/<lingua>/**/*.yaml` | cataloghi dei messaggi di sistema (la cartella e' il prefisso delle chiavi) | — |
+| `locales/<lingua>/**/*.yaml` | cataloghi dei messaggi di sistema (la cartella e' il prefisso delle chiavi, poi le chiavi del file: `commands/market/market.yaml` con `usage:` al primo livello da' `commands.market.usage`, con `usage:` sotto `market:` da' `commands.market.market.usage`) | — |
 | `zones/<zona>/` | una zona: `zone.yaml`, `rooms*.yaml`, `mobs*.yaml`, `objects*.yaml`, `resets*.yaml` | `vnum` |
 
 Un elemento con lo stesso id (o, per le zone, lo stesso vnum) di uno gia' definito lo **sostituisce**; con `extends: <id>` (zone:

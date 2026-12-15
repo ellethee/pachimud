@@ -2,12 +2,12 @@ challenge:
   help:
     usage: "challenge <pg> <oggetto> | info | time | stats | ranking"
     description: "Sfide uno contro uno: lancia, accetta e conferma una sfida mettendo in palio un oggetto; info, tempo, statistiche, classifica."
-  usage: "Uso: sfida <pg> <oggetto> | info | tempo | statistiche | classifica."
-  nobody: Non c'è nessun giocatore con quel nome in gioco.
-  none: Non hai nessuna sfida dichiarata.
-  preparation: "La sfida con {other} comincia fra {minutes} minuti e {seconds} secondi."
-  running: "La sfida con {other} finisce fra {minutes} minuti e {seconds} secondi."
-  stats: "Sfide: {wins} vittorie, {losses} sconfitte, {points} punti-sfida."
-  ranking_header: "La classifica delle sfide:"
-  ranking_line: "{pos}. {name} ({points} punti)"
-  ranking_empty: "  nessuno è ancora in classifica."
+usage: "Uso: sfida <pg> <oggetto> | info | tempo | statistiche | classifica."
+nobody: Non c'è nessun giocatore con quel nome in gioco.
+none: Non hai nessuna sfida dichiarata.
+preparation: "La sfida con {other} comincia fra {minutes} minuti e {seconds} secondi."
+running: "La sfida con {other} finisce fra {minutes} minuti e {seconds} secondi."
+stats: "Sfide: {wins} vittorie, {losses} sconfitte, {points} punti-sfida."
+ranking_header: "La classifica delle sfide:"
+ranking_line: "{pos}. {name} ({points} punti)"
+ranking_empty: "  nessuno è ancora in classifica."

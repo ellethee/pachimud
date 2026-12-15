@@ -2,14 +2,14 @@ dragonlore:
   help:
     usage: "dragonlore [study]"
     description: "Shows your dragon awareness; with study, before a dragon sage, you acquire it (you must have slain a dragon and pay)."
-  warning: "{name} draws a deep breath: you recognise the signs of the breath to come and brace yourself."
-  status:
-    unaware: "You lack the awareness of a dragon. Dragons slain: {slain}."
-    aware: "You have the awareness of a dragon: breath attacks deal {reduction}% less damage to you. Dragons slain: {slain}."
-  study:
-    ok: "The sage unveils the secrets of dragons: you now have the awareness of a dragon (-{reduction}% breath damage)."
-    already: "You already have the awareness of a dragon."
-    no_kill: "The sage shakes his head: first you must slay a dragon ({needed} needed)."
-    no_gold: "The sage asks {fee} coins for his lesson."
+warning: "{name} draws a deep breath: you recognise the signs of the breath to come and brace yourself."
+status:
+  unaware: "You lack the awareness of a dragon. Dragons slain: {slain}."
+  aware: "You have the awareness of a dragon: breath attacks deal {reduction}% less damage to you. Dragons slain: {slain}."
+study:
+  ok: "The sage unveils the secrets of dragons: you now have the awareness of a dragon (-{reduction}% breath damage)."
+  already: "You already have the awareness of a dragon."
+  no_kill: "The sage shakes his head: first you must slay a dragon ({needed} needed)."
+  no_gold: "The sage asks {fee} coins for his lesson."
 errors:
   no_sage: "There is no dragon sage here."

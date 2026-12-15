@@ -2,76 +2,76 @@ market:
   help:
     usage: market <collect|produce|buy|sell|accept|listings|donate|keep|stall|who|stats|ranking> [argomenti]
     description: "Il mercato (mercato, dal livello 6): raccolgo <materia prima>, produco <oggetto>, compro|vendo <oggetto> <prezzo>, accetto <n>, inserzioni, dono <oggetto>, trattengo <oggetto>, bancarella, chi, statistiche, classifica. Produzione, inserzioni e compravendite si fanno alle bancarelle."
-  usage: "Cosa vuoi fare? raccolgo, produco, compro, vendo, accetto, inserzioni, dono, trattengo, bancarella, chi, statistiche, classifica."
-  new: nuovo
-  used: usato
-  roles:
-    "0": Nessuno
-    "1": Ricercatore
-    "2": Raffinatore intagliatore
-    "3": Raffinatore conciatore
-    "4": Raffinatore forgiatore
-    "5": Artigiano gioielliere
-    "6": Artigiano pellicciaio
-    "7": Artigiano fabbro
-    "8": Mercante
-  errors:
-    level: Il mercato si apre dal livello 6.
-    suspended: "La tua licenza di Mercante è sospesa: puoi solo raccogliere, compravendere e donare finché non chiudi 5 transazioni."
-    not_stalls: Per questo devi essere alle bancarelle.
-    no_item: Non trovi niente del genere.
-    not_raw: "Non è una materia prima: usa `prendo`."
-    full: La tua bancarella è piena.
-    no_recipe: Non sai produrre niente del genere.
-    role: Il tuo ruolo di mercato non basta per questa produzione.
-    missing: Ti mancano dei componenti.
-    price: "Serve un oggetto e un prezzo, per esempio `mercato vendo spada 500`."
-    merchant_only: Solo un Mercante può farlo con un oggetto da mercante.
-    not_merchant_good: Si trattengono solo gli oggetti da mercante.
-    keep_limit: Hai già trattenuto il massimo di oggetti per questa licenza.
-    no_listing: Quale inserzione? Guarda `mercato inserzioni`.
-    self: È la tua inserzione.
-    gone: L'oggetto non è più disponibile.
-    no_gold: Non ci sono abbastanza monete.
-    seller_full: Chi vende non può portare con sé altre monete.
-  collect:
-    ok: "Raccogli {object} nella tua bancarella."
-  produce:
-    ok: "Produci {object}."
-    recipe: "Per produrre {object} servono:"
-    ingredient: "  {qty} x {object}"
-  post:
-    ok: L'inserzione è affissa.
-    announce: "Il rappresentante della Gilda dei Mercanti informa: {player} ha affisso una nuova inserzione."
-  listings:
-    header: "=== INSERZIONI (si azzerano ogni 4 ore) ==="
-    none: Non ci sono inserzioni.
-    sell: "{own}{n:>2}. [{role}] {object} [{state}] in vendita a {price} monete"
-    buy: "{own}{n:>2}. [{role}] {object} [{state}] in acquisto a {price} monete"
-  accept:
-    done: "Compravendita conclusa: {object} per {price} monete."
-    wait: "{player} non è qui: lo avviso del tuo interesse, ritrovatevi per concludere."
-    interested: "Il rappresentante della Gilda ti avvisa: {player} è interessato alla tua inserzione {n}."
-  donate:
-    ok: "Doni {object} alla Gilda dei Mercanti."
-  keep:
-    ok: "Trattieni per te {object}."
-  stall:
-    header: "La tua bancarella ({n}/{limit}):"
-  who:
-    header: "Ruoli di mercato dei presenti:"
-    row: "  {name}: {role}"
-  stats:
-    role: "Il tuo ruolo di mercato è: {role}."
-    points: "Hai totalizzato {points} punti mercato."
-    next: "Per il prossimo ruolo ({role}) ti servono ancora {points} punti mercato e il livello {level}."
-    prestige: "Prestigio attuale {prestige}, record nell'albo d'oro {best}."
-    activity: "Raccolte {collected}, produzioni {produced}, acquisti {bought}, vendite {sold}."
-    licence_active: "Licenza di Mercante dal {since}: transazioni {done}/{need}, oggetti trattenuti {kept}/{keep}."
-    licence_suspended: "Licenza di Mercante SOSPESA (dal {since}): transazioni {done}/{need}, oggetti trattenuti {kept}/{keep}."
-  ranking:
-    header: "=== CLASSIFICA DI MERCATO ==="
-    current: "Classifica normale (prestigio attuale)"
-    hall: "Albo d'oro (massimo prestigio a fine licenza)"
-    row: "  {pos:>2}. {name} ({value})"
-    none: "  Nessuno."
+usage: "Cosa vuoi fare? raccolgo, produco, compro, vendo, accetto, inserzioni, dono, trattengo, bancarella, chi, statistiche, classifica."
+new: nuovo
+used: usato
+roles:
+  "0": Nessuno
+  "1": Ricercatore
+  "2": Raffinatore intagliatore
+  "3": Raffinatore conciatore
+  "4": Raffinatore forgiatore
+  "5": Artigiano gioielliere
+  "6": Artigiano pellicciaio
+  "7": Artigiano fabbro
+  "8": Mercante
+errors:
+  level: Il mercato si apre dal livello 6.
+  suspended: "La tua licenza di Mercante è sospesa: puoi solo raccogliere, compravendere e donare finché non chiudi 5 transazioni."
+  not_stalls: Per questo devi essere alle bancarelle.
+  no_item: Non trovi niente del genere.
+  not_raw: "Non è una materia prima: usa `prendo`."
+  full: La tua bancarella è piena.
+  no_recipe: Non sai produrre niente del genere.
+  role: Il tuo ruolo di mercato non basta per questa produzione.
+  missing: Ti mancano dei componenti.
+  price: "Serve un oggetto e un prezzo, per esempio `mercato vendo spada 500`."
+  merchant_only: Solo un Mercante può farlo con un oggetto da mercante.
+  not_merchant_good: Si trattengono solo gli oggetti da mercante.
+  keep_limit: Hai già trattenuto il massimo di oggetti per questa licenza.
+  no_listing: Quale inserzione? Guarda `mercato inserzioni`.
+  self: È la tua inserzione.
+  gone: L'oggetto non è più disponibile.
+  no_gold: Non ci sono abbastanza monete.
+  seller_full: Chi vende non può portare con sé altre monete.
+collect:
+  ok: "Raccogli {object} nella tua bancarella."
+produce:
+  ok: "Produci {object}."
+  recipe: "Per produrre {object} servono:"
+  ingredient: "  {qty} x {object}"
+post:
+  ok: L'inserzione è affissa.
+  announce: "Il rappresentante della Gilda dei Mercanti informa: {player} ha affisso una nuova inserzione."
+listings:
+  header: "=== INSERZIONI (si azzerano ogni 4 ore) ==="
+  none: Non ci sono inserzioni.
+  sell: "{own}{n:>2}. [{role}] {object} [{state}] in vendita a {price} monete"
+  buy: "{own}{n:>2}. [{role}] {object} [{state}] in acquisto a {price} monete"
+accept:
+  done: "Compravendita conclusa: {object} per {price} monete."
+  wait: "{player} non è qui: lo avviso del tuo interesse, ritrovatevi per concludere."
+  interested: "Il rappresentante della Gilda ti avvisa: {player} è interessato alla tua inserzione {n}."
+donate:
+  ok: "Doni {object} alla Gilda dei Mercanti."
+keep:
+  ok: "Trattieni per te {object}."
+stall:
+  header: "La tua bancarella ({n}/{limit}):"
+who:
+  header: "Ruoli di mercato dei presenti:"
+  row: "  {name}: {role}"
+stats:
+  role: "Il tuo ruolo di mercato è: {role}."
+  points: "Hai totalizzato {points} punti mercato."
+  next: "Per il prossimo ruolo ({role}) ti servono ancora {points} punti mercato e il livello {level}."
+  prestige: "Prestigio attuale {prestige}, record nell'albo d'oro {best}."
+  activity: "Raccolte {collected}, produzioni {produced}, acquisti {bought}, vendite {sold}."
+  licence_active: "Licenza di Mercante dal {since}: transazioni {done}/{need}, oggetti trattenuti {kept}/{keep}."
+  licence_suspended: "Licenza di Mercante SOSPESA (dal {since}): transazioni {done}/{need}, oggetti trattenuti {kept}/{keep}."
+ranking:
+  header: "=== CLASSIFICA DI MERCATO ==="
+  current: "Classifica normale (prestigio attuale)"
+  hall: "Albo d'oro (massimo prestigio a fine licenza)"
+  row: "  {pos:>2}. {name} ({value})"
+  none: "  Nessuno."
