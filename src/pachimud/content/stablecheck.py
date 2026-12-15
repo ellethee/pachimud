@@ -5,16 +5,14 @@ Codici (errori): `stable-mount-missing` (il mob in vendita non esiste), `stable-
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from .flags import lookup
+from .report import ERROR, Report, yaml_line
 
-if TYPE_CHECKING:
-    from .validate import Report
 
 
 def check_stables(report: "Report", mobs: dict[int, Any], quests: dict[str, Any]) -> None:
     """Valida le cavalcature in vendita e la quest richiesta di ogni mob con `stable`."""
-    from .validate import ERROR, yaml_line  # in funzione: rompe un ciclo di import
 
     for vnum, (_zone, file, i, proto) in mobs.items():
         if proto.stable is None:

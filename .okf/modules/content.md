@@ -21,7 +21,8 @@ Non c'e' import/export di zone qui: l'import dei contenuti sta altrove (vedi `/a
 ## File chiave
 | file | ruolo | simboli |
 |---|---|---|
-| `validate.py` (1350 righe) | orchestratore e controlli su razze, classi, skill, zone, stanze, mob, oggetti, trigger, negozi, reset | `validate_content`, `_validate`, `roots_from_config`, `Issue`, `Index`, `Report`, `VirtualRooms`, `ERROR`/`WARNING`, `EFFECT_TYPES` |
+| `report.py` | modulo foglia: il rapporto condiviso da `validate.py`, dai `*check.py` e dai controlli delle estensioni (nessun import locale per rompere cicli; esportato anche da `pachimud.api`) | `Issue`, `Index`, `Report`, `ERROR`/`WARNING`, `yaml_line` |
+| `validate.py` (~1180 righe) | orchestratore e controlli su razze, classi, skill, zone, stanze, mob, oggetti, trigger, negozi, reset | `validate_content`, `_validate`, `roots_from_config`, `VirtualRooms`, `EFFECT_TYPES` |
 | `commandcheck.py` | `definitions/commands/*.yaml` (alias, `type:` dichiarati) | `check_commands` |
 | `tablecheck.py` | cataloghi di `tables/` (flag, objectives, specs, equipment, attacks) | `check_tables`, `Where` |
 | `zonecheck.py` | uscite, porte, raggiungibilita', mob/oggetti mai caricati, limiti reset | `check_exits`, `check_reachability`, `check_loaded`, `check_reset_limits` |
@@ -48,7 +49,7 @@ Non c'e' import/export di zone qui: l'import dei contenuti sta altrove (vedi `/a
   solo a lettura riuscita si sostituiscono i registri del server (`srv.race_manager.races`, ecc.); su errore `ReloadError` con issue `{file, line}` (da `validate_content` filtrato per cartella,
   altrimenti `load-failed`). `extensions` -> `extensions.reload_extensions` + riapplica comandi/tabelle. Non tocca giocatori, mondo, DB (`shortcut` documentato nel codice).
 - Chiamanti: CLI `src/pachimud/__init__.py` (`validate`, `new`), `server/livectl/commands.py` (`reload_content`, `validate_content`, `zone_issues`).
-- Trappola: `content/__init__.py` esporta solo `Index, Issue, Report, roots_from_config, validate_content`; `scaffold` e `reload` si importano dal sottomodulo.
+- Trappola: `content/__init__.py` esporta solo `Index, Issue, Report` (da `report.py`), `roots_from_config, validate_content`; `scaffold` e `reload` si importano dal sottomodulo.
 
 ## Punti di estensione
 `hooks.zone_file`, `known_keys`/`ignore`/`style` in `pachimud.yaml` (`validate:`), `triggers:` (tetti `mpgiveexp`/`mpgivemoney`, `trigger-give-capped`), `MOB_FIELDS`/`OBJECT_FIELDS`.

@@ -14,7 +14,7 @@ from pydantic_core import PydanticUndefined
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 
-from .validate import Index
+from .report import Index
 from pachimud.character.race.schema.loader_race import LoaderRace
 
 KINDS = ("zone", "race", "class", "skill", "object", "mob", "room", "shop", "command")

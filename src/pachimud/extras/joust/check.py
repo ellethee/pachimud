@@ -6,15 +6,13 @@ Codici: `arena-duplicate` (errore, identificatore gia' usato), `arena-room-missi
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
+from pachimud.content.report import ERROR, Report, yaml_line
 
-if TYPE_CHECKING:
-    from pachimud.content.validate import Report
 
 
 def check_arenas(report: "Report", files: list[tuple[Any, Path, Any]], mobs: Any, objects: Any, rooms: Any) -> None:
     """Valida i `joust*.yaml` gia' letti contro le stanze del contenuto."""
-    from pachimud.content.validate import ERROR, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[str, Path] = {}
     for data, file, _zone in files:

@@ -10,12 +10,11 @@ import math
 import re
 import unicodedata
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from .options import StyleOptions
+from .report import Report, yaml_line
 
-if TYPE_CHECKING:
-    from .validate import Report
 
 WARNING = "warning"
 Store = dict[int, Any]
@@ -50,7 +49,6 @@ def check_style(report: Report, rooms: Store, mobs: Store, objects: Store, optio
 
 def _line(file: Path, kind: str, i: int, key: str) -> int | None:
     """La riga di `key` della voce `i` del file."""
-    from .validate import yaml_line  # in funzione: rompe un ciclo di import
 
     return yaml_line(file, (kind, i, key))
 

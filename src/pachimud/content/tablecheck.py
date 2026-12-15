@@ -22,16 +22,15 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import reduce
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import yaml
 from pydantic import ValidationError
 
 from pachimud.config import tables
 from pachimud.config.layers import deep_merge
+from .report import ERROR, Report, WARNING, _exception_issue, _schema_issues, yaml_line
 
-if TYPE_CHECKING:
-    from .validate import Report
 
 
 @dataclass
@@ -42,7 +41,6 @@ class Where:
 
     def __call__(self, section: str, key: Any = None) -> tuple[Path | None, int | None]:
         """Il file e la riga di `section` (e della voce `key`, se data) nell'ultimo strato che la scrive (anche come `+section`)."""
-        from .validate import yaml_line
 
         for path, data in reversed(self.layers):
             for name in (section, f"+{section}"):
@@ -60,7 +58,6 @@ def _flags(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> N
     """Alias doppi e descrizioni mancanti dei flag."""
     from pachimud.content.flags import KINDS, normalize
 
-    from .validate import ERROR, WARNING
 
     for kind in KINDS:
         entries = getattr(table, kind)
@@ -82,7 +79,6 @@ def _flags(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> N
 
 def _objectives(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
     """Nome e descrizione di ogni obiettivo nei cataloghi di ogni lingua."""
-    from .validate import WARNING
 
     for oid in table.objectives:
         for lang in ctx["languages"]:
@@ -97,7 +93,6 @@ def _specs(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> N
     from pachimud.fight.breath import known_breaths
     from pachimud.object.enums import ObjectType
 
-    from .validate import ERROR, WARNING
 
     flag_kind = {"mob": "mob", "object": "object_extra", "room": "room"}
     for kind in ("mob", "object", "room"):
@@ -117,7 +112,6 @@ def _equipment(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) 
     from pachimud.character.equipment import _PLACERS
     from pachimud.content.flags import lookup
 
-    from .validate import ERROR, WARNING
 
     wear = [("keywords", k, f) for k, f in table.keywords.items()] + [("chain", None, f) for f in table.chain] + [("slots", f, f) for f in table.slots]
     for section, key, flag in wear:
@@ -141,7 +135,6 @@ def _equipment(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) 
 
 def _attacks(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
     """Soglie crescenti, punti favoriti che esistono, niente doppioni; i testi di ogni tipo d'attacco, punto e livello in ogni lingua."""
-    from .validate import ERROR, WARNING
 
     limits = table.damage_levels
     if any(b <= a for a, b in zip(limits, limits[1:])):
@@ -166,7 +159,6 @@ CHECKS: dict[str, Check] = {"flags": _flags, "objectives": _objectives, "specs":
 def check_tables(report: "Report", roots: list[Path], ctx: dict[str, Any]) -> None:
     """Controlla i file `tables/<catalogo>.yaml` di ogni strato e poi ogni catalogo fuso. `ctx`: `languages` (le lingue dei cataloghi di
     traduzione), `catalogs` (lingua -> chiavi), `classes` e `skills` definite."""
-    from .validate import ERROR, _exception_issue, _schema_issues
 
     for name, model in tables.MODELS.items():
         layers: list[tuple[Path, dict[str, Any]]] = []

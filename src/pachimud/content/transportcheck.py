@@ -6,17 +6,15 @@ Codici (errori): `transport-duplicate` (id gia' usato), `transport-room-missing`
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from pachimud.content.flags import lookup
+from .report import ERROR, Report, yaml_line
 
-if TYPE_CHECKING:
-    from .validate import Report
 
 
 def check_transports(report: "Report", files: list[tuple[Any, Path]], rooms: dict[int, Any]) -> None:
     """Valida i `transport*.yaml` gia' letti contro le stanze delle zone."""
 
-    from .validate import ERROR, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[str, Path] = {}
     vehicles: dict[int, str] = {}

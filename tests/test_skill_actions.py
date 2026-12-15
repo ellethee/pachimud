@@ -123,7 +123,7 @@ def test_validate_controlla_le_azioni_con_file_e_riga(tmp_path: Path) -> None:
 
 def test_pachimud_new_command_non_ha_un_modello_per_type_skill(tmp_path: Path) -> None:
     from pachimud.content.scaffold import ScaffoldError, plan_new
-    from pachimud.content.validate import Index
+    from pachimud.content.report import Index
 
     with pytest.raises(ScaffoldError, match="action:"):
         plan_new("command", "spintone", tmp_path, Index(), obj_type="skill")

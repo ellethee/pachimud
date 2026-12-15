@@ -6,17 +6,15 @@ Codici: `maze-duplicate` (errore, identificatore gia' usato), `maze-flag-unknown
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from pachimud.content.flags import lookup
+from pachimud.content.report import ERROR, Report, WARNING, yaml_line
 
-if TYPE_CHECKING:
-    from pachimud.content.validate import Report
 
 
 def check_maze(report: "Report", files: list[tuple[Any, Path, Any]], mobs: Any, objects: Any, rooms: Any) -> None:
     """Valida i `mazes*.yaml` gia' letti contro mob, oggetti e stanze del contenuto."""
-    from pachimud.content.validate import ERROR, WARNING, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[str, Path] = {}
     for data, file, _zone in files:

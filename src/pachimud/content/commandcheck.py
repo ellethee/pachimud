@@ -19,11 +19,11 @@ import yaml
 from pydantic import ValidationError
 
 from pachimud.config.loader import YamlLoader
+from .report import ERROR, Report, WARNING, _exception_issue, _schema_issues, yaml_line
 
 if TYPE_CHECKING:
     from pachimud.command.definitions import CommandEntry
 
-    from .validate import Report
 
 
 def _read(report: "Report", path: Path) -> dict[str, CommandEntry] | None:
@@ -31,7 +31,6 @@ def _read(report: "Report", path: Path) -> dict[str, CommandEntry] | None:
     rapporto con la sua riga. `None` se il file non si legge o non ha la forma `commands: {...}`."""
     from pachimud.command.definitions import CommandEntry, CommandsFile, fix_entry  # in funzione: rompe un ciclo di import
 
-    from .validate import ERROR, _exception_issue, _schema_issues
 
     try:
         data = yaml.load(path.read_text(encoding="utf-8"), Loader=YamlLoader)
@@ -63,7 +62,6 @@ def check_commands(report: "Report", roots: list[Path], catalogs: dict[str, dict
     from pachimud.command.definitions import SUBDIR, read_entries
     from pachimud.command.registry import COMMANDS
 
-    from .validate import ERROR, WARNING, yaml_line
 
     files = [(p, f) for root in roots for p in sorted((root / SUBDIR).glob("*.yaml")) if (f := _read(report, p)) is not None]
     declared = {n.lower() for _, f in files for n, e in f.items() if e.type}
@@ -110,7 +108,6 @@ def check_commands(report: "Report", roots: list[Path], catalogs: dict[str, dict
 
 def _check_messages(report: "Report", path: Path, name: str, entry: CommandEntry, catalogs: dict[str, dict[str, str]], at: Any) -> None:
     """Le chiavi di `messages` (e `refuse_args`) esistono nel catalogo di ogni lingua."""
-    from .validate import ERROR  # in funzione: rompe un ciclo di import
 
     keys = [(f"messages.{k}", v) for k, v in (entry.messages or {}).items()] + ([("refuse_args", entry.refuse_args)] if entry.refuse_args else [])
     for field, key in keys:
@@ -121,7 +118,6 @@ def _check_messages(report: "Report", path: Path, name: str, entry: CommandEntry
 
 def _check_text(report: "Report", roots: list[Path], path: Path, name: str, entry: CommandEntry, at: Any) -> None:
     """Il testo di un `text` esiste in almeno una cartella di contenuti."""
-    from .validate import WARNING  # in funzione: rompe un ciclo di import
 
     text = entry.text or name
     if not any(True for root in roots for _ in (root / "texts").glob(f"{text}*.txt")):
@@ -132,7 +128,6 @@ def _check_declared(report: "Report", files: list[tuple[Path, dict[str, CommandE
     """I comandi dichiarati (fondendo le voci di piu' strati) hanno un gruppo e le voci di aiuto nel catalogo."""
     from pachimud.command.definitions import fold_kind  # in funzione: rompe un ciclo di import
 
-    from .validate import ERROR, WARNING, yaml_line
 
     merged: dict[str, list[dict[str, Any]]] = {}
     first: dict[str, tuple[Path, str]] = {}

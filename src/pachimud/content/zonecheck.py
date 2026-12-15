@@ -9,15 +9,14 @@ from __future__ import annotations
 
 from collections import deque
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from pachimud.zone.room.enums import Direction
 from pachimud.command.explore_skills import FOUND_FOOD, FOUND_WATER
 from pachimud.object import object as object_module
 from pachimud.skill.conjuring import ELEMENTALS, GOLEM_VNUM, ZOMBIE_VNUM
+from .report import Report, yaml_line
 
-if TYPE_CHECKING:
-    from .validate import Report
 
 WARNING = "warning"
 Store = dict[int, Any]
@@ -33,7 +32,6 @@ def check_exits(report: Report, rooms: Store, strict: bool = False) -> None:
     """Uscite a senso unico, porte incoerenti tra i due lati, porte senza parole chiave; uscite verso altre zone (solo con `strict`).
 
     Le uscite verso un'altra zona non si controllano per il ritorno: i collegamenti tra zone sono spesso a senso unico di proposito."""
-    from .validate import yaml_line  # in funzione: rompe un ciclo di import
 
     for vnum, (zone, file, i, room) in rooms.items():
         for direction, ex in room.exits.items():
@@ -73,7 +71,6 @@ def check_reachability(report: Report, rooms: Store, start_room: int | None = No
 
     Gli ingressi di una zona sono le sue stanze con un'uscita che arriva da un'altra zona e la stanza di partenza; se non ce n'e'
     nessuno vale la stanza col vnum piu' basso. Portali, teleport e comandi non contano: una stanza raggiungibile solo cosi' e' segnalata."""
-    from .validate import yaml_line  # in funzione: rompe un ciclo di import
 
     by_zone: dict[str, set[int]] = {}
     for vnum, (zone, _file, _i, _room) in rooms.items():
@@ -126,7 +123,6 @@ def _loaded_by_code(skills: dict[str, Any], forms: list[dict[str, Any]]) -> tupl
 
 def check_loaded(report: Report, mobs: Store, objects: Store, resets: list[tuple[Any, Path]], skills: dict[str, Any], forms: list[dict[str, Any]]) -> None:
     """Mob e oggetti delle zone che si caricano ma che nessun reset, negozio, skill o codice mette mai nel mondo."""
-    from .validate import yaml_line  # in funzione: rompe un ciclo di import
 
     loaded_mobs, loaded_objects = _loaded_by_code(skills, forms)
     for data, _file in resets:
@@ -153,7 +149,6 @@ def check_reset_limits(report: Report, resets: list[tuple[Any, Path]]) -> None:
     """Un mob o un oggetto messo da piu' reset del suo `max_existing` (in tutto il mondo): i reset in piu' non partono mai.
 
     `max_existing` e' il tetto di copie nel mondo e ogni reset ne aggiunge una (`ZoneManager`): `0` o assente = nessun tetto."""
-    from .validate import yaml_line  # in funzione: rompe un ciclo di import
 
     mob_lines: dict[int, list[tuple[Path, int, int]]] = {}
     obj_lines: dict[int, list[tuple[Path, int, int]]] = {}

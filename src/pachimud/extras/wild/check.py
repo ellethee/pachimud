@@ -9,13 +9,12 @@ Codici: `wild-duplicate` (errore, numero di blocco gia' usato), `wild-range` (er
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from pachimud.content.flags import lookup
 from pachimud.extras.wild.schema import BLOCK_SIZE, LoaderWildBlock
+from pachimud.content.report import ERROR, Report, WARNING, yaml_line
 
-if TYPE_CHECKING:
-    from pachimud.content.validate import Report
 
 
 def cell_vnums(block: LoaderWildBlock) -> range:
@@ -33,7 +32,6 @@ def is_cell(block: LoaderWildBlock, vnum: object) -> bool:
 
 def check_wild(report: "Report", files: list[tuple[Any, Path, Any]], rooms: Any) -> None:
     """Valida i `wild*.yaml` gia' letti (con la zona di ciascuno) contro le stanze: numeri, intervalli, flag e ingressi."""
-    from pachimud.content.validate import ERROR, WARNING, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[int, Path] = {}
     blocks = {b.block: b for data, _, _ in files for b in data.blocks}

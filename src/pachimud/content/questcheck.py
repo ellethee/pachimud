@@ -7,17 +7,15 @@ Lo schema (`schema`) controlla i campi obbligatori di ogni tipo di obiettivo."""
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
+from .report import ERROR, Report, yaml_line
 
-if TYPE_CHECKING:
-    from .validate import Report
 
 Store = dict[int, Any]
 
 
 def check_quests(report: "Report", files: list[tuple[Any, Path]], mobs: Store, objects: Store, rooms: Store, classes: Any) -> dict[str, Any]:
     """Valida le quest e gli assegnatari dei file `quest*.yaml` gia' letti; ritorna le quest per id (`id -> modello`)."""
-    from .validate import ERROR, yaml_line  # in funzione: rompe un ciclo di import
 
     quests: dict[str, Any] = {}
     origins: dict[str, Path] = {}
@@ -75,7 +73,6 @@ def check_quests(report: "Report", files: list[tuple[Any, Path]], mobs: Store, o
 
 def _check_cycles(report: "Report", quests: dict[str, Any], origins: dict[str, Path]) -> None:
     """`quest-cycle`: una quest che richiede, direttamente o no, se stessa non si puo' mai iniziare."""
-    from .validate import ERROR  # in funzione: rompe un ciclo di import
 
     for qid in quests:
         seen: set[str] = set()

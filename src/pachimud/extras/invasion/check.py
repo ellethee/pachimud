@@ -7,15 +7,13 @@ d'ingresso e' di un'altra zona), `invasion-mob-missing` (invasore senza prototip
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
+from pachimud.content.report import ERROR, Report, WARNING, yaml_line
 
-if TYPE_CHECKING:
-    from pachimud.content.validate import Report
 
 
 def check_invasions(report: "Report", files: list[tuple[Any, Path, Any]], mobs: dict[int, Any], objects: dict[int, Any], rooms: dict[int, Any]) -> None:
     """Valida gli `invasion*.yaml` gia' letti (con la zona che li contiene) contro stanze, mob e oggetti."""
-    from pachimud.content.validate import ERROR, WARNING, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[str, Path] = {}
     rewards: dict[str, Path] = {}

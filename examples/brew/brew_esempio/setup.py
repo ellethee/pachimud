@@ -7,6 +7,7 @@ from pachimud.api import zone_file, zone_loader
 from pachimud.config.loader import load_yaml
 
 from brew_esempio.schema import BrewFile
+from pachimud.api import ERROR, yaml_line
 
 
 def read_zone(zone: Any, manager: Any) -> None:
@@ -19,7 +20,6 @@ def read_zone(zone: Any, manager: Any) -> None:
 
 def check_recipes(report: Any, files: list[tuple[Any, Path, Any]], mobs: Any, objects: Any, rooms: Any) -> None:
     """`validate`: id duplicati e oggetti inesistenti (ingredienti e risultato)."""
-    from pachimud.content.validate import ERROR, yaml_line  # in funzione: rompe un ciclo di import
 
     seen: dict[str, Path] = {}
     for data, file, _zone in files:
