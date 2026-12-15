@@ -6,7 +6,7 @@ il conteggio dei draghi uccisi ne' la resistenza ai soffi. Lo stato sta nella ta
 from pathlib import Path
 
 definitions_path = Path(__file__).resolve().parent / "definitions"
-"""Cataloghi it/en dell'estensione (i saggi del mondo non ci sono: `docs/dragonlore.md` dice come scriverli)."""
+"""Cataloghi it/en dell'estensione (i saggi del mondo non ci sono: `docs/dragonlore.md` dice come scriverli, con un esempio in `examples/eventi/`)."""
 
 
 def register() -> None:

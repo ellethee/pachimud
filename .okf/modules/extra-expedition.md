@@ -23,7 +23,7 @@ Il Cerchio di Comando (livello sociale 1 o 2) lancia una spedizione in una zona 
 | `commands.py`, `setup.py` | comando `expedition [<id> | join | end]` (alias `spedizione`) |
 
 - Obiettivo `guardiano_dimensionale`: contatore `expeditions_ended`, target 5; sale quando chi chiude ha almeno `MIN_SCALPS` = 5 scalpi suoi.
-- Limiti: solo in memoria, nessun divieto di fuga, nessuna morte sicura, nessun `expedition*.yaml` di esempio nel repo.
+- Limiti: solo in memoria, nessun divieto di fuga, nessuna morte sicura, `expedition.yaml` di esempio in `examples/eventi/`.
 - Test: `tests/test_extra_expedition.py`.
 
 [^src]: letti `extras/expedition/*`, `docs/spedizioni-di-clan.md`.

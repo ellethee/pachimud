@@ -1,0 +1,33 @@
+mobs:
+- vnum: 970310
+  keywords: saggio draghi vecchio
+  short_description: il saggio dei draghi
+  long_description: Un vecchio saggio, curvo sui suoi rotoli, studia i draghi da una vita.
+  detailed_description: "Cicatrici di fiamma sulle mani e un sorriso paziente: sa come si sopravvive a un soffio."
+  level: 40
+  thac0: 0
+  armor_class: -5
+  hp_dice: 100d10+500
+  damage_dice: 2d6+5
+  gold: 0
+  experience: 0
+  sex: MALE
+  alignment: 500
+  race_id: human
+  spec: saggio_dei_draghi
+  flags: [SENTINEL]
+- vnum: 970311
+  keywords: ombra dimensionale
+  short_description: un'ombra dimensionale
+  long_description: Un'ombra senza padrone si stacca dalla parete.
+  detailed_description: Un grumo di buio che ha fame di luce.
+  level: 12
+  thac0: 15
+  armor_class: 5
+  hp_dice: 12d8+60
+  damage_dice: 2d4+2
+  gold: 10
+  experience: 400
+  sex: NEUTRAL
+  alignment: -300
+  race_id: human

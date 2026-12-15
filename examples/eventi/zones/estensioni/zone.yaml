@@ -1,0 +1,13 @@
+---
+# Zona di esempio per tre estensioni: la casa da gioco (`casino`), una faglia dimensionale per le spedizioni di clan (`expedition`) e un saggio dei draghi (`dragonlore`).
+# Vedi docs/casa-da-gioco.md, docs/spedizioni-di-clan.md e docs/dragonlore.md.
+zone_id: esempio_estensioni
+vnum: 9703
+name: Casa da gioco, faglia e saggio (esempio)
+builder: PachiMud
+description: Una sala da gioco con la slot machine, una faglia dimensionale da cui escono mostri e un saggio che insegna a resistere ai soffi dei draghi.
+bottom_vnum: 970300
+top_vnum: 970399
+reset_mode: ALWAYS
+lifespan_minutes: 15
+enabled: true

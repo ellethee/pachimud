@@ -23,3 +23,5 @@ Ritorno al giocatore teorico: premi della tabella 76,9% + quota di jackpot rimes
 ## Limiti
 - Il montepremi e' in memoria: riparte dal seme al riavvio del server ed e' unico per tutte le stanze.
 - Nessun limite di frequenza o di perdita per giocatore.
+
+L'esempio sta in `examples/eventi/zones/estensioni/` (sala da gioco, faglia con `expedition.yaml`, studio del saggio): per provarlo si mette `examples/eventi` in `extra_definition_paths`.

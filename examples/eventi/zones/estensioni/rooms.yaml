@@ -1,0 +1,53 @@
+rooms:
+- vnum: 970301
+  name: La sala da gioco
+  description: |
+    Lampade a olio e tappeti rossi: nella sala c'e' una slot machine di ottone,
+    con tre rulli e una leva lucida. Una targa promette il montepremi a chi
+    allinea tre simboli uguali. A est un corridoio porta alla faglia, a sud
+    c'e' lo studio del saggio. Qui puoi provare `play`.
+  sector_type: INSIDE
+  flags: [NO_MOB]
+  spec: casa_da_gioco
+  exits:
+    east: {target_vnum: 970302}
+    south: {target_vnum: 970305}
+- vnum: 970302
+  name: Il corridoio della faglia
+  description: |
+    Il corridoio finisce contro una crepa che pulsa di una luce viola. L'aria
+    odora di ozono. Ovest torna alla sala da gioco, a est la crepa si apre su
+    uno spazio che non dovrebbe esserci.
+  sector_type: INSIDE
+  exits:
+    west: {target_vnum: 970301}
+    east: {target_vnum: 970303}
+- vnum: 970303
+  name: La faglia dimensionale
+  description: |
+    Pezzi di pavimento fluttuano nel vuoto, tenuti insieme da fili di luce.
+    Qui entra la spedizione di un clan: ogni mostro ucciso da un partecipante
+    conta come uno scalpo.
+  sector_type: INSIDE
+  exits:
+    west: {target_vnum: 970302}
+    east: {target_vnum: 970304}
+- vnum: 970304
+  name: Il cuore della faglia
+  description: |
+    La crepa si allarga in una caverna di cristallo nero, senza soffitto ne'
+    pareti che si lascino misurare. Le ombre si muovono per conto loro,
+    senza nessuno che le proietti. Ovest, la strada del ritorno.
+  sector_type: INSIDE
+  exits:
+    west: {target_vnum: 970303}
+- vnum: 970305
+  name: Lo studio del saggio
+  description: |
+    Scaffali di pergamene, un teschio di drago sulla scrivania, e un vecchio
+    che legge senza alzare lo sguardo. Se hai ucciso almeno un drago e porti
+    qualche moneta, qui puoi usare `dragonlore study`. Nord, la sala da gioco.
+  sector_type: INSIDE
+  flags: [NO_MOB]
+  exits:
+    north: {target_vnum: 970301}

@@ -44,5 +44,5 @@ expeditions:
 
 - Una spedizione per clan e per definizione alla volta; nessun divieto di fuga o uscita; chi muore, muore normalmente (nessuna "morte sicura").
 - Gli scalpi non sono un oggetto ne' una valuta: sono solo un conteggio della spedizione (non quelli delle invasioni).
-- I mob sono quelli della zona (reset normali): la zona dimensionale va popolata nei suoi file; la spedizione non li genera.
+- I mob sono quelli della zona (reset normali): la zona dimensionale va popolata nei suoi file; la spedizione non li genera. L'esempio sta in `examples/eventi/zones/estensioni/` (sala da gioco, faglia con `expedition.yaml`, studio del saggio): per provarlo si mette `examples/eventi` in `extra_definition_paths`.
 - In memoria: un riavvio annulla; chi rientra in una stanza della spedizione senza spedizione torna alla stanza iniziale.

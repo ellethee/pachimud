@@ -18,7 +18,7 @@ Comando `dragonlore` (alias `consapevolezza`): senza argomenti mostra lo stato, 
 - Effetto: i soffi fissi (fuoco, gelo, acido, gas, fulmine) fanno il 40% di danno in meno, tramite il nuovo punto di estensione `breath_resistance` (`fight/breath.py`, esportato da `pachimud.api`); `geyser` escluso.
 - Persistenza: tabella `ext_dragonlore` (`slain`, `aware`).
 - Obiettivo `alito_pesante`: `objectives.once` con contatore `dragon_awareness`, alla prima acquisizione.
-- Costanti (costo, riduzione, draghi richiesti) in `service.py`, non da YAML; nessun avviso dei soffi in arrivo.
+- Costanti (costo, riduzione, draghi richiesti) in `service.py`, non da YAML; nessun avviso dei soffi in arrivo; saggio di esempio in `examples/eventi/`.
 - Test: `tests/test_dragon_awareness.py`. Vedi `/modules/fight.md`.
 
 [^src]: letti `extras/dragonlore/*`, `docs/dragonlore.md`.

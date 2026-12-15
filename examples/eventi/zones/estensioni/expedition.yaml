@@ -1,0 +1,11 @@
+# La spedizione di esempio: il Cerchio di Comando di un clan la lancia con `expedition faglia`; i partecipanti sono portati all'ingresso.
+expeditions:
+  - id: faglia
+    name: La Faglia Dimensionale
+    room: 970303
+    rooms: [970303, 970304]
+    goal: 8
+    gather: 120
+    duration: 1800
+    glory_win: 15
+    glory_scalp: 1
