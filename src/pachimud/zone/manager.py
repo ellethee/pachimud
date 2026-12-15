@@ -300,6 +300,14 @@ class ZoneManager(BaseManager):
                 pile.extend(o.contents)
         return counts
 
+    def _new_object(self, vnum: int) -> Object | None:
+        """Una copia dell'oggetto per i reset, o `None` (con un avviso) se il prototipo non esiste: un vnum sbagliato non ferma la zona."""
+        try:
+            return self.srv.object_manager.get_new_instance(vnum)
+        except ValueError:
+            log.warning("Reset: l'oggetto %s non esiste, saltato.", vnum)
+            return None
+
     def _fill(self, zone: Zone, container: Object, contents: list[ZoneResetContent], counts: dict[int, int]) -> None:
         """Il comando `P`: mette dentro `container` gli oggetti che mancano (meno di `max_existing` nel mondo)."""
         for item in contents:
@@ -307,7 +315,7 @@ class ZoneManager(BaseManager):
                 continue
             if not repop_roll(item.repop_percent, counts.get(item.obj_vnum, 0)):
                 continue
-            if obj := self.srv.object_manager.get_new_instance(item.obj_vnum):
+            if obj := self._new_object(item.obj_vnum):
                 zone.objects[obj.instance_id] = obj
                 container.contents.append(obj)
                 counts[obj.vnum] = counts.get(obj.vnum, 0) + 1
@@ -329,7 +337,7 @@ class ZoneManager(BaseManager):
                 continue
             if not repop_roll(obj_reset.repop_percent, counts.get(obj_reset.obj_vnum, 0)):
                 continue
-            if obj := self.srv.object_manager.get_new_instance(obj_reset.obj_vnum):
+            if obj := self._new_object(obj_reset.obj_vnum):
                 zone.objects[obj.instance_id] = obj
                 room.objects_present.append(obj)
                 counts[obj.vnum] = counts.get(obj.vnum, 0) + 1
@@ -367,7 +375,7 @@ class ZoneManager(BaseManager):
                         continue  # `G`/`E`: anche l'inventario dei mob rispetta il tetto nel mondo
                     if not repop_roll(inv_reset.repop_percent, counts.get(inv_reset.obj_vnum, 0)):
                         continue
-                    if obj := self.srv.object_manager.get_new_instance(inv_reset.obj_vnum):
+                    if obj := self._new_object(inv_reset.obj_vnum):
                         if inv_reset.wear_slot:
                             mob.equip(obj, inv_reset.wear_slot)
                         else:

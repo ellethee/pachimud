@@ -41,3 +41,20 @@ def test_repop_a_percentuale_di_un_mob_e_di_un_oggetto(monkeypatch: pytest.Monke
         zm.reset_zone(zone)
     assert len([m for m in srv.mob_manager.mobs.values() if m.vnum == mob_vnum]) == 1
     assert len([o for o in room.objects_present if o.vnum == 400010]) == 1
+
+
+def test_a_reset_with_an_unknown_object_does_not_stop_the_zone() -> None:
+    """Un vnum d'oggetto che non esiste (zona modificata a mano) non deve fermare il reset: si salta, il resto si riempie."""
+    from types import SimpleNamespace as NS
+
+    from pachimud.object.manager import ObjectManager
+    from pachimud.zone.manager import ZoneManager
+    from pachimud.zone.zone import ZoneResetContent
+
+    srv = NS()
+    objects = ObjectManager(srv=srv)  # type: ignore[arg-type]
+    srv.object_manager = objects
+    manager = ZoneManager(srv=srv)  # type: ignore[arg-type]
+    container = NS(contents=[], vnum=1)
+    manager._fill(NS(objects={}), container, [ZoneResetContent(obj_vnum=999)], {})  # type: ignore[arg-type]
+    assert container.contents == []
