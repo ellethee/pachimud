@@ -127,6 +127,18 @@ def test_dying_by_the_hunter_removes_that_bounty_only(fake_world: Any) -> None:
     assert len(c.ext["bounty"].data["hunters"]) == 1
 
 
+def test_hunters_lists_the_live_hunter_by_name(fake_world: Any) -> None:
+    """`hunters` con un cacciatore vivo in gioco: il suo id sta in `mob.ext`, non e' un attributo del mob."""
+    world, room, _ = fake_world
+    made = _world(world)
+    c, said = _pg(world, room)
+    bounty.on_kill(c, _victim(20))
+    world.mobs = {1: made[0]}
+    room.spec = "guarnigione"
+    COMMANDS["hunters"](c)
+    assert made[0].name in said[-1]
+
+
 def test_ransom_and_hunters_need_the_garrison(fake_world: Any) -> None:
     world, room, _ = fake_world
     made = _world(world)

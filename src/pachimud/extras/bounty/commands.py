@@ -55,5 +55,5 @@ def hunters(character: Creature, *words: str) -> None:
         ch.message(ch.t(f"{P}.hunters.fee", fee=bounty.HUNTERS_FEE))
     else:
         ch.gold -= bounty.HUNTERS_FEE
-        names = {m.bounty_id: m.name for m in bounty.hunters_of(ch)}
+        names = {m.ext.get("bounty_id"): m.name for m in bounty.hunters_of(ch)}
         ch.tell(ch.t(f"{P}.hunters.header"), *(ch.t(f"{P}.hunters.line", hunter=names.get(e["id"], "?"), amount=e["amount"], victim=e["victim"]) for e in entries))
