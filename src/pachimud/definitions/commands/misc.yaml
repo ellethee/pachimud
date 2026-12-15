@@ -62,6 +62,5 @@ commands:
   resize: {min_position: SLEEPING}
   set: {min_position: DEAD}
   guard: {min_position: STANDING}
-  brew: {min_position: STANDING}
   vis: {min_position: RESTING}
   pose: {min_position: STANDING}

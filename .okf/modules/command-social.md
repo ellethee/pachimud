@@ -26,7 +26,7 @@ sources:
 | `players.py` (players) | giocatori | `who`, `whozone`, `where`, `title`, `save` (async), `whois` (async), `alias` + `expand_alias` (alias `0`-`9`), `prompt`, `is_legend` |
 | `stats.py` (stats) | schede | `attribute`, `score`, `status`, `stat` (livelli alti), `stat_lines`, `age_months` |
 | `general.py` (general) | comandi semplici | `stop`, `land`, `light`, `compare`, `colors`, `channels`, `followers`, `experience`; `move_to_tail` + `NAMES` |
-| `misc.py` (misc) | varie | `commands` (13 categorie via `catalog`), `world`, `levels`, `report`, `bug/idea/typo`, `qui`, `leave`, `junk`, `split`, `gtell`, `gwho`, `stopfight`, `highfive`, `insult`, `pray`, `telepathy`, `run`, `resize`, `set`, `guard`, `brew` (non implementato), `vis` |
+| `misc.py` (misc) | varie | `commands` (13 categorie via `catalog`), `world`, `levels`, `report`, `bug/idea/typo`, `qui`, `leave`, `junk`, `split`, `gtell`, `gwho`, `stopfight`, `highfive`, `insult`, `pray`, `telepathy`, `run`, `resize`, `set`, `guard`, `vis` |
 | `poses.py` (misc) | `pose` | `load_poses` da `definitions/tables/poses.yaml` + `poses.<lingua>.yaml` (fallback inglese) |
 | `session.py` (session) | sessione | `quit`, `afk` (qualunque comando toglie l'afk, in `server/player.py`) |
 | `language.py` (settings) | lingua messaggi | `language` (async; alias `lingua` in `settings.yaml`) |

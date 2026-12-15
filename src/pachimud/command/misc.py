@@ -584,12 +584,6 @@ def guard(character: Creature, *words: str) -> None:
         character.room.echo("commands.misc.guard.off_room", exclude=[character], actor=character, player=character.name)
 
 
-@command("brew")
-def brew(character: Creature, *_: str) -> None:
-    """Non ancora implementato."""
-    character.message(character.t("commands.misc.brew.message"))
-
-
 @command("vis")
 def vis(character: Creature, *_: str) -> None:
     """Torna visibile: toglie l'invisibilità."""

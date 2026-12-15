@@ -273,11 +273,6 @@ guard:
   on_master: "{player} ti osserva con attenzione."
   on_room: "{player} osserva con attenzione {target}."
   off_room: "{player} si rilassa."
-brew:
-  help:
-    usage: brew
-    description: Non ancora implementato.
-  message: "Non ancora implementato."
 vis:
   help:
     usage: vis

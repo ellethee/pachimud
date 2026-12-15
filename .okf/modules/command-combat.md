@@ -42,7 +42,6 @@ sources:
 - I messaggi delle skill psioniche e di classe sono chiavi `skill:<id>.<chiave>` nel YAML della skill (it + en).
 - `order`: solo seguaci affascinati obbediscono; esegue via `registry.execute_command`.
 - Shortcut dichiarati nei docstring dei moduli (limiti noti): niente memoria odio/paura dei mob (`class_skills`, `field_skills`), niente piani astrali (`psi_skills`), pergamene che insegnano assenti e bastone senza scelta del bersaglio per magia (`magic_items`).
-- `brew` (misc.py) e' "non ancora implementato".
 
 ## Punti di estensione
 `@command` nelle estensioni, `action:` e `messages:` nei YAML delle skill (`definitions/skills/`), `definitions/commands/fight.yaml` e `skills.yaml` per alias/livelli, classe `abilities` per gli accessi (`character/classes/abilities.py`).

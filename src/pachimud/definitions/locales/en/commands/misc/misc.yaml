@@ -273,11 +273,6 @@ guard:
   on_master: "{player} alertly watches you."
   on_room: "{player} alertly watches {target}."
   off_room: "{player} relaxes."
-brew:
-  help:
-    usage: brew
-    description: Not implemented yet.
-  message: "Not implemented yet."
 vis:
   help:
     usage: vis
