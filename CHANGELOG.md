@@ -76,6 +76,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- Un numero scritto con una cifra non ASCII (per esempio `²`) non fa piu' fallire i comandi `remove <n>`, `scava`, `crea` (redit), la scommessa del casino, `clanwar`, `joust`, `wildlink` e `mpfavor`, ne' i trigger `bribe`/`hour`: usano `is_uint`/`is_int`.
 - `hunters` (bounty) legge l'id del cacciatore da `mob.ext`: prima dava un errore.
 - Un reset di zona con un oggetto che non esiste lo salta con un avviso (prima fermava il ripopolamento dell'intera zona).
 - I testi di `market`, `gather`, `expedition` e `duel` (e di `dragonlore`) comparivano come chiavi grezze (`commands.market.usage`): erano nel file sotto la chiave sbagliata. Un test controlla che ogni testo chiesto dalle estensioni esista.

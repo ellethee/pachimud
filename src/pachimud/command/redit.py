@@ -9,6 +9,7 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 from ruamel.yaml.scalarstring import LiteralScalarString
 
 from pachimud.character.creature import Creature
+from pachimud.common.helpers.numbers import is_uint
 from pachimud.content import flags as flag_catalog
 from pachimud.zone import editor
 from pachimud.zone.editor import EditError
@@ -129,7 +130,7 @@ def _apply(here: Room, sub: str, rest: str) -> list[Zone]:
 def _dig(here: Room, rest: str) -> list[Zone]:
     """`scava <dir> [vnum]`: collega con uscite di andata e ritorno la stanza `vnum` (nuova se non esiste, o la prima libera della zona)."""
     words = rest.split()
-    if not words or len(words) > 2 or (len(words) == 2 and not words[1].isdigit()):
+    if not words or len(words) > 2 or (len(words) == 2 and not is_uint(words[1])):
         raise EditError("usage")
     direction = _direction(words[0])
     zone: Zone = here.zone  # type: ignore[assignment]
@@ -149,7 +150,7 @@ def _dig(here: Room, rest: str) -> list[Zone]:
 def _create(here: Room, rest: str) -> list[Zone]:
     """`crea <vnum> <nome>`: una stanza nuova nella zona, senza uscite."""
     vnum, _, name = rest.partition(" ")
-    if not vnum.isdigit() or not name.strip():
+    if not is_uint(vnum) or not name.strip():
         raise EditError("usage")
     editor.create_room(here.zone, int(vnum), name.strip())  # type: ignore[arg-type]
     return [here.zone]  # type: ignore[list-item]

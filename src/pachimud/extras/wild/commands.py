@@ -1,6 +1,7 @@
 """La wilderness (manuale del giocatore 14.2 e 5.17): `posizione` e `dintorni` (`docs/wild.md`); `area` e' del nucleo e la wild vi risponde con `area_info` (`setup.py`)."""
 
 from pachimud.api import command
+from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.zone import editor
@@ -66,7 +67,7 @@ def wildlink(character: Creature, *words: str) -> None:
     usage: wildlink <blocco> <x> <y> [direzione]
     """
     ch = character
-    if len(words) < 3 or not all(w.isdigit() for w in words[:3]) or not 0 <= int(words[1]) < MAX_SIDE or not 0 <= int(words[2]) < MAX_SIDE:
+    if len(words) < 3 or not all(is_uint(w) for w in words[:3]) or not 0 <= int(words[1]) < MAX_SIDE or not 0 <= int(words[2]) < MAX_SIDE:
         ch.message(ch.t(f"{P}.wildlink.usage"))
         return
     number, x, y = (int(w) for w in words[:3])

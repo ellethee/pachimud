@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pachimud.api import async_command
+from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
@@ -29,7 +30,7 @@ async def joust(character: Creature, *words: str) -> None:
         error = service.answer(ch, word != "no")
         if error:
             ch.message(ch.t(f"{P}.errors.{error}"))
-    elif len(words) == 2 and word.isdigit():
+    elif len(words) == 2 and is_uint(word):
         from pachimud.extras.clan import service as clans  # in funzione: l'estensione dei clan puo' non essere accesa
 
         if (target := await clans.clan_by_tag(ch.srv, words[1].lower())) is None:

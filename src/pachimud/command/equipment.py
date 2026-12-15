@@ -111,12 +111,12 @@ def remove_cmd(character: Creature, *words: str) -> None:
             removed = True
         if removed:
             ch.room.echo("commands.actions.remove.room.all", exclude=[ch], actor=ch, player=ch.name)
-    elif words[0][:1].isdigit():  # un numero o una lista `1,3,5`, tutti riferiti all'elenco di `equipment` di prima
+    elif is_uint(words[0][:1]):  # un numero o una lista `1,3,5`, tutti riferiti all'elenco di `equipment` di prima
         worn = _worn(ch)
         for token in words[0].split(","):
-            if not token[:1].isdigit():  # la lista finisce alla prima voce che non comincia con una cifra
+            if not is_uint(token[:1]):  # la lista finisce alla prima voce che non comincia con una cifra
                 break
-            number = int(re.match(r"\d+", token)[0])  # type: ignore[index]  # `atoi`
+            number = int(re.match(r"[0-9]+", token)[0])  # type: ignore[index]  # `atoi`
             if 1 <= number <= len(worn):
                 if not _cursed(ch, worn[number - 1][1]):
                     eq.remove(ch, worn[number - 1][0])

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pachimud.api import trigger_action, trigger_condition
+from pachimud.common.helpers.numbers import is_int
 from pachimud.character.character import Character
 from pachimud.extras.favor import service as favor
 
@@ -32,7 +33,7 @@ def isfavorprofile(value: Any, ctx: Ctx, who: Any) -> bool:
 @trigger_action("mpfavor")
 def mpfavor(args: list[str], ctx: Ctx) -> bool | None:
     """`mpfavor <chi> <n>`: cambia di `n` (anche negativo) il favore del giocatore collegato `<chi>`; senza divinita' non fa nulla."""
-    if len(args) < 2 or not args[1].lstrip("-").isdigit():
+    if len(args) < 2 or not is_int(args[1]):
         return None
     srv = ctx.srv or ctx.owner.srv
     ch = next((p.character for p in srv.pcs.values() if getattr(p, "character", None) and p.character.name.lower() == args[0].lower()), None)

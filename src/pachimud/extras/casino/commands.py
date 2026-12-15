@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pachimud.api import command
+from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
@@ -28,7 +29,7 @@ def play(character: Creature, *words: str) -> None:
     cfg = service.settings(ch)
     bet = cfg.min_bet
     if words:
-        if not words[0].isdigit():
+        if not is_uint(words[0]):
             ch.message(ch.t(f"{P}.errors.usage"))
             return
         bet = int(words[0])

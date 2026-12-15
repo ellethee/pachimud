@@ -78,3 +78,11 @@ def test_gmcp_payload_is_not_logged(caplog: pytest.LogCaptureFixture, monkeypatc
 
 async def _noop() -> None:
     return None
+
+
+def test_player_input_never_goes_through_isdigit() -> None:
+    """Dove un numero lo scrive il giocatore si usa `is_uint`/`is_int`: `isdigit()` accetta `²` e poi `int()` lancia (comando fallito)."""
+    root = Path(__file__).resolve().parents[1] / "src" / "pachimud"
+    guarded = ["command/redit.py", "command/equipment.py", "trigger/engine.py", "extras/casino/commands.py", "extras/clanwar/commands.py",
+               "extras/joust/commands.py", "extras/wild/commands.py", "extras/favor/triggers.py"]
+    assert [f for f in guarded if ".isdigit()" in (root / f).read_text()] == []

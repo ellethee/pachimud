@@ -14,6 +14,7 @@ from random import choice, randint
 from typing import TYPE_CHECKING, Any
 
 from pachimud.config.schema.pachimud import TriggersConfig
+from pachimud.common.helpers.numbers import is_uint
 from pachimud.trigger import functions, registry
 from pachimud.trigger.schema import MOB_ONLY_MP, MP_VERBS, ROOM_VERBS, VAR_REF, Action, Condition, IfBlock
 from pachimud import spec
@@ -123,9 +124,9 @@ def matches(trigger: Trigger, text: str = "", item: Object | None = None) -> boo
     if trigger.type == "command":
         return text.split()[:1] != [] and text.split()[0] in arg.split()
     if trigger.type == "bribe":
-        return text.isdigit() and int(text) >= int(arg)
+        return is_uint(text) and int(text) >= int(arg)
     if trigger.type == "hour":
-        return arg == "-1" or (text.isdigit() and int(arg) % 24 == int(text))
+        return arg == "-1" or (is_uint(text) and int(arg) % 24 == int(text))
     if trigger.type in ("ocommand", "rcommand"):
         mode, _, wanted = arg.partition(" ")
         line = text.lower().strip()

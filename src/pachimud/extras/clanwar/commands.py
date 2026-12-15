@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pachimud.api import async_command
+from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
@@ -28,7 +29,7 @@ async def clanwar(character: Creature, *words: str) -> None:
     elif len(words) == 1 and word in ("yes", "si", "sì", "no"):
         if error := await service.answer(ch, word != "no"):
             ch.message(ch.t(f"{P}.errors.{error}"))
-    elif len(words) == 2 and words[1].isdigit():
+    elif len(words) == 2 and is_uint(words[1]):
         from pachimud.extras.clan import service as clans  # in funzione: l'estensione dei clan puo' non essere accesa
 
         if (target := await clans.clan_by_tag(ch.srv, word)) is None:
