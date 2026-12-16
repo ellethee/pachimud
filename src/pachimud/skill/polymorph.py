@@ -63,12 +63,12 @@ def polymorph_self(skill: LoaderSkill, caster: Creature, target: Creature, level
     if caster.is_mob or caster.is_affected(AFFECT):
         caster.message(caster.t(f"skill:{skill.skill_id}.refuse"))
         return
-    forms = load_forms(caster.srv.cfg.definition_roots) if caster.srv else []  # type: ignore[attr-defined]
+    forms = load_forms(caster.srv.cfg.definition_roots) if caster.srv else []
     chosen = next((f for f in reversed(forms) if f["level"] <= level and words and f["name"] == words[0].lower()), None)
     if chosen is None:
         caster.message(caster.t(f"skill:{skill.skill_id}.which"))
         return
-    proto = caster.srv.mob_manager.mobs_protos.get(chosen["vnum"])  # type: ignore[attr-defined]
+    proto = caster.srv.mob_manager.mobs_protos.get(chosen["vnum"])
     if proto is None:
         caster.message(caster.t(f"skill:{skill.skill_id}.fail"))
         return

@@ -30,7 +30,7 @@ def stalliere(mob: Creature, event: str, **ctx: Any) -> bool:
     if name == "list":
         lines = [who.t(f"{P}.header")]
         for item in stable.mounts:
-            proto = who.srv.mob_manager.mobs_protos.get(item.mob)  # type: ignore[union-attr]
+            proto = who.srv.mob_manager.mobs_protos.get(item.mob)
             lines.append(who.t(f"{P}.line", name=proto.short_description if proto else item.mob, level=proto.level if proto else 0,
                                price=item.price))
         who.tell(*lines)
@@ -41,6 +41,6 @@ def stalliere(mob: Creature, event: str, **ctx: Any) -> bool:
         who.message(who.t(f"{P}.no_such"))
         return True
     outcome = personal.buy(who, stable, item)
-    proto = who.srv.mob_manager.mobs_protos.get(item.mob)  # type: ignore[union-attr]
+    proto = who.srv.mob_manager.mobs_protos.get(item.mob)
     who.message(who.t(f"{P}.{outcome}", name=proto.short_description if proto else item.mob, price=item.price, max=personal.MAX_OWNED))
     return True

@@ -55,7 +55,7 @@ def memorize_cmd(character: Creature, *words: str) -> None:
     if (key := _refusal(ch)) and not is_immortal(ch):
         ch.message(ch.t(f"commands.memorize.errors.{key}"))
         return
-    manager = ch.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+    manager = ch.srv.skill_manager
     text = " ".join(words)
     if not contemporary_ok(ch) and text:
         ch.message(ch.t("commands.memorize.errors.too_many"))

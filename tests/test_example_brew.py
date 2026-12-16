@@ -64,7 +64,7 @@ def hero(srv: Any, level: int = 10, mana: int = 50) -> Character:
     pl = Screen(srv)
     ch = Character(srv=srv, name="Mira", race_id="human", race=srv.race_manager.races["human"], hit_points_current=40, hit_points_max=40, mana_current=mana, mana_max=50,
                    move_current=50, move_max=50, class_levels={"cleric": level}, player=pl)  # type: ignore[arg-type]
-    ch.screen = pl  # type: ignore[attr-defined]
+    ch.screen = pl
     ch.class_defs = {c: srv.class_manager.classes[c] for c in ch.class_levels}
     srv.zone_manager.load_zone_by_room(srv.cfg.start_room)
     srv.zone_manager.rooms[srv.cfg.start_room].enter(ch)

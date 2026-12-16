@@ -21,8 +21,8 @@ def spell(name: str) -> LoaderSkill:
 
 
 def two(world: Any, room: Any) -> tuple[Character, Character]:
-    a = Character(srv=world, name="Alfa", class_levels={"mage": 20}, level=20, hit_points_current=50, hit_points_max=50)  # type: ignore[arg-type]
-    b = Character(srv=world, name="Beta", class_levels={"mage": 5}, level=5, hit_points_current=50, hit_points_max=50)  # type: ignore[arg-type]
+    a = Character(srv=world, name="Alfa", class_levels={"mage": 20}, level=20, hit_points_current=50, hit_points_max=50)
+    b = Character(srv=world, name="Beta", class_levels={"mage": 5}, level=5, hit_points_current=50, hit_points_max=50)
     a.room = b.room = room
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     world.skill_manager = NS(skills={}, affect_skill=lambda n: None)
@@ -148,7 +148,7 @@ def test_pword_blind_e_fly_group(fake_world: Any) -> None:
     b.hit_points_max = 100
     run_effects(spell("pword_blind"), a, b, 20)
     assert b.is_affected("BLIND")
-    c = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500)  # type: ignore[arg-type]
+    c = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500)
     c.room = room
     run_effects(spell("pword_blind"), a, c, 20)
     assert not c.is_affected("BLIND")

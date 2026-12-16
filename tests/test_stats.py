@@ -105,14 +105,14 @@ def test_reload_locale_command_keeps_old_catalogs_on_error() -> None:
     said: list[str] = []
     server = NS(reload_locales=lambda: 7)
     c = NS(name="Pachi", level=51, levels={}, player=NS(server=server), message=said.append, t=lambda key, **kw: f"{key}:{kw}")
-    reload_locale(c)  # type: ignore[arg-type]
+    reload_locale(c)
     assert "done" in said[0] and "'keys': 7" in said[0]
 
     def broken() -> int:
         raise ValueError("chiave doppia")
 
     server.reload_locales = broken
-    reload_locale(c)  # type: ignore[arg-type]
+    reload_locale(c)
     assert "failed" in said[1] and "chiave doppia" in said[1]
 
 
@@ -152,7 +152,7 @@ async def test_linkdead_stays_in_room_then_expires(fake_world) -> None:
     async def no_save() -> bool:
         return False
 
-    c.save_if_dirty = no_save  # type: ignore[method-assign]
+    c.save_if_dirty = no_save
     srv.linkdead["Pachi"] = (c, time.monotonic() - 61)
     srv.retire_linkdead = lambda name, rent=False: PachimudServer.retire_linkdead(srv, name, rent)  # type: ignore[arg-type]
     await PachimudServer.expire_linkdead(srv)  # type: ignore[arg-type]

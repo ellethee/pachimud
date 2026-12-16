@@ -72,8 +72,8 @@ def test_with_player_skips_mobs() -> None:
     wrapped = inject(cmd, "cmd")
     mob = SimpleNamespace(name="mob", player=None)
     pg = SimpleNamespace(name="pg", player=object())
-    wrapped(mob)  # type: ignore[arg-type]
-    wrapped(pg)  # type: ignore[arg-type]
+    wrapped(mob)
+    wrapped(pg)
     assert calls == ["pg"]
 
 
@@ -185,13 +185,13 @@ def test_take_from_carried_container_skips_weight_check_unless_no_weight(make_ob
 
     # spada pesantissima ma gia' nel carico (borsa in inventario, peso che conta): si sposta senza controllo
     c, _, bag, sword, said = _take_setup(make_object, carried=True, strength=1)
-    sword.proto.weight = 10_000  # type: ignore[misc]
+    sword.proto.weight = 10_000
     take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
     assert sword in c.inventory
 
     # borsa magica NO_WEIGHT: il contenuto non pesa, uscirne aggiunge peso e il limite vale
     c, _, bag, sword, said = _take_setup(make_object, flags=["NO_WEIGHT"], carried=True, strength=1)
-    sword.proto.weight = 10_000  # type: ignore[misc]
+    sword.proto.weight = 10_000
     take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
     assert said[-1] == "commands.actions.take.player.too_heavy" and bag.contents == [sword]
     assert bag.weight == 1
@@ -222,7 +222,7 @@ def test_take_from_a_container_in_the_room_checks_the_weight(make_object) -> Non
     from pachimud.command.actions_objects import take_cmd
 
     c, _, bag, sword, said = _take_setup(make_object, strength=1)
-    sword.proto.weight = 10_000  # type: ignore[misc]
+    sword.proto.weight = 10_000
     take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
     assert said[-1] == "commands.actions.take.player.too_heavy" and bag.contents == [sword]
 
@@ -450,7 +450,7 @@ def test_drop_all_gives_one_message_and_gold_can_be_dropped_and_taken(make_objec
 
     c, room, bag, sword, said = _take_setup(make_object, carried=True)
     c.inventory.append(make_object(vnum=5, keywords="ascia", short_description="un'ascia", weight=5))
-    c.player.t = lambda key, **kw: key  # type: ignore[union-attr]
+    c.player.t = lambda key, **kw: key
     drop_cmd(c, "all")  # type: ignore[call-arg]
     assert not c.inventory and len(room.objects_present) == 2
     assert said.count("commands.actions.drop.player.all_done") == 1 and "commands.actions.drop.player.done" not in said
@@ -529,7 +529,7 @@ def test_admin_commands_refuse_mortals(make_object) -> None:
     said: list[str] = []
     server = NS(reload_locales=lambda: 7)
     mortal = NS(name="Bo", level=50, levels={}, player=NS(server=server), message=said.append, t=lambda key, **kw: key)
-    reload_locale(mortal)  # type: ignore[arg-type]
+    reload_locale(mortal)
     reset_zone(mortal)  # type: ignore[arg-type]
     assert said == ["errors.level_required"] * 2
 
@@ -581,12 +581,12 @@ def test_nohassle_is_for_immortals_and_zone_commands_reject_bad_vnum() -> None:
                   room=room, levels={}, )
 
     mortal, god = player(50), player(51)
-    nohassle(mortal)  # type: ignore[arg-type]
+    nohassle(mortal)
     assert said == ["errors.level_required"] and not mortal.preferences
     said.clear()
-    nohassle(god)  # type: ignore[arg-type]
+    nohassle(god)
     assert god.preferences == ["nohassle"] and said == ["commands.admin.nohassle.player.enabled"]  # la lista si riassegna (dirty tracking)
-    nohassle(god)  # type: ignore[arg-type]
+    nohassle(god)
     assert not god.preferences
     said.clear()
     reload_zone(player(51), "abc")  # type: ignore[arg-type]

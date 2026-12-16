@@ -22,8 +22,8 @@ def spell(name: str) -> LoaderSkill:
 
 
 def setup(world: Any, room: Any, hp: int = 1000) -> tuple[Character, Character]:
-    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
-    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=hp, hit_points_max=hp)  # type: ignore[arg-type]
+    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
+    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=hp, hit_points_max=hp)
     a.room = b.room = room
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     names = ("fire_breath", "frost_breath", "energy_drain", "polymorph_self", "fear")
@@ -80,7 +80,7 @@ def test_energy_drain_su_un_mob_toglie_un_livello_di_punti_ferita_e_di_esperienz
 
     world, room, _ = fake_world
     a, _b = setup(world, room)
-    mob = Mob(srv=world, name="ghoul", keywords="ghoul", is_mob=True, level=10, hit_points_current=100, hit_points_max=100, experience=1000)  # type: ignore[arg-type]
+    mob = Mob(srv=world, name="ghoul", keywords="ghoul", is_mob=True, level=10, hit_points_current=100, hit_points_max=100, experience=1000)
     mob.room = room
     monkeypatch.setattr(drain, "saves_spell", lambda *_: False)
     run_effects(spell("energy_drain"), a, mob, 30)

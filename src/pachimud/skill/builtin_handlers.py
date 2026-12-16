@@ -45,7 +45,7 @@ def _extract(mob: Creature) -> None:
         manager.mobs.pop(getattr(mob, "instance_id", None), None)
     if mob in mob.room.characters_present:
         mob.room.characters_present.remove(mob)
-    mob.room = None  # type: ignore[assignment]
+    mob.room = None
 
 
 def _wmsg(skill: LoaderSkill, key: str, caster: Creature, victim: Creature) -> None:

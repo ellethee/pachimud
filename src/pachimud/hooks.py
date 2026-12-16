@@ -39,7 +39,7 @@ class _CharacterStates(Registry[str, type]):
         if (model := self.pop(key, None)) is not None:
             from pachimud.database.base import Base  # in funzione: rompe un ciclo di import
 
-            Base.metadata.remove(model.__table__)  # type: ignore[attr-defined]
+            Base.metadata.remove(model.__table__)
             Base.registry._dispose_cls(model)
 
 

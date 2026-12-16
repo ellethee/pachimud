@@ -116,7 +116,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
     else:
         ch.qrm(to_me="skill:ration.player.done", to_room="skill:ration.room.done", params={"object": corpse.short_description})
         try:
-            food = ch.srv.object_manager.get_new_instance(FOUND_FOOD)  # type: ignore[union-attr, attr-defined]
+            food = ch.srv.object_manager.get_new_instance(FOUND_FOOD)
         except (ValueError, AttributeError):
             return  # la razione non esiste nel mondo
         name = corpse.short_description.removeprefix(CORPSE_PREFIX)
@@ -186,7 +186,7 @@ def _tan(ch: Creature, corpse: object, kind: str) -> None:
         objectives.add(ch, "adept_skinned")
     corpse.state["level"] = 0  # type: ignore[attr-defined]
     try:
-        item = ch.srv.object_manager.get_new_instance(hides.KINDS[kind][0])  # type: ignore[union-attr, attr-defined]
+        item = ch.srv.object_manager.get_new_instance(hides.KINDS[kind][0])
     except (ValueError, AttributeError):
         item = None  # l'oggetto non esiste nel mondo: non si ottiene niente
     if item is not None:
@@ -217,7 +217,7 @@ def disguise_cmd(character: Creature, *_: str) -> None:
         return
     learned = _learned(ch, "disguise")
     if randint(1, 101) < learned:
-        for mob in list(getattr(ch.srv.mob_manager, "mobs", {}).values()):  # type: ignore[union-attr, attr-defined]
+        for mob in list(getattr(ch.srv.mob_manager, "mobs", {}).values()):
             if mob.hunting is ch:
                 mob.hunting = None
             if randint(1, 101) < learned:

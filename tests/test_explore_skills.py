@@ -20,7 +20,7 @@ from pachimud.zone.room.enums import Direction, DoorFlag, SectorType
 
 def pg(world: Any, room: Any, **kw: Any) -> tuple[Character, list[str]]:
     said: list[str] = []
-    c = Character(srv=world, name="Ranger", class_levels={"ranger": 10}, level=10, hit_points_current=5, hit_points_max=30,  # type: ignore[arg-type]
+    c = Character(srv=world, name="Ranger", class_levels={"ranger": 10}, level=10, hit_points_current=5, hit_points_max=30,
                   player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: k, "send_message": said.append, "tell": lambda s, *lines: said.extend(lines)})()), **kw)
     c.room = room
     return c, said
@@ -60,7 +60,7 @@ def test_scan_vede_chi_e_vicino_con_la_portata_dei_mortali(fake_world: Any, monk
     monkeypatch.setattr("pachimud.command.explore_skills.randint", lambda low, high: 1)  # con 100% il tiro 1-101 falliva una volta su 101
     ch, said = pg(world, a, skill_percentages={"spot": 100})
     for room, name in ((a, "Qui"), (b, "Uno"), (c, "Due"), (d, "Tre")):
-        mob = Mob(srv=world, name=name, keywords=name.lower(), is_mob=True, hit_points_current=5, hit_points_max=5)  # type: ignore[arg-type]
+        mob = Mob(srv=world, name=name, keywords=name.lower(), is_mob=True, hit_points_current=5, hit_points_max=5)
         mob.room = room
     scan_cmd(ch)
     assert said == ["errors.level_required"]  # il comando e' degli immortali: il resto e' il corpo, per chi lo riapre da YAML

@@ -52,7 +52,7 @@ def snapshot() -> dict[str, Any]:
     discover_commands()
     translator = Translator.load([PACKAGED_DEFINITIONS / "locales"], "en")
     moves: list[tuple[str, str]] = []
-    movement.move = lambda ch, direction, *a, **k: moves.append((ch.name, direction))  # type: ignore[assignment]
+    movement.move = lambda ch, direction, *a, **k: moves.append((ch.name, direction))
     out: dict[str, Any] = {}
 
     def person(language: str, level: int, position: Position) -> tuple[Any, Screen, list[Any], Any]:

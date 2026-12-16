@@ -33,7 +33,7 @@ def _clock_key(hours: int) -> tuple[str, dict[str, int]]:
 @command("time")
 def time_cmd(character: Creature, *_: str) -> None:
     """Dice che ora e che giorno e' nel mondo."""
-    now = character.srv.game_time()  # type: ignore[attr-defined]
+    now = character.srv.game_time()
     key, params = _clock_key(now.hours)
     ch = character
     lines = [

@@ -313,14 +313,14 @@ def mload(character: Creature, *words: str) -> None:
     vnum = int(words[0]) if words and is_uint(words[0]) else -1
     mob = srv.mob_manager.get_new_instance(vnum) if vnum >= 0 else None
     if mob is not None:
-        mob.silent_move = True  # type: ignore[attr-defined]
+        mob.silent_move = True
     if not words:
         ch.message(ch.t("commands.wiz.mload.what"))
     elif mob is None:
         ch.message(ch.t("commands.wiz.mload.none"))
     else:
         mob.move_to_room(ch.room.vnum)
-        mob.silent_move = False  # type: ignore[attr-defined]
+        mob.silent_move = False
         ch.room.echo("commands.wiz.mload.room", exclude=[ch, mob], player=ch.name, target=mob.name)
         ch.message(ch.t("commands.wiz.ok"))
 
@@ -430,13 +430,13 @@ def invisible(character: Character, *words: str) -> None:
         level = max(0, int(words[0]))
         if level > max_level(ch) and level > 59:
             level = max_level(ch)
-        ch.invis_level = level  # type: ignore[attr-defined]
+        ch.invis_level = level
         ch.message(ch.t("commands.wiz.invisible.level", level=level))
     elif getattr(ch, "invis_level", 0) > 0:
-        ch.invis_level = 0  # type: ignore[attr-defined]
+        ch.invis_level = 0
         ch.message(ch.t("commands.wiz.invisible.off"))
     else:
-        ch.invis_level = LOW_IMMORTAL  # type: ignore[attr-defined]
+        ch.invis_level = LOW_IMMORTAL
         ch.message(ch.t("commands.wiz.invisible.on"))
 
 

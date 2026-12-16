@@ -17,7 +17,7 @@ def base(**kw: Any) -> dict[str, Any]:
 
 def pg(world: Any, room: Any, **kw: Any) -> tuple[Character, list[str]]:
     said: list[str] = []
-    c = Character(srv=world, name="Bo", strength=12, hit_points_current=10, hit_points_max=10, **kw,  # type: ignore[arg-type]
+    c = Character(srv=world, name="Bo", strength=12, hit_points_current=10, hit_points_max=10, **kw,
                   player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: k, "send_message": said.append})()))
     c.room = room
     return c, said

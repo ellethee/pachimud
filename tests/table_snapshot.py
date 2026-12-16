@@ -199,7 +199,7 @@ def attacks() -> dict[str, Any]:
     from pachimud.i18n.translator import Translator
 
     tr = Translator.load([PACKAGED_DEFINITIONS / "locales"], "en")
-    messages.seen_as = lambda viewer, actor: actor.name  # type: ignore[attr-defined]  # il nome, senza luce ne' invisibilita'
+    messages.seen_as = lambda viewer, actor: actor.name  # il nome, senza luce ne' invisibilita'
     out: dict[str, list[str]] = {}
     for lang in ("it", "en"):
         heard: list[list[str]] = [[], [], []]

@@ -142,7 +142,7 @@ def hire(ch: Creature, word: str) -> str:
     ch.gold -= hire_cost(mob)
     mob.ext[HIRED] = {"owner": ch.name, "hours": 0, "cost": mob.ext["mercenary"].cost}
     mob.flags[:] = [f for f in mob.flags if f.upper() not in ("AGGRESSIVE", "SENTINEL")] + ["sentinel"]
-    mob.follow(ch)  # type: ignore[arg-type]
+    mob.follow(ch)
     apply_affect(mob, "CHARM", 1_000_000, {})
     mob.grouped = ch.grouped = True
     return "hired"

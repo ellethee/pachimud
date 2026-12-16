@@ -14,7 +14,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 def pg(name: str, world: Any, room: Any, **kw: Any) -> Character:
     """Un personaggio il cui `t` restituisce la chiave e il parametro `player`/`target`."""
     pl = type("Pl", (), {"language": "en", "t": lambda s, k, **a: f"{k}|{a.get('player', a.get('target', ''))}", "send_message": lambda s, m: None})()
-    c = Character(srv=world, name=name, hit_points_current=10, hit_points_max=10, player=cast(Any, pl), **kw)  # type: ignore[arg-type]
+    c = Character(srv=world, name=name, hit_points_current=10, hit_points_max=10, player=cast(Any, pl), **kw)
     c.room = room
     return c
 
@@ -104,7 +104,7 @@ def test_sense_life_una_riga_per_giocatore_e_per_gruppo_di_mob(fake_world: Any) 
     world, room, _ = fake_world
     seer = pg("Seer", world, room, affects={"SENSE_LIFE": 5})
     hidden = [pg(n, world, room, hidden=True) for n in ("P1", "P2")]
-    mobs = [Mob(srv=world, name="orco", keywords="orco", is_mob=True, vnum=7, hit_points_current=5, hit_points_max=5, hidden=True) for _ in range(3)]  # type: ignore[arg-type]
+    mobs = [Mob(srv=world, name="orco", keywords="orco", is_mob=True, vnum=7, hit_points_current=5, hit_points_max=5, hidden=True) for _ in range(3)]
     room.characters_present.extend(mobs)  # i personaggi entrano da soli (`c.room = room`)
     out = Room._sensed(cast(Any, room), seer).splitlines()
     assert len(out) == 3 and sum("sense_life_many" in x for x in out) == 1  # due giocatori, un gruppo di tre mob

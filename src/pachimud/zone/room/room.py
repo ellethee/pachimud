@@ -60,7 +60,7 @@ class Room:
     owner: str | None = None
     area: str | None = None
     zone: "Zone | None" = None
-    manager: ZoneManager = dataclasses.field(default=None)  # type: ignore
+    manager: ZoneManager = dataclasses.field(default=None)  # type: ignore[assignment]
     exits: dict[Direction, "Exit"] = dataclasses.field(default_factory=dict)
     extra_exits: dict[str, "Exit"] = dataclasses.field(default_factory=dict)
     """Uscite in direzioni che non stanno in `Direction` (le diagonali della wild), per nome."""

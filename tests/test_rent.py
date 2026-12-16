@@ -103,7 +103,7 @@ def test_offer_e_rent_con_il_receptionist(fake_world: Any, monkeypatch: Any) -> 
     monkeypatch.setattr("pachimud.command.reception.can_see", lambda viewer, target: True)
     world, room, _ = fake_world
     c, said = pg(world, room, gold=500)
-    c.player.tell = lambda *lines: said.extend(lines)  # type: ignore[attr-defined]
+    c.player.tell = lambda *lines: said.extend(lines)
     closed: list[bool] = []
     c.player.writer = NS(close=lambda: closed.append(True))  # type: ignore[attr-defined]
     c.inventory.append(item(short="una cosa"))
@@ -111,4 +111,4 @@ def test_offer_e_rent_con_il_receptionist(fake_world: Any, monkeypatch: Any) -> 
     assert said == ["commands.reception.errors.not_here"] and c.rented_at is None  # niente receptionist
     room.characters_present.append(NS(receptionist=True, short_description="Giulietta", position=Position.STANDING, room=room, hidden=False))
     rent_cmd(c)
-    assert c.rented_at is not None and c.rent_cost == 110 and closed == [True] and c.player.quitting  # type: ignore[attr-defined]
+    assert c.rented_at is not None and c.rent_cost == 110 and closed == [True] and c.player.quitting

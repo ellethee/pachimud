@@ -25,7 +25,7 @@ def spell(name: str) -> LoaderSkill:
 def mage(world: Any, room: Any, **kw: Any) -> Character:
     skills = {n: spell(n) for n in ("magic_missile", "chill_touch", "armor", "cure_light")}
     world.skill_manager = NS(skills=skills, affect_skill=lambda n: None)
-    pg = Character(srv=world, name="Mago", class_levels={"mage": 10}, level=10, mana_current=100, mana_max=100,  # type: ignore[arg-type]
+    pg = Character(srv=world, name="Mago", class_levels={"mage": 10}, level=10, mana_current=100, mana_max=100,
                    skill_percentages={"magic_missile": 100, "chill_touch": 100, "armor": 100, "cure_light": 100}, **kw)
     pg.room = room
     return pg
@@ -51,7 +51,7 @@ def test_costo_del_mana(fake_world: Any) -> None:
 def test_magic_missile_toglie_mana_e_punti(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
     pg = mage(world, room)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=200, hit_points_max=200)
     orco.room = room
     world.mobs, world.pcs, world.linkdead = {1: orco}, {}, {}
     monkeypatch.setattr(casting, "randint", lambda a, b: 1)  # la concentrazione regge
@@ -63,7 +63,7 @@ def test_concentrazione_persa(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
     pg = mage(world, room)
     pg.skill_percentages["magic_missile"] = 10
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50)
     orco.room = room
     monkeypatch.setattr(casting, "randint", lambda a, b: 100)
     cast(pg, ("magic missile", "orco"))
@@ -85,7 +85,7 @@ def test_armor_abbassa_la_ca_e_alla_fine_torna(fake_world: Any, monkeypatch: Any
 def test_chill_touch_toglie_forza_e_la_ridona(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
     pg = mage(world, room)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500, strength=15)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500, strength=15)
     orco.room = room
     world.mobs, world.pcs, world.linkdead = {1: orco}, {}, {}
     monkeypatch.setattr(casting, "randint", lambda a, b: 1)
@@ -132,7 +132,7 @@ def test_burning_hands_colpisce_tutti_tranne_chi_lancia(fake_world: Any, monkeyp
     pg = mage(world, room)
     world.skill_manager.skills["burning_hands"] = spell("burning_hands")
     pg.skill_percentages["burning_hands"] = 100
-    a, b = (Mob(srv=world, name=n, keywords=n, is_mob=True, hit_points_current=300, hit_points_max=300) for n in ("a", "b"))  # type: ignore[arg-type]
+    a, b = (Mob(srv=world, name=n, keywords=n, is_mob=True, hit_points_current=300, hit_points_max=300) for n in ("a", "b"))
     a.room = b.room = room
     world.mobs, world.pcs, world.linkdead = {1: a, 2: b}, {}, {}
     monkeypatch.setattr(casting, "randint", lambda x, y: 1)
@@ -186,7 +186,7 @@ def test_scomunica_e_drop_level(fake_world: Any) -> None:
 def test_una_magia_ostile_su_un_giocatore_con_il_pvp_spento_e_rifiutata(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
     pg = mage(world, room)
-    other = Character(srv=world, name="Altro", hit_points_current=50, hit_points_max=50)  # type: ignore[arg-type]
+    other = Character(srv=world, name="Altro", hit_points_current=50, hit_points_max=50)
     other.room = room
     world.pcs, world.mobs, world.linkdead = {}, {}, {}
     monkeypatch.setattr(casting, "randint", lambda a, b: 1)
@@ -237,7 +237,7 @@ def test_shocking_grasp_cura_un_morente_umanoide(fake_world: Any, monkeypatch: A
     world.skill_manager.skills["shocking_grasp"] = spell("shocking_grasp")
     pg.skill_percentages["shocking_grasp"] = 100
     monkeypatch.setattr(casting, "randint", lambda a, b: 1)
-    dying = Mob(srv=world, name="Moribondo", keywords="moribondo", is_mob=True, hit_points_current=-6, hit_points_max=50)  # type: ignore[arg-type]
+    dying = Mob(srv=world, name="Moribondo", keywords="moribondo", is_mob=True, hit_points_current=-6, hit_points_max=50)
     dying.room = room
     room.characters_present.append(dying)
     monkeypatch.setattr(Mob, "race_def", property(lambda self: NS(form=["HUMANOID"], affected_by=AffectedByFlags(0))))
@@ -256,7 +256,7 @@ def test_charm_person_fa_seguire_e_alla_fine_libera(fake_world: Any, monkeypatch
     world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
     pg = mage(world, room, charisma=14)
     room.echo = lambda *a, **k: None
-    guard = Mob(srv=world, name="guardia", keywords="guardia", is_mob=True, level=5, flags=["aggressive"])  # type: ignore[arg-type]
+    guard = Mob(srv=world, name="guardia", keywords="guardia", is_mob=True, level=5, flags=["aggressive"])
     guard.room = room
     monkeypatch.setattr(effects, "_living_humanoid", lambda who: True)
     monkeypatch.setattr(followers, "saves_spell", lambda who, kind: False)
@@ -281,8 +281,8 @@ def test_charm_rifiuta_oltre_il_carisma_e_in_giro(fake_world: Any, monkeypatch: 
     world, room, _ = fake_world
     world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
     pg = mage(world, room, charisma=2)  # 1 seguace al massimo
-    a = Mob(srv=world, name="a", keywords="a", is_mob=True)  # type: ignore[arg-type]
-    b = Mob(srv=world, name="b", keywords="b", is_mob=True)  # type: ignore[arg-type]
+    a = Mob(srv=world, name="a", keywords="a", is_mob=True)
+    b = Mob(srv=world, name="b", keywords="b", is_mob=True)
     for m in (a, b):
         m.room = room
     monkeypatch.setattr(effects, "_living_humanoid", lambda who: True)
@@ -307,10 +307,10 @@ def test_l_immunita_al_fascino_guarda_razza_prototipo_e_oggetti(fake_world: Any,
     pg.message = lambda message: None
     monkeypatch.setattr(effects, "_living_humanoid", lambda who: True)
     monkeypatch.setattr(followers, "saves_spell", lambda who, kind: False)
-    worn = Mob(srv=world, name="a", keywords="a", is_mob=True)  # type: ignore[arg-type]
+    worn = Mob(srv=world, name="a", keywords="a", is_mob=True)
     worn.affect_mods["eq:finger"] = {"m_immune": int(ResistanceFlags.CHARM)}
-    native = Mob(srv=world, name="b", keywords="b", is_mob=True, immunity=ResistanceFlags.CHARM)  # type: ignore[arg-type]
-    free = Mob(srv=world, name="c", keywords="c", is_mob=True)  # type: ignore[arg-type]
+    native = Mob(srv=world, name="b", keywords="b", is_mob=True, immunity=ResistanceFlags.CHARM)
+    free = Mob(srv=world, name="c", keywords="c", is_mob=True)
     for m in (worn, native, free):
         m.room = room
         followers.charm(spell("charm_person"), pg, m, 10)
@@ -335,12 +335,12 @@ def test_charm_veggie_ha_la_sua_durata_e_monster_e_veggie_controllano_prima_di_g
     monkeypatch.setattr(followers, "is_kind", lambda who, k: True)
     monkeypatch.setattr(effects, "_living_humanoid", lambda who: True)
     monkeypatch.setattr(followers, "saves_spell", lambda who, kind: False)
-    plant = Mob(srv=world, name="p", keywords="p", is_mob=True, intelligence=6, alignment=500)  # type: ignore[arg-type]
+    plant = Mob(srv=world, name="p", keywords="p", is_mob=True, intelligence=6, alignment=500)
     plant.room = room
     followers.charm(spell("charm_veggie"), pg, plant, 10, "veggie")
     assert plant.affects["CHARM"] == 24 * 14 // 6  # nessun raddoppio per i due buoni
     pg.charisma = 2  # un solo seguace: la pianta gia' affascinata e' il suo
-    other = Mob(srv=world, name="q", keywords="q", is_mob=True, affects={"CHARM": 5})  # type: ignore[arg-type]
+    other = Mob(srv=world, name="q", keywords="q", is_mob=True, affects={"CHARM": 5})
     other.room = room
     said.clear()
     followers.charm(spell("charm_veggie"), pg, other, 10, "veggie")
@@ -366,7 +366,7 @@ def test_charm_veggie_dice_alla_pianta_che_si_sente_attratta(fake_world: Any, mo
     room.echo = lambda *a, **k: None
     monkeypatch.setattr(followers, "is_kind", lambda who, k: True)
     monkeypatch.setattr(followers, "saves_spell", lambda who, kind: False)
-    plant = Mob(srv=world, name="p", keywords="p", is_mob=True, intelligence=6, alignment=500)  # type: ignore[arg-type]
+    plant = Mob(srv=world, name="p", keywords="p", is_mob=True, intelligence=6, alignment=500)
     plant.room = room
     told: list[str] = []
     plant.message = told.append  # type: ignore[method-assign]
@@ -382,8 +382,8 @@ def test_mpcast_avvia_il_combattimento_come_cast(fake_world: Any, monkeypatch: A
     fascino (il bersaglio segue chi lancia) ne' se la magia ha portato il bersaglio in un'altra stanza."""
     world, room, other = fake_world
     world.skill_manager = NS()
-    caster = Mob(srv=world, name="Strega", keywords="strega", is_mob=True, hit_points_current=10, hit_points_max=10)  # type: ignore[arg-type]
-    target = Mob(srv=world, name="Eroe", keywords="eroe", is_mob=True, hit_points_current=10, hit_points_max=10)  # type: ignore[arg-type]
+    caster = Mob(srv=world, name="Strega", keywords="strega", is_mob=True, hit_points_current=10, hit_points_max=10)
+    target = Mob(srv=world, name="Eroe", keywords="eroe", is_mob=True, hit_points_current=10, hit_points_max=10)
     caster.room = target.room = room
     skill = NS(targets=["CHAR_ROOM"], min_position="SITTING", violent=True, message=lambda k: None, skill_id="x")
     effect: list[Any] = []
@@ -420,20 +420,20 @@ def test_il_fascino_fallito_fa_odiare_e_chi_dorme_attacca_una_volta_su_due(fake_
     from pachimud.skill import followers
 
     world, room, _ = fake_world
-    caster = Mob(srv=world, name="Lanciatore", keywords="lanciatore", is_mob=True)  # type: ignore[arg-type]
+    caster = Mob(srv=world, name="Lanciatore", keywords="lanciatore", is_mob=True)
     caster.room = room
     sleepers = []
     for _ in range(2):
-        sleeper = Mob(srv=world, name="Dormiente", keywords="dormiente", is_mob=True, position=Position.SLEEPING)  # type: ignore[arg-type]
+        sleeper = Mob(srv=world, name="Dormiente", keywords="dormiente", is_mob=True, position=Position.SLEEPING)
         sleeper.room = room
         sleepers.append(sleeper)
     skill = spell("charm_person")
     monkeypatch.setattr(followers, "randint", lambda a, b: 0)
     followers._fail(skill, caster, sleepers[0])
-    assert sleepers[0].fighting is None and caster in sleepers[0].hated  # type: ignore[attr-defined]
+    assert sleepers[0].fighting is None and caster in sleepers[0].hated
     monkeypatch.setattr(followers, "randint", lambda a, b: 1)
     followers._fail(skill, caster, sleepers[1])
-    assert sleepers[1].fighting is caster and caster in sleepers[1].hated  # type: ignore[attr-defined]
+    assert sleepers[1].fighting is caster and caster in sleepers[1].hated
 
 
 def test_find_spell_e_per_prefisso_del_nome_intero() -> None:

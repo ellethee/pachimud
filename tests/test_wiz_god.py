@@ -187,7 +187,7 @@ def test_silence_e_wizlock_commutano_e_wizlock_chiude_il_login(fake_world: Any) 
     told: list[str] = []
     login = object.__new__(Login)
     login.p = cast(Any, NS(server=world, tell=told.append))
-    login.t = lambda key, **kw: key  # type: ignore[method-assign]
+    login.t = lambda key, **kw: key
     mortal, _m = god(world, room, level=10, name="Mortal")
     assert login.locked(mortal) and login.locked() and told[0] == "Torniamo presto"
     assert not login.locked(ch)  # gli immortali entrano

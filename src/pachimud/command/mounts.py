@@ -41,7 +41,7 @@ def _sub(word: str) -> str | None:
 def _select(ch: Character, word: str) -> int | None:
     """L'indice della cavalcatura personale col nome (o le parole chiave del prototipo) `word`."""
     for i, rec in enumerate(personal.owned(ch)):
-        proto = ch.srv.mob_manager.mobs_protos.get(rec["mob"])  # type: ignore[union-attr]
+        proto = ch.srv.mob_manager.mobs_protos.get(rec["mob"])
         names = [rec["name"].lower()] + (proto.keywords.lower().split() if proto else [])
         if any(n.startswith(word.lower()) for n in names if n):
             return i
@@ -167,7 +167,7 @@ def _name(ch: Character, *words: str) -> None:
         ch.gold -= cost
         record["pending_name"] = [name.capitalize(), cost]
         ch.message(ch.t(f"{P}.steed.name.pending", name=name.capitalize()))
-        for player in list(ch.srv.pcs.values()):  # type: ignore[union-attr]
+        for player in list(ch.srv.pcs.values()):
             other = getattr(player, "character", None)
             if other is not None and is_immortal(other):
                 other.message(other.t(f"{P}.steed.name.request", player=ch.name, name=name.capitalize()))
@@ -183,7 +183,7 @@ def _decide(ch: Character, words: tuple[str, ...], approve: bool) -> None:
         ch.message(ch.t("errors.level_required"))
         return
     wanted = words[0].lower() if words else ""
-    target = next((c for p in list(ch.srv.pcs.values())  # type: ignore[union-attr]
+    target = next((c for p in list(ch.srv.pcs.values())
                    if (c := getattr(p, "character", None)) is not None and c.name.lower() == wanted), None)
     record = next((r for r in personal.owned(target) if r.get("pending_name")), None) if target else None
     if target is None or record is None:
@@ -275,7 +275,7 @@ def _rent(ch: Character, *words: str) -> None:
     if item is None:
         lines = [ch.t(f"{P}.steed.rent.header")]
         for offer in keeper.stable.mounts:
-            proto = ch.srv.mob_manager.mobs_protos.get(offer.mob)  # type: ignore[union-attr]
+            proto = ch.srv.mob_manager.mobs_protos.get(offer.mob)
             if offer.rent and proto:
                 lines.append(ch.t(f"{P}.steed.rent.line", name=proto.short_description, price=offer.rent))
         ch.tell(*lines)

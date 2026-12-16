@@ -163,5 +163,5 @@ def offer_mssp(server: "PachimudServer", writer: WriterType) -> None:
             asyncio.get_running_loop().call_soon(send)
         return accepted
 
-    writer.handle_do = handle_do  # type: ignore[method-assign]
+    writer.handle_do = handle_do
     writer.iac(WILL, MSSP)

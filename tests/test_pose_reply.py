@@ -11,7 +11,7 @@ from pachimud.config.paths import PACKAGED_DEFINITIONS
 def _pg(world: Any, room: Any, **kw: Any) -> tuple[Character, list[str]]:
     said: list[str] = []
     world.cfg = NS(definition_roots=[PACKAGED_DEFINITIONS], default_language="en")
-    c = Character(srv=world, name="Bo", strength=12, hit_points_current=10, hit_points_max=10, **kw,  # type: ignore[arg-type]
+    c = Character(srv=world, name="Bo", strength=12, hit_points_current=10, hit_points_max=10, **kw,
                   player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: k, "send_message": said.append})()))
     c.room = room
     room.characters_present.append(c)

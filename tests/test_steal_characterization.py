@@ -17,13 +17,13 @@ from pachimud.object.enums import ObjectWearPosition
 def _scene(fake_world: Any, monkeypatch: pytest.MonkeyPatch, roll: int, victim_position: Position = Position.SLEEPING) -> tuple[Character, Any, list[str]]:
     """Un ladro (`steal` 100) e un orco nella stanza; `randint` fisso a `roll`. Ritorna anche i messaggi che il ladro riceve."""
     world, room, _ = fake_world
-    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8, skill_percentages={"steal": 100})  # type: ignore[arg-type]
+    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8, skill_percentages={"steal": 100})
     thief.room = room
     victim = mob(world, room, gold=500)
     victim.position = victim_position
     victim.name, victim.keywords = "un orco", "orco"
     seen: list[str] = []
-    thief.t = lambda key, **kw: key  # type: ignore[method-assign]
+    thief.t = lambda key, **kw: key
     thief.message = seen.append  # type: ignore[method-assign]
     monkeypatch.setattr("pachimud.command.thief_skills.randint", lambda a, b: roll)
     return thief, victim, seen
@@ -89,8 +89,8 @@ def test_steal_errors(fake_world: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     thief.wait_until = 0.0
     steal_cmd(thief, "coins", "orco")
     assert seen[-1] == "skill:steal.player.no_gold"
-    warrior = Character(srv=thief.srv, name="Guerriero", class_levels={"warrior": 8}, level=8)  # type: ignore[arg-type]
-    warrior.t = lambda key, **kw: key  # type: ignore[method-assign]
+    warrior = Character(srv=thief.srv, name="Guerriero", class_levels={"warrior": 8}, level=8)
+    warrior.t = lambda key, **kw: key
     warrior.message = seen.append  # type: ignore[method-assign]
     steal_cmd(warrior, "coins", "orco")
     assert seen[-1] == "skill:steal.errors.not_thief"

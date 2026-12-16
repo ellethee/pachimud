@@ -106,7 +106,7 @@ def test_blast_la_potenza_dipende_dal_livello(fake_world: Any, monkeypatch: Any)
     world, room, _ = fake_world
     pg, lines = psionist(world, room)
     pg.set_class_level("psi", 52)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500)
     orco.room = room
     room.characters_present = [pg, orco]
     world.mobs, world.pcs, world.linkdead = {1: orco}, {}, {}
@@ -127,7 +127,7 @@ def test_blast_toglie_precisione_anche_a_chi_non_ha_effetti_attivi(fake_world: A
     world, room, _ = fake_world
     pg, _ = psionist(world, room)
     pg.set_class_level("psi", 35)  # potenza 9
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, level=1, hit_points_current=500, hit_points_max=500)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, level=1, hit_points_current=500, hit_points_max=500)
     orco.room = room
     room.characters_present = [pg, orco]
     world.mobs, world.pcs, world.linkdead = {1: orco}, {}, {}
@@ -139,7 +139,7 @@ def test_blast_toglie_precisione_anche_a_chi_non_ha_effetti_attivi(fake_world: A
 def test_hypnotize_fa_seguire_la_creatura(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
     pg, lines = psionist(world, room)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, intelligence=12)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, intelligence=12)
     orco.room = room
     room.characters_present = [pg, orco]
     world.mobs, world.pcs, world.linkdead = {1: orco}, {}, {}
@@ -153,7 +153,7 @@ def test_hypnotize_non_vale_sugli_immuni_alle_armi_ne_sui_mob_immortali(fake_wor
     """`hypnotize`: l'immunita' alle armi e il mob immortale fanno fallire l'ipnosi (25 di mana spesi) come l'immunita' al fascino."""
     world, room, _ = fake_world
     pg, lines = psionist(world, room)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, intelligence=12)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, intelligence=12)
     for key, value in extra.items():
         setattr(orco, key, value)
     orco.room = room
@@ -171,7 +171,7 @@ def test_blast_e_hypnotize_non_toccano_chi_non_si_puo_combattere(fake_world: Any
     pg, lines = psionist(world, room)
     pg.set_class_level("psi", 52)  # potenza 14: paralisi per 100 tick
     world.nokill = True
-    other = Character(srv=world, name="Beta", class_levels={"mage": 20}, level=20, hit_points_current=50, hit_points_max=50, intelligence=12)  # type: ignore[arg-type]
+    other = Character(srv=world, name="Beta", class_levels={"mage": 20}, level=20, hit_points_current=50, hit_points_max=50, intelligence=12)
     other.room = room
     room.characters_present = [pg, other]
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
@@ -199,7 +199,7 @@ def test_meditate_non_con_la_fame_ne_due_volte(fake_world: Any) -> None:
 def test_noportal_blocca_doorway_e_portal_psionici(fake_world: Any, monkeypatch: Any) -> None:
     world, room, room2 = fake_world
     pg, lines = psionist(world, room)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, level=5)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, level=5)
     orco.room = room2
     monkeypatch.setattr(psi_skills, "_world_target", lambda ch, sid, words: orco)
     world.noportal = True
@@ -221,7 +221,7 @@ def test_nosummon_blocca_summon_psionico_e_incantesimo(fake_world: Any, monkeypa
     for r in (room, room2):
         r.flags, r.sector_type = [], 2
     pg, lines = psionist(world, room)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, level=5, hit_points_max=5, hit_points_current=5)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, level=5, hit_points_max=5, hit_points_current=5)
     orco.room = room2
     monkeypatch.setattr(psi_skills, "_world_target", lambda ch, sid, words: orco)
     world.nosummon = True
@@ -250,15 +250,15 @@ def test_noportal_e_noastral_sono_interruttori_per_gli_immortali() -> None:
     def admin(level: int) -> NS:
         return NS(name="Bo", level=level, player=NS(), srv=srv, message=said.append, t=lambda key, **kw: key, levels={})
 
-    noportal(admin(50))  # type: ignore[arg-type]
+    noportal(admin(50))
     assert said == ["errors.level_required"] and not getattr(srv, "noportal", False)
     said.clear()
-    noportal(admin(51))  # type: ignore[arg-type]
-    noastral(admin(51))  # type: ignore[arg-type]
+    noportal(admin(51))
+    noastral(admin(51))
     assert srv.noportal and srv.noastral and said == ["commands.admin.noportal.player.on", "commands.admin.noastral.player.on"]
-    noportal(admin(51))  # type: ignore[arg-type]
+    noportal(admin(51))
     assert not srv.noportal and srv.noastral
-    nosummon(admin(51))  # type: ignore[arg-type]
+    nosummon(admin(51))
     assert srv.nosummon
 
 
@@ -267,7 +267,7 @@ def test_esp_fa_capire_ogni_lingua(fake_world: Any) -> None:
 
     world, room, _ = fake_world
     listener, _ = psionist(world, room)
-    speaker = Mob(srv=world, name="orco", keywords="orco", is_mob=True)  # type: ignore[arg-type]
+    speaker = Mob(srv=world, name="orco", keywords="orco", is_mob=True)
     speaker.speaks = "orcish"  # type: ignore[attr-defined]
     listener.skill_percentages["lang_orcish"] = 0
     assert not always_understands(listener, speaker)

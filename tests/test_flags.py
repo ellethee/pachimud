@@ -119,7 +119,7 @@ def test_a_no_steal_room_stops_the_thief(fake_world: Any, monkeypatch: Any) -> N
 
     world, room, _ = fake_world
     room.flags = ["NO_STEAL"]
-    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8, skill_percentages={"steal": 100})  # type: ignore[arg-type]
+    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8, skill_percentages={"steal": 100})
     thief.room = room
     victim = mob(world, room, gold=500)
     victim.position = Position.SLEEPING
@@ -138,7 +138,7 @@ def test_steal_respects_peaceful_and_linkdead(fake_world: Any, monkeypatch: Any)
     from pachimud.command.thief_skills import steal_cmd
 
     world, room, _ = fake_world
-    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8, skill_percentages={"steal": 100})  # type: ignore[arg-type]
+    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8, skill_percentages={"steal": 100})
     thief.room = room
     victim = mob(world, room, gold=500)
     victim.position = Position.SLEEPING

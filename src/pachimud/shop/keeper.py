@@ -280,7 +280,7 @@ def shopping_buy(keeper: Creature, ch: Creature, words: list[str]) -> None:
     ch.message(ch.t("commands.shop.buy.player.have", object=item.short_description, num=num))
     for _ in range(num):
         if producing(shop, item):
-            new = ch.srv.object_manager.get_new_instance(item.vnum)  # type: ignore[attr-defined]
+            new = ch.srv.object_manager.get_new_instance(item.vnum)
         else:
             stock = [o for o in keeper.inventory if can_see_obj(ch, o) and any(k.startswith(name.lower()) for k in o.keywords.lower().split())]
             if not stock:

@@ -91,7 +91,7 @@ _PERSISTED_COLLECTIONS = (
 class Character(Creature):
     """Un personaggio giocatore: aggiunge a `Creature` account, statistiche, abilita', quest e salvataggio."""
 
-    db_model: ClassVar[type[PlayerCharacter]] = PlayerCharacter  # type: ignore
+    db_model: ClassVar[type[PlayerCharacter]] = PlayerCharacter  # type: ignore[misc]
     # `inventory` su DB e' JSON: in lettura lo riempie `load_inventory` (il valore grezzo non va nella lista di Object)
     field_converters: ClassVar[dict] = {"inventory": lambda raw: [], "safe_box": lambda raw: None if raw is None else []}
     field_unconverters: ClassVar[dict] = {

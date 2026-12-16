@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from telnetlib3.server_shell import LF, NUL, _LineEditor, filter_ansi  # type: ignore[attr-defined]
+from telnetlib3.server_shell import LF, NUL, _LineEditor, filter_ansi
 
 
 async def readline_limited(reader: Any, writer: Any, limit: int) -> str | None:

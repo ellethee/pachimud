@@ -214,7 +214,7 @@ def control_weather(skill: LoaderSkill, caster: Creature, target: Creature, leve
         _tell(skill, "no_change", caster)
         return
     weather.sky = new
-    caster.srv.send_weather([Event(f"skill:{skill.skill_id}.sky.{new}")])  # type: ignore[attr-defined]
+    caster.srv.send_weather([Event(f"skill:{skill.skill_id}.sky.{new}")])
 
 
 @spell_handler("ventriloquate")

@@ -90,9 +90,9 @@ def quaff_cmd(character: Creature, *words: str) -> None:
         ch.qrm(to_me="commands.actions.quaff.player.shatter", to_room="commands.actions.quaff.room.shatter", params={"object": item.short_description})
         _consume(ch, item, held)
         return
-    for spell_id in item.proto.spells:  # type: ignore[attr-defined]
+    for spell_id in item.proto.spells:
         if (spell := _spell(ch, spell_id)) is not None:
-            run_effects(spell, ch, ch, item.proto.level)  # type: ignore[attr-defined]
+            run_effects(spell, ch, ch, item.proto.level)
     _consume(ch, item, held)
     set_wait(ch, violence_pulses(ch))
 
@@ -124,11 +124,11 @@ def recite_cmd(character: Creature, *words: str) -> None:
             ch.message(ch.t("commands.actions.recite.errors.cant_read"))
             return
     ch.qrm(to_me="commands.actions.recite.player.done", to_room="commands.actions.recite.room.done", params={"object": scroll.short_description})
-    for spell_id in scroll.proto.spells:  # type: ignore[attr-defined]
+    for spell_id in scroll.proto.spells:
         spell = _spell(ch, spell_id)
         if spell is None or (spell.violent and check_peaceful(ch, IMPOLITE)) or (victim is not None and _no_pk(ch, spell, victim)) or _no_magic(ch):
             continue
-        level = scroll.proto.level  # type: ignore[attr-defined]
+        level = scroll.proto.level
         if obj is not None:
             run_object_effects(spell, ch, obj, level)
         elif victim is not None:

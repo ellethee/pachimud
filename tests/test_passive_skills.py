@@ -17,13 +17,13 @@ from pachimud.zone.room.enums import Direction, DoorFlag
 
 
 def mob(world: Any, room: Any, name: str = "orco") -> Mob:
-    m = Mob(srv=world, name=name, keywords=name, is_mob=True, hit_points_current=100, hit_points_max=100)  # type: ignore[arg-type]
+    m = Mob(srv=world, name=name, keywords=name, is_mob=True, hit_points_current=100, hit_points_max=100)
     m.room = room
     return m
 
 
 def player(world: Any, room: Any, classes: dict[str, int], **skills: int) -> Character:
-    pg = Character(srv=world, name="Eroe", class_levels=classes, level=max(classes.values()), skill_percentages=dict(skills),  # type: ignore[arg-type]
+    pg = Character(srv=world, name="Eroe", class_levels=classes, level=max(classes.values()), skill_percentages=dict(skills),
                    hit_points_current=100, hit_points_max=100)
     pg.room = room
     return pg
@@ -134,7 +134,7 @@ def test_consider_valuta_il_mob_e_con_le_abilita_di_tipo_da_i_dettagli(fake_worl
     world.mobs, world.pcs, world.linkdead = {1: foe}, {}, {}
     said: list[str] = []
     ch.message = said.append  # type: ignore[method-assign]
-    ch.tell = lambda *lines: said.extend(lines)  # type: ignore[method-assign]
+    ch.tell = lambda *lines: said.extend(lines)
     run(ch, "lupo")
     assert said[-1].startswith("commands.explore.consider.level.") and len(said) == 1  # nessuna abilita': solo il giudizio
     said.clear()

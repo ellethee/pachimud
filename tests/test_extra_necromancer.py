@@ -37,7 +37,7 @@ def spells() -> Iterator[ModuleType]:
 
 def _necro(world: Any, room: Any, level: int = 30) -> Character:
     """Un necromante nella stanza del mondo finto."""
-    ch = Character(srv=world, name="Nec", class_levels={"necromancer": level}, level=level, hit_points_current=10, hit_points_max=200)  # type: ignore[arg-type]
+    ch = Character(srv=world, name="Nec", class_levels={"necromancer": level}, level=level, hit_points_current=10, hit_points_max=200)
     ch.room = room
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     return ch

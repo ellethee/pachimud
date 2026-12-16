@@ -53,7 +53,7 @@ def _class_level(ch: Creature, ability: str) -> int:
 
 def _cast_free(ch: Creature, skill_id: str, target: Creature, level: int) -> None:
     """Una magia senza mana ne' concentrazione (lanciata direttamente dall'abilita')."""
-    manager = ch.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+    manager = ch.srv.skill_manager
     if (skill := manager.skills.get(skill_id)) is not None:
         run_effects(skill, ch, target, level)
 

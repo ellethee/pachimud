@@ -34,7 +34,7 @@ def _ch(*quests: dict[str, Any]) -> tuple[Any, list[str]]:
 
 def test_start_checks_requirements_and_rejects_double_start() -> None:
     ch, said = _ch(_quest("a", requires={"level": 5, "classes": ["mage"]}), _quest("b", requires={"quests": ["c"]}), _quest("c"))
-    book = ch.srv.quest_book.quests  # type: ignore[union-attr]
+    book = ch.srv.quest_book.quests
     assert state.start_error(ch, book["a"]) == "level"
     ch.set_class_level("warrior", 5)
     assert state.start_error(ch, book["a"]) == "class"

@@ -66,13 +66,13 @@ def test_mp_event_per_il_client_italiano(done: list[tuple[str, ...]]) -> None:
 
 
 def test_other_types_do_not_fire(done: list[tuple[str, ...]]) -> None:
-    assert not engine.fire(FakeMob(trig()), "greet")  # type: ignore[arg-type]
+    assert not engine.fire(FakeMob(trig()), "greet")
     assert done == []
 
 
 def test_actions_per_pulse_limit(done: list[tuple[str, ...]]) -> None:
     mob = FakeMob(trig(actions=["say a"] * 5), cfg=TriggersConfig(max_actions_per_pulse=3))
-    engine.fire(mob, "speech", None, "x")  # type: ignore[arg-type]
+    engine.fire(mob, "speech", None, "x")
     assert len(done) == 3
 
 
@@ -81,13 +81,13 @@ def test_depth_limit_stops_loops(monkeypatch: pytest.MonkeyPatch) -> None:
     mob = FakeMob(trig(), cfg=TriggersConfig(max_depth=2))
     count = []
     engine.new_pulse()
-    monkeypatch.setattr("pachimud.command.registry.execute_command", lambda m, *a: (count.append(1), engine.fire(m, "speech", None, "x")))  # type: ignore[arg-type]
-    engine.fire(mob, "speech", None, "x")  # type: ignore[arg-type]
+    monkeypatch.setattr("pachimud.command.registry.execute_command", lambda m, *a: (count.append(1), engine.fire(m, "speech", None, "x")))
+    engine.fire(mob, "speech", None, "x")
     assert len(count) == 2
 
 
 def test_disabled_switch(done: list[tuple[str, ...]]) -> None:
-    assert not engine.fire(FakeMob(trig(), cfg=TriggersConfig(enabled=False)), "speech", None, "x")  # type: ignore[arg-type]
+    assert not engine.fire(FakeMob(trig(), cfg=TriggersConfig(enabled=False)), "speech", None, "x")
     assert done == []
 
 
@@ -100,8 +100,8 @@ def test_give_matches_vnum_or_keyword() -> None:
 
 def test_chance(done: list[tuple[str, ...]], monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(engine, "randint", lambda a, b: 50)
-    assert not engine.fire(FakeMob(trig(type="random", chance=10)), "random")  # type: ignore[arg-type]
-    assert engine.fire(FakeMob(trig(type="random", chance=60)), "random")  # type: ignore[arg-type]
+    assert not engine.fire(FakeMob(trig(type="random", chance=10)), "random")
+    assert engine.fire(FakeMob(trig(type="random", chance=60)), "random")
 
 
 def test_loader_to_mob_keeps_triggers() -> None:
@@ -154,7 +154,7 @@ class Body(FakeMob):
 
 def test_new_types_and_arguments_are_validated() -> None:
     for t in ("fight", "hitprcnt", "act", "tell", "bribe", "get", "drop", "wear", "enter", "exit"):
-        Trigger(type=t, argument="30" if t in ("hitprcnt", "bribe") else "", actions=["say x"])  # type: ignore[arg-type]
+        Trigger(type=t, argument="30" if t in ("hitprcnt", "bribe") else "", actions=["say x"])
     for t, arg in (("hitprcnt", ""), ("hitprcnt", "101"), ("bribe", "abc"), ("bribe", "0")):
         with pytest.raises(ValidationError):
             Trigger(type=t, argument=arg, actions=["say x"])  # type: ignore[arg-type]
@@ -175,19 +175,19 @@ def test_bribe_fight_only_first_fires(done: list[tuple[str, ...]]) -> None:
 
 def test_hitprcnt_once_per_fight(done: list[tuple[str, ...]]) -> None:
     mob = Body(trig(type="hitprcnt", argument="35", actions=["flee"]), hp=50)
-    assert not engine.fire(mob, "hitprcnt")  # type: ignore[arg-type]
+    assert not engine.fire(mob, "hitprcnt")
     mob.hit_points_current = 30
-    assert engine.fire(mob, "hitprcnt") and not engine.fire(mob, "hitprcnt")  # type: ignore[arg-type]
+    assert engine.fire(mob, "hitprcnt") and not engine.fire(mob, "hitprcnt")
     assert done == [("flee",)]
     mob.fired_triggers.clear()
-    assert engine.fire(mob, "hitprcnt")  # type: ignore[arg-type]
+    assert engine.fire(mob, "hitprcnt")
 
 
 def test_act_does_not_retrigger_own_actions(monkeypatch: pytest.MonkeyPatch) -> None:
     mob = Body(trig(type="act", argument="ciao", actions=["say ciao"]))
     count: list[int] = []
     engine.new_pulse()
-    monkeypatch.setattr("pachimud.command.registry.execute_command", lambda m, *a: (count.append(1), engine.act(m, "{c}ciao{x}")))  # type: ignore[arg-type]
+    monkeypatch.setattr("pachimud.command.registry.execute_command", lambda m, *a: (count.append(1), engine.act(m, "{c}ciao{x}")))
     monkeypatch.setattr(engine, "_awake", lambda m: True)
     engine.act(mob, "{c}Luca dice ciao{x}")  # type: ignore[arg-type]
     assert count == [1]
@@ -300,8 +300,8 @@ def test_sex_condition_on_real_creature(sex: str, expected: str) -> None:
     from pachimud.character.enums import Sex
 
     c = Creature(name="x", sex=Sex[sex])
-    ctx = engine.Ctx(c, c, "", None, None)  # type: ignore[arg-type]
-    got = {g for g in ("male", "female", "other") if engine.check(Condition(sex=g), ctx)}  # type: ignore[arg-type]
+    ctx = engine.Ctx(c, c, "", None, None)
+    got = {g for g in ("male", "female", "other") if engine.check(Condition(sex=g), ctx)}
     assert got == {expected}
 
 
@@ -315,10 +315,10 @@ def test_state_variables_set_add_unset_and_conditions(mp: Any) -> None:
     mp.run("mpset stato aperto", "mpadd visite 2", "mpadd visite -1", "mpset frase ciao a tutti")
     assert mp.boss.trigger_vars == {"stato": "aperto", "visite": "1", "frase": "ciao a tutti"}
     ctx = engine.Ctx(mp.boss, mp.hero, "", None, mp.boss.room, mp.world.srv)
-    assert engine.check(Condition(var={"stato": "aperto", "visite": ">= 1"}), ctx)  # type: ignore[arg-type]
-    assert not engine.check(Condition(var={"visite": "> 1"}), ctx)  # type: ignore[arg-type]
-    assert not engine.check(Condition(var={"stato": "chiuso"}), ctx)  # type: ignore[arg-type]
-    assert engine.check(Condition(var={"mai": ""}), ctx)  # type: ignore[arg-type]
+    assert engine.check(Condition(var={"stato": "aperto", "visite": ">= 1"}), ctx)
+    assert not engine.check(Condition(var={"visite": "> 1"}), ctx)
+    assert not engine.check(Condition(var={"stato": "chiuso"}), ctx)
+    assert engine.check(Condition(var={"mai": ""}), ctx)
     assert engine.expand("dice ${frase} (${mai}) $$", mp.boss, None, "", None) == "dice ciao a tutti () $"
     mp.run("mpunset stato", "mpset 5")  # `mpset 5` senza valore: sintassi errata, scartata
     assert "stato" not in mp.boss.trigger_vars
@@ -328,7 +328,7 @@ def test_state_variables_are_capped() -> None:
     owner = NS(name="x")
     for n in range(engine.MAX_VARS + 5):
         engine.set_var(owner, f"v{n}", "y" * 500)
-    assert len(owner.trigger_vars) == engine.MAX_VARS and len(owner.trigger_vars["v0"]) == engine.MAX_VALUE  # type: ignore[attr-defined]
+    assert len(owner.trigger_vars) == engine.MAX_VARS and len(owner.trigger_vars["v0"]) == engine.MAX_VALUE
 
 
 def test_mptransfer_all_and_group(mp: Any) -> None:
@@ -370,7 +370,7 @@ def test_new_event_types_are_for_mobs_only() -> None:
     assert all(t in OWNER_TYPES["mob"] for t in ("all_greet", "entry", "command"))
     assert not any(t in (*OWNER_TYPES["room"], *OWNER_TYPES["object"]) for t in ("all_greet", "entry", "command"))
     with pytest.raises(ValidationError):
-        Trigger(type="command", actions=["say x"])  # type: ignore[arg-type]
+        Trigger(type="command", actions=["say x"])
 
 
 def test_all_greet_entry_and_mob_actors(mp: Any) -> None:
@@ -407,7 +407,7 @@ def test_mob_actor_fires_give_and_speech(mp: Any) -> None:
     assert engine.fire(mp.boss, "give", servo, item=NS(vnum=1, keywords="x", short_description="x"))  # type: ignore[arg-type]
     engine.say(mp.world.rooms[1], servo, "ciao a tutti")
     assert mp.cmds == [("Capo", "say", "Grazie", "Servo"), ("Capo", "say", "Ciao", "Servo")]
-    assert engine.check(Condition(is_player=False), engine.Ctx(mp.boss, servo, "", None, None))  # type: ignore[arg-type]
+    assert engine.check(Condition(is_player=False), engine.Ctx(mp.boss, servo, "", None, None))
 
 
 # --- F10.3: init, reset, hour ---
@@ -550,7 +550,7 @@ def test_validate_warns_when_mpgive_exceeds_the_cap() -> None:
 
     report = validate.Report(triggers=TriggersConfig(max_give_exp=100))
     acts = ["mpgiveexp $n 100", "mpgiveexp $n 101 gmul", "mpgivemoney $n 2000000"]
-    triggercheck.check_actions(report, "x", "mob", acts, Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "mob", acts, Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})
     assert [(i.level, i.code) for i in report.issues] == [("warning", "trigger-give-capped")] * 2  # 101 px e 2.000.000 monete (tetto predefinito 1.000.000)
 
 
@@ -579,7 +579,7 @@ def test_validate_new_mp_commands() -> None:
 
     def codes(kind: str, *actions: str) -> list[str]:
         report = validate.Report()
-        triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})
         return [i.code for i in report.issues]
 
     assert codes("mob", "mpdamage $n 2d6 DANNO_DA_FUOCO", "mpheal $i 1d4", "mpgiveexp $n 10 gdiv", "mpgivemoney $n 5", "mpcast 'sleep' $n", "say $r $R") == []
@@ -598,7 +598,7 @@ def test_validate_accepts_variables_where_mp_commands_want_numbers() -> None:
     def codes(*actions: str) -> list[str]:
         report = validate.Report(triggers=TriggersConfig(max_give_exp=100))
         triggercheck.check_actions(report, "x", "mob", list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {},
-                                {"room": {3001: 1}, "quest": {}})  # type: ignore[arg-type]
+                                {"room": {3001: 1}, "quest": {}})
         return [i.code for i in report.issues]
 
     assert codes("mpgivemoney $n ${premio}", "mpgiveexp $n ${px} gmul", "mpadd conto ${passo}", "mpgoto ${stanza}", "mpdamage $n ${dadi}d6",
@@ -652,7 +652,7 @@ def test_new_condition_comparisons_are_validated() -> None:
     action = {"if": {"gold": "ricco", "position": "> 5", "alignment": "good"}, "then": ["mpecho x"]}
     from pachimud.trigger.schema import IfBlock
 
-    triggercheck.check_actions(report, "x", "mob", [IfBlock.model_validate(action)], Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "mob", [IfBlock.model_validate(action)], Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {})
     assert [(i.code, i.message) for i in report.issues] == [("trigger-condition-invalid", "x: 'gold: ricco' non e' un numero o un confronto (es. '>= 10')")]
     with pytest.raises(ValidationError):
         Condition(alignment="boh")  # type: ignore[arg-type]
@@ -693,7 +693,7 @@ def test_validate_checks_inside_or() -> None:
 
     report = validate.Report()
     block = IfBlock.model_validate({"if": {"or": [{"level": ">= 3"}, {"boh": 1}, {"or": [{"gold": "x"}]}]}, "then": ["mpecho x"]})
-    triggercheck.check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: len(k), ("t", 0), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: len(k), ("t", 0), {}, {}, {})
     assert sorted((i.code, i.line) for i in report.issues) == [("trigger-condition-invalid", 9), ("trigger-condition-unknown", 6)]
 
 
@@ -714,7 +714,7 @@ def test_f104_event_types_per_owner() -> None:
     assert {"listen", "exit"} <= set(OWNER_TYPES["mob"]) and {"listen", "open", "rcommand", "exit"} <= set(OWNER_TYPES["room"])
     assert {"listen", "exit", "greet", "fight", "fightwashit", "wield", "throw", "remove", "put", "ocommand"} <= set(OWNER_TYPES["object"])
     for kind in ("ocommand", "rcommand", "open", "listen"):
-        Trigger(type=kind, argument="i premo borchia", actions=["mpecho x"])  # type: ignore[arg-type]
+        Trigger(type=kind, argument="i premo borchia", actions=["mpecho x"])
 
 
 def test_listen_fires_for_mobs_rooms_and_objects(mp: Any) -> None:
@@ -791,7 +791,7 @@ def test_remove_function_stops_on_block(mp: Any) -> None:
     cursed = NS(vnum=70, keywords="anello", short_description="un anello", contents=[], instance_id=1, weight=1, affects={}, no_weight=False,
                 proto=NS(scripts=[Trigger(type="remove", actions=["block $n"])], object_type="OTHER"))
     mp.hero.equipped = {ObjectWearPosition.WIELD: cursed}
-    mp.hero.can_carry_number = lambda item: True  # type: ignore[method-assign]
+    mp.hero.can_carry_number = lambda item: True
     assert not eq.remove(mp.hero, ObjectWearPosition.WIELD) and mp.hero.equipped and not mp.hero.inventory
 
 
@@ -913,7 +913,7 @@ def test_validate_knows_the_new_variables() -> None:
 
     report = validate.Report()
     acts = ["mpecho $N $D $I $T $O $p $P $l $L $f $F $c $C $w $W $z $Z $@ $#", "mpecho $y"]
-    triggercheck.check_actions(report, "x", "object", acts, Path("f.yaml"), lambda *k: 1, ("scripts", 0, "actions"), {}, {}, {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", "object", acts, Path("f.yaml"), lambda *k: 1, ("scripts", 0, "actions"), {}, {}, {})
     assert [i.message for i in report.errors if i.code == "trigger-variable-unknown"] == ["x: la variabile '$y' non esiste"]
 
 
@@ -1046,7 +1046,7 @@ def test_f104_mp_syntax_and_validation() -> None:
 
     def check(kind: str, *actions: str) -> list[str]:
         report = validate.Report()
-        triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {"room": {}, "mob": {}, "object": {}})  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, {"room": {}, "mob": {}, "object": {}})
         return [i.code for i in report.errors]
 
     assert check("object", "mpopen 1 2 1", "mpclose 1 2", "mpaggressive Capo off", "mpposition Capo 6", "block $n", "mpechozone x", "mpasound x") == \
@@ -1160,7 +1160,7 @@ def test_f104_conditions_are_validated() -> None:
         report = validate.Report()
         block = IfBlock.model_validate({"if": cond, "then": ["mpecho x"]})
         forms: dict[str, dict[int, Any]] = {"room": {}, "mob": {50: 1}, "object": {60: 1}}
-        triggercheck.check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: 1, ("t", 0), {}, {"thief": 1}, forms)  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", "mob", [block], Path("f.yaml"), lambda *k: 1, ("t", 0), {}, {"thief": 1}, forms)
         return [i.code for i in report.issues]
 
     assert errors({"mobexists": {50: "> 0"}, "ovnumhere": {60: "1"}, "otypehere": {"arma": "2"}, "stat": {"str": ">= 10"}, "isimmune": "FUOCO",
@@ -1197,7 +1197,7 @@ def test_d11_budget_is_per_owner_and_event(done: list[tuple[str, ...]]) -> None:
     cfg = TriggersConfig(max_actions_per_pulse=3)
     chatty = FakeMob(trig(actions=["say a"] * 5), cfg=cfg)
     giver = FakeMob(Trigger(type="give", actions=["say grazie"]), cfg=cfg)
-    engine.fire(chatty, "speech", None, "x")  # type: ignore[arg-type]
+    engine.fire(chatty, "speech", None, "x")
     assert len(done) == 3
     assert engine.fire(giver, "give", NS(name="Luca"), "", None) and len(done) == 4  # type: ignore[arg-type]
 

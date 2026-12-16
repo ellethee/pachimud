@@ -56,7 +56,7 @@ def teleport(skill: LoaderSkill, caster: Creature, victim: Creature, level: int)
                 _say(skill, victim, "strange")
             return
         who = victim
-    rooms = [r for r in who.srv.rooms.values() if not r.is_void and not _flags(r) & set(_NO_TELEPORT)]  # type: ignore[union-attr]
+    rooms = [r for r in who.srv.rooms.values() if not r.is_void and not _flags(r) & set(_NO_TELEPORT)]
     if not rooms:
         _say(skill, who, "fails")
         return
@@ -73,7 +73,7 @@ def word_of_recall(skill: LoaderSkill, caster: Creature, victim: Creature, level
     if victim.is_mob:
         return
     home = getattr(victim, "hometown", None) or getattr(getattr(victim.srv, "cfg", None), "start_room", None)
-    destination = victim.srv.room(home) if home is not None else None  # type: ignore[union-attr]
+    destination = victim.srv.room(home) if home is not None else None
     if destination is None or destination.is_void:
         _say(skill, victim, "lost")
     elif victim.fighting:
@@ -164,7 +164,7 @@ def succor(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
 @spell_handler("astral_walk")
 def astral_walk(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """Chi lancia e il suo gruppo (se non combattono) passano nel piano astrale."""
-    destination = caster.srv.room(ASTRAL_ENTRANCE)  # type: ignore[union-attr]
+    destination = caster.srv.room(ASTRAL_ENTRANCE)
     if getattr(caster.srv, "noastral", False):
         _say(skill, caster, "shifting")
     elif "NO_ASTRAL" in _flags(caster.room) or destination is None or destination.is_void:

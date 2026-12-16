@@ -12,7 +12,7 @@ def person(room: Any, name: str, srv: Any, level: int = 1, **kw: Any) -> tuple[C
     got: list[str] = []
     player = NS(language="en", server=srv, t=lambda key, **a: f"{key} {a}" if a else key, close=lambda: None, show_room=lambda **_: None,
                 send_message=got.append, tell=lambda *lines: got.extend(lines), writelines=lambda *l: got.extend(l))
-    c = Character(srv=srv, name=name, hit_points_current=10, hit_points_max=50, mana_current=1, mana_max=20,  # type: ignore[arg-type]
+    c = Character(srv=srv, name=name, hit_points_current=10, hit_points_max=50, mana_current=1, mana_max=20,
                   move_current=1, move_max=20, player=player, class_levels={"warrior": level}, **kw)  # type: ignore[arg-type]
     c.room = room
     room.characters_present.append(c)

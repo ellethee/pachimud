@@ -31,8 +31,8 @@ def test_d16_retire_linkdead_stops_fights() -> None:
     async def no_save() -> bool:
         return False
 
-    pg.save_if_dirty = no_save  # type: ignore[method-assign]
-    asyncio.run(PachimudServer.retire_linkdead(world.srv, "Fantasma"))  # type: ignore[arg-type]
+    pg.save_if_dirty = no_save
+    asyncio.run(PachimudServer.retire_linkdead(world.srv, "Fantasma"))
     assert orc.fighting is None and pg.fighting is None and not world.srv.linkdead
 
 
@@ -156,7 +156,7 @@ def test_d19_quest_counts_adventurer_once_and_remove_unequips(monkeypatch) -> No
     unequipped: list[object] = []
     monkeypatch.setattr(equipment, "unequip", lambda ch, pos: unequipped.append(pos))
     item = object()
-    hero.equipped[ObjectWearPosition.WIELD] = item  # type: ignore[assignment]
+    hero.equipped[ObjectWearPosition.WIELD] = item
     state._remove(hero, item)
     assert unequipped == [ObjectWearPosition.WIELD]
 
@@ -167,10 +167,10 @@ def test_die_player_poison_strength_deaths_marker_and_no_hole() -> None:
     from pachimud import hooks
 
     ch = Character(name="pg", strength=10, hit_points_current=30, hit_points_max=30, experience=1000)
-    ch.poison_ticks, ch.poison_strength = 5, 3  # type: ignore[attr-defined]
+    ch.poison_ticks, ch.poison_strength = 5, 3
     ch.srv = None  # type: ignore[assignment]
     ch.die()
-    assert (ch.strength, ch.poison_strength, ch.poison_ticks) == (13, 0, 0)  # type: ignore[attr-defined]
+    assert (ch.strength, ch.poison_strength, ch.poison_ticks) == (13, 0, 0)
     assert ch.trigger_vars["deaths"] == "1" and ch.hit_points_current == 15  # livello 1: metà dei massimali
 
     hooks.DEATH_RULES["test_no_hole"] = lambda victim, killer: True

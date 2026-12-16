@@ -80,7 +80,7 @@ def test_miss_costs_but_keeps_stock() -> None:
     manager, ch = _world(dep)
 
     class Never(Random):
-        def randrange(self, *a: Any, **k: Any) -> int:  # type: ignore[override]
+        def randrange(self, *a: Any, **k: Any) -> int:
             return 99
 
     assert service.gather(ch, manager, Never())[0] == "miss"

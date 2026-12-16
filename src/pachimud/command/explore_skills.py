@@ -74,7 +74,7 @@ def scan_cmd(character: Creature, *words: str) -> None:
     for d in dirs:
         room, direction = ch.room, Direction(d)
         for distance in range(1, max_range + 1):
-            if (room := clear_path(room, direction)) is None:  # type: ignore[assignment]
+            if (room := clear_path(room, direction)) is None:
                 break
             for other in room.characters_present:
                 if can_see(ch, other) and not other.hidden:
@@ -119,7 +119,7 @@ def _find(ch: Creature, skill_id: str, vnum: int) -> None:
     else:
         ch.qrm(to_me=f"skill:{skill_id}.player.found", to_room=f"skill:{skill_id}.room.found")
         try:
-            ch.inventory.append(ch.srv.object_manager.get_new_instance(vnum))  # type: ignore[union-attr, attr-defined]
+            ch.inventory.append(ch.srv.object_manager.get_new_instance(vnum))
         except (ValueError, AttributeError):
             pass  # l'oggetto non c'e' nel mondo
     if ch.position > Position.SITTING and _learned(ch, skill_id) and is_outside(ch.room):

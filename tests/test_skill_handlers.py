@@ -14,7 +14,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 def make(world: Any, room: Any, skill: dict[str, Any]) -> tuple[Character, LoaderSkill]:
     sk = LoaderSkill.model_validate({"skill_id": "t", "name": "t", "targets": ["CHAR_ROOM", "SELF_ONLY"], **skill})
     world.skill_manager = NS(skills={"t": sk}, affect_skill=lambda n: None)
-    pg = Character(srv=world, name="Mago", class_levels={"mage": 10}, level=10, mana_current=100, mana_max=100,  # type: ignore[arg-type]
+    pg = Character(srv=world, name="Mago", class_levels={"mage": 10}, level=10, mana_current=100, mana_max=100,
                    skill_percentages={"t": 100})
     pg.room = room
     return pg, sk

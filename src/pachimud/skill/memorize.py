@@ -32,7 +32,7 @@ def only_sorcerer(ch: Creature) -> bool:
 
 
 def _tables(ch: Creature):  # noqa: ANN202
-    return ch.srv.ability_tables  # type: ignore[union-attr, attr-defined]
+    return ch.srv.ability_tables
 
 
 def max_per_spell(ch: Creature) -> int:

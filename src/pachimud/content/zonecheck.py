@@ -81,14 +81,14 @@ def check_reachability(report: Report, rooms: Store, start_room: int | None = No
             if (t := ex.target_vnum) in members
         }  # fmt: skip
         if start_room in members:
-            entries.add(start_room)  # type: ignore[arg-type]
+            entries.add(start_room)
         queue = deque(entries or {min(members)})
         seen = set(queue)
         while queue:
             for ex in rooms[queue.popleft()][3].exits.values():
                 if ex.target_vnum in members and ex.target_vnum not in seen:
-                    seen.add(ex.target_vnum)  # type: ignore[arg-type]
-                    queue.append(ex.target_vnum)  # type: ignore[arg-type]
+                    seen.add(ex.target_vnum)
+                    queue.append(ex.target_vnum)
         for vnum in sorted(members - seen):
             _zone, file, i, _room = rooms[vnum]
             if "TRANSPORT" in {f.upper() for f in _room.flags}:

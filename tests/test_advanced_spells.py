@@ -29,8 +29,8 @@ def spell(name: str) -> LoaderSkill:
 
 def two(world: Any, room: Any) -> tuple[Character, Character]:
     """Due personaggi di livello 30 nella stanza del mondo finto."""
-    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
-    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
+    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
+    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
     a.room = b.room = room
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     world.nokill = False
@@ -58,9 +58,9 @@ def test_valuta_cumulativa_per_livello(fake_world: Any) -> None:
     world, room, _ = fake_world
     a, _ = two(world, room)
     said: list[str] = []
-    a.tell = lambda *lines: said.extend(lines)  # type: ignore[method-assign]
-    a.t = lambda key, **kw: f"{key.split('.')[-1]}"  # type: ignore[method-assign]
-    mob = Mob(srv=world, name="orso", level=10, race_id="bear", is_mob=True, hit_points_current=50, hit_points_max=50)  # type: ignore[arg-type]
+    a.tell = lambda *lines: said.extend(lines)
+    a.t = lambda key, **kw: f"{key.split('.')[-1]}"
+    mob = Mob(srv=world, name="orso", level=10, race_id="bear", is_mob=True, hit_points_current=50, hit_points_max=50)
     mob.room = room
     cs.appraise(spell("appraise_animals"), a, mob, 5)
     assert said == ["race"]
@@ -170,7 +170,7 @@ def test_ventriloquo_riferisce_il_testo(fake_world: Any, monkeypatch: Any) -> No
     world, room, _ = fake_world
     a, b = two(world, room)
     heard: list[str] = []
-    room.echo = lambda key, **kw: heard.append(key)  # type: ignore[method-assign]
+    room.echo = lambda key, **kw: heard.append(key)
     token = CAST_REST.set(("beta", "uccidetemi", "!"))
     try:
         monkeypatch.setattr(cs, "saves_spell", lambda *_: False)
@@ -186,12 +186,12 @@ def test_invisibilita_agli_animali_e_conoscenza_idiomi(fake_world: Any) -> None:
     world, room, _ = fake_world
     a, b = two(world, room)
     a.affects["ANIMAL_INVIS"] = 24
-    dog = Mob(srv=world, name="cane", level=3, race_id="dog", is_mob=True, hit_points_current=10, hit_points_max=10)  # type: ignore[arg-type]
+    dog = Mob(srv=world, name="cane", level=3, race_id="dog", is_mob=True, hit_points_current=10, hit_points_max=10)
     dog.room = room
     assert not can_see(dog, a) and can_see(b, a)
-    b.speaks = "elvish"  # type: ignore[attr-defined]
+    b.speaks = "elvish"
     assert language_tag(a, b) == ""
     a.skill_percentages["language_lore"] = 50
     assert language_tag(a, b) == " [elvish]"
-    b.speaks = "common"  # type: ignore[attr-defined]
+    b.speaks = "common"
     assert language_tag(a, b) == ""

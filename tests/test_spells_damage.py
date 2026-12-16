@@ -17,10 +17,10 @@ NAMES = ("fireball", "earthquake", "harm", "pword_kill", "call_lightning", "disp
 def setup(world: Any, room: Any, level: int = 40, names: tuple[str, ...] = NAMES) -> tuple[Character, list[Mob]]:
     skills = {n: LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{n}.yaml", dict)) for n in names}
     world.skill_manager = NS(skills=skills, affect_skill=lambda n: None)
-    pg = Character(srv=world, name="Mago", class_levels={"mage": level, "cleric": level}, level=level, mana_current=500, mana_max=500,  # type: ignore[arg-type]
+    pg = Character(srv=world, name="Mago", class_levels={"mage": level, "cleric": level}, level=level, mana_current=500, mana_max=500,
                    skill_percentages={n: 100 for n in names})
     pg.room = room
-    mobs = [Mob(srv=world, name=n, keywords=n, is_mob=True, hit_points_current=400, hit_points_max=400, level=10) for n in ("orco", "troll")]  # type: ignore[arg-type]
+    mobs = [Mob(srv=world, name=n, keywords=n, is_mob=True, hit_points_current=400, hit_points_max=400, level=10) for n in ("orco", "troll")]
     for m in mobs:
         m.room = room
     world.mobs, world.pcs, world.linkdead = {1: mobs[0], 2: mobs[1]}, {}, {}
@@ -40,7 +40,7 @@ def test_fireball_colpisce_i_nemici_e_non_il_gruppo(fake_world: Any, monkeypatch
     leader: Any = pg
     troll.grouped = pg.grouped = True
     leader.followers.append(troll)
-    troll.following = leader  # type: ignore[assignment]
+    troll.following = leader
     cast(pg, ("fireball",))
     assert orco.hit_points_current < 400 and troll.hit_points_current == 400 and pg.hit_points_current == pg.hit_points_max
 

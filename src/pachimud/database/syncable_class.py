@@ -149,5 +149,5 @@ class Syncable:
         async with get_server().get_session() as session:
             row = await self.write_row(session)
             await session.commit()
-        self.id = row.id  # type: ignore
+        self.id = row.id
         return True

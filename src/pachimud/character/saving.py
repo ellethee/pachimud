@@ -70,7 +70,7 @@ def saves_spell(creature: Creature, kind: str) -> bool:
     else:
         save += max(20 - creature.level, 2)  # ogni mob parte da `MAX(20 - livello, 2)` per ogni tiro salvezza
         if (class_id := creature.class_id) and _mob_table_enabled(creature, class_id):
-            row = creature.srv.class_manager.classes[class_id].saving_throws.get(kind)  # type: ignore[union-attr, attr-defined]
+            row = creature.srv.class_manager.classes[class_id].saving_throws.get(kind)
             if row:
                 save += row[min(max(creature.level, 0), len(row) - 1)]
     return max(1, save) < random.randint(1, 20)
@@ -79,7 +79,7 @@ def saves_spell(creature: Creature, kind: str) -> bool:
 def _mob_table_enabled(creature: Creature, class_id: str) -> bool:
     """`mob_saving_throws.enable` di `pachimud.yaml`: i mob usano la tabella della loro classe."""
     srv = creature.srv
-    if srv is None or class_id not in srv.class_manager.classes:  # type: ignore[attr-defined]
+    if srv is None or class_id not in srv.class_manager.classes:
         return False
-    enable = srv.cfg.mob_saving_throws.enable  # type: ignore[attr-defined]
+    enable = srv.cfg.mob_saving_throws.enable
     return enable if isinstance(enable, bool) else class_id in enable

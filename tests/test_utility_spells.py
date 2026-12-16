@@ -27,8 +27,8 @@ def spell(name: str) -> LoaderSkill:
 
 def two(world: Any, room: Any, *names: str) -> tuple[Character, Character]:
     """Due maghi di livello 30 nella stanza; `names` sono le skill che il mondo conosce."""
-    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
-    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
+    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
+    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
     a.room = b.room = room
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     world.skill_manager = NS(skills={n: spell(n) for n in names}, affect_skill=lambda n: None)
@@ -123,9 +123,9 @@ def test_mana_ridona_quattro_punti_per_livello_a_chi_lancia(fake_world: Any) -> 
 
 def arena(world: Any, room: Any, level: int = 40) -> tuple[Character, list[Mob]]:
     """Un mago di livello `level` e due mob da 400 punti ferita nella stanza; il tiro salvezza non riesce mai."""
-    pg = Character(srv=world, name="Mago", class_levels={"mage": level}, level=level, mana_current=500, mana_max=500)  # type: ignore[arg-type]
+    pg = Character(srv=world, name="Mago", class_levels={"mage": level}, level=level, mana_current=500, mana_max=500)
     pg.room = room
-    mobs = [Mob(srv=world, name=n, keywords=n, is_mob=True, hit_points_current=400, hit_points_max=400, level=10) for n in ("orco", "troll")]  # type: ignore[arg-type]
+    mobs = [Mob(srv=world, name=n, keywords=n, is_mob=True, hit_points_current=400, hit_points_max=400, level=10) for n in ("orco", "troll")]
     for m in mobs:
         m.room = room
     world.mobs, world.pcs, world.linkdead = {1: mobs[0], 2: mobs[1]}, {}, {}
@@ -263,7 +263,7 @@ def charmer(world: Any, room: Any, monkeypatch: Any, level: int = 30) -> Charact
     from pachimud.skill import followers
 
     world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
-    pg = Character(srv=world, name="Mago", class_levels={"mage": level}, level=level, charisma=14, mana_current=100, mana_max=100)  # type: ignore[arg-type]
+    pg = Character(srv=world, name="Mago", class_levels={"mage": level}, level=level, charisma=14, mana_current=100, mana_max=100)
     pg.room = room
     room.echo = lambda *a, **k: None
     monkeypatch.setattr(Mob, "race_def", property(lambda self: None))
@@ -273,7 +273,7 @@ def charmer(world: Any, room: Any, monkeypatch: Any, level: int = 30) -> Charact
 
 def critter(world: Any, room: Any, race: str, **kw: Any) -> Mob:
     """Un mob di razza `race` nella stanza."""
-    mob = Mob(srv=world, name=race, keywords=race, is_mob=True, level=5, race_id=race, **kw)  # type: ignore[arg-type]
+    mob = Mob(srv=world, name=race, keywords=race, is_mob=True, level=5, race_id=race, **kw)
     mob.room = room
     return mob
 

@@ -63,7 +63,7 @@ def test_validate_checks_quest_ids_states_and_objectives() -> None:
     def codes(*actions: Any) -> list[str]:
         report = validate.Report()
         quests = {q["id"]: LoaderQuestsFile.model_validate(QUESTS).quests[0] for q in QUESTS["quests"]}
-        triggercheck.check_actions(report, "x", "mob", list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {},  # type: ignore[arg-type]
+        triggercheck.check_actions(report, "x", "mob", list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {},
                                 {"quest": quests})
         return [i.code for i in report.issues]
 

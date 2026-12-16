@@ -236,7 +236,7 @@ async def whois(character: Creature, name: str | None = None, *_: str) -> None:
     if not name:
         character.message(character.t("commands.players.whois.usage"))
         return
-    async with character.srv.get_session() as session:  # type: ignore[union-attr]
+    async with character.srv.get_session() as session:
         found = (await session.execute(sa.select(PlayerCharacter.name).where(sa.func.lower(PlayerCharacter.name) == name.lower()))).scalar()
     if found is None:
         character.message(character.t("commands.players.whois.not_found"))

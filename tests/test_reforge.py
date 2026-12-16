@@ -41,7 +41,7 @@ def test_picking_up_a_reforged_object_counts_once(iw: Any, monkeypatch: Any) -> 
     hero = player(iw, 1)
     added: list[str] = []
     monkeypatch.setattr(objectives, "add", lambda ch, counter, *a, **k: added.append(counter))
-    hero.qrm = lambda **kw: None  # type: ignore[method-assign]
+    hero.qrm = lambda **kw: None
     plain, high, low = gear("armor", min_level=11), gear("armor", min_level=11), gear("armor", min_level=10)
     high.state["reforged"] = low.state["reforged"] = True
     for item in (plain, high, low):

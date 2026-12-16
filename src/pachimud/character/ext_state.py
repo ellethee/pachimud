@@ -57,7 +57,7 @@ class ExtStates(dict[str, Any]):
             return
         async with get_server().get_session() as session:
             for name, model in hooks.CHARACTER_STATES.items():
-                row = (await session.execute(sa.select(model).where(model.character_id == character_id))).scalar_one_or_none()  # type: ignore[attr-defined]
+                row = (await session.execute(sa.select(model).where(model.character_id == character_id))).scalar_one_or_none()
                 if row is not None:
                     session.expunge(row)
                     self[name] = row

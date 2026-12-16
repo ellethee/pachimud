@@ -82,7 +82,7 @@ def _failed(ch: Creature, sid: str, learned: int, half: int, pulses: int, room: 
     if randint(1, 101) <= learned:
         return False
     _say(ch, sid, "fail")
-    if room and (ch.room and "fail_room" in ch.srv.skill_manager.skills[sid].messages):  # type: ignore[union-attr, attr-defined]
+    if room and (ch.room and "fail_room" in ch.srv.skill_manager.skills[sid].messages):
         _room(ch, sid, "fail_room", **params)
     _spend(ch, half)
     learn_from_mistake(ch, sid, 95)
@@ -261,7 +261,7 @@ def _sight(ch: Creature, sid: str, spells: tuple[str, ...], blockers: tuple[str,
         _say(ch, sid, "already")
     elif _need(ch, sid, mana, "energy") and not _failed(ch, sid, learned, mana // 2, 3):
         _spend(ch, mana)
-        manager = ch.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+        manager = ch.srv.skill_manager
         for name in spells:
             run_effects(manager.skills[name], ch, ch, _level(ch))
         if sid == "great_sight":
@@ -313,7 +313,7 @@ def blast_cmd(character: Creature, *words: str) -> None:
     elif "NO_MIND" in _flags(ch.room) and not is_immortal(ch):
         ch.message(ch.t("skills.cast.errors.no_mind"))
     else:
-        _blast(ch, victim, ch.srv.skill_manager.skills[sid])  # type: ignore[union-attr, attr-defined]
+        _blast(ch, victim, ch.srv.skill_manager.skills[sid])
 
 
 def _blast(ch: Creature, victim: Creature, skill: LoaderSkill) -> None:
@@ -443,7 +443,7 @@ def psinvis_cmd(character: Creature, *_: str) -> None:
         _say(ch, sid, "already")
     elif not _failed(ch, sid, learned, 5, 2):
         _spend(ch, 10)
-        run_effects(ch.srv.skill_manager.skills["invisible"], ch, ch, _level(ch))  # type: ignore[union-attr, attr-defined]
+        run_effects(ch.srv.skill_manager.skills["invisible"], ch, ch, _level(ch))
         set_wait(ch, violence_pulses(ch) * 2)
 
 

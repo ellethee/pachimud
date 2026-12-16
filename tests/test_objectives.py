@@ -51,29 +51,29 @@ def test_every_objective_has_name_and_description_in_both_languages() -> None:
 
 def test_counters_are_shared_by_the_whole_profile_and_complete_at_the_target() -> None:
     a, said = _pg("Uno")
-    b, _ = _pg("Due", account=a.player.account)  # type: ignore[union-attr]
+    b, _ = _pg("Due", account=a.player.account)
     objectives.add(a, "legend")
     objectives.add(b, "zone_quests", 49)
-    assert "legend" in svc.data(a.player.account)["counters"] and any(s.startswith("objectives.completed") for s in said)  # type: ignore[union-attr]
+    assert "legend" in svc.data(a.player.account)["counters"] and any(s.startswith("objectives.completed") for s in said)
     objectives.add(a, "zone_quests")
-    assert svc.data(b.player.account)["done"].keys() == {"leggenda", "avventuriero"}  # type: ignore[union-attr]
+    assert svc.data(b.player.account)["done"].keys() == {"leggenda", "avventuriero"}
     assert svc.level(BY_ID["avventuriero"], 50) == 5 and svc.level(BY_ID["avventuriero"], 49) == 0
     assert svc.DIRTY  # da salvare
 
 
 def test_once_counts_each_character_one_time() -> None:
     a, _ = _pg("Uno")
-    b, _ = _pg("Due", account=a.player.account)  # type: ignore[union-attr]
+    b, _ = _pg("Due", account=a.player.account)
     for c in (a, a, b):
         objectives.once(c, "adept_characters")
-    assert svc.data(a.player.account)["counters"]["adept_characters"] == 2  # type: ignore[union-attr]
+    assert svc.data(a.player.account)["counters"]["adept_characters"] == 2
 
 
 def test_arena_actions_do_not_count_except_a_duel_win() -> None:
     a, _ = _pg("Uno", room=NS(vnum=1, flags=["ARENA"], is_void=False, characters_present=[]))
     objectives.add(a, "adept_kills")
     objectives.add(a, "duel_wins", arena_ok=True)
-    assert svc.data(a.player.account)["counters"] == {"duel_wins": 1}  # type: ignore[union-attr]
+    assert svc.data(a.player.account)["counters"] == {"duel_wins": 1}
 
 
 def test_a_character_without_account_is_ignored() -> None:

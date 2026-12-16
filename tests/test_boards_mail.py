@@ -214,7 +214,7 @@ def test_posta_il_francobollo_si_paga_prima_di_aprire_l_editor(srv: Any, room: A
         in_editor.append(bo.gold)
         return "Una lettera"
 
-    bo.player.edit_text = writing  # type: ignore[union-attr]
+    bo.player.edit_text = writing
     asyncio.run(mail_cmd_mod.mail_cmd(bo, "alfa"))
     assert in_editor == [50] and bo.gold == 50  # 200 - 150 gia' pagati quando si apre l'editor
     assert asyncio.run(mailbox.has_mail(srv, "alfa"))
@@ -223,6 +223,6 @@ def test_posta_il_francobollo_si_paga_prima_di_aprire_l_editor(srv: Any, room: A
         return None
 
     bo.gold = 200
-    bo.player.edit_text = gives_up  # type: ignore[union-attr]
+    bo.player.edit_text = gives_up
     asyncio.run(mail_cmd_mod.mail_cmd(bo, "alfa"))
     assert bo.gold == 50  # niente rimborso

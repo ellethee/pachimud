@@ -75,7 +75,7 @@ def create_water(skill: LoaderSkill, caster: Creature, obj: Object, level: int) 
         return
     weather = get_weather()
     water = 2 * level * (2 if weather is not None and weather.sky >= SKY_RAINING else 1)
-    water = min(obj.proto.capacity - obj.units, water)  # type: ignore[attr-defined]
+    water = min(obj.proto.capacity - obj.units, water)
     if water > 0:
         obj.state["liquid"] = "water"
         obj.state["units"] = obj.units + water
@@ -176,7 +176,7 @@ def locate_object(skill: LoaderSkill, caster: Creature, word: str, level: int) -
             if matches(o):
                 found.append(t("in_obj", object=o.short_description, container=holder.short_description) if holder
                              else t("equipped", object=o.short_description, who=owner.name))
-    for room in srv.rooms.values():  # type: ignore[union-attr]
+    for room in srv.rooms.values():
         for o, holder in walk(list(room.objects_present)):
             if not matches(o):
                 continue

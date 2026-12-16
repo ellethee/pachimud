@@ -174,7 +174,7 @@ def test_mp_verbs_are_for_mobs_only() -> None:
     seen: list[str] = []
     room = NS(name="Cella", triggers=[trig("enter", "mpgoto 1")], characters_present=[NS(message=seen.append)])
     engine.new_pulse()
-    assert engine.fire(room, "enter", None, room=room)  # type: ignore[arg-type]
+    assert engine.fire(room, "enter", None, room=room)
     assert seen == []  # una stanza non ha un mob da spostare: l'azione e' scartata (e `validate` la rifiuta)
 
 

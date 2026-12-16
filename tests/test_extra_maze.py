@@ -27,7 +27,7 @@ class Critter:
     def move_to_room(self, vnum: int) -> None:
         self.room.characters_present.remove(self)  # type: ignore[arg-type]
         self.room = self.srv.zone_manager.rooms[vnum]
-        self.room.characters_present.append(self)  # type: ignore[arg-type]
+        self.room.characters_present.append(self)
 
     def tell(self, *lines: str) -> None:
         self.said.extend(lines)

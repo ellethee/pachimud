@@ -143,8 +143,8 @@ def _dig(here: Room, rest: str) -> list[Zone]:
     if there is None:
         editor.create_room(zone, target, f"Stanza {target}", {back: here.vnum})
     else:
-        zones.append(there.zone)  # type: ignore[arg-type]
-        editor.edit_room(there.zone, target, lambda r: _set_exit(r, direction.opposite, here.vnum))  # type: ignore[arg-type]
+        zones.append(there.zone)
+        editor.edit_room(there.zone, target, lambda r: _set_exit(r, direction.opposite, here.vnum))
     editor.edit_room(zone, here.vnum, lambda r: _set_exit(r, direction, target))
     return zones
 
@@ -180,7 +180,7 @@ def redit(character: Creature, *words: str) -> None:
         else:
             zones = _apply(here, sub, rest)
         for zone in zones:
-            here.manager.reload_zone(zone)  # type: ignore[union-attr]
+            here.manager.reload_zone(zone)
     except EditError as exc:
         character.message(t(f"{P}.errors.{exc.key}", **exc.params))
         return

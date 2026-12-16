@@ -79,7 +79,7 @@ def wildlink(character: Creature, *words: str) -> None:
         ch.message(ch.t(f"{P}.wildlink.usage"))
         return
     zone, file = found
-    data = editor.yaml_rt().load(file)  # type: ignore[arg-type]
+    data = editor.yaml_rt().load(file)
     block = next(b for b in data["blocks"] if b["block"] == number)
     links = block.get("links")
     if links is None:

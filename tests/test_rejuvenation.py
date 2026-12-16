@@ -14,7 +14,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 def test_ringiovanisce_ma_non_sotto_l_eta_iniziale(fake_world: Any, monkeypatch: Any) -> None:
     """Toglie 5 anni, poi si ferma a `START_AGE`; l'obiettivo scatta una volta."""
     world, room, _ = fake_world
-    ch = Character(srv=world, name="Alfa", played_seconds=8 * SECS_PER_YEAR)  # type: ignore[arg-type]
+    ch = Character(srv=world, name="Alfa", played_seconds=8 * SECS_PER_YEAR)
     ch.room = room
     seen: list[str] = []
     monkeypatch.setattr(objectives, "add", lambda c, counter, n=1: seen.append(counter))

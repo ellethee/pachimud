@@ -48,7 +48,7 @@ def look_inside(character: Creature, box: Object, intro: str = "") -> None:
                     fullness=character.t(
                         f"commands.explore.look.fullness.{min(box.units * 3 // capacity, 3)}"
                     ),
-                    color=character.t(f"commands.explore.look.liquid_color.{box.liquid}"),  # type: ignore[union-attr]
+                    color=character.t(f"commands.explore.look.liquid_color.{box.liquid}"),
                     **params,
                 )
             )

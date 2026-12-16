@@ -48,8 +48,8 @@ def test_with_player_registered_command_skips_mobs() -> None:
         calls.append(character.name)
 
     try:
-        COMMANDS["zz_playeronly"](NS(name="mob", player=None))  # type: ignore[call-arg]
-        COMMANDS["zz_playeronly"](NS(name="pg", player=object()))  # type: ignore[call-arg]
+        COMMANDS["zz_playeronly"](NS(name="mob", player=None))
+        COMMANDS["zz_playeronly"](NS(name="pg", player=object()))
     finally:
         COMMANDS.pop("zz_playeronly", None)
         GROUPS.pop("test", None)  # il comando di prova non deve finire nei test dell'help
@@ -130,9 +130,9 @@ def test_get_exit_target_empty_and_prefix_order() -> None:
     south = Exit(direction=Direction.SOUTH, target_vnum=1, keywords="entrata")
     east = Exit(direction=Direction.EAST, target_vnum=2, keywords="ingresso")
     me: Any = NS(room=NS(exits={Direction.SOUTH: south, Direction.EAST: east}))  # inserite in ordine "sbagliato"
-    assert get_exit_target(me, "") is None  # type: ignore[arg-type]
+    assert get_exit_target(me, "") is None
     assert get_exit_target(me, "e") is east  # prefisso di "east" e di "entrata": vince l'ordine delle direzioni
-    assert get_exit_target(me, "entr") is south  # type: ignore[arg-type]
+    assert get_exit_target(me, "entr") is south
 
 
 def test_show_exits_marks_closed_doors_and_hides_secret_ones() -> None:
@@ -216,7 +216,7 @@ def test_help_table_fits_in_80_columns_and_shows_aliases() -> None:
     discover_commands()
     _help_tables.clear()
     player = NS(language="x", t=lambda key, **_: key.rsplit(".", 1)[-1], server=NS(i18n=NS(has=lambda key: False)))
-    text = help_table(player)  # type: ignore[arg-type]
+    text = help_table(player)
     assert all(len(line) <= WIDTH for line in text.splitlines()), max(map(len, text.splitlines()))
     assert len(text.splitlines()) > len(GROUPS)
     flat = " ".join(text.replace("│", " ").split())
@@ -288,7 +288,7 @@ def test_paralyzed_runs_no_command_and_quitting_while_dying_kills() -> None:
     ch = Creature(name="a")
     object.__setattr__(ch, "message", said.append)
     object.__setattr__(ch, "t", lambda k, **_: k)
-    ch.affects["PARALYSIS"] = 1  # type: ignore[assignment]
+    ch.affects["PARALYSIS"] = 1
     execute_command(ch, "quit")
     assert said == ["fight.denied.paralyzed"]
     ch.affects.clear()

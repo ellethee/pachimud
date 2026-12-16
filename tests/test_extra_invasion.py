@@ -115,7 +115,7 @@ def test_scalp_fractions_follow_the_manual_examples() -> None:
 
     hero = Character(srv=cast(Any, NS()), name="Eroe", hit_points_current=1, hit_points_max=1)
     hero.message = lambda text: None  # type: ignore[method-assign]
-    hero.t = lambda key, **kw: key  # type: ignore[method-assign]
+    hero.t = lambda key, **kw: key
     assert service.award(hero, 0.35) == 0 and hero.ext["invasion"].scalp_fraction == pytest.approx(0.35)
     assert service.award(hero, 1.90) == 2 and hero.ext["invasion"].scalp_fraction == pytest.approx(0.25)
     assert (hero.ext["invasion"].scalps, hero.ext["invasion"].scalps_total, hero.ext["invasion"].invasions_joined) == (2, 2, 2)

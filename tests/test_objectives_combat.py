@@ -89,7 +89,7 @@ def test_il_furore_di_ugarit(fake_world: Any, monkeypatch: pytest.MonkeyPatch, a
     foe.equipped[ObjectWearPosition.WIELD] = Object(WeaponProto(vnum=5, keywords="spada", short_description="una spada", long_description="x", object_type="WEAPON"))
     set_fighting(ch, foe)
     monkeypatch.setattr(cs, "randint", lambda a, b: 1)
-    cs.disarm_cmd(ch, "orco")  # type: ignore[call-arg]
+    cs.disarm_cmd(ch, "orco")
     assert adds == [("adept_disarms", 1)]
 
 

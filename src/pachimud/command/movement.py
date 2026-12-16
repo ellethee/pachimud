@@ -177,7 +177,7 @@ def _find_portal(character: Creature, word: str) -> Object | None:
 
 def _enter_portal(character: Creature, gate: Object) -> None:
     """Chi entra va alla stanza del portale, se esiste e non e' una galleria piena."""
-    target = character.srv.room(gate.state["portal_to"])  # type: ignore[union-attr]
+    target = character.srv.room(gate.state["portal_to"])
     if target is None or target.is_void:
         character.message(character.t("portal.nowhere"))
         return

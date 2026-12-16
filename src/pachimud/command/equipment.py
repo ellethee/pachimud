@@ -229,7 +229,7 @@ def _drink(ch: Creature, item: Object, fountain: bool, sip: bool = False) -> Non
     """Una sorsata: quante unita' dipende dalla sete e dall'ubriachezza del liquido (`sip`: una sola); cambia
     ubriachezza, sazieta' e sete, e il recipiente pesa meno."""
     liquids = getattr(ch.srv, "liquids", None) or {}
-    liquid = liquids.get("water" if fountain else item.liquid)  # type: ignore[attr-defined]
+    liquid = liquids.get("water" if fountain else item.liquid)
     if liquid is None:
         return
     amount = 1 if sip else (25 - ch.thirst) // liquid.drunk if liquid.drunk > 0 else randint(3, 10)  # type: ignore[attr-defined]
@@ -356,10 +356,10 @@ def pour_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t("commands.actions.pour.errors.same"))
     elif dst.units > 0 and dst.liquid != src.liquid:
         ch.message(ch.t("commands.actions.pour.errors.other_liquid"))
-    elif dst.units >= dst.proto.capacity:  # type: ignore[attr-defined]
+    elif dst.units >= dst.proto.capacity:
         ch.message(ch.t("commands.actions.pour.errors.no_room"))
     else:
-        _transfer(ch, src, dst, min(src.units, dst.proto.capacity - dst.units))  # type: ignore[attr-defined]
+        _transfer(ch, src, dst, min(src.units, dst.proto.capacity - dst.units))
 
 
 def _transfer(
@@ -406,7 +406,7 @@ def fill_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t("commands.actions.fill.errors.no_fountain"))
     elif dst.units > 0 and dst.liquid != "water":
         ch.message(ch.t("commands.actions.pour.errors.other_liquid"))
-    elif dst.units >= dst.proto.capacity:  # type: ignore[attr-defined]
+    elif dst.units >= dst.proto.capacity:
         ch.message(ch.t("commands.actions.pour.errors.no_room"))
     else:
-        _transfer(ch, fountain, dst, dst.proto.capacity - dst.units, "water", False)  # type: ignore[attr-defined]
+        _transfer(ch, fountain, dst, dst.proto.capacity - dst.units, "water", False)

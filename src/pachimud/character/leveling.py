@@ -100,7 +100,7 @@ def advance_level(character: Character, class_id: str) -> bool:
         return False
     character.set_class_level(class_id, level + 1)
     n = number_of_classes(character)
-    tables = character.srv.ability_tables  # type: ignore[union-attr, attr-defined]
+    tables = character.srv.ability_tables
     add = tables.hp_bonus(character.constitution)
     if cls.hp_gain:
         if cls.hp_gain.con_bonus_cap is not None:
@@ -161,7 +161,7 @@ def lose_level(character: Character, class_id: str) -> None:
     character.hit_points_current = min(character.hit_points_current, character.hit_points_max)
     character.set_class_level(class_id, level - 1)
     n = number_of_classes(character)
-    bonus = character.srv.ability_tables.practice_bonus(character.wisdom) if character.srv else 0  # type: ignore[attr-defined]
+    bonus = character.srv.ability_tables.practice_bonus(character.wisdom) if character.srv else 0
     character.practices = max(0, character.practices - max(1, max(2, bonus) // n))
     character.mana_max = mana_limit(character.levels, character.class_defs, character.intelligence)
     character.hit_points_current = min(character.hit_points_current, character.hit_points_max)
@@ -195,7 +195,7 @@ def drop_level(character: Character, class_id: str) -> None:
     cls = character.class_defs.get(class_id)
     if level < 1 or max_level(character) == 1 or max_level(character) >= UNLIMITED:
         return
-    tables = character.srv.ability_tables if character.srv else None  # type: ignore[attr-defined]
+    tables = character.srv.ability_tables if character.srv else None
     loss = cls.level_loss if cls else None
     add = (tables.hp_bonus(character.constitution) if tables else 0) + (
         (loss.low if level < loss.below else loss.high) if loss else 0

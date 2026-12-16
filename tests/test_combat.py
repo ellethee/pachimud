@@ -51,7 +51,7 @@ def test_arma_e_forza(fake_world: Any) -> None:
     world, room, _ = fake_world
     sword = Object(WeaponProto(vnum=1, keywords="spada", short_description="s", long_description="l", object_type="WEAPON",
                                dice_count=2, die_size=1))
-    pg = Character(srv=world, strength=18)  # type: ignore[arg-type]
+    pg = Character(srv=world, strength=18)
     assert weapon_damage(pg, mob(world, room), sword) >= 2 + 0  # 2d1 + todam(18)=0 senza tabelle nel mondo finto
 
 
@@ -109,18 +109,18 @@ def test_attacchi_per_round_per_classe_e_livello() -> None:
     from pachimud.fight.combat import attack_round, attacks_per_round
 
     assert attacks_per_round(Mob(class_levels={"thief": 20})) == 1.0
-    war = Character(class_levels={"warrior": 20})  # type: ignore[arg-type]
+    war = Character(class_levels={"warrior": 20})
     assert attacks_per_round(war) == 2.0 and attacks_per_round(Character(class_levels={"warrior": 60})) == 2.5
     assert attacks_per_round(Character(class_levels={"monk": 16})) == 2.0
     war.affects["HASTE"] = 5
     assert attacks_per_round(war) == 4.0
     seen: list[int] = []
     original = combat.hit
-    combat.hit = lambda *a, **k: seen.append(1)  # type: ignore[assignment]
+    combat.hit = lambda *a, **k: seen.append(1)
     try:
         pg, victim = Character(class_levels={"warrior": 10}), Mob()  # 1.5 attacchi: 1 intero + 1 extra garantito
         pg.fighting = victim
-        attack_round(pg, victim)  # type: ignore[arg-type]
+        attack_round(pg, victim)
     finally:
         combat.hit = original
     assert len(seen) == 2
@@ -137,7 +137,7 @@ def test_mob_con_attacchi_frazionari_tira_la_frazione_una_volta(monkeypatch) -> 
         mob, victim = Mob(attacks=attacks, is_mob=True), Mob()
         mob.fighting = victim
         monkeypatch.setattr(combat, "randint", lambda a, b, r=roll: r)
-        attack_round(mob, victim)  # type: ignore[arg-type]
+        attack_round(mob, victim)
         assert len(seen) == expected, (attacks, roll)
 
 
@@ -177,7 +177,7 @@ def test_doppia_arma_colpisce_con_l_arma_dell_altra_mano_o_la_perde(fake_world: 
     world, room, _ = fake_world
     def sword(n: int) -> Object:
         return Object(WeaponProto(vnum=n, keywords="s", short_description="s", long_description="l", object_type="WEAPON"))
-    pg, victim = Character(srv=world, dexterity=1), mob(world, room)  # type: ignore[arg-type]
+    pg, victim = Character(srv=world, dexterity=1), mob(world, room)
     pg.room = room
     main, off = sword(1), sword(2)
     pg.equipped = {W.WIELD: main, W.HOLD: off}
@@ -199,8 +199,8 @@ def test_esperienza_di_gruppo(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
     got: dict[str, int] = {}
     monkeypatch.setattr(leveling, "gain_exp", lambda m, exp: got.__setitem__(m.name, exp))
-    a = Character(srv=world, name="A", level=10, class_levels={"warrior": 10}, grouped=True)  # type: ignore[arg-type]
-    b = Character(srv=world, name="B", level=10, class_levels={"warrior": 10}, grouped=True)  # type: ignore[arg-type]
+    a = Character(srv=world, name="A", level=10, class_levels={"warrior": 10}, grouped=True)
+    b = Character(srv=world, name="B", level=10, class_levels={"warrior": 10}, grouped=True)
     a.room = b.room = room
     b.following = a
     a.followers.append(b)
@@ -217,8 +217,8 @@ def test_esperienza_di_un_seguace_affascinato_va_al_padrone(fake_world: Any, mon
     world, room, _ = fake_world
     got: dict[str, int] = {}
     monkeypatch.setattr(leveling, "gain_exp", lambda m, exp: got.__setitem__(m.name, got.get(m.name, 0) + exp))
-    a = Character(srv=world, name="A", level=10, class_levels={"warrior": 10}, grouped=True)  # type: ignore[arg-type]
-    pet = Mob(srv=world, name="cane", is_mob=True, level=10, grouped=True, affects={"CHARM": 5})  # type: ignore[arg-type]
+    a = Character(srv=world, name="A", level=10, class_levels={"warrior": 10}, grouped=True)
+    pet = Mob(srv=world, name="cane", is_mob=True, level=10, grouped=True, affects={"CHARM": 5})
     a.room = pet.room = room
     cast(Any, pet).following = a  # Character e Mob sono creature diverse: `following` e' tipizzato per una sola
     cast(Any, a).followers.append(pet)
@@ -231,7 +231,7 @@ def test_sneak_hide_e_steal(fake_world: Any, monkeypatch: Any) -> None:
     from pachimud.command.thief_skills import hide_cmd, sneak_cmd, steal_cmd
 
     world, room, _ = fake_world
-    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8,  # type: ignore[arg-type]
+    thief = Character(srv=world, name="Ladro", dexterity=10, class_levels={"thief": 8}, level=8,
                       skill_percentages={"sneak": 100, "hide": 100, "steal": 100})
     thief.room = room
     monkeypatch.setattr("random.randint", lambda a, b: 1)

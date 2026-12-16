@@ -178,7 +178,7 @@ def snapshot() -> dict[str, Any]:
         ROLL[0] = 1
         hits: list[dict[str, Any]] = []
         real_hit = fight_skills.hit
-        fight_skills.hit = lambda *a, **kw: hits.append(kw)  # type: ignore[assignment]
+        fight_skills.hit = lambda *a, **kw: hits.append(kw)
         ch = pc(combo, skill_percentages={"backstab": 100})
         ch.equipped[P.WIELD] = obj(8, "WEAPON", weapon_type=11)
         mob()
@@ -192,7 +192,7 @@ def snapshot() -> dict[str, Any]:
         COMMANDS["tan"](ch)
         armor: list[Any] = []
         real_armor = hides.armor_values
-        hides.armor_values = lambda *a: armor.append(real_armor(*a)) or armor[-1]  # type: ignore[assignment]
+        hides.armor_values = lambda *a: armor.append(real_armor(*a)) or armor[-1]
         field_skills._tan(ch, NS(state={"race": "human", "level": 40}, short_description="una carcassa"), "jacket")
         hides.armor_values = real_armor
         out.setdefault("tan", {})[key(combo)] = [armor, *lines(ch)]

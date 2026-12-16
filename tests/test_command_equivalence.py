@@ -50,7 +50,7 @@ def test_registry_is_identical_to_the_snapshot(which: str) -> None:
     il comando che `parse` risolve (anche col filtro di livello); l'ordine delle chiavi del registro e dei gruppi; gli alias di lingua scartati."""
     old, new = _golden(which), _take(which)
     assert _differences(_same_doc(old["commands"]), _same_doc(new["commands"])) == []
-    assert _differences(dict(map(tuple, old["order"])), dict(map(tuple, new["order"]))) == []  # type: ignore[arg-type]
+    assert _differences(dict(map(tuple, old["order"])), dict(map(tuple, new["order"]))) == []
     assert [k for k, _ in old["order"]] == [k for k, _ in new["order"]]
     assert _differences(old["parse"], new["parse"]) == []
     assert old["groups"] == new["groups"]

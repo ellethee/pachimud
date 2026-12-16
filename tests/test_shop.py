@@ -83,12 +83,12 @@ def test_list_manda_shop_objs_al_client_italiano() -> None:
     w, room, keeper = world()
     c, _ = player(w, room)
     sent: list[tuple[str, Any]] = []
-    c.player.gmcp_italian = True  # type: ignore[attr-defined]
+    c.player.gmcp_italian = True
     c.player.send_gmcp = lambda package, data=None, force=False: sent.append((package, data))  # type: ignore[attr-defined]
     COMMANDS["list"](c)
     assert sent == [("Shop.Objs", [{"oggetto": "il pane", "tipo": "CIBO", "posizione": -1}])]
     sent.clear()
-    c.player.gmcp_italian = False  # type: ignore[attr-defined]
+    c.player.gmcp_italian = False
     COMMANDS["list"](c)
     assert sent == []
 

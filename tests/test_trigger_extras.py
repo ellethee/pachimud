@@ -269,7 +269,7 @@ def test_opened_and_objval(mp: Any) -> None:
 
 def _codes(*actions: Any, forms: dict[str, Any] | None = None, kind: str = "mob") -> list[str]:
     report = validate.Report()
-    triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, forms or {})  # type: ignore[arg-type]
+    triggercheck.check_actions(report, "x", kind, list(actions), Path("f.yaml"), lambda *k: 1, ("triggers", 0, "actions"), {}, {}, forms or {})
     return [i.code for i in report.issues]
 
 

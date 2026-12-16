@@ -99,7 +99,7 @@ async def run_server(cfg_path: str) -> int:
     server = await telnetlib3.create_server(
         host=pymud_server.cfg.host,
         port=pymud_server.cfg.port,
-        shell=pymud_server.shell_callback,  # type: ignore
+        shell=pymud_server.shell_callback,  # type: ignore[arg-type]
         # i client che non negoziano BINARY ricadrebbero su ASCII e una "è" ucciderebbe la shell
         force_binary=True,
         encoding_errors="replace",

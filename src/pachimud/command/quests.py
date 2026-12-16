@@ -88,7 +88,7 @@ def _divine_group(ch: Character) -> None:
 
 def _online(ch: Character, name: str) -> Character | None:
     """Il giocatore connesso con quel nome (minuscole e maiuscole non contano)."""
-    pcs = (getattr(p, "character", None) for p in list(ch.srv.pcs.values()))  # type: ignore[attr-defined]
+    pcs = (getattr(p, "character", None) for p in list(ch.srv.pcs.values()))
     return next((c for c in pcs if c is not None and c.name.lower() == name.lower()), None)
 
 
@@ -283,7 +283,7 @@ async def legends(character: Creature, *_: str) -> None:
         return
 
     need = get_book(ch.srv).legend_ids
-    async with ch.srv.get_session() as session:  # type: ignore[attr-defined]
+    async with ch.srv.get_session() as session:
         rows = (await session.execute(select(PlayerCharacter.name, PlayerCharacter.quests))).all()
     saved = {name: quests or {} for name, quests in rows}
     for p in getattr(ch.srv, "pcs", {}).values():  # chi e' connesso ha lo stato piu' recente in memoria

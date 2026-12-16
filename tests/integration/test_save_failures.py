@@ -27,7 +27,7 @@ async def _join(game: Game, account: str, name: str) -> tuple[Client, Character]
 
 async def _gold(cfg: Path) -> dict[str, int]:
     """Oro di ogni personaggio sul database."""
-    return dict(await _rows(cfg, "select name, gold from player_character"))  # type: ignore[arg-type]
+    return dict(await _rows(cfg, "select name, gold from player_character"))
 
 
 async def _broken(*_: object, **__: object) -> None:

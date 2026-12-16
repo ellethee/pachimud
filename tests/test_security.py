@@ -147,8 +147,8 @@ def _fake_player(bucket: RateBucket | None, level: int, monkeypatch: pytest.Monk
     said: list[str] = []
     p = Player.__new__(Player)
     p.__dict__.update(bucket=bucket, character=NS(name="Zed"), ip="1.1.1.1")
-    p.t = lambda key, **kw: key  # type: ignore[method-assign]
-    p.tell = lambda *lines: said.extend(lines)  # type: ignore[method-assign]
+    p.t = lambda key, **kw: key
+    p.tell = lambda *lines: said.extend(lines)
     monkeypatch.setattr(player_mod, "max_level", lambda ch: level)
     return p, said
 

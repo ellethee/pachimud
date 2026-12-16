@@ -101,7 +101,7 @@ def test_die_player_respawns_and_mob_leaves_room(fake_world) -> None:
     pg.room = start
     assert pg.take_damage(5) and not pg.is_dead and pg.hit_points_current == 1
     assert pg.room is elsewhere  # rinasce in `start_room`, che nel mondo finto e' la stanza 2
-    mob = Mob(srv=world, hit_points_current=2)  # type: ignore[arg-type]
+    mob = Mob(srv=world, hit_points_current=2)
     mob.room = start
     assert not mob.take_damage(1) and mob.take_damage(1)
     assert mob.is_dead and mob not in start.characters_present and mob.room.is_void

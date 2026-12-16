@@ -129,7 +129,7 @@ def object_marks(viewer: Creature, obj: Object, condition: bool = True) -> str:
     if "HUM" in flags:
         out += viewer.t(f"room.mark.obj_hum{plural}")
     if condition and obj.proto.object_type == "ARMOR":
-        now, best = obj.armor_class, obj.proto.armor_class  # type: ignore[union-attr]
+        now, best = obj.armor_class, obj.proto.armor_class
         state = ("destroyed" if now < best // 4 else "repair" if now < best // 3 else "good" if now < best // 2
                  else "very_good" if now < best else "excellent")
         out += viewer.t(f"room.mark.obj_cond_{state}{plural}")

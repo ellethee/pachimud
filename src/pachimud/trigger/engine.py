@@ -275,7 +275,7 @@ def str_compare(expr: str, value: str) -> bool:
 def compare(expr: int | str, value: int) -> bool:
     """`value` rispetto a `expr` (un numero, o un confronto come `">= 10"`)."""
     m = CMP.fullmatch(str(expr))
-    return bool(m) and _OPS[m[1] or "=="](value, int(m[2]))  # type: ignore[index]
+    return bool(m) and _OPS[m[1] or "=="](value, int(m[2]))
 
 
 def _var_ok(cond: Condition, owner: Any) -> bool:

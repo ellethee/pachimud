@@ -28,7 +28,7 @@ def _configure_sqlite(engine: AsyncEngine) -> None:
     if not engine.sync_engine.dialect.name == "sqlite":
         return
 
-    @sa.event.listens_for(engine.sync_engine, "connect")  # type: ignore
+    @sa.event.listens_for(engine.sync_engine, "connect")  # type: ignore[attr-defined]
     def _set_sqlite_pragma(dbapi_connection: object, _connection_record: object) -> None:
         cursor = dbapi_connection.cursor()  # type: ignore[attr-defined]
         cursor.execute("PRAGMA busy_timeout=30000")  # 30 s come `save_timeout`: con 5 s, 20 account creati insieme su una macchina carica fallivano

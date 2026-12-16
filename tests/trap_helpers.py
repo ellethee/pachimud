@@ -35,7 +35,7 @@ def _as_player(c, room, **fields):
     from pachimud.character.character import Character
 
     p = Character(name="Bo", **fields)
-    p.player, p.srv, p.current_room_vnum = c.player, c.srv, 1  # type: ignore[assignment]
+    p.player, p.srv, p.current_room_vnum = c.player, c.srv, 1
     room.characters_present[:] = [p]
     return p
 

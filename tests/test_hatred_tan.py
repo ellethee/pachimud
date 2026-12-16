@@ -32,10 +32,10 @@ def test_un_giocatore_si_riconosce_dopo_il_rientro_per_nome(scene: Any) -> None:
     orc.room = ch.room
     ch.room.characters_present.extend([ch, orc])
     hatred.add_hated(orc, ch)
-    again = Character(srv=scene.world, name="Arciere")  # type: ignore[arg-type]
+    again = Character(srv=scene.world, name="Arciere")
     again.room = ch.room
     assert hatred.hates(orc, again)
-    assert not hatred.hates(orc, Character(srv=scene.world, name="Altro"))  # type: ignore[arg-type]
+    assert not hatred.hates(orc, Character(srv=scene.world, name="Altro"))
 
 
 def test_chi_e_odiato_viene_attaccato_con_piu_di_meta_vita(scene: Any, monkeypatch: Any) -> None:  # noqa: F811

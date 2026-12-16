@@ -96,7 +96,7 @@ def _player():
         game_time=lambda: SimpleNamespace(hours=14, day=15, month=16, year=1233), weather=SimpleNamespace(sky=2), room=lambda vnum: room, pcs={},
     )
     character = Character(name="Luca", level=13, gold=1500, experience=164448, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)
-    character.srv = player.server  # type: ignore[assignment]
+    character.srv = player.server
     character.player = player
     character.room = room
     player.character = character
@@ -192,7 +192,7 @@ def test_italian_affects_warning() -> None:
     c.sync(player)  # il pre-avviso e' uno solo
     del ch.affects["SANCTUARY"]
     c.sync(player)
-    assert [d["azione"] for n, d in sent if n == "Char.Affects"] == [1, 2, 3]  # type: ignore[index]
+    assert [d["azione"] for n, d in sent if n == "Char.Affects"] == [1, 2, 3]
 
 
 def test_italian_groups_and_dpm() -> None:

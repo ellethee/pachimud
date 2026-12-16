@@ -48,7 +48,7 @@ def add_hated(mob: Creature, target: Creature | None) -> bool:
         return True
     if mob.room is None or target.room is None or not can_see(mob, target):
         return False
-    mob.hated.insert(0, target)  # type: ignore[attr-defined]
+    mob.hated.insert(0, target)
     if is_immortal(target):
         target.message(target.t("fight.hatred.immortal_hated"))
     return True

@@ -286,7 +286,7 @@ def _weapon_spell(ch: Creature, victim: Creature, weapon: Object | None, ranged:
 def _wimpy(victim: Creature) -> bool:
     """Un giocatore con `wimpy` sotto quella soglia, un mob `WIMPY` sotto un quinto dei punti ferita."""
     if victim.is_mob:
-        return has_flag(victim, "WIMPY") and victim.hit_points_current < victim.hit_points_max // 5  # type: ignore[attr-defined]
+        return has_flag(victim, "WIMPY") and victim.hit_points_current < victim.hit_points_max // 5
     return 0 < victim.hit_points_current < getattr(victim, "wimpy_level", 0) or flees_now(victim)  # `fuga`: in percentuale
 
 

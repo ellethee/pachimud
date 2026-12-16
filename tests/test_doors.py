@@ -40,7 +40,7 @@ def _container(flags: Any, key: int | None = 5) -> Object:
     proto = ContainerProto(
         vnum=9, keywords="baule", short_description="un baule", long_description="x", object_type="CONTAINER",
         container_flags=flags, key_vnum=key,
-    )  # type: ignore[arg-type]
+    )
     return Object(proto=proto)
 
 
@@ -116,12 +116,12 @@ def test_exit_without_a_door_cannot_be_opened() -> None:
     north.door_flag = DoorFlag.NONE
     for cmd in (open_cmd, close_cmd, lock_cmd, unlock_cmd):
         cmd(ch, north)  # type: ignore[arg-type]
-    assert [m.split(".")[-1] for m in ch.message.__self__[-4:]] == ["not_door"] * 4  # type: ignore[attr-defined]
+    assert [m.split(".")[-1] for m in ch.message.__self__[-4:]] == ["not_door"] * 4
 
 
 def test_container_open_close_and_flags_from_prototype() -> None:
     ch, *_ = _world()
-    said = ch.message.__self__  # type: ignore[attr-defined]
+    said = ch.message.__self__
     box = _container(["CLOSEABLE", "CLOSED"])
     open_cmd(ch, box)  # type: ignore[arg-type]
     assert not box.is_closed and said[-1] == f"{P}.open.player.done|{P}.open.room.object"
@@ -136,7 +136,7 @@ def test_container_open_close_and_flags_from_prototype() -> None:
 
 def test_locked_container_and_not_a_container() -> None:
     ch, *_ = _world()
-    said = ch.message.__self__  # type: ignore[attr-defined]
+    said = ch.message.__self__
     box = _container(["CLOSEABLE", "CLOSED", "LOCKED"])
     open_cmd(ch, box)  # type: ignore[arg-type]
     assert said[-1] == f"{P}.open.errors.locked"
@@ -206,11 +206,11 @@ def test_pick_unlocks_without_a_key_on_both_sides_and_object() -> None:
     actions.do_pick(ch, north)  # type: ignore[arg-type]
     assert said[-1] == f"{P}.pick.errors.not_locked"
     ch, north, *_ = _world(is_open=True)
-    ch.message = (said2 := []).append  # type: ignore[assignment]
+    ch.message = (said2 := []).append
     actions.do_pick(ch, north)  # type: ignore[arg-type]
     assert said2 == [f"{P}.pick.errors.not_closed"]
     box = _container(["CLOSEABLE", "CLOSED", "LOCKED"])
-    ch.qrm = lambda **kw: said2.append(kw["to_me"])  # type: ignore[assignment]
+    ch.qrm = lambda **kw: said2.append(kw["to_me"])
     actions.do_pick(ch, box)  # type: ignore[arg-type]
     assert not box.is_locked and said2[-1] == f"{P}.pick.player.done"
 
@@ -240,7 +240,7 @@ def test_pick_needs_a_thief_or_monk_and_the_skill_roll(fake_world: Any, monkeypa
     said: list[str] = []
 
     def pg(**kw: Any) -> Character:
-        c = Character(srv=world, name="Bo", **kw,  # type: ignore[arg-type]
+        c = Character(srv=world, name="Bo", **kw,
                       player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: k, "send_message": said.append})()))
         c.room = room
         c.qrm = lambda **kw: said.append(kw["to_me"])  # type: ignore[method-assign]

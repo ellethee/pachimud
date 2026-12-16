@@ -58,7 +58,7 @@ def repair(ch: Creature, obj: Object) -> tuple[str, int]:
     ch.gold -= price
     if obj.proto.object_type == "ARMOR":
         obj.overrides["armor_class"] = obj.armor_class + points
-        if obj.proto.decay_percent:  # type: ignore[union-attr]
+        if obj.proto.decay_percent:
             obj.state["repairs"] = obj.state.get("repairs", 0) + 1
     else:
         obj.state.pop("wear", None)

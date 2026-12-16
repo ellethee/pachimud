@@ -36,7 +36,7 @@ def psionist(world: Any, room: Any, level: int = 40, classes: dict[str, int] | N
 
 
 def mob(world: Any, room: Any, hp: int = 1000, **kw: Any) -> Mob:
-    m = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=hp, hit_points_max=hp, **kw)  # type: ignore[arg-type]
+    m = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=hp, hit_points_max=hp, **kw)
     m.room = room
     world.mobs, world.pcs, world.linkdead = {1: m}, {}, {}
     return m
@@ -183,7 +183,7 @@ def test_telekinesis_capisce_la_direzione_nella_lingua_del_giocatore(fake_world:
     pg, _ = psionist(world, room)
     italian = {"directions.north": "Nord", "directions.south": "Sud", "directions.east": "Est", "directions.west": "Ovest",
                "directions.up": "Su", "directions.down": "Giù"}
-    pg.player.t = lambda key, **kw: italian.get(key, key)  # type: ignore[union-attr]
+    pg.player.t = lambda key, **kw: italian.get(key, key)
     orco = mob(world, room)
     monkeypatch.setattr(psi, "saves_spell", lambda *a: False)
     moved: list[str] = []

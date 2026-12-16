@@ -30,7 +30,7 @@ def pg(world: Any, room: Any, **kw: Any) -> tuple[Character, list[str]]:
     said: list[str] = []
     world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
     world.liquids = load_liquids([PACKAGED_DEFINITIONS])
-    c = Character(srv=world, name="Bo", strength=kw.pop("strength", 12), hit_points_current=10, hit_points_max=10,  # type: ignore[arg-type]
+    c = Character(srv=world, name="Bo", strength=kw.pop("strength", 12), hit_points_current=10, hit_points_max=10,
                   player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: k, "send_message": said.append})()), **kw)
     c.room = room
     return c, said
@@ -408,7 +408,7 @@ def test_ride_check_mount_ego_e_cadute(monkeypatch) -> None:
     dismount(rider, horse, Position.SITTING)
     assert rider.mounted_on is None and horse.ridden_by is None and rider.position == Position.SITTING
     rider.mounted_on, horse.ridden_by = horse, rider
-    rider.message = lambda m: None  # type: ignore[method-assign]
+    rider.message = lambda m: None
     fall_off(rider, horse)
     assert rider.mounted_on is None
 

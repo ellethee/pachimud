@@ -95,7 +95,7 @@ def test_un_bastone_violento_in_una_stanza_pacifica_consuma_la_carica_ma_non_fer
     world, room, _ = fake_world
     pg = mage(world, room)
     world.skill_manager.skills["magic_missile"] = spell("magic_missile")
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=100, hit_points_max=100)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=100, hit_points_max=100)
     orco.room = room
     room.characters_present = [pg, orco]
     room.flags = ["peaceful"]
@@ -139,7 +139,7 @@ def test_una_bacchetta_o_una_pergamena_ostile_fa_arrabbiare_il_bersaglio(fake_wo
     pg = mage(world, room)
     world.skill_manager.skills["blindness"] = spell("blindness")
     monkeypatch.setattr(effects, "saves_spell", lambda *a: False)
-    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=100, hit_points_max=100)  # type: ignore[arg-type]
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=100, hit_points_max=100)
     orco.room = room
     room.characters_present = [pg, orco]
     pg.equipped[P.HOLD] = _stick("WAND", "blindness")

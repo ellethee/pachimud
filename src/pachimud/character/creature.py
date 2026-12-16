@@ -53,7 +53,7 @@ class Creature(Syncable):
 
     srv: "World" = None  # type: ignore[assignment]
     """Il mondo che contiene la creatura (il server); `None` fuori dal gioco (per esempio nei test), come `player`."""
-    player: Player = None  # type: ignore
+    player: Player = None  # type: ignore[assignment]
     name: str = ""
     level: int = 1
     sex: Sex = Sex.NEUTRAL
@@ -665,7 +665,7 @@ class Creature(Syncable):
         for name in [n for n in {*self.affects, *self.affect_mods} if not n.startswith("eq:")]:
             revert_affect(self, name)  # restituisce i punteggi cambiati (gli `eq:` degli oggetti indossati restano)
         self.affects.clear()  # la morte cura anche veleno e sonno (con la forza che il veleno aveva tolto)
-        self.poison_ticks = 0  # type: ignore[attr-defined]
+        self.poison_ticks = 0
         self.strength += self.poison_strength
         self.poison_strength = 0
         self.hit_points_current, self.position = 1, Position.STANDING

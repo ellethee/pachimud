@@ -90,7 +90,7 @@ def hero(srv: Any, room: int, race: str = "gnoll", **kw: Any) -> Character:
     pl = Screen(srv)
     ch = Character(srv=srv, name="Cantore", race_id=race, race=srv.race_manager.races[race], hit_points_current=40, hit_points_max=40, mana_current=100, mana_max=100,
                    move_current=10, move_max=100, player=pl, **kw)  # type: ignore[arg-type]
-    ch.screen = pl  # type: ignore[attr-defined]
+    ch.screen = pl
     ch.class_defs = {c: srv.class_manager.classes[c] for c in ch.class_levels if c in srv.class_manager.classes}  # come `ensure_body`
     srv.zone_manager.rooms[room].enter(ch)
     return ch

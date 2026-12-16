@@ -20,8 +20,8 @@ def spell(name: str) -> LoaderSkill:
 
 
 def two(world: Any, room: Any, *names: str) -> tuple[Character, Character]:
-    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
-    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)  # type: ignore[arg-type]
+    a = Character(srv=world, name="Alfa", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
+    b = Character(srv=world, name="Beta", class_levels={"mage": 30}, level=30, hit_points_current=200, hit_points_max=200)
     a.room = b.room = room
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     world.skill_manager = NS(skills={n: spell(n) for n in names}, affect_skill=lambda n: None)

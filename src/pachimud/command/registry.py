@@ -117,7 +117,7 @@ def execute_command(character: "Creature", command: str, *args) -> None:
         return
     if character.is_mob and character.room is not None:  # un mob che scrive un comando: scattano i `command` di chi e' in stanza
 
-        if engine.command(character.room, character, cmd.name, list(args), tuple(cmd.aliases)):  # type: ignore[attr-defined]
+        if engine.command(character.room, character, cmd.name, list(args), tuple(cmd.aliases)):
             return
     cmd(character, *args)
 

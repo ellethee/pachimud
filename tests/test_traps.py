@@ -69,7 +69,7 @@ def test_saving_throw_sanctuary_sleep_affect_and_poison_immunity(make_object, mo
     monkeypatch.setattr("pachimud.character.saving.random.randint", lambda a, b: 1)  # nessuno si salva
     c, room, bag, sword, said = _take_setup(make_object)
     c.hit_points_current = 100
-    c.race = BaseRace(affected_by=AffectedByFlags.SANCTUARY, immunity=ResistanceFlags.POISON)  # type: ignore[attr-defined]
+    c.race = BaseRace(affected_by=AffectedByFlags.SANCTUARY, immunity=ResistanceFlags.POISON)
     trigger(c, _trap(make_object, level=2))  # pierce: 3 * 2 = 6, santuario: 3
     assert c.hit_points_current == 97
     trigger(c, _trap(make_object, damage="poison"))
@@ -212,7 +212,7 @@ def test_dead_mob_leaves_the_mob_list_and_is_not_ticked(make_object) -> None:
     room.characters_present.append(mob)
     mob.affects["POISON"] = 3
     tick_mob(mob)  # il danno lo uccide
-    assert mob.is_dead and 9 not in c.srv.mob_manager.mobs  # type: ignore[attr-defined]
+    assert mob.is_dead and 9 not in c.srv.mob_manager.mobs
     tick_mob(mob)  # un morto non si tocca piu'
     assert mob.hit_points_current == 0
 

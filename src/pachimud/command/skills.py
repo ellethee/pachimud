@@ -46,7 +46,7 @@ def practice_cmd(character: Character, *words: str) -> None:
     if not masters and not lore:
         character.message(character.t("commands.skills.practice.errors.no_guildmaster"))
         return
-    manager = character.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+    manager = character.srv.skill_manager
     master = masters[0] if masters else None
     if not words:
         lines = [character.t("commands.skills.practice.player.header", count=character.practices)]
@@ -79,7 +79,7 @@ def practice_cmd(character: Character, *words: str) -> None:
             character.known_skill_ids.append(skill.skill_id)
         percent = character.skill_percentages.get(skill.skill_id, 0)
         if percent < LEARNED_BY_PRACTICE:
-            tables = character.srv.ability_tables  # type: ignore[union-attr, attr-defined]
+            tables = character.srv.ability_tables
             percent = min(skill.max_learn, percent + tables.learn_bonus(character.intelligence))
             character.skill_percentages[skill.skill_id] = percent
         if percent >= skill.max_learn:
@@ -92,7 +92,7 @@ def skills_cmd(character: Character, *_: str) -> None:
     """Elenca le abilita' e gli incantesimi che conosci, con la percentuale."""
     if not character.player:
         return
-    manager = character.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+    manager = character.srv.skill_manager
     known = [manager.skills[s] for s in character.known_skill_ids if s in manager.skills]
     known += [manager.skills[s] for s in character.skill_percentages if s in manager.skills and s not in character.known_skill_ids]
     if not known:
@@ -122,7 +122,7 @@ def spells_cmd(character: Creature, *_: str) -> None:
     """Elenca tutte le magie con il mana e il livello a cui le imparano le classi."""
     if character.is_mob:
         return
-    manager = character.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+    manager = character.srv.skill_manager
     columns = sorted(((cls.spell_column, cid, cls.abbreviation) for cid, cls in defined_classes(character).items() if cls.spell_column is not None))
     lines = ["[#  ] %-30s  MANA, %s" % ("SPELL/SKILL", ", ".join(name for _, _, name in columns))]
     spells = sorted((s for s in manager.skills.values() if s.kind == "spell"), key=lambda s: s.name)

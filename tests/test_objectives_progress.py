@@ -79,7 +79,7 @@ def test_runing_an_object_counts() -> None:
 
 def test_teleport_counts(monkeypatch: pytest.MonkeyPatch) -> None:
     ch, _ = _pg()
-    ch.room.echo = lambda *a, **k: None  # type: ignore[attr-defined]
+    ch.room.echo = lambda *a, **k: None
     ch.srv.rooms = {2: NS(vnum=2, flags=[], is_void=False)}  # type: ignore[union-attr]
     monkeypatch.setattr(type(ch), "move_to_room", lambda self, v: None)
     travel.teleport(NS(skill_id="teleport"), ch, ch, 10)  # type: ignore[arg-type]
@@ -89,7 +89,7 @@ def test_teleport_counts(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_teleport_counts_for_the_caster_not_the_victim(monkeypatch: pytest.MonkeyPatch) -> None:
     caster, _ = _pg("Ann")
     victim, _ = _pg("Bob")
-    caster.room.echo = victim.room.echo = lambda *a, **k: None  # type: ignore[attr-defined]
+    caster.room.echo = victim.room.echo = lambda *a, **k: None
     victim.srv.rooms = {2: NS(vnum=2, flags=[], is_void=False)}  # type: ignore[union-attr]
     monkeypatch.setattr(type(victim), "move_to_room", lambda self, v: None)
     monkeypatch.setattr(travel, "saves_spell", lambda *a, **k: False)

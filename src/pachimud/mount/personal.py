@@ -147,7 +147,7 @@ def _spawn(ch: Character, vnum: int) -> Mob | None:
     """Il mob `vnum` nella stanza di `ch`, affascinato e al suo seguito, come sua cavalcatura attiva."""
     from pachimud.skill.effects import apply_affect  # in funzione: rompe un ciclo di import
 
-    mob = ch.srv.mob_manager.get_new_instance(vnum)  # type: ignore[union-attr]
+    mob = ch.srv.mob_manager.get_new_instance(vnum)
     if mob is None:
         return None
     mob.mount_owner = ch.name
@@ -286,6 +286,6 @@ subscribe("hour", on_hour)
 
 def display_name(ch: Character, record: dict[str, Any]) -> str:
     """Il nome di una cavalcatura nell'elenco: il nome scelto (se c'e') e quello del prototipo."""
-    proto = ch.srv.mob_manager.mobs_protos.get(record["mob"])  # type: ignore[union-attr]
+    proto = ch.srv.mob_manager.mobs_protos.get(record["mob"])
     base = proto.short_description if proto else str(record["mob"])
     return f"{record['name']} ({base})" if record["name"] else base

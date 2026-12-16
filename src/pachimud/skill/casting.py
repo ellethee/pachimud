@@ -219,7 +219,7 @@ def _start_fight_after_cast(ch: Creature, skill: LoaderSkill, target: Creature) 
 def cast(ch: Creature, words: tuple[str, ...], mode: str = "cast") -> None:
     """`cast '<magia>' [bersaglio]` (`mode`: `cast`, `recall` per gli stregoni, `mind` per gli psionici): i controlli
     in ordine, poi tiro di riuscita ed effetti."""
-    manager = ch.srv.skill_manager  # type: ignore[union-attr, attr-defined]
+    manager = ch.srv.skill_manager
     if not words:
         ch.message(ch.t("skills.cast.errors.usage"))
         return
@@ -297,7 +297,7 @@ def cast_for_trigger(ch: Creature, name: str, target_name: str, find: Callable[[
     """`MPCAST` di MUDProg: un mob lancia la magia `name` senza classe, mana, lag, ne' tiro di riuscita (restano la posizione, i bersagli
     ammessi e i tiri salvezza degli effetti) al livello della sua classe migliore. `find` cerca il bersaglio per nome nella stanza.
     Ritorna se la magia e' partita; niente magie su oggetti o lontane. `silent` (`MPSCAST`): senza il "pronuncia le parole"."""
-    skill, _rest = find_spell(ch.srv.skill_manager, tuple(name.split()))  # type: ignore[union-attr, attr-defined]
+    skill, _rest = find_spell(ch.srv.skill_manager, tuple(name.split()))
     if skill is None:
         return False
     target = _trigger_target(ch, skill, target_name, find)

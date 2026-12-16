@@ -13,7 +13,7 @@ from pachimud.mob.mob import Mob
 def _scene(world: Any, room: Any, classes: dict[str, int]) -> tuple[Character, Mob, list[str]]:
     """Un personaggio e un orco nella stanza PEACEFUL; ritorna anche i messaggi che il personaggio riceve."""
     room.flags = ["PEACEFUL"]
-    ch = Character(srv=world, name="Alfa", class_levels=classes, level=20, hit_points_current=100, hit_points_max=100,  # type: ignore[arg-type]
+    ch = Character(srv=world, name="Alfa", class_levels=classes, level=20, hit_points_current=100, hit_points_max=100,
                    skill_percentages={"backstab": 100, "rescue": 100})
     orc = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, level=10)
     ch.room = orc.room = room
