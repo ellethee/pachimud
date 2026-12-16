@@ -37,6 +37,52 @@ def _teachable(character: Character, master: Mob, skill: LoaderSkill) -> bool:
     )
 
 
+def _practice_list(character: Character, master: Mob | None, lore: set[str]) -> None:
+    """L'elenco di cio' che si puo' praticare qui: le voci del maestro di lore e quelle che il maestro di gilda insegna."""
+    lines = [character.t("commands.skills.practice.player.header", count=character.practices)]
+    lang = getattr(character.player, "language", None)
+    for skill in sorted(character.srv.skill_manager.skills.values(), key=lambda s: s.name):
+        percent = character.skill_percentages.get(skill.skill_id, 0)
+        if skill.skill_id in lore:
+            lines.append(f"[lore] {skill.title(lang)} " + character.t(f"commands.skills.how_good.{how_good(percent)}"))
+        elif master and _teachable(character, master, skill):
+            minimum = min(v for c, v in skill.levels.items() if c in character.levels)
+            lines.append(f"[{minimum}] {skill.title(lang)} " + character.t(f"commands.skills.how_good.{how_good(percent)}"))
+    character.tell(*lines)
+
+
+def _practice_refusal(character: Character, skill: LoaderSkill | None, master: Mob | None, lore: set[str]) -> str | None:
+    """Perche' non si puo' praticare `skill` qui (chiave `commands.skills.practice.errors.<x>`), o `None` se si puo'."""
+    taught_as_lore = skill is not None and skill.skill_id in lore  # il maestro di lore non guarda classe ne' livello
+    if skill is None or not (taught_as_lore or any(c in character.levels for c in skill.levels)):
+        return "unknown"
+    if not taught_as_lore and not any(character.levels.get(c, 0) >= v for c, v in skill.levels.items()):
+        return "too_weak"
+    if not taught_as_lore and (master is None or not _teachable(character, master, skill)):
+        return "master_too_weak"
+    if character.practices <= 0:
+        return "no_practices"
+    if skill.skill_id in character.known_skill_ids and character.skill_percentages.get(skill.skill_id, 0) >= LEARNED_BY_PRACTICE:
+        return "nothing_more"
+    return None
+
+
+def _train(character: Character, skill: LoaderSkill) -> None:
+    """Spende una pratica: la voce si impara (o migliora) e, al massimo, si annuncia e conta per l'obiettivo."""
+    character.message(character.t("commands.skills.practice.player.train"))
+    character.practices -= 1
+    if skill.skill_id not in character.known_skill_ids:
+        character.known_skill_ids.append(skill.skill_id)
+    percent = character.skill_percentages.get(skill.skill_id, 0)
+    if percent < LEARNED_BY_PRACTICE:
+        tables = character.srv.ability_tables
+        percent = min(skill.max_learn, percent + tables.learn_bonus(character.intelligence))
+        character.skill_percentages[skill.skill_id] = percent
+    if percent >= skill.max_learn:
+        character.message(character.t("commands.skills.practice.player.expert"))
+        objectives.once(character, "mastered_skills", f"{character.name}:{skill.skill_id}")  # MAESTRO DI GILDA
+
+
 @command("practice")
 def practice_cmd(character: Character, *words: str) -> None:
     """Dal maestro di gilda: elenca cio' che puoi praticare o ne pratica una voce (come le gilde)."""
@@ -46,45 +92,16 @@ def practice_cmd(character: Character, *words: str) -> None:
     if not masters and not lore:
         character.message(character.t("commands.skills.practice.errors.no_guildmaster"))
         return
-    manager = character.srv.skill_manager
     master = masters[0] if masters else None
     if not words:
-        lines = [character.t("commands.skills.practice.player.header", count=character.practices)]
-        lang = getattr(character.player, "language", None)
-        for skill in sorted(manager.skills.values(), key=lambda s: s.name):
-            percent = character.skill_percentages.get(skill.skill_id, 0)
-            if skill.skill_id in lore:
-                lines.append(f"[lore] {skill.title(lang)} " + character.t(f"commands.skills.how_good.{how_good(percent)}"))
-            elif master and _teachable(character, master, skill):
-                minimum = min(v for c, v in skill.levels.items() if c in character.levels)
-                lines.append(f"[{minimum}] {skill.title(lang)} " + character.t(f"commands.skills.how_good.{how_good(percent)}"))
-        character.tell(*lines)
+        _practice_list(character, master, lore)
         return
-    skill = manager.find(" ".join(words))
-    taught_as_lore = skill is not None and skill.skill_id in lore  # il maestro di lore non guarda classe ne' livello
-    if skill is None or not (taught_as_lore or any(c in character.levels for c in skill.levels)):
-        character.message(character.t("commands.skills.practice.errors.unknown"))
-    elif not taught_as_lore and not any(character.levels.get(c, 0) >= v for c, v in skill.levels.items()):
-        character.message(character.t("commands.skills.practice.errors.too_weak"))
-    elif not taught_as_lore and (master is None or not _teachable(character, master, skill)):
-        character.message(character.t("commands.skills.practice.errors.master_too_weak"))
-    elif character.practices <= 0:
-        character.message(character.t("commands.skills.practice.errors.no_practices"))
-    elif skill.skill_id in character.known_skill_ids and character.skill_percentages.get(skill.skill_id, 0) >= LEARNED_BY_PRACTICE:
-        character.message(character.t("commands.skills.practice.errors.nothing_more"))
+    skill = character.srv.skill_manager.find(" ".join(words))
+    if (refusal := _practice_refusal(character, skill, master, lore)) is not None:
+        character.message(character.t(f"commands.skills.practice.errors.{refusal}"))
     else:
-        character.message(character.t("commands.skills.practice.player.train"))
-        character.practices -= 1
-        if skill.skill_id not in character.known_skill_ids:
-            character.known_skill_ids.append(skill.skill_id)
-        percent = character.skill_percentages.get(skill.skill_id, 0)
-        if percent < LEARNED_BY_PRACTICE:
-            tables = character.srv.ability_tables
-            percent = min(skill.max_learn, percent + tables.learn_bonus(character.intelligence))
-            character.skill_percentages[skill.skill_id] = percent
-        if percent >= skill.max_learn:
-            character.message(character.t("commands.skills.practice.player.expert"))
-            objectives.once(character, "mastered_skills", f"{character.name}:{skill.skill_id}")  # MAESTRO DI GILDA
+        assert skill is not None
+        _train(character, skill)
 
 
 @command("skills")

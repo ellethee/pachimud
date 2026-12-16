@@ -48,6 +48,7 @@ if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
     from pachimud.object.object import Object
     from pachimud.skill.schema.loader_skill import LoaderSkill
+    from pachimud.zone.room.room import Exit
 
 GOOD, EVIL = 350, -350
 """Buono e malvagio: allineamento da 350 in su / da -350 in giu'."""
@@ -482,6 +483,36 @@ def group_members(ch: Creature) -> list[Creature]:
     return [m for m in members if m.grouped and m.room is ch.room and not m.is_dead]
 
 
+def _level_gap_share(exp: int, diff: int) -> int:
+    """L'esperienza ridotta per chi e' `diff` livelli sotto il piu' alto del gruppo: da tutta (meno di 10) a 1 (45 o piu')."""
+    for gap, divisor in ((40, 10), (30, 5), (20, 3), (10, 2)):
+        if diff >= gap:
+            return exp // divisor
+    return exp
+
+
+def _pet_gain(pet: Creature, victim: Creature, share: int, cap: int) -> None:
+    """Un seguace affascinato: meta' della sua parte va al padrone (il livello del seguace conta nel gruppo)."""
+    from pachimud.character.leveling import gain_exp  # in funzione: rompe un ciclo di import
+
+    master = pet.following
+    assert master is not None
+    exp = exp_for_kill(master, victim, share * ave_level(pet) // 2, cap)
+    master.message(master.t("fight.exp_pet", exp=exp, pet=pet.name))
+    if is_player(master):
+        gain_exp(master, exp)
+    change_alignment(pet, victim)
+
+
+def _group_stats(members: list[Creature]) -> tuple[int, int, int]:
+    """Del gruppo: il livello piu' alto, quanti giocatori ci sono oltre al capo (al massimo 10) e quanti stanno entro 25 livelli dal piu' alto (meno il capo)."""
+    leader = members[0]
+    top = max(max(m.levels.values(), default=m.level) for m in members)
+    pcs = min(10, sum(1 for m in members if not m.is_mob and m is not leader))
+    count = max(0, sum(1 for m in members if not m.is_mob and max(m.levels.values(), default=m.level) > top - 25) - 1)
+    return top, pcs, count
+
+
 def group_gain(ch: Creature, victim: Creature) -> None:
     """L'esperienza del mob si divide tra i livelli medi dei membri presenti; il capo e i giocatori
     guadagnano un po' di piu' con piu' giocatori; chi e' molto piu' in basso del livello piu' alto del gruppo ne prende meno."""
@@ -491,19 +522,11 @@ def group_gain(ch: Creature, victim: Creature) -> None:
     leader = members[0]
     total_levels = sum(ave_level(m) for m in members) or 1
     share = max(victim.experience, 1) // total_levels
-    top = max(max(m.levels.values(), default=m.level) for m in members)
-    pcs = min(10, sum(1 for m in members if not m.is_mob and m is not leader))
-    count = max(0, sum(1 for m in members if not m.is_mob and max(m.levels.values(), default=m.level) > top - 25) - 1)
+    top, pcs, count = _group_stats(members)
     cap = progression_of(ch).group_exp_cap.cap(count)  # tetto, in `tables/progression.yaml`
     for m in members:
         if m.is_mob and m.is_affected("CHARM") and m.following is not None and m.following.room is m.room:
-            # un seguace affascinato: meta' della sua parte va al padrone (il livello del seguace conta nel gruppo)
-            master = m.following
-            exp = exp_for_kill(master, victim, share * ave_level(m) // 2, cap)
-            master.message(master.t("fight.exp_pet", exp=exp, pet=m.name))
-            if is_player(master):
-                gain_exp(master, exp)
-            change_alignment(m, victim)
+            _pet_gain(m, victim, share, cap)
             continue
         if not is_player(m) or is_immortal(m):
             continue
@@ -512,7 +535,7 @@ def group_gain(ch: Creature, victim: Creature) -> None:
             exp = exp * (100 + (3 if m is leader else 1) * pcs) // 100
         exp = exp_for_kill(m, victim, exp, cap)
         diff = abs(top - max(m.levels.values(), default=m.level))
-        exp = 1 if diff >= 45 else exp // 10 if diff >= 40 else exp // 5 if diff >= 30 else exp // 3 if diff >= 20 else exp // 2 if diff >= 10 else exp
+        exp = 1 if diff >= 45 else _level_gap_share(exp, diff)
         m.message(m.t("fight.exp", exp=exp))
         if sum(1 for x in members if not x.is_mob) >= 3:  # L'UNIONE FA LA FORZA: gruppo di almeno tre pg in stanza
             from pachimud import objectives
@@ -596,6 +619,34 @@ def reward(ch: Creature, victim: Creature) -> None:
     change_alignment(ch, victim)
 
 
+def _flee_exits(ch: Creature) -> list[tuple[Direction, Exit]]:
+    """Le uscite da cui `ch` puo' fuggire: con una stanza oltre, aperte, e non verso una stanza mortale."""
+    return [
+        (d, e)
+        for d, e in ch.room.exits.items()
+        if e.target_vnum and (e.door_flag == DoorFlag.NONE or e.is_open)
+        and not room_has_flag(getattr(e, "target_room", None), "DEATH")  # non si fugge in una stanza mortale
+    ]
+
+
+def _after_flee(ch: Creature, victim: Creature | None, pursuers: list[Mob], panic: bool) -> None:
+    """Dopo la fuga: l'obiettivo MIRACOLATO, i mob che inseguono e la perdita di esperienza di chi e' fuggito in preda al panico."""
+    if victim is not None and victim.is_mob and max_level(victim) >= 41 and max_level(ch) >= 41 and ch.hit_points_current * 10 < ch.hit_points_max:
+        from pachimud import objectives  # MIRACOLATO: fuga da adepto, ferito sotto il 10%, da un mob adepto
+
+        objectives.add(ch, "adept_desperate_flees")
+    if pursuers:
+        from pachimud.mob.behavior import start_hunt  # in funzione: rompe un ciclo di import
+
+        for mob in pursuers:
+            start_hunt(mob, ch)
+    if panic and victim is not None and is_player(ch) and ave_level(ch) > 3 and has_ability(ch, "panic_flee"):
+        from pachimud.character.leveling import gain_exp  # in funzione: rompe un ciclo di import
+
+        loose = max(1, (ave_level(ch) - ave_level(victim)) * max(ch.levels.values()))
+        gain_exp(ch, -loose)
+
+
 def flee(ch: Creature) -> bool:
     """Fuga: fino a tre tentativi con un'uscita a caso; se riesce `ch` esce dal combattimento (con una perdita
     di esperienza per i guerrieri se aveva un avversario, salvo che riesca l'abilita' `retreat`: allora e' una ritirata
@@ -606,12 +657,7 @@ def flee(ch: Creature) -> bool:
     if ch.is_affected("BERSERK"):
         ch.message(ch.t("skill:berserk.errors.cannot_flee"))
         return False
-    exits = [
-        (d, e)
-        for d, e in ch.room.exits.items()
-        if e.target_vnum and (e.door_flag == DoorFlag.NONE or e.is_open)
-        and not room_has_flag(getattr(e, "target_room", None), "DEATH")  # non si fugge in una stanza mortale
-    ]
+    exits = _flee_exits(ch)
     if ch.position <= Position.SITTING or not exits:
         ch.position = Position.STANDING if exits and ch.position > Position.SLEEPING else ch.position
         ch.message(ch.t("fight.flee.failed"))
@@ -630,20 +676,7 @@ def flee(ch: Creature) -> bool:
     stop_all_fighting_with(ch)
     stop_fighting(ch)
     ch.move_to_room(ch.room.exits[direction].target_vnum, direction.name.lower())  # type: ignore[arg-type]
-    if victim is not None and victim.is_mob and max_level(victim) >= 41 and max_level(ch) >= 41 and ch.hit_points_current * 10 < ch.hit_points_max:
-        from pachimud import objectives  # MIRACOLATO: fuga da adepto, ferito sotto il 10%, da un mob adepto
-
-        objectives.add(ch, "adept_desperate_flees")
-    if pursuers:
-        from pachimud.mob.behavior import start_hunt  # in funzione: rompe un ciclo di import
-
-        for mob in pursuers:
-            start_hunt(mob, ch)
-    if panic and victim is not None and is_player(ch) and ave_level(ch) > 3 and has_ability(ch, "panic_flee"):
-        from pachimud.character.leveling import gain_exp  # in funzione: rompe un ciclo di import
-
-        loose = max(1, (ave_level(ch) - ave_level(victim)) * max(ch.levels.values()))
-        gain_exp(ch, -loose)
+    _after_flee(ch, victim, pursuers, panic)
     return True
 
 

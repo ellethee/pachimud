@@ -171,32 +171,24 @@ class Room:
         if character in self.characters_present:
             self.characters_present.remove(character)
 
-    def show(self, critter: Creature, brief: bool = False, exits: bool = True) -> str:
-        """Testo della stanza per `critter` (descrizione, oggetti, presenti, uscite); `brief` senza descrizione, `exits=False` senza
-        uscite (`autouscite` spenta, dopo un movimento)."""
+    def _heading(self, critter: Creature, dark: bool, brief: bool) -> str:
+        """Il nome della stanza, le righe che le estensioni (la wild) aggiungono dopo il nome e la descrizione; al buio solo l'avviso."""
+        if dark:  # `look` al buio: solo l'avviso (e le creature, con l'infravisione)
+            return critter.t("room.dark") + "\r\n"
+        output = f"{{{self.cfg.room_name_color}}}{self.name}{{x}}\r\n"
+        for view in list(ROOM_VIEWS.values()):  # le estensioni (la wild) aggiungono righe dopo il nome, es. la mappa con la X
+            if lines := view(self, critter):
+                output += "\r\n".join(lines) + "\r\n"
+        if not brief:  # dopo un movimento solo il nome
+            output += f"{{{self.cfg.room_description_color}}}{self.description}{{x}}\r\n"
+        return output
+
+    def _occupants(self, critter: Creature) -> str:
+        """Le righe dei giocatori e dei mob che `critter` vede (i mob uguali raggruppati con il loro numero)."""
         from pachimud.character.character import Character  # in funzione: rompe un ciclo di import
+        from pachimud.character.look import room_lines  # in funzione: rompe un ciclo di import
         from pachimud.mob.mob import Mob  # in funzione: rompe un ciclo di import
 
-        from pachimud.character.light import can_see_obj, is_dark  # in funzione: rompe un ciclo di import
-        from pachimud.character.look import object_marks, room_lines  # in funzione: rompe un ciclo di import
-        from pachimud.character.saving import is_immortal  # in funzione: rompe un ciclo di import
-
-        if critter.is_affected("BLIND"):  # un cieco non vede la stanza (gli immortali non fanno eccezione)
-            return critter.t("room.blind")
-        dark = is_dark(self) and not is_immortal(critter)  # `look` al buio: solo l'avviso (e le creature, con l'infravisione)
-        if dark:
-            output = critter.t("room.dark") + "\r\n"
-        else:
-            output = f"{{{self.cfg.room_name_color}}}{self.name}{{x}}\r\n"
-            for view in list(ROOM_VIEWS.values()):  # le estensioni (la wild) aggiungono righe dopo il nome, es. la mappa con la X
-                if lines := view(self, critter):
-                    output += "\r\n".join(lines) + "\r\n"
-            if not brief:  # dopo un movimento solo il nome
-                output += f"{{{self.cfg.room_description_color}}}{self.description}{{x}}\r\n"
-        def same(obj: Object) -> tuple[int, str, str]:  # i cadaveri hanno tutti lo stesso vnum: contano anche i testi
-            return obj.vnum, obj.short_description, obj.long_description
-
-        objects = {k: list(v) for k, v in groupby(sorted((o for o in self.objects_present if can_see_obj(critter, o)), key=same), key=same)}
         mob_list = {
             k: list(v)
             for k, v in groupby(
@@ -207,32 +199,46 @@ class Room:
             )
         }
         players = [c for c in self.characters_present if isinstance(c, Character) and can_see(critter, c)]
+        output = ""
         for character in players:
             if character is not critter and character.ridden_by is None:  # chi e' in sella si vede con la sua cavalcatura
                 output += "\r\n".join(room_lines(critter, character)) + "\r\n"
         for mobs in mob_list.values():
-            lines = room_lines(critter, mobs[0], len(mobs))
-            output += "\r\n".join(lines) + "\r\n"
-        output += self._sensed(critter)
-        for objs in () if dark else objects.values():
-            count = len(objs)
+            output += "\r\n".join(room_lines(critter, mobs[0], len(mobs))) + "\r\n"
+        return output
+
+    def _object_lines(self, critter: Creature) -> str:
+        """Gli oggetti a terra che `critter` vede, uno per riga (quelli uguali raggruppati con il loro numero)."""
+        from pachimud.character.light import can_see_obj  # in funzione: rompe un ciclo di import
+        from pachimud.character.look import object_marks  # in funzione: rompe un ciclo di import
+
+        def same(obj: Object) -> tuple[int, str, str]:  # i cadaveri hanno tutti lo stesso vnum: contano anche i testi
+            return obj.vnum, obj.short_description, obj.long_description
+
+        output = ""
+        for _, group in groupby(sorted((o for o in self.objects_present if can_see_obj(critter, o)), key=same), key=same):
+            objs = list(group)
             obj = objs[0]
-            if count > 1:
-                output += (
-                    critter.t(
-                        "room.object.multiple",
-                        count=count,
-                        short=obj.short_description + object_marks(critter, obj, False),
-                        long=obj.long_description,
-                    )
-                    + "\r\n"
-                )
+            short = obj.short_description + object_marks(critter, obj, False)
+            if len(objs) > 1:
+                output += critter.t("room.object.multiple", count=len(objs), short=short, long=obj.long_description) + "\r\n"
             else:
-                output += (
-                    critter.t("room.object.single", short=obj.short_description + object_marks(critter, obj, False), long=obj.long_description)
-                    + "\r\n"
-                )
-        return output if dark else output + (self.show_exits(critter) if exits else "") + self._danger(critter)
+                output += critter.t("room.object.single", short=short, long=obj.long_description) + "\r\n"
+        return output
+
+    def show(self, critter: Creature, brief: bool = False, exits: bool = True) -> str:
+        """Testo della stanza per `critter` (descrizione, oggetti, presenti, uscite); `brief` senza descrizione, `exits=False` senza
+        uscite (`autouscite` spenta, dopo un movimento)."""
+        from pachimud.character.light import is_dark  # in funzione: rompe un ciclo di import
+        from pachimud.character.saving import is_immortal  # in funzione: rompe un ciclo di import
+
+        if critter.is_affected("BLIND"):  # un cieco non vede la stanza (gli immortali non fanno eccezione)
+            return critter.t("room.blind")
+        dark = is_dark(self) and not is_immortal(critter)
+        output = self._heading(critter, dark, brief) + self._occupants(critter) + self._sensed(critter)
+        if dark:
+            return output
+        return output + self._object_lines(critter) + (self.show_exits(critter) if exits else "") + self._danger(critter)
 
     def _danger(self, critter: Creature) -> str:
         """Chi la ha sente un grande pericolo se una stanza vicina e' una trappola mortale (`DEATH`)."""

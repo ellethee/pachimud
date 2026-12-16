@@ -172,18 +172,19 @@ def _reconcile(cmd: CommandWithInfos, meta: Meta) -> None:
     cmd.aliases = (*cmd.hard_aliases, *weak)
 
 
-def apply_aliases() -> int:
-    """Aggiunge al registro gli alias di lingua e i nomi brevi dei comandi presenti; ritorna quanti ne ha aggiunti (chiamata ripetibile).
-
-    I comandi non ancora registrati (i social prima di `register_socials`) vengono saltati e ripresi alla chiamata dopo."""
-    SKIPPED.clear()
-    added = 0
+def _forget_stale_aliases() -> None:
+    """Un alias che gli strati non danno piu' (estensione tolta, voce cambiata) esce dal registro."""
     wanted = {a for _, names in (*_state.weak, *_state.short) for a in names}
-    for alias in _applied - wanted:  # un alias che gli strati non danno piu' (estensione tolta, voce cambiata) esce dal registro
+    for alias in _applied - wanted:
         if (cmd := COMMANDS.get(alias)) is not None:
             del COMMANDS[alias]
             cmd.aliases = tuple(a for a in cmd.aliases if a != alias)
         _applied.discard(alias)
+
+
+def _apply_weak() -> int:
+    """Gli alias di lingua: non prendono il posto di un comando e non sono l'abbreviazione di uno inglese. Ritorna quanti ne aggiunge."""
+    added = 0
     for target, names in _state.weak:
         cmd = COMMANDS.get(target)
         if cmd is None or cmd.name != target:
@@ -201,6 +202,12 @@ def apply_aliases() -> int:
                     cmd.aliases = (*cmd.aliases, alias)
                 _applied.add(alias)
                 added += 1
+    return added
+
+
+def _apply_short() -> int:
+    """I nomi brevi: si registrano se il nome e' libero. Ritorna quanti ne aggiunge."""
+    added = 0
     for target, names in _state.short:
         cmd = COMMANDS.get(target)
         if cmd is None or cmd.name != target:
@@ -213,6 +220,16 @@ def apply_aliases() -> int:
                 cmd.aliases = (*cmd.aliases, alias)
                 _applied.add(alias)
                 added += 1
+    return added
+
+
+def apply_aliases() -> int:
+    """Aggiunge al registro gli alias di lingua e i nomi brevi dei comandi presenti; ritorna quanti ne ha aggiunti (chiamata ripetibile).
+
+    I comandi non ancora registrati (i social prima di `register_socials`) vengono saltati e ripresi alla chiamata dopo."""
+    SKIPPED.clear()
+    _forget_stale_aliases()
+    added = _apply_weak() + _apply_short()
     for alias in [a for a in COMMANDS if a in _applied]:  # in coda: nelle abbreviazioni l'inglese e i social vengono prima
         COMMANDS[alias] = COMMANDS.pop(alias)
     for alias, target, reason in SKIPPED:

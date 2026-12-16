@@ -531,6 +531,18 @@ def _find_srv(owner: Any, actor: Any, room: Any) -> Any:
     return getattr(owner, "srv", None) or getattr(actor, "srv", None) or getattr(getattr(room, "manager", None), "srv", None)
 
 
+def _due(trigger: Trigger, idx: int, owner: Any, text: str, item: Object | None, done: set[int] | None) -> bool:
+    """Il trigger `idx` di `owner` scatta ora: il tipo e il testo combaciano, tira la sua probabilita' e, per `hitprcnt`, i punti ferita sono
+    scesi sotto la soglia e non e' gia' scattato in questo combattimento (`done`)."""
+    if not matches(trigger, text, item) or randint(1, 100) > trigger.chance:
+        return False
+    if trigger.type == "hitprcnt":
+        if done is None or idx in done or owner.hit_points_current * 100 // max(1, owner.hit_points_max) >= int(trigger.argument):
+            return False
+        done.add(idx)  # una volta per combattimento: lo azzera il giro dei mob quando non combatte piu'
+    return True
+
+
 def fire(owner: Any, type_: str, actor: Creature | None = None, text: str = "", item: Object | None = None, room: Any = None,
          srv: Any = None, consumed: list[bool] | None = None, victim: Any = None, item2: Any = None, holder: Any = None) -> bool:
     """Fa scattare i trigger di tipo `type_` di `owner` (mob, oggetto o stanza); ritorna se ne e' scattato almeno uno.
@@ -555,12 +567,8 @@ def fire(owner: Any, type_: str, actor: Creature | None = None, text: str = "", 
     _active.add(id(owner))
     try:
         for idx, trigger in enumerate(all_triggers):
-            if trigger.type != type_ or not matches(trigger, text, item) or randint(1, 100) > trigger.chance:
+            if trigger.type != type_ or not _due(trigger, idx, owner, text, item, done):
                 continue
-            if type_ == "hitprcnt":
-                if done is None or idx in done or owner.hit_points_current * 100 // max(1, owner.hit_points_max) >= int(trigger.argument):
-                    continue
-                done.add(idx)  # una volta per combattimento: lo azzera il giro dei mob quando non combatte piu'
             fired = True
             if consumed is not None and trigger.block:
                 consumed.append(True)
