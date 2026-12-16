@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 from pachimud.api import mob_special
 from pachimud.extras.mercenary import service
+from pachimud.character.character import Character
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -15,7 +16,6 @@ if TYPE_CHECKING:
 def agente_mercenari(mob: Creature, event: str, **ctx: Any) -> bool:
     """L'agente dell'agenzia: `list` elenca i mercenari (mob con `mercenary`) nella stanza, con classe, razza, livello, allineamento e
     costo orario; `assoldo` e `congedo` sono comandi a parte (`commands.py`)."""
-    from pachimud.character.character import Character  # in funzione: rompe un ciclo di import
 
     who = ctx.get("who")
     if event != "command" or not isinstance(who, Character) or ctx.get("name") != "list":

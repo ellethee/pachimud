@@ -18,6 +18,7 @@ from .registry import COMMANDS, command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.trigger import engine
 from pachimud.common.helpers.target import find_item, get_character_target
+from pachimud import objectives
 
 GROUP = "actions"
 GROUP_DESCRIPTION = "Azioni"
@@ -70,13 +71,11 @@ def _move_taken(character: Creature, item: Object, container: Object | None, par
         params=params,
     )
     if not money and item.is_reforged and (item.proto.min_level or 0) >= 11 and not item.state.get("reforge_counted"):  # ASSISTENTE FABBRO: una volta per oggetto
-        from pachimud import objectives
 
         item.state["reforge_counted"] = True
         objectives.add(character, "oggetti_riforgiati")
     if money:
         if container is not None and container.is_corpse and not container.state.get("pc"):  # NABABBO: monete proprie di un mob
-            from pachimud import objectives
 
             objectives.add(character, "mob_corpse_gold", item.gold)
         character.message(character.t("commands.actions.take.player.money_one" if item.gold == 1 else "commands.actions.take.player.money_many", amount=item.gold))
@@ -103,7 +102,6 @@ def _take_item(character: Creature, item: Object, container: Object | None, any_
     if not money and not weighed and character.carried_weight + item.weight > character.max_carry_weight:
         character.message(character.t("commands.actions.take.player.too_heavy", **params))
         return False  # un oggetto troppo pesante non ferma gli altri
-    from pachimud.trigger import engine
 
     if not money and engine.fire_block(item, "get", character, item=item, room=character.room):  # trigger `get`: `block` lo ferma
         return False

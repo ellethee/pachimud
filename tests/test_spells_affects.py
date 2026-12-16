@@ -126,13 +126,12 @@ def test_volo_e_terreno(fake_world: Any) -> None:
 
 
 def test_fear_e_scare_fanno_fuggire(fake_world: Any, monkeypatch: Any) -> None:
-    from pachimud.skill import builtin_handlers  # noqa: F401
-    from pachimud.fight import combat
+    from pachimud.skill import builtin_handlers
 
     world, room, _ = fake_world
     a, b = two(world, room)
     fled: list[Any] = []
-    monkeypatch.setattr(combat, "flee", lambda who: fled.append(who) or True)
+    monkeypatch.setattr(builtin_handlers, "flee", lambda who: fled.append(who) or True)
     monkeypatch.setattr(builtin_handlers, "saves_spell", lambda *x: False)
     run_effects(spell("fear"), a, b, 20)
     assert fled == [b]

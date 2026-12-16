@@ -16,6 +16,11 @@ from pachimud.quest.schema import LoaderQuest
 
 from .registry import async_command, command
 from pachimud.character.models import PlayerCharacter
+from pachimud.character.character import cap_counter
+from pachimud.character.leveling import gain_exp
+from pachimud.character.saving import is_immortal
+from pachimud.common.helpers.numbers import is_uint
+from pachimud.fight.combat import group_members
 
 GROUP = "quest"
 GROUP_DESCRIPTION = "Quest e missioni"
@@ -90,11 +95,6 @@ def _online(ch: Character, name: str) -> Character | None:
 def _divine_admin(ch: Character, assign: bool, words: tuple[str, ...]) -> None:
     """Immortali: `quest assegna <giocatore> <testo>` da' una quest divina al giocatore e al suo gruppo presente;
     `quest chiudi <giocatore> [esperienza] [monete]` la chiude per tutti quelli che la condividono, con i premi a ognuno."""
-    from pachimud.character.character import cap_counter  # in funzione: rompe un ciclo di import
-    from pachimud.character.leveling import gain_exp
-    from pachimud.character.saving import is_immortal
-    from pachimud.common.helpers.numbers import is_uint
-    from pachimud.fight.combat import group_members
 
     if not is_immortal(ch):
         ch.message(ch.t(f"{P}.quest.usage"))

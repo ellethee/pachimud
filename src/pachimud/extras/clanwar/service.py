@@ -23,6 +23,7 @@ from pachimud.extras.clan.rewards import spawn
 from pachimud.extras.clanwar.models import ClanWar
 from pachimud.extras.clanwar.settings import Settings, load
 from pachimud.fight.responsible import responsible
+from pachimud.fight.combat import stop_all_fighting_with
 
 _spawn = partial(spawn, label="guerra di clan: scrittura non riuscita")
 """Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
@@ -200,7 +201,6 @@ def saver(victim: Any, killer: Any) -> bool:
     """Regola `death_save`: in modalita' `safe` chi muore in guerra torna alla stanza iniziale a PF pieni, senza cadavere ne' perdite."""
     if not WARS or not isinstance(victim, Character) or load(victim.srv).mode != "safe" or not score(victim, killer):
         return False
-    from pachimud.fight.combat import stop_all_fighting_with  # in funzione: rompe un ciclo di import
 
     stop_all_fighting_with(victim)
     victim.fighting = None

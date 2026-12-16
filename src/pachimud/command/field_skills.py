@@ -24,6 +24,7 @@ from .explore_skills import FOUND_FOOD
 from .fight_skills import _can, _learned
 from .registry import command
 from pachimud.skill.effects import apply_affect
+from pachimud import objectives
 
 GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
@@ -181,7 +182,6 @@ def _tan(ch: Creature, corpse: object, kind: str) -> None:
     hide, halve = hides.hide_for(race)
     acapply, acbonus = hides.armor_values(level, halve, kind, max((c.tan_bonus for c in classes_of(ch).values()), default=0))
     if level >= 41:  # SARTO: cadavere di un mob di livello minimo adepto
-        from pachimud import objectives
 
         objectives.add(ch, "adept_skinned")
     corpse.state["level"] = 0  # type: ignore[attr-defined]

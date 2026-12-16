@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pachimud.api import trigger_condition
+from pachimud.trigger.engine import compare
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -19,7 +20,6 @@ def clan(value: Any, ctx: Ctx, who: Any) -> bool:
 
 def _level(ctx: Ctx, who: Any, value: Any, field: str) -> bool:
     """Il livello sociale o militare di un giocatore (0 se non e' in un clan) rispetta il confronto; un mob non ne ha."""
-    from pachimud.trigger.engine import compare  # in funzione: rompe un ciclo di import
 
     return not getattr(who, "is_mob", True) and compare(value, getattr(who, field, None) or 0)
 

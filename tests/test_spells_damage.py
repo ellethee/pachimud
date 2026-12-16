@@ -103,7 +103,7 @@ def test_dispel_evil_scaccia_solo_gli_extra_planari(fake_world: Any, monkeypatch
     cast(pg, ("dispel evil", "orco"))
     assert not orco.is_dead and orco.room is room  # non e' extra-planare: ride
     gained: list[int] = []
-    monkeypatch.setattr("pachimud.character.leveling.gain_exp", lambda ch, n: gained.append(n))
+    monkeypatch.setattr("pachimud.skill.builtin_handlers.gain_exp", lambda ch, n: gained.append(n))
     cast(pg, ("dispel evil", "troll"))
     assert troll.room.is_void and gained == [500]
 

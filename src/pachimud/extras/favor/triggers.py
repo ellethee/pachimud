@@ -8,6 +8,7 @@ from pachimud.api import find_online, trigger_action, trigger_condition
 from pachimud.common.helpers.numbers import is_int
 from pachimud.character.character import Character
 from pachimud.extras.favor import service as favor
+from pachimud.trigger.engine import compare
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -16,7 +17,6 @@ if TYPE_CHECKING:
 @trigger_condition("isfavorpc")
 def isfavorpc(value: Any, ctx: Ctx, who: Any) -> bool:
     """`isfavorpc: "> 50"`: il favore di chi e' guardato (un giocatore con una divinita') rispetta il confronto; senza divinita' il favore e' 0."""
-    from pachimud.trigger.engine import compare  # in funzione: rompe un ciclo di import
 
     return isinstance(who, Character) and who.player is not None and compare(value, favor.favor_of(who))
 

@@ -14,6 +14,7 @@ from pachimud.object.object import Object
 
 from . import rules
 from pachimud.server.instance import get_server
+from pachimud import objectives
 
 _USED = "traded"
 
@@ -114,7 +115,6 @@ def produce(ch: Character, product: Object, at: datetime | None = None) -> str |
     market = market_of(ch)
     rules.gain(market, "produce", recipe.points)
     market["stats"]["produced"] += 1
-    from pachimud import objectives  # in funzione: rompe un ciclo di import
 
     objectives.add(ch, "market_products")  # MASTRO ARTIGIANO
     return None

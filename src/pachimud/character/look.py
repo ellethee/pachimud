@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from pachimud.character.enums import Position
 from pachimud.zone.room.enums import SectorType
 from pachimud.skill.polymorph import form_name
+from pachimud.quest.state import is_target
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -74,7 +75,6 @@ def room_lines(viewer: Creature, c: Creature, count: int = 1) -> list[str]:
         line = t(f"room.is_here.{position_key(viewer, c)}", player=shown, target=target, **gender) + afk + evil + dead_link
     if count > 1:
         line += f" [{count}]"
-    from pachimud.quest.state import is_target  # in funzione: rompe un ciclo di import
 
     if is_target(viewer, c):
         line = t("room.mark.objective") + line

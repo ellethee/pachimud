@@ -11,13 +11,13 @@ from pachimud.extras.bounty import service as bounty
 from pachimud.fight import combat
 from pachimud.fight.responsible import vanish
 from pachimud.zone.pathfinding import find_path
+from pachimud.command.movement import move
 
 
 @mob_special("cacciatore_di_taglie")
 def cacciatore_di_taglie(mob: Creature, event: str, **ctx: Any) -> bool:
     """Un cacciatore di taglie (`service.py`) cerca il suo ricercato: se la taglia non c'e' piu' o il ricercato non e' in gioco
     se ne va (o aspetta); in una stanza dove non si combatte (`PEACEFUL`) aspetta, altrimenti lo attacca o fa un passo verso di lui."""
-    from pachimud.command.movement import move  # in funzione: rompe un ciclo di import
 
     name = getattr(mob, "ext", {}).get("bounty_target")
     if event != "pulse" or name is None or mob.srv is None:

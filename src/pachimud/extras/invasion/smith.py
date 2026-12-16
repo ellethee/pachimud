@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 from pachimud.config.schema.pachimud import InvasionsConfig
 from pachimud.skill.followers import tables
+from pachimud.api import apply_affect
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -97,7 +98,6 @@ def eye_price(ch: Creature) -> int:
 
 def grant_eye(ch: Creature) -> tuple[str, int]:
     """Da' l'Occhio del Fabbro a `ch` pagando; ritorna `(esito, prezzo)`: `ok` o `no_money`."""
-    from pachimud.api import apply_affect
 
     price = eye_price(ch)
     if ch.gold < price:

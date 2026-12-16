@@ -20,6 +20,7 @@ from pachimud.zone.room.room import is_outside
 
 from .fight_skills import _learned
 from .registry import command
+from pachimud import objectives
 
 if TYPE_CHECKING:
     from pachimud.object.object import Object
@@ -150,7 +151,6 @@ def _steal_coins(ch: Creature, victim: Creature, percent: int) -> tuple[bool, bo
     ch.gold += gold
     ch.message(ch.t("skill:steal.player.bingo", gold=gold))
     if victim.is_mob and max_level(victim) >= 41:  # MANOLESTA: monete a un mob di livello minimo adepto
-        from pachimud import objectives
 
         objectives.add(ch, "adept_coin_thefts")
     return False, True

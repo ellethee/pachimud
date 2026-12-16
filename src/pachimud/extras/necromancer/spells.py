@@ -10,6 +10,7 @@ from pachimud.character.enums import Position
 from pachimud.character.race.kinds import KINDS, is_kind
 from pachimud.extras.necromancer.souls import gain_souls, souls_max, souls_of, spend_souls
 from pachimud.skill.effects import _group_mates
+from pachimud import objectives
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -45,8 +46,6 @@ def _take_soul(skill: LoaderSkill, caster: Creature, corpse: Object) -> bool:
     corpse.state["soul_taken"] = True
     _tell(skill, "taken", caster)
     if corpse.state.get("level", 0) >= MIN_OBJECTIVE_LEVEL and not (corpse.state.get("pc") and caster.name.lower() in corpse.keywords.lower().split()):
-        from pachimud import objectives  # in funzione: rompe un ciclo di import
-
         objectives.add(caster, "souls_taken")  # PREDATORE DI ANIME
     return True
 

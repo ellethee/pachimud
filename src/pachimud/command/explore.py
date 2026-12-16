@@ -14,6 +14,7 @@ from pachimud.zone.room.room import Exit
 from .args import MaybeThing, Thing, WithPlayer
 from .registry import command
 from .equipment import show_equipment
+from pachimud.server.gmcp import italian
 
 log = getLogger(__name__)
 
@@ -149,7 +150,6 @@ def _peek_inventory(character: Creature, target: Creature) -> None:
 
 def _gmcp_look(character: Creature, target: object) -> None:
     """`Char.Look` per il client grafico italiano: chi o cosa si guarda (mob, giocatore, oggetto)."""
-    from pachimud.server.gmcp import italian  # in funzione: rompe un ciclo di import
 
     if isinstance(target, Creature):
         kind, name = ("mob", getattr(target, "short_description", "") or target.name) if target.is_mob else ("player", target.name)
@@ -232,7 +232,6 @@ def look(character: WithPlayer, target: MaybeThing = None, *_: str) -> None:
     """
     if target is None:
         character.player.show_room()
-        from pachimud.server.gmcp import italian  # in funzione: rompe un ciclo di import
 
         italian.emit(character, "Char.Look", italian.look_event("room", character.room.vnum, character.room.name))
     else:

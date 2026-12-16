@@ -16,6 +16,7 @@ from pachimud.character.category import CATEGORIES, average_level, category  # n
 from pachimud.mob.extract import extract_mob
 from pachimud.extras.mercenary.schema import MercenaryProto
 from pachimud.skill.followers import tables
+from pachimud import objectives
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -172,8 +173,6 @@ def hour(srv: Any) -> None:
         owner = owners.get(state["owner"])
         state["hours"] += 1
         if state["hours"] == OBJECTIVE_HOURS and owner is not None:
-            from pachimud import objectives  # in funzione: rompe un ciclo di import
-
             objectives.add(owner, "mercenary_hires")  # COMMITTENTE
         if owner is None:
             dismiss(mob)

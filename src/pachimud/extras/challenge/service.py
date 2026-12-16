@@ -20,6 +20,7 @@ from pachimud.api import online_characters
 from pachimud.character.character import Character
 from pachimud import objectives
 from pachimud.fight.responsible import responsible
+from pachimud.shop import keeper
 
 STEP_SECONDS = 60
 """Il tempo che ognuno dei passi ha per essere compiuto."""
@@ -113,7 +114,6 @@ def announce(srv: Any, key: str, **kw: Any) -> None:
 
 def request(ch: Character, target: Character, item_word: str) -> None:
     """`sfida <pg> <oggetto>`: il passo successivo della sfida tra `ch` e `target`."""
-    from pachimud.shop import keeper  # in funzione: rompe un ciclo di import
 
     existing = find(ch)
     if target is ch:

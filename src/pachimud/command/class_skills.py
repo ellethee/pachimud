@@ -32,6 +32,7 @@ from .actions_doors_containers import find_door_target
 from .args import MaybeCritter
 from .fight_skills import _can, _learned
 from .registry import command
+from pachimud import objectives
 
 GROUP = "fight"
 GROUP_DESCRIPTION = "Combattimento"
@@ -112,7 +113,6 @@ def _disarm(ch: Creature, victim: Creature) -> None:
     if weapon is not None:
         victim.room.objects_present.append(weapon)
         if victim.is_mob and max_level(victim) >= 41:  # IL FURORE DI UGARIT: mob di livello minimo adepto
-            from pachimud import objectives
 
             objectives.add(ch, "adept_disarms")
         ch.qrm(to_me="skill:disarm.player.done", to_target=(victim, "skill:disarm.target.done"), to_room="skill:disarm.room.done",

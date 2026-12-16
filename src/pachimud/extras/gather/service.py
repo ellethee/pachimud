@@ -9,6 +9,7 @@ from typing import Any
 from pachimud import objectives
 from pachimud.extras.gather.schema import Deposit
 from pachimud.object.object import Object
+from pachimud.fight.combat import set_wait
 
 COUNTER = "raw_gathered"
 """Contatore dell'obiettivo MASTRO RICERCATORE: materie prime raccolte."""
@@ -56,7 +57,6 @@ def gather(ch: Any, manager: Any, rng: random.Random | None = None, now: float |
         return "tired", None
     if left(dep, room.vnum, now) <= 0:
         return "empty", None
-    from pachimud.fight.combat import set_wait  # in funzione: rompe un ciclo di import
 
     ch.move_current -= dep.move
     set_wait(ch, dep.wait)

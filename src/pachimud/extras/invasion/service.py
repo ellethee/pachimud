@@ -20,6 +20,13 @@ from .schema import LoaderInvasion, LoaderInvasionsFile, LoaderReward
 from pachimud.character.character import Character, cap_counter
 from pachimud.character.preferences import is_on
 from pachimud import objectives
+from pachimud.command.movement import move
+from pachimud.zone.pathfinding import find_path
+from pachimud.character.enums import Position
+from pachimud.fight.responsible import vanish
+from pachimud.fight.responsible import responsible
+from pachimud.fight.combat import group_members
+from pachimud.character.category import category
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -205,9 +212,6 @@ def besieged(event: Event, inv: Invasion) -> int:
 
 def march(event: Event, inv: Invasion) -> None:
     """Un passo verso la stanza d'assedio piu' vicina per ogni invasore libero (in piedi, non in combattimento) che non c'e' ancora."""
-    from pachimud.command.movement import move  # in funzione: rompe un ciclo di import
-    from pachimud.zone.pathfinding import find_path
-    from pachimud.character.enums import Position
 
     targets = set(inv.proto.siege_rooms)
     for mob in alive(event):
@@ -220,7 +224,6 @@ def march(event: Event, inv: Invasion) -> None:
 
 def finish(srv: Any, event: Event, lost: bool = False) -> None:
     """Fine dell'invasione: gli invasori rimasti se ne vanno e gli scalpi guadagnati (interi) vanno a chi e' connesso."""
-    from pachimud.fight.responsible import vanish  # in funzione: rompe un ciclo di import
 
     for mob in alive(event):
         vanish(mob)
@@ -255,8 +258,6 @@ def award(ch: Character, fraction: float) -> int:
 def on_kill(killer: Any, victim: Any) -> None:
     """Un invasore e' morto: ogni giocatore del gruppo di chi l'ha ucciso, presente in stanza, ne ha una frazione di scalpo in parti uguali,
     con una quota in piu' per chi ha dato il colpo di grazia (`KILLER_BONUS`)."""
-    from pachimud.fight.responsible import responsible  # in funzione: rompe un ciclo di import
-    from pachimud.fight.combat import group_members  # in funzione: rompe un ciclo di import
 
     tag = getattr(victim, "ext", {}).get("invasion")
     who = responsible(killer)
@@ -272,7 +273,6 @@ def on_kill(killer: Any, victim: Any) -> None:
 
 def is_spared(ch: Any) -> bool:
     """Novizi e campioni (giocatori): gli invasori non li attaccano di loro iniziativa."""
-    from pachimud.character.category import category  # in funzione: rompe un ciclo di import
 
     return not getattr(ch, "is_mob", False) and category(ch) in SPARED_CATEGORIES
 

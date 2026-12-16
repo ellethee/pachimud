@@ -12,6 +12,8 @@ from pachimud.extras.maze.build import STEPS, carve, farthest
 from pachimud.extras.maze.schema import LoaderMaze
 from pachimud.zone.room.enums import Direction, SectorType
 from pachimud.zone.room.room import Exit, Room
+from pachimud.fight.combat import stop_all_fighting_with
+from pachimud.api import vanish
 
 log = logging.getLogger(__name__)
 
@@ -126,7 +128,6 @@ def _populate(srv: Any, instance: Instance, zone: Any, rng: Random) -> None:
 
 def enter(who: Any, instance: Instance) -> None:
     """Porta `who` all'ingresso del labirinto, in silenzio: smette di combattere e vede la stanza."""
-    from pachimud.fight.combat import stop_all_fighting_with  # in funzione: rompe un ciclo di import
 
     stop_all_fighting_with(who)
     who.fighting = None
@@ -144,7 +145,6 @@ def occupied(manager: Any, instance: Instance) -> bool:
 
 def destroy(srv: Any, instance: Instance) -> None:
     """Toglie l'istanza: i giocatori tornano alla stanza di partenza (con il messaggio `maze.collapse`), i mob spariscono, le stanze con gli oggetti vanno via."""
-    from pachimud.api import vanish  # in funzione: rompe un ciclo di import
 
     manager = srv.zone_manager
     st = state(manager)

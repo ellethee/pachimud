@@ -9,11 +9,11 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from pachimud.database.base import Base
 from pachimud.database.ext_state import CharacterExt
+from pachimud.extras.market.rules import new_state
 
 
 def _default() -> dict[str, Any]:
     """Lo stato di un personaggio nuovo (`rules.new_state`; import qui: i modelli si caricano prima del resto del gioco)."""
-    from pachimud.extras.market.rules import new_state
 
     return new_state()
 

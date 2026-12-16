@@ -18,6 +18,9 @@ from pachimud.skill.effects import _room, apply_affect
 from pachimud.skill.effects import revert_affect, run_object_effects
 from pachimud.fight.combat import attackers, set_fighting
 from pachimud.character.race.kinds import is_kind
+from pachimud.character.leveling import gain_exp
+from pachimud.fight.combat import flee
+from pachimud import objectives
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -121,8 +124,6 @@ def _dispel(skill: LoaderSkill, caster: Creature, victim: Creature, own_side_evi
     if not saves_spell(victim, "spell"):
         _wmsg(skill, "banish", caster, victim)
         if not caster.is_mob and victim.is_mob:
-            from pachimud.character.leveling import gain_exp  # in funzione: rompe un ciclo di import
-
             exp = victim.experience // 2
             gain_exp(caster, exp if own_side_evil else min(exp, 50000))  # type: ignore[arg-type]
         if victim.is_mob:
@@ -167,7 +168,6 @@ def slow_poison(skill: LoaderSkill, caster: Creature, target: Creature, level: i
 @spell_handler("fear")
 def fear(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """Se chi lancia ha al piu' 2 livelli meno del bersaglio e il tiro salvezza fallisce, il bersaglio fugge."""
-    from pachimud.fight.combat import flee  # in funzione: rompe un ciclo di import
 
     if _top_level(caster) >= _top_level(target) - 2:
         if saves_spell(target, "spell"):
@@ -179,7 +179,6 @@ def fear(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> 
 @spell_handler("scare")
 def scare(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """`scare`: un bersaglio fino al livello 5 fugge."""
-    from pachimud.fight.combat import flee  # in funzione: rompe un ciclo di import
 
     if _top_level(target) <= 5:
         flee(target)
@@ -251,7 +250,6 @@ def _dispel_all(caster: Creature, victim: Creature, sure: bool) -> None:
         if always or sure or not saves_spell(victim, "spell"):
             revert_affect(victim, name)
             if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= LOW_IMMORTAL:  # SCACCIA MAGICO
-                from pachimud import objectives
 
                 objectives.add(caster, "sanctuary_dispels")
             victim.message(victim.t(f"skill:dispel_magic.effect.{name}"))

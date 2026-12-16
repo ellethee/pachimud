@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 from pachimud.content.report import ERROR, Report, yaml_line
+from pachimud.object.schema.loader_object import ObjectProto
 
 
 
@@ -15,7 +16,6 @@ def object_types() -> set[str]:
     """I tipi di oggetto del motore (i `object_type` dei prototipi), per `liked`."""
     import typing
 
-    from pachimud.object.schema.loader_object import ObjectProto  # in funzione: rompe un ciclo di import
 
     found: set[str] = set()
     for model in typing.get_args(typing.get_args(ObjectProto)[0]):

@@ -10,6 +10,7 @@ from pachimud.zone.room.enums import Direction
 from pachimud.extras.wild.blocks import STEPS
 from pachimud.extras.wild.query import block_of, neighbours, view_radius
 from pachimud.extras.wild.schema import MAX_SIDE, LoaderWildFile
+from pachimud.config import load_yaml
 
 GROUP = "wild"
 GROUP_DESCRIPTION = "Wilderness"
@@ -51,7 +52,6 @@ def surroundings(character: Creature, *_: str) -> None:
 
 def _wild_file(ch: Creature, number: int) -> tuple[object, object] | None:
     """`(zona, file)` del `wild*.yaml` che definisce il blocco `number`, cercato fra le zone del mondo."""
-    from pachimud.config import load_yaml
 
     for zone in getattr(ch.room.manager, "zones", {}).values():
         for file in zone.files("wild*.yaml"):
