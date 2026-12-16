@@ -4,7 +4,7 @@ PachiMud e' un motore: classi, razze, abilita', incantesimi, zone e trigger sono
 gli effetti di magia che i dati non descrivono e i comandi sono moduli Python. Un pacchetto di contenuti sta **fuori** da
 `src/pachimud` e si abilita da `pachimud.yaml`. L'esempio completo e provato dai test e' `examples/pacco_esempio/`
 (`tests/test_example_pack.py`): una classe, una razza, tre incantesimi, una spec_proc, un trigger YAML con una condizione e un'azione scritte in
-Python, un comando e una zona di 4 stanze. Il codice dell'estensione importa solo da `pachimud.api` (vedi sotto).
+Python, un comando e una zona di 4 stanze. Il codice dell'estensione importa da `pachimud.api` (vedi sotto) e, per i tipi (`Character`, `Creature`...), dal nucleo.
 
 Un esempio piu' piccolo, centrato su un file di zona con ricette YAML e il suo controllo in `validate`, e' `docs/esempio-brew.md`.
 
@@ -35,8 +35,9 @@ extensions: ["/percorso/examples/pacco_esempio:pacco_esempio"]    # percorso:mod
 
 ## L'API pubblica: `pachimud.api`
 
-Un'estensione importa **solo** da `pachimud.api`; il resto dei moduli del motore (`pachimud.skill.effects._tell`, `pachimud.fight.combat`...) puo'
-cambiare senza preavviso.
+Un'estensione **tua** (un pacchetto esterno) importa **solo** da `pachimud.api`; il resto dei moduli del motore (`pachimud.skill.effects._tell`,
+`pachimud.fight.combat`...) puo' cambiare senza preavviso. Le estensioni di serie (`src/pachimud/extras/`) fanno parte del repository e importano
+anche dal nucleo: non copiare le loro dipendenze.
 
 | nome | a cosa serve |
 |---|---|
