@@ -57,12 +57,10 @@ def tick_affects(creature: Creature) -> list[str]:
     return expired
 
 
-def tick_character(character: Character, room: Room | None = None) -> list[str]:
-    """Applica un tick a `character`: veleno, fame/sete, rigenerazione HP/mana. Ritorna le chiavi di traduzione dei messaggi per il giocatore."""
+def _tick_effects(character: Character) -> list[str]:
+    """Un tick degli effetti di `character`: la meditazione interrotta finisce, quelli scaduti se ne vanno (il fascino
+    libera il seguace). Ritorna le chiavi dei messaggi `wear_off` (scaduti ora) ed `expiring` (scadono al prossimo tick)."""
     messages: list[str] = []
-    if character.is_dead:
-        return messages
-
     manager = getattr(character.srv, "skill_manager", None)
     seated = character.position in (Position.RESTING, Position.SITTING)
     if character.is_affected("MEDITATE") and (character.fighting is not None or not seated):
@@ -78,6 +76,31 @@ def tick_character(character: Character, room: Room | None = None) -> list[str]:
     for name, left in character.affects.items():  # pre-avviso: l'effetto scade al prossimo tick
         if left == 1 and manager and (spell := manager.affect_skill(name)) and spell.message("expiring") is not None:
             messages.append(f"skill:{spell.skill_id}.expiring")
+    return messages
+
+
+def _regain(character: Character, room: Room | None, percent: int) -> None:
+    """Rigenera PF, mana e movimento di `character` di un tick; `percent` e' gia' scalato dalla posizione (e dal veleno)."""
+    hp_percent = percent * (room.heal_rate if room else 100) // 100
+    mana_percent = percent * (room.mana_rate if room else 100) // 100
+    if character.hit_points_current < character.hit_points_max:
+        character.hit_points_current = _regen(character.hit_points_current, character.hit_points_max, hp_percent)
+        update_pos(character)
+    if character.mana_current < character.mana_max:
+        character.mana_current = _regen(character.mana_current, character.mana_max, mana_percent)
+    if character.is_affected("MEDITATE"):  # +3 al recupero di mana
+        character.mana_current = min(character.mana_max, character.mana_current + 3)
+    if character.move_current < character.move_max:
+        character.move_current = _regen(character.move_current, character.move_max, percent)
+
+
+def tick_character(character: Character, room: Room | None = None) -> list[str]:
+    """Applica un tick a `character`: veleno, fame/sete, rigenerazione HP/mana. Ritorna le chiavi di traduzione dei messaggi per il giocatore."""
+    messages: list[str] = []
+    if character.is_dead:
+        return messages
+
+    messages.extend(_tick_effects(character))
 
     for attr, text in (("hunger", "tick.hungry"), ("thirst", "tick.thirsty")):
         before = getattr(character, attr)
@@ -109,19 +132,7 @@ def tick_character(character: Character, room: Room | None = None) -> list[str]:
         return messages
     if room_has_flag(room, "NO_REGAIN"):  # niente recupero di PF, mana e movimento
         return messages
-    hp_percent = percent * (room.heal_rate if room else 100) // 100
-    mana_percent = percent * (room.mana_rate if room else 100) // 100
-    if character.hit_points_current < character.hit_points_max:
-        character.hit_points_current = _regen(
-            character.hit_points_current, character.hit_points_max, hp_percent
-        )
-        update_pos(character)
-    if character.mana_current < character.mana_max:
-        character.mana_current = _regen(character.mana_current, character.mana_max, mana_percent)
-    if character.is_affected("MEDITATE"):  # +3 al recupero di mana
-        character.mana_current = min(character.mana_max, character.mana_current + 3)
-    if character.move_current < character.move_max:
-        character.move_current = _regen(character.move_current, character.move_max, percent)
+    _regain(character, room, percent)
     return messages
 
 
