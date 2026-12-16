@@ -24,7 +24,6 @@ from typing import TYPE_CHECKING, Any
 
 from pachimud.common.registry import Registry
 from pachimud.trigger.schema import CONDITION_KEYS, MP_VERBS, ROOM_VERBS
-from pachimud.command.registry import COMMANDS
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -60,6 +59,7 @@ def trigger_condition(name: str) -> Callable[[ConditionFunc], ConditionFunc]:
 def trigger_action(name: str) -> Callable[[ActionFunc], ActionFunc]:
     """Decoratore: registra `func(args, ctx) -> bool | None` come azione `name` dei trigger (di mob, oggetti e stanze). Un nome di
     serie (`mpecho*`, comandi MP, comandi gia' registrati) e' un errore (`ValueError`)."""
+    from pachimud.command.registry import COMMANDS  # in funzione: rompe l'unico ciclo fra moduli (command.registry -> saving -> creature -> trigger.engine -> trigger.registry)
 
     _check_name("azione", name, {*ROOM_VERBS, *MP_VERBS, *COMMANDS})
 
