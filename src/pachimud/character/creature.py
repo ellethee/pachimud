@@ -622,35 +622,7 @@ class Creature(Syncable):
         from .character import Character  # import locale: character.py importa questo modulo
 
         if self.player or isinstance(self, Character):  # anche un link dead (senza `player`) rinasce
-
-            if hasattr(self, "trigger_vars"):
-                self.trigger_vars["deaths"] = "1"  # type: ignore[attr-defined]  # segna che ha gia' perso la vita (SOPRAVVISSUTO); persiste con il personaggio
-            table = progression_of(self)
-            top = max(self.levels.values(), default=self.level)
-            if hasattr(self, "class_defs") and not no_hole:
-                from pachimud.character.leveling import death_level_loss, death_warning  # in funzione: rompe un ciclo di import
-
-                death_level_loss(self)  # type: ignore[arg-type]
-            if not no_hole:
-                self.experience -= self.experience * band_value(table.death_hole, top) // 100  # esperienza persa morendo
-            if hasattr(self, "class_defs") and not no_hole:
-                death_warning(self)  # type: ignore[arg-type]
-            from pachimud.skill.effects import revert_affect  # in funzione: rompe un ciclo di import
-
-            for name in [n for n in {*self.affects, *self.affect_mods} if not n.startswith("eq:")]:
-                revert_affect(self, name)  # restituisce i punteggi cambiati (gli `eq:` degli oggetti indossati restano)
-            self.affects.clear()  # la morte cura anche veleno e sonno (con la forza che il veleno aveva tolto)
-            self.poison_ticks = 0  # type: ignore[attr-defined]
-            self.strength += self.poison_strength
-            self.poison_strength = 0
-            self.hit_points_current, self.position = 1, Position.STANDING
-            if top <= table.respawn.one_hp_above:  # fino al livello 20 si rinasce almeno a meta' dei massimali (5.9.3)
-                pct = table.respawn.floor_percent
-                self.hit_points_current = max(1, self.hit_points_max * pct // 100)
-                self.mana_current = max(self.mana_current, self.mana_max * pct // 100)
-                self.move_current = max(self.move_current, self.move_max * pct // 100)
-            if self.srv:
-                self.move_to_room(self.srv.start_room)
+            self._rebirth(no_hole)
             return
         self.position = Position.DEAD
         if manager := getattr(self.srv, "mob_manager", None):
@@ -658,6 +630,39 @@ class Creature(Syncable):
         if in_game:
             self.room.characters_present.remove(self)
             self.room = None
+
+    def _rebirth(self, no_hole: bool) -> None:
+        """Rinascita di un giocatore morto: perde esperienza (e forse un livello) salvo `no_hole`, gli effetti e il veleno
+        finiscono, torna in vita nella stanza iniziale (fino al livello 20 a meta' dei massimali, oltre con 1 PF)."""
+        if hasattr(self, "trigger_vars"):
+            self.trigger_vars["deaths"] = "1"  # type: ignore[attr-defined]  # segna che ha gia' perso la vita (SOPRAVVISSUTO); persiste con il personaggio
+        table = progression_of(self)
+        top = max(self.levels.values(), default=self.level)
+        penalty = hasattr(self, "class_defs") and not no_hole
+        if penalty:
+            from pachimud.character.leveling import death_level_loss, death_warning  # in funzione: rompe un ciclo di import
+
+            death_level_loss(self)  # type: ignore[arg-type]
+        if not no_hole:
+            self.experience -= self.experience * band_value(table.death_hole, top) // 100  # esperienza persa morendo
+        if penalty:
+            death_warning(self)  # type: ignore[arg-type]
+        from pachimud.skill.effects import revert_affect  # in funzione: rompe un ciclo di import
+
+        for name in [n for n in {*self.affects, *self.affect_mods} if not n.startswith("eq:")]:
+            revert_affect(self, name)  # restituisce i punteggi cambiati (gli `eq:` degli oggetti indossati restano)
+        self.affects.clear()  # la morte cura anche veleno e sonno (con la forza che il veleno aveva tolto)
+        self.poison_ticks = 0  # type: ignore[attr-defined]
+        self.strength += self.poison_strength
+        self.poison_strength = 0
+        self.hit_points_current, self.position = 1, Position.STANDING
+        if top <= table.respawn.one_hp_above:  # fino al livello 20 si rinasce almeno a meta' dei massimali (5.9.3)
+            pct = table.respawn.floor_percent
+            self.hit_points_current = max(1, self.hit_points_max * pct // 100)
+            self.mana_current = max(self.mana_current, self.mana_max * pct // 100)
+            self.move_current = max(self.move_current, self.move_max * pct // 100)
+        if self.srv:
+            self.move_to_room(self.srv.start_room)
 
     def detach(self) -> None:
         """Scioglie seguiti, seguaci, cavalcatura e cavaliere (uscita dal gioco): niente riferimenti pendenti."""
