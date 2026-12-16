@@ -20,6 +20,7 @@ from pachimud.skill.handlers import run_handler, run_object_handler
 from pachimud.skill.schema.loader_skill import LoaderSkill
 from random import randint
 from pachimud.character.light import is_dark
+from pachimud.character.body import SECS_PER_YEAR
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -176,7 +177,6 @@ def _fx_restore(skill: LoaderSkill, effect: dict, caster: Creature, target: Crea
 def _fx_rejuvenate(skill: LoaderSkill, effect: dict, caster: Creature, target: Creature, level: int, resisted: Resisted) -> None:
     """Effetto `rejuvenate`: toglie `years` anni all'eta' del personaggio (mai sotto `START_AGE`); i mob non hanno eta'."""
     from pachimud import objectives
-    from pachimud.character.body import SECS_PER_YEAR
 
     if target.is_mob:
         return

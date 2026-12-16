@@ -34,6 +34,7 @@ from pachimud.character.control import release_control
 from pachimud.mount.personal import on_death
 from pachimud.character.progression import band_value, progression_of
 from pachimud.mount.personal import park
+from pachimud.hooks import death_no_hole
 
 log = getLogger(__name__)
 
@@ -593,7 +594,6 @@ class Creature(Syncable):
 
         if saved_by_room(self, killer):  # stanza `NO_DEATH` (anche per veleno, fame o trappole) o regola di un'estensione
             return
-        from pachimud.hooks import death_no_hole  # in funzione: rompe un ciclo di import
         from pachimud.weather.events import emit  # in funzione: rompe un ciclo di import
 
         emit("death", self, killer)  # estensioni: un ricercato ucciso dal suo cacciatore non ha piu' quella taglia...

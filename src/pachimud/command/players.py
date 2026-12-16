@@ -18,6 +18,7 @@ from pachimud.fight.combat import everyone
 from pachimud.character.models import PlayerCharacter
 from pachimud.character.prompt import mask_for
 import sqlalchemy as sa
+from pachimud.quest.state import is_legend as legend
 
 GROUP = "players"
 GROUP_DESCRIPTION = "Giocatori"
@@ -49,7 +50,6 @@ def _rank(ch: Character) -> str:
 
 def is_legend(person: Any) -> bool:
     """Una Leggenda in questo momento (`quest/state.py`); falso per chi non ha un registro di quest (un personaggio senza server)."""
-    from pachimud.quest.state import is_legend as legend  # in funzione: rompe un ciclo di import
 
     try:
         return legend(person)

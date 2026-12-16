@@ -17,6 +17,8 @@ from pachimud.common.helpers.online import online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.saving import max_level
+from pachimud.mob.extract import extract_mob
+from pachimud.character import ext_state
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -123,7 +125,6 @@ def spawn_generated(ch: "Character", giver: LoaderMissionGiver) -> tuple[int, st
 
 def despawn_generated(ch: "Character") -> None:
     """Toglie dal gioco il mob generato per `ch` se e' ancora vivo (la missione e' finita, scaduta o rifiutata)."""
-    from pachimud.mob.extract import extract_mob  # in funzione: rompe un ciclo di import
 
     for mob in [m for m in list(cast(Any, ch.srv).mob_manager.mobs.values()) if m.ext.get("mission_owner") == ch.name and not m.is_dead]:
         extract_mob(mob)
@@ -269,7 +270,6 @@ def on_kill(killer: Any, victim: Any) -> None:
 def buy(ch: "Character", giver: LoaderMissionGiver, reward_id: str) -> str:
     """`missione compro <premio>`: spende i punti e mette l'oggetto in inventario; ritorna `bought` o il motivo (`unknown`, `points`)."""
     from pachimud.character.character import cap_counter  # in funzione: come `Character` sopra, solo per i tipi
-    from pachimud.character import ext_state
 
     reward = next((r for r in giver.rewards if r.id.lower() == reward_id.lower()), None)
     if reward is None:

@@ -37,6 +37,7 @@ from pachimud.character.leveling import change_class
 from pachimud.fight.ranged import charge_tick
 from pachimud.fight.hatred import hatred_tick
 import asyncio
+from pachimud.character.race.kinds import is_kind
 
 log = logging.getLogger(__name__)
 
@@ -377,7 +378,6 @@ def _on_mob_killed(ch: Creature, victim: Creature) -> None:
     from pachimud.fight.responsible import responsible
 
     emit("kill", ch, victim)  # estensioni: taglie, invasioni...
-    from pachimud.character.race.kinds import is_kind
 
     if (who := responsible(ch)) is not None and not any(victim.is_affected(a) for a in ("CHARM", "SLEEP", "PARALYSIS")):
         if max(victim.levels.values(), default=victim.level) >= 41:  # STERMINATORE: mob di livello minimo adepto

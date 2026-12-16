@@ -29,6 +29,7 @@ from pachimud.quest import state
 from pachimud.quest.registry import get_book
 from pachimud.character.enums import Position
 from pachimud.common.helpers.target import find_item
+from pachimud.trigger.programs import get_programs
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -530,7 +531,6 @@ _calls = 0
 
 def _call(args: list[str], ctx: Ctx) -> bool:
     """`mpcall <id>`: esegue le azioni del trigger con quell'`id` di chi ha il trigger o, se non c'e', del programma di zona; falso se si fermano."""
-    from pachimud.trigger.programs import get_programs  # in funzione: rompe un ciclo di import
 
     global _calls
     cfg = engine.settings(ctx.srv)

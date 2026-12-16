@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from pachimud.character.enums import Position
 from pachimud.zone.room.flag_helpers import room_has_flag
+from pachimud.hooks import death_saved
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -13,7 +14,6 @@ if TYPE_CHECKING:
 
 def saved_by_room(victim: Creature, killer: Creature | None = None) -> bool:
     """Se una regola delle estensioni (`death_save`, ha gia' fatto tutto) o la stanza `NO_DEATH` lo salvano `victim` non muore: con la stanza guarisce a meta' dei PF, smette di combattere e fugge. `True` se e' stato salvato."""
-    from pachimud.hooks import death_saved  # in funzione: rompe un ciclo di import
 
     if death_saved(victim, killer):
         return True

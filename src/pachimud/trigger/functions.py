@@ -17,6 +17,7 @@ from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.quest.state import state_of
 from pachimud.object.enums import ObjectType
 from pachimud.character.body import age_years
+from pachimud.zone.room.enums import Direction
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -169,7 +170,6 @@ def _deep(items: list[Any]) -> list[Any]:
 
 def _is_open(room: Any, name: str) -> bool:
     """C'e' un'uscita in quella direzione e non e' una porta chiusa."""
-    from pachimud.zone.room.enums import Direction  # in funzione: rompe un ciclo di import
 
     index = DIRECTIONS.get(name.strip().lower())
     ex = None if index is None or room is None else getattr(room, "exits", {}).get(Direction(index))
