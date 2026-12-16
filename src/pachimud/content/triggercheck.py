@@ -51,47 +51,48 @@ def check_all_triggers(report: Report, mobs: dict[int, Any], objects: dict[int, 
                                 forms={"room": rooms, "mob": mobs, "object": objects, "quest": quests or {}, "program": programs or {}})
 
 
+def _check_condition(report: Report, where: str, kind: str, c: Condition, loc: tuple[Any, ...], file: Path, at: Any, races: Any, classes: Any,
+                     forms: dict[str, dict[Any, Any]]) -> None:
+    """Chiavi, confronti, razze e classi di una condizione e, ricorsivamente, delle alternative di `or`."""
+    for extra in sorted(set(c.model_extra or {}) - set(CONDITIONS)):  # le condizioni scritte in Python si riconoscono
+        report.add(ERROR, "trigger-condition-unknown", f"{where}: la condizione '{extra}' non esiste", file, at(*loc))
+    for field_, value in (("level", c.level), ("hp", c.hp), ("time", c.time), ("vnum", c.vnum), ("inroom", c.inroom), ("position", c.position),
+                          ("gold", c.gold), ("mana", c.mana), ("move", c.move), ("hit_points", c.hit_points)):
+        if value is not None and not CMP.fullmatch(str(value)):
+            report.add(ERROR, "trigger-condition-invalid", f"{where}: '{field_}: {value}' non e' un numero o un confronto (es. '>= 10')", file, at(*loc, field_))
+    if c.time is not None and (m := CMP.fullmatch(str(c.time))) and not 0 <= int(m[2]) <= 23:
+        report.add(ERROR, "trigger-condition-invalid", f"{where}: 'time: {c.time}' deve essere un'ora tra 0 e 23", file, at(*loc, "time"))
+    if c.has_effect and c.has_effect.upper() not in AffectedByFlags.__members__:
+        report.add(WARNING, "trigger-effect-unknown", f"{where}: l'effetto '{c.has_effect}' non e' tra quelli noti (AffectedByFlags)", file, at(*loc, "has_effect"))
+    if c.race and c.race not in races:
+        report.add(ERROR, "race-unknown", f"{where}: la razza '{c.race}' dell'if non esiste", file, at(*loc, "race"))
+    if c.class_ and c.class_ not in classes:
+        report.add(ERROR, "class-unknown", f"{where}: la classe '{c.class_}' dell'if non esiste", file, at(*loc, "class"))
+    _check_functions(report, where, c, file, at, loc, forms, classes)
+    for qid, want in (c.quest or {}).items():
+        if forms.get("quest") is not None and qid not in forms["quest"]:
+            report.add(ERROR, "trigger-quest-missing", f"{where}: quest: la quest '{qid}' non esiste", file, at(*loc, "quest", qid))
+        if str(want).strip().lower() not in ("none", "active", "ready", "done"):
+            report.add(ERROR, "trigger-condition-invalid", f"{where}: 'quest: {qid}: {want}' non e' uno stato (none, active, ready, done)", file, at(*loc, "quest", qid))
+    for var_name in c.var or {}:
+        if not re.fullmatch(r"\w+", var_name):
+            report.add(ERROR, "trigger-condition-invalid", f"{where}: 'var: {var_name}' non e' un nome di variabile valido", file, at(*loc, "var"))
+    if kind != "mob" and c.who == "i":
+        report.add(ERROR, "trigger-condition-invalid", f"{where}: 'who: i' vale solo per i mob", file, at(*loc, "who"))
+
+    for j, alt in enumerate(c.or_ or []):
+        _check_condition(report, where, kind, alt, (*loc, "or", j), file, at, races, classes, forms)
+
+
 def check_actions(report: Report, where: str, kind: str, actions: list[Any], file: Path, at: Any, path: tuple[Any, ...], races: Any, classes: Any,
-                   forms: dict[str, dict[Any, Any]]) -> None:
+                  forms: dict[str, dict[Any, Any]]) -> None:
     """Comandi, variabili e condizioni di una lista di azioni (anche dentro gli `if`)."""
 
     discover_commands()
     for k, action in enumerate(actions):
         here = (*path, k)
         if isinstance(action, IfBlock):
-            def check_condition(c: Condition, loc: tuple[Any, ...]) -> None:
-                """Chiavi, confronti, razze e classi di una condizione e, ricorsivamente, delle alternative di `or`."""
-                for extra in sorted(set(c.model_extra or {}) - set(CONDITIONS)):  # le condizioni scritte in Python si riconoscono
-                    report.add(ERROR, "trigger-condition-unknown", f"{where}: la condizione '{extra}' non esiste", file, at(*loc))
-                for field_, value in (("level", c.level), ("hp", c.hp), ("time", c.time), ("vnum", c.vnum), ("inroom", c.inroom), ("position", c.position),
-                                      ("gold", c.gold), ("mana", c.mana), ("move", c.move), ("hit_points", c.hit_points)):
-                    if value is not None and not CMP.fullmatch(str(value)):
-                        report.add(ERROR, "trigger-condition-invalid", f"{where}: '{field_}: {value}' non e' un numero o un confronto (es. '>= 10')", file, at(*loc, field_))
-                if c.time is not None and (m := CMP.fullmatch(str(c.time))) and not 0 <= int(m[2]) <= 23:
-                    report.add(ERROR, "trigger-condition-invalid", f"{where}: 'time: {c.time}' deve essere un'ora tra 0 e 23", file, at(*loc, "time"))
-                if c.has_effect and c.has_effect.upper() not in AffectedByFlags.__members__:
-                    report.add(WARNING, "trigger-effect-unknown", f"{where}: l'effetto '{c.has_effect}' non e' tra quelli noti (AffectedByFlags)", file, at(*loc, "has_effect"))
-                if c.race and c.race not in races:
-                    report.add(ERROR, "race-unknown", f"{where}: la razza '{c.race}' dell'if non esiste", file, at(*loc, "race"))
-                if c.class_ and c.class_ not in classes:
-                    report.add(ERROR, "class-unknown", f"{where}: la classe '{c.class_}' dell'if non esiste", file, at(*loc, "class"))
-                _check_functions(report, where, c, file, at, loc, forms, classes)
-                for qid, want in (c.quest or {}).items():
-                    if forms.get("quest") is not None and qid not in forms["quest"]:
-                        report.add(ERROR, "trigger-quest-missing", f"{where}: quest: la quest '{qid}' non esiste", file, at(*loc, "quest", qid))
-                    if str(want).strip().lower() not in ("none", "active", "ready", "done"):
-                        report.add(ERROR, "trigger-condition-invalid", f"{where}: 'quest: {qid}: {want}' non e' uno stato (none, active, ready, done)", file, at(*loc, "quest", qid))
-                for var_name in c.var or {}:
-                    if not re.fullmatch(r"\w+", var_name):
-                        report.add(ERROR, "trigger-condition-invalid", f"{where}: 'var: {var_name}' non e' un nome di variabile valido", file, at(*loc, "var"))
-                if kind != "mob" and c.who == "i":
-                    report.add(ERROR, "trigger-condition-invalid", f"{where}: 'who: i' vale solo per i mob", file, at(*loc, "who"))
-
-                for j, alt in enumerate(c.or_ or []):
-                    check_condition(alt, (*loc, "or", j))
-
-            c = action.if_
-            check_condition(c, (*here, "if"))
+            _check_condition(report, where, kind, action.if_, (*here, "if"), file, at, races, classes, forms)
             check_actions(report, where, kind, action.then, file, at, (*here, "then"), races, classes, forms)
             check_actions(report, where, kind, action.else_, file, at, (*here, "else"), races, classes, forms)
             continue

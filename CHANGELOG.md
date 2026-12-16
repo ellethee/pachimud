@@ -100,6 +100,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - `character/preferences.pref_flags` al posto di tre copie di `_prefs` nei comandi; nei parser MP `mptransfer`, `mpgoto` e `mpmovecorpse` condividono `_room_last`.
 - `Zone.files(pattern)`: i file di una zona (e delle sue estensioni) in ordine; sostituisce il doppio ciclo `paths` + `rglob` copiato in 11 punti (zone, mob, oggetti e 8 estensioni).
 - `clan_of`, `members_online` e `send_to_room` in `common/helpers/online.py` (e in `pachimud.api`): `expedition`, `joust` e `clanwar` ne avevano ciascuna una copia.
+- `content/triggercheck.py`: il controllo di una condizione `if` e' una funzione a parte (`_check_condition`), non piu' annidata in `check_actions`.
 - Tolto il comando `brew`, che rispondeva solo «Non ancora implementato».
 - `damage_stuff`: il danno perforante non rovina l'equipaggiamento (era già così, ora è documentato).
 - Tolta l'abilità `safe_fall`, che non faceva nulla.
