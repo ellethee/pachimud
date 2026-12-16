@@ -16,7 +16,6 @@ Registrazione: `spell_handler`, `object_handler`, `mob_special`, `object_special
 from __future__ import annotations
 
 from logging import getLogger
-from typing import TYPE_CHECKING
 
 from pachimud.character.saving import saves_spell
 from pachimud.command.wiz import IMPLEMENTOR, _find_char as find_character
@@ -48,9 +47,12 @@ from pachimud.skill.effects import _tell
 from pachimud.skill.effects import _room
 from pachimud.server.gmcp import italian_routes as routes
 
-if TYPE_CHECKING:
-    from pachimud.character.creature import Creature
-    from pachimud.skill.schema.loader_skill import LoaderSkill
+from pachimud.character.character import Character
+from pachimud.character.creature import Creature
+from pachimud.mob.mob import Mob
+from pachimud.object.object import Object
+from pachimud.skill.schema.loader_skill import LoaderSkill
+from pachimud.zone.room.room import Room
 
 log = getLogger(__name__)
 
@@ -71,6 +73,8 @@ __all__ = [
     "trigger_condition", "unregister_command", "breath_weapon", "breath_warning", "command_interceptor", "shop_handler", "unregister_breath_weapon", "breath_resistance",
     "unregister_command_interceptor", "unregister_shop_handler", "unregister_object_handler", "unregister_special", "unregister_spell_handler",
     "unregister_trigger_action", "unregister_trigger_condition", "vanish", "vitals_field",
+    # tipi, per annotare handler, comandi e spec_proc senza importare dai moduli interni
+    "Character", "Creature", "LoaderSkill", "Mob", "Object", "Room",
 ]
 
 

@@ -64,6 +64,18 @@ def test_api_facade_exposes_the_documented_names() -> None:
     assert all(callable(getattr(api, n)) or n.isupper() for n in api.__all__)  # le costanti (`IMPLEMENTOR`) non sono funzioni
 
 
+def test_api_exports_the_types_and_the_package_is_typed() -> None:
+    """Un'estensione annota handler e comandi con i tipi di `pachimud.api`, e i controlli di tipo leggono le annotazioni (PEP 561)."""
+    from importlib.resources import files
+
+    import pachimud.api as api
+    from pachimud.character.character import Character
+    from pachimud.character.creature import Creature
+
+    assert api.Creature is Creature and api.Character is Character and {"Mob", "Object", "Room", "LoaderSkill"} <= set(api.__all__)
+    assert files("pachimud").joinpath("py.typed").is_file()
+
+
 def test_api_heal_clamps_and_reports(monkeypatch: pytest.MonkeyPatch) -> None:
     from types import SimpleNamespace
 

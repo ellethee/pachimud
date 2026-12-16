@@ -55,6 +55,7 @@ anche dal nucleo: non copiare le loro dipendenze.
 | `apply_affect`, `revert_affect` | mette / toglie un effetto temporaneo con modificatori |
 | `get_character_target(chi, parola)` | il personaggio o mob visibile nella stanza che corrisponde alla parola |
 | `roll(n, facce, bonus)` | tiro di dadi |
+| `Creature`, `Character`, `Mob`, `Object`, `Room`, `LoaderSkill` | i tipi, per annotare handler, comandi e spec_proc senza importare dai moduli interni; il pacchetto e' tipizzato (`py.typed`), quindi `mypy` e `pyright` controllano l'estensione contro queste firme |
 | `unregister_spell_handler`, `unregister_object_handler`, `unregister_special(tipo, nome)`, `unregister_command`, `unregister_trigger_condition`, `unregister_trigger_action` | tolgono una registrazione |
 | `isolated_registries()` | contesto per i test: a fine blocco spariscono le registrazioni fatte dal codice che non e' di `pachimud` |
 

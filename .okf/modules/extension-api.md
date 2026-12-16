@@ -20,7 +20,7 @@ Elenco in `extensions:` di `pachimud.yaml` (`modulo` o `percorso:modulo`) e/o en
 ## File chiave
 | file | ruolo | simboli |
 |---|---|---|
-| `api.py` | ri-esporta decoratori/helper; `__all__` e' il contratto | `tell`, `echo_room`, `heal`, `gmcp_package` (registra anche la route `<name>.Get`), `isolated_registries` |
+| `api.py` | ri-esporta decoratori/helper e i tipi (`Creature`, `Character`, `Mob`, `Object`, `Room`, `LoaderSkill`); `__all__` e' il contratto; il pacchetto e' tipizzato (`py.typed`) e `examples/` e' controllato da pyright | `tell`, `echo_room`, `heal`, `gmcp_package` (registra anche la route `<name>.Get`), `isolated_registries` |
 | `hooks.py` | registri e regole generiche del nucleo per le estensioni | vedi tabella registri, `ZoneFile`, `pvp_error`, `death_no_hole`, `death_saved`, `quit_block` |
 | `extensions.py` | caricamento/ricarica | `load_extensions`, `definitions_paths`, `reload_extensions`, `module_names`, `ENTRY_POINT_GROUP="pachimud.extensions"` |
 | `registries.py` | operazioni su tutti i registri | `snapshot`, `restore`, `unregister_module`, `isolated` |

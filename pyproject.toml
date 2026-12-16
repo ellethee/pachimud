@@ -75,8 +75,10 @@ markers = [
 ]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "examples"]
+extraPaths = ["examples/brew", "examples/pacco_esempio", "examples/eventi", "examples/gather", "examples/wild"]  # le estensioni di esempio sono scritte contro `pachimud.api`: se la firma cambia, pyright lo dice qui
 exclude = ["**/__pycache__"]
+reportPrivateImportUsage = "none"  # dentro il repo i moduli si importano fra loro; la regola vale per chi importa da fuori (le estensioni usano `pachimud.api`)
 reportUnnecessaryTypeIgnoreComment = "error"  # un `# type: ignore` che non nasconde piu' nulla va tolto
 
 [tool.ruff]
