@@ -1,12 +1,15 @@
 """Fixture condivise dai test."""
 
+import asyncio
 import itertools
 import socket
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 import testdb
 
@@ -14,6 +17,26 @@ from pachimud.zone.room.room import VOID_ROOM
 
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import GenericProto
+
+
+@pytest.fixture(autouse=True)
+def _close_async_engines(monkeypatch: pytest.MonkeyPatch):
+    """Chiude a fine test gli `AsyncEngine` che il test non ha chiuso: i loro thread di `aiosqlite` restavano vivi, e quando la
+    connessione veniva raccolta davanti a un loop gia' chiuso comparivano gli avvisi `Event loop is closed` (attribuiti a un test a caso)."""
+    engines: list[AsyncEngine] = []
+    original = AsyncEngine.__init__
+
+    def tracked(self: AsyncEngine, *args: Any, **kwargs: Any) -> None:
+        original(self, *args, **kwargs)
+        engines.append(self)
+
+    monkeypatch.setattr(AsyncEngine, "__init__", tracked)
+    yield
+    for engine in engines:
+        try:
+            asyncio.run(engine.dispose())
+        except RuntimeError:  # un test async con il loop ancora in corsa: lo chiude il suo codice
+            pass
 
 
 @pytest.fixture(autouse=True)
