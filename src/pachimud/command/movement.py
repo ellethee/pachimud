@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 from logging import getLogger
 from random import randint
 
@@ -21,6 +21,7 @@ from pachimud.character.saving import max_level
 from pachimud.transport.service import board as board_transport
 
 if TYPE_CHECKING:
+    from pachimud.mob.mob import Mob
     from pachimud.zone.room.room import Room
 
 log = getLogger(__name__)
@@ -262,7 +263,7 @@ def mount(character: Creature, target: Critter, *_: str) -> None:
         ch.position = Position.SITTING
     elif ride_check(ch, 50):
         if hasattr(target, "tied_by"):
-            target.tied_by = None  # type: ignore[attr-defined]  # chi l'aveva legata la scioglie salendo
+            cast("Mob", target).tied_by = None  # chi l'aveva legata la scioglie salendo
         ch.mounted_on = target
         target.ridden_by = ch
         ch.qrm(to_me="commands.movement.mount.player.start", to_target=(target, "commands.movement.mount.target.start"),

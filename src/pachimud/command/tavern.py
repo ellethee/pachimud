@@ -4,6 +4,7 @@ Non e' un sistema di negozi a parte: il piatto del giorno e' uno dei cibi (`FOOD
 stanza, scelto in base al giorno di gioco, e costa quanto lo venderebbe lui (`shop.buy_price`). La taverna serve sempre, h24
 (niente orari di apertura del negozio)."""
 
+from pachimud.object.object import Object
 from pachimud.character.creature import Creature
 from pachimud.common.helpers.target import get_character_target
 from pachimud.shop import keeper as shop
@@ -21,7 +22,7 @@ DRINK_WORDS = ("bere", "drink")
 """Le parole di `offro`: cosa si offre (in italiano e in inglese)."""
 
 
-def _dish(ch: Creature) -> tuple[Creature, object, int] | None:
+def _dish(ch: Creature) -> tuple[Creature, Object, int] | None:
     """`(negoziante, piatto del giorno, prezzo)` della taverna in cui e' `ch`; `None` (dicendolo) se la stanza non e' una taverna
     o non c'e' un piatto."""
     if not room_has_flag(ch.room, "TAVERN"):
@@ -30,16 +31,17 @@ def _dish(ch: Creature) -> tuple[Creature, object, int] | None:
     keeper = shop.keeper_in_room(ch)
     if keeper is not None:
         shop.ensure_stock(keeper)
-    dishes = [o for vnum in (shop.shop_of(keeper).produces if keeper else []) for o in keeper.inventory  # type: ignore[union-attr]
-              if o.vnum == vnum and o.proto.object_type == "FOOD" and o.cost >= 0]
-    if keeper is None or not dishes:
+    proto = shop.shop_of(keeper) if keeper is not None else None
+    dishes = [] if keeper is None or proto is None else [o for vnum in proto.produces for o in keeper.inventory
+                                                          if o.vnum == vnum and o.proto.object_type == "FOOD" and o.cost >= 0]
+    if keeper is None or proto is None or not dishes:
         ch.message(ch.t(f"{P}.errors.no_dish"))
         return None
     clock = getattr(ch.srv, "game_time", None)
     today = clock() if clock else None
     index = (getattr(today, "month", 0) * 35 + getattr(today, "day", 0)) % len(dishes)
     dish = dishes[index]
-    return keeper, dish, max(0, shop.buy_price(shop.shop_of(keeper), ch, dish.cost))  # type: ignore[arg-type]
+    return keeper, dish, max(0, shop.buy_price(proto, ch, dish.cost))
 
 
 def _pay(ch: Creature, keeper: Creature, price: int) -> bool:
@@ -65,7 +67,7 @@ def menu(character: Creature, *_: str) -> None:
     """
     if (found := _dish(character)) is not None:
         _keeper, dish, price = found
-        character.tell(character.t(f"{P}.menu.dish", dish=dish.short_description, price=price))  # type: ignore[attr-defined]
+        character.tell(character.t(f"{P}.menu.dish", dish=dish.short_description, price=price))
 
 
 @command("meal")
@@ -81,7 +83,7 @@ def meal(character: Creature, *_: str) -> None:
         _feed(ch, meal=True)
 
         objectives.add(ch, "meals")  # GAMBERO ROSSO
-        ch.qrm(to_me=f"{P}.meal.player", to_room=f"{P}.meal.room", params={"dish": dish.short_description, "price": price})  # type: ignore[attr-defined]
+        ch.qrm(to_me=f"{P}.meal.player", to_room=f"{P}.meal.room", params={"dish": dish.short_description, "price": price})
 
 
 @command("treat")
@@ -105,4 +107,4 @@ def treat(character: Creature, *words: str) -> None:
         _feed(target, meal=is_meal)
         kind = "meal" if is_meal else "drink"
         ch.qrm(to_me=f"{P}.treat.{kind}.player", to_target=(target, f"{P}.treat.{kind}.target"), to_room=f"{P}.treat.{kind}.room",
-               params={"dish": dish.short_description, "price": price})  # type: ignore[attr-defined]
+               params={"dish": dish.short_description, "price": price})

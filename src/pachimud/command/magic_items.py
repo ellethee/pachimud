@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from random import randint
 
+from pachimud.object.schema.loader_object import WandProto
 from pachimud.character.creature import Creature
 from pachimud.character.equipment import unequip
 from pachimud.character.classes.abilities import has_ability
@@ -158,9 +159,9 @@ def use_cmd(character: Creature, *words: str) -> None:
 
 def _use_staff(ch: Creature, stick: Object) -> None:
     ch.qrm(to_me="commands.actions.use.player.tap", to_room="commands.actions.use.room.tap", params={"object": stick.short_description})
-    spell = _spell(ch, stick.proto.spell or "")  # type: ignore[attr-defined]
+    spell = _spell(ch, stick.proto_as(WandProto).spell or "")
     # il bastone non controlla la stanza PEACEFUL (a differenza della bacchetta): consuma la carica e lascia fare a `damage`
-    charges = stick.state.get("charges", stick.proto.charges)  # type: ignore[attr-defined]
+    charges = stick.state.get("charges", stick.proto_as(WandProto).charges)
     if charges <= 0:
         ch.message(ch.t("commands.actions.use.errors.staff_powerless"))
         return
@@ -169,7 +170,7 @@ def _use_staff(ch: Creature, stick: Object) -> None:
         return
     for victim in list(ch.room.characters_present):
         if not spell.violent or (victim is not ch and can_fight(ch, victim)):
-            run_effects(spell, ch, victim, stick.proto.level)  # type: ignore[attr-defined]
+            run_effects(spell, ch, victim, stick.proto_as(WandProto).level)
             _start_fight_after_cast(ch, spell, victim)
     set_wait(ch, violence_pulses(ch))
 
@@ -180,13 +181,13 @@ def _use_wand(ch: Creature, stick: Object, word: str) -> None:
     if victim is None and obj is None:
         ch.message(ch.t("commands.actions.use.errors.point_what"))
         return
-    what = victim.name if victim else obj.short_description  # type: ignore[union-attr]
+    what = victim.name if victim else obj.short_description if obj else ""
     ch.qrm(to_me="commands.actions.use.player.point", to_room="commands.actions.use.room.point",
            params={"object": stick.short_description, "target": what})
-    spell = _spell(ch, stick.proto.spell or "")  # type: ignore[attr-defined]
+    spell = _spell(ch, stick.proto_as(WandProto).spell or "")
     if spell is not None and (spell.violent and check_peaceful(ch, IMPOLITE) or victim is not None and _no_pk(ch, spell, victim)):
         return
-    charges = stick.state.get("charges", stick.proto.charges)  # type: ignore[attr-defined]
+    charges = stick.state.get("charges", stick.proto_as(WandProto).charges)
     if charges <= 0:
         ch.message(ch.t("commands.actions.use.errors.wand_powerless"))
         return
@@ -194,8 +195,8 @@ def _use_wand(ch: Creature, stick: Object, word: str) -> None:
     if _no_magic(ch) or spell is None:
         return
     if victim is not None:
-        run_effects(spell, ch, victim, stick.proto.level)  # type: ignore[attr-defined]
+        run_effects(spell, ch, victim, stick.proto_as(WandProto).level)
         _start_fight_after_cast(ch, spell, victim)
     elif obj is not None:
-        run_object_effects(spell, ch, obj, stick.proto.level)  # type: ignore[attr-defined]
+        run_object_effects(spell, ch, obj, stick.proto_as(WandProto).level)
     set_wait(ch, violence_pulses(ch))

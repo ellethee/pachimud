@@ -230,9 +230,9 @@ class Character(Creature):
     _linked: list[Character] = field(default_factory=list, init=False, repr=False, compare=False)
     """Personaggi con cui si e' scambiato qualcosa (`link_for_save`) e che non sono ancora stati salvati insieme a questo."""
 
-    def __setattr__(self, name: str, value: object) -> None:
-        if name in _CAPPED and not 0 <= value <= MAX_COUNTER:  # type: ignore[operator]  # il solo punto da cui passa ogni guadagno o perdita
-            value = cap_counter(value, name, getattr(self, "name", "?"))  # type: ignore[arg-type]
+    def __setattr__(self, name: str, value: Any) -> None:
+        if name in _CAPPED and not 0 <= value <= MAX_COUNTER:  # il solo punto da cui passa ogni guadagno o perdita
+            value = cap_counter(value, name, getattr(self, "name", "?"))
         super().__setattr__(name, value)
         # le modifiche in place delle collezioni salvate non passano di qui: le vede `save_if_dirty` confrontando
         # lo stato di `_PERSISTED_COLLECTIONS` con quello dell'ultimo salvataggio; `id` lo assegna il salvataggio stesso

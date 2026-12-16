@@ -5,6 +5,7 @@ from __future__ import annotations
 from random import randint
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import is_player
 from pachimud.character.equipment import flags
 from pachimud.character.leveling import number_of_classes
 from pachimud.character.saving import max_level
@@ -29,10 +30,10 @@ def ego_clash(ch: Creature, item: Object, bonus: int = 0) -> int:
     extra = flags(item, extra=True)
     if ("ANTI_GOOD" in extra or "ANTI_EVIL" in extra) and -350 < ch.alignment < 350:  # solo i neutrali
         obj_ego += obj_ego // 4
-    if ch.is_mob:
+    if not is_player(ch):
         p_ego = 10000
     else:
-        p_ego = max_level(ch) + number_of_classes(ch)  # type: ignore[arg-type]
+        p_ego = max_level(ch) + number_of_classes(ch)
         if p_ego > 40:
             p_ego = 588 + (p_ego - 40) * 2
         elif p_ego > 30:

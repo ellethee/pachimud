@@ -28,7 +28,7 @@ def clear_path(room: Room, direction: Direction) -> Room | None:
     zona, non e' chiusa e la stanza di la' ha l'uscita opposta che torna qui (niente uscite a senso unico)."""
     exit_ = room.exits.get(direction)
     target = exit_.target_room if exit_ else None
-    if target is None or target.is_void or exit_.door_flag != DoorFlag.NONE and not exit_.is_open:  # type: ignore[union-attr]
+    if exit_ is None or target is None or target.is_void or exit_.door_flag != DoorFlag.NONE and not exit_.is_open:
         return None
     if getattr(room, "zone_id", 0) != getattr(target, "zone_id", 0):
         return None

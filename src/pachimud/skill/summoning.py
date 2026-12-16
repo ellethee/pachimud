@@ -20,6 +20,7 @@ from pachimud.mob.extract import extract_mob
 from pachimud.skill.polymorph import load_forms
 
 if TYPE_CHECKING:
+    from pachimud.mob.mob import Mob
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
@@ -64,14 +65,14 @@ def _duration(effect: dict[str, Any], caster: Creature) -> int:
     return 24 * caster.charisma // 11 if caster.charisma else 24 * 18  # `follow_time`
 
 
-def adopt(skill_id: str, caster: Creature, mob: Creature, duration: int, limit: bool = True) -> bool:
+def adopt(skill_id: str, caster: Creature, mob: Mob, duration: int, limit: bool = True) -> bool:
     """Il mob evocato segue `caster`, affascinato per `duration` tick; se i seguaci sono gia' troppi rifiuta (`refuses` e
     `refuses.room` della magia) e ritorna `False`. `limit=False`: nessun limite di seguaci (il golem)."""
     if limit and too_many_followers(caster):
         caster.message(caster.t(f"skill:{skill_id}.refuses", target=mob.name))
         caster.room.echo(f"skill:{skill_id}.refuses.room", exclude=[caster], actor=caster, player=caster.name, target=mob.name)
 
-        extract_mob(mob)  # type: ignore[arg-type]  # niente mob evocato orfano e permanente
+        extract_mob(mob)  # niente mob evocato orfano e permanente
         return False
     if mob.following is not None:
         stop_follower(mob)

@@ -67,8 +67,10 @@ def keeper_intercepts(character: Creature, func: CommandWithInfos, args: list[st
     """Il negoziante nella stanza (in qualunque stanza) rifiuta di essere attaccato e le magie."""
     if (keeper := shop.keeper_in_room(character, in_shop_room=False)) is None:
         return False
+    if (proto := shop.shop_of(keeper)) is None:
+        return False
     if func.name in ATTACKS and args and any(k.startswith(args[0].lower()) for k in getattr(keeper, "keywords", "").lower().split()):
-        match shop.shop_of(keeper).attacked_reaction:  # type: ignore[union-attr]
+        match proto.attacked_reaction:
             case "warn":
                 shop.tell(keeper, character, "attacked_warn")
             case "insult":

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.object.schema.loader_object import ArmorProto, WeaponProto
 from pachimud.config.schema.pachimud import InvasionsConfig
 from pachimud.skill.followers import tables
 from pachimud.api import apply_affect
@@ -35,12 +36,13 @@ def quote(ch: Creature, obj: Object) -> tuple[str, int, int]:
     """Cosa si riparerebbe di `obj`: `(chiave dell'esito, punti recuperati, prezzo)`; l'esito e' `ok`, `not_repairable` o `nothing`."""
     kind, cfg = obj.proto.object_type, _config(ch)
     if kind == "ARMOR":
-        base = getattr(obj.proto, "max_armor_class", None) or obj.proto.armor_class  # type: ignore[union-attr]
-        decay = obj.proto.decay_percent  # type: ignore[union-attr]
+        proto = obj.proto_as(ArmorProto)
+        base = proto.max_armor_class or proto.armor_class
+        decay = proto.decay_percent
         target = max(1, base * (100 - decay * (obj.state.get("repairs", 0) + 1)) // 100) if decay else base
         points = target + (cfg.reforge_armor_bonus if obj.is_reforged else 0) - obj.armor_class  # il bonus della riforgiatura si ripara anche lui
     elif kind == "WEAPON":
-        base, points = max(1, obj.proto.die_size), obj.state.get("wear", 0)  # type: ignore[union-attr]
+        base, points = max(1, obj.proto_as(WeaponProto).die_size), obj.state.get("wear", 0)
     else:
         return "not_repairable", 0, 0
     if points <= 0:
@@ -86,7 +88,7 @@ def reforge(ch: Creature, obj: Object) -> tuple[str, int]:
     if kind == "ARMOR":
         obj.overrides["armor_class"] = obj.armor_class + cfg.reforge_armor_bonus
     else:
-        obj.overrides["die_size"] = obj.overrides.get("die_size", obj.proto.die_size) + cfg.reforge_weapon_bonus  # type: ignore[union-attr]
+        obj.overrides["die_size"] = obj.overrides.get("die_size", obj.proto_as(WeaponProto).die_size) + cfg.reforge_weapon_bonus
     obj.state["reforged"] = True
     return "ok", price
 

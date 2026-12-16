@@ -178,7 +178,7 @@ def throw_object(item: Object, direction: Direction, start: Room) -> None:
     while distance < MAX_THROW:
         exit_ = room.exits.get(direction)
         target = exit_.target_room if exit_ else None
-        if target is None or target.is_void or exit_.door_flag != DoorFlag.NONE and not exit_.is_open:  # type: ignore[union-attr]
+        if exit_ is None or target is None or target.is_void or exit_.door_flag != DoorFlag.NONE and not exit_.is_open:
             break
         if distance:
             _echo(room, "object_flies_from", obj=name, direction=came_from)

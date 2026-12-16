@@ -13,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace as NS
-from typing import Any
+from typing import Any, cast
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from skill_action_snapshot import NOW, ROLL, ROOM, Screen, server  # noqa: E402 (prima di pachimud: forza `randint`)
@@ -193,7 +193,7 @@ def snapshot() -> dict[str, Any]:
         armor: list[Any] = []
         real_armor = hides.armor_values
         hides.armor_values = lambda *a: armor.append(real_armor(*a)) or armor[-1]
-        field_skills._tan(ch, NS(state={"race": "human", "level": 40}, short_description="una carcassa"), "jacket")
+        field_skills._tan(ch, cast(Any, NS(state={"race": "human", "level": 40}, short_description="una carcassa")), "jacket")  # una carcassa finta: `_tan` legge solo `state`
         hides.armor_values = real_armor
         out.setdefault("tan", {})[key(combo)] = [armor, *lines(ch)]
         for level in (5, 20):

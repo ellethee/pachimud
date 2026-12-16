@@ -1,12 +1,15 @@
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypeVar, cast
 
 from pachimud.object.schema.loader_object import (
-    ContainerProto, FoodProto, GenericProto, LightProto, MoneyProto, ObjectProto, ScrollProto,
+    ContainerProto, FoodProto, GenericProto, LightProto, MoneyProto, ObjectBaseProto, ObjectProto, ScrollProto,
 )
 from pachimud.zone.room.schema.loader_room import ExtraDescriptionProto
 from pachimud.zone.room.flag_helpers import canonical_flag
+
+ProtoT = TypeVar("ProtoT", bound=ObjectBaseProto)
+"""Un tipo di prototipo (`TrapProto`...), per `Object.proto_as`."""
 
 
 @dataclass(slots=True, eq=False, weakref_slot=True)
@@ -27,6 +30,11 @@ class Object:
     """Stato variabile (es. `hours` rimaste a una torcia, `charges` di una bacchetta)."""
     contents: list["Object"] = field(default_factory=list)
     """Oggetti contenuti (solo per i contenitori)."""
+
+    def proto_as(self, kind: type[ProtoT]) -> ProtoT:
+        """Il prototipo come `kind` (`TrapProto`, `BoardProto`...), per i tipi: serve a chi sa gia' di che oggetto si tratta
+        (`is_trap`, la bacheca di `board`). Non controlla nulla a runtime: i campi che non ci sono danno `AttributeError`."""
+        return cast(ProtoT, self.proto)
 
     def _get(self, name: str) -> Any:
         """Valore di `name`: l'override dell'istanza se c'e', altrimenti quello del prototipo."""

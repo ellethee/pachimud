@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING
 
+from pachimud.object.schema.loader_object import ArmorProto, WandProto
 from pachimud.character.equipment import barbarian_refuses
 from pachimud.character.light import can_see_obj
 from pachimud.character.saving import is_immortal
@@ -320,9 +321,9 @@ def shopping_sell(keeper: Creature, ch: Creature, words: list[str]) -> None:
     cost = item.cost
     kind = item.proto.object_type
     if kind in ("WAND", "STAFF"):  # il valore cala con le cariche usate
-        cost = int(cost * item.charges / item.proto.max_charges) if item.proto.max_charges else 0  # type: ignore[attr-defined]
+        cost = int(cost * item.charges / item.proto_as(WandProto).max_charges) if item.proto_as(WandProto).max_charges else 0
     elif kind == "ARMOR":  # e con l'usura
-        cost = int(cost * item.armor_class / item.proto.armor_class) if item.proto.armor_class else 0  # type: ignore[attr-defined]
+        cost = int(cost * item.armor_class / item.proto_as(ArmorProto).armor_class) if item.proto_as(ArmorProto).armor_class else 0
     item.overrides["cost"] = cost
     ch.room.echo("commands.shop.sell.room.sold", exclude=[ch], player=ch.name, object=item.short_description)
     payout = max(0, sell_price(shop, ch, cost))

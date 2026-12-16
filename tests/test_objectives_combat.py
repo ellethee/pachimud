@@ -111,9 +111,9 @@ def test_sarto(fake_world: Any, monkeypatch: pytest.MonkeyPatch, adds: list[tupl
     world, room, _ = fake_world
     ch = _pg(world, room)
     world.object_manager = NS(get_new_instance=lambda vnum: (_ for _ in ()).throw(ValueError()))
-    corpse = NS(state={"race": "orc", "level": 45}, short_description="un cadavere")
+    corpse: Any = NS(state={"race": "orc", "level": 45}, short_description="un cadavere")  # finto: `_tan` legge solo `state`
     field_skills._tan(ch, corpse, "bag")
-    corpse2 = NS(state={"race": "orc", "level": 10}, short_description="un cadavere")
+    corpse2: Any = NS(state={"race": "orc", "level": 10}, short_description="un cadavere")
     field_skills._tan(ch, corpse2, "bag")
     assert adds == [("adept_skinned", 1)]
 

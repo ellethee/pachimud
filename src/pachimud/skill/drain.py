@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pachimud.character.creature import is_mob
+from pachimud.character.creature import is_mob, is_player
 from pachimud.character.equipment import mods_mask
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.saving import is_immortal, max_level, saves_spell
@@ -34,10 +34,10 @@ def _lose_level(victim: Creature, gainer: Creature) -> None:
     """Un giocatore perde un livello (`drop_level` nella sua classe migliore); un mob un livello di punti ferita e di
     esperienza (che va a `gainer`) e prende `+1` di tiro per colpire (`hitroll+1`, che per lui e' un bonus)."""
 
-    if not victim.is_mob:
+    if is_player(victim):
         levels = victim.levels
         if levels:
-            drop_level(victim, max(levels, key=lambda c: levels[c]))  # type: ignore[arg-type]
+            drop_level(victim, max(levels, key=lambda c: levels[c]))
         return
     lv = max(1, max_level(victim))
     tmp = victim.hit_points_max // lv

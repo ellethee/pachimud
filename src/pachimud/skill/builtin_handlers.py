@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pachimud.character.creature import has_skills
+from pachimud.character.creature import has_skills, is_player
 from pachimud.character.saving import LOW_IMMORTAL, is_immortal, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, everyone, hit_or_miss
@@ -124,9 +124,9 @@ def _dispel(skill: LoaderSkill, caster: Creature, victim: Creature, own_side_evi
         return
     if not saves_spell(victim, "spell"):
         _wmsg(skill, "banish", caster, victim)
-        if not caster.is_mob and victim.is_mob:
+        if is_player(caster) and victim.is_mob:
             exp = victim.experience // 2
-            gain_exp(caster, exp if own_side_evil else min(exp, 50000))  # type: ignore[arg-type]
+            gain_exp(caster, exp if own_side_evil else min(exp, 50000))
         if victim.is_mob:
             _extract(victim)
     elif own_side_evil:

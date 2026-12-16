@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from random import randint
 
+from pachimud.object.object import Object
 from pachimud.character import hides
 from pachimud.character.creature import Creature, has_skills
 from pachimud.character.enums import Position
@@ -176,15 +177,15 @@ def tan_cmd(character: Creature, word: str | None = None, kind: str | None = Non
         _tan(ch, corpse, kind.lower())
 
 
-def _tan(ch: Creature, corpse: object, kind: str) -> None:
+def _tan(ch: Creature, corpse: Object, kind: str) -> None:
     """La parte riuscita di `tan`: l'oggetto di cuoio con la CA che dipende dal livello e dalla razza del morto."""
-    race, level = corpse.state["race"], corpse.state["level"]  # type: ignore[attr-defined]
+    race, level = corpse.state["race"], corpse.state["level"]
     hide, halve = hides.hide_for(race)
     acapply, acbonus = hides.armor_values(level, halve, kind, max((c.tan_bonus for c in classes_of(ch).values()), default=0))
     if level >= 41:  # SARTO: cadavere di un mob di livello minimo adepto
 
         objectives.add(ch, "adept_skinned")
-    corpse.state["level"] = 0  # type: ignore[attr-defined]
+    corpse.state["level"] = 0
     try:
         item = ch.srv.object_manager.get_new_instance(hides.KINDS[kind][0])
     except (ValueError, AttributeError):
@@ -200,7 +201,7 @@ def _tan(ch: Creature, corpse: object, kind: str) -> None:
             item.overrides.update(armor_class=acapply, affects={"ARMOR": -acbonus})
         ch.inventory.append(item)
     ch.qrm(to_me="skill:tan.player.done", to_room="skill:tan.room.done",
-           params={"object": corpse.short_description, "kind": ch.t(f"skill:tan.kind.{kind}")})  # type: ignore[attr-defined]
+           params={"object": corpse.short_description, "kind": ch.t(f"skill:tan.kind.{kind}")})
     set_wait(ch, violence_pulses(ch))
 
 

@@ -4,6 +4,8 @@ import socket
 import sqlite3
 from pathlib import Path
 
+import pytest
+
 import yaml
 from typer.testing import CliRunner
 
@@ -81,6 +83,7 @@ def test_cartelle_non_scrivibili_sono_errori(tmp_path: Path) -> None:
     assert levels(check_folders(cfg)) == {"log": OK, "segnalazioni": ERROR}
 
 
+@pytest.mark.filterwarnings("ignore::pytest.PytestUnhandledThreadExceptionWarning")  # aiosqlite: con un file che non si apre il thread di connessione puo' scrivere a loop gia' chiuso
 def test_comando_doctor_esce_con_1_se_ci_sono_errori(tmp_path: Path) -> None:
     """Un database che non si raggiunge: stampa le righe ed esce con 1; con il database a posto esce con 0."""
     runner = CliRunner()

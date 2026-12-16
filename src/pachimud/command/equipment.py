@@ -3,6 +3,7 @@
 import re
 from random import randint
 
+from pachimud.object.schema.loader_object import DrinkConProto
 from pachimud.character import equipment as eq
 from pachimud.character.creature import Creature
 from pachimud.character.look import object_marks
@@ -270,7 +271,7 @@ def _drink(ch: Creature, item: Object, fountain: bool, sip: bool = False) -> Non
             apply_poison(ch, 3 if sip else amount * 3)
         if not getattr(item.proto, "permanent", False):
             _remove_liquid(item, amount)
-        if item.units <= 0 and item.proto.capacity < 20 and item in ch.inventory:  # type: ignore[attr-defined]
+        if item.units <= 0 and item.proto_as(DrinkConProto).capacity < 20 and item in ch.inventory:
             ch.inventory.remove(item)  # una piccola fiala si butta via quando e' vuota
 
 

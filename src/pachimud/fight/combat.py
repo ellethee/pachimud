@@ -501,10 +501,11 @@ def group_gain(ch: Creature, victim: Creature) -> None:
             master = m.following
             exp = exp_for_kill(master, victim, share * ave_level(m) // 2, cap)
             master.message(master.t("fight.exp_pet", exp=exp, pet=m.name))
-            gain_exp(master, exp)  # type: ignore[arg-type]
+            if is_player(master):
+                gain_exp(master, exp)
             change_alignment(m, victim)
             continue
-        if m.is_mob or is_immortal(m):
+        if not is_player(m) or is_immortal(m):
             continue
         exp = share * ave_level(m)
         if pcs:
@@ -517,7 +518,7 @@ def group_gain(ch: Creature, victim: Creature) -> None:
             from pachimud import objectives
 
             objectives.add(m, "group_exp", exp)
-        gain_exp(m, exp)  # type: ignore[arg-type]
+        gain_exp(m, exp)
         change_alignment(m, victim)
 
 
@@ -527,7 +528,7 @@ _EVIL_RACES = {"orc", "goblin", "troll", "dark_dwarf", "deep_gnome"}
 
 def _faith_check(ch: Creature, change: int) -> None:
     """Chi ha una classe con una via (`faith:` della classe: druidi, paladini e ranger) e devia e' avvisato e poi perde un livello; `change` e' lo spostamento che sta per essere applicato."""
-    if ch.is_mob:
+    if not is_player(ch):
         return
     old, new = abs(ch.alignment), abs(ch.alignment - change)
     for cid, cls in list(classes_of(ch).items()):
@@ -540,7 +541,7 @@ def _faith_check(ch: Creature, change: int) -> None:
             continue
         ch.tell(ch.t("fight.align.stray"), *(ch.t(f"fight.align.step{i}") for i in steps_hit))
         if 3 in steps_hit:
-            drop_level(ch, cid)  # type: ignore[arg-type]
+            drop_level(ch, cid)
 
 
 def change_alignment(ch: Creature, victim: Creature) -> None:
@@ -566,13 +567,13 @@ def change_alignment(ch: Creature, victim: Creature) -> None:
 def _excommunicate(ch: Creature) -> None:
     """Dopo lo spostamento chi esce dalla via cambia classe (`faith.convert` della classe: il druido oltre +-600 diventa chierico, il
     paladino sotto 350 e il ranger sotto -350 guerriero)."""
-    if ch.is_mob:
+    if not is_player(ch):
         return
     for old, cls in list(classes_of(ch).items()):
         if cls.faith is None or (convert := cls.faith.convert) is None or old not in ch.levels:
             continue
         if (abs(ch.alignment) > convert.beyond) if convert.beyond is not None else (ch.alignment < (convert.below or 0)):
-            change_class(ch, old, convert.to)  # type: ignore[arg-type]
+            change_class(ch, old, convert.to)
             ch.message(ch.t(f"fight.align.excommunicated.{old}"))
 
 
@@ -587,9 +588,11 @@ def reward(ch: Creature, victim: Creature) -> None:
     if ch.grouped and len(group_members(ch)) > 1:
         group_gain(ch, victim)
         return
+    if not is_player(ch):  # un mob non guadagna (gia' escluso sopra): serve ai tipi
+        return
     exp = exp_for_kill(ch, victim)
     ch.message(ch.t("fight.exp", exp=exp))
-    gain_exp(ch, exp)  # type: ignore[arg-type]
+    gain_exp(ch, exp)
     change_alignment(ch, victim)
 
 
@@ -636,11 +639,11 @@ def flee(ch: Creature) -> bool:
 
         for mob in pursuers:
             start_hunt(mob, ch)
-    if panic and victim is not None and not ch.is_mob and ave_level(ch) > 3 and has_ability(ch, "panic_flee"):
+    if panic and victim is not None and is_player(ch) and ave_level(ch) > 3 and has_ability(ch, "panic_flee"):
         from pachimud.character.leveling import gain_exp  # in funzione: rompe un ciclo di import
 
         loose = max(1, (ave_level(ch) - ave_level(victim)) * max(ch.levels.values()))
-        gain_exp(ch, -loose)  # type: ignore[arg-type]
+        gain_exp(ch, -loose)
     return True
 
 

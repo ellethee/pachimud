@@ -12,6 +12,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, cast
 
+from pachimud.character.creature import is_player
 from pachimud.trigger.schema import MP_VERBS
 from pachimud.fight.combat import group_members
 from pachimud.character import equipment as eq
@@ -676,7 +677,8 @@ def _give(name: str, args: list[str], ctx: Ctx) -> None:
     for who in group:
         if name == "mpgiveexp":
             who.message(who.t("fight.exp", exp=amount))
-            gain_exp(who, amount)  # type: ignore[arg-type]
+            if is_player(who):
+                gain_exp(who, amount)
         else:
             who.gold += amount
             who.message(who.t("trigger.money", gold=amount))

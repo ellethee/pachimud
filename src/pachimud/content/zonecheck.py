@@ -49,8 +49,8 @@ def check_exits(report: Report, rooms: Store, strict: bool = False) -> None:
                 continue
             back = target[3].exits.get(_opposite(direction))
             if back is not None and back.target_vnum == vnum:
-                if vnum < ex.target_vnum:  # type: ignore[operator]  # ogni coppia una sola volta
-                    _check_pair(report, vnum, direction.lower(), ex, ex.target_vnum, back, file, at)  # type: ignore[arg-type]
+                if ex.target_vnum is not None and vnum < ex.target_vnum:  # ogni coppia una sola volta
+                    _check_pair(report, vnum, direction.lower(), ex, ex.target_vnum, back, file, at)
             elif not any(b.target_vnum == vnum for b in target[3].exits.values()):
                 note = " (uscita nascosta)" if secret else ""
                 report.add(WARNING, "exit-one-way", f"stanza {vnum}, uscita {direction.lower()}: la stanza {ex.target_vnum} non ha nessuna uscita che torna qui{note}", file, at("target_vnum"))

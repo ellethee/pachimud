@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.object.schema.loader_object import BoardProto
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.saving import max_level
@@ -77,27 +78,27 @@ MAX_NOTE_LENGTH = 1024
 
 async def _write_board(ch: Character, board: Object, title: str) -> None:
     """Controlli, editor e salvataggio nel DB."""
-    proto, srv = board.proto, ch.srv
+    proto, srv = board.proto_as(BoardProto), ch.srv
     boards = store(srv)
     await boards.ensure_loaded(srv)
     msgs = boards.messages(_id(board))
     title = title.strip()
-    if max_level(ch) < proto.min_write_level:  # type: ignore[attr-defined]
+    if max_level(ch) < proto.min_write_level:
         ch.message(ch.t(f"{P}.errors.write_level"))
-    elif len(msgs) >= proto.max_messages:  # type: ignore[attr-defined]
+    elif len(msgs) >= proto.max_messages:
         ch.message(ch.t(f"{P}.errors.full"))
     elif not title:
         ch.message(ch.t(f"{P}.write.no_title"))
     else:
         ch.room.echo(f"{P}.room.writes", exclude=[ch], player=ch.name)
-        text = await ch.player.edit_text(ch.t(f"{P}.write.intro"), max_length=proto.max_length)  # type: ignore[union-attr,attr-defined]
-        if text and len(boards.messages(_id(board))) < proto.max_messages:  # type: ignore[attr-defined]
+        text = await ch.player.edit_text(ch.t(f"{P}.write.intro"), max_length=proto.max_length)
+        if text and len(boards.messages(_id(board))) < proto.max_messages:
             await boards.add(srv, _id(board), ch.name, title, text)
             ch.message(ch.t(f"{P}.write.stored"))
 
 
 def _read_level(ch: Creature, board: Object) -> bool:
-    return max_level(ch) >= board.proto.min_read_level  # type: ignore[attr-defined]
+    return max_level(ch) >= board.proto_as(BoardProto).min_read_level
 
 
 def _show(ch: Creature, board: Object) -> None:
@@ -172,7 +173,7 @@ def board_commands(character: Creature, func: CommandWithInfos, args: list[str])
         _read(character, board, word)
         return True
     if func.name == "remove" and is_uint(word) and int(word) > 0:
-        if max_level(character) < board.proto.min_remove_level:  # type: ignore[attr-defined]
+        if max_level(character) < board.proto_as(BoardProto).min_remove_level:
             return False  # `remove` serve anche a togliersi l'equipaggiamento di dosso
         _remove(character, board, int(word))
         return True

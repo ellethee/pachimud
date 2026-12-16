@@ -11,6 +11,7 @@ from itertools import cycle, islice
 from math import ceil
 from typing import TYPE_CHECKING, Any
 
+from pachimud.character.creature import is_mob
 from pachimud.api import apply_affect
 from pachimud.character.category import CATEGORIES, average_level, category  # noqa: F401 - `category` e' riesportata ai test
 from pachimud.mob.extract import extract_mob
@@ -61,7 +62,7 @@ def hired_state(mob: Any) -> dict[str, Any] | None:
 
 def hired_by(ch: Creature) -> list[Mob]:
     """I mercenari assoldati da `ch`."""
-    return [f for f in ch.followers if hired_state(f)]  # type: ignore[misc]
+    return [f for f in ch.followers if is_mob(f) and hired_state(f)]
 
 
 def agent_in_room(ch: Creature) -> Creature | None:
@@ -71,7 +72,7 @@ def agent_in_room(ch: Creature) -> Creature | None:
 
 def available(ch: Creature) -> list[Mob]:
     """I mercenari ancora in agenzia nella stanza di `ch`."""
-    return [m for m in ch.room.characters_present if m is not ch and getattr(m, "ext", {}).get("mercenary") and not hired_state(m)]  # type: ignore[misc]
+    return [m for m in ch.room.characters_present if m is not ch and is_mob(m) and getattr(m, "ext", {}).get("mercenary") and not hired_state(m)]
 
 
 def list_lines(who: Creature) -> list[str]:
@@ -103,8 +104,8 @@ def rotate(srv: Any, agent: Mob) -> int:
     proto, top = agent.ext["agency"], top_level(srv)
     if top == 0:
         return 0
-    for old in [m for m in agent.room.characters_present if getattr(m, "ext", {}).get(GENERATED) and not hired_state(m)]:
-        extract_mob(old)  # type: ignore[arg-type]
+    for old in [m for m in agent.room.characters_present if is_mob(m) and getattr(m, "ext", {}).get(GENERATED) and not hired_state(m)]:
+        extract_mob(old)
     level, made = min(MAX_LEVEL, top + proto.level_bonus), 0
     for vnum in islice(cycle(random.sample(proto.pool, len(proto.pool))), proto.slots + len(proto.pool)):  # un vnum inesistente non toglie un posto
         if made == proto.slots:

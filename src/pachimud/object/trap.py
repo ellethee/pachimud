@@ -5,6 +5,7 @@ shortcut: avvelenarsi di nuovo con il veleno in corso allunga la durata (al mass
 import random
 from typing import TYPE_CHECKING
 
+from pachimud.object.schema.loader_object import TrapProto
 from pachimud.character.character import Character
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.creature import POISON_STRENGTH
@@ -41,7 +42,7 @@ def _armed(trap: Object) -> bool:
 def check_get(character: "Creature", item: Object, any_trigger: bool = False) -> bool:
     """Se `item` e' una trappola carica e scatta prenderla (con `any_trigger`,
     come `get all` in una stanza, scatta qualunque trappola carica), la fa scattare. Ritorna `True` se e' scattata."""
-    if not no_hassle(character) and _armed(item) and (any_trigger or "OBJECT" in item.proto.triggers):  # type: ignore[union-attr]
+    if not no_hassle(character) and _armed(item) and (any_trigger or "OBJECT" in item.proto_as(TrapProto).triggers):
         trigger(character, item)
         return True
     return False
@@ -60,7 +61,7 @@ def check_move(character: "Creature", direction: str) -> bool:
         return False
     flag = _DIRECTIONS.get(direction.lower())
     for obj in list(character.room.objects_present):
-        if _armed(obj) and "MOVE" in obj.proto.triggers and flag in obj.proto.triggers:  # type: ignore[union-attr]
+        if _armed(obj) and "MOVE" in obj.proto_as(TrapProto).triggers and flag in obj.proto_as(TrapProto).triggers:
             trigger(victim, obj)
             return True
     return False
@@ -70,7 +71,7 @@ def trigger(character: "Creature", trap: Object) -> None:
     """Avvisa, toglie una carica e applica l'effetto a `character` o, con `ROOM`, a tutti i presenti."""
     character.qrm(to_me="trap.noise", to_room="trap.noise")
     trap.state["charges"] = trap.charges - 1
-    victims = list(character.room.characters_present) if "ROOM" in trap.proto.triggers else [character]  # type: ignore[union-attr]
+    victims = list(character.room.characters_present) if "ROOM" in trap.proto_as(TrapProto).triggers else [character]
     for victim in victims:
         _apply(victim, trap)
 
@@ -90,8 +91,8 @@ def _damage(victim: "Creature", kind: str, amount: int) -> int:
 
 def _apply(victim: "Creature", trap: Object) -> None:
     """L'effetto della trappola su `victim`."""
-    kind = trap.proto.damage  # type: ignore[union-attr]
-    level = trap.proto.level  # type: ignore[union-attr]
+    proto = trap.proto_as(TrapProto)
+    kind, level = proto.damage, proto.level
     if kind in _PHYSICAL:
         if is_immortal_mob(victim):  # nessun effetto, nemmeno il messaggio
             return

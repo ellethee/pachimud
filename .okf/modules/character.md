@@ -22,7 +22,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 
 | file | ruolo | simboli |
 |---|---|---|
-| `creature.py` | dataclass base (`Syncable`): statistiche, PF/mana/mov, posizione, `affects`, followers, cavalcatura, messaggi, morte | `Creature`, `.t()`, `.tell()`, `.message()`, `.qrm()`, `.move_to_room()`, `.take_damage()`, `.die()`, `.detach()`, `.follow()`, `.is_affected()` |
+| `creature.py` | dataclass base (`Syncable`): statistiche, PF/mana/mov, posizione, `affects`, followers, cavalcatura, messaggi, morte | `Creature`, funzioni di controllo `is_mob`/`is_player`/`has_skills` (TypeGuard: dopo il controllo i tipi vedono i campi di `Mob` o di `Character`; a runtime guardano `is_mob` / `skill_percentages`, quindi reggono i sostituti dei test), `.t()`, `.tell()`, `.message()`, `.qrm()`, `.move_to_room()`, `.take_damage()`, `.die()`, `.detach()`, `.follow()`, `.is_affected()` |
 | `character.py` | `Character(Creature)`: campi persistiti, tetto contatori, salvataggio | `Character`, `cap_counter`, `MAX_COUNTER`, `_PERSISTED_COLLECTIONS` |
 | `enums.py` | `Sex`, `Position` (IntEnum; `DEAD`..`STANDING`, `FIGHTING`) | |
 | `regen.py` | tick: effetti, fame/sete, veleno, sanguinamento, rigenerazione | `tick_character`, `tick_mob`, `tick_affects`, `bleed`, `POSITION_REGEN_PERCENT` |

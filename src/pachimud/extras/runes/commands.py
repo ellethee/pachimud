@@ -95,12 +95,12 @@ def runeobject(character: Creature, *words: str) -> None:
     """
     target = _find_char(character, words[0]) if words else None
     item: Any = find_item(all_objects(target), words[1]) if len(words) > 1 and target is not None else None
-    if item is None:
+    if item is None or target is None:
         character.message(character.t(f"{P}.rune.usage"))
-    elif (err := rune_object(item, target)) is not None:  # type: ignore[arg-type]
+    elif (err := rune_object(item, target)) is not None:
         character.message(character.t(f"{P}.errors.{err}"))
     else:
-        character.message(character.t(f"{P}.rune.done", object=item.short_description, player=target.name))  # type: ignore[union-attr]
+        character.message(character.t(f"{P}.rune.done", object=item.short_description, player=target.name))
 
 
 @async_command("runemount", aliases=("runacavalcatura",), min_position=Position.RESTING)

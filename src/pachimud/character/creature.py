@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, TypeGuard
+from typing import TYPE_CHECKING, Any, TypeGuard, cast
 
 from pachimud.character.body import random_body
 from pachimud.character.classes.base_class import BaseClass
@@ -634,9 +634,8 @@ class Creature(Syncable):
             if self.player and hasattr(self.player, "send_char_death"):
                 self.player.send_char_death()  # GMCP `Char.Death` (client italiano)
         self.fighting = None
-        if getattr(self, "mount_owner", None) and self.srv:  # cavalcatura personale morta: da riacquistare
-
-            on_death(self, self.srv)  # type: ignore[arg-type]
+        if is_mob(self) and self.mount_owner and self.srv:  # cavalcatura personale morta: da riacquistare
+            on_death(self, self.srv)
         self.detach()
         in_game = not self.room.is_void
         if in_game:
@@ -660,15 +659,15 @@ class Creature(Syncable):
             self.trigger_vars["deaths"] = "1"  # segna che ha gia' perso la vita (SOPRAVVISSUTO); persiste con il personaggio
         table = progression_of(self)
         top = max(self.levels.values(), default=self.level)
-        penalty = hasattr(self, "class_defs") and not no_hole
-        if penalty:
-            from pachimud.character.leveling import death_level_loss, death_warning  # in funzione: rompe un ciclo di import
+        from pachimud.character.leveling import death_level_loss, death_warning  # in funzione: rompe un ciclo di import
 
-            death_level_loss(self)  # type: ignore[arg-type]
+        penalty = hasattr(self, "class_defs") and not no_hole  # solo i giocatori hanno le classi
+        if penalty:
+            death_level_loss(cast("Character", self))
         if not no_hole:
             self.experience -= self.experience * band_value(table.death_hole, top) // 100  # esperienza persa morendo
         if penalty:
-            death_warning(self)  # type: ignore[arg-type]
+            death_warning(cast("Character", self))
         from pachimud.skill.effects import revert_affect  # in funzione: rompe un ciclo di import
 
         for name in [n for n in {*self.affects, *self.affect_mods} if not n.startswith("eq:")]:
@@ -691,8 +690,7 @@ class Creature(Syncable):
         from pachimud.fight.hatred import forget  # in funzione: rompe un ciclo di import
 
         if getattr(self, "active_mount", None) is not None:  # chi esce dal gioco rimanda la cavalcatura personale al box
-
-            park(self)  # type: ignore[arg-type]
+            park(cast("Character", self))
         forget(self)  # nessun mob odia piu' chi e' morto o uscito dal gioco
         self.grouped = False
         for follower in self.followers:
