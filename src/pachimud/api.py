@@ -46,6 +46,7 @@ from pachimud.trigger.registry import trigger_action, trigger_condition, unregis
 from pachimud.skill.effects import _group_mates as group_mates
 from pachimud.skill.effects import _tell
 from pachimud.skill.effects import _room
+from pachimud.server.gmcp import italian_routes as routes
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -56,7 +57,6 @@ log = getLogger(__name__)
 
 def gmcp_package(name: str):  # noqa: ANN201
     """Decoratore: `fn(player) -> dict` da' i dati del pacchetto GMCP `name` per il client italiano (inviato solo se cambia); registra anche la richiesta `<name>.Get`."""
-    from pachimud.server.gmcp import italian_routes as routes  # in funzione: rompe un ciclo di import
 
     routes.gmcp_router.route(f"{name}.Get", routes.schemas.GMCPBaseModel)(routes._get)
     return _gmcp_package(name)
