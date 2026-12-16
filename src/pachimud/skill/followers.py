@@ -120,28 +120,43 @@ def charm(skill: LoaderSkill, caster: Creature, victim: Creature, level: int, ki
         return
     elif not person and circle_follow(victim, caster):
         say("circle")
-    elif (_immune(victim) or weapon_immunity(victim) >= 0 or (kind == "monster" and is_immortal_mob(victim))  # immune al fascino o alle armi, o immortale
-          or (not _susceptible(victim) and saves_spell(victim, "para")) or (_resistant(victim) and (saves_spell(victim, "para") or saves_spell(victim, "para")))):
+    elif _resists(victim, kind):
         _fail(skill, caster, victim)
     else:
-        for a, b in ((victim, caster), (caster, victim)):
-            if a.fighting is b:
-                stop_fighting(a)
-        if victim.following is not None:
-            stop_follower(victim)
-        victim.follow(caster)
-        if kind == "veggie":  # durata: `24 * carisma / intelligenza della vittima`, senza bonus di allineamento
-            duration = 24 * caster.charisma // victim.intelligence if victim.intelligence else 24 * 18
-        else:
-            duration = 24 * caster.charisma // 11 if caster.charisma else 24 * 18
-            if victim.alignment >= GOOD and caster.alignment >= GOOD:
-                duration *= 2
-            if victim.alignment <= EVIL and caster.alignment <= EVIL:
-                duration += duration >> 1
-        apply_affect(victim, CHARM, duration, {})
-        victim.message(victim.t(f"skill:{skill.skill_id}.target", caster=caster.name))
-        if kind != "veggie" and caster.is_mob and victim.is_mob:  # un mob che affascina toglie l'aggressivita' al seguace e lo ferma
-            victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]  # type: ignore[attr-defined]
+        _enthrall(skill, caster, victim, kind)
+
+
+def _resists(victim: Creature, kind: str) -> bool:
+    """Se `victim` resiste al fascino: immune al fascino o alle armi, immortale (solo `monster`), oppure il tiro salvezza
+    contro `para` riesce (fuori dai vulnerabili); i resistenti lo tirano due volte, e basta che una riesca."""
+    if _immune(victim) or weapon_immunity(victim) >= 0 or (kind == "monster" and is_immortal_mob(victim)):
+        return True
+    if not _susceptible(victim) and saves_spell(victim, "para"):
+        return True
+    return _resistant(victim) and (saves_spell(victim, "para") or saves_spell(victim, "para"))  # due tiri: voluto, i resistenti hanno due possibilità
+
+
+def _enthrall(skill: LoaderSkill, caster: Creature, victim: Creature, kind: str) -> None:
+    """L'incantesimo riesce: `victim` smette di combattere con `caster`, lo segue e resta affascinato per una durata che
+    dipende dal carisma (e, per i vegetali, dall'intelligenza della vittima)."""
+    for a, b in ((victim, caster), (caster, victim)):
+        if a.fighting is b:
+            stop_fighting(a)
+    if victim.following is not None:
+        stop_follower(victim)
+    victim.follow(caster)
+    if kind == "veggie":  # durata: `24 * carisma / intelligenza della vittima`, senza bonus di allineamento
+        duration = 24 * caster.charisma // victim.intelligence if victim.intelligence else 24 * 18
+    else:
+        duration = 24 * caster.charisma // 11 if caster.charisma else 24 * 18
+        if victim.alignment >= GOOD and caster.alignment >= GOOD:
+            duration *= 2
+        if victim.alignment <= EVIL and caster.alignment <= EVIL:
+            duration += duration >> 1
+    apply_affect(victim, CHARM, duration, {})
+    victim.message(victim.t(f"skill:{skill.skill_id}.target", caster=caster.name))
+    if kind != "veggie" and caster.is_mob and victim.is_mob:  # un mob che affascina toglie l'aggressivita' al seguace e lo ferma
+        victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]  # type: ignore[attr-defined]
 
 
 def _immune(victim: Creature) -> bool:
