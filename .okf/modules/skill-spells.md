@@ -32,7 +32,7 @@ Importati tutti insieme da `handlers.load_builtin_handlers()` (la prima volta ch
 - L'handler gira DOPO gli `effects:` dichiarativi e solo se la magia non e' stata fermata da `_blocks_effect`.
 - Magie senza bersaglio (`IGNORE`): leggere `CAST_WORD`/`CAST_REST` (ContextVar impostate da `casting.cast`, vuote fuori da `cast`), es. `conjure elemental fire`, `telekinesis ... north`.
 - `polymorph_self`: il personaggio NON cambia corpo; l'effetto `POLY_SELF` salva `poly_vnum` + scarti in `affect_mods` e `fight/combat.py` (`form_proto`, `attacks_per_round`) usa gli attacchi del mob; anche `fight/breath.breath_list` legge la forma.
-- `summon` di mob (effetto dati `summon`, `summoning.py`): se il vnum non esiste nelle zone l'evocazione fallisce; `validate` controlla (`summon-vnum-missing`, `referenced_mob_vnums`).
+- `summon` di mob (effetto dati `summon`, `summoning.py`): se il vnum non esiste nelle zone l'evocazione fallisce; `validate` controlla (`summon-vnum-missing`, con un ciclo suo sugli effetti); `referenced_mob_vnums` serve a chi mantiene `zones/summons` (e ai test), `validate` non la usa.
 - Messaggio mancante per un handler: `validate` -> `handler-message-missing`.
 - Un handler sconosciuto da solo logga un avviso e non fa nulla (`resolve_handler`).
 
