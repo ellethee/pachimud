@@ -112,7 +112,7 @@ def make_object() -> Callable[..., Object]:
 @pytest.fixture
 def fake_world():
     """`(mondo, stanza 1, stanza 2)` senza server: stanze minime che registrano chi entra e chi esce."""
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     def make(vnum: int):
         room = SimpleNamespace(vnum=vnum, is_void=False, characters_present=[], objects_present=[], echo=lambda *a, **k: None)

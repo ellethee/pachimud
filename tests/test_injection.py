@@ -1,6 +1,6 @@
 """Injection dei parametri `Annotated[T, Arg]` dei comandi."""
 
-from types import SimpleNamespace
+from fakes import NS as SimpleNamespace
 from typing import Annotated, cast
 
 
@@ -78,7 +78,7 @@ def test_with_player_skips_mobs() -> None:
 
 
 def test_take_item_is_injected_and_moves_the_object(make_object) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.command.actions_objects import take_cmd
@@ -86,18 +86,18 @@ def test_take_item_is_injected_and_moves_the_object(make_object) -> None:
     said: list[str] = []
     obj = make_object(keywords="spada", short_description="una spada")
     c = Creature(name="Bo", strength=18, dexterity=18)
-    c.player = NS(t=lambda key, **kw: key, send_message=said.append)  # type: ignore[assignment]
+    c.player = NS(t=lambda key, **kw: key, send_message=said.append)
     room = NS(is_void=False, flags=[], objects_present=[obj], characters_present=[c], echo=lambda *a, **k: None)
-    c.srv = NS(room=lambda vnum: room)  # type: ignore[assignment]
+    c.srv = NS(room=lambda vnum: room)
     c.current_room_vnum = 1
-    take_cmd(c, "spada")  # type: ignore[call-arg]
+    take_cmd(c, "spada")
     assert obj in c.inventory and not room.objects_present
-    take_cmd(c, "nulla")  # type: ignore[call-arg]
+    take_cmd(c, "nulla")
     assert said[-1] == "commands.actions.take.player.not_found"
 
 
 def test_take_all_is_refused_in_no_take_all_rooms(make_object) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.command.actions_objects import take_cmd
@@ -105,18 +105,18 @@ def test_take_all_is_refused_in_no_take_all_rooms(make_object) -> None:
     said: list[str] = []
     obj = make_object(keywords="spada", short_description="una spada")
     c = Creature(name="Bo", strength=18, dexterity=18)
-    c.player = NS(t=lambda key, **kw: key, send_message=said.append)  # type: ignore[assignment]
+    c.player = NS(t=lambda key, **kw: key, send_message=said.append)
     room = NS(is_void=False, flags=["NO_TAKE_ALL"], objects_present=[obj], characters_present=[c], echo=lambda *a, **k: None)
-    c.srv = NS(room=lambda vnum: room)  # type: ignore[assignment]
+    c.srv = NS(room=lambda vnum: room)
     c.current_room_vnum = 1
-    take_cmd(c, "all")  # type: ignore[call-arg]
+    take_cmd(c, "all")
     assert said[-1] == "commands.actions.take.player.too_greedy" and obj in room.objects_present
-    take_cmd(c, "spada")  # type: ignore[call-arg]
+    take_cmd(c, "spada")
     assert obj in c.inventory
 
 
 def test_resolver_with_several_words_consumes_them_and_optional_ones_may_be_missing() -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.injection import Arg, inject
 
@@ -140,7 +140,7 @@ def test_resolver_with_several_words_consumes_them_and_optional_ones_may_be_miss
 
 
 def test_take_from_container_searches_only_inside_it(make_object) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.command.actions_objects import take_cmd
@@ -153,15 +153,15 @@ def test_take_from_container_searches_only_inside_it(make_object) -> None:
     bag = Object(ContainerProto(vnum=4, keywords="sacco", short_description="un sacco", long_description="x", object_type="CONTAINER", wear_flags=["TAKE"]))
     bag.contents.append(inside)
     c = Creature(name="Bo", strength=18, dexterity=18)
-    c.player = NS(t=lambda key, **kw: key, send_message=said.append)  # type: ignore[assignment]
+    c.player = NS(t=lambda key, **kw: key, send_message=said.append)
     room = NS(is_void=False, flags=[], objects_present=[outside, bag], characters_present=[c], echo=lambda *a, **k: None)
-    c.srv = NS(room=lambda vnum: room)  # type: ignore[assignment]
+    c.srv = NS(room=lambda vnum: room)
     c.current_room_vnum = 1
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert c.inventory == [inside] and not bag.contents and outside in room.objects_present
-    take_cmd(c, "spada", "nulla")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "nulla")
     assert said[-1] == "common.no_such_container"
-    take_cmd(c, "spada", "spada")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "spada")
     assert said[-1] == "common.not_container"
 
 
@@ -170,13 +170,13 @@ def test_take_from_closed_or_worn_container_is_refused(make_object) -> None:
     from pachimud.object.enums import ObjectWearPosition
 
     c, _, bag, sword, said = _take_setup(make_object, flags=["CLOSED"])
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert said[-1] == "commands.actions.take.player.must_open" and bag.contents == [sword]
 
     c, _, bag, sword, said = _take_setup(make_object, carried=True)
     c.inventory.remove(bag)
     c.equipped[next(iter(ObjectWearPosition))] = bag  # lo indossa
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert said[-1] == "common.container_worn" and bag.contents == [sword]
 
 
@@ -186,13 +186,13 @@ def test_take_from_carried_container_skips_weight_check_unless_no_weight(make_ob
     # spada pesantissima ma gia' nel carico (borsa in inventario, peso che conta): si sposta senza controllo
     c, _, bag, sword, said = _take_setup(make_object, carried=True, strength=1)
     sword.proto.weight = 10_000
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert sword in c.inventory
 
     # borsa magica NO_WEIGHT: il contenuto non pesa, uscirne aggiunge peso e il limite vale
     c, _, bag, sword, said = _take_setup(make_object, flags=["NO_WEIGHT"], carried=True, strength=1)
     sword.proto.weight = 10_000
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert said[-1] == "commands.actions.take.player.too_heavy" and bag.contents == [sword]
     assert bag.weight == 1
 
@@ -214,7 +214,7 @@ def test_take_respects_the_number_limit_even_from_a_carried_container(make_objec
     for carried in (False, True):  # borsa nella stanza o gia' in inventario: l'oggetto uscito conta +1 in ogni caso
         c, _, bag, sword, said = _take_setup(make_object, carried=carried)
         _fill_inventory(c, make_object)
-        take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+        take_cmd(c, "spada", "sacco")
         assert said[-1] == "commands.actions.take.player.too_items" and bag.contents == [sword], carried
 
 
@@ -223,7 +223,7 @@ def test_take_from_a_container_in_the_room_checks_the_weight(make_object) -> Non
 
     c, _, bag, sword, said = _take_setup(make_object, strength=1)
     sword.proto.weight = 10_000
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert said[-1] == "commands.actions.take.player.too_heavy" and bag.contents == [sword]
 
 
@@ -231,12 +231,12 @@ def test_take_without_match_and_plain_all_in_a_normal_room(make_object) -> None:
     from pachimud.command.actions_objects import take_cmd
 
     c, room, bag, _, said = _take_setup(make_object)
-    take_cmd(c, "nulla")  # type: ignore[call-arg]
+    take_cmd(c, "nulla")
     assert said[-1] == "commands.actions.take.player.not_found" and bag in room.objects_present
     room.objects_present.append(make_object(vnum=9, keywords="mela", short_description="una mela", weight=1))
-    take_cmd(c, "all")  # type: ignore[call-arg]  # `all` da solo prende tutto
+    take_cmd(c, "all")  # `all` da solo prende tutto
     assert len(c.inventory) == 2 and not room.objects_present
-    take_cmd(c, "all")  # type: ignore[call-arg]  # stanza vuota
+    take_cmd(c, "all")  # stanza vuota
     assert said[-1] == "commands.actions.take.player.nothing_to_take"
 
 
@@ -245,7 +245,7 @@ def test_drop_all_is_allowed_in_no_take_all_rooms(make_object) -> None:
 
     c, room, bag, sword, said = _take_setup(make_object, carried=True)
     room.flags = ["NO_TAKE_ALL"]
-    drop_cmd(c, "all.sacco")  # type: ignore[call-arg]
+    drop_cmd(c, "all.sacco")
     assert bag in room.objects_present and not c.inventory
     assert "commands.actions.take.player.too_greedy" not in said
 
@@ -255,17 +255,17 @@ def test_take_with_quantifiers_from_room_and_container(make_object) -> None:
 
     c, room, bag, sword, said = _take_setup(make_object)
     bag.contents.append(make_object(vnum=5, keywords="spada", short_description="un'altra spada", weight=1))
-    take_cmd(c, "all.spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "all.spada", "sacco")
     assert len(c.inventory) == 2 and not bag.contents  # `all.xxx` dal contenitore
 
     c, room, bag, sword, said = _take_setup(make_object)
     room.objects_present[:] = [make_object(vnum=6 + i, keywords="mela", short_description="una mela", weight=1) for i in range(3)]
-    take_cmd(c, "2*mela")  # type: ignore[call-arg]
+    take_cmd(c, "2*mela")
     assert len(c.inventory) == 2 and len(room.objects_present) == 1  # `N*xxx`: solo le prime N
 
     c, room, bag, sword, said = _take_setup(make_object)
     room.flags = ["NO_TAKE_ALL"]
-    take_cmd(c, "all.spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "all.spada", "sacco")
     assert said[-1] == "commands.actions.take.player.too_greedy" and bag.contents == [sword]  # il flag vale anche col contenitore
 
 
@@ -278,10 +278,10 @@ def test_take_with_nested_containers(make_object) -> None:
     chest = Object(ContainerProto(vnum=7, keywords="baule", short_description="un baule", long_description="x", object_type="CONTAINER", wear_flags=["TAKE"], weight=5))
     chest.contents.append(bag)  # il sacco (con la spada) sta nel baule, che e' nella stanza
     room.objects_present[:] = [chest]
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert said[-1] == "common.no_such_container" and bag.contents == [sword]  # solo contenitori di primo livello
 
-    take_cmd(c, "sacco", "baule")  # type: ignore[call-arg]  # il sacco esce dal baule col suo contenuto
+    take_cmd(c, "sacco", "baule")  # il sacco esce dal baule col suo contenuto
     assert c.inventory == [bag] and bag.contents == [sword] and c.carried_weight == 11 and c.carried_number == 1
 
 
@@ -290,7 +290,7 @@ def test_drop_all_drops_everything_carried(make_object) -> None:
 
     c, room, bag, sword, said = _take_setup(make_object, carried=True)
     c.inventory.append(make_object(vnum=9, keywords="mela", short_description="una mela", weight=1))
-    drop_cmd(c, "all")  # type: ignore[call-arg]
+    drop_cmd(c, "all")
     assert not c.inventory and len(room.objects_present) == 2
 
 
@@ -304,10 +304,10 @@ def test_look_resolver_orders_and_look_in(make_object) -> None:
     inside = get_look_target(c, "in", "sacco")
     assert isinstance(inside, LookInside) and inside.box is bag
     assert get_look_target(c, "in") == LookMissing("in") and get_look_target(c, "in", "nulla") is None
-    look(c, "in", "sacco")  # type: ignore[call-arg]
+    look(c, "in", "sacco")
     assert said[-1] == "commands.explore.look.player.container_contents"
     c.inventory.append(sword)
-    look(c, "in", "spada")  # type: ignore[call-arg]
+    look(c, "in", "spada")
     assert said[-1] == "commands.explore.look.player.not_container"
 
 
@@ -318,14 +318,14 @@ def test_put_capacity_itself_and_all_skips_the_container(make_object) -> None:
     bag.contents.clear()
     cast(ContainerProto, bag.proto).max_weight = 12  # sacco pesa 1, spada 10: 1 + 10 < 12
     c.inventory.append(sword)
-    put_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "spada", "sacco")
     assert bag.contents == [sword] and c.inventory == [bag]
     c.inventory.append(make_object(vnum=5, keywords="ascia", short_description="un'ascia", weight=5))
-    put_cmd(c, "ascia", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "ascia", "sacco")
     assert said[-1] == "commands.actions.put.player.too_full" and len(bag.contents) == 1
-    put_cmd(c, "sacco", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "sacco", "sacco")
     assert said[-1] == "commands.actions.put.player.itself"
-    put_cmd(c, "all", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "all", "sacco")
     assert bag in c.inventory and bag not in bag.contents
 
 
@@ -336,13 +336,13 @@ def test_put_container_errors_say_one_thing_and_floor_container_works(make_objec
     bag.contents.clear()
     cast(ContainerProto, bag.proto).max_weight = 50
     c.inventory.append(sword)
-    put_cmd(c, "spada", "nulla")  # type: ignore[call-arg]
+    put_cmd(c, "spada", "nulla")
     assert said == ["common.no_such_container"]  # un solo messaggio
     said.clear()
-    put_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "spada", "sacco")
     assert said == ["commands.actions.put.player.closed"] and not bag.contents
     bag.state["closed"] = False
-    put_cmd(c, "spada", "sacco")  # type: ignore[call-arg]  # il sacco e' nella stanza, non in inventario
+    put_cmd(c, "spada", "sacco")  # il sacco e' nella stanza, non in inventario
     assert bag.contents == [sword] and not c.inventory
 
 
@@ -367,7 +367,7 @@ def test_not_found_name_uses_only_the_first_word_for_put(make_object) -> None:
     from pachimud.command.actions_objects import put_cmd
 
     c, room, bag, sword, said = _take_setup(make_object, carried=True)
-    put_cmd(c, "ascia", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "ascia", "sacco")
     assert said == ["common.no_object_found"]  # la chiave: il `name` non e' verificabile con t() finto
 
 
@@ -415,23 +415,23 @@ def test_take_checks_take_flag_weight_and_empty_container(make_object) -> None:
     light = make_object(vnum=8, keywords="piuma", short_description="una piuma", weight=1)
     fixed = make_object(vnum=9, keywords="statua", short_description="una statua", weight=1, wear_flags=[])
     room.objects_present[:] = [heavy, fixed, light]
-    take_cmd(c, "all")  # type: ignore[call-arg]
+    take_cmd(c, "all")
     assert c.inventory == [light]  # l'incudine pesa troppo e la statua non si prende, ma la piuma si'
     assert "commands.actions.take.player.too_heavy" in said and "commands.actions.take.player.fail" in said
     room.objects_present[:] = [bag]
     bag.contents.clear()
-    take_cmd(c, "all", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "all", "sacco")
     assert said[-1] == "commands.actions.take.player.container_empty"
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert said[-1] == "commands.actions.take.player.not_contained"
-    take_cmd(c, "all", "all")  # type: ignore[call-arg]
+    take_cmd(c, "all", "all")
     assert said[-1] == "commands.actions.take.player.all_from_all"
     cursed = make_object(vnum=10, keywords="anello", short_description="un anello", extra_flags=["NODROP"])
     c.inventory.append(cursed)
-    drop_cmd(c, "anello")  # type: ignore[call-arg]
+    drop_cmd(c, "anello")
     assert said[-1] == "commands.actions.drop.player.fail" and cursed in c.inventory
     cast(ContainerProto, bag.proto).max_weight = 50
-    put_cmd(c, "anello", "sacco")  # type: ignore[call-arg]
+    put_cmd(c, "anello", "sacco")
     assert said[-1] == "commands.actions.put.player.no_drop" and not bag.contents
 
 
@@ -439,9 +439,9 @@ def test_look_in_and_at_without_target_ask_what(make_object) -> None:
     from pachimud.command.explore import look
 
     c, _, _, _, said = _take_setup(make_object)
-    look(c, "in")  # type: ignore[call-arg]
+    look(c, "in")
     assert said[-1] == "commands.explore.look.errors.in_what"
-    look(c, "at")  # type: ignore[call-arg]
+    look(c, "at")
     assert said[-1] == "commands.explore.look.errors.at_what"
 
 
@@ -451,19 +451,19 @@ def test_drop_all_gives_one_message_and_gold_can_be_dropped_and_taken(make_objec
     c, room, bag, sword, said = _take_setup(make_object, carried=True)
     c.inventory.append(make_object(vnum=5, keywords="ascia", short_description="un'ascia", weight=5))
     c.player.t = lambda key, **kw: key
-    drop_cmd(c, "all")  # type: ignore[call-arg]
+    drop_cmd(c, "all")
     assert not c.inventory and len(room.objects_present) == 2
     assert said.count("commands.actions.drop.player.all_done") == 1 and "commands.actions.drop.player.done" not in said
-    drop_cmd(c, "all")  # type: ignore[call-arg]
+    drop_cmd(c, "all")
     assert said[-1] == "commands.actions.drop.player.nothing_to_drop"
     c.gold = 50
-    drop_cmd(c, "500", "monete")  # type: ignore[call-arg]
+    drop_cmd(c, "500", "monete")
     assert said[-1] == "commands.actions.drop.player.not_enough_gold" and c.gold == 50
-    drop_cmd(c, "20", "monete")  # type: ignore[call-arg]
+    drop_cmd(c, "20", "monete")
     assert c.gold == 30 and room.objects_present[-1].gold == 20
-    drop_cmd(c, "spada", "altro")  # type: ignore[call-arg]
+    drop_cmd(c, "spada", "altro")
     assert said[-1] == "commands.actions.drop.player.cant"
-    take_cmd(c, "monete")  # type: ignore[call-arg]
+    take_cmd(c, "monete")
     assert c.gold == 50 and not c.inventory and len(room.objects_present) == 2
 
 
@@ -481,10 +481,10 @@ def test_look_object_extra_description_and_drinkcon(make_object) -> None:
     flask = Object(DrinkConProto(vnum=11, keywords="fiasca", short_description="una fiasca", long_description="x",
                                  object_type="DRINKCON", capacity=10, units=0, liquid="wine"))
     c.inventory.append(flask)
-    look(c, "in", "fiasca")  # type: ignore[call-arg]
+    look(c, "in", "fiasca")
     assert said[-1] == "commands.explore.look.player.drink_empty"
     flask.state["units"] = 5
-    look(c, "in", "fiasca")  # type: ignore[call-arg]
+    look(c, "in", "fiasca")
     assert said[-1] == "commands.explore.look.player.drink_full"
 
 
@@ -499,9 +499,9 @@ def test_one_corpse_at_a_time_and_gold_pile_survives_save_and_load(make_object) 
 
     c, room, bag, sword, said = _take_setup(make_object, strength=18)
     room.objects_present[:] = [corpse(20), corpse(21)]
-    take_cmd(c, "all.cadavere")  # type: ignore[call-arg]
+    take_cmd(c, "all.cadavere")
     assert said[-1] == "commands.actions.take.player.one_corpse" and not c.inventory
-    take_cmd(c, "cadavere")  # type: ignore[call-arg]
+    take_cmd(c, "cadavere")
     assert len(c.inventory) == 1  # uno solo si puo'
     pile = make_money(30, "30 monete d'oro")
     data = pile.to_json()
@@ -517,12 +517,12 @@ def test_immortals_can_drop_cursed_items(make_object) -> None:
     c = _as_player(c, room, class_levels={"mage": 51})
     cursed = make_object(vnum=10, keywords="anello", short_description="un anello", extra_flags=["NODROP"])
     c.inventory.append(cursed)
-    drop_cmd(c, "anello")  # type: ignore[call-arg]
+    drop_cmd(c, "anello")
     assert cursed not in c.inventory and cursed in room.objects_present
 
 
 def test_admin_commands_refuse_mortals(make_object) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.admin import reload_locale, reset_zone
 
@@ -530,7 +530,7 @@ def test_admin_commands_refuse_mortals(make_object) -> None:
     server = NS(reload_locales=lambda: 7)
     mortal = NS(name="Bo", level=50, levels={}, player=NS(server=server), message=said.append, t=lambda key, **kw: key)
     reload_locale(mortal)
-    reset_zone(mortal)  # type: ignore[arg-type]
+    reset_zone(mortal)
     assert said == ["errors.level_required"] * 2
 
 
@@ -565,7 +565,7 @@ def test_locale_yaml_has_no_boolean_keys() -> None:
 
 
 def test_nohassle_is_for_immortals_and_zone_commands_reject_bad_vnum() -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.admin import reload_zone, reset_zone
     from pachimud.command.registry import COMMANDS
@@ -589,8 +589,8 @@ def test_nohassle_is_for_immortals_and_zone_commands_reject_bad_vnum() -> None:
     nohassle(god)
     assert not god.preferences
     said.clear()
-    reload_zone(player(51), "abc")  # type: ignore[arg-type]
-    reset_zone(player(51), "abc")  # type: ignore[arg-type]
+    reload_zone(player(51), "abc")
+    reset_zone(player(51), "abc")
     assert said == ["commands.admin.resetzone.errors.invalid_vnum"] * 2
 
 

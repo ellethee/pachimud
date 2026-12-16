@@ -1,6 +1,6 @@
 """I poteri psionici (`mind`): classe, tetti, effetti dei dati e degli handler."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -30,7 +30,7 @@ def psionist(world: Any, room: Any, level: int = 40, classes: dict[str, int] | N
     player = NS(t=lambda key, **kw: key, send_message=lines.append, tell=lambda *ls: lines.extend(ls), writelines=lines.extend,
                 write=lines.append)
     pg = Character(srv=world, name="Psi", class_levels=classes or {"psi": level}, level=level, mana_current=500, mana_max=500,
-                   skill_percentages={n: 100 for n in POWERS}, player=player, hit_points_current=100, hit_points_max=200)  # type: ignore[arg-type]
+                   skill_percentages={n: 100 for n in POWERS}, player=player, hit_points_current=100, hit_points_max=200)
     pg.room = room
     return pg, lines
 
@@ -220,7 +220,7 @@ def test_disintegrate_distrugge_l_equipaggiamento_che_non_resiste(fake_world: An
     world, room, _ = fake_world
     pg, _ = psionist(world, room)
     orco = mob(world, room)
-    orco.equipped[P.BODY] = NS(short_description="una corazza", proto=NS(affects={}), affects={})  # type: ignore[assignment]
+    orco.equipped[P.BODY] = NS(short_description="una corazza", proto=NS(affects={}), affects={})
     monkeypatch.setattr(psi, "saves_spell", lambda *a: False)
     monkeypatch.setattr(psi, "item_save", lambda *a: False)
     monkeypatch.setattr(psi, "unequip", lambda ch, pos: ch.equipped.pop(pos))
@@ -236,7 +236,7 @@ def test_disintegrate_avvisa_anche_la_vittima_dell_oggetto_perso(fake_world: Any
     world, room, _ = fake_world
     pg, _ = psionist(world, room)
     orco = mob(world, room)
-    orco.equipped[P.BODY] = NS(short_description="una corazza", proto=NS(affects={}), affects={})  # type: ignore[assignment]
+    orco.equipped[P.BODY] = NS(short_description="una corazza", proto=NS(affects={}), affects={})
     echoes: list[tuple[str, list[Any]]] = []
     room.echo = lambda key, exclude=(), **_: echoes.append((key, list(exclude)))
     monkeypatch.setattr(psi, "saves_spell", lambda *a: False)
@@ -257,6 +257,6 @@ def test_danger_sense_avverte_di_una_trappola_mortale_vicina(flag: bool, expecte
     room = Room.__new__(Room)
     near = NS(flags=["DEATH"] if flag else [])
     room.exits = {0: NS(target_vnum=7)}  # type: ignore[assignment]
-    room.manager = NS(rooms={7: near})  # type: ignore[assignment]
+    room.manager = NS(rooms={7: near})
     critter = NS(is_affected=lambda n: n == "DANGER_SENSE", t=lambda key, **kw: key)
-    assert bool(room._danger(critter)) is expected  # type: ignore[arg-type]
+    assert bool(room._danger(critter)) is expected

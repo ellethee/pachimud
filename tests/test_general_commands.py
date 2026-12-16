@@ -1,6 +1,6 @@
 """Comandi semplici: land, light, compare, colors, channels, followers, experience e il canale `parlo`."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.enums import Position

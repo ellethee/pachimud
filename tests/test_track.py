@@ -1,6 +1,6 @@
 """`find_path` (percorso fra stanze) e `track`."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.zone.pathfinding import find_path

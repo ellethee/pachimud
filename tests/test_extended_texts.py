@@ -1,6 +1,6 @@
 """Testi e comandi allineati al client grafico (lancio, effetti, pager, alias)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character
@@ -38,7 +38,7 @@ def test_pre_avviso_di_scadenza() -> None:
     """Con un tick rimasto l'affetto manda il testo `expiring` (una volta sola), poi `wear_off`."""
     c = Character(hit_points_current=50, hit_points_max=100, mana_current=10, mana_max=100, affects={"SANCTUARY": 3})
     manager: Any = NS(affect_skill=lambda n: _skill("sanctuary") if n == "SANCTUARY" else None)
-    c.srv = NS(skill_manager=manager)  # type: ignore[assignment]
+    c.srv = NS(skill_manager=manager)
     assert "skill:sanctuary.expiring" not in tick_character(c)  # restano 2 tick
     assert "skill:sanctuary.expiring" in tick_character(c)  # ne resta 1
     assert "skill:sanctuary.wear_off" in tick_character(c)

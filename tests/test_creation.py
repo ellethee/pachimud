@@ -1,6 +1,6 @@
 """Creazione del personaggio: punteggi, punti ferita, mana, movimento, razze e classi."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -80,7 +80,7 @@ def test_start_hit_points_mana_and_move(monkeypatch) -> None:
 @pytest.mark.parametrize("name", ["warrior", "ranger", "mage"])
 def test_create_builds_a_complete_character(name) -> None:
     c = Character.create(
-        "Bo", NS(id=1), race("human"), [cls(name)], Sex.MALE, NS(), attrs_priority=list(ATTRIBUTES)  # type: ignore[arg-type]
+        "Bo", NS(id=1), race("human"), [cls(name)], Sex.MALE, NS(), attrs_priority=list(ATTRIBUTES)
     )
     assert c.strength >= c.intelligence >= c.wisdom >= c.dexterity >= c.constitution >= c.charisma
     assert c.hit_points_max == c.hit_points_current >= 11
@@ -106,7 +106,7 @@ def test_start_hit_points_of_a_multiclass_character(monkeypatch) -> None:
 
 
 def test_create_a_multiclass_half_race_character() -> None:
-    c = Character.create("Bo", NS(id=1), race("half_elf"), [cls("warrior"), cls("thief")], Sex.FEMALE, NS())  # type: ignore[arg-type]
+    c = Character.create("Bo", NS(id=1), race("half_elf"), [cls("warrior"), cls("thief")], Sex.FEMALE, NS())
     assert c.class_levels == {"warrior": 1, "thief": 1} and c.class_id == "warrior"
     assert c.mana_max == (100 + 100) // 2 + ((c.intelligence // 3) + 2) * 3 and c.move_max == 100 + c.constitution + 20
 
@@ -168,7 +168,7 @@ def test_wildcard_class_limit_covers_unlisted_classes() -> None:
 
 def test_new_character_starts_with_practice_sessions() -> None:
     """Al primo livello ogni classe fa un `advance_level` e da' sessioni di pratica; senza, un nuovo personaggio non pratica nulla."""
-    one = Character.create("Bo", NS(id=1), race("human"), [cls("mage")], Sex.MALE, NS())  # type: ignore[arg-type]
+    one = Character.create("Bo", NS(id=1), race("human"), [cls("mage")], Sex.MALE, NS())
     assert one.practices == 2
-    three = Character.create("Bo", NS(id=1), race("half_elf"), [cls("warrior"), cls("thief"), cls("cleric")], Sex.FEMALE, NS())  # type: ignore[arg-type]
+    three = Character.create("Bo", NS(id=1), race("half_elf"), [cls("warrior"), cls("thief"), cls("cleric")], Sex.FEMALE, NS())
     assert three.practices == 3

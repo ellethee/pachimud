@@ -2,7 +2,7 @@
 
 import sqlite3
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -28,7 +28,7 @@ def _quest(qid: str = "q", **kw: Any) -> dict[str, Any]:
 def _ch(*quests: dict[str, Any]) -> tuple[Any, list[str]]:
     """Un personaggio vero con un registro di quest finto e un server minimo che crea oggetti."""
     ch, said = make("human", "warrior")
-    ch.srv = NS(quest_book=_book(*quests), object_manager=NS(get_new_instance=lambda vnum: NS(vnum=vnum, short_description=f"oggetto {vnum}")))  # type: ignore[assignment]
+    ch.srv = NS(quest_book=_book(*quests), object_manager=NS(get_new_instance=lambda vnum: NS(vnum=vnum, short_description=f"oggetto {vnum}")))
     return ch, said
 
 

@@ -1,6 +1,6 @@
 """Comandi degli immortali: goto, at, transfer, force, purge, restore, slay, stealth, bamfin."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character
@@ -13,7 +13,7 @@ def person(room: Any, name: str, srv: Any, level: int = 1, **kw: Any) -> tuple[C
     player = NS(language="en", server=srv, t=lambda key, **a: f"{key} {a}" if a else key, close=lambda: None, show_room=lambda **_: None,
                 send_message=got.append, tell=lambda *lines: got.extend(lines), writelines=lambda *l: got.extend(l))
     c = Character(srv=srv, name=name, hit_points_current=10, hit_points_max=50, mana_current=1, mana_max=20,
-                  move_current=1, move_max=20, player=player, class_levels={"warrior": level}, **kw)  # type: ignore[arg-type]
+                  move_current=1, move_max=20, player=player, class_levels={"warrior": level}, **kw)
     c.room = room
     room.characters_present.append(c)
     srv.pcs[name] = NS(character=c, writer=None)

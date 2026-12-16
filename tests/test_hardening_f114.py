@@ -3,7 +3,7 @@
 import logging
 import logging.handlers
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -25,10 +25,10 @@ def test_notes_have_a_line_and_file_cap(tmp_path: Path) -> None:
 
     got: list[str] = []
     ch = NS(name="Ann", room=NS(vnum=1), srv=NS(cfg=NS(reports_dir=str(tmp_path))), t=lambda k, **_: k, message=got.append)
-    misc._note(ch, "bug", ("x" * 5000,), True)  # type: ignore[arg-type]
+    misc._note(ch, "bug", ("x" * 5000,), True)
     assert len((tmp_path / "bug.txt").read_text().strip()) < misc.NOTE_MAX_LINE + 40
     (tmp_path / "bug.txt").write_text("a" * (misc.NOTE_MAX_FILE + 1))
-    misc._note(ch, "bug", ("ciao",), True)  # type: ignore[arg-type]
+    misc._note(ch, "bug", ("ciao",), True)
     assert got[-1] == "commands.misc.bug.error"
 
 

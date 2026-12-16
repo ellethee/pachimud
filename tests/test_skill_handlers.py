@@ -1,6 +1,6 @@
 """Hook `handler` delle magie, effetti `restore`/`unless_affected`, silenzio e probabilita' di fallire (`spellfail`)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character

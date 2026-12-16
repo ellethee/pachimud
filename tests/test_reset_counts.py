@@ -7,7 +7,7 @@ import importlib.util
 import random
 from collections.abc import Callable
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 

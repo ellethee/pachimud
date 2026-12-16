@@ -1,7 +1,7 @@
 """Estensione `pachimud.extras.maze`: griglia perfetta, istanze (creazione, tetto, distruzione, pulizia) e azioni dei trigger."""
 
 from random import Random
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -45,7 +45,7 @@ def world(monkeypatch: Any) -> Any:
     """Un `ZoneManager` finto con una stanza d'ingresso (1), un modello e i giocatori che si muovono."""
     manager = NS(rooms=LazyRooms())
     zone = NS(vnum=1, mobs={}, objects={})
-    origin = Room(vnum=1, zone=zone, manager=manager)  # type: ignore[arg-type]
+    origin = Room(vnum=1, zone=zone, manager=manager)
     manager.rooms[1] = origin
     srv = NS(zone_manager=manager, mob_manager=NS(get_new_instance=lambda v: None), object_manager=NS(get_new_instance=lambda v: None))
     Critter.srv = srv
@@ -164,7 +164,7 @@ def test_mpgenerate_porta_il_gruppo_e_mpdestroy_lo_riporta(world: Any, monkeypat
     (inst,) = service.state(world.manager).instances.values()
     assert hero.room.vnum == inst.entry
     inside = NS(srv=world.srv, owner=world.manager.rooms[inst.entry], actor=hero, room=world.manager.rooms[inst.entry], text="", item=None)
-    actions.mpdestroy([], inside)  # type: ignore[arg-type]
+    actions.mpdestroy([], inside)
     assert hero.room is world.origin and not service.state(world.manager).instances
 
 

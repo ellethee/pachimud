@@ -1,6 +1,6 @@
 """Negozi: prezzi, orari, `list`, `buy`, `sell`, `value`, il negoziante che non si lascia attaccare, hook e caricamento."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest

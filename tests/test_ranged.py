@@ -1,6 +1,6 @@
 """Armi da lancio: `load`, `fire` (`shoot`), `throw`, il volo dei proiettili e i mob che corrono verso chi ha sparato."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest
@@ -58,11 +58,11 @@ def scene() -> Any:
     link(a, b, Direction.NORTH)
     world = NS(room=lambda vnum: {1: a, 2: b}[vnum], mobs={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]))
     said: list[str] = []
-    ch = Character(srv=world, name="Arciere", strength=16, hit_points_current=50, hit_points_max=50,  # type: ignore[arg-type]
+    ch = Character(srv=world, name="Arciere", strength=16, hit_points_current=50, hit_points_max=50,
                    player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **kw: k, "send_message": said.append,
                                                   "tell": lambda s, *lines: said.extend(lines)})()))
     ch.room = a
-    orc = Mob(srv=world, name="Orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500)  # type: ignore[arg-type]
+    orc = Mob(srv=world, name="Orco", keywords="orco", is_mob=True, hit_points_current=500, hit_points_max=500)
     orc.room = b
     world.mobs[1] = orc
     return NS(a=a, b=b, ch=ch, orc=orc, said=said, world=world)

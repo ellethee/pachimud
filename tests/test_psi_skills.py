@@ -1,6 +1,6 @@
 """I comandi psionici (canibalize, shield, adrenalize, blast, hypnotize, meditate...)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -28,7 +28,7 @@ def psionist(world: Any, room: Any, classes: dict[str, int] | None = None, **kw:
     lines: list[str] = []
     player = NS(t=lambda key, **kw: key, send_message=lines.append, tell=lambda *ls: lines.extend(ls), writelines=lines.extend, write=lines.append, show_room=lambda **_: None)
     pg = Character(srv=world, name="Psi", class_levels=classes or {"psi": 30}, level=30, mana_current=100, mana_max=300, hit_points_current=100,
-                   hit_points_max=100, skill_percentages={n: 100 for n in IDS}, player=player, **kw)  # type: ignore[arg-type]
+                   hit_points_max=100, skill_percentages={n: 100 for n in IDS}, player=player, **kw)
     pg.room = room
     return pg, lines
 

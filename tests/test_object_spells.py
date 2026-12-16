@@ -1,6 +1,6 @@
 """Magie che creano oggetti, enchant weapon, identify, locate object; quaff, recite e use."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, Literal
 
 from pachimud.character.character import Character

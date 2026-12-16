@@ -1,6 +1,6 @@
 """Parametri di zona: `difficulty`, `civilized`, `email`, `max_level` e `reset_mode`."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 
 from pachimud.character.character import Character
 from pachimud.character.speech import always_understands
@@ -14,7 +14,7 @@ from pachimud.zone.zone import Zone
 def _in(room: NS, name: str = "A", level: int = 20) -> Character:
     """Un personaggio che si trova in `room` (una stanza finta)."""
     ch = Character(name=name, level=level)
-    ch.srv, ch.current_room_vnum = NS(room=lambda vnum: room), 1  # type: ignore[assignment]
+    ch.srv, ch.current_room_vnum = NS(room=lambda vnum: room), 1
     return ch
 
 
@@ -29,10 +29,10 @@ def test_i_campi_nuovi_sono_facoltativi_e_si_leggono() -> None:
 def test_max_level_respinge_chi_entra_a_piedi_da_un_altra_zona() -> None:
     low, high = Zone(vnum=1, max_level=10), Zone(vnum=2, max_level=50)
     hero = _in(NS(vnum=5, zone=high, is_void=False))
-    assert zone_access_error(hero, NS(zone=low)) == "zone_level"  # type: ignore[arg-type]
-    assert zone_access_error(hero, NS(zone=high)) is None  # type: ignore[arg-type]
-    assert zone_access_error(_in(NS(vnum=6, zone=low, is_void=False)), NS(zone=low)) is None  # chi e' gia' dentro non e' cacciato  # type: ignore[arg-type]
-    assert zone_access_error(_in(NS(vnum=5, zone=high, is_void=False), "B", 60), NS(zone=low)) is None  # un immortale entra  # type: ignore[arg-type]
+    assert zone_access_error(hero, NS(zone=low)) == "zone_level"
+    assert zone_access_error(hero, NS(zone=high)) is None
+    assert zone_access_error(_in(NS(vnum=6, zone=low, is_void=False)), NS(zone=low)) is None  # chi e' gia' dentro non e' cacciato
+    assert zone_access_error(_in(NS(vnum=5, zone=high, is_void=False), "B", 60), NS(zone=low)) is None  # un immortale entra
 
 
 def test_in_una_zona_civilizzata_tutti_si_capiscono() -> None:
@@ -45,7 +45,7 @@ def test_reset_mode_sempre_solo_a_zona_vuota_mai(monkeypatch) -> None:
     """`ALWAYS` resetta scaduto il tempo; `EMPTY` solo senza giocatori dentro (e aspetta); `NEVER` mai (solo all'avvio)."""
     player = NS(is_mob=False)
     rooms = {"empty": {1: NS(characters_present=[])}, "busy": {1: NS(characters_present=[player])}}
-    zm = ZoneManager(srv=NS())  # type: ignore[arg-type]
+    zm = ZoneManager(srv=NS())
     done: list[int] = []
     monkeypatch.setattr(ZoneManager, "reset_zone", lambda self, zone, first=False: done.append(zone.vnum))
     zones = {

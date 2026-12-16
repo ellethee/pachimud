@@ -1,6 +1,6 @@
 """Incantesimi e abilita' in YAML, e la pratica dal maestro di gilda."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 
 from pachimud.character.ability_tables import load_ability_tables
 from pachimud.command.skills import how_good, practice_cmd, skills_cmd
@@ -11,11 +11,11 @@ from test_leveling import make
 
 def setup(master_level: int = 30, classes=("mage",), race="human"):
     c, said = make(race, *classes)
-    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS])))  # type: ignore[arg-type]
+    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS])))
     manager.load_skills()
     master = NS(is_mob=True, level=master_level, teaches_class_ids=list(classes), name="il maestro")
     room = NS(characters_present=[master])
-    c.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]), skill_manager=manager, room=lambda vnum: room)  # type: ignore[assignment]
+    c.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]), skill_manager=manager, room=lambda vnum: room)
     c.current_room_vnum = 1
     c.practices = 3
     return c, said, manager
@@ -85,7 +85,7 @@ def test_translation_only_files_add_a_language_to_an_existing_skill(tmp_path) ->
         "messages:\n  player.try: \"Ok, tu vas essayer de te déplacer en silence.\"\n  refuso: \"x\"\n", encoding="utf-8"
     )
     (mine / "nessuna.fr.yaml").write_text("messages:\n  a: b\n", encoding="utf-8")  # skill inesistente: solo un avviso
-    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, tmp_path])))  # type: ignore[arg-type]
+    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, tmp_path])))
     manager.load_skills()
     sneak = manager.skills["sneak"]
     assert str(sneak.message("player.try", "fr")).startswith("Ok, tu vas")
@@ -100,7 +100,7 @@ def test_il_maestro_di_lore_insegna_le_consider_a_chiunque() -> None:
     practice_cmd(thief, "consider animal")
     assert said[-1] == "commands.skills.practice.errors.unknown"  # nessun maestro di lore qui
     lore_master = NS(is_mob=True, level=20, teaches_class_ids=None, teaches_skill_ids=["consider_animal", "read_magic"], name="il maestro di lore")
-    thief.srv.room(1).characters_present.append(lore_master)  # type: ignore[union-attr]
+    thief.srv.room(1).characters_present.append(lore_master)
     practice_cmd(thief, "consider animal")
     assert said[-1] == "commands.skills.practice.player.train" and thief.skill_percentages["consider_animal"] == 20
     practice_cmd(thief, "consider demon")

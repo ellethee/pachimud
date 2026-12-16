@@ -24,8 +24,11 @@ R = TypeVar("R", covariant=True)  # Cattura il tipo del valore di ritorno della 
 
 
 # 2. Definiamo il Protocollo che unisce la funzione originale ai nuovi attributi
-class CommandWithInfos(Protocol[P, R]):
-    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...  # noqa: D102 - firma di un Protocol
+class CommandWithInfos(Protocol[R]):
+    """Un comando registrato: la funzione avvolta da `inject`, quindi si chiama con le *parole* digitate (`take_cmd(ch, "spada", "sacco")`),
+    non con gli argomenti tipizzati `Annotated[..., Arg]` della funzione originale, e per questo qui non ne conserva la firma."""
+
+    def __call__(self, *args: Any, **kwargs: Any) -> R: ...  # noqa: D102 - firma di un Protocol
 
     name: str
     description: str
@@ -132,7 +135,7 @@ def command(
     internal: bool = False,
     min_position: "Position | None" = None,
     waits: bool = False,
-) -> Callable[[Callable[P, R]], CommandWithInfos[P, R]]:
+) -> Callable[[Callable[P, R]], CommandWithInfos[R]]:
     """Registra la funzione decorata in COMMANDS con il nome `name` e i suoi `aliases`.
 
     `min_position`: posizione minima per usarlo (come la tabella dei comandi); `waits`: non si puo' usare finche'
@@ -140,7 +143,7 @@ def command(
     sovrascrive (alias, `min_level`, `min_position`, `waits`, `internal`, `description`, `group`); qui si applica lo strato di serie,
     gli altri (estensioni, `extra_definition_paths`) li applica `layers.apply_command_definitions`."""
 
-    def deco(fn: Callable[P, R]) -> CommandWithInfos[P, R]:
+    def deco(fn: Callable[P, R]) -> CommandWithInfos[R]:
         """Aggiunge `fn` a COMMANDS e le assegna la descrizione (esplicita o dalla docstring)."""
         # nome diverso da `description`: assegnarlo qui lo renderebbe locale a deco
         desc = description or (fn.__doc__ or "").strip()
@@ -152,7 +155,7 @@ def command(
         meta = fold_meta(defaults, packaged_entries().get(key, ()))
         # chiave del catalogo: commands.<gruppo>.<nome nel decorator>; l'usage mancante si legge in `<chiave>.help.usage`
         fn = inject(fn, f"commands.{group or group_name}.{key}")
-        local_func: CommandWithInfos[P, R] = cast(CommandWithInfos[P, R], _guard(fn, lambda character: _allowed(local_func, character)))
+        local_func: CommandWithInfos[R] = cast(CommandWithInfos[R], _guard(fn, lambda character: _allowed(local_func, character)))
         local_func.name = key
         local_func.defaults = defaults
         local_func.level_cell = level_cell
@@ -195,14 +198,14 @@ def unregister_command(name: str) -> bool:
     return True
 
 
-def async_command(name: str, **kwargs) -> Callable[[Callable[P, R]], CommandWithInfos[P, R]]:
+def async_command(name: str, **kwargs) -> Callable[[Callable[P, R]], CommandWithInfos[R]]:
     """Come `command`, ma per i comandi che fanno I/O (DB, rete): la funzione deve essere `async def`.
 
     Se non lo e' solleva `TypeError` all'import, cosi' un comando senza `await` dentro non passa inosservato.
     Accetta gli stessi argomenti di `command`."""
     register = command(name, **kwargs)
 
-    def deco(fn: Callable[P, R]) -> CommandWithInfos[P, R]:
+    def deco(fn: Callable[P, R]) -> CommandWithInfos[R]:
         if not inspect.iscoroutinefunction(fn):
             raise TypeError(f"{fn.__qualname__}: async_command richiede una funzione async")
         return register(cast(Callable[P, R], fn))

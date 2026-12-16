@@ -1,7 +1,7 @@
 """Impostazioni (`imposto`): toggle autouscite, autodivisione, noconvoca, noseguimi, novelocita, noavvisizona e fuga."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character import preferences as settings
@@ -59,10 +59,10 @@ def test_follow_is_refused_by_noseguimi(fake_world: Any, tmp_path: Path) -> None
     a, said = person(room, "Alfa", w)
     b, _ = person(room, "Beta", w)
     b.preferences = ["nofollow"]
-    movement.follow(a, "Beta")  # type: ignore[arg-type]
+    movement.follow(a, "Beta")
     assert keys(said) == ["commands.misc.set.refuses_follow"] and a.following is None
     b.preferences = []
-    movement.follow(a, "Beta")  # type: ignore[arg-type]
+    movement.follow(a, "Beta")
     assert a.following is b
 
 

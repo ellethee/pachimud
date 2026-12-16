@@ -1,7 +1,7 @@
 """Dialogo degli NPC con l'LLM (`npc/dialogue.py`) con un Ollama finto."""
 
 import asyncio
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -110,15 +110,15 @@ async def test_npc_answer_delivers_a_tell_and_handles_failures() -> None:
         name="Bo", player=player, room=room, tell=sent.append, message=sent.append, t=lambda key, **kw: f"{key}:{kw}"
     )
     mob = NS(name="una guardia", persona="x", room=room)
-    await npc_answer(speaker, mob, "Posso passare?")  # type: ignore[arg-type]
+    await npc_answer(speaker, mob, "Posso passare?")
     assert sent == ["commands.socials.tell.target.message:{'sender': 'una guardia', 'message': 'Passa pure.'}"]
     sent.clear()
     mob.room = NS(is_void=False)  # si sono separati: nessuna risposta
-    await npc_answer(speaker, mob, "Ciao")  # type: ignore[arg-type]
+    await npc_answer(speaker, mob, "Ciao")
     assert sent == []
     mob.room = room
     player.server.dialogue = _dialogue(FakeOllama(error=OSError("giu'")))
-    await npc_answer(speaker, mob, "Ciao")  # type: ignore[arg-type]
+    await npc_answer(speaker, mob, "Ciao")
     assert sent == ["commands.socials.tell.errors.npc_silent:{'target': 'una guardia'}"]
 
 

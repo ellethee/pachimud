@@ -1,6 +1,6 @@
 """Magie di danno: singole, ad area e con handler Python (harm, pword kill, call lightning, earthquake, dispel)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character

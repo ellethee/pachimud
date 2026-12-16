@@ -3,7 +3,7 @@ inondare gli immortali, contatori dei salvataggi."""
 
 import logging
 from contextlib import asynccontextmanager
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

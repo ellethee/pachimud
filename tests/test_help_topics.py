@@ -1,7 +1,7 @@
 """F10.11 lotto A: aiuto per argomento (`aiuto <voce>`, `?voce`, `caiuto`)."""
 
 import asyncio
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.command import discover_commands

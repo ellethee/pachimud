@@ -3,7 +3,7 @@
 La classe vive nell'estensione `pachimud.extras.necromancer` e porta da sola le razze (`races`, `race_choices`) e i livelli delle magie di serie (`skills`)."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import yaml

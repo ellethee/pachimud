@@ -1,6 +1,6 @@
 """advance, snoop, switch, string, show, silence e wizlock (immortali)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.character.character import Character

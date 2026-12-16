@@ -1,4 +1,4 @@
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.character.character import Character
@@ -161,7 +161,7 @@ def test_posizione_minima_e_attesa_dei_comandi() -> None:
     cmd = NS(min_position=Position.STANDING, waits=True, min_level=0, level_cell=None)
 
     def check(who: Any) -> bool:
-        return _allowed(cmd, who)  # type: ignore[arg-type]
+        return _allowed(cmd, who)
 
     assert not check(ch) and msgs == ["fight.denied.sitting"]
     ch.position = Position.STANDING
@@ -270,7 +270,7 @@ def test_un_cadavere_raccolto_si_salva_e_si_ricarica_con_il_contenuto() -> None:
 
 
 def test_weapon_check_mob_immune_alle_armi_non_magiche() -> None:
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.fight.immunity import weapon_check
 
@@ -310,7 +310,7 @@ def test_paladino_buono_ha_detect_e_protect_evil() -> None:
 
 def test_una_creatura_rotta_non_ferma_i_round_degli_altri(monkeypatch, caplog, fake_world) -> None:
     """Un errore nel round di un mob viene loggato e quel mob smette di combattere; gli altri combattono."""
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.fight.combat import perform_violence
 
@@ -330,7 +330,7 @@ def test_una_creatura_rotta_non_ferma_i_round_degli_altri(monkeypatch, caplog, f
     for m in (rotto, sano, vittima):
         m.srv = world
         room.enter(m)
-    perform_violence(SimpleNamespace(mobs={1: rotto, 2: sano}, pcs={}, linkdead={}))  # type: ignore[arg-type]
+    perform_violence(SimpleNamespace(mobs={1: rotto, 2: sano}, pcs={}, linkdead={}))
     assert seen == [sano] and rotto.fighting is None and "dati rotti" in caplog.text
 
 

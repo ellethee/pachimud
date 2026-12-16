@@ -1,6 +1,6 @@
 """Come si vedono creature e oggetti: marcatori, aure, effetti attivi."""
 
-from types import SimpleNamespace
+from fakes import NS as SimpleNamespace
 from typing import Any, cast
 
 from pachimud.character.character import Character

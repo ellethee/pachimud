@@ -1,7 +1,7 @@
 """Integrazione delle quest col motore dei trigger: azione `mpquest`, condizione `quest:` e controlli di `pachimud validate`."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.content import triggercheck, validate

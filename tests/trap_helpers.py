@@ -5,7 +5,7 @@ from typing import Any, cast
 
 def _take_setup(make_object, flags: list[str] | None = None, carried: bool = False, strength: int = 18):
     """(personaggio, stanza, borsa, spada nella borsa, messaggi) con la borsa in inventario o nella stanza."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
@@ -21,9 +21,9 @@ def _take_setup(make_object, flags: list[str] | None = None, carried: bool = Fal
     )
     bag.contents.append(sword)
     c = Creature(name="Bo", strength=strength, dexterity=18)
-    c.player = NS(t=lambda key, **kw: key, send_message=said.append)  # type: ignore[assignment]
+    c.player = NS(t=lambda key, **kw: key, send_message=said.append)
     room = NS(is_void=False, flags=[], exits={}, extra_descriptions=[], objects_present=[] if carried else [bag], characters_present=[c], echo=lambda *a, **k: None)
-    c.srv = NS(room=lambda vnum: room)  # type: ignore[assignment]
+    c.srv = NS(room=lambda vnum: room)
     c.current_room_vnum = 1
     if carried:
         c.inventory = [bag]

@@ -1,6 +1,6 @@
 """Cavalcature personali e stalle (manuale 9.4): acquisto, box, richiamo, nome, colore, sacrificio, morte, `lego` e ordini."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

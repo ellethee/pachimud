@@ -2,7 +2,7 @@
 
 import asyncio
 from typing import Any
-from types import SimpleNamespace
+from fakes import NS as SimpleNamespace
 
 import pytest
 
@@ -91,8 +91,8 @@ def _player():
     player.gmcp_supports, player.gmcp_sent, player.gmcp_eq, player.gmcp_affects, player.gmcp_warned, player.gmcp_damage = set(), {}, {}, {}, set(), {}
     player.writer = _Writer()  # type: ignore[assignment]
     player.puppet = None
-    player.reader = SimpleNamespace(feed_eof=lambda: None)  # type: ignore[assignment]
-    player.server = SimpleNamespace(  # type: ignore[assignment]
+    player.reader = SimpleNamespace(feed_eof=lambda: None)
+    player.server = SimpleNamespace(
         game_time=lambda: SimpleNamespace(hours=14, day=15, month=16, year=1233), weather=SimpleNamespace(sky=2), room=lambda vnum: room, pcs={},
     )
     character = Character(name="Luca", level=13, gold=1500, experience=164448, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)

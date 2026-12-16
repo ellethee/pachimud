@@ -98,10 +98,10 @@ def test_a_no_death_room_saves_from_dying_and_gives_no_experience(fake_world: An
     room.flags = ["NO_DEATH"]
     fled: list[Any] = []
     monkeypatch.setattr("pachimud.fight.combat.flee", lambda ch: fled.append(ch) or True)
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     player = SimpleNamespace(t=lambda key, **_: key, send_message=lambda _: None, show_room=lambda **_: None)
-    pg = Character(srv=world, player=player, hit_points_current=3, hit_points_max=20)  # type: ignore[arg-type]
+    pg = Character(srv=world, player=player, hit_points_current=3, hit_points_max=20)
     pg.room = room
     assert pg.take_damage(10) is False
     assert pg.hit_points_current == 10 and pg.position == Position.STANDING and fled == [pg] and pg in room.characters_present

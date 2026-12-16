@@ -370,15 +370,15 @@ def test_the_per_character_state_is_saved_and_loaded(srv: Any, config: Path, mon
 def test_the_pack_adds_an_attack_type_with_its_texts(srv: Any) -> None:
     """`definitions/tables/attacks.yaml` del pacchetto aggiunge il tipo d'attacco 14 (`strum`) al catalogo di serie: un'arma con
     `weapon_type: 14` lo usa e i messaggi di colpo prendono i verbi dai cataloghi del pacchetto (it + en)."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.fight import messages
 
     assert messages.ATTACKS[14] == "strum" and messages.ATTACKS[3] == "slash"  # i tipi di serie restano
     lute = NS(proto=NS(weapon_type=14))
-    assert messages.attack_name(lute) == "strum"  # type: ignore[arg-type]
+    assert messages.attack_name(lute) == "strum"
     bard, target = hero(srv, DOCK_ROOM), hero(srv, DOCK_ROOM)
-    messages.send(bard, target, 3, messages.attack_name(lute))  # type: ignore[arg-type]  # 3 danni: "appena"
+    messages.send(bard, target, 3, messages.attack_name(lute))  # 3 danni: "appena"
     assert lines(bard)[-1].startswith("Pizzichi appena ") and " ti pizzica appena " in lines(target)[-1]
     assert srv.i18n.t("fight.attack.strum.verb3", "en") == "strums"
 

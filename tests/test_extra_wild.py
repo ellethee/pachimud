@@ -3,7 +3,7 @@
 import importlib
 from collections.abc import Iterator
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -53,7 +53,7 @@ def wild(world: Any) -> Any:  # noqa: F811
     rooms = LazyRooms()
     zone = Zone(zone_id="w", vnum=77, name="Lande", builder="T", difficulty="1-10")
     manager = NS(rooms=rooms, cfg=NS(room_name_color="c", room_description_color="d", exits_colors=None), zones={77: zone})
-    block = WildBlock(LoaderWildBlock.model_validate(MODEL), zone, manager)  # type: ignore[arg-type]
+    block = WildBlock(LoaderWildBlock.model_validate(MODEL), zone, manager)
     cells_of(rooms).blocks[7] = block
     previous = world.srv.room
     world.srv.room = lambda vnum: rooms.get(vnum) or previous(vnum)  # `Creature.room` cerca la stanza per vnum
@@ -105,7 +105,7 @@ def test_wild_info_sectors(wild: Any) -> None:
     big = LoaderWildBlock.model_validate({**MODEL, "block": 8, "rows": ["." * 25] * 12, "links": []})
     block = WildBlock(big, wild.zone, wild.manager)
     assert block.info(0, 0) == (1, 1) and block.info(24, 11) == (6, 15) and block.info(10, 10) == (5, 1)
-    assert gmcp_info(NS(ext={})) == {"stanza_in_wild": 0, "settore": 0, "numero": 0}  # type: ignore[arg-type]
+    assert gmcp_info(NS(ext={})) == {"stanza_in_wild": 0, "settore": 0, "numero": 0}
 
 
 def test_show_has_the_map(wild: Any, world: Any) -> None:  # noqa: F811
@@ -190,7 +190,7 @@ def test_zone_manager_loads_the_example_block(monkeypatch: pytest.MonkeyPatch) -
     root = EXAMPLE.parents[2]
     srv = NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, root.parents[1] / "definitions", root]), object_manager=NS(load_zone_objects=lambda z: None),
              mob_manager=NS(load_zone_mobs=lambda z: None))
-    zm = ZoneManager(srv=srv)  # type: ignore[arg-type]
+    zm = ZoneManager(srv=srv)
     monkeypatch.setattr(ZoneManager, "reset_zone", lambda self, zone, first=False: None)
     entry = zm.get(2500209)
     assert entry.ext["wild"] == (25, 2, 9) and entry.exits[Direction.SOUTH].target_vnum == 400018 and entry.zone is zm.zones[401]

@@ -2,7 +2,7 @@
 
 import gc
 import sys
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -189,7 +189,7 @@ def _server(**mssp) -> NS:
 
 
 def test_mssp_variables_automatic_configured_and_overridden() -> None:
-    values = mssp_variables(_server(website="https://x.example", variables={"GENRE": "Horror", "ANSI": ""}))  # type: ignore[arg-type]
+    values = mssp_variables(_server(website="https://x.example", variables={"GENRE": "Horror", "ANSI": ""}))
     assert values["NAME"] == "Test" and values["PLAYERS"] == "3" and values["UPTIME"] == "1700000000"
     assert values["PORT"] == "6101" and values["CODEBASE"] == "PachiMud 1.2.3" and values["WEBSITE"] == "https://x.example"
     assert values["GENRE"] == "Horror" and "ANSI" not in values and "HOSTNAME" not in values and "CONTACT" not in values

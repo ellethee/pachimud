@@ -2,7 +2,7 @@
 schema dei passi, fatti e il comando `type: skill`. Il comportamento di `kick` e `bash` e' fotografato in `test_command_equivalence.py`."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -47,11 +47,11 @@ def _world(skill: LoaderSkill) -> tuple[Any, Character, Any]:
     room = NS(vnum=1, is_void=False, flags=[], characters_present=[], objects_present=[], echo=lambda *a, **k: None)
     srv = NS(room=lambda vnum: room, mobs={}, pcs={}, linkdead={}, skill_manager=NS(skills={skill.skill_id: skill}))
     pl = NS(language="en", t=lambda k, **kw: k, send_message=said.append, tell=lambda *x: said.extend(x))
-    ch = Character(srv=srv, name="Alfa", hit_points_current=50, hit_points_max=50, class_levels={"warrior": 10}, player=pl,  # type: ignore[arg-type]
+    ch = Character(srv=srv, name="Alfa", hit_points_current=50, hit_points_max=50, class_levels={"warrior": 10}, player=pl,
                    skill_percentages={skill.skill_id: 100})
-    ch.room = room  # type: ignore[assignment]
-    orc = Mob(srv=srv, name="Orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, level=5)  # type: ignore[arg-type]
-    orc.room = room  # type: ignore[assignment]
+    ch.room = room
+    orc = Mob(srv=srv, name="Orco", keywords="orco", is_mob=True, hit_points_current=50, hit_points_max=50, level=5)
+    orc.room = room
     srv.mobs[1] = orc
     return srv, ch, NS(said=said, orc=orc)
 

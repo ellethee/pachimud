@@ -1,6 +1,6 @@
 """conjure elemental, golem, animate dead, servitori, portal, succor, astral walk e il terremoto di zona."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.ability_tables import AbilityTables

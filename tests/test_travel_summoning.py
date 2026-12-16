@@ -1,6 +1,6 @@
 """teleport, word of recall, summon e le evocazioni di mob."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.ability_tables import AbilityTables

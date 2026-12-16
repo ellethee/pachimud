@@ -1,6 +1,6 @@
 """Trigger dei mob (`docs/trigger.md`): speech, greet, give, random, death, limiti anti-loop e interruttore."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -48,7 +48,7 @@ def test_speech_matches_keywords_or_phrase() -> None:
 
 def test_fire_expands_variables(done: list[tuple[str, ...]]) -> None:
     mob = FakeMob(trig(actions=["say Ciao $n, dici $t $$"]))
-    assert engine.fire(mob, "speech", NS(name="Luca"), "aiuto")  # type: ignore[arg-type]
+    assert engine.fire(mob, "speech", NS(name="Luca"), "aiuto")
     assert done == [("say", "Ciao", "Luca,", "dici", "aiuto", "$")]
 
 
@@ -57,11 +57,11 @@ def test_mp_event_per_il_client_italiano(done: list[tuple[str, ...]]) -> None:
     speaker = NS(name="Luca", player=NS(gmcp_italian=True, send_gmcp=lambda package, data=None, force=False: sent.append((package, data))))
     mob = FakeMob(trig())
     mob.is_mob, mob.vnum, mob.short_description = True, 4001, "il vecchio bardo"  # type: ignore[attr-defined]
-    assert engine.fire(mob, "speech", speaker, "ciao")  # type: ignore[arg-type]
+    assert engine.fire(mob, "speech", speaker, "ciao")
     assert sent == [("MP.Event", {"evento": 2, "elemento": "mob", "vnum": 4001, "descr": "il vecchio bardo"})]
     speaker.player.gmcp_italian = False
     sent.clear()
-    engine.fire(mob, "speech", speaker, "ciao")  # type: ignore[arg-type]
+    engine.fire(mob, "speech", speaker, "ciao")
     assert sent == []
 
 
@@ -93,9 +93,9 @@ def test_disabled_switch(done: list[tuple[str, ...]]) -> None:
 
 def test_give_matches_vnum_or_keyword() -> None:
     item = NS(vnum=42, keywords="spada lunga")
-    assert engine.matches(Trigger(type="give", argument="42", actions=["say x"]), item=item)  # type: ignore[arg-type]
-    assert engine.matches(Trigger(type="give", argument="spa", actions=["say x"]), item=item)  # type: ignore[arg-type]
-    assert not engine.matches(Trigger(type="give", argument="7", actions=["say x"]), item=item)  # type: ignore[arg-type]
+    assert engine.matches(Trigger(type="give", argument="42", actions=["say x"]), item=item)
+    assert engine.matches(Trigger(type="give", argument="spa", actions=["say x"]), item=item)
+    assert not engine.matches(Trigger(type="give", argument="7", actions=["say x"]), item=item)
 
 
 def test_chance(done: list[tuple[str, ...]], monkeypatch: pytest.MonkeyPatch) -> None:
@@ -123,7 +123,7 @@ def test_death_trigger_runs_with_mob_standing(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr("pachimud.fight.nodeath.saved_by_room", lambda v: False)
     monkeypatch.setattr(engine, "fire", lambda m, *a, **k: (seen.append(m.position), (_ for _ in ()).throw(RuntimeError("stop")))[0])
     with pytest.raises(RuntimeError):
-        Creature.die(mob, None)  # type: ignore[arg-type]
+        Creature.die(mob, None)
     assert seen == [Position.STANDING]
 
 
@@ -135,7 +135,7 @@ def test_greet_fires_after_room_is_shown(monkeypatch: pytest.MonkeyPatch) -> Non
     room = NS(is_void=False, enter=lambda c, d: True)
     me = NS(srv=NS(room=lambda v: room), room=NS(is_void=True), followers=[], is_mob=True, affects={}, ridden_by=None, mounted_on=None, player=NS(show_room=lambda moved: order.append("show")))
     monkeypatch.setattr(engine, "greet", lambda r, w: order.append("greet"))
-    Creature.move_to_room(me, 1)  # type: ignore[arg-type]
+    Creature.move_to_room(me, 1)
     assert order == ["show", "greet"]
 
 
@@ -169,7 +169,7 @@ def test_tell_and_act_match_like_speech_and_bribe_by_amount() -> None:
 
 def test_bribe_fight_only_first_fires(done: list[tuple[str, ...]]) -> None:
     mob = FakeMob(trig(type="bribe", argument="1000", actions=["say ricco"]), trig(type="bribe", argument="1", actions=["say povero"]))
-    engine.fire(mob, "bribe", NS(name="Luca"), "5000")  # type: ignore[arg-type]
+    engine.fire(mob, "bribe", NS(name="Luca"), "5000")
     assert done == [("say", "ricco")]
 
 
@@ -196,7 +196,7 @@ def test_act_does_not_retrigger_own_actions(monkeypatch: pytest.MonkeyPatch) -> 
 def test_act_knows_who_did_it(done: list[tuple[str, ...]], monkeypatch: pytest.MonkeyPatch) -> None:
     mob = Body(trig(type="act", actions=["say Ciao $n"]))
     monkeypatch.setattr(engine, "_awake", lambda m: True)
-    with engine.acting(NS(name="Luca")):  # type: ignore[arg-type]
+    with engine.acting(NS(name="Luca")):
         engine.act(mob, "Luca saluta")  # type: ignore[arg-type]
     engine.act(mob, "Un rumore")  # type: ignore[arg-type]  # senza autore `$n` resta vuoto
     assert done == [("say", "Ciao", "Luca"), ("say", "Ciao")]
@@ -251,16 +251,16 @@ def test_object_and_room_triggers_echo(monkeypatch: pytest.MonkeyPatch) -> None:
     room = NS(characters_present=[luca, bob])
     spada = NS(short_description="una spada", proto=NS(scripts=[Trigger(type="get", actions=["mpechoat Brilla $o!", "mpechoaround $n sfiora $i.", "mpecho Un lampo."])]))
     engine.new_pulse()
-    assert engine.fire(spada, "get", luca, item=spada, room=room)  # type: ignore[arg-type]
+    assert engine.fire(spada, "get", luca, item=spada, room=room)
     assert seen == [("luca", "Brilla una spada!"), ("bob", "Luca sfiora una spada."), ("luca", "Un lampo."), ("bob", "Un lampo.")]
     seen.clear()
     spada.proto.scripts = [Trigger(type="get", actions=["mpechoat $n Sei ferito."])]
     engine.new_pulse()
-    engine.fire(spada, "get", luca, item=spada, room=room)  # type: ignore[arg-type]
+    engine.fire(spada, "get", luca, item=spada, room=room)
     assert seen == [("luca", "Sei ferito.")]  # il $n iniziale e' il bersaglio, non fa parte del testo
     stanza = NS(name="Cella", triggers=[Trigger(type="enter", actions=["mpecho Gela il sangue."])])
     seen.clear()
-    assert engine.fire(stanza, "enter", luca, room=room) and not engine.fire(stanza, "exit", luca, room=room)  # type: ignore[arg-type]
+    assert engine.fire(stanza, "enter", luca, room=room) and not engine.fire(stanza, "exit", luca, room=room)
     assert len(seen) == 2
 
 
@@ -289,7 +289,7 @@ def test_mob_with_triggers_sees_socials(monkeypatch: pytest.MonkeyPatch) -> None
     mob = NS(player=None, triggers=[trig()], srv=NS(cfg=NS(default_language="en")), message=seen.append)
     social = NS(text=lambda key, lang, default="en": "$n smiles happily.", hide=False)
     monkeypatch.setattr("pachimud.social.actions.seen_as", lambda to, who: who.name)
-    _say(social, "others_no_arg", mob, NS(name="Ann"))  # type: ignore[arg-type]
+    _say(social, "others_no_arg", mob, NS(name="Ann"))
     assert seen == ["Ann smiles happily."]
 
 
@@ -360,7 +360,7 @@ def test_mp_commands_for_rooms_and_objects(mp: Any) -> None:
     assert mp.hero.room is w.rooms[2] and len(room.objects_present) == 1 and room.trigger_vars == {"visto": "si"} and far.said == ["laggiu"]
     pozzo = NS(short_description="un pozzo", contents=[], proto=NS(scripts=[trig(type="get", actions=["mppurge self", "mpload obj 60", "mpgoto 2"])]))
     engine.new_pulse()
-    assert engine.fire(pozzo, "get", mp.hero, item=pozzo, room=room, srv=w.srv)  # type: ignore[arg-type]
+    assert engine.fire(pozzo, "get", mp.hero, item=pozzo, room=room, srv=w.srv)
     assert len(room.objects_present) == 2  # `mppurge self` e `mpgoto` sono scartati per un oggetto, `mpload` no
 
 
@@ -404,7 +404,7 @@ def test_mob_actor_fires_give_and_speech(mp: Any) -> None:
     servo = make_mob(mp.world, 1, name="Servo")
     mp.boss.triggers[:] = [Trigger(type="give", actions=["say Grazie $n"]), Trigger(type="speech", argument="ciao", actions=["say Ciao $n"])]
     engine.new_pulse()
-    assert engine.fire(mp.boss, "give", servo, item=NS(vnum=1, keywords="x", short_description="x"))  # type: ignore[arg-type]
+    assert engine.fire(mp.boss, "give", servo, item=NS(vnum=1, keywords="x", short_description="x"))
     engine.say(mp.world.rooms[1], servo, "ciao a tutti")
     assert mp.cmds == [("Capo", "say", "Grazie", "Servo"), ("Capo", "say", "Ciao", "Servo")]
     assert engine.check(Condition(is_player=False), engine.Ctx(mp.boss, servo, "", None, None))
@@ -1199,7 +1199,7 @@ def test_d11_budget_is_per_owner_and_event(done: list[tuple[str, ...]]) -> None:
     giver = FakeMob(Trigger(type="give", actions=["say grazie"]), cfg=cfg)
     engine.fire(chatty, "speech", None, "x")
     assert len(done) == 3
-    assert engine.fire(giver, "give", NS(name="Luca"), "", None) and len(done) == 4  # type: ignore[arg-type]
+    assert engine.fire(giver, "give", NS(name="Luca"), "", None) and len(done) == 4
 
 
 def test_condition_race_fighting_effect_vnum_name(mp: Any) -> None:

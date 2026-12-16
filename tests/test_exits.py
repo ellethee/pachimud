@@ -1,6 +1,6 @@
 """Porte che si aprono con `pull`, `dig`... (`open_cmd`) e uscite da scalare (`EX_CLIMB`)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 
 from pachimud.character.enums import Position
 from pachimud.command import actions_doors_containers as doors
@@ -36,41 +36,41 @@ def _world(open_cmd: str | None = "pull", locked: bool = False, climb: bool = Fa
 
 def test_pull_opens_and_closes_a_door_on_both_sides() -> None:
     ch, north, south, said, echoes, _ = _world()
-    exits.open_exit(ch, "pull", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "pull", "leva", "north")
     assert north.is_open and south.is_open and said[-1] == f"{C}.player.open"
-    exits.open_exit(ch, "pull", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "pull", "leva", "north")
     assert not north.is_open and not south.is_open and said[-1] == f"{C}.player.close"
 
 
 def test_a_door_answers_only_to_its_own_command_and_not_to_open() -> None:
     ch, north, _, said, _, _ = _world()
-    exits.open_exit(ch, "push", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "push", "leva", "north")
     assert not north.is_open and said[-1] == f"{C}.errors.elsewhere"
-    doors.do_open(ch, north)  # type: ignore[arg-type]
+    doors.do_open(ch, north)
     assert not north.is_open and said[-1].endswith("open.errors.other_cmd_female")
 
 
 def test_a_locked_door_resists_pull_but_not_dig() -> None:
     ch, north, _, said, _, _ = _world(locked=True)
-    exits.open_exit(ch, "pull", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "pull", "leva", "north")
     assert not north.is_open and said[-1] == f"{C}.errors.locked_female"
     ch, north, _, said, _, _ = _world(open_cmd="dig", locked=True)
-    exits.open_exit(ch, "dig", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "dig", "leva", "north")
     assert not north.is_open and said[-1] == f"{C}.errors.tool"  # senza attrezzo
     ch.equipped[ObjectWearPosition.WIELD] = NS(proto=NS(extra_flags=["DIG"]))
-    exits.open_exit(ch, "dig", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "dig", "leva", "north")
     assert north.is_open and north.back.is_open  # type: ignore[union-attr]
-    exits.open_exit(ch, "dig", "leva", "north")  # type: ignore[arg-type]
+    exits.open_exit(ch, "dig", "leva", "north")
     assert said[-1] == f"{C}.errors.nothing_more_dig"
 
 
 def test_climb_needs_a_climb_exit_the_skill_and_a_roll() -> None:
     ch, _, _, said, _, moves = _world(open_cmd=None, climb=True)
-    exits.climb_cmd(ch, "south")  # type: ignore[arg-type]
+    exits.climb_cmd(ch, "south")
     assert said[-1] == "skill:climb.errors.way" and not moves
-    exits.climb_cmd(ch, "north")  # type: ignore[arg-type]
+    exits.climb_cmd(ch, "north")
     assert moves == [2] and ch.move_current == 80  # 10 per provare, 10 se riesce
     ch, _, _, said, _, moves = _world(open_cmd=None, climb=True, skill=0)
-    exits.climb_cmd(ch, "north")  # type: ignore[arg-type]
+    exits.climb_cmd(ch, "north")
     assert not moves and ch.position == Position.SITTING and ch.hit_points_current < 50
     assert "skill:climb.errors.nuances" in said

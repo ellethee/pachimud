@@ -4,7 +4,7 @@ import asyncio
 import importlib
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest

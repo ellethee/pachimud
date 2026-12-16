@@ -94,10 +94,10 @@ def test_exp_to_next_level_from_class_tables() -> None:
 
 def test_die_player_respawns_and_mob_leaves_room(fake_world) -> None:
     world, start, elsewhere = fake_world
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     player = SimpleNamespace(t=lambda key, **_: key, send_message=lambda _: None, show_room=lambda **_: None)
-    pg = Character(srv=world, player=player, hit_points_current=3)  # type: ignore[arg-type]
+    pg = Character(srv=world, player=player, hit_points_current=3)
     pg.room = start
     assert pg.take_damage(5) and not pg.is_dead and pg.hit_points_current == 1
     assert pg.room is elsewhere  # rinasce in `start_room`, che nel mondo finto e' la stanza 2

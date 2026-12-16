@@ -1,6 +1,6 @@
 from typing import Any, cast
 import asyncio
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -123,7 +123,7 @@ async def test_il_ticker_fa_tick_anche_ai_link_dead():
 
 def test_un_mob_rotto_non_ferma_il_tick_degli_altri(monkeypatch, caplog) -> None:
     import asyncio
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.server import tick as tick_module
 
@@ -137,5 +137,5 @@ def test_un_mob_rotto_non_ferma_il_tick_degli_altri(monkeypatch, caplog) -> None
     monkeypatch.setattr(tick_module, "tick_mob", fake_tick_mob)
     monkeypatch.setattr(tick_module, "decay_all", lambda *a: None)
     srv = SimpleNamespace(mobs={1: "rotto", 2: "sano"}, pcs={}, linkdead={}, zone_manager=SimpleNamespace(rooms={}))
-    asyncio.run(tick_module.Ticker.tick_characters(SimpleNamespace(server=srv)))  # type: ignore[arg-type]
+    asyncio.run(tick_module.Ticker.tick_characters(SimpleNamespace(server=srv)))
     assert ticked == ["sano"] and "mob rotto" in caplog.text

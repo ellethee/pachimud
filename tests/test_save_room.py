@@ -2,7 +2,7 @@
 
 import asyncio
 from contextlib import asynccontextmanager
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine

@@ -4,7 +4,7 @@ import importlib
 from collections.abc import Iterator
 from pathlib import Path
 from random import Random
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

@@ -1,7 +1,7 @@
 """Trasporti pubblici (manuale 6.2.1): schema, giro del mezzo, `enter`/`leave`/`route` e controlli di `validate`."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

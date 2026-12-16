@@ -1,6 +1,6 @@
 """Cecita', invisibilita', paralisi, volo, maledizione: effetti e uso nel motore (vista, posizione, movimento)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character
@@ -118,11 +118,11 @@ def test_volo_e_terreno(fake_world: Any) -> None:
     sky = NS(sector_type=SectorType.FLYING)
     water = NS(sector_type=SectorType.WATER_NOSWIM)
     deep = NS(sector_type=SectorType.UNDERWATER)
-    assert terrain_error(a, sky) == "need_fly" and terrain_error(a, water) == "need_boat" and terrain_error(a, deep) == "need_gills"  # type: ignore[arg-type]
+    assert terrain_error(a, sky) == "need_fly" and terrain_error(a, water) == "need_boat" and terrain_error(a, deep) == "need_gills"
     run_effects(spell("fly"), a, a, 20)
-    assert terrain_error(a, sky) is None and terrain_error(a, water) is None and terrain_error(a, deep) == "need_gills"  # type: ignore[arg-type]
+    assert terrain_error(a, sky) is None and terrain_error(a, water) is None and terrain_error(a, deep) == "need_gills"
     run_effects(spell("water_breath"), a, a, 20)
-    assert terrain_error(a, deep) is None  # type: ignore[arg-type]
+    assert terrain_error(a, deep) is None
 
 
 def test_fear_e_scare_fanno_fuggire(fake_world: Any, monkeypatch: Any) -> None:

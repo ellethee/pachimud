@@ -1,6 +1,6 @@
 """`memorize` e `recall` degli stregoni: tetti, studio a tick, lancio senza mana."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -28,7 +28,7 @@ def sorcerer(world: Any, room: Any, levels: dict[str, int] | None = None) -> tup
                 write=lines.append)
     pg = Character(srv=world, name="Stregone", class_levels=levels or {"sorcerer": 10}, level=10, mana_current=100, mana_max=100,
                    intelligence=15, known_skill_ids=["armor", "strength"], skill_percentages={"armor": 100, "strength": 100},
-                   player=player)  # type: ignore[arg-type]
+                   player=player)
     pg.room = room
     return pg, lines
 
@@ -121,7 +121,7 @@ def test_studio_e_meditazione_si_interrompono_subito_al_cambio_di_posizione(fake
     memorize.learning(pg).append(["armor", 5])
     pg.affects["MEDITATE"] = 3
     if how == "set_fighting":
-        set_fighting(pg, NS(fighting=None))  # type: ignore[arg-type]
+        set_fighting(pg, NS(fighting=None))
     elif how == "flee":
         room.exits = {}  # nessuna uscita: la fuga fallisce, ma lo studio e' gia' finito
         flee_cmd(pg)

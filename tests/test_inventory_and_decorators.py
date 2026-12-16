@@ -2,7 +2,7 @@
 
 import asyncio
 from typing import Any, cast
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -53,7 +53,7 @@ def test_decorators() -> None:
 async def test_decorators_keep_sync_commands_sync() -> None:
     """Un comando sync resta sync dopo i decorator; uno async resta awaitable."""
     import inspect
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.command.registry import not_while_fighting
 

@@ -98,7 +98,7 @@ def test_translator_keeps_color_tags() -> None:
 
 
 def test_reload_locale_command_keeps_old_catalogs_on_error() -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.admin import reload_locale
 
@@ -118,7 +118,7 @@ def test_reload_locale_command_keeps_old_catalogs_on_error() -> None:
 
 async def test_linkdead_stays_in_room_then_expires(fake_world) -> None:
     import time
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.server.pachimud_server import PachimudServer
 
@@ -142,10 +142,10 @@ async def test_linkdead_stays_in_room_then_expires(fake_world) -> None:
         feed_eof = close  # il lettore di telnetlib3 si chiude con `feed_eof`
 
     player = NS(character=c, writer=Closer("w"), reader=Closer("r"), replaced=False, release_all=lambda: None)
-    c.player = player  # type: ignore[assignment]
+    c.player = player
     srv = NS(cfg=NS(linkdead_timeout=60), pcs={player.writer: player}, linkdead={})
 
-    PachimudServer.make_linkdead(srv, player)  # type: ignore[arg-type]
+    PachimudServer.make_linkdead(srv, player)
     assert c.player is None and c in start.characters_present and "Pachi" in srv.linkdead and not srv.pcs
     assert echoes == ["linkdead.lost"] and player.replaced and closed == ["r", "w"]
 
@@ -154,8 +154,8 @@ async def test_linkdead_stays_in_room_then_expires(fake_world) -> None:
 
     c.save_if_dirty = no_save
     srv.linkdead["Pachi"] = (c, time.monotonic() - 61)
-    srv.retire_linkdead = lambda name, rent=False: PachimudServer.retire_linkdead(srv, name, rent)  # type: ignore[arg-type]
-    await PachimudServer.expire_linkdead(srv)  # type: ignore[arg-type]
+    srv.retire_linkdead = lambda name, rent=False: PachimudServer.retire_linkdead(srv, name, rent)
+    await PachimudServer.expire_linkdead(srv)
     assert not srv.linkdead and c not in start.characters_present and echoes[-1] == "linkdead.gone"
 
 
@@ -211,13 +211,13 @@ def test_stat_e_solo_per_i_livelli_alti() -> None:
 
 def test_tell_compact_toglie_le_righe_vuote_finali() -> None:
     """`compact` (PLR_COMPACT): niente riga vuota fra il messaggio e il prompt."""
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.server.player import Player
 
     out: list[str] = []
     fake = SimpleNamespace(write=lambda *m: out.append("".join(m)), character=SimpleNamespace(preferences=[]))
-    Player.tell(fake, "ciao", "")  # type: ignore[arg-type]
+    Player.tell(fake, "ciao", "")
     fake.character.preferences = ["compact"]
-    Player.tell(fake, "ciao", "")  # type: ignore[arg-type]
+    Player.tell(fake, "ciao", "")
     assert out == ["\r\nciao\r\n\r\n", "\r\nciao\r\n"]

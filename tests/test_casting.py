@@ -1,6 +1,6 @@
 """`cast`: formule dei dati, mana, concentrazione, effetti e scadenza."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -207,7 +207,7 @@ def test_veleno_non_agisce_su_chi_ha_m_immune_poison(fake_world: Any, monkeypatc
     assert target.poison_ticks > 0
     target.poison_ticks = 0
     ring = NS(proto=NS(), affects={"APPLY_M_IMMUNE": 256})
-    apply_item(target, P.FINGER_L, ring)  # type: ignore[arg-type]
+    apply_item(target, P.FINGER_L, ring)
     effects.run_effects(spell("poison"), caster, target, 10)
     assert target.poison_ticks == 0
 
@@ -441,5 +441,5 @@ def test_find_spell_e_per_prefisso_del_nome_intero() -> None:
     from pachimud.skill.casting import find_spell
 
     manager = NS(skills={"familiar": spell("familiar")})
-    assert find_spell(manager, ("find", "fam"))[0] is not None  # type: ignore[arg-type]
-    assert find_spell(manager, ("familiar",))[0] is None  # type: ignore[arg-type]
+    assert find_spell(manager, ("find", "fam"))[0] is not None
+    assert find_spell(manager, ("familiar",))[0] is None

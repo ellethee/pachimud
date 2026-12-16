@@ -4,7 +4,7 @@ import asyncio
 import gc
 from contextlib import asynccontextmanager
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest
@@ -141,7 +141,7 @@ def test_d7_find_linear_su_un_anello_di_stanze_termina() -> None:
     for i in range(3):
         link(rooms[i], rooms[(i + 1) % 3], Direction.NORTH)
     ch = NS(room=rooms[0], name="a", keywords="a")
-    found = ranged.find_linear(ch, ("north", "at", "nessuno"))  # type: ignore[arg-type]
+    found = ranged.find_linear(ch, ("north", "at", "nessuno"))
     assert found is not None and found.target is None and found.range <= ranged.MAX_THROW + 1
 
 
@@ -178,7 +178,7 @@ def test_d9_personaggio_gia_in_gioco_o_link_dead_si_riusa() -> None:
     other, dead = NS(name="Pocchi"), NS(name="Zed")
     server = NS(get_player_by_character=lambda n: NS(character=other) if n == "Pocchi" else None, linkdead={"Zed": (dead, 0)})
     login = object.__new__(Login)
-    login.p = NS(server=server)  # type: ignore[assignment]
+    login.p = NS(server=server)
     assert login._in_world("Pocchi") is other and login._in_world("Zed") is dead and login._in_world("Nuovo") is None
 
 

@@ -1,7 +1,7 @@
 """`scan`/`spot`, `first aid`, `find food/water` e `allspells`."""
 
 import inspect
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.character.character import Character
@@ -138,19 +138,19 @@ def test_allspells_elenca_le_magie_con_mana_e_livelli(fake_world: Any, stock_cla
 
 def test_look_usa_la_desinenza_del_bersaglio() -> None:
     """`target_sexend` segue il genere di chi si guarda, non di chi guarda."""
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.command.explore import _height_description
 
     seen: list[dict] = []
     viewer = SimpleNamespace(t=lambda key, **kw: seen.append(kw) or key)
-    _height_description(viewer, SimpleNamespace(height=180, gender="female"))  # type: ignore[arg-type]
+    _height_description(viewer, SimpleNamespace(height=180, gender="female"))
     assert seen == [{"target_gender": "female"}]
 
 
 def test_lettere_di_advance_dalle_classi(stock_classes: dict) -> None:
     from pachimud.command.wiz_god import _class_letters
 
-    letters = _class_letters(NS(srv=NS(class_manager=NS(classes=stock_classes))))  # type: ignore[arg-type]
+    letters = _class_letters(NS(srv=NS(class_manager=NS(classes=stock_classes))))
     assert letters == {"m": "mage", "t": "thief", "w": "warrior", "f": "warrior", "c": "cleric", "d": "druid",
                        "k": "monk", "b": "barbarian", "s": "sorcerer", "p": "paladin", "r": "ranger", "i": "psi"}

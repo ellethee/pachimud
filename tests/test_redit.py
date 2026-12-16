@@ -1,7 +1,7 @@
 """Editor delle stanze da gioco (`redit`): modifiche ai `rooms*.yaml` con commenti conservati, controllo dello schema, scavo, stanze nuove e ricarica."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -40,7 +40,7 @@ def world(tmp_path: Path) -> Any:
     for vnum in (10, 11):
         room = NS(vnum=vnum, zone=zone, manager=manager)
         manager.rooms[vnum] = room
-        zone.rooms[vnum] = room  # type: ignore[assignment]
+        zone.rooms[vnum] = room
     said: list[str] = []
     ch = NS(room=manager.rooms[10], t=lambda k, **kw: k, message=said.append, levels={"warrior": 60}, level=60, position=8)
     return NS(zone=zone, ch=ch, said=said, reloaded=reloaded, file=tmp_path / "rooms.yaml", manager=manager)

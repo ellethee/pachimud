@@ -1,6 +1,6 @@
 """Le `spec_proc` implementate (`velenoso`, `guardia_cittadina`) e gli alias `soffio_*`."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from test_mob_alive import make_room, mob, player

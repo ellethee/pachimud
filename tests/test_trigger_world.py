@@ -1,6 +1,6 @@
 """Trigger fase 3: `random` di stanze e oggetti, ricarica a caldo, comandi MP, nuove condizioni `if`."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -90,7 +90,7 @@ def test_refresh_triggers_updates_live_mobs_and_objects() -> None:
     o = NS(vnum=7, proto=old_proto)
     other = NS(vnum=8, proto=old_proto)
     srv = NS(mob_manager=NS(mobs={1: m}, mobs_protos={5: NS(triggers=new_t)}), object_manager=NS(objects_protos={7: new_proto}))
-    ZoneManager.refresh_triggers(NS(srv=srv, _objects_in_world=lambda: iter([o, other])))  # type: ignore[arg-type]
+    ZoneManager.refresh_triggers(NS(srv=srv, _objects_in_world=lambda: iter([o, other])))
     assert m.triggers == new_t and engine.triggers_of(o) == new_t and other.proto is old_proto
 
 

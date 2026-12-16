@@ -10,7 +10,7 @@ import sys
 import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
-from types import SimpleNamespace
+from fakes import NS as SimpleNamespace
 
 import pytest
 import yaml
@@ -160,7 +160,7 @@ async def _db(cfg: Path) -> dict[str, tuple]:
 
 async def relogin_port(port: int, account: str) -> Client:
     """`relogin` su una porta (il server e' un altro processo)."""
-    return await relogin(SimpleNamespace(port=port), account)  # type: ignore[arg-type]
+    return await relogin(SimpleNamespace(port=port), account)
 
 
 async def _play(port: int, account: str, name: str, gold: int, runes: int, take: bool = False) -> Client:

@@ -50,14 +50,14 @@ def test_locale_layers_override_keys(tmp_path: Path) -> None:
 
 def test_real_content_loads_through_layers(tmp_path: Path) -> None:
     """Le classi del repo, con uno strato che ne rinomina una e ne aggiunge una."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.classes.manager import ClassManager
 
     defs = PACKAGED_DEFINITIONS
     write(tmp_path / "classes" / "mage.yaml", {"class_id": "mage", "extends": "mage", "name": "Archmage"})
     write(tmp_path / "classes" / "warrior.yaml", {"class_id": "warrior", "disabled": True})
-    manager = ClassManager(NS(cfg=NS(definition_roots=[defs, tmp_path])))  # type: ignore[arg-type]
+    manager = ClassManager(NS(cfg=NS(definition_roots=[defs, tmp_path])))
     manager.load_classes()
     assert manager.classes["mage"].name == "Archmage" and manager.classes["mage"].index == 0
     assert "warrior" not in manager.classes and len(manager.classes) == 10

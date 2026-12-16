@@ -1,6 +1,6 @@
 """Abilita' passive: dodge, switch opponents, avoid back attack, retreat; classi di sneak, hide e pick lock."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character

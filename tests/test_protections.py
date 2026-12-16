@@ -1,6 +1,6 @@
 """Resistenze (`PreProcDam`), protezioni in `damage` (shield, globi, anti-magic shell, fireshield), protection from evil, dispel."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.character.character import Character

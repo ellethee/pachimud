@@ -15,17 +15,17 @@ def test_traps_fire_when_taking_the_object_or_from_a_container_and_run_out(make_
     c.hit_points_current = 100
     trap = _trap(make_object)
     room.objects_present[:] = [trap]
-    take_cmd(c, "trappola")  # type: ignore[call-arg]
+    take_cmd(c, "trappola")
     assert c.hit_points_current == 94 and trap.charges == 1 and not c.inventory  # 3 * livello, presa annullata
     assert "trap.noise" in said and "trap.hit_me.pierce" in said
-    take_cmd(c, "trappola")  # type: ignore[call-arg]
-    take_cmd(c, "trappola")  # type: ignore[call-arg]  # cariche finite: si prende
+    take_cmd(c, "trappola")
+    take_cmd(c, "trappola")  # cariche finite: si prende
     assert c.hit_points_current == 88 and c.inventory == [trap]
     # nel contenitore: scatta chi prende qualcosa da li'
     c.inventory.clear()
     bag.contents[:] = [sword, _trap(make_object, vnum=31)]
     room.objects_present[:] = [bag]
-    take_cmd(c, "spada", "sacco")  # type: ignore[call-arg]
+    take_cmd(c, "spada", "sacco")
     assert c.hit_points_current == 82 and not c.inventory
 
 
@@ -37,11 +37,11 @@ def test_get_all_fires_any_armed_trap_and_move_traps_stop_the_step_and_sleep_poi
     c.hit_points_current = 100
     quiet = _trap(make_object, triggers=[], damage="sleep")  # senza OBJECT: scatta solo con `get all`
     room.objects_present[:] = [quiet]
-    take_cmd(c, "trappola")  # type: ignore[call-arg]
+    take_cmd(c, "trappola")
     assert quiet.charges == 2 and c.inventory == [quiet]
     c.inventory.clear()
     room.objects_present[:] = [quiet]
-    take_cmd(c, "all")  # type: ignore[call-arg]
+    take_cmd(c, "all")
     assert quiet.charges == 1 and "trap.sleep_me" in said and c.is_sleeping and not c.inventory
     c.is_sleeping = False
     mover = _trap(make_object, vnum=32, triggers=["MOVE", "EAST"], damage="pierce")
@@ -76,13 +76,13 @@ def test_saving_throw_sanctuary_sleep_affect_and_poison_immunity(make_object, mo
     assert said[-1] == "trap.poison_immune"
     trigger(c, _trap(make_object, damage="sleep"))
     assert c.is_sleeping and c.affects["SLEEP"] == 12
-    wake_cmd(c)  # type: ignore[call-arg]
+    wake_cmd(c)
     assert c.is_sleeping and said[-1] == "commands.position.wake.player.cant_wake"
 
 
 def test_sleep_affect_expires_and_wakes_a_mob_in_the_ticker(make_object) -> None:
     import asyncio
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.object.trap import SLEEP_TICKS
@@ -92,7 +92,7 @@ def test_sleep_affect_expires_and_wakes_a_mob_in_the_ticker(make_object) -> None
     mob.is_sleeping = True
     mob.affects["SLEEP"] = SLEEP_TICKS
     ticker = Ticker.__new__(Ticker)
-    ticker.server = NS(mobs={1: mob}, pcs={}, linkdead={}, zone_manager=NS(rooms={}))  # type: ignore[attr-defined]
+    ticker.server = NS(mobs={1: mob}, pcs={}, linkdead={}, zone_manager=NS(rooms={}))
     for _ in range(SLEEP_TICKS - 1):
         asyncio.run(ticker.tick_characters())
     assert mob.is_sleeping and "SLEEP" in mob.affects
@@ -134,7 +134,7 @@ def test_nohassle_and_immortal_mobs_skip_traps(make_object) -> None:
     trap = _trap(make_object)
     room.objects_present[:] = [trap]
     c.preferences.append("nohassle")
-    take_cmd(c, "trappola")  # type: ignore[call-arg]
+    take_cmd(c, "trappola")
     assert trap.charges == 2 and c.inventory == [trap]  # niente scatto: si prende
     c.level = 50  # declassato: nohassle non vale piu' e l'immortalita' nemmeno
     trigger(c, _trap(make_object, vnum=31))
@@ -166,7 +166,7 @@ def test_trap_damage_ruins_and_destroys_equipment(make_object, monkeypatch) -> N
     from pachimud.object.damage import SCRAP_TICKS, decay_scraps
 
     for _ in range(SCRAP_TICKS):
-        decay_scraps(room)  # type: ignore[arg-type]
+        decay_scraps(room)
     assert all(o.vnum != SCRAP_VNUM for o in room.objects_present)  # i resti marciscono
     blade = Object(WeaponProto(vnum=41, keywords="lama", short_description="una lama", long_description="x",
                                object_type="WEAPON", die_size=4))
@@ -200,7 +200,7 @@ def test_death_cures_poison_and_sleep_and_gives_strength_back(make_object, monke
 
 
 def test_dead_mob_leaves_the_mob_list_and_is_not_ticked(make_object) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.regen import tick_mob
     from pachimud.mob.mob import Mob
@@ -208,7 +208,7 @@ def test_dead_mob_leaves_the_mob_list_and_is_not_ticked(make_object) -> None:
     c, room, *_ = _take_setup(make_object)
     mob = Mob(hit_points_current=1, instance_id=9)
     mob.srv, mob.current_room_vnum = c.srv, 1
-    c.srv.mob_manager = NS(mobs={9: mob})  # type: ignore[attr-defined]
+    c.srv.mob_manager = NS(mobs={9: mob})
     room.characters_present.append(mob)
     mob.affects["POISON"] = 3
     tick_mob(mob)  # il danno lo uccide
@@ -303,7 +303,7 @@ def test_poison_does_not_hurt_immortals(make_object) -> None:
 
 
 def test_teleport_filters_rooms_and_death_room_kills(make_object, monkeypatch) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.object.trap import trigger
@@ -366,7 +366,7 @@ def test_scraps_can_be_taken_and_survive_save_and_load() -> None:
     ("enable", "saved"), [(False, True), (True, False), (["cleric"], False), (["mage"], True)]
 )
 def test_mob_saving_table_is_optional_per_class(monkeypatch, enable, saved) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character.creature import Creature
     from pachimud.character.saving import saves_spell
@@ -374,7 +374,7 @@ def test_mob_saving_table_is_optional_per_class(monkeypatch, enable, saved) -> N
     monkeypatch.setattr("pachimud.character.saving.random.randint", lambda a, b: 10)
     cleric = NS(saving_throws={"para": [11, 10, 10]})  # oltre l'ultimo livello vale 10
     mob = Creature(name="orco", class_id="cleric", level=20)  # livello 20: la base del mob e' 2
-    mob.srv = NS(cfg=NS(mob_saving_throws=NS(enable=enable)), class_manager=NS(classes={"cleric": cleric}))  # type: ignore[assignment]
+    mob.srv = NS(cfg=NS(mob_saving_throws=NS(enable=enable)), class_manager=NS(classes={"cleric": cleric}))
     assert saves_spell(mob, "para") is saved  # senza tabella: 2 < 10 si salva; con tabella: 2 + 10 < 10 no
 
 

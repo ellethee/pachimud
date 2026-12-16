@@ -5,7 +5,7 @@ from typing import Any  # noqa: E402
 
 def test_movement_cost_media_dei_terreni_volo_e_barca() -> None:
     """`need_movement`: media dei terreni, volo 1 (+2 al chiuso), barca nell'acqua profonda 1."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.movement import movement_cost
     from pachimud.zone.room.enums import SectorType as S
@@ -15,9 +15,9 @@ def test_movement_cost_media_dei_terreni_volo_e_barca() -> None:
         return NS(mounted_on=None, is_affected=lambda f: flying and f == "FLYING", room=NS(sector_type=here), inventory=inv)
 
     to = lambda s, flags=(): NS(sector_type=s, flags=list(flags))  # noqa: E731
-    assert movement_cost(ch(S.CITY), to(S.MOUNTAIN)) == (2 + 6) // 2  # type: ignore[arg-type]
-    assert movement_cost(ch(S.CITY, flying=True), to(S.INSIDE, ["INDOORS"])) == 3  # type: ignore[arg-type]
-    assert movement_cost(ch(S.WATER_NOSWIM, boat=True), to(S.WATER_NOSWIM)) == 1  # type: ignore[arg-type]
+    assert movement_cost(ch(S.CITY), to(S.MOUNTAIN)) == (2 + 6) // 2
+    assert movement_cost(ch(S.CITY, flying=True), to(S.INSIDE, ["INDOORS"])) == 3
+    assert movement_cost(ch(S.WATER_NOSWIM, boat=True), to(S.WATER_NOSWIM)) == 1
 
 
 def test_movement_cost_nuovi_settori() -> None:
@@ -32,7 +32,7 @@ def test_movement_cost_nuovi_settori() -> None:
 
 def test_cloud_fall() -> None:
     """Senza volo la nuvola fa cadere nella stanza sotto; col volo no."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.movement import cloud_fall
     from pachimud.zone.room.enums import Direction, SectorType as S

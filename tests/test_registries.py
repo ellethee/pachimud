@@ -77,17 +77,17 @@ def test_api_exports_the_types_and_the_package_is_typed() -> None:
 
 
 def test_api_heal_clamps_and_reports(monkeypatch: pytest.MonkeyPatch) -> None:
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     import pachimud.api as api
 
     hero = SimpleNamespace(hit_points_current=15, hit_points_max=20, position=8, is_dead=False)
     monkeypatch.setattr(api, "update_pos", lambda c: None)  # niente combattimento qui
-    assert api.heal(hero, 10) == 5 and hero.hit_points_current == 20 and api.heal(hero, 3) == 0  # type: ignore[arg-type]
+    assert api.heal(hero, 10) == 5 and hero.hit_points_current == 20 and api.heal(hero, 3) == 0
 
 
 def test_tell_warns_once_for_a_missing_message_key(caplog: pytest.LogCaptureFixture) -> None:
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     import pachimud.api as api
 
@@ -95,7 +95,7 @@ def test_tell_warns_once_for_a_missing_message_key(caplog: pytest.LogCaptureFixt
     skill = SimpleNamespace(skill_id="x_skill", message=lambda key: None)
     who = SimpleNamespace(message=lambda text: None, t=lambda key, **kw: key)
     for _ in range(3):
-        api.tell(skill, "manca", who)  # type: ignore[arg-type]
+        api.tell(skill, "manca", who)
     assert [r.getMessage() for r in caplog.records if "manca" in r.getMessage()] == [
         "Skill 'x_skill': l'handler usa il messaggio 'manca' ma 'messages:' non lo ha (skill:x_skill.manca)"
     ]

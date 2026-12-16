@@ -1,6 +1,6 @@
 """`area lista` e `area info` sono comandi del nucleo (senza nessuna estensione); `area_info` lascia rispondere un'estensione al posto della zona."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from pachimud import registries

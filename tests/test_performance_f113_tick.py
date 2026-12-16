@@ -1,7 +1,7 @@
 """F11.3, prestazioni: salvataggio periodico a blocchi in un task a parte e GMCP a scaglioni."""
 
 import asyncio
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -14,7 +14,7 @@ def _ticker(players: dict[int, Any], linkdead: dict[str, Any] | None = None, **p
     """Un `Ticker` su un server finto, con la sezione `performance:` indicata."""
     cfg = NS(pulse_tick=240, pulse_save=1200, pulse_zone=240, pulse_violence=16, pulse_mobile=30, pulse_ms=250, secs_per_mud_hour=75,
              performance=PerformanceConfig(**perf))
-    return Ticker(NS(cfg=cfg, pcs=players, linkdead=linkdead or {}, expire_linkdead=lambda: None))  # type: ignore[arg-type]
+    return Ticker(NS(cfg=cfg, pcs=players, linkdead=linkdead or {}, expire_linkdead=lambda: None))
 
 
 class _Char:

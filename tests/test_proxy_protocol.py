@@ -1,7 +1,7 @@
 """Protocollo PROXY v1/v2: lettura dell'intestazione e server che prende l'IP del client da un proxy fidato."""
 
 import struct
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

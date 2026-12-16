@@ -5,7 +5,7 @@ import importlib
 import itertools
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest

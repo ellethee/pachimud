@@ -78,7 +78,7 @@ def test_hot_reload_picks_up_changed_code_and_is_all_or_nothing(tmp_path: Path, 
 
 def test_content_reload_kind_extensions(tmp_path: Path, clean: None) -> None:
     """`reload_content(srv, "extensions")` reimporta i moduli di `cfg.extensions`."""
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.content.reload import ReloadError, reload_content
 

@@ -1,6 +1,6 @@
 """Magie di utilita': protezioni, scudi, potenziamenti, danno, fascino, utilita'."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

@@ -1,7 +1,7 @@
 """Nomi italiani delle magie (`messages.name`) e `item_types` (in quali oggetti sta una magia)."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -14,7 +14,7 @@ from pachimud.skill.manager import SkillManager
 @pytest.fixture(scope="module")
 def manager() -> SkillManager:
     """Le skill di serie."""
-    m = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS])))  # type: ignore[arg-type]
+    m = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS])))
     m.load_skills()
     return m
 

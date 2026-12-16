@@ -2,7 +2,7 @@
 `validate` non trova errori ne' avvisi, e i vnum degli esempi stanno nella zona."""
 
 from pathlib import Path
-from types import SimpleNamespace
+from fakes import NS as SimpleNamespace
 from typing import Any
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
@@ -31,7 +31,7 @@ def _server(*roots: Path) -> Any:
     from pachimud.zone.manager import ZoneManager
 
     srv = SimpleNamespace(cfg=SimpleNamespace(definition_roots=list(roots)))
-    srv.zone_manager = ZoneManager(srv=srv)  # type: ignore[arg-type]
+    srv.zone_manager = ZoneManager(srv=srv)
     return srv
 
 

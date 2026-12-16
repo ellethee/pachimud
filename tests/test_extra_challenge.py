@@ -4,7 +4,7 @@ import importlib
 
 import sqlite3
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from collections.abc import Iterator
 from typing import Any, cast
 

@@ -3,7 +3,7 @@
 import inspect
 from pathlib import Path
 from typing import Any
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 from typer.testing import CliRunner
@@ -33,7 +33,7 @@ def test_closed_door_message_follows_keyword_and_gender() -> None:
         (_closed(keywords="secret"), "commands.movement.move.errors.no_exit:"),  # non rivela la porta
     ):
         walker = _walker(exit_)
-        move(walker, "north")  # type: ignore[arg-type]
+        move(walker, "north")
         assert walker.said == [expected]
 
 
@@ -99,9 +99,9 @@ def test_unmount_clears_both_sides() -> None:
     horse = NS(ridden_by=None)
     rider = NS(mounted_on=horse, message=said.append, t=lambda key, **_: key, qrm=lambda **kw: said.append(kw["to_me"]))
     horse.ridden_by = rider
-    unmount(rider)  # type: ignore[arg-type]
+    unmount(rider)
     assert rider.mounted_on is None and horse.ridden_by is None and said == ["commands.movement.unmount.player.stop"]
-    unmount(rider)  # type: ignore[arg-type]
+    unmount(rider)
     assert said[-1] == "commands.movement.unmount.errors.not_mounted"
 
 
@@ -146,7 +146,7 @@ def test_show_exits_marks_closed_doors_and_hides_secret_ones() -> None:
         Direction.SOUTH: Exit(direction=Direction.SOUTH, target_vnum=5, door_flag=DoorFlag.CLOSABLE, keywords="secret"),
         Direction.WEST: Exit(direction=Direction.WEST, target_vnum=99),  # stanza non caricata: saltata
     }
-    out = Room.show_exits(NS(exits=exits, manager=manager, cfg=manager.cfg, vnum=1), NS(t=lambda key: key))  # type: ignore[arg-type]
+    out = Room.show_exits(NS(exits=exits, manager=manager, cfg=manager.cfg, vnum=1), NS(t=lambda key: key))
     assert "room.exit_closed" in out and out.count("Piazza") == 2 and "directions.south" not in out
 
 
@@ -155,10 +155,10 @@ def test_look_exit_uses_exit_description() -> None:
 
     me = NS(name="pg", gender="other", t=lambda key, **_: key)
     plain = Exit(direction=Direction.NORTH, target_vnum=5, description="Un sentiero.")
-    plain.room = NS(rooms={5: NS(name="Bosco", description="Alberi.")})  # type: ignore[assignment]
-    assert get_param(me, plain)["long"] == "Un sentiero."  # type: ignore[arg-type]
+    plain.room = NS(rooms={5: NS(name="Bosco", description="Alberi.")})
+    assert get_param(me, plain)["long"] == "Un sentiero."
     plain.description = None
-    assert get_param(me, plain)["long"] == ""  # type: ignore[arg-type]  # il comando dira' "nulla di speciale"
+    assert get_param(me, plain)["long"] == ""  # il comando dira' "nulla di speciale"
 
 
 def test_follow_and_mount_checks() -> None:
@@ -202,9 +202,9 @@ def test_look_at_object_and_exit_without_description_say_nothing_special(make_ob
 
     said: list[str] = []
     me = NS(name="pg", gender="other", t=lambda key, **_: key, message=said.append)
-    look_at(me, make_object(long_description=""))  # type: ignore[arg-type]
+    look_at(me, make_object(long_description=""))
     assert said == ["commands.explore.look.player.nothing_special_obj"]
-    look_at(me, make_object(long_description="Un sasso."))  # type: ignore[arg-type]
+    look_at(me, make_object(long_description="Un sasso."))
     assert said[-1] == "Un sasso."
 
 

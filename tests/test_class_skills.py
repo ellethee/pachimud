@@ -32,7 +32,7 @@ def _orc(world: Any, room: Any) -> Mob:
 
 def test_berserk_toglie_precisione_e_passa_alla_fine_dello_scontro(fake_world: Any, monkeypatch: Any) -> None:
     """`berserk` e' in YAML (`skills/berserk.yaml`, `action:`): costa 15 di mana, mette `BERSERK` e la furia passa con lo scontro."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command import declared
     from pachimud.config.paths import PACKAGED_DEFINITIONS

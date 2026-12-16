@@ -4,7 +4,7 @@ import importlib
 from collections.abc import Iterator
 
 from datetime import date, datetime
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest

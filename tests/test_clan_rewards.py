@@ -1,7 +1,7 @@
 """`extras/clan/rewards.py`: gloria e diario di fine evento (giostre, guerre, spedizioni)."""
 
 import asyncio
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

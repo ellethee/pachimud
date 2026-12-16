@@ -1,6 +1,6 @@
 """L'odio dei mob, `disguise` e `tan`."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 from test_ranged import scene  # noqa: F401 - fixture: un arciere e un orco

@@ -3,7 +3,7 @@
 composizione ingenua, destinatario per destinatario, fatta come prima dell'ottimizzazione."""
 
 from pathlib import Path
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest

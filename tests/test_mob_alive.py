@@ -1,7 +1,7 @@
 """I mob che vivono: vagano, tornano a casa, raccolgono, aiutano, cercano un'arma migliore;
 flag `HUGE`, `ANNOYING`, `META_AGG`, `DEADLY`, `GUARDIAN`; interruttore `mobs:` della configurazione."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 import pytest

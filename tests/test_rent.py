@@ -95,7 +95,7 @@ def test_dopo_12_ore_si_e_in_forma_e_dopo_24_senza_effetti(fake_world: Any) -> N
 
 
 def test_offer_e_rent_con_il_receptionist(fake_world: Any, monkeypatch: Any) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.command.reception import offer_cmd, rent_cmd
     from pachimud.character.enums import Position
@@ -105,7 +105,7 @@ def test_offer_e_rent_con_il_receptionist(fake_world: Any, monkeypatch: Any) -> 
     c, said = pg(world, room, gold=500)
     c.player.tell = lambda *lines: said.extend(lines)
     closed: list[bool] = []
-    c.player.writer = NS(close=lambda: closed.append(True))  # type: ignore[attr-defined]
+    c.player.writer = NS(close=lambda: closed.append(True))
     c.inventory.append(item(short="una cosa"))
     offer_cmd(c)
     assert said == ["commands.reception.errors.not_here"] and c.rented_at is None  # niente receptionist

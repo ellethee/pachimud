@@ -1,6 +1,6 @@
 """Corrente d'acqua e stanze teletrasporto (`zone/flow.py`)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 from pydantic import ValidationError
@@ -20,14 +20,14 @@ def _world(a: dict, b: dict):
     from pachimud.zone.room.room import VOID_ROOM
     srv = NS(room=lambda v: rooms.get(v, VOID_ROOM), zone_manager=mgr)
     for r in rooms.values():
-        r.manager = mgr  # type: ignore[assignment]
+        r.manager = mgr
     return srv, rooms
 
 
 def _put(srv, room: Room, name: str = "Bo", **kw) -> Creature:
     said: list[str] = []
     c = Creature(name=name, **kw)
-    c.srv, c.player = srv, NS(t=lambda key, **p: key, send_message=said.append, show_room=lambda moved=False: said.append("show"))  # type: ignore[assignment]
+    c.srv, c.player = srv, NS(t=lambda key, **p: key, send_message=said.append, show_room=lambda moved=False: said.append("show"))
     c.said = said  # type: ignore[attr-defined]
     room.enter(c)
     return c

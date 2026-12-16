@@ -1,6 +1,6 @@
 """Esperienza e livelli."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 
 from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.character import Character
@@ -18,8 +18,8 @@ def make(race_id: str, *class_ids: str) -> tuple[Character, list[str]]:
     player = NS(t=lambda key, **kw: key, send_message=said.append, tell=lambda *lines: said.extend(lines))
     classes = [BaseClass.load_from_yaml(DEFS / "classes" / f"{c}.yaml") for c in class_ids]
     race = BaseRace.load_from_yaml(DEFS / "races" / f"{race_id}.yaml")
-    c = Character.create("Bo", NS(id=1), race, classes, Sex.MALE, player)  # type: ignore[arg-type]
-    c.srv = NS(ability_tables=load_ability_tables([DEFS]))  # type: ignore[assignment]
+    c = Character.create("Bo", NS(id=1), race, classes, Sex.MALE, player)
+    c.srv = NS(ability_tables=load_ability_tables([DEFS]))
     return c, said
 
 

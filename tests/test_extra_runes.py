@@ -4,7 +4,7 @@ import importlib
 from collections.abc import Iterator
 
 import asyncio
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.character import equipment as eq

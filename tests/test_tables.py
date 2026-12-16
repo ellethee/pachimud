@@ -93,7 +93,7 @@ def test_a_layer_adds_a_spec_and_validate_checks_its_references(layer: Path) -> 
 def test_a_layer_adds_a_wear_flag_with_its_slot(layer: Path) -> None:
     """Un'estensione aggiunge un flag di indossabilita' (`TAIL`, con alias) e lo mette su una posizione che c'e' gia' (`BACK`): `wear`
     lo sceglie, `wear <oggetto> coda` lo trova; senza `slots` per un flag nuovo `validate` lo dice."""
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.character import equipment as eq
     from pachimud.object.enums import ObjectWearPosition as P
@@ -103,7 +103,7 @@ def test_a_layer_adds_a_wear_flag_with_its_slot(layer: Path) -> None:
                                       "'-show_order': [FACE]\narmor_factor: {-BACK: ~}\nskill_apply: {SING: canto}\n")
     tables.apply_tables([PACKAGED_DEFINITIONS, layer])
     item = NS(proto=NS(wear_flags=["coda", "BODY"], object_type="ARMOR"))
-    assert eq.choose_flag(item, allow_wield=False) == "TAIL" and eq.SLOTS["TAIL"] == (P.BACK,) and eq.flags(item) == {"TAIL", "BODY"}  # type: ignore[arg-type]
+    assert eq.choose_flag(item, allow_wield=False) == "TAIL" and eq.SLOTS["TAIL"] == (P.BACK,) and eq.flags(item) == {"TAIL", "BODY"}
     assert P.FACE not in eq.SHOW_ORDER and P.BACK not in eq.ARMOR_FACTOR and eq.KEYWORDS["tail"] == "TAIL"
     issues = sorted((i.code, i.line) for i in validate_content([PACKAGED_DEFINITIONS, layer], "en").issues if i.file == str(path))
     assert issues == [("equipment-flag-unknown", 1), ("skill-unknown", 6)]
@@ -112,14 +112,14 @@ def test_a_layer_adds_a_wear_flag_with_its_slot(layer: Path) -> None:
 
 
 def test_a_layer_adds_an_attack_type_and_validate_wants_its_texts(layer: Path) -> None:
-    from types import SimpleNamespace as NS
+    from fakes import NS
 
     from pachimud.fight import messages
 
     path = _write(layer, "attacks", "attacks: {14: strum}\n'+locations': [tail]\ndamage_levels: [0, 2, 4, 10, 15, 25, 35, 45, 60]\n")
     tables.apply_tables([PACKAGED_DEFINITIONS, layer])
-    assert messages.attack_name(NS(proto=NS(weapon_type=14))) == "strum" and messages.LOCATIONS[-1] == "tail"  # type: ignore[arg-type]
-    assert messages.level(60) == 8 and messages.level(61) == 9 and messages.attack_name(NS(proto=NS(weapon_type=3))) == "slash"  # type: ignore[arg-type]
+    assert messages.attack_name(NS(proto=NS(weapon_type=14))) == "strum" and messages.LOCATIONS[-1] == "tail"
+    assert messages.level(60) == 8 and messages.level(61) == 9 and messages.attack_name(NS(proto=NS(weapon_type=3))) == "slash"
     issues = {(i.code, i.line, i.message.split()[4]) for i in validate_content([PACKAGED_DEFINITIONS, layer], "en").issues if i.file == str(path)}
     texts = {(1, f"fight.attack.strum.{p}") for p in ("verb3", "verb2", "noun")} | {(2, "fight.hitloc.tail")}
     texts |= {(3, f"fight.dam.9.{who}") for who in ("you", "victim", "room")}

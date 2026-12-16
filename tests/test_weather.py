@@ -1,7 +1,7 @@
 """Tempo di gioco, meteo e luce globale (anche il buio all'aperto)."""
 
 import pytest
-from types import SimpleNamespace
+from fakes import NS as SimpleNamespace
 from typing import Any, cast
 
 from pachimud.character.light import is_dark
@@ -92,13 +92,13 @@ def test_darkcity_is_dark_like_forest_and_glow_objects_are_seen() -> None:
         dark = room(["DARK"])
         ch = SimpleNamespace(room=dark, equipped={}, is_affected=lambda f: False)
         dark.characters_present.append(cast(Any, ch))
-        assert not can_see_obj(ch, plain) and can_see_obj(ch, glow)  # type: ignore[arg-type]
+        assert not can_see_obj(ch, plain) and can_see_obj(ch, glow)
         lamp = Object(LightProto(vnum=3, object_type="LIGHT", hours=5, keywords="t", short_description="t", long_description="t"))
         ch.equipped[P.LIGHT] = lamp
-        assert can_see_obj(ch, plain)  # type: ignore[arg-type]
-        assert not put_out_underwater(ch)  # type: ignore[arg-type]
+        assert can_see_obj(ch, plain)
+        assert not put_out_underwater(ch)
         ch.room = room(sector=SectorType.UNDERWATER)
-        assert put_out_underwater(ch) and lamp.state["hours"] == 0  # type: ignore[arg-type]
+        assert put_out_underwater(ch) and lamp.state["hours"] == 0
     finally:
         set_weather(None)
 

@@ -2,7 +2,7 @@
 
 import asyncio
 from typing import Any, cast
-from types import SimpleNamespace as NS
+from fakes import NS
 
 import pytest
 
@@ -11,8 +11,13 @@ from pachimud.account.models import Account
 from pachimud.character.models import PlayerCharacter
 from pachimud.server import login as login_mod
 from pachimud.config.schema.pachimud import SecurityConfig
-from pachimud.server.login import Login
+from pachimud.server.login import Login as _Login
 from pachimud.server.security import Security
+
+
+def Login(player: Any) -> _Login:  # noqa: N802 - sta al posto della classe
+    """`Login` su un giocatore finto (duck typing: basta quello che il flusso legge)."""
+    return _Login(cast(Any, player))
 
 
 class FakePlayer:
@@ -99,20 +104,20 @@ def db(monkeypatch):
 
 async def test_wrong_password_never_offers_account_creation(db) -> None:
     p = FakePlayer(["ann", "no", "no", "no"])
-    assert await Login(p).authenticate() is None  # type: ignore[arg-type]
+    assert await Login(p).authenticate() is None
     assert db.created == [] and not any("create_confirm" in str(a) for a, _ in p.asked)
     assert p.said.count("login.password_invalid") == 3 and "login.too_many_tries" in p.said
 
 
 async def test_passwords_are_asked_secretly(db) -> None:
     p = FakePlayer(["ann", "secret1"])
-    assert await Login(p).authenticate() is db.accounts["ann"]  # type: ignore[arg-type]
+    assert await Login(p).authenticate() is db.accounts["ann"]
     assert [secret for _, secret in p.asked] == [False, True]
 
 
 async def test_new_account_needs_confirmation_matching_password_and_language(db) -> None:
     p = FakePlayer(["newbie", "n", "newbie", "y", "abc", "longenough", "other", "longenough", "longenough", "2"])
-    account = await Login(p).authenticate()  # type: ignore[arg-type]
+    account = await Login(p).authenticate()
     assert account is db.accounts["newbie"] and db.created == ["newbie"]
     assert "login.password_short:{'minimum': 6}" in p.said and "login.password_mismatch" in p.said
     assert p.language == "it"
@@ -121,7 +126,7 @@ async def test_new_account_needs_confirmation_matching_password_and_language(db)
 async def test_invalid_account_name_and_banned_account(db) -> None:
     db.accounts["bad"] = FakeAccount("bad", banned=True)
     p = FakePlayer(["1x", "x!", "bad"])
-    assert await Login(p).authenticate() is None  # type: ignore[arg-type]
+    assert await Login(p).authenticate() is None
     assert p.said.count("login.account_invalid") == 2 and p.said[-1] == "login.account_banned"
 
 
@@ -134,7 +139,7 @@ async def test_menu_description_password_and_quit(db) -> None:
     char.save_to_db = save
     p = FakePlayer(["x", "2", "riga uno", "riga due", "@", "4", "secret1", "newpass1", "newpass1", "0"])
     p.server.linkdead, p.server.get_player_by_character = {"Zed": (char, 0)}, lambda name: None  # il personaggio e' ancora nel mondo
-    assert await Login(p).menu(account, char) == "quit"  # type: ignore[arg-type]
+    assert await Login(p).menu(account, char) == "quit"
     assert char.description == "riga uno\nriga due" and char.saved
     assert account._pw == "newpass1" and "login.menu_invalid" in p.said
 
@@ -143,9 +148,9 @@ async def test_menu_play_and_delete_need_confirmation(db) -> None:
     account = db.accounts["ann"]
     char = NS(name="Zed")
     account.characters = [char]
-    assert await Login(FakePlayer(["c", "n", "1"])).menu(account, char) == "play"  # type: ignore[arg-type]
+    assert await Login(FakePlayer(["c", "n", "1"])).menu(account, char) == "play"
     assert db.deleted == []
-    assert await Login(FakePlayer(["c", "y"])).menu(account, char) == "deleted"  # type: ignore[arg-type]
+    assert await Login(FakePlayer(["c", "y"])).menu(account, char) == "deleted"
     assert db.deleted == ["Zed"]
 
 
@@ -165,19 +170,19 @@ async def test_a_character_waiting_for_delete_confirmation_cannot_enter_the_game
     account.characters = [char]
     first, second = Waiting(["c", "n", "0"]), FakePlayer(["1", "0"])
     second.server = first.server
-    task = asyncio.create_task(Login(first).menu(account, char))  # type: ignore[arg-type]
+    task = asyncio.create_task(Login(first).menu(account, char))
     await asyncio.wait_for(waiting.wait(), 5)
     assert first.server.deleting_names == {"zed"}
-    assert await Login(second).menu(account, char) == "quit"  # type: ignore[arg-type]
+    assert await Login(second).menu(account, char) == "quit"
     assert "login.delete_pending:{'character': 'Zed'}" in second.said
     gate.set()
     assert await task == "quit" and first.server.deleting_names == set() and db.deleted == []
-    assert await Login(FakePlayer(["1"])).menu(account, char) == "play"  # type: ignore[arg-type]
+    assert await Login(FakePlayer(["1"])).menu(account, char) == "play"
 
 
 async def test_character_name_rules(db) -> None:
     p = FakePlayer(["a1", "Bob", "toolongnamethatisnotallowed", None])
-    assert await Login(p).create_character(db.accounts["ann"]) is None  # type: ignore[arg-type]
+    assert await Login(p).create_character(db.accounts["ann"]) is None
     assert "character.name_invalid" in p.said and "character.name_exists" in p.said
 
 
@@ -188,7 +193,7 @@ async def test_forbidden_names_are_refused_ignoring_case(db) -> None:
     assert creation.forbidden_name("ALL") and creation.forbidden_name("Self") and creation.forbidden_name("qualcuno")
     assert not creation.forbidden_name("Allan")  # `all` e' un nome intero, non un inizio
     p = FakePlayer(["All", "SELF", "Someone", None])
-    assert await Login(p).create_character(db.accounts["ann"]) is None  # type: ignore[arg-type]
+    assert await Login(p).create_character(db.accounts["ann"]) is None
     assert p.said.count("character.name_forbidden") == 3
 
 
@@ -224,10 +229,10 @@ async def test_a_name_being_created_is_reserved_until_the_creation_ends(db) -> N
 
     first, second = Waiting(["Zed"]), FakePlayer(["ZED", None])
     second.server = first.server
-    task = asyncio.create_task(Login(first).create_character(db.accounts["ann"]))  # type: ignore[arg-type]
+    task = asyncio.create_task(Login(first).create_character(db.accounts["ann"]))
     await asyncio.wait_for(waiting.wait(), 5)
     assert first.server.creating_names == {"zed"}
-    assert await Login(second).create_character(db.accounts["ann"]) is None  # type: ignore[arg-type]
+    assert await Login(second).create_character(db.accounts["ann"]) is None
     assert "character.name_exists" in second.said
     gate.set()
     assert await task is None and first.server.creating_names == set()
@@ -261,7 +266,7 @@ async def test_a_name_taken_when_saving_asks_the_name_again(db, monkeypatch) -> 
     monkeypatch.setattr(login_mod.Character, "create", staticmethod(create))
     monkeypatch.setattr(login_mod.PlayerCharacter, "name_taken", classmethod(taken))
     p = FakePlayer(["Zed", "y", "1", "1", "1", "zoe", "y"])
-    character = await Login(p).create_character(db.accounts["ann"])  # type: ignore[arg-type]
+    character = await Login(p).create_character(db.accounts["ann"])
     assert character is not None and character.name == "Zoe" and created == ["Zed", "Zoe"]
     assert "character.name_exists" in p.said and p.server.creating_names == set()
 
@@ -279,7 +284,7 @@ async def test_an_integrity_error_that_is_not_the_name_is_reported_not_taken_for
 
     monkeypatch.setattr(login_mod.Character, "create", staticmethod(lambda **kw: Fake()))
     p = FakePlayer(["Zed", "y", "1", "1", "1"])
-    assert await Login(p).create_character(db.accounts["ann"]) is None  # type: ignore[arg-type]
+    assert await Login(p).create_character(db.accounts["ann"]) is None
     assert "character.create_failed" in p.said and "character.name_exists" not in p.said
     assert any("db upgrade" in r.getMessage() for r in caplog.records) and p.server.creating_names == set()
 
@@ -287,21 +292,21 @@ async def test_an_integrity_error_that_is_not_the_name_is_reported_not_taken_for
 async def test_picking_a_character_already_in_game_returns_the_live_one(db) -> None:
     account = db.accounts["ann"]
     account.characters = [NS(name="Busy")]
-    live = await Login(FakePlayer(["1"])).select_character(account)  # type: ignore[arg-type]
+    live = await Login(FakePlayer(["1"])).select_character(account)
     assert live is not None and live.name == "Busy"
 
 
 async def test_cannot_delete_a_character_in_game(db) -> None:
     p = FakePlayer(["c", "y", "0"])
     char = NS(name="Busy", description="")
-    assert await Login(p).menu(db.accounts["ann"], char) == "quit"  # type: ignore[arg-type]
+    assert await Login(p).menu(db.accounts["ann"], char) == "quit"
     assert db.deleted == [] and "login.delete_playing:{'character': 'Busy'}" in p.said
 
 
 async def test_back_returns_to_previous_step(db) -> None:
     # nome -> conferma "n" -> si riscrive il nome; poi `<` dalla razza torna alla conferma; fine per disconnessione
     p = FakePlayer(["Zed", "n", "Zedd", "y", "<", "n", "Zeb", None])
-    assert await Login(p).create_character(db.accounts["ann"]) is None  # type: ignore[arg-type]
+    assert await Login(p).create_character(db.accounts["ann"]) is None
     asked = [str(a[0]) for a, _ in p.asked]
     assert asked.count("character.name_prompt") == 3 and asked.count("character.name_confirm:{'name': 'Zedd'}") == 2
 
@@ -310,15 +315,15 @@ async def test_back_from_first_step_raises_and_from_account_name_restarts(db) ->
     from pachimud.server.login import Back
 
     with pytest.raises(Back):
-        await Login(FakePlayer(["<"])).create_character(db.accounts["ann"])  # type: ignore[arg-type]
+        await Login(FakePlayer(["<"])).create_character(db.accounts["ann"])
     p = FakePlayer(["ann", "<", "ann", "secret1"])  # `<` alla password: si riscrive il nome
-    assert await Login(p).authenticate() is db.accounts["ann"]  # type: ignore[arg-type]
+    assert await Login(p).authenticate() is db.accounts["ann"]
     assert db.accounts["ann"].logins == 1
 
 
 async def test_question_mark_shows_help_for_race_and_class(db) -> None:
     p = FakePlayer(["?", "1"])
-    assert await Login(p).choose("k", ["Umano"], ["Versatile"]) == 0  # type: ignore[arg-type]
+    assert await Login(p).choose("k", ["Umano"], ["Versatile"]) == 0
     assert "Umano: Versatile" in p.said
 
 
@@ -327,18 +332,18 @@ async def test_exit_zero_and_back_in_selection(db) -> None:
 
     account = db.accounts["ann"]
     account.characters = [NS(name="Zed")]
-    assert await Login(FakePlayer(["0"])).select_character(account) is None  # type: ignore[arg-type]
+    assert await Login(FakePlayer(["0"])).select_character(account) is None
     with pytest.raises(Back):
-        await Login(FakePlayer(["<"])).select_character(account)  # type: ignore[arg-type]
+        await Login(FakePlayer(["<"])).select_character(account)
 
 
 async def test_menu_back_goes_to_character_selection(db) -> None:
-    assert await Login(FakePlayer(["<"])).menu(db.accounts["ann"], NS(name="Zed")) == "back"  # type: ignore[arg-type]
+    assert await Login(FakePlayer(["<"])).menu(db.accounts["ann"], NS(name="Zed")) == "back"
 
 
 async def test_disconnect_in_the_middle_returns_none(db) -> None:
-    assert await Login(FakePlayer([])).run() is None  # type: ignore[arg-type]
-    assert await Login(FakePlayer(["ann"])).run() is None  # type: ignore[arg-type]
+    assert await Login(FakePlayer([])).run() is None
+    assert await Login(FakePlayer(["ann"])).run() is None
 
 
 def test_password_hashing_does_not_block_the_event_loop() -> None:
@@ -370,7 +375,7 @@ def test_password_hashing_does_not_block_the_event_loop() -> None:
 def test_save_all_saves_connected_and_linkdead_characters() -> None:
     """All'arresto si salvano i personaggi collegati e quelli link dead, anche se uno fallisce."""
     import asyncio
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.server.pachimud_server import PachimudServer
 
@@ -390,35 +395,35 @@ def test_save_all_saves_connected_and_linkdead_characters() -> None:
 
     srv = SimpleNamespace(pcs={1: SimpleNamespace(character=Ch("A")), 2: SimpleNamespace(character=Ch("B", fail=True)), 3: SimpleNamespace(character=None)},
                           linkdead={"C": (Ch("C"), 0)}, cfg=SimpleNamespace(performance=SimpleNamespace(save_concurrency=2, save_timeout=0)))
-    assert asyncio.run(PachimudServer.save_all(srv)) == ["B"]  # type: ignore[arg-type]  # i non salvati
+    assert asyncio.run(PachimudServer.save_all(srv)) == ["B"]  # i non salvati
     assert saved == ["A", "C"]
 
 
 async def test_five_wrong_passwords_lock_the_ip_and_the_account(db) -> None:
     first, second, third = FakePlayer(["ann", "no", "no", "no"]), FakePlayer(["ann", "no", "no", "no"]), FakePlayer(["ann", "secret1"])
     second.server.security = third.server.security = first.server.security  # lo stesso server
-    assert await Login(first).authenticate() is None  # type: ignore[arg-type]
+    assert await Login(first).authenticate() is None
     assert first.said.count("login.password_invalid") == 3 and not any(str(s).startswith("login.locked") for s in first.said)
-    assert await Login(second).authenticate() is None  # type: ignore[arg-type]
+    assert await Login(second).authenticate() is None
     assert any(str(s).startswith("login.locked") for s in second.said)  # al quinto errore in totale
     assert second.said.count("login.password_invalid") == 1  # il quinto non dice "password errata": dice il blocco
-    assert await Login(third).authenticate() is None  # type: ignore[arg-type]  # la password giusta non basta finche' dura il blocco
+    assert await Login(third).authenticate() is None  # la password giusta non basta finche' dura il blocco
     assert any(str(s).startswith("login.locked") for s in third.said) and not any(secret for _, secret in third.asked)
 
 
 async def test_right_password_clears_the_account_failures_not_the_ip(db) -> None:
     p = FakePlayer(["ann", "no", "secret1"])
-    assert await Login(p).authenticate() is db.accounts["ann"]  # type: ignore[arg-type]
+    assert await Login(p).authenticate() is db.accounts["ann"]
     assert p.server.security.by_ip.entries and not p.server.security.by_account.entries
 
 
 async def test_account_creation_is_capped_per_ip(db) -> None:
     p = FakePlayer(["anna1", "y", "password1", "password1", "1"])
     p.server.security = type(p.server.security)(SecurityConfig(max_accounts_per_ip_hour=1))
-    assert await Login(p).authenticate() is not None  # type: ignore[arg-type]
+    assert await Login(p).authenticate() is not None
     p2 = FakePlayer(["bruno2", "y", "password1"])
     p2.server.security = p.server.security
-    assert await Login(p2).authenticate() is None  # type: ignore[arg-type]
+    assert await Login(p2).authenticate() is None
     assert "login.too_many_accounts" in p2.said and db.created == ["anna1"]
 
 
@@ -432,9 +437,9 @@ async def test_current_character_is_the_live_one_or_reloaded_never_the_menu_copy
     monkeypatch.setattr(login_module.Character, "load_from_db_and_create", load)
     p = FakePlayer([])
     p.server.get_player_by_character, p.server.linkdead = lambda name: None, {}
-    assert await Login(p).current(account, "Zed") is reloaded  # type: ignore[arg-type]
+    assert await Login(p).current(account, "Zed") is reloaded
     p.server.linkdead = {"Zed": (live, 0)}
-    assert await Login(p).current(account, "Zed") is live  # type: ignore[arg-type]
+    assert await Login(p).current(account, "Zed") is live
 
 
 async def test_the_lock_is_checked_again_after_the_password_is_typed(db) -> None:

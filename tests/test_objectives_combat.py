@@ -1,6 +1,6 @@
 """Contatori degli obiettivi di profilo agganciati ai combattimenti, alle abilita' e alle magie (adepto = livello 41+)."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -28,7 +28,7 @@ def _pg(world: Any, room: Any, name: str = "Eroe", **kw: Any) -> Character:
     """Un giocatore (con un `player` finto) nella stanza."""
     kw.setdefault("class_levels", {"warrior": 45})
     c = Character(srv=world, name=name, hit_points_current=50, hit_points_max=50, level=45, **kw)
-    c.player = NS(t=lambda k, **a: k, send_message=lambda m: None, tell=lambda *m: None)  # type: ignore[assignment]
+    c.player = NS(t=lambda k, **a: k, send_message=lambda m: None, tell=lambda *m: None)
     c.room = room
     room.characters_present.append(c)
     return c
@@ -166,7 +166,7 @@ def test_soccorritore(fake_world: Any, monkeypatch: pytest.MonkeyPatch, adds: li
     set_fighting(foe, ally)
     set_fighting(ally, foe)
     monkeypatch.setattr(fight_skills, "randint", lambda a, b: 1)
-    fight_skills.rescue_cmd(ch, "Amico")  # type: ignore[call-arg]
+    fight_skills.rescue_cmd(ch, "Amico")
     assert adds == [("adept_group_rescues", 1)]
 
 
@@ -181,7 +181,7 @@ def test_impalatore(fake_world: Any, monkeypatch: pytest.MonkeyPatch, adds: list
     foe = _mob(world, room)
     monkeypatch.setattr(fight_skills, "hit", lambda *a, **k: None)
     monkeypatch.setattr(fight_skills, "randint", lambda a, b: 1)
-    fight_skills.backstab_cmd(ch, "orco")  # type: ignore[call-arg]
+    fight_skills.backstab_cmd(ch, "orco")
     assert adds == [("adept_backstabs", 1)]
 
 
@@ -209,11 +209,11 @@ def test_cerusico(fake_world: Any, adds: list[tuple[str, int]]) -> None:
     ch.followers.append(ally)
     ally.hit_points_current = 10
     skill = NS(message=lambda key: None, skill_id="x")
-    _fx_heal(skill, {"amount": 30}, ch, ally, 10, lambda *a: False)  # type: ignore[arg-type]
+    _fx_heal(skill, {"amount": 30}, ch, ally, 10, lambda *a: False)
     assert adds == []  # non sta combattendo
     ally.fighting = _mob(world, room)
     ally.hit_points_current = 10
-    _fx_heal(skill, {"amount": 30}, ch, ally, 10, lambda *a: False)  # type: ignore[arg-type]
+    _fx_heal(skill, {"amount": 30}, ch, ally, 10, lambda *a: False)
     assert adds == [("group_healed_in_combat", 30)]
 
 

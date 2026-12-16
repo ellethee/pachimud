@@ -3,7 +3,7 @@
 import asyncio
 import contextlib
 from collections.abc import AsyncIterator
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -147,7 +147,7 @@ def test_expiry_costs_points_and_refusing_costs_double_and_skips_the_pause(mw: A
 
 def test_expire_ticks_for_players_only_and_never_goes_below_zero(mw: Any) -> None:
     hero = mw.hero
-    assert not missions.expire(NS())  # type: ignore[arg-type]
+    assert not missions.expire(NS())
     say(hero, "missione", "chiedo")
     mw.clock.t += 7200
     assert missions.expire(hero) and missions.points(hero) == 0

@@ -1,6 +1,6 @@
 """Indossare, impugnare, togliere, mangiare e bere."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any, cast
 
 from pachimud.character.ability_tables import load_ability_tables
@@ -115,7 +115,7 @@ def test_mangiare_e_bere(fake_world: Any) -> None:
 
 
 def test_equip_bonus_sums_apply_affects_with_or_without_prefix() -> None:
-    from types import SimpleNamespace
+    from fakes import NS as SimpleNamespace
 
     from pachimud.character.equipment import equip_bonus
 
@@ -123,7 +123,7 @@ def test_equip_bonus_sums_apply_affects_with_or_without_prefix() -> None:
         return SimpleNamespace(proto=SimpleNamespace(), affects=aff)
 
     ch = SimpleNamespace(equipped={1: item({"HITROLL": 2}), 2: item({"APPLY_HITROLL": 1, "ARMOR": -10})})
-    assert equip_bonus(ch, "HITROLL") == 3 and equip_bonus(ch, "ARMOR", "AC") == -10  # type: ignore[arg-type]
+    assert equip_bonus(ch, "HITROLL") == 3 and equip_bonus(ch, "ARMOR", "AC") == -10
 
 
 def test_sip_taste_e_peso_del_recipiente(fake_world: Any) -> None:

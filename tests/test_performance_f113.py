@@ -1,6 +1,6 @@
 """F11.3, prestazioni: cache dei reset, età sfalsate e tetto dei reset, flag in cache, giri dei mob cooperativi."""
 
-from types import SimpleNamespace as NS
+from fakes import NS
 from typing import Any
 
 import pytest
@@ -23,8 +23,8 @@ def test_i_flag_dei_mob_sono_in_cache_e_seguono_i_cambi() -> None:
 
 def _manager(lifespan: int, count: int, cap: int) -> ZoneManager:
     """Un `ZoneManager` con `count` zone `ALWAYS` senza giocatori e il tetto di reset `cap`."""
-    zm = ZoneManager(srv=NS(cfg=NS(performance=PerformanceConfig(max_zone_resets_per_minute=cap))))  # type: ignore[arg-type]
-    zm.zones = {v: Zone(vnum=v, rooms={1: NS(characters_present=[])}, lifespan_minutes=lifespan,  # type: ignore[arg-type]
+    zm = ZoneManager(srv=NS(cfg=NS(performance=PerformanceConfig(max_zone_resets_per_minute=cap))))
+    zm.zones = {v: Zone(vnum=v, rooms={1: NS(characters_present=[])}, lifespan_minutes=lifespan,
                         reset_mode=ZoneResetMode.ALWAYS) for v in range(count)}
     return zm
 
@@ -53,7 +53,7 @@ async def test_il_ticker_cede_il_loop_fra_un_reset_e_l_altro(monkeypatch: pytest
     monkeypatch.setattr(ZoneManager, "reset_zone", lambda self, zone, first=False: order.append(f"reset {zone.vnum}"))
     zm = _manager(lifespan=1, count=3, cap=0)
     ticker = Ticker.__new__(Ticker)
-    ticker.server = NS(zone_manager=zm)  # type: ignore[assignment]
+    ticker.server = NS(zone_manager=zm)
 
     async def player() -> None:
         for _ in range(3):
@@ -95,7 +95,7 @@ def _reset_world(mobs: dict[int, Any], made: list[int]) -> ZoneManager:
             made.append(vnum)
             return _FakeMob(vnum, 100 + len(made))
 
-    zm = ZoneManager(srv=NS(mob_manager=Mgr(), object_manager=NS(), pcs={}, cfg=NS()))  # type: ignore[arg-type]
+    zm = ZoneManager(srv=NS(mob_manager=Mgr(), object_manager=NS(), pcs={}, cfg=NS()))
     zm.rooms = {10: NS(objects_present=[]), 11: NS(objects_present=[])}  # type: ignore[assignment]
     return zm
 
@@ -143,7 +143,7 @@ def test_il_giro_dei_mob_cede_il_loop_ogni_500(monkeypatch: pytest.MonkeyPatch) 
             for i in range(1200)}
     srv = NS(mobs=mobs, pcs={}, linkdead={}, cfg=NS(mobs=MobsConfig()))
     # tre giri sui 1200 mob (vivi, odio, aggressivita'), due cessioni ciascuno
-    assert sum(1 for _ in combat.mobile_steps(srv)) == 6  # type: ignore[arg-type]
+    assert sum(1 for _ in combat.mobile_steps(srv)) == 6
 
 
 def test_sleep_empty_zones_ferma_solo_i_mob_delle_zone_vuote(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -170,5 +170,5 @@ def test_il_round_di_combattimento_cede_il_loop(monkeypatch: pytest.MonkeyPatch)
     """F12.4: il round cede dopo `VIOLENCE_SLICE` secondi di lavoro (qui 0: prima di ogni creatura); `perform_violence` lo esaurisce."""
     monkeypatch.setattr(combat, "VIOLENCE_SLICE", 0.0)
     srv = NS(mobs={i: NS(fighting=None) for i in range(3)}, pcs={}, linkdead={})
-    assert sum(1 for _ in combat.violence_steps(srv)) == 3  # type: ignore[arg-type]
-    combat.perform_violence(srv)  # type: ignore[arg-type]
+    assert sum(1 for _ in combat.violence_steps(srv)) == 3
+    combat.perform_violence(srv)
