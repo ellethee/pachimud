@@ -5,6 +5,22 @@
 Server MUD in Python nella tradizione di DikuMUD. Contenuti (classi, razze, magie, zone) in YAML, stato dei
 giocatori in PostgreSQL, estendibile con contenuti e moduli Python. Guida per lo sviluppo: `CLAUDE.md`.
 
+## Provarlo in pochi minuti
+
+Dal repository, con [uv](https://docs.astral.sh/uv/) e SQLite (niente PostgreSQL), con la zona di prova RavnFjord:
+
+```bash
+uv sync
+cp pachimud.yaml.example pachimud.yaml
+$EDITOR pachimud.yaml    # database_url: sqlite+aiosqlite:///pachimud.db   (di serie c'e' PostgreSQL)
+uv run pachimud validate                 # controlla i contenuti: 0 errori
+uv run pachimud db init                  # crea il database
+uv run pachimud serve                    # ascolta sulla porta `port` del file
+telnet localhost 6001                    # (o un client MUD): crea account e personaggio
+```
+
+Se un comando si lamenta della configurazione dice quale file e quale riga. Il primo immortale, PostgreSQL vero e gli aggiornamenti: `docs/gestione-server.md`.
+
 ## Documentazione
 
 Sito MkDocs in `docs/`: `uv run --group docs mkdocs serve`.
