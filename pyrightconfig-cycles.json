@@ -1,5 +1,0 @@
-{
-  "include": ["src"],
-  "exclude": ["**/__pycache__"],
-  "reportImportCycles": "warning"
-}

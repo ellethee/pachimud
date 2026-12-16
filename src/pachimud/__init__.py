@@ -1,5 +1,6 @@
 import asyncio
 import gc
+import inspect
 from collections.abc import Callable
 import logging
 import logging.config
@@ -23,7 +24,8 @@ from .server.instance import get_server
 from .server.tick import Ticker
 from .server.metrics import METRICS_INTERVAL
 from .weather.events import emit_async
-from .config.loader import load_pachimud_config
+from .config.loader import ConfigError, load_pachimud_config, read_raw_config
+from .config.schema.pachimud import PachimudConfig
 from .database import migrate
 from .database import transfer
 import json
@@ -147,6 +149,8 @@ def _run_db(action: Callable[[str], None], cfg_path: str) -> None:
 
         load_extensions(roots_from_config(cfg_path)[1]["extensions"])  # le tabelle `ext_*` delle estensioni di terzi nascono col loro import
         action(load_pachimud_config(cfg_path).database_url)
+    except ConfigError:
+        raise  # lo stampa `cli()`: una riga, senza il nome del tipo
     except Exception as exc:
         reason = str(exc).strip().splitlines()[0] if str(exc).strip() else type(exc).__name__
         typer.echo(f"Errore: {type(exc).__name__}: {reason}", err=True)
@@ -284,6 +288,8 @@ def validate(
     roots, extras = roots_from_config(cfg_path)
     report = validate_content(roots, extras["default_language"], extras["extensions"], extras["start_room"], inert=strict, options=extras["validate"],
                              triggers=extras["triggers"])
+    if Path(cfg_path).is_file():  # i refusi nelle chiavi di `pachimud.yaml` (`databse_url`) si ignorerebbero in silenzio
+        report.unknown_keys(Path(cfg_path), [PachimudConfig], read_raw_config(cfg_path))
     if as_json:
         typer.echo(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
     else:
@@ -343,9 +349,27 @@ def new_content(
     raise typer.Exit(1 if any(i.level == "error" for i in problems) else 0)
 
 
+def _unwrap_help(group: typer.Typer) -> None:
+    """Il testo d'aiuto di ogni comando (da docstring) senza gli a capo scritti a mano nei paragrafi: Typer li terrebbe cosi' com'e', a meta' frase."""
+    for info in group.registered_commands:
+        if info.help is None and info.callback is not None and info.callback.__doc__:
+            paragraphs = inspect.cleandoc(info.callback.__doc__).split("\n\n")
+            info.help = "\n\n".join(" ".join(p.split()) for p in paragraphs)
+    for sub in group.registered_groups:
+        if sub.typer_instance is not None:
+            _unwrap_help(sub.typer_instance)
+
+
+_unwrap_help(app)
+
+
 def cli() -> None:
-    """Espone i comandi Typer come console script."""
-    app()
+    """Espone i comandi Typer come console script; un problema di configurazione e' una riga e l'uscita 1, non un traceback."""
+    try:
+        app()
+    except ConfigError as exc:
+        typer.echo(f"Errore: {exc}", err=True)
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":

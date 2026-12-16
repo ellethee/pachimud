@@ -20,7 +20,7 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 | file | ruolo | simboli |
 |---|---|---|
 | `config/schema/pachimud.py` | modello della configurazione | `PachimudConfig` e sotto-modelli: `LivectlConfig`, `MobsConfig`, `MobSavingThrowsConfig`, `PerformanceConfig`, `TriggersConfig`, `InvasionsConfig`, `MountsConfig`, `SecurityConfig`, `MsspConfig`, `ProtocolsConfig`, `LlmConfig` |
-| `config/loader.py` | lettura del file | `load_pachimud_config`, `load_yaml`, `rebase_paths` |
+| `config/loader.py` | lettura del file | `load_pachimud_config`, `read_raw_config`, `ConfigError`, `load_yaml`, `rebase_paths` |
 | `config/layers.py` | strati di definizioni | `deep_merge`, `load_layered` |
 | `config/tables.py` | cataloghi `definitions/tables/*.yaml` | `register`, `apply_tables`, `read`, `parse`, `trial`, `current_roots`, `MODELS` |
 | `config/yaml_loader.py` | lettore YAML sicuro | `YamlLoader` (chiave doppia = errore) |
@@ -29,9 +29,10 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 | `config/logging.py` | logging | `LOGGING_CONFIG`, `apply_logging_config` |
 
 ## Caricamento (`load_pachimud_config`)
-1. YAML con `YamlLoader`; `rebase_paths` risolve `definition_path` ed `extra_definition_paths` relativi rispetto alla cartella del file (cosi' `--cfg-path` funziona da ovunque).
+1. YAML con `YamlLoader` (`read_raw_config`); `rebase_paths` risolve `definition_path` ed `extra_definition_paths` relativi rispetto alla cartella del file (cosi' `--cfg-path` funziona da ovunque).
 2. `TypeAdapter(PachimudConfig).validate_python`.
-3. Chiavi sconosciute (`content.keycheck.unknown_keys`) = avviso con suggerimento "forse volevi", **non** errore.
+3. Chiavi sconosciute (`content.keycheck.unknown_keys`) = avviso con suggerimento "forse volevi", **non** errore (anche in `pachimud validate`, come `unknown-key`).
+4. File mancante, YAML rotto o valori non validi = `ConfigError` (messaggio da una riga con percorso, riga e campo); `pachimud.cli()` lo stampa come `Errore: ...` con uscita 1, senza traceback.
 - `database_url`: `${VAR}` espanso dall'ambiente (variabile mancante = errore, meglio che password vuota); con `+asyncpg` `sslmode=` diventa `ssl=`.
 - `PachimudConfig.definition_roots` (property): ordine di applicazione = `PACKAGED_DEFINITIONS`, `definitions_path` delle estensioni, `definition_path`, `extra_definition_paths`; duplicati contati una volta. E' la lista usata da tabelle, classi, razze, skill, comandi, zone, locales.
 - `content_validate` ha alias `validate`; `logging` e `exits_colors` hanno alias omonimo; `extension_settings` e' un dict per nome breve di estensione (ognuna lo valida col proprio modello).

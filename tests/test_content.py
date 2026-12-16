@@ -332,3 +332,23 @@ def test_object_triggers_accept_mpset_and_reject_mob_only_commands(broken) -> No
     assert any("'mpgoto'" in m for m in got) and any("mppurge self" in m for m in got) and any("mpat" in m and "mpecho" in m for m in got)
     assert any("'var: a b'" in m for m in got)
     assert not any("'mpset'" in m or "la variabile" in m or "'mpecho'" in m for m in got)
+
+
+def test_configurazione_con_problemi_errori_leggibili_e_refusi_segnalati(tmp_path: Path) -> None:
+    """File mancante, YAML rotto e valori sbagliati sono `ConfigError` (una riga per il CLI); `validate` avvisa dei refusi."""
+    from pachimud.config import ConfigError, load_pachimud_config
+
+    with pytest.raises(ConfigError, match="non trovata"):
+        load_pachimud_config(tmp_path / "manca.yaml")
+    rotto = tmp_path / "rotto.yaml"
+    rotto.write_text("database_url: [\n", encoding="utf-8")
+    with pytest.raises(ConfigError, match=r"rotto\.yaml:\d+:\d+: YAML non valido"):
+        load_pachimud_config(rotto)
+    sbagliato = tmp_path / "valori.yaml"
+    sbagliato.write_text("port: pippo\n", encoding="utf-8")
+    with pytest.raises(ConfigError, match="port: "):
+        load_pachimud_config(sbagliato)
+    refuso = tmp_path / "refuso.yaml"
+    refuso.write_text("databse_url: sqlite:///x.db\n", encoding="utf-8")
+    result = runner.invoke(app, ["validate", "--cfg-path", str(refuso)])
+    assert result.exit_code == 0 and "unknown-key" in result.output and "forse volevi 'database_url'" in result.output

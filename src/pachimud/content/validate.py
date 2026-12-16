@@ -47,7 +47,7 @@ from pachimud.config.schema.pachimud import PachimudConfig, TriggersConfig
 from . import commandcheck, questcheck, stablecheck, style, summary, tablecheck, transportcheck, zonecheck
 from .options import ValidateOptions
 from .report import ERROR, WARNING, Report, _exception_issue, _schema_issues, yaml_line
-from pachimud.config.loader import rebase_paths
+from pachimud.config.loader import read_raw_config, rebase_paths
 from pachimud.i18n.helpers.catalog_tools import diff_catalogs
 from pachimud.i18n.translator import Translator
 from pachimud.character.ability_tables import load_ability_tables
@@ -151,8 +151,7 @@ def roots_from_config(cfg_path: str | Path | None) -> tuple[list[Path], dict[str
     `cfg_path` `None`) valgono i soli contenuti del pacchetto."""
     raw: dict[str, Any] = {}
     if cfg_path and Path(cfg_path).is_file():
-
-        raw = rebase_paths(yaml.safe_load(Path(cfg_path).read_text(encoding="utf-8")) or {}, Path(cfg_path).resolve().parent)
+        raw = rebase_paths(read_raw_config(cfg_path), Path(cfg_path).resolve().parent)
     cfg = PachimudConfig.model_construct(
         definition_path=raw.get("definition_path", "./definitions") if raw else str(PACKAGED_DEFINITIONS),
         extra_definition_paths=raw.get("extra_definition_paths") or [],
@@ -361,10 +360,10 @@ def _check_class(report: Report, cid: str, cls: Any, file: Path, playable: list[
 
 def _check_class_overlay(report: Report, cid: str, cls: Any, file: Path, races: dict[str, Any], skills: dict[str, Any]) -> None:
     """Le fette di una classe (`races`, `race_choices`, `skills`): razze e skill nominate devono esistere."""
-    for field in ("races", "race_choices"):
-        for rid in getattr(cls, field):
+    for attr in ("races", "race_choices"):
+        for rid in getattr(cls, attr):
             if rid != "*" and rid not in races:
-                report.add(WARNING, "race-not-defined", f"classe '{cid}': {field} nomina la razza '{rid}', che non e' definita", file, yaml_line(file, (field, rid)))
+                report.add(WARNING, "race-not-defined", f"classe '{cid}': {attr} nomina la razza '{rid}', che non e' definita", file, yaml_line(file, (attr, rid)))
     for sid in cls.skills:
         if sid not in skills:
             report.add(WARNING, "skill-not-defined", f"classe '{cid}': skills nomina la skill '{sid}', che non e' definita", file, yaml_line(file, ("skills", sid)))

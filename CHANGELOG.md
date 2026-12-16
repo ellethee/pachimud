@@ -103,6 +103,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - `content/triggercheck.py`: il controllo di una condizione `if` e' una funzione a parte (`_check_condition`), non piu' annidata in `check_actions`.
 - Tolto il comando `resize` (impostava `screen_rows`, che nessuno leggeva) e il codice senza usi: `MaybeDoor`, `CommandUnknown`, `WORLD_KEYS`, `filename_for_area`, `SAVING_KINDS`, `GLORY_FOR_DISCOUNT`, `smith.eye_sees` e i campi `Mob.hp_dice_count`/`hp_die_size`/`hp_bonus`.
 - Tolti dalle razze i campi che il motore leggeva dal YAML e poi ignorava: `offensive_flags`, `mob_flags`, `class_multiplier` (e l'enum `OffensiveFlags`). Un YAML che li contiene continua a caricarsi (la chiave e' ignorata); `race.json` e le 15 razze che li avevano sono aggiornati.
+- Gli errori di `pachimud.yaml` (file mancante, YAML non valido con riga e colonna, valori sbagliati) sono una riga `Errore: ...` con uscita 1, non un traceback (`ConfigError`); `pachimud validate` avvisa anche dei refusi nelle chiavi della configurazione (`unknown-key`, es. `databse_url`); nell'aiuto del CLI i testi non vanno piu' a capo a meta' frase.
 - `Creature.die`, `regen.tick_character` e `followers.charm` sono divise in funzioni piu' corte (`_rebirth`, `_tick_effects`/`_regain`, `_resists`/`_enthrall`); 42 import locali senza ciclo sono in cima ai moduli.
 - Tolto il comando `brew`, che rispondeva solo «Non ancora implementato».
 - `damage_stuff`: il danno perforante non rovina l'equipaggiamento (era già così, ora è documentato).
