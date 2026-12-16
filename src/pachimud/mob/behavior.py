@@ -443,6 +443,38 @@ def noise(mob: Mob) -> bool:
     return True
 
 
+def _gone(mob: Mob) -> bool:
+    """Il mob e' morto o non e' piu' in nessuna stanza (un trigger o una spec lo ha tolto di mezzo)."""
+    return mob.is_dead or mob.current_room_vnum is None
+
+
+def _fight_turn(mob: Mob, cfg: MobsConfig) -> None:
+    """Il giro di un mob che combatte: puo' scappare per paura, esegue la sua spec `fight` e, se serve, cambia arma."""
+    if _flee_in_fear(mob):
+        return
+    spec.run("mob", mob, "fight")
+    if mob.is_dead or mob.fighting is None:
+        return
+    if cfg.better_weapon:
+        better_weapon(mob)
+
+
+def _roam(mob: Mob, cfg: MobsConfig) -> None:
+    """Il giro di un mob libero in una zona sveglia: torna a casa dopo un inseguimento, raccoglie, vaga o torna alla sua stanza."""
+    if getattr(mob, "going_home", False):  # dopo un inseguimento torna a casa prima di riprendere la sua vita
+        if cfg.home_return and home_return(mob):
+            return
+        mob.going_home = False
+    if cfg.scavenge:
+        scavenge(mob)
+    if _gone(mob) or mob.fighting is not None:
+        return
+    if cfg.wander and wander(mob):
+        return
+    if cfg.home_return:
+        home_return(mob)
+
+
 def _live(mob: Mob, cfg: MobsConfig, awake_zones: frozenset[int] | None = None) -> None:
     """Il giro di un solo mob: combatte (arma migliore) oppure, se e' libero, aiuta, raccoglie, e vaga o torna a casa.
     `awake_zones`: con `mobs.sleep_empty_zones` le zone con almeno un giocatore; fuori da queste il mob non vaga ne' raccoglie."""
@@ -450,13 +482,7 @@ def _live(mob: Mob, cfg: MobsConfig, awake_zones: frozenset[int] | None = None) 
     if mob.is_dead or room is None or room.is_void or mob.player is not None:
         return
     if mob.fighting is not None:
-        if _flee_in_fear(mob):
-            return
-        spec.run("mob", mob, "fight")
-        if mob.is_dead or mob.fighting is None:
-            return
-        if cfg.better_weapon:
-            better_weapon(mob)
+        _fight_turn(mob, cfg)
         return
     mob.fired_triggers.clear()  # i `hitprcnt` scattano una volta per combattimento
     if not is_free(mob, room):
@@ -465,27 +491,16 @@ def _live(mob: Mob, cfg: MobsConfig, awake_zones: frozenset[int] | None = None) 
         return
 
     noise(mob)
-    if engine.fire(mob, "random") and (mob.is_dead or mob.current_room_vnum is None):
+    if engine.fire(mob, "random") and _gone(mob):
         return
-    if spec.run("mob", mob, "pulse") or mob.is_dead or mob.current_room_vnum is None:
+    if spec.run("mob", mob, "pulse") or _gone(mob):
         return
     room = mob.room  # un trigger o una spec possono averlo spostato
     if cfg.assist and len(room.characters_present) > 1 and (guardian(mob) or assist(mob)):  # da solo non ha chi aiutare ne' difendere
         return
     if awake_zones is not None and room.zone_id not in awake_zones:
         return  # zona senza giocatori (`sleep_empty_zones`): niente da raccogliere ne' da cui vagare
-    if getattr(mob, "going_home", False):  # dopo un inseguimento torna a casa prima di riprendere la sua vita
-        if cfg.home_return and home_return(mob):
-            return
-        mob.going_home = False  # type: ignore[attr-defined]
-    if cfg.scavenge:
-        scavenge(mob)
-    if mob.is_dead or mob.current_room_vnum is None or mob.fighting is not None:
-        return
-    if cfg.wander and wander(mob):
-        return
-    if cfg.home_return:
-        home_return(mob)
+    _roam(mob, cfg)
 
 
 YIELD_EVERY = 500

@@ -202,6 +202,13 @@ def _check_mp(report: Report, where: str, name: str, args: list[str], tables: di
     if err:
         report.add(ERROR, "trigger-command-invalid", f"{where}: {name}: {err}", file, line)
         return
+    _check_mp_refs(report, where, name, refs, tables, file, line)
+    _check_mp_values(report, where, name, args, tables, file, line, kind)
+    _check_mp_inner(report, where, name, args, file, line, commands, kind)
+
+
+def _check_mp_refs(report: Report, where: str, name: str, refs: list[tuple[str, Any]], tables: dict[str, dict[Any, Any]], file: Path, line: int | None) -> None:
+    """I vnum e gli id che un comando MP nomina (stanza, mob, oggetto, quest, trigger da chiamare, soffio) esistono."""
     for ref_kind, vnum in refs:
         if ref_kind == "call" and "call" in tables and vnum not in tables["call"] and "$" not in str(vnum):
             report.add(ERROR, "trigger-call-missing", f"{where}: {name}: nessun trigger di questo possessore ne' programma di zona ha l'id '{vnum}'", file, line)
@@ -210,6 +217,10 @@ def _check_mp(report: Report, where: str, name: str, args: list[str], tables: di
         elif ref_kind in tables and vnum not in tables[ref_kind]:
             label = {"room": "la stanza", "mob": "il mob", "object": "l'oggetto", "quest": "la quest"}[ref_kind]
             report.add(ERROR, f"trigger-{ref_kind}-missing", f"{where}: {name}: {label} {vnum} non esiste", file, line)
+
+
+def _check_mp_values(report: Report, where: str, name: str, args: list[str], tables: dict[str, dict[Any, Any]], file: Path, line: int | None, kind: str) -> None:
+    """Gli argomenti con un significato proprio: obiettivo di `mpquest advance`, tetto di `mpgiveexp`/`mpgivemoney`, `mppurge self`."""
     if name == "mpquest" and args[0].lower() == "advance" and (quest := tables["quest"].get(args[2])) is not None \
             and args[3] not in {o.id for o in quest.objectives}:
         report.add(ERROR, "trigger-command-invalid", f"{where}: mpquest: la quest {args[2]} non ha l'obiettivo '{args[3]}'", file, line)
@@ -217,6 +228,10 @@ def _check_mp(report: Report, where: str, name: str, args: list[str], tables: di
         report.add(WARNING, "trigger-give-capped", f"{where}: {name} {args[1]}: oltre il tetto {cap} (triggers.max_give_{name[6:]}), il gioco lo riduce", file, line)
     if name == "mppurge" and args == ["self"] and kind != "mob":
         report.add(ERROR, "trigger-command-invalid", f"{where}: mppurge self vale solo per i mob", file, line)
+
+
+def _check_mp_inner(report: Report, where: str, name: str, args: list[str], file: Path, line: int | None, commands: Any, kind: str) -> None:
+    """Il comando interno di `mpat`/`mpforce`/`mpcommand` esiste; oggetti e stanze possono usare solo i verbi di stanza."""
     inner = args[1:] if name in ("mpat", "mpforce") else args if name == "mpcommand" else []
     if inner and kind != "mob" and inner[0] not in ROOM_VERBS:
         report.add(ERROR, "trigger-command-unknown", f"{where}: {name}: oggetti e stanze possono usare solo mpecho, mpechoat, mpechoaround", file, line)

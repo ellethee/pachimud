@@ -282,6 +282,35 @@ def spares(mob: Any, target: Any) -> bool:
     return bool(getattr(mob, "ext", {}).get("invasion")) and is_spared(target)
 
 
+def _advance(srv: Any, event: Event, inv: Invasion | None, cfg: Any, sec: int) -> None:
+    """Porta avanti una sola invasione del giorno: preavviso, inizio, assedio riuscito, fine e marcia."""
+    name = inv.name if inv else event.invasion
+    if event.phase == "pending" and sec >= event.start - cfg.warning_minutes * 60:
+        event.phase = "warned"
+        if sec < event.start:
+            announce(srv, "soon", zone=name, minutes=max(1, (event.start - sec + 59) // 60))
+    if event.phase == "warned" and sec >= event.start:
+        if sec < event.end:
+            start(srv, event)
+        else:
+            event.phase = "done"  # il server era spento durante l'invasione
+    elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and besieged(event, inv) >= inv.proto.siege_threshold:
+        finish(srv, event, lost=True)  # l'assedio e' riuscito
+    elif event.phase == "active" and (sec >= event.end or not alive(event)):
+        finish(srv, event)
+    elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and sec % MARCH_EVERY == 0:
+        march(event, inv)
+
+
+def _warn_entering(srv: Any, event: Event, inv: Invasion) -> None:
+    """Avvisa chi e' appena entrato nella zona invasa (a meno che abbia `noavvisizona`) e aggiorna chi c'e'."""
+    here = {c.name for c in _online(srv) if c.room is not None and c.room.zone_id == inv.zone}
+    for ch in _online(srv):
+        if ch.name in here and ch.name not in event.in_zone and not is_on(ch, "noavvisizona"):
+            ch.message(ch.t(f"{P}.zone_warning", zone=inv.name))
+    event.in_zone = here
+
+
 def tick(srv: Any, now: datetime | None = None) -> None:
     """Un secondo: porta avanti il calendario (preavviso, inizio, fine) e avvisa chi e' appena entrato nella zona invasa."""
 
@@ -293,32 +322,11 @@ def tick(srv: Any, now: datetime | None = None) -> None:
     sec = now.hour * 3600 + now.minute * 60 + now.second
     reg = registry(srv)
     for event in day.events:
-        inv = reg.invasions.get(event.invasion)
-        name = inv.name if inv else event.invasion
-        if event.phase == "pending" and sec >= event.start - cfg.warning_minutes * 60:
-            event.phase = "warned"
-            if sec < event.start:
-                announce(srv, "soon", zone=name, minutes=max(1, (event.start - sec + 59) // 60))
-        if event.phase == "warned" and sec >= event.start:
-            if sec < event.end:
-                start(srv, event)
-            else:
-                event.phase = "done"  # il server era spento durante l'invasione
-        elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and besieged(event, inv) >= inv.proto.siege_threshold:
-            finish(srv, event, lost=True)  # l'assedio e' riuscito
-        elif event.phase == "active" and (sec >= event.end or not alive(event)):
-            finish(srv, event)
-        elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and sec % MARCH_EVERY == 0:
-            march(event, inv)
+        _advance(srv, event, reg.invasions.get(event.invasion), cfg, sec)
     event = next((e for e in day.events if e.phase == "active"), None)
     inv = reg.invasions.get(event.invasion) if event else None
-    if event is None or inv is None:
-        return
-    here = {c.name for c in _online(srv) if c.room is not None and c.room.zone_id == inv.zone}
-    for ch in _online(srv):
-        if ch.name in here and ch.name not in event.in_zone and not is_on(ch, "noavvisizona"):
-            ch.message(ch.t(f"{P}.zone_warning", zone=inv.name))
-    event.in_zone = here
+    if event is not None and inv is not None:
+        _warn_entering(srv, event, inv)
 
 
 def report(srv: Any, now: datetime | None = None) -> list[tuple[Event, Invasion | None]]:

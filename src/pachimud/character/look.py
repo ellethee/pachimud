@@ -49,37 +49,46 @@ def position_key(viewer: Creature, c: Creature) -> str:
     return pos.name.lower()
 
 
-def room_lines(viewer: Creature, c: Creature, count: int = 1) -> list[str]:
-    """La riga con cui `viewer` vede `c` nella stanza e le righe di aura che la seguono .
-
-    Un mob in piedi mostra la sua descrizione lunga; altrimenti nome (e titolo) e posizione. I marcatori sono quelli:
-    invisibile, schiavo, alone rosso (con `DETECT_EVIL`), link dead."""
+def _marks(viewer: Creature, c: Creature) -> tuple[str, str, str]:
+    """I marcatori di `c` per `viewer`: alone rosso (con `DETECT_EVIL`), link dead e AFK."""
     t = viewer.t
-    gender = {"player_gender": c.gender}
     evil = t("room.mark.evil") if viewer.is_affected("DETECT_EVIL") and is_evil(c) else ""
     dead_link = t("linkdead.tag") if not c.is_mob and getattr(c, "player", None) is None else ""
-    invisible = c.is_affected("INVISIBLE")
     afk = t("room.mark.afk") if c.afk else ""
+    return evil, dead_link, afk
+
+
+def _posed_line(viewer: Creature, c: Creature, evil: str, dead_link: str, afk: str) -> str:
+    """Nome (e titolo, e marcatori di invisibile e schiavo) con la frase della posizione di `c`."""
+    t = viewer.t
+    name = form_name(c) if not c.is_mob else getattr(c, "short_description", "") or c.name
+    title = getattr(c, "title", "") if not c.is_mob else ""
+    mark = (t("room.mark.invisible") if c.is_affected("INVISIBLE") else "") + (t("room.mark.charm") if c.is_affected("CHARM") else "")
+    other = c.fighting or c.mounted_on
+    shown = name + (f" {title}" if title else "") + mark
+    return t(f"room.is_here.{position_key(viewer, c)}", player=shown, target=other.name if other else "", player_gender=c.gender) + afk + evil + dead_link
+
+
+def _room_line(viewer: Creature, c: Creature, count: int) -> str:
+    """La riga con cui `viewer` vede `c` nella stanza: descrizione lunga per un mob in piedi, altrimenti nome (e titolo) e posizione."""
+    evil, dead_link, afk = _marks(viewer, c)
     long_text = getattr(c, "long_description", "")
     standing = c.position == Position.STANDING and c.fighting is None and c.mounted_on is None
     if c.is_mob and long_text and standing:  # descrizione lunga di un mob nella sua posizione abituale
-        line = ("*" if invisible else "") + dead_link + (evil.strip() + " " if evil else "") + (afk.strip() + " " if afk else "") + long_text
+        line = ("*" if c.is_affected("INVISIBLE") else "") + dead_link + (evil.strip() + " " if evil else "") + (afk.strip() + " " if afk else "") + long_text
     else:
-
-        name = form_name(c) if not c.is_mob else getattr(c, "short_description", "") or c.name
-        title = getattr(c, "title", "") if not c.is_mob else ""
-        mark = (t("room.mark.invisible") if invisible else "") + (t("room.mark.charm") if c.is_affected("CHARM") else "")
-        other = c.fighting or c.mounted_on
-        target = other.name if other else ""
-        shown = name + (f" {title}" if title else "") + mark
-        line = t(f"room.is_here.{position_key(viewer, c)}", player=shown, target=target, **gender) + afk + evil + dead_link
+        line = _posed_line(viewer, c, evil, dead_link, afk)
     if count > 1:
         line += f" [{count}]"
+    return viewer.t("room.mark.objective") + line if is_target(viewer, c) else line
 
-    if is_target(viewer, c):
-        line = t("room.mark.objective") + line
-    out = [line]
+
+def _aura_lines(viewer: Creature, c: Creature) -> list[str]:
+    """Le righe di aura di `c` (crescita, santuario, scudo di fuoco, oscurita'); il globo di oscurita' copre le altre."""
+    t = viewer.t
+    gender = {"player_gender": c.gender}
     darkness = c.is_affected("GLOBE_DARKNESS")
+    out: list[str] = []
     if any(c.is_affected(n) for n in ("ANIMAL_GROWTH", "INSECT_GROWTH", "VEGGIE_GROWTH")):
         out.append(t("room.aura.growth", player=c.name, **gender))
     if c.is_affected("SANCTUARY") and not darkness:
@@ -89,6 +98,14 @@ def room_lines(viewer: Creature, c: Creature, count: int = 1) -> list[str]:
     if darkness:
         out.append(t("room.aura.darkness", player=c.name, **gender))
     return out
+
+
+def room_lines(viewer: Creature, c: Creature, count: int = 1) -> list[str]:
+    """La riga con cui `viewer` vede `c` nella stanza e le righe di aura che la seguono .
+
+    Un mob in piedi mostra la sua descrizione lunga; altrimenti nome (e titolo) e posizione. I marcatori sono quelli:
+    invisibile, schiavo, alone rosso (con `DETECT_EVIL`), link dead."""
+    return [_room_line(viewer, c, count), *_aura_lines(viewer, c)]
 
 
 def affect_lines(viewer: Creature, target: Creature) -> list[str]:
