@@ -17,7 +17,6 @@ if TYPE_CHECKING:
 
 NONE, ACTIVE, READY, DONE = "none", "active", "ready", "done"
 """Gli stati di una quest per un personaggio (condizione `quest:` dei trigger)."""
-STATES = (NONE, ACTIVE, READY, DONE)
 
 
 def _store(ch: "Character") -> dict[str, Any]:

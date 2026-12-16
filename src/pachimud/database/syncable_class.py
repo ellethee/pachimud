@@ -35,7 +35,7 @@ class Syncable:
       attempts one.
 
     This does **not** recursively materialize a nested domain object
-    graph: a relationship field (e.g. `Character.current_room`) is
+    graph: a relationship field (e.g. `Character.account`) is
     filled with the *ORM* row if eager-loaded, or left at its default
     if not — never automatically converted into another `Syncable`.
     That's a separate, not yet designed piece.

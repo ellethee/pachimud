@@ -165,6 +165,9 @@ def test_sending_serve_l_abilita_costa_mana_e_arriva_lontano(fake_world: Any, mo
     a.mana_current = 4
     channels.sending(a, "Beta", "ciao")
     assert "errors.mana" in said_a[-1]
+    a.mana_current = 15
+    channels.sending(a)  # senza bersaglio ne' testo: uso, e il mana non si tocca
+    assert "errors.usage" in said_a[-1] and a.mana_current == 15
 
 
 def test_prompt_nome_e_posizione(fake_world: Any) -> None:

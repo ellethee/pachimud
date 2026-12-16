@@ -252,7 +252,9 @@ def sending(character: Creature, name: str | None = None, *message: str) -> None
 
     ch = character
     skill = max(("sending", "messenger"), key=lambda s: _learned(ch, s))
-    if ch.is_affected("FEEBLEMIND"):
+    if not name or not message:  # senza bersaglio o testo non si paga mana ne' si tira l'abilita'
+        ch.message(ch.t("skill:sending.errors.usage"))
+    elif ch.is_affected("FEEBLEMIND"):
         ch.message(ch.t("skill:sending.errors.feeble"))
     elif not _learned(ch, skill):
         ch.message(ch.t("skill:sending.errors.unskilled"))
@@ -266,10 +268,8 @@ def sending(character: Creature, name: str | None = None, *message: str) -> None
     else:
         if not is_immortal(ch):
             ch.mana_current -= SENDING_MANA
-        victim = find_tell_target(ch, name.lower()) if name else None
-        if not name or not message:
-            ch.message(ch.t("skill:sending.errors.usage"))
-        elif victim is None or (victim.is_mob and getattr(victim, "player", None) is None):
+        victim = find_tell_target(ch, name.lower())
+        if victim is None or (victim.is_mob and getattr(victim, "player", None) is None):
             ch.message(ch.t("skill:sending.errors.not_found"))
         elif check_soundproof(victim):
             ch.message(ch.t("skill:sending.errors.soundproof"))
