@@ -11,6 +11,7 @@ import random
 from typing import TYPE_CHECKING
 
 from pachimud import objectives
+from pachimud.character.creature import is_mob
 from pachimud.character.enums import Position
 from pachimud.character.preferences import is_on
 from pachimud.character.saving import LOW_IMMORTAL, max_level, saves_spell
@@ -127,7 +128,7 @@ def summon(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -
     victim.move_to_room(here.vnum)
     here.echo(f"skill:{skill.skill_id}.arrives", exclude=[victim], actor=victim, player=victim.name)
     victim.message(victim.t(f"skill:{skill.skill_id}.summoned", player=caster.name))
-    if victim.is_mob and "AGGRESSIVE" in {f.upper() for f in victim.flags} and victim.position > Position.SLEEPING:  # type: ignore[attr-defined]
+    if is_mob(victim) and "AGGRESSIVE" in {f.upper() for f in victim.flags} and victim.position > Position.SLEEPING:
         set_fighting(victim, caster)
         set_fighting(caster, victim)
     set_wait(caster, violence_pulses(caster))

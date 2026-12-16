@@ -78,6 +78,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- Un mob che esegue `eat`, `drink`, `sip` o `taste` (per esempio un seguace affascinato a cui il padrone dice `order <mob> eat pesce`) dava `AttributeError`: leggeva fame, sete e sbornia, che solo i giocatori hanno. Ora un mob non ha nulla da controllare (`condition` vale -1, come gia' faceva `gain_condition`).
 - I flag di stanza e di mob si normalizzano alla creazione (`no-summon`, `mage` e gli alias valgono come il nome canonico): prima `validate` li accettava ma i controlli scritti a mano nel gioco li ignoravano.
 - Un numero scritto con una cifra non ASCII (per esempio `²`) non fa piu' fallire i comandi `remove <n>`, `scava`, `crea` (redit), la scommessa del casino, `clanwar`, `joust`, `wildlink` e `mpfavor`, ne' i trigger `bribe`/`hour`: usano `is_uint`/`is_int`.
 - `hunters` (bounty) legge l'id del cacciatore da `mob.ext`: prima dava un errore.
@@ -93,6 +94,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- `Creature` dichiara `running`, `silent_move`, `speaks` e `trigger_vars`, che il codice gia' usava su ogni creatura senza dichiararli; `pachimud.character.creature` ha le funzioni di controllo `is_mob`, `is_player` e `has_skills`, con cui i tipi sanno che cosa si puo' leggere dopo il controllo (`Mob.flags`, `Character.hunger`...). Le funzioni di `mob/behavior.py`, `mob_aggressive`, `hatred_tick` e `trigger.engine.act` chiedono un `Mob`, non una `Creature`; mail e locanda lavorano su un `Mob`. Tolti 56 `type: ignore` che nascondevano proprio questi accessi.
 - `online_characters(srv)` e `find_online(srv, nome, prefix=)` (`common/helpers/online.py`, esportati da `pachimud.api`) sostituiscono il ciclo su `srv.pcs` riscritto a mano in 15 punti (comandi, tick, estensioni).
 - `content/report.py` (`Issue`, `Index`, `Report`, `ERROR`/`WARNING`, `yaml_line`) e' un modulo foglia: `validate.py`, i controlli e quelli delle estensioni lo importano in cima (tolti 46 import locali); `Report`, `Issue`, `ERROR`, `WARNING` e `yaml_line` sono esportati anche da `pachimud.api`, cosi' il `check=` di `zone_file` si scrive con la sola API.
 - I controlli dei trigger e dei programmi (azioni, condizioni, funzioni MUDProg, comandi `mp*`) sono in `content/triggercheck.py`: `validate.py` scende a circa 950 righe. Nessun codice o messaggio cambia.

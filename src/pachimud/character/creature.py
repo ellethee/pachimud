@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeGuard
 
 from pachimud.character.body import random_body
 from pachimud.character.classes.base_class import BaseClass
@@ -14,6 +14,8 @@ from pachimud.object.enums import ObjectWearPosition
 from pachimud.object.object import Object
 
 if TYPE_CHECKING:
+    from pachimud.character.character import Character
+    from pachimud.mob.mob import Mob
     from pachimud.server.player import Player
 
     from .world import World
@@ -86,8 +88,16 @@ class Creature(Syncable):
     """`GET_POS(ch)`; torna `STANDING` al login."""
     fighting: "Creature | None" = None
     """L'avversario di questo round; la posizione e' `FIGHTING` finche' c'e'."""
+    speaks: str = "common"
+    """La lingua in cui parla (`speak`); `spoken` la rende secondo quanto la conosce (un mob non ha abilita': parla bene)."""
     hidden: bool = False
     """Nascosto: vale fino al comando successivo o finche' non colpisce; non si salva."""
+    running: bool = False
+    """Sta correndo (`run`): non mostra la stanza a ogni passo, solo all'arrivo; non si salva."""
+    silent_move: bool = False
+    """Si sposta senza che la stanza di partenza e quella d'arrivo lo annuncino (`goto`, `transfer`, il ritorno a casa di un mob); non si salva."""
+    trigger_vars: dict[str, str] = field(default_factory=dict)
+    """Variabili dei trigger (`mpset`, `mpsetvar`); un giocatore le salva, un mob le tiene solo in memoria."""
     afk: bool = False
     """Lontano dalla tastiera: si toglie al comando successivo; non si salva."""
     last_teller: str = ""
@@ -142,7 +152,7 @@ class Creature(Syncable):
         self.class_defs = {cid: classes[cid] for cid in self.class_levels if cid in classes}
         if race and not self.height:
             self.height, self.weight = random_body(race.size)
-        if race and hasattr(self, "skill_percentages") and not any(k.startswith("lang_") for k in getattr(self, "skill_percentages")):
+        if race and has_skills(self) and not any(k.startswith("lang_") for k in self.skill_percentages):
             from pachimud.character.speech import starting_language  # in funzione: rompe un ciclo di import
 
             starting_language(self, race.default_language)  # un personaggio creato prima delle lingue
@@ -363,8 +373,7 @@ class Creature(Syncable):
         """Alias per write, per compatibilità con il codice esistente."""
         if self.player:
             self.player.send_message(message)
-        elif self.is_mob and getattr(self, "triggers", None):
-
+        elif is_mob(self) and getattr(self, "triggers", None):
             engine.act(self, message)  # trigger `act`: il mob "vede" quello che gli arriverebbe
 
     def tell_about(self, actor: "Creature | None", message: str) -> None:
@@ -648,7 +657,7 @@ class Creature(Syncable):
         """Rinascita di un giocatore morto: perde esperienza (e forse un livello) salvo `no_hole`, gli effetti e il veleno
         finiscono, torna in vita nella stanza iniziale (fino al livello 20 a meta' dei massimali, oltre con 1 PF)."""
         if hasattr(self, "trigger_vars"):
-            self.trigger_vars["deaths"] = "1"  # type: ignore[attr-defined]  # segna che ha gia' perso la vita (SOPRAVVISSUTO); persiste con il personaggio
+            self.trigger_vars["deaths"] = "1"  # segna che ha gia' perso la vita (SOPRAVVISSUTO); persiste con il personaggio
         table = progression_of(self)
         top = max(self.levels.values(), default=self.level)
         penalty = hasattr(self, "class_defs") and not no_hole
@@ -743,3 +752,19 @@ class Creature(Syncable):
             )
         else:
             self.message(self.t("commands.movement.unfollow.errors.not_following"))
+
+
+def is_mob(ch: Creature) -> TypeGuard[Mob]:
+    """True se `ch` e' un mob; dopo questo controllo i tipi permettono di leggere i campi di `Mob` (`flags`, `thac0`...).
+    Guarda `ch.is_mob` e non il tipo, come il resto del motore: un sostituto nei test che lo dichiara funziona uguale."""
+    return bool(getattr(ch, "is_mob", False))
+
+
+def is_player(ch: Creature) -> TypeGuard[Character]:
+    """True se `ch` non e' un mob; dopo questo controllo i tipi permettono di leggere i campi di `Character` (`preferences`, `wimpy_level`...)."""
+    return not getattr(ch, "is_mob", False)
+
+
+def has_skills(ch: Creature) -> TypeGuard[Character]:
+    """True se `ch` ha le percentuali di abilita' (`skill_percentages`): i giocatori si', i mob no."""
+    return hasattr(ch, "skill_percentages")

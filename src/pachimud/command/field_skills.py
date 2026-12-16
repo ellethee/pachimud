@@ -9,7 +9,7 @@ from __future__ import annotations
 from random import randint
 
 from pachimud.character import hides
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, has_skills
 from pachimud.character.enums import Position
 from pachimud.character.riding import is_humanoid
 from pachimud.character.classes.abilities import classes_of, has_ability
@@ -50,9 +50,9 @@ def swim_cmd(character: Creature, *_: str) -> None:
     learned = _learned(ch, "swim")
     if randint(1, 101) > learned:
         ch.message(ch.t("skill:swim.player.afraid"))
-        if 0 < learned < 95 and randint(1, 101) > learned:
+        if has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
             ch.message(ch.t("skill:swim.player.braver"))
-            ch.skill_percentages["swim"] = learned + 1  # type: ignore[attr-defined]
+            ch.skill_percentages["swim"] = learned + 1
         return
 
     ch.affects["WATER_BREATH"] = learned // 10 + 1
@@ -222,6 +222,6 @@ def disguise_cmd(character: Creature, *_: str) -> None:
                 mob.hunting = None
             if randint(1, 101) < learned:
                 rem_hated(mob, ch)  # l'odio si dimentica davvero
-    elif 0 < learned < 95 and randint(1, 101) > learned:
-        ch.skill_percentages["disguise"] = learned + 1  # type: ignore[attr-defined]
+    elif has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+        ch.skill_percentages["disguise"] = learned + 1
     ch.affects[DISGUISE] = 24

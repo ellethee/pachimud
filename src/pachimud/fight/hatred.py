@@ -21,6 +21,7 @@ from pachimud.character.race.kinds import is_kind
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
+    from pachimud.mob.mob import Mob
 
 PEACEFUL = "PEACEFUL"
 
@@ -84,7 +85,7 @@ def find_a_hatee(mob: Creature) -> Creature | None:
     return next((c for c in mob.room.characters_present if c is not mob and hates(mob, c) and can_see(mob, c)), None)
 
 
-def hatred_tick(mob: Creature) -> bool:
+def hatred_tick(mob: Mob) -> bool:
     """L'odio nel giro dei mob: un mob con piu' di mezza vita che ha davanti un odiato lo attacca (in una
     stanza `PEACEFUL` lo sfida a uscire). Ritorna se ha agito."""
 

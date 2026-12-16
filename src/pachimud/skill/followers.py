@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import is_mob
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.enums import Position
@@ -63,8 +64,8 @@ def stop_follower(ch: Creature) -> None:
 def decharm(ch: Creature) -> None:
     """Finito il fascino smette di seguire, non e' piu' fermo e scappa dal vecchio padrone."""
     stop_follower(ch)
-    if ch.is_mob and "SENTINEL" in (f.upper() for f in ch.flags):  # type: ignore[attr-defined]
-        ch.flags[:] = [f for f in ch.flags if f.upper() != "SENTINEL"]  # type: ignore[attr-defined]
+    if is_mob(ch) and "SENTINEL" in (f.upper() for f in ch.flags):
+        ch.flags[:] = [f for f in ch.flags if f.upper() != "SENTINEL"]
     if ch.fighting is None and ch.is_mob:
         flee(ch)
 
@@ -155,8 +156,8 @@ def _enthrall(skill: LoaderSkill, caster: Creature, victim: Creature, kind: str)
             duration += duration >> 1
     apply_affect(victim, CHARM, duration, {})
     victim.message(victim.t(f"skill:{skill.skill_id}.target", caster=caster.name))
-    if kind != "veggie" and caster.is_mob and victim.is_mob:  # un mob che affascina toglie l'aggressivita' al seguace e lo ferma
-        victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]  # type: ignore[attr-defined]
+    if kind != "veggie" and caster.is_mob and is_mob(victim):  # un mob che affascina toglie l'aggressivita' al seguace e lo ferma
+        victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]
 
 
 def _immune(victim: Creature) -> bool:
@@ -204,5 +205,5 @@ def animal_friendship(skill: LoaderSkill, caster: Creature, victim: Creature, le
         victim.follow(caster)
         apply_affect(caster, ANIMAL_FRIENDSHIP, 24, {})
         apply_affect(victim, CHARM, 36, {})
-        if victim.is_mob:
-            victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]  # type: ignore[attr-defined]
+        if is_mob(victim):
+            victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]

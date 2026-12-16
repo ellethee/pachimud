@@ -268,7 +268,7 @@ def test_esp_fa_capire_ogni_lingua(fake_world: Any) -> None:
     world, room, _ = fake_world
     listener, _ = psionist(world, room)
     speaker = Mob(srv=world, name="orco", keywords="orco", is_mob=True)
-    speaker.speaks = "orcish"  # type: ignore[attr-defined]
+    speaker.speaks = "orcish"
     listener.skill_percentages["lang_orcish"] = 0
     assert not always_understands(listener, speaker)
     listener.affects["ESP"] = 5

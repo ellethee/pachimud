@@ -172,7 +172,7 @@ def speak(character: "Creature", language: str | None = None, *_: str) -> None:
     elif (chosen := next((name for name in LANGUAGES if name in language.lower()), None)) is None:
         character.message(character.t("commands.socials.speak.errors.unknown"))
     else:
-        character.speaks = chosen  # type: ignore[attr-defined]  # non controlla se la sai
+        character.speaks = chosen  # non controlla se la sai
         character.message(character.t("commands.socials.speak.player.done", language=chosen))
 
 

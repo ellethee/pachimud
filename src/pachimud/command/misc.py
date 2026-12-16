@@ -13,7 +13,7 @@ from pachimud.common.helpers.online import online_characters
 from pachimud.character import equipment as eq
 from pachimud.character import preferences as settings
 from pachimud.character.character import Character
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, is_mob
 from pachimud.character.enums import Position, Sex
 from pachimud.character.classes.abilities import has_ability
 from pachimud.character.preferences import pref_flags
@@ -466,7 +466,7 @@ def run(character: Creature, *words: str) -> None:
             ch.message(t("commands.misc.run.blocked"))
             return
         ch.qrm(to_me="commands.misc.run.start", to_room="commands.misc.run.start_room")
-        ch.running = True  # type: ignore[attr-defined]  # niente `look` a ogni stanza: solo l'ultima
+        ch.running = True  # niente `look` a ogni stanza: solo l'ultima
         try:
             while ch.move_current > 20 and not ch.fighting:
                 before = ch.room
@@ -478,7 +478,7 @@ def run(character: Creature, *words: str) -> None:
                     break
                 ch.move_current -= 1
         finally:
-            ch.running = False  # type: ignore[attr-defined]
+            ch.running = False
         if ch.player:
             ch.player.show_room()
         tired = "tired" if ch.move_current <= 25 else "stop"
@@ -549,7 +549,7 @@ RACE_WAR_MIN_LEVEL = 11
 def guard(character: Creature, *words: str) -> None:
     """Solo per i mob: un seguace fa la guardia al padrone (`guard`, `guard on`, `guard off`); un giocatore non puo'."""
 
-    if not character.is_mob:
+    if not is_mob(character):
         character.message(character.t("commands.misc.guard.player"))
         return
     on = has(character, "GUARDIAN")
@@ -558,11 +558,11 @@ def guard(character: Creature, *words: str) -> None:
         return
     master = character.following
     if want:
-        character.flags.append("GUARDIAN")  # type: ignore[attr-defined]
+        character.flags.append("GUARDIAN")
         if master is not None:
             character.qrm(to_me=None, to_target=(master, "commands.misc.guard.on_master"), to_room="commands.misc.guard.on_room")
     else:
-        character.flags[:] = [f for f in character.flags if f.upper().replace("-", "_") not in ("GUARDIAN", "GUARDING")]  # type: ignore[attr-defined]
+        character.flags[:] = [f for f in character.flags if f.upper().replace("-", "_") not in ("GUARDIAN", "GUARDING")]
         character.room.echo("commands.misc.guard.off_room", exclude=[character], actor=character, player=character.name)
 
 

@@ -80,11 +80,11 @@ def _go(ch: Creature, vnum: int, stealth: bool) -> None:
     if ch.fighting:
         stop_all_fighting_with(ch)
         ch.fighting = None
-    ch.silent_move = True  # type: ignore[attr-defined]
+    ch.silent_move = True
     try:
         ch.move_to_room(vnum)
     finally:
-        ch.silent_move = False  # type: ignore[attr-defined]
+        ch.silent_move = False
     entry = getattr(ch, "poofin", "")
     for other in ch.room.characters_present:
         if other is not ch and (not stealth or can_see(other, ch)):
@@ -172,11 +172,11 @@ def transfer(character: Creature, *words: str) -> None:
             return
     for victim in victims:
         victim.room.echo("commands.wiz.transfer.out", exclude=[victim], player=victim.name)
-        victim.silent_move = True  # type: ignore[attr-defined]
+        victim.silent_move = True
         try:
             victim.move_to_room(ch.room.vnum)
         finally:
-            victim.silent_move = False  # type: ignore[attr-defined]
+            victim.silent_move = False
         victim.room.echo("commands.wiz.transfer.in", exclude=[victim], player=victim.name)
         victim.message(victim.t("commands.wiz.transfer.you", player=ch.name))
     ch.message(ch.t("commands.wiz.ok"))

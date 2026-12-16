@@ -5,6 +5,7 @@ from __future__ import annotations
 from random import randint
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import has_skills
 from pachimud.character.enums import Position
 from pachimud.character.race.enums import FormFlags
 from pachimud.character.saving import max_level
@@ -59,9 +60,9 @@ def ride_check(ch: Creature, mod: int) -> bool:
     la magia `dragon ride` (non c'e')."""
     learned = _ride(ch)
     if randint(1, 90) > learned + mod:
-        if randint(1, max(1, 91 - mod)) > learned // 2 and learned < 90 and hasattr(ch, "skill_percentages"):
+        if randint(1, max(1, 91 - mod)) > learned // 2 and learned < 90 and has_skills(ch):
             ch.message(ch.t("commands.movement.mount.player.learn"))
-            ch.skill_percentages["ride"] = learned + 2  # type: ignore[attr-defined]
+            ch.skill_percentages["ride"] = learned + 2
         return False
     return True
 

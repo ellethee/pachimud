@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import is_player
 from pachimud.api import ext_of
 
 if TYPE_CHECKING:
@@ -30,8 +31,8 @@ def souls_of(ch: Creature) -> int:
 def gain_souls(ch: Creature, amount: int = 1) -> int:
     """Aggiunge fino a `amount` anime, senza superare il massimo; ritorna quante ne sono entrate davvero."""
     added = max(0, min(amount, souls_max(ch) - souls_of(ch)))
-    if added:
-        ch.ext["necromancer"].souls = souls_of(ch) + added  # type: ignore[attr-defined]
+    if added and is_player(ch):
+        ch.ext["necromancer"].souls = souls_of(ch) + added
     return added
 
 
@@ -39,7 +40,8 @@ def spend_souls(ch: Creature, amount: int) -> bool:
     """Spende `amount` anime se ci sono; altrimenti non tocca nulla e ritorna `False`."""
     if souls_of(ch) < amount:
         return False
-    ch.ext["necromancer"].souls = souls_of(ch) - amount  # type: ignore[attr-defined]
+    if is_player(ch):
+        ch.ext["necromancer"].souls = souls_of(ch) - amount
     return True
 
 

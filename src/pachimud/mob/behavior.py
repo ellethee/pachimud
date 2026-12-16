@@ -49,6 +49,7 @@ from pachimud.trigger import engine
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
+    from pachimud.mob.mob import Mob
     from pachimud.object.object import Object
     from pachimud.zone.room.enums import Direction
     from pachimud.zone.room.room import Room
@@ -97,12 +98,12 @@ def _peaceful(room: Room) -> bool:
     return "PEACEFUL" in _flags(room)
 
 
-def is_fixture(mob: Creature) -> bool:
+def is_fixture(mob: Mob) -> bool:
     """Un mob che sta al suo posto per mestiere: negoziante, banchiere, postino, locandiere o maestro."""
     return any(getattr(mob, field, None) for field in _FIXTURE_FIELDS) or "GUILDMASTER" in _flags(mob)
 
 
-def is_free(mob: Creature, room: Room | None = None) -> bool:
+def is_free(mob: Mob, room: Room | None = None) -> bool:
     """Il mob puo' agire da solo: sveglio, in gioco, non in combattimento, non comandato (`switch`), non in sella o cavalcato,
     non affascinato, e non sta correndo verso chi gli ha sparato. `room` e' la sua stanza, se il chiamante l'ha gia' in mano."""
     room = room or mob.room
@@ -116,7 +117,7 @@ def is_free(mob: Creature, room: Room | None = None) -> bool:
 # ---------------------------------------------------------------- vagare e tornare a casa
 
 
-def _can_enter(mob: Creature, exit_: Any) -> bool:
+def _can_enter(mob: Mob, exit_: Any) -> bool:
     """Il mob puo' passare per `exit_` camminando: l'uscita porta in una stanza che esiste, senza porta chiusa ne' da scalare, non
     `NO_MOB`/`DEATH`, non fuori zona se `STAY_ZONE`, e per un pesce solo in acqua."""
 
@@ -138,7 +139,7 @@ def _can_enter(mob: Creature, exit_: Any) -> bool:
     return terrain_error(mob, nxt) is None
 
 
-def wander(mob: Creature) -> bool:
+def wander(mob: Mob) -> bool:
     """Un mob in piedi, senza `SENTINEL`, fa un passo in una direzione a caso fra quelle libere (
     con `k` uscite libere resta fermo 3 volte su `3 + k`). Ritorna se si e' mosso."""
 
@@ -155,7 +156,7 @@ def wander(mob: Creature) -> bool:
     return mob.room is not here
 
 
-def home_return(mob: Creature) -> bool:
+def home_return(mob: Mob) -> bool:
     """Un `SENTINEL` fuori dalla stanza del reset va verso casa lungo la strada piu' corta; se non c'e'
     strada ci si teletrasporta con una nuvola di fumo. Ritorna se ha agito."""
 
@@ -170,11 +171,11 @@ def home_return(mob: Creature) -> bool:
     if mob.srv is None or mob.srv.room(home_vnum).is_void:
         return False
     mob.room.echo("fight.alive.vanish", exclude=[mob], player=mob.name)
-    mob.silent_move = True  # type: ignore[attr-defined]
+    mob.silent_move = True
     try:
         mob.move_to_room(home_vnum)
     finally:
-        mob.silent_move = False  # type: ignore[attr-defined]
+        mob.silent_move = False
     mob.room.echo("fight.alive.appear", exclude=[mob], player=mob.name)
     return True
 
@@ -182,7 +183,7 @@ def home_return(mob: Creature) -> bool:
 # ---------------------------------------------------------------- inseguire e aver paura
 
 
-def afraid_of(mob: Creature, other: Creature) -> bool:
+def afraid_of(mob: Mob, other: Creature) -> bool:
     """Un mob `AFRAID` (senza `NO_OPINIONS`) teme il giocatore che vede e che ha almeno `mobs.afraid_levels` livelli piu' di lui."""
     flags = _flags(mob) if mob.is_mob else frozenset()
     if "AFRAID" not in flags or "NO_OPINIONS" in flags or other.is_mob or no_hassle(other):
@@ -190,14 +191,14 @@ def afraid_of(mob: Creature, other: Creature) -> bool:
     return max_level(other) - mob.level >= settings(mob.srv).afraid_levels and can_see(mob, other)
 
 
-def _flee_in_fear(mob: Creature) -> bool:
+def _flee_in_fear(mob: Mob) -> bool:
     """Fugge se nella stanza c'e' qualcuno che teme; ritorna se e' scappato."""
     if "AFRAID" not in _flags(mob) or mob.is_affected("CHARM") or not any(afraid_of(mob, c) for c in mob.room.characters_present):
         return False
     return combat.flee(mob)
 
 
-def hunts(mob: Creature, mode: str) -> bool:
+def hunts(mob: Mob, mode: str) -> bool:
     """Il mob insegue chi gli fugge, secondo `mobs.hunting` (`mode`). `HUNTING` vale in ogni modo tranne `off`; `aggressive` e
     `all` non muovono chi sta al suo posto (`SENTINEL`, negozianti, maestri). `NOCHASE` e `WIMPY` non inseguono mai."""
     flags = _flags(mob)
@@ -210,30 +211,30 @@ def hunts(mob: Creature, mode: str) -> bool:
     return mode == "all" or bool(flags & {"AGGRESSIVE", "META_AGG"})
 
 
-def start_hunt(mob: Creature, prey: Creature) -> None:
+def start_hunt(mob: Mob, prey: Creature) -> None:
     """`prey` e' fuggita da `mob`: se il mob e' un cacciatore si mette sulle sue tracce (o ricomincia i limiti da capo)."""
     cfg = settings(mob.srv)
     if mob.is_dead or not cfg.alive or not hunts(mob, cfg.hunting):
         return
     server = getattr(mob.srv, "cfg", None)
     pulse_tick, pulse_mobile = getattr(server, "pulse_tick", 0), getattr(server, "pulse_mobile", 0)
-    mob.quarry = prey  # type: ignore[attr-defined]
-    mob.hunt_steps = cfg.hunt_distance  # type: ignore[attr-defined]
-    mob.hunt_rounds = cfg.hunt_ticks * pulse_tick // pulse_mobile if pulse_tick and pulse_mobile else HUNT_ROUNDS  # type: ignore[attr-defined]
+    mob.quarry = prey
+    mob.hunt_steps = cfg.hunt_distance
+    mob.hunt_rounds = cfg.hunt_ticks * pulse_tick // pulse_mobile if pulse_tick and pulse_mobile else HUNT_ROUNDS
 
 
-def stop_hunt(mob: Creature) -> None:
+def stop_hunt(mob: Mob) -> None:
     """Rinuncia alla preda e torna verso la stanza del reset."""
-    mob.quarry, mob.going_home = None, True  # type: ignore[attr-defined]
+    mob.quarry, mob.going_home = None, True
 
 
-def chase(mob: Creature) -> bool:
+def chase(mob: Mob) -> bool:
     """Un passo verso la preda, o l'attacco se e' nella stanza. Rinuncia se la preda non e' piu' in gioco, se e' uscita dalla zona,
     se la strada e' chiusa o se ha finito passi o tempo. Ritorna `True` se il giro del mob e' speso cosi'."""
     prey = getattr(mob, "quarry", None)
     if prey is None:
         return False
-    mob.hunt_rounds -= 1  # type: ignore[attr-defined]
+    mob.hunt_rounds -= 1
     there = prey.room
     if there is None or there.is_void or prey not in there.characters_present or no_hassle(prey) or mob.position != Position.STANDING:
         stop_hunt(mob)
@@ -241,16 +242,16 @@ def chase(mob: Creature) -> bool:
     if there is mob.room:
         if can_see(mob, prey) and not _peaceful(there):
             combat.hit(mob, prey)
-        elif mob.hunt_rounds <= 0:  # type: ignore[attr-defined]
+        elif mob.hunt_rounds <= 0:
             stop_hunt(mob)
         return True
     way = None
-    if mob.hunt_rounds >= 0 and mob.hunt_steps > 0 and there.zone_id == mob.room.zone_id and not (mob.move_max and mob.move_current < 1):  # type: ignore[attr-defined]
+    if mob.hunt_rounds >= 0 and mob.hunt_steps > 0 and there.zone_id == mob.room.zone_id and not (mob.move_max and mob.move_current < 1):
         way = find_path(mob.room, lambda r: r is there, HOME_SEARCH_DEPTH, in_zone=True)
     if way is None or not _can_enter(mob, mob.room.exits[way]):
         stop_hunt(mob)
         return False
-    mob.hunt_steps -= 1  # type: ignore[attr-defined]
+    mob.hunt_steps -= 1
     move(mob, way.name.lower())
     return True
 
@@ -258,7 +259,7 @@ def chase(mob: Creature) -> bool:
 # ---------------------------------------------------------------- raccogliere
 
 
-def _pick_up(mob: Creature, item: Object) -> bool:
+def _pick_up(mob: Mob, item: Object) -> bool:
     """Il mob prende `item` da terra (come `take` per un giocatore, senza messaggi a lui); ritorna se l'ha preso."""
 
     if not item.can_take or item.is_corpse or eq.barbarian_refuses(mob, item) or ego.refuses_gift(mob, item):
@@ -277,7 +278,7 @@ def _pick_up(mob: Creature, item: Object) -> bool:
     return True
 
 
-def scavenge(mob: Creature) -> bool:
+def scavenge(mob: Mob) -> bool:
     """4 volte su 5 prende l'oggetto piu' caro fra quelli che puo' raccogliere; altrimenti un umanoide 1 volta su 5
     prende tutto. Poi, 1 volta su 4, un umanoide indossa quello che porta. Ritorna se ha raccolto qualcosa."""
 
@@ -304,7 +305,7 @@ def same_race(a: Creature, b: Creature) -> bool:
     return a is b or in_group(a, b) or (a.race_id or "human").lower() == (b.race_id or "human").lower()
 
 
-def mob_friend(mob: Creature, other: Creature) -> bool:
+def mob_friend(mob: Mob, other: Creature) -> bool:
     """Dello stesso sangue e, se il mob e' buono, buono anche lui, altrimenti un altro mob."""
     if same_clan(mob, other):
         return True
@@ -318,7 +319,7 @@ def find_an_attacker(target: Creature, exclude: Creature | None = None) -> Creat
     return next((c for c in target.room.characters_present if c is not target and c is not exclude and c.fighting is target), None)
 
 
-def assist(mob: Creature) -> bool:
+def assist(mob: Mob) -> bool:
     """Un mob che non e' `WIMPY` e non e' in una stanza `PEACEFUL` attacca chi combatte un suo amico visibile
     nella stanza (non il suo padrone, se e' affascinato). Ritorna se ha attaccato."""
 
@@ -335,7 +336,7 @@ def assist(mob: Creature) -> bool:
     return True
 
 
-def guardian(mob: Creature) -> bool:
+def guardian(mob: Mob) -> bool:
     """Un seguace affascinato `GUARDIAN` che vede il padrone combattere nella sua stanza attacca chi lo
     attacca, se non e' della sua razza. Ritorna se ha attaccato."""
 
@@ -361,7 +362,7 @@ def weapon_average(item: Object) -> float:
     return count * (size + 1) / 2 + bonus
 
 
-def better_weapon(mob: Creature) -> bool:
+def better_weapon(mob: Mob) -> bool:
     """Fra l'arma impugnata, quelle che porta e quelle a terra sceglie quella con piu' danno medio; se le
     mani nude (i dadi del mob) fanno meglio la lascia. Ritorna se ha cambiato qualcosa."""
 
@@ -373,7 +374,7 @@ def better_weapon(mob: Creature) -> bool:
     if not weapons:
         return False
     best = max(weapons, key=weapon_average)
-    bare = mob.damage_dice_count * (mob.damage_die_size + 1) / 2 + mob.damage_bonus  # type: ignore[attr-defined]
+    bare = mob.damage_dice_count * (mob.damage_die_size + 1) / 2 + mob.damage_bonus
     if bare > weapon_average(best):
         if wielded is not None:
             eq.remove(mob, ObjectWearPosition.WIELD)
@@ -391,7 +392,7 @@ def better_weapon(mob: Creature) -> bool:
 # ---------------------------------------------------------------- aggressivita'
 
 
-def aggression_targets(mob: Creature) -> list[Creature]:
+def aggression_targets(mob: Mob) -> list[Creature]:
     """Chi un mob aggressivo attacca nella sua stanza: i giocatori (non quelli con `nohassle`; se `WIMPY` solo chi non e' sveglio,
     e non chi e' mezzo travestito che si fa credere un altro) e i mob `ANNOYING`. Un mob `META_AGG` attacca invece
     chiunque vede e non e' della sua razza o del suo gruppo, mob compresi, ma non un giocatore `nohassle`."""
@@ -421,7 +422,7 @@ def aggression_targets(mob: Creature) -> list[Creature]:
 # ---------------------------------------------------------------- il giro dei mob
 
 
-def noise(mob: Creature) -> bool:
+def noise(mob: Mob) -> bool:
     """Il mob rumoroso (`noise`): con la sua probabilita' emette il suono vicino nella sua stanza (se non e' `SILENCE`) e quello
     lontano in quelle adiacenti raggiungibili senza una porta chiusa. Ritorna se ha fatto rumore."""
     cfg = getattr(mob, "noise", None)
@@ -442,7 +443,7 @@ def noise(mob: Creature) -> bool:
     return True
 
 
-def _live(mob: Creature, cfg: MobsConfig, awake_zones: frozenset[int] | None = None) -> None:
+def _live(mob: Mob, cfg: MobsConfig, awake_zones: frozenset[int] | None = None) -> None:
     """Il giro di un solo mob: combatte (arma migliore) oppure, se e' libero, aiuta, raccoglie, e vaga o torna a casa.
     `awake_zones`: con `mobs.sleep_empty_zones` le zone con almeno un giocatore; fuori da queste il mob non vaga ne' raccoglie."""
     room = mob.room

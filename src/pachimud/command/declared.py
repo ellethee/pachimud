@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, is_player
 from pachimud.character.enums import Position
 from pachimud.common.helpers.texts import read_text
 from pachimud.skill.memorize import interrupt_study
@@ -37,14 +37,14 @@ def _toggle(name: str, spec: dict[str, Any]) -> Runner:
             on = not getattr(character.srv, flag, False)
             setattr(character.srv, flag, on)
         else:
-            prefs = getattr(character, "preferences", None)
-            if prefs is None:  # un mob non ha preferenze
+            if not is_player(character):  # un mob non ha preferenze
                 return
+            prefs = character.preferences
             if refuse and words:
                 character.message(character.t(refuse))
                 return
             on = flag not in prefs
-            character.preferences = [*prefs, flag] if on else [p for p in prefs if p != flag]  # type: ignore[attr-defined]  # riassegnata: il dirty tracking non vede le mutazioni
+            character.preferences = [*prefs, flag] if on else [p for p in prefs if p != flag]  # riassegnata: il dirty tracking non vede le mutazioni
         character.message(character.t(messages["on" if on else "off"]))
 
     return run

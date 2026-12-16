@@ -77,8 +77,6 @@ class Mob(Creature):
     """Il nome di chi l'ha legato con `tie` (`lego`): fermo, non lo monta nessun altro."""
     triggers: list[Trigger] = field(default_factory=list)
     fired_triggers: set[int] = field(default_factory=set)
-    trigger_vars: dict[str, str] = field(default_factory=dict)
-    """Variabili di stato dei trigger (`mpset`), solo in memoria."""
     """Indici dei trigger `hitprcnt` gia' scattati in questo combattimento."""
     quarry: "Creature | None" = field(default=None, repr=False, compare=False)
     """Chi il mob sta inseguendo (`mob/behavior.py`); non si salva."""

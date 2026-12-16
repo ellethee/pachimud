@@ -21,7 +21,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 from pachimud.common.helpers.target import find_item
 
-from .equipment import gain_condition
+from .equipment import condition, gain_condition
 from .registry import command
 
 GROUP = "actions"
@@ -78,7 +78,7 @@ def quaff_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t("commands.actions.quaff.errors.no_item"))
         return
     if not is_immortal(ch):
-        if ch.hunger > 23:  # type: ignore[attr-defined]
+        if condition(ch, "hunger") > 23:
             ch.message(ch.t("commands.actions.quaff.errors.full"))
             return
         gain_condition(ch, "hunger", 1)

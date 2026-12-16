@@ -9,7 +9,7 @@ from __future__ import annotations
 from random import randint
 
 from pachimud.character.classes.abilities import ability_level, has_ability
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, has_skills
 from pachimud.character.enums import Position
 from pachimud.character.equipment import unequip
 from pachimud.character.race.kinds import is_kind
@@ -212,8 +212,8 @@ def feign_cmd(character: Creature, *_: str) -> None:
         else:
             ch.position = Position.SLEEPING
             set_wait(ch, pulses * 3)
-            if 0 < learned < 95 and randint(1, 101) > learned:
-                ch.skill_percentages["feign_death"] = learned + 1  # type: ignore[attr-defined]
+            if has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+                ch.skill_percentages["feign_death"] = learned + 1
 
 
 @command("bellow")

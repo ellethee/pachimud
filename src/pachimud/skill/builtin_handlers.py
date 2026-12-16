@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import has_skills
 from pachimud.character.saving import LOW_IMMORTAL, is_immortal, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, everyone, hit_or_miss
@@ -151,8 +152,8 @@ def feeblemind(skill: LoaderSkill, caster: Creature, target: Creature, level: in
     (i mob non hanno abilita')."""
 
     known = [k for k, v in getattr(target, "skill_percentages", {}).items() if v > 0]
-    if known:
-        target.skill_percentages[known[(randint(1, 100) - 1) % len(known)]] = 0  # type: ignore[attr-defined]
+    if known and has_skills(target):
+        target.skill_percentages[known[(randint(1, 100) - 1) % len(known)]] = 0
 
 
 @spell_handler("slow_poison")

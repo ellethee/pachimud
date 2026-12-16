@@ -44,7 +44,7 @@ def apply_affect(target: Creature, name: str, duration: int, mods: dict[str, int
         target.message(target.t("commands.movement.move.no_fly.denied"))
         return
     if name == "HASTE" and not target.is_mob:
-        target.trigger_vars["hasted"] = "1"  # type: ignore[attr-defined]  # DURO E PURO: ha ricevuto velocita' (persiste con il personaggio)
+        target.trigger_vars["hasted"] = "1"  # DURO E PURO: ha ricevuto velocita' (persiste con il personaggio)
     old = target.affect_mods.get(name, {})
     if join and name in target.affects:
         duration = (duration + target.affects[name]) // 2

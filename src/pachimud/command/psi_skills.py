@@ -15,6 +15,7 @@ from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import ability_level
 from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal, is_immortal_mob, max_level, saves_spell
+from pachimud.command.equipment import condition
 from pachimud.command.consider import _hitroll
 from pachimud.command.registry import command
 from pachimud.fight.combat import can_fight, check_peaceful, damage, learn_from_mistake, set_fighting, set_wait, stop_fighting, update_pos, violence_pulses
@@ -480,7 +481,7 @@ def meditate_cmd(character: Creature, *_: str) -> None:
     if learned < randint(1, 101):
         _say(ch, sid, "fail")
         learn_from_mistake(ch, sid, 95)
-    elif ch.hunger == 0 or ch.thirst == 0 or ch.drunk > 0:  # type: ignore[attr-defined]
+    elif condition(ch, "hunger") == 0 or condition(ch, "thirst") == 0 or condition(ch, "drunk") > 0:
         _say(ch, sid, "needs")
     elif ch.is_affected("MEDITATE"):
         _say(ch, sid, "already")

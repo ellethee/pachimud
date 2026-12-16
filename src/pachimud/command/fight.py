@@ -2,7 +2,7 @@ import random
 from random import randint
 from logging import getLogger
 
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, is_player
 from pachimud.character.enums import Position
 from pachimud.fight.combat import (
     attackers, check_peaceful, flee, hit, learn_from_mistake, set_fighting, set_wait, stop_fighting, violence_pulses,
@@ -78,14 +78,14 @@ def flee_cmd(character: Creature, *_: str) -> None:
 @command("wimpy")
 def wimpy_cmd(character: Creature, *args: str) -> None:
     """Imposta sotto quanti punti ferita si fugge da soli (0 = mai)."""
-    if not hasattr(character, "wimpy_level"):
+    if not is_player(character):
         return
     if not args:
-        character.message(character.t("commands.fight.wimpy.show", level=character.wimpy_level))  # type: ignore[attr-defined]
+        character.message(character.t("commands.fight.wimpy.show", level=character.wimpy_level))
     elif not is_uint(args[0]) or not 0 <= int(args[0]) <= character.hit_points_max // 2:
         character.message(character.t("commands.fight.wimpy.errors.range", max=character.hit_points_max // 2))
     else:
-        character.wimpy_level = int(args[0])  # type: ignore[attr-defined]
+        character.wimpy_level = int(args[0])
         character.message(character.t("commands.fight.wimpy.set", level=int(args[0])))
 
 

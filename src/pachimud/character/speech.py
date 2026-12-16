@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from pachimud.character.saving import is_immortal
 
 if TYPE_CHECKING:
+    from pachimud.character.character import Character
     from pachimud.character.creature import Creature
 
 LANGUAGES = ("common", "elvish", "halfling", "dwarvish", "orcish", "giantish", "ogre", "gnomish",
@@ -67,7 +68,7 @@ def language_tag(listener: Creature, speaker: Creature) -> str:
     return f" [{language}]"
 
 
-def starting_language(ch: Creature, language: str) -> None:
+def starting_language(ch: Character, language: str) -> None:
     """Parla (e sa al `DEFAULT_PERCENT`) la lingua della razza."""
-    ch.speaks = language  # type: ignore[attr-defined]
-    ch.skill_percentages[f"lang_{language}"] = DEFAULT_PERCENT  # type: ignore[attr-defined]
+    ch.speaks = language
+    ch.skill_percentages[f"lang_{language}"] = DEFAULT_PERCENT

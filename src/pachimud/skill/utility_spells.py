@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import is_mob
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.saving import MAX_MORT, max_level, saves_spell
 from pachimud.common.helpers.dice import roll
@@ -80,9 +81,9 @@ def turn_undead(skill: LoaderSkill, caster: Creature, target: Creature, level: i
 def calm(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """Un mob aggressivo perde `AGGRESSIVE` se la magia lo colpisce; tutti gli altri si sentono calmi."""
     flags = {f.upper() for f in getattr(target, "flags", ())}
-    if target.is_mob and "AGGRESSIVE" in flags:
+    if is_mob(target) and "AGGRESSIVE" in flags:
         if hit_or_miss(caster, target):
-            target.flags[:] = [f for f in target.flags if f.upper() != "AGGRESSIVE"]  # type: ignore[attr-defined]
+            target.flags[:] = [f for f in target.flags if f.upper() != "AGGRESSIVE"]
             _tell(skill, "peace", caster)
     else:
         _tell(skill, "calm", target)

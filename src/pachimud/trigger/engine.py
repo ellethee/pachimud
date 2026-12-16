@@ -21,6 +21,7 @@ from pachimud import spec
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
+    from pachimud.mob.mob import Mob
     from pachimud.object.object import Object
     from pachimud.trigger.schema import Trigger
 
@@ -596,7 +597,7 @@ def fire_block(owner: Any, type_: str, actor: Creature | None = None, text: str 
     return bool(consumed)
 
 
-def _awake(mob: Creature) -> bool:
+def _awake(mob: Mob) -> bool:
     from pachimud.mob.behavior import is_free  # in funzione: rompe un ciclo di import
 
     return is_free(mob)
@@ -696,7 +697,7 @@ def acting(actor: Creature | None) -> Iterator[None]:
         _actor.reset(token)
 
 
-def act(mob: Creature, text: str) -> None:
+def act(mob: Mob, text: str) -> None:
     """Il mob ha ricevuto il messaggio `text` (una descrizione d'azione in stanza): trigger `act`."""
     if getattr(mob, "triggers", None) and _awake(mob):
         fire(mob, "act", _actor.get(), _VAR_COLOR.sub("", text))

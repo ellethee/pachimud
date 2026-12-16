@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.creature import is_mob
 from pachimud.character.equipment import mods_mask
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.saving import is_immortal, max_level, saves_spell
@@ -45,7 +46,8 @@ def _lose_level(victim: Creature, gainer: Creature) -> None:
     exp = victim.experience // lv
     gainer.experience += exp
     victim.experience -= exp
-    victim.thac0 = getattr(victim, "thac0", 20) - 1  # type: ignore[attr-defined]
+    if is_mob(victim):  # per un giocatore `thac0` non e' un campo: il valore e' quello della classe
+        victim.thac0 -= 1
 
 
 @spell_handler("energy_drain")

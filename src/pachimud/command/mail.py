@@ -3,6 +3,8 @@ ritira. Servono un impiegato (un mob con `postmaster: true`) nella stanza; spedi
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, cast
+
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.saving import is_immortal, max_level
@@ -10,6 +12,9 @@ from pachimud.messages import mail as mailbox
 from pachimud.object.object import make_mail_letter
 
 from .registry import async_command
+
+if TYPE_CHECKING:
+    from pachimud.mob.mob import Mob
 
 GROUP = "mail"
 GROUP_DESCRIPTION = "Posta"
@@ -22,14 +27,14 @@ MAX_MAIL_SIZE = 4000
 """Lunghezza massima di una lettera, in caratteri (`MAX_MAIL_SIZE`)."""
 
 
-def postmaster_in_room(ch: Creature) -> Creature | None:
+def postmaster_in_room(ch: Creature) -> Mob | None:
     """L'impiegato postale presente nella stanza, o `None`."""
-    return next((c for c in ch.room.characters_present if getattr(c, "postmaster", False)), None)
+    return cast("Mob | None", next((c for c in ch.room.characters_present if getattr(c, "postmaster", False)), None))
 
 
-def _says(ch: Creature, mailman: Creature, key: str, **params: object) -> None:
+def _says(ch: Creature, mailman: Mob, key: str, **params: object) -> None:
     """L'impiegato parla a `ch` (`$n tells you`)."""
-    ch.message(ch.t(f"{P}.says", mailman=mailman.short_description, text=ch.t(f"{P}.speech.{key}", **params)))  # type: ignore[attr-defined]
+    ch.message(ch.t(f"{P}.says", mailman=mailman.short_description, text=ch.t(f"{P}.speech.{key}", **params)))
 
 
 @async_command("mail")
@@ -93,7 +98,7 @@ async def receive_cmd(character: Creature, *_: str) -> None:
     for row in letters:
         header = ch.t(f"{P}.letter", server=title, date=f"{row.created_at:%d/%m/%Y %H:%M}", to=ch.name, sender=row.sender)
         ch.inventory.append(make_mail_letter(f"{header}\n\n{row.text}"))
-        ch.message(ch.t(f"{P}.gives", mailman=mailman.short_description))  # type: ignore[attr-defined]
+        ch.message(ch.t(f"{P}.gives", mailman=mailman.short_description))
     ch.dirty = True
     await ch.save_instance()  # prima si salvano i fogli, poi si cancellano le lettere: un crash non le perde
     await mailbox.discard(ch.srv, letters)

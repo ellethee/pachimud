@@ -2,6 +2,7 @@ import importlib
 import sys
 from logging import getLogger
 
+from pachimud.character.creature import is_player
 from pachimud.command.args import WithPlayer
 from pachimud.weather import Event
 
@@ -148,11 +149,11 @@ def reset_zone(character: WithPlayer, vnum: int = 0, *_: str) -> None:
 def racewar(character, *args: str) -> None:
     """Attiva o toglie `RACE_WAR` a un giocatore: due giocatori con `racewar` possono combattersi."""
 
-    target = next((c for c in everyone(character.srv) if not c.is_mob and args and c.name.lower().startswith(args[0].lower())), None)
+    target = next((c for c in everyone(character.srv) if is_player(c) and args and c.name.lower().startswith(args[0].lower())), None)
     if target is None:
         character.message(character.t("commands.admin.racewar.errors.nobody"))
         return
-    prefs: list[str] = target.preferences  # type: ignore[attr-defined]
+    prefs: list[str] = target.preferences
     on = "racewar" not in prefs
     (prefs.append if on else prefs.remove)("racewar")
     character.message(character.t(f"commands.admin.racewar.player.{'on' if on else 'off'}", target=target.name))

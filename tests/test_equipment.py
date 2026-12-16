@@ -7,11 +7,13 @@ from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.character import Character
 from pachimud.character.equipment import choose_flag
 from pachimud.character.liquids import load_liquids
-from pachimud.command.equipment import drink_cmd, eat_cmd, remove_cmd, sip_cmd, taste_cmd, wear_cmd, wield_cmd
+from pachimud.command.equipment import condition, drink_cmd, eat_cmd, remove_cmd, sip_cmd, taste_cmd, wear_cmd, wield_cmd
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import ArmorProto, DrinkConProto, FoodProto, GenericProto, WeaponProto
+
+from test_mob_alive import mob as make_mob, world  # noqa: F401 - fixture: tre stanze in fila
 
 
 def base(**kw: Any) -> dict[str, Any]:
@@ -512,3 +514,20 @@ def test_remove_accetta_una_lista_di_numeri(fake_world: Any) -> None:
     said.clear()
     remove_cmd(c, "1,x")  # la lista si ferma alla `x`: il primo (ora l'anello) si toglie
     assert not c.equipped and "commands.actions.remove.errors.no_number" not in said
+
+
+
+def test_un_mob_mangia_e_beve_senza_fame_ne_sete(world: Any) -> None:  # noqa: F811
+    """Un seguace affascinato obbedisce a `order <mob> eat/drink`: un mob non ha fame, sete ne' sbornia (`condition` vale -1) e non c'e' nulla da controllare."""
+    world.srv.liquids = load_liquids([PACKAGED_DEFINITIONS])
+    m = make_mob(world, 1, name="Gatto")
+    assert condition(m, "hunger") == condition(m, "thirst") == condition(m, "drunk") == -1
+    fish = Object(FoodProto(vnum=20, object_type="FOOD", hours=6, wear_flags=["TAKE"], **base(keywords="pesce")))
+    m.inventory.append(fish)
+    eat_cmd(m, "pesce")
+    assert fish not in m.inventory
+    mead = Object(DrinkConProto(vnum=21, object_type="DRINKCON", capacity=10, units=10, liquid="beer", wear_flags=["TAKE"], **base(keywords="boccale")))
+    m.inventory.append(mead)
+    drink_cmd(m, "boccale")
+    assert mead.units < 10
+    sip_cmd(m, "boccale")

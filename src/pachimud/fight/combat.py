@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from pachimud.character.classes.abilities import ability_level, classes_of, defined_classes, has_ability, levels_with
 from pachimud.character.ability_tables import AbilityTables
+from pachimud.character.creature import is_mob, is_player
 from pachimud.character.enums import Position
 from pachimud.character.progression import progression_of
 from pachimud.character.preferences import flees_now
@@ -44,6 +45,7 @@ log = logging.getLogger(__name__)
 if TYPE_CHECKING:
     from pachimud.server.pachimud_server import PachimudServer
     from pachimud.character.creature import Creature
+    from pachimud.mob.mob import Mob
     from pachimud.object.object import Object
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
@@ -148,7 +150,7 @@ def thac0(ch: Creature, victim: Creature | None = None) -> int:
     prototipo; meno il bonus di Forza. Un malvagio che colpisce chi ha `protection from evil` ha 4 in piu'."""
     defs = getattr(ch, "class_defs", None)
     if ch.is_mob or not defs:
-        base = ch.thac0 if ch.is_mob else 20  # type: ignore[attr-defined]
+        base = ch.thac0 if is_mob(ch) else 20
     else:
         base = min(
             (d.thac0[min(ch.levels[cid], len(d.thac0) - 1)] for cid, d in defs.items() if d.thac0 and cid in ch.levels),
@@ -165,8 +167,8 @@ def armor_class(ch: Creature) -> int:
     """Un mob ha la CA del prototipo (nei file e' in decine: si moltiplica per 10), un
     giocatore parte da 100 e ogni armatura indossata la abbassa."""
     spells = sum(m.get("ac", 0) for m in ch.affect_mods.values()) + equip_bonus(ch, "ARMOR", "AC")  # es. `armor`: -20
-    if ch.is_mob:
-        return ch.armor_class * 10 + spells  # type: ignore[attr-defined]
+    if is_mob(ch):
+        return ch.armor_class * 10 + spells
     return spells + 100 - sum(
         _ARMOR_FACTOR.get(pos, 1) * obj.armor_class for pos, obj in ch.equipped.items() if obj.proto.object_type == "ARMOR"
     )
@@ -194,8 +196,8 @@ def weapon_damage(ch: Creature, victim: Creature, weapon: Object | None, multipl
     elif weapon is not None:
         count, size = weapon.weapon_dice
         dam += roll(count, size) if size > 0 else 1
-    elif ch.is_mob:
-        dam += roll(ch.damage_dice_count, ch.damage_die_size, ch.damage_bonus)  # type: ignore[attr-defined]
+    elif is_mob(ch):
+        dam += roll(ch.damage_dice_count, ch.damage_die_size, ch.damage_bonus)
     else:
         dam += randint(0, 2)
     if victim.position < Position.FIGHTING:
@@ -206,14 +208,14 @@ def weapon_damage(ch: Creature, victim: Creature, weapon: Object | None, multipl
 def can_fight(ch: Creature, victim: Creature) -> bool:
     """Contro un mob si, tranne con `nokill` acceso (`SYS_NOKILL`); due giocatori solo se tutti e due
     hanno `racewar` (`RACE_WAR`, lo da' un immortale) o se la configurazione `pvp` lo consente (estensione)."""
-    if ch.is_mob or victim.is_mob:
+    if not is_player(ch) or not is_player(victim):
         return True
     if getattr(ch.srv, "nokill", False):
         return False
 
     if ch.player and victim.player and pvp_error(ch, victim) is None:  # arena o sfida iniziata (`pvp_error` ignora chi non ha un client)
         return True
-    both = "racewar" in ch.preferences and "racewar" in victim.preferences  # type: ignore[attr-defined]
+    both = "racewar" in ch.preferences and "racewar" in victim.preferences
     return both or bool(getattr(getattr(ch.srv, "cfg", None), "pvp", False))
 
 
@@ -333,8 +335,8 @@ def _begin_damage(ch: Creature, victim: Creature, ranged: bool) -> None:
         ch.room.echo("fight.appear", exclude=[ch], actor=ch, player=ch.name)
         revert_affect(ch, "INVISIBLE")
         revert_affect(ch, "ANIMAL_INVIS")
-        if ch.is_mob:  # `REMOVE_BIT(affected_by, AFF_INVISIBLE)`: vale anche per l'invisibilita' del prototipo
-            ch.permanent_affects = ch.permanent_affects - {"INVISIBLE"}  # type: ignore[attr-defined]
+        if is_mob(ch):  # `REMOVE_BIT(affected_by, AFF_INVISIBLE)`: vale anche per l'invisibilita' del prototipo
+            ch.permanent_affects = ch.permanent_affects - {"INVISIBLE"}
     ch.affects.pop("SNEAK", None)  # chi colpisce non e' piu' furtivo ne' nascosto
     ch.hidden = False
     if ch is not victim and not ranged:
@@ -621,7 +623,7 @@ def flee(ch: Creature) -> bool:
         direction = min(exits, key=lambda de: de[0])[0]
         ch.qrm(to_me="skill:retreat.player", to_room="skill:retreat.room",
                params={"direction": ch.t(f"directions.{direction.name.lower()}")})
-    pursuers = [] if ch.is_mob else [c for c in ch.room.characters_present if c.is_mob and c.fighting is ch]
+    pursuers = [] if ch.is_mob else [c for c in ch.room.characters_present if is_mob(c) and c.fighting is ch]
     stop_all_fighting_with(ch)
     stop_fighting(ch)
     ch.move_to_room(ch.room.exits[direction].target_vnum, direction.name.lower())  # type: ignore[arg-type]
@@ -838,7 +840,7 @@ def mobile_steps(srv: PachimudServer) -> Iterator[None]:
             log.exception("mobile_activity: errore per %r", getattr(mob, "name", mob))
 
 
-def mob_aggressive(mob: Creature) -> bool:
+def mob_aggressive(mob: Mob) -> bool:
     """Un mob `AGGRESSIVE` o `META_AGG` sveglio e libero attacca chi ha nella stanza
     (`aggression_targets`); in una stanza `PEACEFUL` (`check_peaceful`) invece ruggisce impotente. Ritorna se ha trovato qualcuno."""
     from pachimud.mob.behavior import aggression_targets, has  # in funzione: rompe un ciclo di import

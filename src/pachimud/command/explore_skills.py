@@ -2,7 +2,7 @@
 
 from random import randint
 
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, has_skills
 from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import ability_level
 from pachimud.character.saving import is_immortal
@@ -154,7 +154,7 @@ def spy_cmd(character: Creature, *_: str) -> None:
     ticks = learned // 10 + 1
     ch.affects["SPY"] = ticks
     if randint(1, 101) > learned:
-        if 0 < learned < 95 and randint(1, 101) > learned:
-            ch.skill_percentages["spy"] = learned + 1  # type: ignore[attr-defined]
+        if has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+            ch.skill_percentages["spy"] = learned + 1
     else:
         ch.affects["SCRYING"] = ticks

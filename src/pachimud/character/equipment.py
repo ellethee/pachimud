@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Annotated, Any
 
 from pydantic import AfterValidator, BaseModel, Field
 
+from pachimud.character.creature import has_skills
 from pachimud.character.ability_tables import AbilityTables
 from pachimud.character.classes.abilities import classes_of, has_ability
 from pachimud.character.enums import Sex
@@ -248,8 +249,8 @@ def apply_item(ch: Creature, pos: P, item: Object) -> None:
                 value = max(0, min(value, cap - getattr(ch, attr)))
             setattr(ch, attr, getattr(ch, attr) + value)
             mods[attr] = mods.get(attr, 0) + value
-        elif (skill := SKILL_APPLY.get(key)) is not None and hasattr(ch, "skill_percentages"):
-            ch.skill_percentages[skill] = ch.skill_percentages.get(skill, 0) + value  # type: ignore[attr-defined]
+        elif (skill := SKILL_APPLY.get(key)) is not None and has_skills(ch):
+            ch.skill_percentages[skill] = ch.skill_percentages.get(skill, 0) + value
             mods[f"skill:{skill}"] = mods.get(f"skill:{skill}", 0) + value
         elif key == "AGE":
             mods["age"] = mods.get("age", 0) + value
@@ -266,8 +267,8 @@ def apply_item(ch: Creature, pos: P, item: Object) -> None:
 def unapply_item(ch: Creature, pos: P) -> None:
     """Ridona quanto cambiato da `apply_item`; i punti ferita, mana e movimento correnti non superano i nuovi massimi."""
     for key, value in ch.affect_mods.pop(f"eq:{pos.name}", {}).items():
-        if key.startswith("skill:"):
-            skills = ch.skill_percentages  # type: ignore[attr-defined]
+        if key.startswith("skill:") and has_skills(ch):
+            skills = ch.skill_percentages
             if (left := skills.get(key[6:], 0) - value) != 0:
                 skills[key[6:]] = left
             else:

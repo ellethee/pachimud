@@ -4,7 +4,7 @@ nella stanza; i conti sono in `character/rent.py`."""
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from pachimud.common.helpers.online import find_online
 from pachimud.character import rent as rent_mod
@@ -17,37 +17,40 @@ from pachimud.zone.room.room import can_see
 from .registry import async_command, command
 from pachimud.hooks import quit_block
 
+if TYPE_CHECKING:
+    from pachimud.mob.mob import Mob
+
 GROUP = "reception"
 GROUP_DESCRIPTION = "Locanda"
 P = f"commands.{GROUP}"
 
 
-def receptionist_in_room(ch: Creature) -> Creature | None:
+def receptionist_in_room(ch: Creature) -> Mob | None:
     """Il receptionist presente nella stanza, o `None`."""
-    return next((c for c in ch.room.characters_present if getattr(c, "receptionist", False)), None)
+    return cast("Mob | None", next((c for c in ch.room.characters_present if getattr(c, "receptionist", False)), None))
 
 
-def _says(ch: Creature, recep: Creature, key: str, **params: object) -> None:
+def _says(ch: Creature, recep: Mob, key: str, **params: object) -> None:
     """Il receptionist parla a `ch` (`$n tells you`)."""
-    ch.message(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.{key}", **params)))  # type: ignore[attr-defined]
+    ch.message(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.{key}", **params)))
 
 
-def _ready(ch: Creature) -> Creature | None:
+def _ready(ch: Creature) -> Mob | None:
     """Il receptionist con cui si puo' parlare; altrimenti la ragione e `None` (`receptionist`: non c'e', dorme, non ti vede)."""
     recep = receptionist_in_room(ch)
     if recep is None:
         ch.message(ch.t(f"{P}.errors.not_here"))
     elif recep.position <= Position.SLEEPING:
-        ch.message(ch.t(f"{P}.errors.asleep", receptionist=recep.short_description))  # type: ignore[attr-defined]
+        ch.message(ch.t(f"{P}.errors.asleep", receptionist=recep.short_description))
         return None
     elif not can_see(recep, ch):
         _says(ch, recep, "blind")
-        ch.room.echo(f"{P}.room.tears", exclude=[ch], receptionist=recep.short_description)  # type: ignore[attr-defined]
+        ch.room.echo(f"{P}.room.tears", exclude=[ch], receptionist=recep.short_description)
         return None
     return recep
 
 
-def _failure(ch: Creature, recep: Creature, offer: rent_mod.RentOffer) -> None:
+def _failure(ch: Creature, recep: Mob, offer: rent_mod.RentOffer) -> None:
     """Perche' la locanda non puo' custodire l'equipaggiamento di `ch`."""
     if offer.failure == "refused" and offer.item is not None:
         _says(ch, recep, "refused", object=offer.item.short_description)
@@ -59,21 +62,21 @@ def _failure(ch: Creature, recep: Creature, offer: rent_mod.RentOffer) -> None:
         _says(ch, recep, offer.failure or "poor")
 
 
-def _quote(ch: Creature, recep: Creature, offer: rent_mod.RentOffer, show: bool) -> None:
+def _quote(ch: Creature, recep: Mob, offer: rent_mod.RentOffer, show: bool) -> None:
     """Il conto: elenco degli oggetti (con `offer`), prezzo al giorno e commento sugli oggetti rari."""
     lines: list[str] = []
     if show:
         lines = [ch.t(f"{P}.item", object=item.short_description[:40], cost=cost, rare=ch.t(f"{P}.rare") if rare else "")
                  for item, cost, rare in offer.lines]
-    lines.append(ch.t(f"{P}.says", receptionist=recep.short_description,  # type: ignore[attr-defined]
+    lines.append(ch.t(f"{P}.says", receptionist=recep.short_description,
                       text=ch.t(f"{P}.speech.cost", cost=offer.cost)))
     tier = "rare_few" if offer.limited <= 5 else "rare_some" if offer.limited <= 12 else "rare_many" if offer.limited < 18 else "rare_wow"
-    lines.append(ch.t(f"{P}.says", receptionist=recep.short_description,  # type: ignore[attr-defined]
+    lines.append(ch.t(f"{P}.says", receptionist=recep.short_description,
                       text=ch.t(f"{P}.speech.{tier}", count=offer.limited)))
     if offer.failure == "poor":
-        lines.append(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.poor")))  # type: ignore[attr-defined]
+        lines.append(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.poor")))
     elif offer.cost == 0 and offer.ok and max_level(ch) >= LOW_IMMORTAL:  # immortale: "Well, since you're a God, I guess it's okay"
-        lines.append(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.god")))  # type: ignore[attr-defined]
+        lines.append(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.god")))
     ch.tell(*lines)
 
 
@@ -90,7 +93,7 @@ def offer_cmd(character: Creature, *_: str) -> None:
         _failure(ch, recep, offer)
     else:
         _quote(ch, recep, offer, show=True)
-    ch.room.echo(f"{P}.room.bill", exclude=[ch], receptionist=recep.short_description, player=ch.name)  # type: ignore[attr-defined]
+    ch.room.echo(f"{P}.room.bill", exclude=[ch], receptionist=recep.short_description, player=ch.name)
 
 
 @command("rent")
@@ -115,8 +118,8 @@ def rent_cmd(character: Creature, *_: str) -> None:
             _failure(ch, recep, offer)
         return
     _quote(ch, recep, offer, show=False)
-    ch.message(ch.t(f"{P}.renting.player", receptionist=recep.short_description))  # type: ignore[attr-defined]
-    ch.room.echo(f"{P}.renting.room", exclude=[ch], receptionist=recep.short_description, player=ch.name)  # type: ignore[attr-defined]
+    ch.message(ch.t(f"{P}.renting.player", receptionist=recep.short_description))
+    ch.room.echo(f"{P}.renting.room", exclude=[ch], receptionist=recep.short_description, player=ch.name)
     rent_mod.start(ch, offer)
     ch.player.quitting = True
     ch.player.writer.close()

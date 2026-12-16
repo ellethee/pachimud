@@ -59,11 +59,11 @@ def teleport(room: Room) -> None:
     for ch in movers:
         if ch.room is not room:
             continue
-        ch.running = not cfg.look  # type: ignore[attr-defined]  # `running` non mostra la stanza d'arrivo
+        ch.running = not cfg.look  # `running` non mostra la stanza d'arrivo
         try:
             ch.move_to_room(dest.vnum)
         finally:
-            ch.running = False  # type: ignore[attr-defined]
+            ch.running = False
     if not cfg.no_objects:
         for obj in list(room.objects_present):
             room.objects_present.remove(obj)

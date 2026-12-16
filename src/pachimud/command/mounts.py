@@ -6,7 +6,7 @@ Il comando personale gestisce solo le cavalcature personali (e quella in affitto
 from typing import Any
 
 from pachimud.character.character import Character
-from pachimud.character.creature import Creature
+from pachimud.character.creature import Creature, is_mob
 from pachimud.character.saving import is_immortal
 from pachimud.config.schema.pachimud import MountsConfig
 from pachimud.mount import personal
@@ -351,7 +351,7 @@ def tie(character: Creature, *words: str) -> None:
     """
 
     ch = character
-    target = next((c for c in ch.room.characters_present if words and c is not ch and c.is_mob and can_see(ch, c)
+    target = next((c for c in ch.room.characters_present if words and c is not ch and is_mob(c) and can_see(ch, c)
                    and any(k.startswith(words[0].lower()) for k in getattr(c, "keywords", "").lower().split())), None)
     if target is None:
         ch.message(ch.t(f"{P}.tie.not_here"))
@@ -360,5 +360,5 @@ def tie(character: Creature, *words: str) -> None:
     elif target.ridden_by is not None:
         ch.message(ch.t(f"{P}.tie.ridden", target=target.name))
     else:
-        target.tied_by = ch.name  # type: ignore[attr-defined]
+        target.tied_by = ch.name
         ch.qrm(to_me=f"{P}.tie.done", to_room=f"{P}.tie.room", params={"target": target.name})
