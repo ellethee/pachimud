@@ -237,13 +237,6 @@ run:
   stop_room: "{player} rallenta fino a fermarsi, esausto per la corsa."
   tired: "Sei troppo esausto per correre ancora."
   tired_room: "{player} rallenta fino a fermarsi, con il fiatone per la corsa."
-resize:
-  help:
-    usage: resize <righe>
-    description: Imposta l'altezza dello schermo.
-  low: "L'altezza dello schermo deve essere maggiore di 7."
-  high: "L'altezza dello schermo deve essere minore di 50."
-  ok: "Ok."
 set:
   help:
     usage: set <cosa> <valore>

@@ -18,8 +18,3 @@ def area_from_filename(path: Path, stem: str) -> str | None:
     (o se il suffisso non e' un nome di area valido)."""
     suffix = path.stem[len(stem) + 1 :]
     return suffix if suffix and re.match(_AREA_PATTERN, suffix) else None
-
-
-def filename_for_area(stem: str, area: str | None) -> str:
-    """Inverso di `area_from_filename`: `rooms.yaml` senza area, `rooms_<area>.yaml` con."""
-    return f"{stem}.yaml" if area is None else f"{stem}_{area}.yaml"

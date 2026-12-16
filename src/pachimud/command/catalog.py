@@ -26,7 +26,7 @@ COMMAND_CATEGORY: dict[str, int] = {
     **dict.fromkeys(("cast", "memorize", "recall", "allspells"), 8),
     **dict.fromkeys(("mind", "esp", "blast", "aura", "psinvis", "flame", "shield", "hypnotize", "scry", "adrenalize",
                      "canibalize", "doorway", "portal", "summon", "meditate", "great"), 10),
-    **dict.fromkeys(("brief", "compact", "set", "resize", "alias", "prompt", "title", "language", "afk"), 12),
+    **dict.fromkeys(("brief", "compact", "set", "alias", "prompt", "title", "language", "afk"), 12),
     **dict.fromkeys(("highfive", "insult", "pray", "pose"), 11),
 }
 """Eccezioni al default di gruppo, per nome canonico del comando."""

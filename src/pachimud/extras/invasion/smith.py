@@ -7,7 +7,7 @@ consumato, meno lo sconto del Carisma. L'Occhio del Fabbro e' un effetto (`SMITH
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from pachimud.config.schema.pachimud import InvasionsConfig
 from pachimud.skill.followers import tables
@@ -105,8 +105,3 @@ def grant_eye(ch: Creature) -> tuple[str, int]:
     ch.gold -= price
     apply_affect(ch, EYE, _config(ch).eye_ticks, {})
     return "ok", price
-
-
-def eye_sees(ch: Any, obj: Any) -> bool:
-    """`ch` ha l'Occhio del Fabbro e `obj` e' riforgiato."""
-    return bool(ch.is_affected(EYE) and obj.is_reforged)

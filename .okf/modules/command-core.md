@@ -21,12 +21,12 @@ sources:
 |---|---|---|
 | `registry.py` | registro, decoratori, guardie | `COMMANDS`, `GROUPS`, `command`, `async_command`, `requires_level`, `not_while_fighting`, `cooldown`, `command_interceptor`, `intercepted`, `execute_command`, `unregister_command`, `set_meta`, `CommandWithInfos` |
 | `injection.py` | DI degli argomenti | `Arg`, `RequirePlayer`, `inject` |
-| `args.py` | alias di tipo pronti | `Critter`, `MaybeCritter`, `Door`, `MaybeDoor`, `Thing`, `MaybeThing`, `MultipleItem`, `MultipleCarried`, `MultiPutCarries`, `WithPlayer` |
+| `args.py` | alias di tipo pronti | `Critter`, `MaybeCritter`, `Door`, `Thing`, `MaybeThing`, `MultipleItem`, `MultipleCarried`, `MultiPutCarries`, `WithPlayer` |
 | `parser.py` | riga -> (comando, argomenti) | `tokenize`, `parse(line, level)` |
 | `definitions.py` | lettura/fusione dei YAML `commands/` | `CommandEntry` (Pydantic), `Meta`, `fold_meta`, `fold_list/names/langs/kind`, `read_entries`, `packaged_entries`, `declared_keys`, `clear_cache` |
 | `layers.py` | applica gli strati al registro | `apply_command_definitions`, `apply_aliases`, `trial`, `SKIPPED`, `DECLARED`, `current_roots` |
 | `declared.py` | comandi `type:` in YAML | `BUILDERS` (`toggle`, `move`, `position`, `text`, `skill`), `declare` |
-| `exceptions.py` | errori | `CommandError`, `CommandUnknown`, `CommandSyntaxError` (con `key` di catalogo) |
+| `exceptions.py` | errori | `CommandError`, `CommandSyntaxError` (con `key` di catalogo) |
 | `catalog.py` | 13 categorie di `commands` | `CATEGORIES`, `GROUP_CATEGORY`, `COMMAND_CATEGORY`, `category_of`, `command_names`, `columns` |
 | `help.py` | `help`, `helpsearch` | `help_table`, `HelpEntry`, `topic_entries`, `command_entries`, `find_entry`, `search_entries` |
 | `pager.py` | output a pagine | `paginate` (`PAGE_LINES=22`) |

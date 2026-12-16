@@ -10,7 +10,6 @@ from .creature import Creature
 if TYPE_CHECKING:
     from pachimud.character.classes.base_class import BaseClass
 
-SAVING_KINDS = ("para", "rod", "petri", "breath", "spell")
 MAX_MORT = 50
 """Livello massimo dei mortali: oltre si e' immortali e si salva sempre."""
 LOW_IMMORTAL = MAX_MORT + 1
@@ -53,7 +52,7 @@ def _magic_order(cls: "BaseClass") -> int:
 
 
 def saves_spell(creature: Creature, kind: str) -> bool:
-    """`True` se `creature` riesce a salvarsi dall'effetto `kind` (uno di `SAVING_KINDS`): un d20 deve superare il suo
+    """`True` se `creature` riesce a salvarsi dall'effetto `kind` (`para`, `rod`, `petri`, `breath` o `spell`): un d20 deve superare il suo
     tiro salvezza. I giocatori hanno la tabella della loro classe migliore; i mob solo il bonus degli oggetti, salvo
     `mob_saving_throws.enable` in `pachimud.yaml` (di default spento)."""
     save = apply_saving_throw(creature, kind)

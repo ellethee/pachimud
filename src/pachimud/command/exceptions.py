@@ -13,12 +13,6 @@ class CommandError(Exception):
         self.params = params
 
 
-class CommandUnknown(CommandError):
-    """Eccezione sollevata quando un comando non viene trovato."""
-
-    key: str = "errors.command_unknown"
-
-
 class CommandSyntaxError(CommandError):
     """Eccezione sollevata quando la sintassi di un comando è errata."""
 

@@ -14,8 +14,6 @@ MERCENARY_SOCIAL = 9
 MERCENARY_MILITARY = 2
 GLORY_FOR_CHANNEL = 30
 """Punti Gloria per usare il canale di clan."""
-GLORY_FOR_DISCOUNT = 400
-"""Punti Gloria per lo sconto del 20% sulla sede (ancora senza sedi)."""
 SOCIAL, MILITARY = "social", "military"
 """I due tipi di livello."""
 

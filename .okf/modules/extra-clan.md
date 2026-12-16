@@ -22,7 +22,7 @@ sources:
 | `__init__.py` | `register()`: importa `commands`, `triggers`, chiama `setup()` | `definitions_path` |
 | `setup.py` | `model_module`, `on_event("enter")`, `on_event("startup")` | `on_enter`, `maintenance`, `delete_membership` (`@character_deleter`), `setup` |
 | `models.py` | tabelle | `Clan`, `ClanMember`, `ClanDiary` |
-| `rules.py` | costanti pure | `MAX_MEMBERS`=30, `MAX_ASPIRANTS`=5, `MAX_CIRCLE`=6, `MAX_COMMANDERS`=3, `ASPIRANT`=10, `MERCENARY_SOCIAL`=9, `MERCENARY_MILITARY`=2, `GLORY_FOR_CHANNEL`=30, `GLORY_FOR_DISCOUNT`=400, `in_circle` |
+| `rules.py` | costanti pure | `MAX_MEMBERS`=30, `MAX_ASPIRANTS`=5, `MAX_CIRCLE`=6, `MAX_COMMANDERS`=3, `ASPIRANT`=10, `MERCENARY_SOCIAL`=9, `MERCENARY_MILITARY`=2, `GLORY_FOR_CHANNEL`=30, `in_circle` |
 | `service.py` | tutta la logica async su DB; ritorna `str \| None` = chiave d'errore | `clan_by_tag`, `membership`, `all_clans`, `members`, `found`, `disband`, `add_member`, `remove_member`, `set_level`, `set_title`, `set_shout`, `set_vote`, `mark_diary_read`, `add_glory`, `run_election`, `startup_maintenance`, `sync_online`, `diary`, `diary_add` |
 | `rewards.py` | gloria e diario di fine evento, in comune a `joust`, `clanwar`, `expedition` (import del servizio pigro: i clan possono essere spenti) | `award`, `spawn` |
 | `commands.py` | comandi (tutti `async_command`) | vedi sotto |
@@ -37,7 +37,7 @@ sources:
 - **Una sola appartenenza per personaggio** (`ClanMember.name_key` unico); le chiavi sono nomi in minuscolo (`_key`). Il nome non e' una FK a `player_character`: la pulizia e' manuale (`delete_membership` alla cancellazione; `startup_maintenance` toglie anche le appartenenze senza personaggio, create con estensione spenta).
 - **Limiti** in `rules.py` (30 membri, 5 aspiranti, 6 nei cerchi 1-2, 3 comandanti); i controlli sono in `add_member`/`set_level`. I mercenari di clan (`mercenary=True`, social 9, militare 2) spariscono a ogni riavvio (`startup_maintenance` all'evento `startup`).
 - **Elezione**: ogni sabato (`today.weekday() == 5`) al riavvio `run_election` conta i `ClanMember.vote` e assegna `is_captain`; la nota nel diario usa `commands.clan.diary.captain`.
-- **Gloria**: `add_glory` (mai negativa, aggiorna `glory_record`); `clanshout`/`clansay` richiedono `GLORY_FOR_CHANNEL`. `GLORY_FOR_DISCOUNT` e `Clan.xp_bank` sono previsti ma "ancora senza sedi/comandi".
+- **Gloria**: `add_glory` (mai negativa, aggiorna `glory_record`); `clanshout`/`clansay` richiedono `GLORY_FOR_CHANNEL`. `Clan.xp_bank` e' previsto ma "ancora senza sedi/comandi".
 - Il diario e' una lista per `clan_id`; il numero mostrato da `cldiario <n>` e' la posizione, non l'id.
 - Il nucleo conserva: `CLAN_ONLY` con `clan_id` sugli oggetti, campo `clan` dei mob (`same_clan`), riga del `chi` del Capoclan.
 

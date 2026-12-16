@@ -35,7 +35,7 @@ sources:
 | `dice.py` | `parse_dice`, `roll` |
 | `enum_helpers.py` | `get_orred_flag`, `validate_enum_name` |
 | `stats_helper.py` | `generate_stats` (tiro dei punteggi) |
-| `area.py` | `AreaName`, `area_from_filename`, `filename_for_area` (`rooms_<area>.yaml`) |
+| `area.py` | `AreaName`, `area_from_filename` (`rooms_<area>.yaml`) |
 | `texts.py` | `read_text(roots, name, lang, default)`: `texts/<nome>.<lingua>.txt`, poi lingua predefinita, poi `<nome>.txt`; lo strato piu' in fondo vince |
 
 ## Test

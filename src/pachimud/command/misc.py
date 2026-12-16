@@ -485,21 +485,6 @@ def run(character: Creature, *words: str) -> None:
         ch.qrm(to_me=f"commands.misc.run.{tired}", to_room=f"commands.misc.run.{tired}_room")
 
 
-@command("resize")
-def resize(character: Character, *words: str) -> None:
-    """Imposta l'altezza dello schermo (da 7 a 50 righe).
-    usage: resize <righe>
-    """
-    rows = int(words[0]) if words and is_uint(words[0]) else 0
-    if rows < 7:
-        character.message(character.t("commands.misc.resize.low"))
-    elif rows > 50:
-        character.message(character.t("commands.misc.resize.high"))
-    else:
-        character.screen_rows = rows  # type: ignore[attr-defined]
-        character.message(character.t("commands.misc.resize.ok"))
-
-
 def _show_settings(character: Character) -> None:
     """`imposto` senza argomenti: lo stato di ogni impostazione."""
     t = character.t

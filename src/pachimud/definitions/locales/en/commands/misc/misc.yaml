@@ -237,13 +237,6 @@ run:
   stop_room: "{player} slows down to a stop, exhausted from the run."
   tired: "You are too exhausted to run any more."
   tired_room: "{player} slows down to a stop, out of breath from the run."
-resize:
-  help:
-    usage: resize <rows>
-    description: Sets the screen height.
-  low: "The screen height must be greater than 7."
-  high: "The screen height must be less than 50."
-  ok: "Ok."
 set:
   help:
     usage: set <what> <value>

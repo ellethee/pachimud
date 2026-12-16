@@ -26,7 +26,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 | `character.py` | `Character(Creature)`: campi persistiti, tetto contatori, salvataggio | `Character`, `cap_counter`, `MAX_COUNTER`, `_PERSISTED_COLLECTIONS` |
 | `enums.py` | `Sex`, `Position` (IntEnum; `DEAD`..`STANDING`, `FIGHTING`) | |
 | `regen.py` | tick: effetti, fame/sete, veleno, sanguinamento, rigenerazione | `tick_character`, `tick_mob`, `tick_affects`, `bleed`, `POSITION_REGEN_PERCENT` |
-| `saving.py` | tiro salvezza e immortalita' | `saves_spell`, `apply_saving_throw`, `is_immortal`, `max_level`, `MAX_MORT`=50, `SAVING_KINDS` |
+| `saving.py` | tiro salvezza e immortalita' | `saves_spell`, `apply_saving_throw`, `is_immortal`, `max_level`, `MAX_MORT`=50 |
 | `leveling.py` | esperienza e livelli per classe | `gain_exp`, `gain_level`, `advance_level`, `lose_level`, `death_level_loss`, `change_class`, `exp_for` |
 | `creation.py` | personaggio nuovo: punteggi, PF/mana/mov iniziali, nomi vietati | `assign_stats`, `start_hit_points`, `mana_limit`, `move_limit`, `forbidden_name`, `NamesFile` |
 | `equipment.py` | `wear`/`remove`: scelta slot, restrizioni, applicazione `APPLY_*` | `wear`, `remove`, `restriction`, `apply_item`, `unapply_item`, `equip_bonus`, `EquipmentFile` |

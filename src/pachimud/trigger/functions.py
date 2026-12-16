@@ -2,7 +2,7 @@
 
 Tre famiglie: quelle sul mondo intorno a chi ha il trigger (`world_checks`: esistenza e conteggi, tempo, oggetto dell'evento),
 quelle su un personaggio (`who_checks`: caratteristiche, proprieta', gruppo, combattimento, oggetti portati) e i nomi che le
-descrivono (`WORLD_KEYS`, `WHO_KEYS`) per sapere se una condizione ne usa qualcuna.
+descrivono (`WHO_KEYS`) per sapere se una condizione ne usa qualcuna.
 Il confronto e' quello di `engine.compare` (un numero o `">= 3"`); le funzioni con argomento (`mobexists(1000) > 0`) si scrivono
 come mappa `argomento: confronto` (`mobexists: {1000: "> 0"}`)."""
 
@@ -39,7 +39,6 @@ CHAR_NAME_KEYS = ("hasmonoclass", "isresistant", "isimmune", "issusceptible", "i
 """Funzioni su un personaggio con un valore da cercare (classe, tipo di danno, vnum di un oggetto, posizione, quest)."""
 STAT_NAMES = {"str": "strength", "int": "intelligence", "wis": "wisdom", "con": "constitution", "dex": "dexterity", "cha": "charisma"}
 """`str($n) > 15` -> `stat: {str: "> 15"}`."""
-WORLD_KEYS = (*WORLD_COUNT_KEYS, *NUMBER_KEYS, "zone", "opened", "objval")
 WHO_KEYS = (*WHO_COUNT_KEYS, *CHAR_NUMBER_KEYS, *CHAR_BOOL_KEYS, *CHAR_NAME_KEYS, "stat", "quest", "pvar", "lastcmd")
 DIRECTIONS = {"n": 0, "nord": 0, "north": 0, "e": 1, "est": 1, "east": 1, "s": 2, "sud": 2, "south": 2, "w": 3, "o": 3, "ovest": 3, "west": 3,
               "u": 4, "su": 4, "alto": 4, "up": 4, "d": 5, "giu": 5, "basso": 5, "down": 5}

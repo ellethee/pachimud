@@ -49,8 +49,7 @@ class LoaderMob(BaseModel):
     """Attacchi per round ."""
     armor_class: int
     hp_dice: str
-    """Notazione dadi ROM `XdY+Z` (es. `3d8+10`) — `Mob.from_proto` la spezza nei tre campi
-    `hp_dice_count`/`hp_die_size`/`hp_bonus`."""
+    """Notazione dadi ROM `XdY+Z` (es. `3d8+10`) — `Mob.from_proto` ne tira i punti ferita iniziali."""
     damage_dice: str
     """Come `hp_dice`, per `damage_dice_count`/`damage_die_size`/`damage_bonus`."""
     strength: int = 0

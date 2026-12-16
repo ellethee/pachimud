@@ -35,9 +35,6 @@ class Mob(Creature):
     attacks: float = 1
     """Un golem di livello alto ne ha una meta' in piu'."""
     armor_class: int = 0
-    hp_dice_count: int = 0
-    hp_die_size: int = 0
-    hp_bonus: int = 0
     damage_dice_count: int = 0
     damage_die_size: int = 0
     damage_bonus: int = 0
@@ -126,9 +123,6 @@ class Mob(Creature):
             thac0=proto.thac0,
             attacks=proto.attacks,
             armor_class=proto.armor_class,
-            hp_dice_count=hp_count,
-            hp_die_size=hp_size,
-            hp_bonus=hp_bonus,
             hit_points_max=hit_points,
             hit_points_current=hit_points,
             damage_dice_count=dmg_count,

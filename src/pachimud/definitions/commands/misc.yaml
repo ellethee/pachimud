@@ -59,7 +59,6 @@ commands:
   pray: {min_position: SITTING}
   telepathy: {min_position: RESTING}
   run: {min_position: STANDING}
-  resize: {min_position: SLEEPING}
   set: {min_position: DEAD}
   guard: {min_position: STANDING}
   vis: {min_position: RESTING}

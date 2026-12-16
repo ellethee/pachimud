@@ -39,7 +39,6 @@ Thing = Annotated[Creature | Object | Exit | RoomExtraDescription | LookInside |
 
 # facoltativi: senza parola valgono `None` (usare con `= None`); una parola sconosciuta da' il messaggio d'errore
 MaybeCritter = Annotated[Creature | None, Arg(get_character_target, *_CRITTER, optional=True)]
-MaybeDoor = Annotated[Exit | None, Arg(get_exit_target, *_EXIT, optional=True)]
 MaybeThing = Annotated[
     Creature | Object | Exit | RoomExtraDescription | LookInside | LookMissing | None, Arg(get_look_target, *_TARGET, optional=True)
 ]

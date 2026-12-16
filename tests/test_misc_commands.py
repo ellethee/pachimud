@@ -126,15 +126,12 @@ def test_telepathy_solo_psionici_e_costa_mana(fake_world: Any, tmp_path: Path) -
     assert keys(said_c) == ["commands.misc.telepathy.not_psi"]
 
 
-def test_resize_e_set(fake_world: Any, tmp_path: Path) -> None:
+def test_set_pkill(fake_world: Any, tmp_path: Path) -> None:
     w, room = world(fake_world, tmp_path)
     a, said = person(room, "Alfa", w)
-    misc.resize(a, "3")
-    misc.resize(a, "30")
     misc.set_cmd(a, "pkill")
     misc.set_cmd(a, "pkill", "enable")
-    assert keys(said) == ["commands.misc.resize.low", "commands.misc.resize.ok", "commands.misc.set.pkill_usage",
-                          "commands.misc.set.pkill_read", "commands.misc.set.pkill_read"] and a.screen_rows == 30  # type: ignore[attr-defined]
+    assert keys(said) == ["commands.misc.set.pkill_usage", "commands.misc.set.pkill_read", "commands.misc.set.pkill_read"]
 
 
 def test_spy_da_scrying_con_l_abilita(fake_world: Any, tmp_path: Path, monkeypatch: Any) -> None:
