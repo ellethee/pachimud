@@ -4,9 +4,6 @@ name: Modron
 description: A rigidly logical construct, built for a single purpose and immune to persuasion.
 mob_only: true
 who_name: Modron
-offensive_flags:
-  - ASSIST_RACE
-  - ASSIST_ALIGN
 immunity:
   - CHARM
   - DISEASE

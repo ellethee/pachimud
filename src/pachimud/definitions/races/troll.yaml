@@ -4,8 +4,6 @@ name: Troll
 description: A regenerating brute whose wounds close almost as fast as they're dealt.
 mob_only: true
 who_name: Troll
-offensive_flags:
-  - BERSERK
 resistance:
   - CHARM
   - BASH

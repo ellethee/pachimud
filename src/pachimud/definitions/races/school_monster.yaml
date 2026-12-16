@@ -4,8 +4,6 @@ name: School Monster
 description: A misfit creature assembled for training grounds, resistant to charm and summoning.
 mob_only: true
 who_name: School
-mob_flags:
-  - NOALIGN
 immunity:
   - CHARM
   - SUMMON

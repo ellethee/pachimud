@@ -4,10 +4,6 @@ name: Bear
 description: A powerful, thick-furred predator capable of crushing prey in a single charge.
 mob_only: true
 who_name: Bear
-offensive_flags:
-  - CRUSH
-  - DISARM
-  - BERSERK
 resistance:
   - BASH
   - COLD

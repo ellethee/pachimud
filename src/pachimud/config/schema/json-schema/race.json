@@ -117,36 +117,6 @@
       "default": false,
       "title": "Mob Only"
     },
-    "mob_flags": {
-      "anyOf": [
-        {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": [],
-      "title": "Mob Flags"
-    },
-    "offensive_flags": {
-      "anyOf": [
-        {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": [],
-      "title": "Offensive Flags"
-    },
     "immunity": {
       "anyOf": [
         {
@@ -252,21 +222,6 @@
       "default": [],
       "title": "Affected By"
     },
-    "class_mult": {
-      "anyOf": [
-        {
-          "items": {
-            "type": "integer"
-          },
-          "type": "array"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": [],
-      "title": "Class Mult"
-    },
     "skills": {
       "anyOf": [
         {
@@ -351,21 +306,6 @@
       ],
       "default": 0,
       "title": "Points"
-    },
-    "class_multiplier": {
-      "anyOf": [
-        {
-          "items": {
-            "type": "integer"
-          },
-          "type": "array"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": [],
-      "title": "Class Multiplier"
     },
     "start_room": {
       "anyOf": [

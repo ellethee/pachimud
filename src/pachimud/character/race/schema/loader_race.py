@@ -28,8 +28,6 @@ class LoaderRace(BaseModel):
     name: str
     description: str
     mob_only: Optional[bool] = False
-    mob_flags: Optional[list[str]] = []
-    offensive_flags: Optional[list[str]] = []
     immunity: Optional[list[str]] = []
     resistance: Optional[list[str]] = []
     vulnerability: Optional[list[str]] = []
@@ -37,7 +35,6 @@ class LoaderRace(BaseModel):
     actual_form: Optional[list[str]] = []
     parts: Optional[list[str]] = []
     affected_by: Optional[list[str]] = []
-    class_mult: Optional[list[int]] = []
     skills: Optional[list[str]] = []
     stats: Optional[Stats] = None
     max_stats: Optional[Stats] = None
@@ -45,7 +42,6 @@ class LoaderRace(BaseModel):
     size: Optional[str] = "MEDIUM"
     who_name: Optional[str] = ""
     points: Optional[int] = 0
-    class_multiplier: Optional[list[int]] = []
     start_room: Optional[int] = None
     class_max_level: dict[str, int] = {}
     """Livello massimo per classe (0 = classe non ammessa alla creazione). Vuoto: nessun limite. La chiave jolly `"*"` vale per le classi non elencate

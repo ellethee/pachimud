@@ -4,10 +4,6 @@ name: Wyvern
 description: A winged reptilian predator, smaller than a dragon but just as deadly in the air.
 mob_only: true
 who_name: Wyvern
-offensive_flags:
-  - BASH
-  - FAST
-  - DODGE
 immunity:
   - POISON
 vulnerability:

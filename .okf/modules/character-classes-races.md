@@ -29,7 +29,7 @@ si comporta come quelle di serie. Estendere: `docs/contenuti.md`, `docs/estender
 | `character/race/schema/loader_race.py` | schema YAML di razza | `LoaderRace`, `RaceBody`, `BodyRange`, `class_limit` |
 | `character/race/base_race.py` | dataclass della razza | `BaseRace` (flag `affected_by`/`immunity`/`resistance`/`vulnerability`, `class_max_level`, `class_choices`, `class_skills`, `size`, `default_language`, `body`, `stat_modifiers`) |
 | `character/race/manager.py` | `RaceManager.load_races` -> `srv.race_manager.races` | applica gli overlay delle classi prima di validare; `start_room` ricade su `cfg.start_room` |
-| `character/race/enums.py` | flag e taglie | `AffectedByFlags`, `ResistanceFlags`, `MobileFlags`, `OffensiveFlags`, `FormFlags`, `PartFlags`, `SizeType` |
+| `character/race/enums.py` | flag e taglie | `AffectedByFlags`, `ResistanceFlags`, `MobileFlags`, `FormFlags`, `PartFlags`, `SizeType` |
 | `character/race/kinds.py` | categorie di creature per `consider <tipo>` e bonus backstab | |
 | `character/schema/stats.py` | `Stats` (sei punteggi) usato da razze e `Character.current_stats` | |
 

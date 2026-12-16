@@ -40,31 +40,6 @@ class MobileFlags(IntFlag):
     MOB_FRIENDLY = TRAIN | PRACTICE | IS_HEALER | IS_CHANGER
 
 
-# /* OFF bits for mobiles */
-class OffensiveFlags(IntFlag):
-    AREA_ATTACK = auto()
-    BACKSTAB = auto()
-    BASH = auto()
-    BERSERK = auto()
-    DISARM = auto()
-    DODGE = auto()
-    FADE = auto()
-    FAST = auto()
-    KICK = auto()
-    KICK_DIRT = auto()
-    PARRY = auto()
-    RESCUE = auto()
-    TAIL = auto()
-    TRIP = auto()
-    CRUSH = auto()
-    ASSIST_ALL = auto()
-    ASSIST_ALIGN = auto()
-    ASSIST_RACE = auto()
-    ASSIST_PLAYERS = auto()
-    ASSIST_GUARD = auto()
-    ASSIST_VNUM = auto()
-
-
 # /* IMM/RES/VULN bits for mobs */
 class ResistanceFlags(IntFlag):
     SUMMON = auto()
