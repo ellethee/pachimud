@@ -69,7 +69,14 @@ Cosa cambiare per forza:
 Utili da conoscere: `idle_timeout` (secondi senza input prima di chiudere la connessione, di serie 1800), `linkdead_timeout`,
 `pulse_save` (ogni quanto si salva: `docs/backup.md`), `performance.*` (`docs/prestazioni.md`), `pvp`.
 
-Prima di avviare, controlla tutti i contenuti con la configurazione vera:
+Prima di avviare, `pachimud doctor` controlla in una volta configurazione, contenuti, database (raggiungibile e all'ultima versione),
+porta e cartelle scrivibili, senza avviare ne' scrivere niente; ogni riga e' `OK`, `AVVISO` o `ERRORE`, con il rimedio, e con un errore esce con 1:
+
+```bash
+.venv/bin/pachimud doctor --cfg-path /srv/pachimud/pachimud.yaml
+```
+
+Per i soli contenuti (con file e riga di ogni problema):
 
 ```bash
 .venv/bin/pachimud validate --strict --cfg-path /srv/pachimud/pachimud.yaml

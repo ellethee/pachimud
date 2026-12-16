@@ -217,7 +217,7 @@ def _validate(
             from pachimud.extensions import load_extensions  # in funzione: serve solo a chi carica le estensioni
 
             load_extensions(extensions)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - diventa un problema del rapporto
             report.add(ERROR, "extension-load", f"{type(exc).__name__}: {exc}")
     with tables.trial(roots, on_error=lambda _exc: None):  # i cataloghi di tables/ degli strati validati (gli errori li da' tablecheck)
         catalogs = _check_locales(report, roots, default_language)
@@ -237,7 +237,7 @@ def _social_names(roots: list[Path]) -> list[str]:
     """I nomi dei social (che si registrano come comandi all'avvio) di tutti gli strati; vuoto se non si leggono (l'errore lo da' `_check_tables`)."""
     try:
         return [n for name, s in load_socials(roots).items() for n in (name, *s.aliases)]
-    except Exception:
+    except Exception:  # noqa: BLE001 - l'errore lo da' `_check_tables`
         return []
 
 
@@ -254,7 +254,7 @@ def _check_locales(report: Report, roots: list[Path], default: str) -> dict[str,
 
     try:
         tr = Translator.load([root / "locales" for root in roots], default)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - diventa un problema del rapporto
         report.add(ERROR, "locale-load", f"{type(exc).__name__}: {exc}")
         return {}
     for kind, lang, key in diff_catalogs(tr.catalogs, tr.default):
@@ -279,7 +279,7 @@ def _check_tables(report: Report, roots: list[Path]) -> None:
         ):
             try:
                 loader([root])
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - diventa un problema del rapporto
                 report.add(ERROR, "table-invalid", f"{name}: {type(exc).__name__}: {str(exc).splitlines()[0]}", root / "tables")
     for root in roots:
         for form in _forms(root):

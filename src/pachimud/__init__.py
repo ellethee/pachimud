@@ -151,7 +151,7 @@ def _run_db(action: Callable[[str], None], cfg_path: str) -> None:
         action(load_pachimud_config(cfg_path).database_url)
     except ConfigError:
         raise  # lo stampa `cli()`: una riga, senza il nome del tipo
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - un errore di database si riduce a una riga, senza password
         reason = str(exc).strip().splitlines()[0] if str(exc).strip() else type(exc).__name__
         typer.echo(f"Errore: {type(exc).__name__}: {reason}", err=True)
         if "password" in reason.lower():
@@ -300,6 +300,20 @@ def validate(
 
             typer.echo(format_summary(report.summary))
     raise typer.Exit(0 if report.ok(strict) else 1)
+
+
+@app.command()
+def doctor(
+    cfg_path: str = typer.Option("pachimud.yaml", "--cfg-path", help="La configurazione da controllare."),
+) -> None:
+    """Controlla l'ambiente prima di avviare il server: configurazione, contenuti, database (raggiungibile, all'ultima versione),
+    porta, cartelle scrivibili e strumenti esterni. Non avvia e non scrive niente; esce con 1 se trova errori."""
+    from .doctor import ERROR, run  # in funzione: importa contenuti e database, inutili agli altri comandi
+
+    checks = run(cfg_path)
+    for check in checks:
+        typer.echo(check.format())
+    raise typer.Exit(1 if any(c.level == ERROR for c in checks) else 0)
 
 
 @app.command("new")

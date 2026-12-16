@@ -74,12 +74,12 @@ def definitions_paths(modules: Iterable[str]) -> list[Path]:
     for name in modules:
         try:
             targets.append((name, _import(name)))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - un'estensione che non si importa non ferma le altre
             log.warning("Estensione %s: import non riuscito (%s: %s)", name, type(exc).__name__, exc)
     for entry in _entry_points():
         try:
             targets.append((entry.name, entry.load()))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - un'estensione che non si importa non ferma le altre
             log.warning("Estensione %s: import non riuscito (%s: %s)", entry.name, type(exc).__name__, exc)
     for name, target in targets:
         value: Any = getattr(target, "definitions_path", None)

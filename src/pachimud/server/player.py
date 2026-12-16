@@ -215,7 +215,7 @@ class Player:
         `write`: lo snoop non si propaga a catena."""
         try:
             self.writer.write("% " + text)
-        except Exception:  # la connessione di chi spia non deve rompere quella della vittima
+        except Exception:  # noqa: BLE001 - la connessione di chi spia non deve rompere quella della vittima
             log.debug("Snoop: scrittura fallita per %s", getattr(getattr(self, "character", None), "name", "?"))
 
     def writelines(self, *lines: str) -> None:
@@ -522,7 +522,7 @@ class Player:
                     except CommandError as e:
                         log.warning("Errore di comando per %s: %s", self.character.name, e)
                         actor.message(self.t("errors.command_failed"))
-                    except Exception:  # un comando che fallisce non deve buttare fuori il giocatore
+                    except Exception:  # noqa: BLE001 - un comando che fallisce non deve buttare fuori il giocatore
                         METRICS.command_failed(self.server, getattr(func, "name", "?"), self.character.name)
                         actor.message(self.t("errors.command_failed"))
                 elif message:

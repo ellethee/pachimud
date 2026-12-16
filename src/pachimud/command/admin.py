@@ -54,7 +54,7 @@ def reload_locale(character, *_: str) -> None:
     player = character.player
     try:
         keys = player.server.reload_locales()
-    except Exception as exc:  # YAML rotto, chiavi doppie...: i cataloghi vecchi restano attivi
+    except Exception as exc:  # noqa: BLE001 - YAML rotto, chiavi doppie...: i cataloghi vecchi restano attivi
         log.warning("Ricarica dei cataloghi fallita: %s", exc)
         character.message(character.t("commands.admin.reloadlocale.errors.failed", error=str(exc)))
         return

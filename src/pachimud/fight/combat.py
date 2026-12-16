@@ -796,7 +796,7 @@ def violence_steps(srv: PachimudServer) -> Iterator[None]:
             log.exception("perform_violence: errore per %r, combattimento interrotto", getattr(ch, "name", ch))
             try:
                 stop_fighting(ch)
-            except Exception:
+            except Exception:  # noqa: BLE001 - l'ultima rete: il combattimento si ferma comunque
                 ch.fighting = None
 
 

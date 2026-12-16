@@ -13,8 +13,8 @@ Dal repository, con [uv](https://docs.astral.sh/uv/) e SQLite (niente PostgreSQL
 uv sync
 cp pachimud.yaml.example pachimud.yaml
 $EDITOR pachimud.yaml    # database_url: sqlite+aiosqlite:///pachimud.db   (di serie c'e' PostgreSQL)
-uv run pachimud validate                 # controlla i contenuti: 0 errori
 uv run pachimud db init                  # crea il database
+uv run pachimud doctor                   # controlla configurazione, contenuti, database e porta
 uv run pachimud serve                    # ascolta sulla porta `port` del file
 telnet localhost 6001                    # (o un client MUD): crea account e personaggio
 ```

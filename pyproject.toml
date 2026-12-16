@@ -82,8 +82,8 @@ exclude = ["**/__pycache__"]
 line-length = 110
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "D102", "D103"]  # errori veri (import inutili o ridefiniti, variabili non usate, sintassi) e docstring su ogni funzione e metodo pubblico; lo stile lo decide l'autore
+select = ["E4", "E7", "E9", "F", "D102", "D103", "BLE001"]  # errori veri (import inutili o ridefiniti, variabili non usate, sintassi) e docstring su ogni funzione e metodo pubblico, e nessun `except Exception` senza un motivo scritto (`# noqa: BLE001 - motivo`); lo stile lo decide l'autore
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["F811", "F841", "E741", "D102", "D103"]
+"tests/**" = ["F811", "F841", "E741", "D102", "D103", "BLE001"]
 "src/pachimud/migrations/**" = ["D103"]  # `upgrade`/`downgrade`/`run_*` di alembic  # le fixture importate si ridefiniscono come argomenti; negli arrange un nome non usato e' normale

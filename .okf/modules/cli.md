@@ -1,7 +1,7 @@
 ---
 type: Module
 title: "CLI pachimud (typer)"
-description: "Punto d'ingresso src/pachimud/__init__.py: comandi serve, db *, json-schema, validate, new, locale *; avvio/arresto del server e codici d'uscita."
+description: "Punto d'ingresso src/pachimud/__init__.py: comandi serve, db *, json-schema, validate, doctor, new, locale *; avvio/arresto del server e codici d'uscita."
 tags: [cli, typer, entrypoint]
 status: stable
 generated:
@@ -28,6 +28,7 @@ sources:
 | `db promote NAME LEVEL` | porta il personaggio a LEVEL (1..`MAX_IMMORT`) in tutte le classi (primo immortale) | `database/promote.py::promote` |
 | `json-schema [-o DIR] [--cfg-path]` | rigenera i JSON Schema dai modelli Pydantic; con cfg include i campi delle estensioni | `config/json_schema.py::export_json_schemas` |
 | `validate [--cfg-path] [--json] [--strict] [--report]` | valida tutti i contenuti come li carica il server, senza avviarlo ne' toccare il DB; esce 1 se errori (con `--strict` anche avvisi, flag inerti `flag-inert`, uscite fra zone) | `content.validate_content`, `content.summary.format_summary` |
+| `doctor [--cfg-path]` | controlli d'ambiente prima dell'avvio, in sola lettura: configurazione (e chiavi sconosciute), contenuti, database raggiungibile e schema all'ultima versione, porta, log e cartella segnalazioni scrivibili, `pg_dump`; righe `OK`/`AVVISO`/`ERRORE`, esce 1 se c'e' un errore | `doctor.py::run` |
 | `new KIND IDENT [--into --zone --vnum --bottom --top --name --type --force --dry-run]` | crea YAML modello (zone, race, class, skill, object, mob, room, shop, command) rifiutando id/vnum gia' usati in qualunque strato, poi li valida; `shop` stampa il blocco da incollare | `content/scaffold.py::plan_new/apply_plan` |
 | `locale check/show/find/new/format/clean/equalize` | strumenti per i cataloghi | `/modules/i18n.md` |
 Tutti i comandi con `cfg_path` accettano `--cfg-path` (la maggior parte lo ha come opzione/argomento con default `pachimud.yaml`; il reale `pachimud.yaml` e' ignorato da git, copiare `pachimud.yaml.example`).
@@ -35,6 +36,9 @@ Tutti i comandi con `cfg_path` accettano `--cfg-path` (la maggior parte lo ha co
 ## `run_server(cfg_path) -> int`
 Sequenza: handler `SIGTERM`/`SIGINT` (accendono `stop`, anche durante l'avvio; un secondo segnale non interrompe l'arresto) -> `get_server(cfg)` -> `stop_event` -> `apply_logging_config` -> `room_store.load()` -> evento `startup` (anche async: un errore e' loggato) -> zona di `start_room` o `RuntimeError` -> `gc.collect(); gc.freeze()` (`performance.gc_freeze`) -> `telnetlib3.create_server` (`protocol_factory` = `proxied_server(...)` se `protocols.proxy_protocol_from`, altrimenti `TelnetServerMccp2`) -> `Ticker` -> riga `Metriche:` (`logging.metrics_interval`, default 300 s, 0 = spenta) -> `LivectlServer` se `livectl.enabled` -> `await stop.wait()` -> watchdog -> `server.shutdown` -> ferma livectl, `engine.dispose()`, `gc.unfreeze()` -> ultima riga di metriche.
 Codice d'uscita: `1` se qualcosa non e' stato salvato, `REBOOT_EXIT_CODE`=75 dopo `shutdown reboot` (Docker `restart: on-failure`, systemd `RestartForceExitStatus=75`), altrimenti `0`. Dettagli in `/modules/server.md`.
+
+## Errori di configurazione
+`ConfigError` (`config/loader.py`: file mancante, YAML rotto con riga e colonna, valori non validi) sale fino a `cli()`, che stampa `Errore: ...` e esce con 1, senza traceback; `_run_db` la lascia passare. `validate` avvisa anche delle chiavi sconosciute di `pachimud.yaml` (`unknown-key`). `_unwrap_help` toglie gli a capo scritti a mano dai docstring usati come aiuto.
 
 ## `_run_db` (comuni ai `db *`)
 Carica le estensioni di terzi (`roots_from_config(cfg)[1]["extensions"]`, perche' le loro tabelle `ext_*` nascano all'import), esegue l'azione con `database_url` e riduce ogni errore a una riga **senza password** con exit 1 (suggerisce `PGPASSWORD`, `~/.pgpass` o `${VARIABILE}` se l'errore parla di password).
@@ -46,7 +50,7 @@ Carica le estensioni di terzi (`roots_from_config(cfg)[1]["extensions"]`, perche
 - Prima di un commit: `uv run pachimud validate --strict`, `uv run pachimud locale check`, `uv run pachimud json-schema` se cambiano gli schemi (CLAUDE.md, `/workflows/checks.md`).
 
 ## Test
-`tests/test_database.py` (db copy/backup/promote), `test_content.py` e `test_command_definitions.py` (validate/new), `test_locale_tools.py`, `test_wiz_commands.py` (shutdown), `test_docker.py`.
+`tests/test_database.py` (db copy/backup/promote), `test_content.py` e `test_command_definitions.py` (validate/new, errori di configurazione), `test_doctor.py` (doctor), `test_locale_tools.py`, `test_wiz_commands.py` (shutdown), `test_docker.py`.
 
 ## Collegamenti
 `/modules/server.md`, `/modules/config.md`, `/modules/database.md`, `/modules/i18n.md`, `/modules/content.md`, `/workflows/checks.md`; `docs/gestione-server.md`, `docs/docker.md`, `docs/backup.md`.

@@ -49,7 +49,7 @@ def _errors(srv: "PachimudServer", exc: Exception, wanted: Callable[[str], bool]
     cfg = srv.cfg
     try:
         report = validate_content(cfg.definition_roots, cfg.default_language, list(cfg.extensions), cfg.start_room)
-    except Exception:  # la validazione non deve nascondere l'errore vero
+    except Exception:  # noqa: BLE001 - la validazione non deve nascondere l'errore vero
         report = None
     found = [i.to_dict() for i in report.errors if i.file and wanted(i.file)] if report else []
     return found or [_failed(exc)]
