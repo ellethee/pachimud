@@ -90,6 +90,7 @@ class ZoneManager(BaseManager):
                 yield
 
     def get(self, room_vnum: int) -> Room:
+        """Stanza con quel vnum, caricandone la zona se serve; `VOID_ROOM` se non esiste."""
         if (room := dict.get(self.rooms, room_vnum)) is not None:  # la stanza e' gia' in memoria: `Creature.room` passa di qui di continuo
             return room
         if room_vnum not in self.rooms and room_vnum != VOID_ROOM_ID:
@@ -99,6 +100,7 @@ class ZoneManager(BaseManager):
         return self.rooms.get(room_vnum, VOID_ROOM)
 
     def load_zone_rooms(self, zone: Zone) -> None:
+        """Carica le stanze della zona dai file `room*.yaml`, poi le estensioni di zona (`ZONE_LOADERS`)."""
         for room_file in zone.files("room*.yaml"):
             rooms = load_yaml(room_file, LoaderRoomsFile)
             rooms.area = rooms.area or area_from_filename(room_file, room_file.stem)
@@ -112,6 +114,7 @@ class ZoneManager(BaseManager):
             loader(zone, self)
 
     def load_zones(self) -> None:
+        """Carica le zone dai `zone.yaml` dei percorsi di definizione (anche `extends_zone`) e i prototipi."""
         for zone_file in (f for root in self.cfg.definition_roots for f in sorted((root / "zones").rglob("zone.yaml"))):
             zone = load_yaml(zone_file, LoaderZone)
             if zone.enabled is False:
@@ -138,6 +141,7 @@ class ZoneManager(BaseManager):
             mobs.load_zone_mobs(zone)
 
     def load_zone_by_room(self, room_vnum: int) -> Zone | None:
+        """Carica e restituisce la zona che comprende la stanza `room_vnum`; None se nessuna la comprende."""
         if room_vnum and room_vnum in self.rooms:
             return self.rooms[room_vnum].zone
         if not self.zones:
@@ -157,6 +161,7 @@ class ZoneManager(BaseManager):
         return None
 
     def load_zone(self, zone: Zone) -> Zone | None:
+        """Carica la zona per intero (stanze, mob, oggetti, reset, oggetti salvati) e ne fa il primo reset."""
         if zone.rooms:
             return zone
         self.load_zone_rooms(zone)
@@ -232,6 +237,7 @@ class ZoneManager(BaseManager):
                 obj.proto = proto
 
     def load_zone_resets(self, zone: Zone) -> None:
+        """Rilegge i reset della zona dai file `reset*.yaml`, sostituendo quelli precedenti."""
         zone.resets.mobs.clear()
         zone.resets.objects.clear()
         zone.resets.doors.clear()

@@ -82,6 +82,7 @@ def send(ch: Creature, victim: Creature, dam: int, attack: str = "hit", far: boo
         player, target = seen_as(viewer, ch), seen_as(viewer, victim)
 
         def build(viewer: Creature = viewer, who: str = who, player: str = player, target: str = target) -> str:
+            """Compone il testo del colpo per `viewer`, nella sua lingua, con i nomi e il punto colpito."""
             return viewer.t(
                 f"fight.dam.{lvl}.{who}", player=player, target=target,
                 target_gender=victim.gender, verb3=viewer.t(f"fight.attack.{attack}.verb3"),

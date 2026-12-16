@@ -20,6 +20,7 @@ _help_tables: dict[str | None, str] = {}
 
 
 def local_commands() -> list[CommandWithInfos]:
+    """I comandi Python ordinati per gruppo e nome, calcolati una volta e messi in cache."""
     global _local_commands
     if _local_commands:
         return _local_commands

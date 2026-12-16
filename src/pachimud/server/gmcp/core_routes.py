@@ -35,10 +35,12 @@ def handle_core_supports_set(player: Any, data: schemas.CoreSupports):
 
 @gmcp_router.route("Core.Supports.Add", schemas.CoreSupports)
 def handle_core_supports_add(player: Any, data: schemas.CoreSupports):
+    """Aggiunge i pacchetti GMCP dichiarati dal client ai supportati, poi controlla se e' italiano."""
     player.gmcp_supports |= _package_names(data)
     _detect_italian(player)
 
 
 @gmcp_router.route("Core.Supports.Remove", schemas.CoreSupports)
 def handle_core_supports_remove(player: Any, data: schemas.CoreSupports):
+    """Toglie dai pacchetti GMCP supportati quelli che il client dichiara di non supportare piu'."""
     player.gmcp_supports -= _package_names(data)

@@ -132,6 +132,7 @@ class Security:
 
     @property
     def active(self) -> bool:
+        """True se le difese sono accese nella configurazione (`enabled`)."""
         return self.cfg.enabled
 
     # --- connessioni -------------------------------------------------------------------------------------------

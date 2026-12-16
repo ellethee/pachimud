@@ -54,6 +54,7 @@ class BaseRace:
 
     @classmethod
     def load_from_yaml(cls, path: str | Path) -> Self:
+        """Carica la razza dal file YAML `path`, validandone i dati prima di costruirla."""
         return cls.from_loader(load_yaml(path, LoaderRace))
 
     @classmethod

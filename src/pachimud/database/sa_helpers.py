@@ -42,9 +42,11 @@ def _int_enum_type(enum_cls: type[E]) -> sa.types.TypeDecorator:
         cache_ok = True
 
         def process_bind_param(self, value: E | int | None, dialect: Any) -> int | None:
+            """Scrive il membro dell'enum nel DB come intero (o `None`)."""
             return None if value is None else int(value)
 
         def process_result_value(self, value: int | None, dialect: Any) -> E | None:
+            """Legge l'intero dal DB e ritorna il membro dell'enum (o `None`)."""
             return None if value is None else enum_cls(value)
 
     return _IntEnumType()

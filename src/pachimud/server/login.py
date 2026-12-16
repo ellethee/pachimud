@@ -59,9 +59,11 @@ class Login:
     # --- domande ---------------------------------------------------------------------------------------------
 
     def t(self, key: str, **args: Any) -> str:
+        """Testo del catalogo per la chiave, nella lingua del giocatore."""
         return self.p.t(key, **args)
 
     def say(self, key: str, **args: Any) -> None:
+        """Invia al giocatore il testo della chiave, nella sua lingua."""
         self.p.tell(self.t(key, **args))
 
     def name_of(self, kind: str, obj: Any) -> str:
@@ -71,6 +73,7 @@ class Login:
         return obj.name.title() if text == key else text
 
     def description_of(self, kind: str, obj: Any) -> str:
+        """Descrizione di razza o classe nella lingua del giocatore, o quella dei dati se non tradotta."""
         key = f"{kind}.{obj.race_id if kind == 'race' else obj.class_id}.description"
         text = self.t(key)
         return obj.description if text == key else text
@@ -458,6 +461,7 @@ class Login:
             await fresh.save_to_db()
 
     async def change_password(self, account: Account) -> None:
+        """Chiede la password attuale e, se e' giusta, la nuova; poi la salva e lo comunica."""
         if not await self.check_password(account, "login.password_current"):
             return
         if (new := await self.new_password()) is not None:
@@ -514,6 +518,7 @@ class Login:
         return "quit"
 
     async def run(self) -> Character | None:
+        """Ciclo di login: autentica, sceglie personaggio e menu; ritorna il personaggio da giocare o None."""
         while True:
             if (account := await self.authenticate()) is None:
                 return None

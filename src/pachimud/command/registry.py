@@ -25,7 +25,7 @@ R = TypeVar("R", covariant=True)  # Cattura il tipo del valore di ritorno della 
 
 # 2. Definiamo il Protocollo che unisce la funzione originale ai nuovi attributi
 class CommandWithInfos(Protocol[P, R]):
-    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...  # noqa: D102 - firma di un Protocol
 
     name: str
     description: str
@@ -218,6 +218,7 @@ def _guard(fn, allowed):
 
         @functools.wraps(fn)
         async def async_wrapper(character, *args):
+            """Esegue `fn` solo se `allowed(character)` e' vero, altrimenti non fa nulla."""
             if allowed(character):
                 return await fn(character, *args)
 

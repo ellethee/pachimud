@@ -6,6 +6,7 @@ EnumType = TypeVar("EnumType", bound=Enum)
 
 
 def get_orred_flag(enum_item: type[IntFlagType], strings: list[str] | None) -> IntFlagType:
+    """OR dei flag di `enum_item` nominati in `strings`; nomi ignoti e `None` non aggiungono nulla."""
     result: IntFlagType = enum_item(0)
     if strings is None:
         return result

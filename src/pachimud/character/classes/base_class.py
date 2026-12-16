@@ -62,6 +62,7 @@ class BaseClass:
 
     @classmethod
     def load_from_yaml(cls, path: str | Path) -> Self:
+        """Carica la classe dal file YAML `path`, validandone i dati prima di costruirla."""
         return cls.from_loader(load_yaml(path, LoaderClass))
 
     @classmethod

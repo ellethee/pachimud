@@ -62,10 +62,12 @@ class Commands:
     # ---- lettura ----
 
     def ping(self, p: dict[str, Any]) -> Any:
+        """Risponde con `pong` e l'ora corrente in secondi, per vedere se il server risponde."""
         check_keys(p)
         return {"pong": True, "time": int(time.time())}
 
     def info(self, p: dict[str, Any]) -> Any:
+        """Stato del server: versione, avvio e uptime, tick, giocatori, zone e prototipi caricati."""
         check_keys(p)
         srv, now = self.srv, int(time.time())
         return {
@@ -118,6 +120,7 @@ class Commands:
         return room.zone if room else None
 
     def who(self, p: dict[str, Any]) -> Any:
+        """Elenca i giocatori in gioco il cui nome inizia per `prefix`, fino a `limit`, con zona e livello."""
         check_keys(p, optional=("prefix", "limit", "linkdead"))
         limit = get_int(p, "limit", 1, 200, 100)
         get_bool(p, "linkdead", True)
@@ -152,6 +155,7 @@ class Commands:
         raise Err("not_found", "giocatore non connesso", what="player")
 
     def player_get(self, p: dict[str, Any]) -> Any:
+        """Campi di un giocatore in gioco (livello, oro, punti vita, attributi, fame, sete), per nome."""
         check_keys(p, required=("name",))
         c = self._find_player(get_str(p, "name"))
         fields = {
@@ -166,6 +170,7 @@ class Commands:
         return {"name": c.name, "state": "playing", "fields": fields}
 
     def zone_list(self, p: dict[str, Any]) -> Any:
+        """Elenca le zone ordinate per vnum, con limiti, modalita' di reset e se sono gia' caricate."""
         check_keys(p)
         return {
             "zones": [
@@ -180,6 +185,7 @@ class Commands:
         }  # fmt: skip
 
     def instances_list(self, p: dict[str, Any]) -> Any:
+        """Mob e oggetti istanziati per una sola chiave (stanza, mob, oggetto, zona), fino a `limit`."""
         check_keys(p, optional=("roomVnum", "mobVnum", "objVnum", "zoneVnum", "limit"))
         keys = [k for k in ("roomVnum", "mobVnum", "objVnum", "zoneVnum") if k in p]
         if len(keys) != 1:
@@ -227,6 +233,7 @@ class Commands:
         return self.zones[vnum]
 
     def zone_reset(self, p: dict[str, Any]) -> Any:
+        """Reset di una zona (per `zone` o `room`); con `only_if_empty` salta le zone con giocatori dentro."""
         check_keys(p, optional=("zone", "room", "only_if_empty"))
         if ("zone" in p) == ("room" in p):
             raise Err("bad_params", "serve uno solo tra zone e room")
@@ -247,6 +254,7 @@ class Commands:
         return {"zone": zone.vnum, "name": zone.name, "executed": True}
 
     def zone_reload(self, p: dict[str, Any]) -> Any:
+        """Rilegge dai file la zona `vnum` (o la carica se manca); con file non validi resta com'era."""
         check_keys(p, required=("vnum",))
         zone = self._zone(get_int(p, "vnum", 0, 2**31 - 1))
         try:

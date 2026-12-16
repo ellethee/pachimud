@@ -22,11 +22,13 @@ class ObjectManager(BaseManager):
     next_instance_id: int = 0
 
     def get_next_instance_id(self) -> int:
+        """Restituisce il prossimo id d'istanza libero e lo incrementa."""
         instance_id = self.next_instance_id
         self.next_instance_id += 1
         return instance_id
 
     def load_zone_objects(self, zone: Zone) -> None:
+        """Carica i prototipi degli oggetti dai file `obj*.yaml` della zona, indicizzati per vnum."""
         for obj_file in zone.files("obj*.yaml"):
             obj = load_yaml(obj_file, LoaderObjectsFile)
             obj.area = obj.area or area_from_filename(obj_file, obj_file.stem)
@@ -34,6 +36,7 @@ class ObjectManager(BaseManager):
                 self.objects_protos[o.vnum] = o
 
     def get_new_instance(self, obj_vnum: int) -> Object:
+        """Crea e registra un'istanza dal prototipo `obj_vnum`; ValueError se il prototipo non esiste."""
         proto = self.objects_protos.get(obj_vnum)
         if proto is None:
             raise ValueError(f"Object prototype with vnum {obj_vnum} not found")

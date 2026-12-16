@@ -263,6 +263,7 @@ class PachimudServer:
         return next((p for p in self.pcs.values() if getattr(p, "character", None) and p.character.name == name), None)
 
     def has_character(self, name: str) -> bool:
+        """True se il personaggio `name` e' in gioco con un giocatore connesso o in linkdead."""
         return self.get_player_by_character(name) is not None or name in self.linkdead
 
     async def save_all(self) -> list[str]:
@@ -436,40 +437,51 @@ class PachimudServer:
 
     @property
     def player_count(self) -> int:
+        """Numero di connessioni giocatore attive (le voci di `pcs`)."""
         return len(self.pcs)
 
     @property
     def version(self) -> str:
+        """Versione del pacchetto pachimud, dai metadati installati."""
         return version("pachimud")
 
     @property
     def start_room(self) -> int:
+        """Vnum della stanza di partenza, dalla configurazione."""
         return self.cfg.start_room
 
     def room(self, room_vnum: int) -> Room:
+        """Stanza per vnum, caricando la sua zona se serve."""
         return self.zone_manager.get(room_vnum)
 
     @property
     def rooms(self) -> dict[int, Room]:
+        """Le stanze caricate in memoria, per vnum."""
         return self.zone_manager.rooms
 
     def zone(self, zone_vnum: int) -> Zone:
+        """Zona per vnum; KeyError se la zona non esiste."""
         return self.zone_manager.zones[zone_vnum]
 
     @property
     def zones(self) -> dict[int, Zone]:
+        """Tutte le zone, per vnum."""
         return self.zone_manager.zones
 
     def mob(self, instance_id: int) -> Mob:
+        """Mob per id di istanza; KeyError se non esiste."""
         return self.mob_manager.mobs[instance_id]
 
     @property
     def mobs(self) -> dict[int, Mob]:
+        """Tutti i mob in gioco, per id di istanza."""
         return self.mob_manager.mobs
 
     def object(self, vnum: int) -> Object:
+        """Oggetto per chiave nel registro istanze (il parametro si chiama `vnum` ma e' l'id istanza)."""
         return self.object_manager.objects[vnum]
 
     @property
     def objects(self) -> MutableMapping[int, Object]:
+        """Il registro degli oggetti in gioco (istanze), per id di istanza."""
         return self.object_manager.objects

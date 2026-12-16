@@ -176,6 +176,7 @@ class PlayerCharacter(Base):
 
     @classmethod
     async def get_by_name(cls, name: str, account: Account) -> Self | None:
+        """Il personaggio `name` dell'account `account` (confronto esatto), o `None`."""
 
         server = get_server()
         async with server.get_session() as session:
@@ -207,6 +208,7 @@ class PlayerCharacter(Base):
 
     @classmethod
     async def get_by_account_id(cls, account_id: int) -> list[Self]:
+        """Tutti i personaggi dell'account `account_id`, in lista (vuota se non ne ha)."""
 
         server = get_server()
         async with server.get_session() as session:
@@ -215,6 +217,7 @@ class PlayerCharacter(Base):
 
     @classmethod
     async def create(cls, name: str, account: Account) -> Self:
+        """Crea e salva il personaggio `name` per `account`; ritorna l'istanza con l'id."""
 
         server = get_server()
         async with server.get_session() as session:

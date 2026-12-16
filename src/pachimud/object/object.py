@@ -34,22 +34,27 @@ class Object:
 
     @property
     def vnum(self) -> int:
+        """Vnum del prototipo."""
         return self.proto.vnum
 
     @property
     def keywords(self) -> str:
+        """Parole chiave dell'oggetto: quelle dell'istanza o, altrimenti, del prototipo."""
         return self._get("keywords")
 
     @property
     def short_description(self) -> str:
+        """Descrizione breve: quella dell'istanza o, altrimenti, del prototipo."""
         return self._get("short_description")
 
     @property
     def long_description(self) -> str:
+        """Descrizione lunga (a terra): quella dell'istanza o, altrimenti, del prototipo."""
         return self._get("long_description")
 
     @property
     def cost(self) -> int:
+        """Costo: quello dell'istanza o, altrimenti, del prototipo."""
         return self._get("cost")
 
     @property
@@ -74,6 +79,7 @@ class Object:
 
     @property
     def is_trap(self) -> bool:
+        """L'oggetto e' una trappola (`TRAP`)."""
         return self.proto.object_type == "TRAP"
 
     @property
@@ -93,6 +99,7 @@ class Object:
 
     @property
     def is_drinkcon(self) -> bool:
+        """L'oggetto e' un contenitore di liquidi (`DRINKCON`)."""
         return self.proto.object_type == "DRINKCON"
 
     @property
@@ -122,6 +129,7 @@ class Object:
 
     @property
     def is_board(self) -> bool:
+        """L'oggetto e' una bacheca (`BOARD`)."""
         return self.proto.object_type == "BOARD"
 
     @property
@@ -168,6 +176,7 @@ class Object:
 
     @property
     def is_container(self) -> bool:
+        """L'oggetto e' un contenitore (`CONTAINER`)."""
         return self.proto.object_type == "CONTAINER"
 
     def _container_flag(self, flag: str) -> bool:
@@ -200,6 +209,7 @@ class Object:
 
     @classmethod
     def from_proto(cls, proto: ObjectProto) -> "Object":
+        """Crea l'oggetto dal prototipo; per un `PORTAL` ne copia destinazione e durata nello stato."""
         self = cls(proto=proto)
         if proto.object_type == "PORTAL":  # destinazione e durata del prototipo; `state` vince (portali creati da `portal`)
             if proto.destination is not None:

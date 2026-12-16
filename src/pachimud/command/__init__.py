@@ -27,6 +27,7 @@ from .layers import apply_command_definitions
 
 
 def discover_commands():
+    """Importa tutti i moduli di comando e applica in ordine le definizioni YAML e gli alias."""
     for _, module_name, _ in pkgutil.iter_modules(__path__, prefix=f"{__name__}."):
         importlib.import_module(module_name)
 

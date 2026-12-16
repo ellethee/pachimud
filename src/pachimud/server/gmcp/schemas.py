@@ -11,6 +11,7 @@ class GMCPBaseModel(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def lower_keys(cls, data: Any) -> Any:
+        """Porta le chiavi del dizionario in minuscolo prima della validazione; il resto passa invariato."""
         if isinstance(data, dict):
             return {k.lower(): v for k, v in data.items()}
         return data

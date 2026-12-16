@@ -713,6 +713,7 @@ def _check_mobs(report: Report, mobs: dict[int, Any], objects: dict[int, Any], r
         where = f"mob {vnum}"
 
         def at(*key: Any) -> int | None:
+            """Riga nel YAML del mob (chiave `key`) per la segnalazione."""
             return yaml_line(file, ("mobs", i, *key))
 
         if mob.race_id and mob.race_id not in races:
@@ -843,6 +844,7 @@ def _check_shops(report: Report, mobs: dict[int, Any], resets: list[tuple[Any, P
             continue
 
         def at(*key: Any) -> int | None:
+            """Riga nel YAML del negozio del mob (chiave `key`) per la segnalazione."""
             return yaml_line(file, ("mobs", i, "shop", *key))
 
         where = f"mob {vnum}"

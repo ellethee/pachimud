@@ -75,6 +75,7 @@ def check_commands(report: "Report", roots: list[Path], catalogs: dict[str, dict
                 key = name.lower()
 
                 def at(*loc: Any, path: Path = path, name: str = name) -> int | None:
+                    """Riga nel YAML della voce di comando `name` per la segnalazione."""
                     return yaml_line(path, ("commands", name, *loc))
 
                 if key not in known:

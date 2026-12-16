@@ -174,6 +174,7 @@ class Creature(Syncable):
 
     @property
     def gender(self) -> str:
+        """Il sesso come stringa: `male`, `female` o `other`."""
         return "male" if self.sex == Sex.MALE else "female" if self.sex == Sex.FEMALE else "other"
 
     @property
@@ -189,6 +190,7 @@ class Creature(Syncable):
 
     @property
     def is_dead(self) -> bool:
+        """True se la posizione e' `DEAD`."""
         return self.position == Position.DEAD
 
     @is_dead.setter
@@ -199,6 +201,7 @@ class Creature(Syncable):
 
     @property
     def is_mortal(self) -> bool:
+        """True se la posizione e' `MORTALLY_WOUNDED`."""
         return self.position == Position.MORTALLY_WOUNDED
 
     @is_mortal.setter
@@ -213,6 +216,7 @@ class Creature(Syncable):
 
     @property
     def is_incapacitated(self) -> bool:
+        """True se la posizione e' `INCAPACITATED`."""
         return self.position == Position.INCAPACITATED
 
     @is_incapacitated.setter
@@ -227,6 +231,7 @@ class Creature(Syncable):
 
     @property
     def is_stunned(self) -> bool:
+        """True se la posizione e' `STUNNED`."""
         return self.position == Position.STUNNED
 
     @is_stunned.setter
@@ -241,6 +246,7 @@ class Creature(Syncable):
 
     @property
     def is_sleeping(self) -> bool:
+        """True se la posizione e' `SLEEPING`."""
         return self.position == Position.SLEEPING
 
     @is_sleeping.setter
@@ -255,6 +261,7 @@ class Creature(Syncable):
 
     @property
     def is_awake(self) -> bool:
+        """True se il personaggio non dorme (l'opposto di `is_sleeping`)."""
         return not self.is_sleeping
 
     @is_awake.setter
@@ -263,6 +270,7 @@ class Creature(Syncable):
 
     @property
     def is_resting(self) -> bool:
+        """True se la posizione e' `RESTING`."""
         return self.position == Position.RESTING
 
     @is_resting.setter
@@ -277,6 +285,7 @@ class Creature(Syncable):
 
     @property
     def is_sitting(self) -> bool:
+        """True se la posizione e' `SITTING`."""
         return self.position == Position.SITTING
 
     @is_sitting.setter
@@ -291,6 +300,7 @@ class Creature(Syncable):
 
     @property
     def is_fighting(self) -> bool:
+        """True se la posizione e' `FIGHTING`."""
         return self.position == Position.FIGHTING
 
     @is_fighting.setter
@@ -305,6 +315,7 @@ class Creature(Syncable):
 
     @property
     def is_standing(self) -> bool:
+        """True se la posizione e' `STANDING`."""
         return self.position == Position.STANDING
 
     @is_standing.setter
@@ -319,6 +330,7 @@ class Creature(Syncable):
 
     @property
     def is_mounted(self) -> bool:
+        """True se la posizione e' `MOUNTED`."""
         return self.position == Position.MOUNTED
 
     @is_mounted.setter
@@ -488,6 +500,7 @@ class Creature(Syncable):
 
     @property
     def room(self) -> Room:
+        """La stanza attuale letta dal server; `VOID_ROOM` se manca il server."""
         # un personaggio di un vecchio salvataggio puo' avere la stanza NULL (`current_room_vnum` nullable nel DB)
         vnum = VOID_ROOM_ID if self.current_room_vnum is None else self.current_room_vnum
         return self.srv.room(vnum) if self.srv else VOID_ROOM

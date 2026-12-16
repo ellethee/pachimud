@@ -16,4 +16,5 @@ class BaseManager:
 
     @property
     def cfg(self) -> PachimudConfig:
+        """La configurazione del server, letta dal server che contiene il manager."""
         return self.srv.cfg

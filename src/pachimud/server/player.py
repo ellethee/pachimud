@@ -185,6 +185,7 @@ class Player:
         return True
 
     def write(self, *messages: str) -> None:
+        """Invia testo al client telnet (a capo, colori, prompt); chiude se il buffer e' pieno."""
         # telnet vuole \r\n: un \n da solo fa scalare le righe in molti client
         text = re.sub(r"(?<!\r)\n", "\r\n", colorize("".join(messages)))
         transport = getattr(self.writer, "_transport", None)
@@ -218,6 +219,7 @@ class Player:
             log.debug("Snoop: scrittura fallita per %s", getattr(getattr(self, "character", None), "name", "?"))
 
     def writelines(self, *lines: str) -> None:
+        """Invia piu' righe al client, separate da un a capo telnet."""
         self.write("\r\n".join(lines))
 
     def send_message(self, text: str) -> None:
@@ -260,6 +262,7 @@ class Player:
             await session.commit()
 
     def set_character(self, character: Character) -> None:
+        """Collega il personaggio a questo giocatore e il giocatore al personaggio."""
         character.player = self
         self.character = character
 

@@ -90,14 +90,17 @@ class Room:
 
     @property
     def srv(self) -> PachimudServer:
+        """Il server (quello del manager della stanza)."""
         return self.manager.srv
 
     @property
     def rooms(self) -> dict[int, "Room"]:
+        """Le stanze caricate (quelle del manager)."""
         return self.manager.rooms
 
     @property
     def cfg(self) -> PachimudConfig:
+        """La configurazione del server (quella del manager)."""
         return self.manager.cfg
 
     @property
@@ -111,10 +114,12 @@ class Room:
 
     @property
     def is_void(self) -> bool:
+        """La stanza e' il vuoto (`VOID_ROOM_ID`)."""
         return self.vnum == VOID_ROOM_ID
 
     @classmethod
     def load_from_proto(cls, proto: "RoomProto") -> "Room":
+        """Crea la stanza dal prototipo: flag (con quelli implicati), uscite e descrizioni extra."""
         self = cls(
             vnum=proto.vnum,
             name=proto.name,
@@ -161,6 +166,7 @@ class Room:
         return self
 
     def remove_character(self, player: Player) -> None:
+        """Toglie dalla stanza il personaggio del giocatore, se c'e'."""
         character = player.character
         if character in self.characters_present:
             self.characters_present.remove(character)
@@ -255,6 +261,7 @@ class Room:
         return "".join(critter.t("room.sense_life" if n == 1 else "room.sense_life_many") + "\r\n" for n in groups.values())
 
     def show_exits(self, critter: Creature) -> str:
+        """Testo delle uscite per `critter`; le porte segrete chiuse non si vedono."""
         if not self.exits:
             return critter.t("room.no_exits")
         output = ""
@@ -301,6 +308,7 @@ class Room:
             seen = seen_as(obj, actor) if actor is not None and named and actor is not obj else None  # None: `actor` stesso, i parametri restano com'e'
 
             def build(obj: Creature = obj, seen: str | None = seen) -> str:
+                """Traduce `key` per `obj`: direzione e, se serve, il nome con cui `obj` vede l'attore."""
                 args = params
                 if "direction" in params:
                     args = {**params, "direction": obj.t(f"directions.{params['direction']}")}
@@ -424,6 +432,7 @@ class Exit:
 
     @property
     def target_room(self) -> Room | None:
+        """La stanza in cui porta l'uscita (`target_vnum`), o None se non e' caricata."""
         if self.target_vnum is None:
             return None
         if not self.room:

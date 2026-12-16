@@ -21,11 +21,13 @@ class MobManager(BaseManager):
     next_instance_id: int = 1
 
     def get_next_instance_id(self) -> int:
+        """Restituisce il prossimo id d'istanza libero e lo incrementa."""
         instance_id = self.next_instance_id
         self.next_instance_id += 1
         return instance_id
 
     def load_zone_mobs(self, zone: "Zone") -> None:
+        """Carica i prototipi dei mob dai file `mob*.yaml` della zona, indicizzati per vnum."""
         for mob_file in zone.files("mob*.yaml"):
             mob_data = load_yaml(mob_file, LoaderMobsFile)
             mob_data.area = mob_data.area or area_from_filename(mob_file, mob_file.stem)
@@ -33,6 +35,7 @@ class MobManager(BaseManager):
                 self.mobs_protos[m.vnum] = m
 
     def get_new_instance(self, vnum: int) -> Mob | None:
+        """Istanza nuova del mob `vnum` (None se il prototipo manca); razza sconosciuta: ne usa una valida."""
         proto = self.mobs_protos.get(vnum)
         if not proto:
             return None

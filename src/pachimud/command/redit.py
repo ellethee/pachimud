@@ -92,6 +92,7 @@ def _apply(here: Room, sub: str, rest: str) -> list[Zone]:
         editor.edit_room(zone, vnum, lambda r: r.__setitem__("name", rest))
     elif sub in ("desc", "desc+"):
         def describe(r: CommentedMap) -> None:
+            """Imposta la descrizione della stanza; con `desc+` aggiunge `rest` a quella esistente."""
             text = f"{r.get('description', '')}\n\n{rest}" if sub == "desc+" else rest
             r["description"] = LiteralScalarString(text.replace("\\n", "\n"))
         editor.edit_room(zone, vnum, describe)
@@ -105,6 +106,7 @@ def _apply(here: Room, sub: str, rest: str) -> list[Zone]:
             raise EditError("bad_flag", flag=rest)
 
         def toggle(r: CommentedMap) -> None:
+            """Aggiunge o toglie il flag alla stanza; se non restano flag cancella la voce `flags`."""
             flags = [f for f in r.get("flags") or []]
             if any(flag_catalog.normalize(f) == info.name for f in flags):
                 flags = [f for f in flags if flag_catalog.normalize(f) != info.name]

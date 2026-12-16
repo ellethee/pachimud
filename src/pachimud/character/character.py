@@ -405,11 +405,13 @@ class Character(Creature):
 
     @classmethod
     async def fetch_by_id(cls, character_id: int) -> Self | None:
+        """Il personaggio con id `character_id` caricato dal DB, o `None` se non esiste."""
         self = await cls.load_from_db_and_create(cls.db_model.id == character_id)
         return self
 
     @classmethod
     async def fetch_by_name(cls, character_name: str) -> Self | None:
+        """Il personaggio con nome `character_name` (confronto esatto) caricato dal DB, o `None`."""
         self = await cls.load_from_db_and_create(cls.db_model.name == character_name)
         return self
 
@@ -503,6 +505,7 @@ class Character(Creature):
                 c._saved_collections = states[id(c)]
 
     async def save_instance(self) -> bool:
+        """Salva il personaggio su DB, come `save_to_db`; ritorna il suo esito."""
         return await self.save_to_db()
 
     async def save_if_dirty(self) -> bool:

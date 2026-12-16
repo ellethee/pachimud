@@ -45,6 +45,7 @@ class Account(Base):
 
     @classmethod
     async def create(cls, username: str, password: str, email: str | None = None) -> "Account":
+        """Crea e salva l'account; `UserAlreadyExistsError` se nome o email sono gia' presi."""
 
         server = get_server()
         account = cls(
@@ -79,6 +80,7 @@ class Account(Base):
             return result.scalars().first()
 
     async def check_password(self, password: str) -> bool:
+        """Ritorna `True` se `password` corrisponde all'hash dell'account, verificato in un thread a parte."""
 
         # argon2 costa decine di millisecondi di CPU (64 MB): fuori dal loop, altrimenti ogni login blocca tutti i giocatori
         return await asyncio.to_thread(verify_password, self.password_hash, password)
