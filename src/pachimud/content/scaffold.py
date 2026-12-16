@@ -16,6 +16,7 @@ from pachimud.config.paths import PACKAGED_DEFINITIONS
 
 from .report import Index
 from pachimud.character.race.schema.loader_race import LoaderRace
+from pachimud.command.definitions import KINDS as COMMAND_KINDS
 
 KINDS = ("zone", "race", "class", "skill", "object", "mob", "room", "shop", "command")
 _ID = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -141,7 +142,6 @@ def plan_new(
 def _command(name: str, into: Path, index: Index, kind: str) -> Plan:
     """`commands/<nome>.yaml` con un comando dichiarato del tipo `kind` (`toggle`, `move`, `position`, `text`) e i suoi testi da tradurre
     in `locales/<lingua>/command_<nome>.yaml` (e `texts/<nome>.<lingua>.txt` per un `text`). Il gruppo e' il nome stesso."""
-    from pachimud.command.definitions import KINDS as COMMAND_KINDS  # in funzione: rompe un ciclo di import
 
     kind = "toggle" if kind == "TRASH" else kind.lower()  # `--type` vale anche per gli oggetti: il suo default (TRASH) qui e' `toggle`
     if kind not in COMMAND_KINDS:

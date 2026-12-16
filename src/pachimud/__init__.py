@@ -143,7 +143,7 @@ def _run_db(action: Callable[[str], None], cfg_path: str) -> None:
     """Esegue `action(database_url)` e riduce un errore di database a una riga (senza password), con exit code 1."""
 
     try:
-        from pachimud.extensions import load_extensions  # in funzione: rompe un ciclo di import
+        from pachimud.extensions import load_extensions  # in funzione: serve solo a chi carica le estensioni
 
         load_extensions(roots_from_config(cfg_path)[1]["extensions"])  # le tabelle `ext_*` delle estensioni di terzi nascono col loro import
         action(load_pachimud_config(cfg_path).database_url)
@@ -264,7 +264,7 @@ def json_schema(
 ) -> None:
     """Rigenera i JSON Schema degli YAML dai modelli Pydantic."""
     if cfg_path:
-        from pachimud.extensions import load_extensions  # in funzione: rompe un ciclo di import
+        from pachimud.extensions import load_extensions  # in funzione: serve solo a chi carica le estensioni
 
         load_extensions(roots_from_config(cfg_path)[1]["extensions"])
     for path in export_json_schemas(out_dir):

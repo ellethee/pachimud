@@ -391,7 +391,7 @@ class PachimudServer:
                         log.error("%s: anche la stanza iniziale %s non esiste: il personaggio resta in nessun posto", player.character.name, saved_room)
                 player.character.move_to_room(saved_room, None)
                 player.character.hometown = saved_room  # la citta' e' dove si entra in gioco
-                from pachimud.weather.events import emit  # in funzione: rompe un ciclo di import
+                from pachimud.weather.events import emit  # in funzione: i test lo patchano nel modulo d'origine
 
                 emit("login", player.character)  # estensioni: le taglie pendenti rimettono in campo i cacciatori
             player.send_char_status()

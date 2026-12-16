@@ -444,7 +444,7 @@ class Player:
     async def _on_enter(self) -> None:
         """All'ingresso in gioco: carica le bacheche (una volta per server) e avvisa se c'e' posta in attesa."""
 
-        from pachimud.weather.events import emit_async  # in funzione: rompe un ciclo di import
+        from pachimud.weather.events import emit_async  # in funzione: i test lo patchano nel modulo d'origine
 
         try:
             await boards.store(self.server).ensure_loaded(self.server)

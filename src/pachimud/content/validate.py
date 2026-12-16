@@ -61,6 +61,8 @@ from pachimud.character.race.schema.loader_race import LoaderRace, class_limit
 from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.common.registry import resolve_ref
 from pachimud.skill.handlers import _OBJECT_HANDLERS, resolve_handler
+from pachimud.shop.handlers import resolve_handler as resolve_shop_handler
+from pachimud.spec.catalog import catalog as spec_catalog, satisfied as spec_satisfied, status as spec_status, suggest as spec_suggest
 from pachimud.skill.expr import evaluate, variables
 from pachimud.skill import conjuring, object_spells  # noqa: F401  # registrano gli handler: l'ordine di import e' pinnato dallo snapshot dei registri
 from pachimud.mob.schema.loader_mob import LoaderMobsFile
@@ -86,6 +88,8 @@ from pachimud.skill.conjuring import ELEMENTALS, GOLEM_VNUM, ZOMBIE_VNUM
 from pachimud.trigger import functions as fn  # noqa: F401
 
 from . import triggercheck
+from pachimud.character.classes.overlay import apply_race_overlay, apply_skill_overlay, load_class_overlays
+from pachimud.trigger.schema import ProgramsFile
 
 EFFECT_TYPES = {
     "damage", "heal", "affect", "restore", "summon", "charm", "poison", "remove_affect",
@@ -211,7 +215,7 @@ def _validate(
     discover_commands()  # prima delle estensioni, come il server: l'inglese ha la precedenza sugli alias di lingua
     if extensions is not None:
         try:
-            from pachimud.extensions import load_extensions  # in funzione: rompe un ciclo di import
+            from pachimud.extensions import load_extensions  # in funzione: serve solo a chi carica le estensioni
 
             load_extensions(extensions)
         except Exception as exc:
@@ -388,7 +392,6 @@ def _check_definitions(report: Report, roots: list[Path], catalogs: dict[str, di
     """Razze, classi e skill a strati: schema, riferimenti fra loro, handler ed effetti, traduzioni dei testi."""
     languages = sorted(catalogs)
 
-    from pachimud.character.classes.overlay import apply_race_overlay, apply_skill_overlay, load_class_overlays
 
     overlays = load_class_overlays(roots)
     races, race_files = _layered(report, roots, "races", "race_id", LoaderRace, overlay=lambda k, d: apply_race_overlay(k, d, overlays))
@@ -612,7 +615,6 @@ def _scan_prototypes(report: Report, z: _Zone, path: Path, local: dict[str, dict
 
 def _scan_other_files(report: Report, z: _Zone, path: Path, scan: _Scan) -> None:
     """Reset, quest, trasporti, invasioni e wild di una cartella della zona, e i file che la zona non legge."""
-    from pachimud.trigger.schema import ProgramsFile
 
     if not z.model.prototypes_only:
         for file in sorted(path.rglob("reset*.yaml")):
@@ -708,8 +710,6 @@ def _check_rooms(report: Report, rooms: dict[int, Any], objects: dict[int, Any])
 
 def _check_mobs(report: Report, mobs: dict[int, Any], objects: dict[int, Any], rooms: dict[int, Any], races: Any, classes: Any, skills: Any) -> None:
     """Razza, classe, maestro e negozio di ogni mob."""
-    from pachimud.shop.handlers import resolve_handler  # in funzione: rompe un ciclo di import
-
     for vnum, (_zone, file, i, mob) in mobs.items():
         where = f"mob {vnum}"
 
@@ -735,7 +735,7 @@ def _check_mobs(report: Report, mobs: dict[int, Any], objects: dict[int, Any], r
                     report.add(ERROR, "shop-object-missing", f"{where}: il negozio vende l'oggetto {ovnum}, che non esiste", file, at("shop", "produces"))
             if mob.shop.room is not None and mob.shop.room not in rooms:
                 report.add(ERROR, "shop-room-missing", f"{where}: la stanza del negozio {mob.shop.room} non esiste", file, at("shop", "room"))
-            if mob.shop.handler and resolve_handler(mob.shop.handler) is None:
+            if mob.shop.handler and resolve_shop_handler(mob.shop.handler) is None:
                 report.add(ERROR, "handler-missing", f"{where}: l'handler del negozio '{mob.shop.handler}' non esiste", file, at("shop", "handler"))
 
 
@@ -790,8 +790,6 @@ def _check_flags(report: Report, rooms: dict[int, Any], mobs: dict[int, Any], ob
 def _check_specs(report: Report, rooms: dict[int, Any], mobs: dict[int, Any], objects: dict[int, Any], inert: bool) -> None:
     """Il campo `spec:` di mob, oggetti e stanze: nome del catalogo o registrato (`spec-unknown`), campo che l'alias richiede
     (`spec-field-missing`) e, con `inert`, spec riservata senza comportamento (`spec-inert`, una riga per file e spec)."""
-    from pachimud.spec.catalog import catalog, satisfied, status, suggest  # in funzione: rompe un ciclo di import
-
     unused: dict[tuple[str, str, str], tuple[int, int | None]] = {}  # (file, tipo, spec) -> (quanti, riga della prima)
     for kind, table, label, group in (("room", rooms, "stanza", "rooms"), ("mob", mobs, "mob", "mobs"), ("object", objects, "oggetto", "objects")):
         for vnum, (_zone, file, i, proto) in table.items():
@@ -799,10 +797,10 @@ def _check_specs(report: Report, rooms: dict[int, Any], mobs: dict[int, Any], ob
             if not name:
                 continue
             line = yaml_line(file, (group, i, "spec"))
-            if (state := status(kind, name)) is None:
-                hint = f" (intendevi {s}?)" if (s := suggest(kind, name)) else ""
+            if (state := spec_status(kind, name)) is None:
+                hint = f" (intendevi {s}?)" if (s := spec_suggest(kind, name)) else ""
                 report.add(ERROR, "spec-unknown", f"{label} {vnum}: la spec '{name}' non esiste{hint}", file, line)
-            elif state == "alias" and (requires := catalog(kind)[name].requires) and not satisfied(proto, requires):
+            elif state == "alias" and (requires := spec_catalog(kind)[name].requires) and not spec_satisfied(proto, requires):
                 report.add(WARNING, "spec-field-missing", f"{label} {vnum}: la spec '{name}' richiede {' o '.join(requires)}", file, line)
             elif state == "inert" and inert:
                 count, first = unused.get((str(file), kind, name), (0, None))

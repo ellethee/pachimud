@@ -30,6 +30,7 @@ from pydantic import ValidationError
 from pachimud.config import tables
 from pachimud.config.layers import deep_merge
 from .report import ERROR, Report, WARNING, _exception_issue, _schema_issues, yaml_line
+from pachimud.object.enums import ObjectType
 
 
 
@@ -91,7 +92,6 @@ def _specs(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> N
     """Soffi registrati, requisiti `flag:X`/`type:X` che esistono, descrizioni in ogni lingua."""
     from pachimud.content.flags import lookup
     from pachimud.fight.breath import known_breaths
-    from pachimud.object.enums import ObjectType
 
 
     flag_kind = {"mob": "mob", "object": "object_extra", "room": "room"}

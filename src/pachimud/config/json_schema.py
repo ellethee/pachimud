@@ -21,6 +21,8 @@ from pachimud.content.flags import catalog_dict
 from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.spec.catalog import catalog_dict as spec_catalog
 from pachimud.trigger.schema import ProgramsFile
+from pachimud.command.definitions import CommandsFile
+from pachimud.config.tables import MODELS as TABLES
 
 SCHEMAS: dict[str, type[BaseModel]] = {
     "pachimud": PachimudConfig,
@@ -45,8 +47,6 @@ def export_json_schemas(out_dir: Path = DEFAULT_OUT_DIR) -> list[Path]:
     """Scrive un `<nome>.json` per ogni modello di `SCHEMAS` in `out_dir` e ne ritorna i percorsi."""
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
-    from pachimud.command.definitions import CommandsFile  # in funzione: rompe un ciclo di import
-    from pachimud.config.tables import MODELS as TABLES
 
     schemas = {**SCHEMAS, "commands": CommandsFile, **{f"table-{n}": m for n, m in TABLES.items()},  # i cataloghi di `tables/`
                **{k.schema_name: k.model for k in ZONE_FILES.values()}}  # i file di zona delle estensioni attive

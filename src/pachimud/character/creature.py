@@ -594,7 +594,7 @@ class Creature(Syncable):
 
         if saved_by_room(self, killer):  # stanza `NO_DEATH` (anche per veleno, fame o trappole) o regola di un'estensione
             return
-        from pachimud.weather.events import emit  # in funzione: rompe un ciclo di import
+        from pachimud.weather.events import emit  # in funzione: i test lo patchano nel modulo d'origine
 
         emit("death", self, killer)  # estensioni: un ricercato ucciso dal suo cacciatore non ha piu' quella taglia...
         no_hole = death_no_hole(self, killer)  # sfida mortale (estensione) o arena: niente hole
