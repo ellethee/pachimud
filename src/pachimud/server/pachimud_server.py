@@ -451,7 +451,7 @@ class PachimudServer:
         return self.cfg.start_room
 
     def room(self, room_vnum: int) -> Room:
-        """Stanza per vnum, caricando la sua zona se serve."""
+        """Stanza per vnum, caricando la sua zona se serve; `VOID_ROOM` se non esiste."""
         return self.zone_manager.get(room_vnum)
 
     @property
@@ -477,9 +477,9 @@ class PachimudServer:
         """Tutti i mob in gioco, per id di istanza."""
         return self.mob_manager.mobs
 
-    def object(self, vnum: int) -> Object:
-        """Oggetto per chiave nel registro istanze (il parametro si chiama `vnum` ma e' l'id istanza)."""
-        return self.object_manager.objects[vnum]
+    def object(self, instance_id: int) -> Object:
+        """Oggetto per id di istanza; KeyError se non esiste."""
+        return self.object_manager.objects[instance_id]
 
     @property
     def objects(self) -> MutableMapping[int, Object]:

@@ -155,7 +155,7 @@ class Commands:
         raise Err("not_found", "giocatore non connesso", what="player")
 
     def player_get(self, p: dict[str, Any]) -> Any:
-        """Campi di un giocatore in gioco (livello, oro, punti vita, attributi, fame, sete), per nome."""
+        """Campi di un giocatore in gioco, per nome: livello, oro, esperienza, punti vita e mana, allineamento, stanza, attributi, fame, sete."""
         check_keys(p, required=("name",))
         c = self._find_player(get_str(p, "name"))
         fields = {

@@ -141,7 +141,7 @@ class ZoneManager(BaseManager):
             mobs.load_zone_mobs(zone)
 
     def load_zone_by_room(self, room_vnum: int) -> Zone | None:
-        """Carica e restituisce la zona che comprende la stanza `room_vnum`; None se nessuna la comprende."""
+        """Carica e restituisce la zona che comprende la stanza `room_vnum`; None se nessuna la comprende o se il caricamento fallisce."""
         if room_vnum and room_vnum in self.rooms:
             return self.rooms[room_vnum].zone
         if not self.zones:
