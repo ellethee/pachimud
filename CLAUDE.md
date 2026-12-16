@@ -14,7 +14,7 @@ The web editor is a separate repo, `/dati/luca/muds/pachimudeditor`; it uses `..
   `pachimud.yaml` is git-ignored (copy `pachimud.yaml.example`). All CLI commands: `uv run pachimud --help`.
 - The working DB is PostgreSQL: for tests/live checks use a throwaway DB (SQLite or `PACHIMUD_TEST_DATABASE_URL=...pachimud_ci_<x>`),
   never write test data into the real one (`docs/test.md`, `docs/backup.md`).
-- Before a commit: `uv run pytest -q` (must pass in any order), `uv run pyright` (0 errors, tests included),
+- Before a commit: `uv run pytest -q` (must pass in any order), `uv run pyright` (0 errors, tests included), `uv run ruff check src tests`,
   `uv run pachimud validate --strict`, `uv run pachimud locale check`, and `uv run pachimud json-schema` if YAML schemas changed.
 - Server management, Docker, release, versioning: `docs/gestione-server.md`, `docs/docker.md`, `docs/rilascio.md`, `CHANGELOG.md`
   (version only in `pyproject.toml`). Performance and observability: `docs/prestazioni.md`, `docs/osservabilita.md`

@@ -1,6 +1,6 @@
-from typing import TYPE_CHECKING
 """Abilita' del ladro: sneak, hide e steal."""
 
+from typing import TYPE_CHECKING
 from pachimud.zone.room.flag_helpers import room_has_flag
 from random import randint
 from typing import Any

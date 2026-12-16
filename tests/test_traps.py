@@ -340,7 +340,6 @@ def test_login_stands_up_and_ends_residual_sleep() -> None:
 
 
 def test_reload_zone_survives_a_dead_mob(cfg_path) -> None:
-    from pathlib import Path
 
     from pachimud.server.pachimud_server import PachimudServer
 

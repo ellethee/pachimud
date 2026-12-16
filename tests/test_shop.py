@@ -11,7 +11,7 @@ from pachimud.command.registry import COMMANDS, intercepted
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.mob.mob import Mob
 from pachimud.object.object import Object
-from pachimud.object.schema.loader_object import ArmorProto, FoodProto, GenericProto, WeaponProto
+from pachimud.object.schema.loader_object import ArmorProto, FoodProto, WeaponProto
 from pachimud.shop import ShopProto, shop_handler
 from pachimud.shop import keeper as shop
 

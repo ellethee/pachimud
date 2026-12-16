@@ -183,7 +183,6 @@ def test_reload_commands_keeps_the_same_commands_and_restores_on_error(monkeypat
 
 def test_all_stock_classes_are_defined_and_coherent() -> None:
     """Le 11 classi di base, con tabelle complete e crescenti."""
-    from pathlib import Path
 
     from pachimud.character.classes.base_class import BaseClass
 

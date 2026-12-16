@@ -9,7 +9,6 @@ from pydantic import ValidationError
 from pachimud.config.loader import load_yaml
 from pachimud.object.enums import ObjectType
 from pachimud.object.schema.loader_object import (
-    ObjectProto,
     LoaderObjectsFile,
     PortalProto,
     WeaponProto,

@@ -1,6 +1,5 @@
 """Creazione del personaggio: punteggi, punti ferita, mana, movimento, razze e classi."""
 
-from pathlib import Path
 from types import SimpleNamespace as NS
 
 import pytest

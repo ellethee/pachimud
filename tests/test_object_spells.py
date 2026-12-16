@@ -90,7 +90,6 @@ def _stick(kind: Literal["WAND", "STAFF"], spell_id: str) -> Object:
 def test_un_bastone_violento_in_una_stanza_pacifica_consuma_la_carica_ma_non_ferisce(fake_world: Any) -> None:
     """`use`: il bastone non controlla `check_peaceful` (la bacchetta si'): la carica si consuma e
     `damage` non fa nulla nelle stanze `PEACEFUL`."""
-    from pachimud.character.enums import Position
     from pachimud.mob.mob import Mob
 
     world, room, _ = fake_world

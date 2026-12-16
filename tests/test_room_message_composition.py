@@ -7,7 +7,6 @@ from types import SimpleNamespace as NS
 from typing import Any
 
 import pytest
-import yaml
 
 from pachimud.character.character import Character
 from pachimud.character.enums import Sex

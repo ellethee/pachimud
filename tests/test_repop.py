@@ -1,6 +1,5 @@
 """Repop a percentuale (`repop_percent`) di mob e oggetti nei reset."""
 
-from pathlib import Path
 
 import pytest
 

@@ -6,7 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from pachimud.character.character import Character
 from pachimud.server.gmcp import gmcp_router
 
 

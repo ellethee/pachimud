@@ -34,7 +34,6 @@ def snapshot() -> dict[str, Any]:
     srv = server()
     time.monotonic = lambda: NOW
     from pachimud.character.character import Character
-    from pachimud.character.enums import Position
     from pachimud.command import discover_commands
     from pachimud.command.registry import COMMANDS
     from pachimud.mob.mob import Mob

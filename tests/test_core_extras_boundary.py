@@ -7,7 +7,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from alembic import command
 
 from pachimud.database import migrate
 

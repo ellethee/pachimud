@@ -10,7 +10,7 @@ import pytest
 from pachimud.database import migrate
 from pachimud.quest import state
 from pachimud.quest.registry import QuestBook
-from pachimud.quest.schema import LoaderQuest, LoaderQuestsFile
+from pachimud.quest.schema import LoaderQuestsFile
 
 from test_leveling import make
 

@@ -1,6 +1,6 @@
-from typing import TYPE_CHECKING
 """`memorize` e `recall` degli stregoni."""
 
+from typing import TYPE_CHECKING
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position

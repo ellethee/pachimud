@@ -3,7 +3,6 @@
 from types import SimpleNamespace
 from typing import Annotated, cast
 
-import pytest
 
 from pachimud.command.injection import Arg, inject
 from trap_helpers import _as_player, _take_setup
@@ -83,7 +82,6 @@ def test_take_item_is_injected_and_moves_the_object(make_object) -> None:
 
     from pachimud.character.creature import Creature
     from pachimud.command.actions_objects import take_cmd
-    from pachimud.zone.room.room import Room
 
     said: list[str] = []
     obj = make_object(keywords="spada", short_description="una spada")
@@ -552,7 +550,6 @@ def test_migration_adds_affects_column(tmp_path) -> None:
 
 def test_locale_yaml_has_no_boolean_keys() -> None:
     """In YAML `on:`/`off:`/`yes:`/`no:` senza apici diventano True/False e la chiave di traduzione sparisce."""
-    from pathlib import Path
 
     import yaml
 

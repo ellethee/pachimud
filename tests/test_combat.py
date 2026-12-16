@@ -143,7 +143,7 @@ def test_mob_con_attacchi_frazionari_tira_la_frazione_una_volta(monkeypatch) -> 
 
 def test_la_morte_toglie_un_livello_se_l_esperienza_e_troppo_poca() -> None:
     from test_leveling import make
-    from pachimud.character.leveling import death_level_loss, gain_exp
+    from pachimud.character.leveling import death_level_loss
 
     c, _ = make("human", "warrior")
     c.set_class_level("warrior", 5)

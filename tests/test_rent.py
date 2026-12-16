@@ -5,7 +5,7 @@ from typing import Any
 
 from pachimud.character import rent
 from pachimud.object.object import Object, make_money
-from pachimud.object.schema.loader_object import ArmorProto, GenericProto
+from pachimud.object.schema.loader_object import GenericProto
 
 from test_equipment import base, pg
 

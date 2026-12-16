@@ -8,7 +8,6 @@ import yaml
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.content import validate_content
-from pachimud.config.schema.pachimud import PachimudConfig
 
 
 def _put(root: Path, name: str, text: str) -> None:

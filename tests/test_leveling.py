@@ -1,6 +1,5 @@
 """Esperienza e livelli."""
 
-from pathlib import Path
 from types import SimpleNamespace as NS
 
 from pachimud.character.ability_tables import load_ability_tables
