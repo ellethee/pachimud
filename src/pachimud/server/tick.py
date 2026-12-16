@@ -18,6 +18,9 @@ from pachimud.server.save_alerts import SaveAlerts
 from pachimud.trigger import engine
 from pachimud.weather import emit
 from pachimud.zone.flow import flow_tick
+from pachimud.transport.service import tick
+from pachimud import objectives
+from pachimud.objectives.service import DIRTY
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -173,7 +176,6 @@ class Ticker:
 
     async def transports(self) -> None:
         """Un secondo: le carrozze e i battelli che hanno finito la sosta vanno alla fermata dopo (`transport/service.py`)."""
-        from pachimud.transport.service import tick  # in funzione: rompe un ciclo di import
 
         try:
             tick(self.server)
@@ -219,8 +221,6 @@ class Ticker:
         characters += [c for c, _ in list(self.server.linkdead.values())]  # anche i link dead: un crash non li perde
         await asyncio.gather(*(save(c) for c in characters))
         self.save_alerts.report("characters", failed)
-        from pachimud import objectives  # in funzione: rompe un ciclo di import
-        from pachimud.objectives.service import DIRTY
 
         try:
             accounts = await asyncio.wait_for(objectives.flush(), perf.save_timeout or None)  # contatori degli obiettivi di profilo

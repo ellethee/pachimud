@@ -45,6 +45,7 @@ from pachimud.character.control import release_control
 from pachimud.command.track import follow_trace
 from pachimud.server.gmcp import italian
 from pachimud.messages import boards, mail
+from pachimud import objectives
 
 MAX_OUTPUT_BUFFER = 1024 * 1024
 """Byte in coda verso un client oltre i quali lo si disconnette (un client che non legge farebbe crescere la memoria senza fine)."""
@@ -443,7 +444,6 @@ class Player:
     async def _on_enter(self) -> None:
         """All'ingresso in gioco: carica le bacheche (una volta per server) e avvisa se c'e' posta in attesa."""
 
-        from pachimud import objectives  # in funzione: rompe un ciclo di import
         from pachimud.weather.events import emit_async  # in funzione: rompe un ciclo di import
 
         try:

@@ -20,6 +20,10 @@ from pachimud.hooks import GMCP_PACKAGES, VITALS_FIELDS
 from pachimud.fight.combat import armor_class, group_members, has_flag, tables
 from pachimud.fight.immunity import holds_immune
 from pachimud.object.enums import ObjectWearPosition as P
+from pachimud.character.light import can_see_obj
+from pachimud.zone.room.room import can_see
+from pachimud.character.saving import is_immortal
+from pachimud.character.enums import Position
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -268,8 +272,6 @@ def char_stats(character: Character) -> dict[str, Any]:
 
 def _shown(viewer: Creature) -> Any:
     """Le funzioni di visibilita' (importate qui: rompono un ciclo)."""
-    from pachimud.character.light import can_see_obj
-    from pachimud.zone.room.room import can_see
     return can_see_obj, can_see
 
 
@@ -289,8 +291,6 @@ def _mob_kind(mob: Creature) -> int:
 def room_chars(character: Character) -> list[dict[str, Any]]:
     """`Room.Chars`: chi c'e' nella stanza oltre a `character`; `personaggio` e' l'inizio della riga che il client vede (la descrizione
     lunga di un mob in piedi, altrimenti il nome)."""
-    from pachimud.character.saving import is_immortal
-    from pachimud.character.enums import Position
 
     _, can_see = _shown(character)
     rows = []

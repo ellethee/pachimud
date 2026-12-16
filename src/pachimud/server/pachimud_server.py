@@ -52,6 +52,7 @@ from pachimud.zone.room.room import Room, is_outside
 from pachimud.zone.zone import Zone
 from pachimud.fight.combat import stop_all_fighting_with, stop_fighting
 from pachimud.character import rent as rent_mod
+from pachimud.objectives import service as objectives
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -295,7 +296,6 @@ class PachimudServer:
         i giocatori, chiude la porta e le connessioni (nessun comando arriva dopo il salvataggio), poi salva personaggi (stato delle
         estensioni compreso), stanze `SAVE_ROOM` e obiettivi, entro `performance.shutdown_timeout` secondi. Ritorna `True` se ha
         salvato tutto; altrimenti cosa no e' nel log."""
-        from pachimud.objectives import service as objectives  # in funzione: rompe un ciclo di import
 
         self.shutting_down = True
         ticker.cancel()
@@ -381,8 +381,6 @@ class PachimudServer:
                 player.character.room.echo("login.reconnected_room", exclude=[player.character], player=player.character.name, player_gender=player.character.gender)
                 player.show_room()
             else:
-                from pachimud.character import rent as rent_mod  # in funzione: rompe un ciclo di import
-
                 if lines := [player.character.t(key, **params) for key, params in rent_mod.apply_on_login(player.character)]:
                     player.character.tell(*lines)
                 # stanza salvata assente o inesistente (anche lo 0 dei vecchi salvataggi): parte dalla stanza iniziale

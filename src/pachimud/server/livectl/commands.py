@@ -12,6 +12,7 @@ from pachimud.server.metrics import snapshot
 from pachimud.zone.zone import Zone
 
 from .protocol import Err, check_keys, get_bool, get_int, get_str
+from pachimud.server.tick import BUDGET_MS
 
 if TYPE_CHECKING:
     from pachimud.server.pachimud_server import PachimudServer
@@ -86,7 +87,6 @@ class Commands:
         """Le durate dei pulse del Ticker (`Ticker.timings`: per handler, `pulse`, `lag`, `save_round`), il budget in ms, quanti
         giocatori, mob e oggetti ci sono nel mondo e le metriche del server (`metrics`, come la riga `Metriche:` del log); con
         `reset: true` dopo la lettura si azzerano le durate (solo quelle: i contatori restano dall'avvio), per misurare una fase alla volta."""
-        from pachimud.server.tick import BUDGET_MS  # in funzione: rompe un ciclo di import
 
         check_keys(p, optional=("reset",))
         ticker = getattr(self.srv, "ticker", None)
