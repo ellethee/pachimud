@@ -23,7 +23,8 @@ Non c'e' import/export di zone qui: l'import dei contenuti sta altrove (vedi `/a
 |---|---|---|
 | `report.py` | modulo foglia: il rapporto condiviso da `validate.py`, dai `*check.py` e dai controlli delle estensioni (nessun import locale per rompere cicli; esportato anche da `pachimud.api`) | `Issue`, `Index`, `Report`, `ERROR`/`WARNING`, `yaml_line` |
 | `triggercheck.py` | controlli di trigger e programmi: azioni, condizioni, funzioni MUDProg, comandi `mp*` | `check_programs`, `check_all_triggers`, `check_actions`, `check_triggers` |
-| `validate.py` (~950 righe) | orchestratore e controlli su razze, classi, skill, zone, stanze, mob, oggetti, negozi, reset | `validate_content`, `_validate`, `roots_from_config`, `VirtualRooms`, `EFFECT_TYPES` |
+| `validate.py` (~540 righe) | orchestratore e controlli su locale, tabelle, razze, classi, skill, vnum richiesti, testi | `validate_content`, `_validate`, `roots_from_config`, `EFFECT_TYPES` |
+| `worldcheck.py` | file di zona: `zone.yaml`, prototipi di stanze/mob/oggetti, reset, flag, spec, valori, negozi; chiama gli altri `*check.py` sul mondo | `check_zones`, `in_prototype_zone`, `check_flags`, `check_specs`, `load_model`, `VirtualRooms` |
 | `commandcheck.py` | `definitions/commands/*.yaml` (alias, `type:` dichiarati) | `check_commands` |
 | `tablecheck.py` | cataloghi di `tables/` (flag, objectives, specs, equipment, attacks) | `check_tables`, `Where` |
 | `zonecheck.py` | uscite, porte, raggiungibilita', mob/oggetti mai caricati, limiti reset | `check_exits`, `check_reachability`, `check_loaded`, `check_reset_limits` |
@@ -37,14 +38,14 @@ Non c'e' import/export di zone qui: l'import dei contenuti sta altrove (vedi `/a
 
 ## Flussi e invarianti
 - **Pipeline di `_validate`**: `discover_commands()` -> `load_extensions(extensions)` (errore = issue `extension-load`) -> dentro `tables.trial(roots)`:
-  `_check_locales` -> `_check_tables` -> `_check_definitions` (razze/classi/skill) -> `tablecheck.check_tables` -> `_check_zones` -> `_check_required`
+  `_check_locales` -> `_check_tables` -> `_check_definitions` (razze/classi/skill) -> `tablecheck.check_tables` -> `worldcheck.check_zones` -> `_check_required`
   -> `_check_texts` -> `commandcheck.check_commands`; poi `start-room-missing`. I log dei loader sono spenti (`logging.disable`) e diventano issue.
 - `tables.trial` applica gli strati da validare e poi ripristina quelli precedenti (cataloghi globali).
 - **Livelli**: `ERROR` (il contenuto non funziona) e `WARNING` (con `--strict` falliscono; `inert=True` aggiunge `flag-inert`, `spec-inert`, `exit-target-out-of-zone`).
   L'elenco completo dei codici e' nella docstring di `validate.py`: aggiornarla quando ne nasce uno. `validate.ignore` filtra per codice a fine corsa.
 - `Report.index` (`Index`) raccoglie id e vnum definiti: lo usa `scaffold` per rifiutare id/vnum gia' presi in qualunque strato.
 - **Estensioni**: un'estensione registra i suoi file di zona con `hooks.zone_file(prefix, model, check, provides_rooms=...)`; `validate` li legge via
-  `ZONE_FILES` e chiama `check`; `provides_rooms` (la wild) va prima dei controlli sulle stanze e puo' mettere un predicato in `VirtualRooms`.
+  `ZONE_FILES` e chiama `check`; `provides_rooms` (la wild) va prima dei controlli sulle stanze e puo' mettere un predicato in `VirtualRooms` (`worldcheck.py`).
   Le chiavi YAML delle estensioni non note al nucleo: `validate.known_keys` evita `unknown-key`.
 - **Reload** (`KINDS`: races, classes, skills, tables, socials, commands, locales, extensions; `all` = tutte tranne `extensions`): si leggono nuovi manager/oggetti,
   solo a lettura riuscita si sostituiscono i registri del server (`srv.race_manager.races`, ecc.); su errore `ReloadError` con issue `{file, line}` (da `validate_content` filtrato per cartella,

@@ -35,7 +35,7 @@ def _issues(report: Any) -> list[list[Any]]:
 
 def flags() -> dict[str, Any]:
     """Catalogo dei flag e risoluzione di nomi, alias e refusi."""
-    from pachimud.content import validate
+    from pachimud.content import validate, worldcheck
     from pachimud.content.flags import KINDS, catalog, catalog_dict, lookup, suggest
     from pachimud.mob.behavior import _canonical
     from pachimud.zone.room.flag_helpers import canonical_flag
@@ -50,7 +50,7 @@ def flags() -> dict[str, Any]:
     mobs = {i: (None, FAKE, i, NS(flags=[w])) for i, w in enumerate(words["mob"])}
     objects = {i: (None, FAKE, i, NS(extra_flags=[w], wear_flags=[])) for i, w in enumerate([*words["object_extra"], "ANTI_BARDO", "ANTI_NESSUNO"])}
     objects |= {10_000 + i: (None, FAKE, i, NS(extra_flags=[], wear_flags=[w])) for i, w in enumerate(words["object_wear"])}
-    validate._check_flags(report, rooms, mobs, objects, True, classes)
+    worldcheck.check_flags(report, rooms, mobs, objects, True, classes)
     return {
         "catalog": catalog_dict(),
         "lookup": {k: {w: getattr(lookup(k, w), "name", None) for w in ws} for k, ws in words.items()},
@@ -79,7 +79,7 @@ def specs() -> dict[str, Any]:
     """Il catalogo delle spec_proc."""
     import importlib
 
-    from pachimud.content import validate
+    from pachimud.content import validate, worldcheck
 
     spec = importlib.import_module("pachimud.spec.catalog")  # `pachimud.spec.catalog` e' anche il nome di una funzione del pacchetto
 
@@ -92,7 +92,7 @@ def specs() -> dict[str, Any]:
         for n in ns:
             for p in protos:
                 tables[kind][len(tables[kind])] = (None, FAKE, 0, NS(**vars(p), spec=n))
-    validate._check_specs(report, tables["room"], tables["mob"], tables["object"], True)
+    worldcheck.check_specs(report, tables["room"], tables["mob"], tables["object"], True)
     return {
         "catalog": spec.catalog_dict(),
         "breath": dict(spec.BREATH_ALIASES),
