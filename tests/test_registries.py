@@ -212,3 +212,29 @@ def test_resolve_ref_finds_registered_names_and_module_paths() -> None:
     assert resolve_ref({}, "os.path:nonesiste") is None
     assert resolve_ref({}, "modulo_che_non_c_e:f") is None
     assert resolve_ref({}, "semplice") is None
+
+
+@pytest.mark.parametrize("come", ["register", "restore"])
+def test_a_character_state_that_comes_back_brings_its_table_back(come: str) -> None:
+    """Togliere uno stato per personaggio toglie la sua tabella da `Base.metadata`; se la stessa classe rientra (il modulo dei modelli non si
+    ricarica: e' in cache) deve rientrare anche la tabella, sia con un reload riuscito (`register`) sia con uno fallito (`restore`)."""
+    from pachimud.api import CharacterExt, character_state
+    from pachimud.database.base import Base
+    from pachimud.hooks import CHARACTER_STATES
+
+    class ProvaState(CharacterExt, Base):
+        __tablename__ = "ext_provatorna"
+
+    table = Base.metadata.tables["ext_provatorna"]
+    character_state("provatorna", ProvaState)
+    saved = CHARACTER_STATES.snapshot()
+    try:
+        CHARACTER_STATES.remove("provatorna")
+        assert "ext_provatorna" not in Base.metadata.tables
+        if come == "register":
+            character_state("provatorna", ProvaState)
+        else:
+            CHARACTER_STATES.restore(saved)
+        assert Base.metadata.tables.get("ext_provatorna") is table
+    finally:
+        CHARACTER_STATES.remove("provatorna")

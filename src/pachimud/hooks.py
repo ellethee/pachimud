@@ -32,7 +32,18 @@ VITALS_FIELDS: Registry[str, Callable[[Any], dict[str, Any]]] = Registry("vitals
 
 class _CharacterStates(Registry[str, type]):
     """Il registro degli stati per personaggio: togliere uno stato toglie anche la sua tabella da `Base.metadata` (la ricarica del modulo la
-    ridefinisce; la tabella nel DB resta)."""
+    ridefinisce; la tabella nel DB resta). Se rientra la stessa classe (un modulo dei modelli non si ricarica), rientra anche la tabella."""
+
+    def register(self, key: str, value: type) -> type:
+        """Registra il modello e rimette la sua tabella nei modelli, se un `remove` l'aveva tolta."""
+        _attach_table(value)
+        return super().register(key, value)
+
+    def restore(self, saved: Any) -> None:
+        """Come `Registry.restore` (la fine di una ricarica fallita), con le tabelle dei modelli che tornano."""
+        super().restore(saved)
+        for model in self.values():
+            _attach_table(model)
 
     def remove(self, key: str) -> None:
         """Toglie lo stato `key` e la sua tabella dai modelli."""
@@ -41,6 +52,15 @@ class _CharacterStates(Registry[str, type]):
 
             Base.metadata.remove(model.__table__)
             Base.registry._dispose_cls(model)
+
+
+def _attach_table(model: Any) -> None:
+    """Mette la tabella di `model` in `Base.metadata`, se non c'e' gia' lei."""
+    from pachimud.database.base import Base  # in funzione: rompe un ciclo di import
+
+    table = model.__table__
+    if Base.metadata.tables.get(table.key) is not table:
+        Base.metadata._add_table(table.name, table.schema, table)
 
 
 CHARACTER_STATES: Registry[str, type] = _CharacterStates("character_state")
