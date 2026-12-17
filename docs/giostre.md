@@ -43,8 +43,8 @@ stanza (`arena-same-room`). Una giostra alla volta per arena; con piu' arene si 
    `glory_loss` (mai sotto zero); in pareggio non cambia nulla. Una nota in **diario** di ciascun clan (`cldiario`) e' lo storico.
 5. Chi e' ancora in piedi torna dov'era.
 
-Durante la giostra non si esce dal gioco e sono vietati `flee`, `portal` e gli incantesimi `teleport`, `word_of_recall`, `portal`, `succor`,
-`astral_walk`, `summon`, `gate` (anche abbreviati, da 3 lettere). Chi rientra in una stanza di partenza senza giostra (riavvio) torna alla stanza iniziale.
+Durante la giostra non si esce dal gioco e sono vietati `flee`, `portal`, `doorway` e le magie con `escape: true` nel loro YAML (`teleport`,
+`word_of_recall`, `portal`, `succor`, `astral_walk`, `summon`...), da qualunque parte arrivino: `cast`, pergamene, pozioni, bacchette, bastoni. Chi rientra in una stanza di partenza senza giostra (riavvio) torna alla stanza iniziale.
 
 Ogni punto fa avanzare il contatore `joust_points` del profilo: l'obiettivo **SIGNORE DELLE GIOSTRE** si completa a 200 punti totali.
 

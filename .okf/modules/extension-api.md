@@ -37,7 +37,7 @@ Elenco in `extensions:` di `pachimud.yaml` (`modulo` o `percorso:modulo`) e/o en
 | `event` (ascoltatori per evento) | `on_event` = `weather.events.subscribe` (`startup`, `second`, `hour`, `week`, `kill`, `death`, `login`...) | `weather/events.py` |
 | `trigger_condition`, `trigger_action` | `trigger_condition`, `trigger_action` | `trigger/registry.py` |
 | `mob_field`, `object_field` | campo YAML in piu' (`Mob.ext`, `proto.ext`), `unregister_*_field` | `mob/schema/extra_fields.py`, `object/schema/extra_fields.py` |
-| `pvp_allowed`, `death_rule`, `death_save`, `quit_blocker`, `aggression_spare`, `take_refusal` | regole `fn(...)->bool/chiave`, chiave = `modulo.nome` (`Registry.add`) | `hooks.py` |
+| `pvp_allowed`, `death_rule`, `death_save`, `quit_blocker`, `spell_blocker`, `aggression_spare`, `take_refusal` | regole `fn(...)->bool/chiave`, chiave = `modulo.nome` (`Registry.add`) | `hooks.py` |
 | `prompt_token(letter)`, `vitals_field`, `gmcp_package(name)` | lettere del prompt, campi di `Char.Vitals`, pacchetti GMCP (solo client italiano) | `hooks.py` |
 | `zone_file(prefix, model, check, schema_name, provides_rooms)`, `zone_loader`, `room_view`, `area_info` | file di zona in piu', lettura al caricamento, righe nella stanza, risposta di `area info` | `hooks.py` |
 | `character_state(name, model)`, `model_module(name)`, `character_deleter` | stato per personaggio in `ext_<name>` (`ch.ext[name]`, `CharacterExt`, `ext_of`), moduli con tabelle proprie, pulizia alla cancellazione | `hooks.py`, `database/ext_state.py`, `character/ext_state.py` |

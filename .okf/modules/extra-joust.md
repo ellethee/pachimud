@@ -22,7 +22,7 @@ Funzionamento: `/features/joust.md`, `docs/giostre.md`. Qui la mappa del codice 
 | `schema.py` | `joust*.yaml` | `Arena` (`id`, `name`, `room_a`, `room_b`, `max_size`=10, `offer`=60 s, `prepare`=30 s, `duration`=600 s, `glory_win`=10, `glory_loss`=5), `JoustFile` (`arenas`) |
 | `service.py` | regole e stato | dataclass `Joust` (`arena`, `host`, `guest`, `size`, `until`, `stage`, `teams`, `origin`, `score`, `fallen`; `side`, `standing`), lista globale `JOUSTS`; `propose`, `answer`, `begin`, `eliminate`, `finish`, `update`, `rescue`, `stats_line`, `gmcp_info`; regole del nucleo: `saver`, `allows_pvp`, `no_quit`, `intercept` |
 | `commands.py` | `@async_command("joust", aliases=("clgiostra",))`: senza argomenti stato, `yes/si/no` risponde, `<n> <sigla>` sfida | `joust` |
-| `setup.py` | agganci a `pachimud.api` | `zone_file("joust", JoustFile, check_arenas)`, `@zone_loader load_zone_arenas`, `pvp_allowed`, `death_save`, `quit_blocker`, `command_interceptor`, `on_event("second", update)`, `on_event("login", rescue)`, `gmcp_package("Clan.Joust")` |
+| `setup.py` | agganci a `pachimud.api` | `zone_file("joust", JoustFile, check_arenas)`, `@zone_loader load_zone_arenas`, `pvp_allowed`, `death_save`, `quit_blocker`, `spell_blocker`, `command_interceptor`, `on_event("second", update)`, `on_event("login", rescue)`, `gmcp_package("Clan.Joust")` |
 | `check.py` | `validate` | `check_arenas`; codici `arena-duplicate`, `arena-room-missing`, `arena-same-room` |
 
 ## Flussi e invarianti
@@ -31,7 +31,7 @@ Funzionamento: `/features/joust.md`, `docs/giostre.md`. Qui la mappa del codice 
 - `begin`: `size = min(richiesto, disponibili dei due clan)`; se 0 la giostra salta. Salva la stanza d'origine in `origin` e teletrasporta con `_send` (smette di combattere).
 - Morte in giostra: `saver` (aggancio `death_save`, chiamato da `fight/nodeath.py::saved_by_room`) -> `eliminate`: PF pieni, torna all'origine; 1 punto solo in fase `fight` al responsabile della squadra avversaria (`objectives.add(who, "joust_points", arena_ok=True)`). Squadra a 0 in piedi -> `finish`.
 - Vince chi ha piu' punti, a parita' chi ha perso meno; poi pareggio. `_reward` (task asincrono via `_spawn`) assegna gloria e nota di diario con `extras.clan.service.add_glory`/`diary_add`.
-- Blocchi: `BLOCKED_COMMANDS` (`flee`, `portal`) e `BLOCKED_SPELLS` (prefisso da 3 lettere) in `intercept`; `no_quit` blocca l'uscita dal gioco.
+- Blocchi: `BLOCKED_COMMANDS` (`flee`, `portal`, `doorway`) in `intercept`; le magie con `escape: true` nel YAML in `no_escape` (`spell_blocker`, quindi anche da pergamene, pozioni e bacchette); `no_quit` blocca l'uscita dal gioco.
 - `rescue` (login): chi rientra in una stanza d'arena senza giostra va in `srv.start_room`. Chi e' scollegato resta in gioco fino alla fine (shortcut dichiarato).
 - Catalogo arene in `zone_manager.rooms.ext["joust"]`.
 

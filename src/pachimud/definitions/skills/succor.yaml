@@ -16,6 +16,7 @@ targets:
 violent: false
 fail: 0
 handler: succor
+escape: true
 messages:
   name:
     it: Crea ritorno

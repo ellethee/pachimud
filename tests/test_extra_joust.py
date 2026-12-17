@@ -3,6 +3,7 @@
 import importlib
 from collections.abc import Iterator
 from fakes import NS
+from pathlib import Path
 from typing import Any, cast
 
 import pytest
@@ -10,9 +11,14 @@ from pydantic import ValidationError
 
 from pachimud import registries
 from pachimud.character.character import Character
+from pachimud.config.loader import load_yaml
 from pachimud.extras import joust as extension_module
 from pachimud.extras.joust import service as joust
 from pachimud.extras.joust.schema import Arena, JoustFile
+from pachimud.skill import effects
+from pachimud.skill.schema.loader_skill import LoaderSkill
+
+SKILLS = Path(effects.__file__).resolve().parents[1] / "definitions" / "skills"
 
 
 @pytest.fixture(autouse=True)
@@ -161,10 +167,34 @@ def test_uscita_e_fughe_sono_bloccate_solo_a_chi_gioca(clans: dict[str, Any]) ->
     assert joust.no_quit(pg["Ada"]) is None
     _started(clans)
     assert joust.no_quit(pg["Ada"]) == "commands.joust.no_quit"
-    flee, cast = NS(name="flee"), NS(name="cast")
-    assert joust.intercept(pg["Ada"], flee, []) is True
-    assert joust.intercept(pg["Ada"], cast, ["'teleport'"]) is True and joust.intercept(pg["Ada"], cast, ["tele"]) is True
-    assert joust.intercept(pg["Ada"], cast, ["bless"]) is False and joust.intercept(pg["Ada"], NS(name="look"), []) is False
+    assert all(joust.intercept(pg["Ada"], NS(name=name), []) for name in ("flee", "portal", "doorway"))
+    assert joust.intercept(pg["Ada"], NS(name="look"), []) is False
+
+
+ESCAPES = ("teleport", "psi_teleport", "word_of_recall", "portal", "succor", "astral_walk", "summon")
+
+
+@pytest.mark.parametrize("spell_id", ESCAPES)
+def test_le_magie_di_fuga_non_partono_in_giostra(clans: dict[str, Any], monkeypatch: pytest.MonkeyPatch, spell_id: str) -> None:
+    """`run_effects` e' la strada comune di `cast`, pergamene, pozioni e bacchette: la regola vale li'."""
+    pg, ran = clans["pg"], []
+    monkeypatch.setattr(effects, "run_handler", lambda skill, caster, target, level: ran.append(skill.skill_id))
+    spell = load_yaml(SKILLS / f"{spell_id}.yaml", LoaderSkill).model_copy(update={"effects": []})
+    assert spell.escape
+    effects.run_effects(spell, pg["Ada"], pg["Ada"], 20)
+    assert ran == [spell_id]  # senza giostra parte
+    _started(clans)
+    effects.run_effects(spell, pg["Ada"], pg["Ada"], 20)
+    assert ran == [spell_id] and clans["said"]["Ada"][-1].startswith("commands.joust.no_escape")
+
+
+def test_chi_e_in_giostra_non_si_porta_via_nemmeno_da_fuori(clans: dict[str, Any]) -> None:
+    pg = clans["pg"]
+    summon, bless = NS(escape=True), NS(escape=False)
+    outsider = NS()
+    _started(clans)
+    assert joust.no_escape(summon, outsider, pg["Ada"]) == "commands.joust.no_escape"
+    assert joust.no_escape(summon, outsider, outsider) is None and joust.no_escape(bless, pg["Ada"], pg["Ada"]) is None
 
 
 def test_chi_rientra_in_arena_senza_giostra_torna_alla_stanza_iniziale(clans: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:

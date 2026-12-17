@@ -59,6 +59,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   `dispelled` e `dispelled.room` nella magia, non piu' `effect.<NOME>` e `room.<NOME>` in `dispel_magic`.
 - I colori delle cavalcature e i nomi casuali dei gruppi stanno nei cataloghi delle lingue (`mounts.color.<id>`,
   `commands.fight.group.player.random_names`); nel personaggio si salva l'id del colore.
+- Giostre: il divieto di teletrasporti e richiami si aggirava col nome della magia (`cast 'word of recall'`), con un'abbreviazione
+  (`cast wo`), con pergamene, pozioni e bacchette e con `doorway`. Ora una magia che porta via lo dichiara con `escape: true` nel suo
+  YAML; per le estensioni c'e' l'aggancio `spell_blocker`.
 - Il pacchetto e' tipizzato (file `py.typed`, PEP 561): `mypy` e `pyright` di chi scrive un'estensione leggono le annotazioni di PachiMud. `pachimud.api` esporta anche i tipi `Creature`, `Character`, `Mob`, `Object`, `Room` e `LoaderSkill`, per annotare handler, comandi e spec_proc senza importare dai moduli interni.
 - `pachimud doctor`: i controlli da fare prima di avviare il server, in sola lettura (configurazione e chiavi sconosciute, contenuti, database raggiungibile e all'ultima versione, porta libera, log e cartella delle segnalazioni scrivibili, `pg_dump` per PostgreSQL). Righe `OK`/`AVVISO`/`ERRORE` con il rimedio; esce con 1 se c'e' un errore.
 - Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori

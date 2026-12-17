@@ -6,6 +6,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from pachimud.character.enums import Position
+from pachimud.hooks import spell_blocked
 from pachimud.character.preferences import is_on
 from pachimud.character.saving import is_immortal, saves_spell
 from pachimud.fight.combat import can_fight, damage, has_flag, hit_or_miss, stop_fighting, update_pos
@@ -253,6 +254,8 @@ _EFFECTS: dict[str, Callable[[LoaderSkill, dict, Creature, Creature, int, Resist
 def run_effects(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """Esegue gli effetti della magia nell'ordine dei dati. Un effetto con `save` e' dimezzato (danno), annullato
     (`annul: true`, danno o altri) se il bersaglio supera il tiro salvezza di quel tipo."""
+    if spell_blocked(skill, caster, target):
+        return
     saved: dict[tuple[int, str], bool] = {}
 
     def resisted(effect: dict, who: Creature) -> bool:

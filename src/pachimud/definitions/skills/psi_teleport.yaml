@@ -16,6 +16,7 @@ targets:
 violent: true
 fail: 0
 handler: teleport
+escape: true
 messages:
   name:
     it: Teletrasporto psionico

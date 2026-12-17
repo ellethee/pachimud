@@ -13,6 +13,7 @@ targets:
 violent: false
 fail: 0
 handler: astral_walk
+escape: true
 messages:
   name:
     it: Camminata astrale

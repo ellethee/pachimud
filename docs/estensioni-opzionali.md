@@ -97,6 +97,7 @@ Quando un sistema tocca una regola del nucleo, il nucleo tiene la regola di base
 - `pvp_allowed(fn(ch, target) -> bool)`: ammette il PKILL tra due giocatori (il nucleo lo vieta, salvo in arena: `hooks.pvp_error`, messaggio `fight.pvp.no_pkill`);
 - `death_rule(fn(victim, killer) -> bool)`: chiamata prima che un giocatore muoia, vero se non si applica la perdita di esperienza (`hooks.death_no_hole`; l'arena e' del nucleo);
 - `quit_blocker(fn(ch) -> chiave | None)`: impedisce `quit`/`rent`;
+- `spell_blocker(fn(skill, caster, target) -> chiave | None)`: impedisce una magia, lanciata o partita da un oggetto (le giostre lo usano per le magie con `escape: true`);
 - `prompt_token("z")(fn(ch))`: una lettera in piu' del prompt (spenta, resta com'e'); `vitals_field(fn(ch) -> dict)`: campi in piu' di `Char.Vitals` per il client italiano;
 - helper `responsible(killer)` (chi risponde di un'uccisione: il giocatore o il padrone del seguace) e `vanish(mob)` (esce dal gioco senza cadavere), da `fight/responsible.py`;
 - `async_command`, `requires_level` (comandi asincroni e per livello).

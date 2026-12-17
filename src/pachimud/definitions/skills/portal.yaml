@@ -15,6 +15,7 @@ targets:
 violent: false
 fail: 0
 handler: portal
+escape: true
 messages:
   name:
     it: Portale

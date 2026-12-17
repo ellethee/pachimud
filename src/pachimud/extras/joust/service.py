@@ -27,8 +27,7 @@ _spawn = partial(spawn, label="giostra: gloria non assegnata")
 
 CIRCLE = 2
 """Chi lancia o accetta una giostra: livello sociale 1 o 2 (Cerchio di Comando)."""
-BLOCKED_COMMANDS = frozenset({"flee", "portal"})
-BLOCKED_SPELLS = ("teleport", "word_of_recall", "portal", "succor", "astral_walk", "summon", "gate")
+BLOCKED_COMMANDS = frozenset({"flee", "portal", "doorway"})
 """Comandi e incantesimi che portano fuori dall'arena (si cerca l'incantesimo per prefisso, da 3 lettere)."""
 
 
@@ -211,14 +210,18 @@ def no_quit(ch: Any) -> str | None:
 
 
 def intercept(ch: Any, command: Any, args: list[str]) -> bool:
-    """Intercettatore: in giostra niente fuga, portali, teletrasporti, richiami (comandi e incantesimi); `True` consuma il comando."""
-    if not isinstance(ch, Character) or playing(ch) is None:
+    """Intercettatore: in giostra niente fuga ne' portali; `True` consuma il comando."""
+    if not isinstance(ch, Character) or playing(ch) is None or command.name not in BLOCKED_COMMANDS:
         return False
-    word = args[0].strip("'\"").lower() if args else ""
-    if command.name in BLOCKED_COMMANDS or (command.name == "cast" and len(word) >= 3 and any(s.startswith(word) for s in BLOCKED_SPELLS)):
-        _tell(ch, "no_escape")
-        return True
-    return False
+    _tell(ch, "no_escape")
+    return True
+
+
+def no_escape(skill: Any, caster: Any, target: Any) -> str | None:
+    """Regola `spell_blocker`: le magie con `escape: true` non partono se chi le lancia o il bersaglio e' in giostra."""
+    if skill.escape and any(isinstance(c, Character) and playing(c) is not None for c in (caster, target)):
+        return "commands.joust.no_escape"
+    return None
 
 
 def finish(srv: Any, j: Joust) -> None:

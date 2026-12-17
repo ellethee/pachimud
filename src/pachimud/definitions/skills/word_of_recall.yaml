@@ -15,6 +15,7 @@ targets:
 violent: false
 fail: 0
 handler: word_of_recall
+escape: true
 messages:
   name:
     it: Ritorno

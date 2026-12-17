@@ -728,6 +728,11 @@
       ],
       "default": null
     },
+    "escape": {
+      "default": false,
+      "title": "Escape",
+      "type": "boolean"
+    },
     "dispellable": {
       "anyOf": [
         {

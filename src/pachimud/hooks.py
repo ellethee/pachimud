@@ -24,6 +24,8 @@ DEATH_SAVERS: Registry[str, Callable[[Any, Any], bool]] = Registry("death_save")
 altrove): niente cadavere, niente perdite. `assassino` puo' mancare (veleno, fame...)."""
 QUIT_BLOCKERS: Registry[str, Callable[[Any], str | None]] = Registry("quit_blocker")
 """`fn(personaggio) -> chiave del messaggio | None`: una chiave impedisce l'uscita dal gioco (`quit`, `rent`)."""
+SPELL_BLOCKERS: Registry[str, Callable[[Any, Any, Any], str | None]] = Registry("spell_blocker")
+"""`fn(magia, chi_lancia, bersaglio) -> chiave del messaggio | None`: una chiave impedisce la magia, da qualunque parte arrivi (`cast`, pergamene, pozioni, bacchette...)."""
 PROMPT_TOKENS: Registry[str, Callable[[Any], Any]] = Registry("prompt_token")
 """`lettera -> fn(personaggio)`: le lettere in piu' del prompt (`%z`); una lettera non registrata resta com'e'."""
 VITALS_FIELDS: Registry[str, Callable[[Any], dict[str, Any]]] = Registry("vitals_field")
@@ -116,6 +118,19 @@ def death_saved(victim: Any, killer: Any) -> bool:
 def quit_blocker(fn: Callable[[Any], str | None]) -> Callable[[Any], str | None]:
     """Decoratore: registra un controllo che puo' impedire l'uscita dal gioco."""
     return QUIT_BLOCKERS.add(fn)
+
+
+def spell_blocker(fn: Callable[[Any, Any, Any], str | None]) -> Callable[[Any, Any, Any], str | None]:
+    """Decoratore: registra un controllo che puo' impedire una magia."""
+    return SPELL_BLOCKERS.add(fn)
+
+
+def spell_blocked(skill: Any, caster: Any, target: Any) -> bool:
+    """Vero se una regola delle estensioni impedisce `skill` da `caster` su `target`; in quel caso avvisa `caster`."""
+    key = next((k for fn in list(SPELL_BLOCKERS.values()) if (k := fn(skill, caster, target)) is not None), None)
+    if key is not None:
+        caster.message(caster.t(key))
+    return key is not None
 
 
 def prompt_token(letter: str) -> Callable[[Callable[[Any], Any]], Callable[[Any], Any]]:

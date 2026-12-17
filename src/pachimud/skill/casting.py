@@ -7,6 +7,7 @@ from random import randint
 from typing import TYPE_CHECKING, Any
 
 from pachimud.character.enums import Position
+from pachimud.hooks import spell_blocked
 from pachimud.character.saving import is_immortal, is_immortal_mob
 from pachimud.character.soundproof import apply_soundproof
 from pachimud.common.helpers.target import get_character_target
@@ -251,6 +252,8 @@ def cast(ch: Creature, words: tuple[str, ...], mode: str = "cast") -> None:
     if picked is None:
         return
     obj, target = picked
+    if obj is None and spell_blocked(skill, ch, target):  # prima di spendere mana; `run_effects` lo richiede per le altre strade
+        return
     cost = mana_cost(ch, skill)
     if not _concentrate(ch, skill, mode, immortal, cost):
         return
