@@ -443,3 +443,56 @@ def test_find_spell_e_per_prefisso_del_nome_intero() -> None:
     manager = NS(skills={"familiar": spell("familiar")})
     assert find_spell(manager, ("find", "fam"))[0] is not None
     assert find_spell(manager, ("familiar",))[0] is None
+
+
+def _listening(world: Any, room: Any) -> tuple[Character, Mob, list[str]]:
+    said: list[str] = []
+    pg = mage(world, room, player=NS(language="en", t=lambda k, **a: k, send_message=said.append))
+    orco = Mob(srv=world, name="orco", keywords="orco", is_mob=True, hit_points_current=200, hit_points_max=200)
+    orco.room = room
+    world.mobs, world.pcs, world.linkdead = {1: orco}, {}, {}
+    return pg, orco, said
+
+
+@pytest.mark.parametrize(("words", "key"), [((), "usage"), (("xyzzy",), "nothing")])
+def test_cast_senza_parole_o_con_una_magia_sconosciuta(fake_world: Any, words: tuple[str, ...], key: str) -> None:
+    world, room, _ = fake_world
+    pg, _orco, said = _listening(world, room)
+    cast(pg, words)
+    assert said == [f"skills.cast.errors.{key}"] and pg.mana_current == 100
+
+
+def test_cast_su_un_bersaglio_morto_durante_la_concentrazione(fake_world: Any, monkeypatch: Any) -> None:
+    from pachimud.character.enums import Position
+
+    world, room, _ = fake_world
+    pg, orco, said = _listening(world, room)
+    monkeypatch.setattr(casting, "randint", lambda a, b: 1)
+    monkeypatch.setattr(casting, "say_spell", lambda ch, skill: setattr(orco, "position", Position.DEAD))
+    cast(pg, ("magic", "missile", "orco"))
+    assert said == ["skills.cast.errors.dead"] and pg.mana_current == 100
+
+
+def test_mind_in_una_stanza_no_mind(fake_world: Any, monkeypatch: Any) -> None:
+    world, room, _ = fake_world
+    pg, orco, said = _listening(world, room)
+    echoed: list[str] = []
+    room.flags, room.echo = ["NO_MIND"], lambda key, **k: echoed.append(key)
+    monkeypatch.setattr(casting, "randint", lambda a, b: 1)
+    monkeypatch.setattr(casting, "_may_cast", lambda *a: True)
+    cast(pg, ("magic", "missile", "orco"), mode="mind")
+    assert said == ["skills.cast.errors.no_mind"] and echoed == ["skills.cast.room_no_mind"]
+    assert pg.mana_current == 100 and orco.hit_points_current == 200
+
+
+def test_cast_su_una_parola_del_mondo_chiama_l_handler_di_oggetto(fake_world: Any, monkeypatch: Any) -> None:
+    world, room, _ = fake_world
+    pg, _orco, _said = _listening(world, room)
+    skill = spell("armor").model_copy(update={"targets": ["OBJ_WORLD"]})
+    world.skill_manager.skills["armor"] = skill
+    calls: list[tuple[str, int]] = []
+    monkeypatch.setattr(casting, "randint", lambda a, b: 1)
+    monkeypatch.setattr(casting, "run_object_handler", lambda s, ch, word, level: calls.append((word, level)))
+    monkeypatch.setattr(casting, "run_effects", lambda *a: pytest.fail("non deve applicare gli effetti"))
+    cast(pg, ("armor", "spada"))
+    assert calls == [("spada", 10)]

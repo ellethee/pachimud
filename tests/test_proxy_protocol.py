@@ -79,3 +79,17 @@ def test_con_un_socket_vero() -> None:
         return ips
 
     assert asyncio.run(go()) == ["203.0.113.9"]
+
+
+def test_v2_ipv6_famiglia_sconosciuta_e_versione_o_comando_errati() -> None:
+    def header(cmd: int, fam: int, body: bytes) -> bytes:
+        return V2_SIGNATURE + bytes([cmd, fam]) + struct.pack("!H", len(body)) + body
+
+    six = bytes.fromhex("20010db8000000000000000000000001")
+    body6 = six + bytes(16) + struct.pack("!HH", 51000, 6000)
+    assert parse_proxy_header(header(0x21, 0x21, body6)) == ("ok", ("2001:db8::1", 51000), 16 + 36)
+    assert parse_proxy_header(header(0x21, 0x31, body6)) == ("ok", None, 16 + 36)  # famiglia UNIX: nessun indirizzo
+    assert parse_proxy_header(header(0x21, 0x11, b"corto")) == ("ok", None, 16 + 5)  # IPv4 con un corpo troppo corto
+    assert parse_proxy_header(header(0x21, 0x21, body6[:12])) == ("ok", None, 16 + 12)  # IPv6 con un corpo troppo corto
+    assert parse_proxy_header(header(0x31, 0x11, body6))[0] == "bad"  # versione 3
+    assert parse_proxy_header(header(0x22, 0x11, body6))[0] == "bad"  # comando ne' LOCAL ne' PROXY

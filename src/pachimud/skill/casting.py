@@ -216,6 +216,20 @@ def _start_fight_after_cast(ch: Creature, skill: LoaderSkill, target: Creature) 
                 set_fighting(a, b)
 
 
+def _room_forbids(ch: Creature, mode: str) -> bool:
+    """La stanza non ammette questo lancio (`NO_MIND` per `mind`, `NO_MAGIC` per il resto); avvisa chi lancia e chi guarda.
+    Niente mana speso, la copia memorizzata resta."""
+    if mode == "mind":
+        denied = "no_mind" if "NO_MIND" in {f.upper() for f in getattr(ch.room, "flags", ())} else None
+    else:
+        denied = "no_magic" if room_has_flag(ch.room, "NO_MAGIC") else None
+    if denied is None:
+        return False
+    ch.message(ch.t(f"skills.cast.errors.{denied}"))
+    ch.room.echo(f"skills.cast.room_{denied}", exclude=[ch], player=ch.name)
+    return True
+
+
 def cast(ch: Creature, words: tuple[str, ...], mode: str = "cast") -> None:
     """`cast '<magia>' [bersaglio]` (`mode`: `cast`, `recall` per gli stregoni, `mind` per gli psionici): i controlli
     in ordine, poi tiro di riuscita ed effetti."""
@@ -243,13 +257,7 @@ def cast(ch: Creature, words: tuple[str, ...], mode: str = "cast") -> None:
     if target.is_dead:
         ch.message(ch.t("skills.cast.errors.dead"))
         return
-    if mode == "mind" and "NO_MIND" in {f.upper() for f in getattr(ch.room, "flags", ())} and not immortal:
-        ch.message(ch.t("skills.cast.errors.no_mind"))  # stanza senza poteri mentali
-        ch.room.echo("skills.cast.room_no_mind", exclude=[ch], player=ch.name)
-        return
-    if mode != "mind" and room_has_flag(ch.room, "NO_MAGIC") and not immortal:
-        ch.message(ch.t("skills.cast.errors.no_magic"))  # niente mana speso, la copia memorizzata resta
-        ch.room.echo("skills.cast.room_no_magic", exclude=[ch], player=ch.name)
+    if not immortal and _room_forbids(ch, mode):
         return
     ch.message(ch.t("skills.cast.ok"))
     if mode == "recall":

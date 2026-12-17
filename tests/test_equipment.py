@@ -3,6 +3,8 @@
 from fakes import NS
 from typing import Any, cast
 
+import pytest
+
 from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.character import Character
 from pachimud.character.equipment import choose_flag
@@ -531,3 +533,71 @@ def test_un_mob_mangia_e_beve_senza_fame_ne_sete(world: Any) -> None:  # noqa: F
     drink_cmd(m, "boccale")
     assert mead.units < 10
     sip_cmd(m, "boccale")
+
+
+def _mug(units: int = 10, capacity: int = 10, **kw: Any) -> Object:
+    return Object(DrinkConProto(vnum=21, object_type="DRINKCON", capacity=capacity, units=units, liquid="beer", wear_flags=["TAKE"], **kw, **base(keywords="boccale")))
+
+
+def test_bere_un_liquido_che_non_esiste_non_fa_nulla(fake_world: Any) -> None:
+    world, room, _ = fake_world
+    c, said = pg(world, room, hunger=10, thirst=10, drunk=0)
+    world.liquids = {}
+    mug = _mug()
+    c.inventory.append(mug)
+    drink_cmd(c, "boccale")
+    assert mug.units == 10 and (c.hunger, c.thirst, c.drunk) == (10, 10, 0) and said == []
+
+
+def test_bere_avvisa_la_stanza_ma_non_chi_beve(fake_world: Any) -> None:
+    world, room, _ = fake_world
+    c, said = pg(world, room, hunger=10, thirst=10, drunk=0)
+    _other, heard = pg(world, room)
+    c.inventory.append(_mug())
+    sip_cmd(c, "boccale")
+    assert heard == ["commands.actions.sip.room.done"]
+    assert "commands.actions.sip.player.done" in said and "commands.actions.sip.room.done" not in said
+
+
+@pytest.mark.parametrize(
+    ("conditions", "key"),
+    [({"hunger": 10, "thirst": 0, "drunk": 15}, "drunk"), ({"hunger": 24, "thirst": 0, "drunk": 0}, "full")],
+)
+def test_bere_dice_se_si_e_ubriachi_o_sazi(fake_world: Any, conditions: dict[str, int], key: str) -> None:
+    world, room, _ = fake_world
+    c, said = pg(world, room, **conditions)
+    c.inventory.append(_mug())
+    drink_cmd(c, "boccale")
+    assert f"commands.actions.drink.player.{key}" in said
+
+
+@pytest.mark.parametrize("sip", [True, False])
+def test_bere_veleno_avvelena_secondo_la_quantita(fake_world: Any, monkeypatch: Any, sip: bool) -> None:
+    from pachimud.command import equipment as module
+
+    world, room, _ = fake_world
+    c, said = pg(world, room, hunger=10, thirst=10, drunk=0)
+    doses: list[int] = []
+    monkeypatch.setattr(module, "apply_poison", lambda ch, amount: doses.append(amount))
+    mug = _mug(poisoned=True)
+    c.inventory.append(mug)
+    (sip_cmd if sip else drink_cmd)(c, "boccale")
+    assert doses == [3 if sip else (10 - mug.units) * 3]
+    assert "commands.actions.drink.player.strange" in said
+
+
+@pytest.mark.parametrize(("capacity", "kept"), [(10, False), (20, True)])
+def test_un_recipiente_vuoto_si_butta_solo_se_piccolo(fake_world: Any, capacity: int, kept: bool) -> None:
+    world, room, _ = fake_world
+    c, _said = pg(world, room, hunger=10, thirst=10, drunk=0)
+    mug = _mug(units=1, capacity=capacity)
+    c.inventory.append(mug)
+    sip_cmd(c, "boccale")
+    assert mug.units == 0 and (mug in c.inventory) is kept
+
+
+def test_move_to_room_verso_una_stanza_che_non_esiste_non_sposta(fake_world: Any) -> None:
+    world, room, _ = fake_world
+    c, said = pg(world, room)
+    c.move_to_room(999)
+    assert c.room is room and said == ["commands.movement.move.errors.no_exit"]

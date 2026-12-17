@@ -587,14 +587,7 @@ class Creature(Syncable):
             engine.greet(room, self)  # trigger `greet` dei mob presenti, dopo che chi arriva ha visto la stanza
 
             on_enter(self, room)  # obiettivi `visit` delle quest
-
-            for companion in companions:
-                if companion in followers and direction and (direction.upper() in Direction.__members__ or direction.lower() in old.extra_exits):
-                    from pachimud.command.movement import move  # in funzione: rompe un ciclo di import
-
-                    move(companion, direction)  # i seguaci pagano costo, terreno, zona e trappole come chi cammina da solo
-                else:
-                    companion.move_to_room(room_vnum, direction)
+            _bring(companions, followers, old, room_vnum, direction)
 
     def take_damage(self, amount: int) -> bool:
         """Toglie `amount` punti ferita; a 0 la creatura muore. Ritorna `True` se e' morta."""
@@ -766,3 +759,14 @@ def is_player(ch: Creature) -> TypeGuard[Character]:
 def has_skills(ch: Creature) -> TypeGuard[Character]:
     """True se `ch` ha le percentuali di abilita' (`skill_percentages`): i giocatori si', i mob no."""
     return hasattr(ch, "skill_percentages")
+
+
+def _bring(companions: list[Creature], followers: list[Creature], old: "Room", room_vnum: int, direction: str | None) -> None:
+    """Porta in `room_vnum` chi era con chi si e' mosso da `old`: i seguaci camminano da soli, cavalcatura e cavaliere vengono spostati."""
+    for companion in companions:
+        if companion in followers and direction and (direction.upper() in Direction.__members__ or direction.lower() in old.extra_exits):
+            from pachimud.command.movement import move  # in funzione: rompe un ciclo di import
+
+            move(companion, direction)  # i seguaci pagano costo, terreno, zona e trappole come chi cammina da solo
+        else:
+            companion.move_to_room(room_vnum, direction)

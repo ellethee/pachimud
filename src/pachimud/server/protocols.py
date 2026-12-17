@@ -44,17 +44,25 @@ MAX_V1 = 107
 def parse_proxy_header(data: bytes) -> tuple[str, tuple[str, int] | None, int]:
     """Legge l'intestazione del protocollo PROXY (v1 testo o v2 binario) all'inizio di `data`: `("ok", (ip, porta) o None, byte usati)`
     (`None` per `LOCAL`/`UNKNOWN`: nessun indirizzo), `("more", None, 0)` se manca ancora qualcosa, `("bad", None, 0)` se non e' PROXY."""
-    if data.startswith(b"PROXY "):
-        end = data.find(b"\r\n", 0, MAX_V1)
-        if end < 0:
-            return ("more", None, 0) if len(data) < MAX_V1 else ("bad", None, 0)
-        parts = data[:end].decode("ascii", "replace").split(" ")
-        if len(parts) >= 6 and parts[1] in ("TCP4", "TCP6") and parts[5].isdigit():
-            try:
-                return "ok", (str(ipaddress.ip_address(parts[2])), int(parts[4])), end + 2
-            except ValueError:
-                return "bad", None, 0
-        return ("ok", None, end + 2) if parts[1:2] == ["UNKNOWN"] else ("bad", None, 0)
+    return _parse_proxy_v1(data) if data.startswith(b"PROXY ") else _parse_proxy_v2(data)
+
+
+def _parse_proxy_v1(data: bytes) -> tuple[str, tuple[str, int] | None, int]:
+    """L'intestazione v1 (una riga di testo che inizia per `PROXY `); ritorna come `parse_proxy_header`."""
+    end = data.find(b"\r\n", 0, MAX_V1)
+    if end < 0:
+        return ("more", None, 0) if len(data) < MAX_V1 else ("bad", None, 0)
+    parts = data[:end].decode("ascii", "replace").split(" ")
+    if len(parts) >= 6 and parts[1] in ("TCP4", "TCP6") and parts[5].isdigit():
+        try:
+            return "ok", (str(ipaddress.ip_address(parts[2])), int(parts[4])), end + 2
+        except ValueError:
+            return "bad", None, 0
+    return ("ok", None, end + 2) if parts[1:2] == ["UNKNOWN"] else ("bad", None, 0)
+
+
+def _parse_proxy_v2(data: bytes) -> tuple[str, tuple[str, int] | None, int]:
+    """L'intestazione v2 (binaria, inizia per `V2_SIGNATURE`); ritorna come `parse_proxy_header`."""
     if len(data) < 16 and (V2_SIGNATURE.startswith(data[:12]) or b"PROXY ".startswith(data)):
         return "more", None, 0
     if data[:12] != V2_SIGNATURE:

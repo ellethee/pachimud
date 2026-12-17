@@ -6,6 +6,7 @@ from random import randint
 from pachimud.object.schema.loader_object import DrinkConProto
 from pachimud.character import equipment as eq
 from pachimud.character.creature import Creature
+from pachimud.character.liquids import Liquid
 from pachimud.character.look import object_marks
 from pachimud.character.saving import is_immortal
 from pachimud.object.enums import ObjectWearPosition as P
@@ -241,20 +242,7 @@ def _drink(ch: Creature, item: Object, fountain: bool, sip: bool = False) -> Non
     amount = 1 if sip else (25 - max(0, condition(ch, "thirst"))) // liquid.drunk if liquid.drunk > 0 else randint(3, 10)
     if not fountain:
         amount = min(amount, item.units)
-    name = liquid.name(_lang(ch), getattr(getattr(ch.srv, "cfg", None), "default_language", "en"))
-    ch.message(
-        ch.t("commands.actions.sip.player.done" if sip else "commands.actions.drink.player.done", liquid=name)
-    )
-    for other in ch.room.characters_present:
-        if other is not ch:
-            other.message(
-                other.t(
-                    "commands.actions.sip.room.done" if sip else "commands.actions.drink.room.done",
-                    player=ch.name,
-                    object=item.short_description,
-                    liquid=liquid.name(_lang(other), "en"),
-                )
-            )
+    _announce_drink(ch, item, liquid, "sip" if sip else "drink")
     for attr, per_unit in (("drunk", liquid.drunk), ("hunger", liquid.full), ("thirst", liquid.thirst)):
         gain_condition(ch, attr, int(per_unit * amount / 4))  # divisione intera del C: verso lo zero
     if condition(ch, "drunk") > 10:
@@ -264,15 +252,34 @@ def _drink(ch: Creature, item: Object, fountain: bool, sip: bool = False) -> Non
     if condition(ch, "hunger") > 20:
         ch.message(ch.t("commands.actions.drink.player.full"))
     if not fountain:
-        if item.is_poisoned:
-            ch.qrm(
-                to_me="commands.actions.drink.player.strange", to_room="commands.actions.drink.room.strange"
+        _drink_from_container(ch, item, amount, 3 if sip else amount * 3)
+
+
+def _announce_drink(ch: Creature, item: Object, liquid: Liquid, verb: str) -> None:
+    """Dice a chi beve e a chi e' nella stanza cosa si beve (`verb`: `drink` o `sip`), ciascuno nella sua lingua."""
+    name = liquid.name(_lang(ch), getattr(getattr(ch.srv, "cfg", None), "default_language", "en"))
+    ch.message(ch.t(f"commands.actions.{verb}.player.done", liquid=name))
+    for other in ch.room.characters_present:
+        if other is not ch:
+            other.message(
+                other.t(
+                    f"commands.actions.{verb}.room.done",
+                    player=ch.name,
+                    object=item.short_description,
+                    liquid=liquid.name(_lang(other), "en"),
+                )
             )
-            apply_poison(ch, 3 if sip else amount * 3)
-        if not getattr(item.proto, "permanent", False):
-            _remove_liquid(item, amount)
-        if item.units <= 0 and item.proto_as(DrinkConProto).capacity < 20 and item in ch.inventory:
-            ch.inventory.remove(item)  # una piccola fiala si butta via quando e' vuota
+
+
+def _drink_from_container(ch: Creature, item: Object, amount: int, poison: int) -> None:
+    """Cio' che vale per un recipiente e non per una fontana: veleno (`poison`), unita' tolte, fiala vuota buttata."""
+    if item.is_poisoned:
+        ch.qrm(to_me="commands.actions.drink.player.strange", to_room="commands.actions.drink.room.strange")
+        apply_poison(ch, poison)
+    if not getattr(item.proto, "permanent", False):
+        _remove_liquid(item, amount)
+    if item.units <= 0 and item.proto_as(DrinkConProto).capacity < 20 and item in ch.inventory:
+        ch.inventory.remove(item)  # una piccola fiala si butta via quando e' vuota
 
 
 def _remove_liquid(item: Object, amount: int) -> None:
