@@ -105,7 +105,7 @@ async def run_server(cfg_path: str) -> int:
         encoding_errors="replace",
         timeout=pymud_server.cfg.idle_timeout,
         compression=pymud_server.cfg.protocols.mccp,  # MCCP2: lo offre a chi lo chiede (mai dentro TLS)
-        protocol_factory=proxied_server(pymud_server.cfg.protocols.proxy_protocol_from) if pymud_server.cfg.protocols.proxy_protocol_from else TelnetServerMccp2,  # non MCCP3: in telnetlib3 5.0.2 perde dati (`server/protocols.py`)
+        protocol_factory=proxied_server(pymud_server.cfg.protocols.proxy_protocol_from) if pymud_server.cfg.protocols.proxy_protocol_from else TelnetServerMccp2,  # non MCCP3: rompe il client di telnetlib3 (`server/protocols.py`)
     )
     pymud_server.ticker = ticker_obj = Ticker(pymud_server)
     if (metrics_every := int(pymud_server.cfg.logging.get("metrics_interval", METRICS_INTERVAL))) > 0:

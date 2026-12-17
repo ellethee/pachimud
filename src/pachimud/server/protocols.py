@@ -29,10 +29,10 @@ class _WriterNoMccp3(WriterType):
 
 
 class TelnetServerMccp2(TelnetServer):
-    """Il server di telnetlib3 con `compression=True` offre MCCP2 e MCCP3; questo solo MCCP2. MCCP3 di telnetlib3 5.0.2 perde dati: il
-    server attiva la decompressione solo a fine pacchetto (i byte compressi che arrivano insieme a `IAC SB MCCP3 IAC SE` li legge in
-    chiaro, poi `MCCP3 decompression error`) e il suo client manda in chiaro le risposte che seguono `SB MCCP3` nello stesso pacchetto.
-    MCCP3 comprime solo quello che scrive il giocatore, poco: senza non si perde nulla (docs/sicurezza.md, «MCCP2»)."""
+    """Il server di telnetlib3 con `compression=True` offre MCCP2 e MCCP3; questo solo MCCP2. Fino a telnetlib3 5.0.3 compresa il suo
+    client, avviato MCCP3, manda in chiaro le risposte che seguono `SB MCCP3` nello stesso pacchetto: il server non riesce a
+    decomprimerle e chiude la connessione (in 5.0.2 sbagliava anche il server). MCCP3 comprime solo quello che scrive il giocatore,
+    poco: senza non si perde nulla (docs/sicurezza.md, «MCCP2»)."""
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(writer_factory_encoding=_WriterNoMccp3, **kwargs)

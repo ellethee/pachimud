@@ -83,12 +83,12 @@ solo se il client risponde `DO`; chi non lo negozia riceve testo in chiaro come 
 L'offerta parte solo se il client ha accettato almeno un'opzione all'inizio (così fa `telnetlib3`): a un client che rifiuta
 `TTYPE` e non accetta altro MCCP2 non viene proposto, e riceve testo in chiaro.
 
-**MCCP3** (il client comprime quello che scrive) non e' offerto, e a un `DO MCCP3` il server risponde `WONT`: in `telnetlib3`
-5.0.2 perde dati. Il server attiva la decompressione solo a fine pacchetto, quindi i byte compressi che arrivano insieme a
-`IAC SB MCCP3 IAC SE` li legge in chiaro e poi chiude la decompressione (`MCCP3 decompression error` nel log, il giocatore non riceve
-piu' risposta); il client di `telnetlib3` a sua volta manda in chiaro le risposte che seguono `SB MCCP3` nello stesso pacchetto. Con il
-server vero e il client di `telnetlib3` succedeva in 26 connessioni su 60. Quello che scrive un giocatore e' poco: senza MCCP3 non si
-perde nulla (`server/protocols.py`, `TelnetServerMccp2`; test in `tests/integration/test_mccp.py`).
+**MCCP3** (il client comprime quello che scrive) non e' offerto, e a un `DO MCCP3` il server risponde `WONT`. Il client di
+`telnetlib3`, fino alla 5.0.3 compresa, avvia la compressione ma manda in chiaro le risposte che seguono `IAC SB MCCP3 IAC SE` nello
+stesso pacchetto: il server non riesce a decomprimerle (`MCCP3 decompression error` nel log) e chiude la connessione. Provato col server
+vero e la 5.0.3: 24 connessioni su 40. Il lato server, che nella 5.0.2 perdeva a sua volta i dati, nella 5.0.3 e' corretto: un client
+scritto secondo la specifica funziona (40 su 40). Quello che scrive un giocatore e' poco: senza MCCP3 non si perde nulla
+(`server/protocols.py`, `TelnetServerMccp2`; test in `tests/integration/test_mccp.py`).
 
 ### Non attivi
 

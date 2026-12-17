@@ -6,7 +6,7 @@ Cose che PachiMud **non fa di proposito**: non sono lavoro da fare, e dove serve
 | Scelta | Perche' e cosa fare |
 |---|---|
 | Niente TLS nativo | Si mette davanti un terminatore TLS (stunnel, HAProxy, nginx `stream`); con `protocols.proxy_protocol_from` il server recupera l'IP vero (`docs/sicurezza.md`). |
-| Niente MSDP, websocket, webclient, MCCP3 | GMCP copre i dati (`docs/gmcp.md`); MCCP3 perde dati in telnetlib3 5.0.2 (`docs/sicurezza.md`); un webclient e' un progetto a parte. |
+| Niente MSDP, websocket, webclient, MCCP3 | GMCP copre i dati (`docs/gmcp.md`); MCCP3 rompe la connessione col client di telnetlib3 (`docs/sicurezza.md`); un webclient e' un progetto a parte. |
 | Niente Prometheus/OpenTelemetry, log JSON, metriche fra gli avvii | Servono una dipendenza e una porta da proteggere: bastano `perf.stats` e la riga `Metriche:` nel log (`docs/osservabilita.md`). |
 | Limite di richieste di `livectl` per connessione, non globale | E' un canale per pochi strumenti fidati su un socket Unix (`docs/livectl-pachimud.md`). |
 | Un solo thread di CPU | Architettura `asyncio`; il costo per spettatore nelle stanze affollate si riapre solo con molti giocatori (`docs/prestazioni.md`). |
