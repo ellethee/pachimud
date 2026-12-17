@@ -73,6 +73,10 @@ nav:
       - Sicurezza e protocolli: sicurezza.md
       - Osservabilità: osservabilita.md
       - Scelte di progetto: scelte-di-progetto.md
+  - Come si fa:
+      - Una classe nuova: howto/classe.md
+      - Un'estensione: howto/estensione.md
+      - Portare un mondo da Diku: howto/diku.md
   - Contenuti:
       - Creare e controllare: contenuti.md
       - Trigger: trigger.md
