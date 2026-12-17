@@ -10,7 +10,6 @@ from typing import Any
 
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.api import IMPLEMENTOR, async_command, requires_level
 from pachimud.extras.clan.models import Clan, ClanMember
 from pachimud.extras.clan import rules, service
@@ -55,7 +54,7 @@ def _title(clan: Clan, kind: str, level: int) -> str:
     return clan.titles.get(kind, {}).get(str(level), "")
 
 
-@async_command("clanlist", min_position=Position.DEAD, aliases=("cllista",))
+@async_command("clanlist")
 async def clanlist(character: Creature, *_: str) -> None:
     """Elenca i clan, con sigla, membri e gloria. (cllista)
     usage: clanlist
@@ -69,7 +68,7 @@ async def clanlist(character: Creature, *_: str) -> None:
         for c, n in clans))
 
 
-@async_command("claninfo", min_position=Position.DEAD, aliases=("clinfo",))
+@async_command("claninfo")
 async def claninfo(character: Creature, *_: str) -> None:
     """Informazioni sul proprio clan e sulla propria posizione. (clinfo)
     usage: claninfo
@@ -97,7 +96,7 @@ async def claninfo(character: Creature, *_: str) -> None:
     character.tell(*lines)
 
 
-@async_command("clanleave", min_position=Position.DEAD, aliases=("clesci",))
+@async_command("clanleave")
 async def clanleave(character: Creature, *_: str) -> None:
     """Abbandona il proprio clan. (clesci)
     usage: clanleave
@@ -110,7 +109,7 @@ async def clanleave(character: Creature, *_: str) -> None:
     character.message(character.t(f"{P}.leave.done", clan=clan.name))
 
 
-@async_command("clanadd", min_position=Position.DEAD, aliases=("claggiungi",))
+@async_command("clanadd")
 async def clanadd(character: Creature, *words: str) -> None:
     """Aggiunge un personaggio al clan come aspirante (livello sociale 1 o 2). (claggiungi)
     usage: clanadd <nome>
@@ -124,7 +123,7 @@ async def clanadd(character: Creature, *words: str) -> None:
         await service.diary_add(_srv(character), ctx[1].id, _note(character, "added", name=words[0].capitalize()))
 
 
-@async_command("clanmerc", min_position=Position.DEAD, aliases=("clmercenario",))
+@async_command("clanmerc")
 async def clanmerc(character: Creature, *words: str) -> None:
     """Aggiunge un personaggio come mercenario fino al prossimo riavvio (livello sociale 1 o 2). (clmercenario)
     usage: clanmerc <nome>
@@ -138,7 +137,7 @@ async def clanmerc(character: Creature, *words: str) -> None:
         await service.diary_add(_srv(character), ctx[1].id, _note(character, "mercenary", name=words[0].capitalize()))
 
 
-@async_command("clanremove", min_position=Position.DEAD, aliases=("cltogli",))
+@async_command("clanremove")
 async def clanremove(character: Creature, *words: str) -> None:
     """Toglie un membro dal clan, anche se non e' collegato (comandanti). (cltogli)
     usage: clanremove <nome>
@@ -160,7 +159,7 @@ async def clanremove(character: Creature, *words: str) -> None:
         await service.diary_add(_srv(character), clan.id, _note(character, "removed", name=target[0].name))
 
 
-@async_command("clanlevel", min_position=Position.DEAD, aliases=("clcambia",))
+@async_command("clanlevel")
 async def clanlevel(character: Creature, *words: str) -> None:
     """Cambia il livello sociale o militare di un membro (comandanti). (clcambia)
     usage: clanlevel <nome> <livello 1-10> <sociale|militare>
@@ -175,7 +174,7 @@ async def clanlevel(character: Creature, *words: str) -> None:
         await service.diary_add(_srv(character), ctx[1].id, _note(character, kind, name=words[0].capitalize(), level=level))
 
 
-@async_command("clantitle", min_position=Position.DEAD, aliases=("cltitolo",))
+@async_command("clantitle")
 async def clantitle(character: Creature, *words: str) -> None:
     """Imposta il titolo di un livello di clan, anche con codici colore (comandanti). (cltitolo)
     usage: clantitle <livello 1-10> <sociale|militare> <titolo>
@@ -191,7 +190,7 @@ async def clantitle(character: Creature, *words: str) -> None:
     character.message(character.t(f"{P}.title.done", level=level, title=text))
 
 
-@async_command("clanvote", min_position=Position.DEAD, aliases=("clvoto",))
+@async_command("clanvote")
 async def clanvote(character: Creature, *words: str) -> None:
     """Vota un comandante come Capoclan (livello sociale 1 o 2). (clvoto)
     usage: clanvote <nome>
@@ -204,7 +203,7 @@ async def clanvote(character: Creature, *words: str) -> None:
     _fail(character, await service.set_vote(_srv(character), ctx[0], words[0]), "vote.done", name=words[0].capitalize())
 
 
-@async_command("clanshout", min_position=Position.RESTING, aliases=("clurlo",))
+@async_command("clanshout")
 async def clanshout(character: Creature, *words: str) -> None:
     """Urla l'urlo del clan a tutti, o (il Capoclan) lo imposta. (clurlo)
     usage: clanshout | clanshout imposta <testo>
@@ -229,7 +228,7 @@ async def clanshout(character: Creature, *words: str) -> None:
             person.tell(person.t(f"{P}.shout.said", name=character.name, clan=clan.name, text=clan.shout))
 
 
-@async_command("clansay", min_position=Position.DEAD, aliases=("cldico",))
+@async_command("clansay")
 async def clansay(character: Creature, *words: str) -> None:
     """Parla a tutti i membri del clan collegati (aspiranti esclusi); serve gloria 30. (cldico)
     usage: clansay <frase>
@@ -250,7 +249,7 @@ async def clansay(character: Creature, *words: str) -> None:
                 p.tell(p.t(f"{P}.say.said", name=character.name, text=text))
 
 
-@async_command("noclan", min_position=Position.DEAD)
+@async_command("noclan")
 async def noclan(character: Creature, *_: str) -> None:
     """Disattiva o riattiva l'ascolto del canale di clan.
     usage: noclan
@@ -264,7 +263,7 @@ async def noclan(character: Creature, *_: str) -> None:
     character.message(character.t(f"{P}.channel.{'muted' if on else 'listening'}"))
 
 
-@async_command("clandiary", min_position=Position.DEAD, aliases=("cldiario",))
+@async_command("clandiary")
 async def clandiary(character: Creature, *words: str) -> None:
     """Legge il diario di clan (la prima nota non letta, la nota <n>, o `letto`); il Capoclan vi scrive con `scrivi`. (cldiario)
     usage: clandiary [n | letto | scrivi]
@@ -303,7 +302,7 @@ async def clandiary(character: Creature, *words: str) -> None:
 # --- Immortali ---------------------------------------------------------------------------------------------------------
 
 
-@async_command("clanfound", min_position=Position.DEAD)
+@async_command("clanfound")
 @requires_level(IMPLEMENTOR)
 async def clanfound(character: Creature, *words: str) -> None:
     """Immortali: fonda un clan con un Capoclan (gli altri membri li aggiunge lui con `clanadd`).
@@ -315,7 +314,7 @@ async def clanfound(character: Creature, *words: str) -> None:
         _fail(character, await service.found(_srv(character), words[0], " ".join(words[2:]), words[1]), "found.done", tag=words[0])
 
 
-@async_command("clandisband", min_position=Position.DEAD)
+@async_command("clandisband")
 @requires_level(IMPLEMENTOR)
 async def clandisband(character: Creature, *words: str) -> None:
     """Immortali: scioglie un clan.
@@ -327,7 +326,7 @@ async def clandisband(character: Creature, *words: str) -> None:
         _fail(character, await service.disband(_srv(character), words[0]), "found.disbanded", tag=words[0])
 
 
-@async_command("clanglory", min_position=Position.DEAD)
+@async_command("clanglory")
 @requires_level(IMPLEMENTOR)
 async def clanglory(character: Creature, *words: str) -> None:
     """Immortali: aggiunge (o toglie, con un numero negativo) punti gloria a un clan.

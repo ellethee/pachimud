@@ -6,7 +6,6 @@ from pachimud.api import async_command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.clanwar import service
 
 GROUP = "clanwar"
@@ -14,7 +13,7 @@ GROUP_DESCRIPTION = "Guerre di clan"
 P = f"commands.{GROUP}"
 
 
-@async_command("clanwar", aliases=("clguerra",), min_position=Position.RESTING)
+@async_command("clanwar")
 async def clanwar(character: Creature, *words: str) -> None:
     """Guerra di clan: `clanwar <sigla> <ore>` dichiara guerra a un clan (Cerchio di Guerra, inizio fra 48 ore +-4); `clanwar yes|no` risponde alla dichiarazione; senza argomenti mostra lo stato.
     usage: clanwar [<sigla> <ore> | yes | no]

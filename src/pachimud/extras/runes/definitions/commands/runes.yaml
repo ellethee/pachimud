@@ -1,0 +1,8 @@
+# Alias, posizione minima e attesa dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  runes: {min_position: DEAD}
+  runed: {aliases: [runati], min_position: DEAD}
+  sacrifice: {aliases: [sacrifico], min_position: RESTING}
+  giverunes: {min_position: DEAD}
+  runeobject: {min_position: DEAD}
+  runemount: {aliases: [runacavalcatura], min_position: RESTING}

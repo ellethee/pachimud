@@ -6,7 +6,6 @@ from __future__ import annotations
 from pachimud.api import command
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.challenge import service as duel
 
 GROUP = "duel"
@@ -19,7 +18,7 @@ def _online(ch: Character, name: str) -> Character | None:
     return next((c for c in duel._everyone_online(ch.srv) if c.name.lower().startswith(name.lower())), None)
 
 
-@command("challenge", aliases=("sfida",), min_position=Position.RESTING)
+@command("challenge")
 def challenge(character: Creature, *words: str) -> None:
     """Sfide uno contro uno: `challenge <pg> <oggetto in palio>` (lancia, accetta, conferma), `info`, `time`, `stats`, `ranking`.
     usage: challenge <pg> <oggetto> | info | time | stats | ranking

@@ -1,0 +1,5 @@
+# Alias, posizione minima e attesa dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  devote: {aliases: [devoto], min_position: RESTING}
+  tribute: {aliases: [tributo, sacrifica], min_position: RESTING}
+  invoke: {aliases: [invoca, prega], min_position: RESTING}

@@ -5,7 +5,6 @@ from __future__ import annotations
 from pachimud.api import command
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.expedition import service
 
 GROUP = "expedition"
@@ -13,7 +12,7 @@ GROUP_DESCRIPTION = "Spedizioni di clan"
 P = f"commands.{GROUP}"
 
 
-@command("expedition", aliases=("spedizione",), min_position=Position.RESTING)
+@command("expedition")
 def expedition(character: Creature, *words: str) -> None:
     """Spedizione di clan: `expedition <id>` la lancia (Cerchio di Comando), `expedition join` vi si unisce, `expedition end` la chiude (Cerchio di Comando); senza argomenti mostra lo stato.
     usage: expedition [<id> | join | end]

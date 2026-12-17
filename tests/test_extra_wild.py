@@ -3,7 +3,7 @@
 import importlib
 from collections.abc import Iterator
 from pathlib import Path
-from fakes import NS
+from fakes import NS, command_yaml
 from typing import Any
 
 import pytest
@@ -43,7 +43,8 @@ def extension() -> Iterator[None]:
     for name in ("commands", "setup"):
         importlib.reload(importlib.import_module(f"pachimud.extras.wild.{name}"))
     extension_module.register()
-    yield
+    with command_yaml(extension_module):
+        yield
     registries.restore(snap)
 
 

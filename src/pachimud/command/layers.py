@@ -169,7 +169,21 @@ def _reconcile(cmd: CommandWithInfos, meta: Meta) -> None:
             else:
                 log.warning("Alias '%s' di '%s' gia' del comando '%s': non registrato", alias, cmd.name, COMMANDS[alias.lower()].name)
         cmd.hard_aliases = tuple(kept)
+        _place_aliases(cmd)
     cmd.aliases = (*cmd.hard_aliases, *weak)
+
+
+def _place_aliases(cmd: CommandWithInfos) -> None:
+    """Mette gli alias propri di `cmd` subito dopo il suo nome, come quelli del decoratore: le abbreviazioni scelgono il primo che combacia,
+    e un alias dato da un YAML di estensione altrimenti finirebbe in coda."""
+    own = {a.lower() for a in cmd.hard_aliases}
+    items = [(k, v) for k, v in COMMANDS.items() if v is not cmd or k not in own]
+    at = next((i for i, (k, v) in enumerate(items) if k == cmd.name and v is cmd), None)
+    if at is None:
+        return
+    items[at + 1:at + 1] = [(a.lower(), cmd) for a in cmd.hard_aliases]
+    COMMANDS.clear()
+    COMMANDS.update(items)
 
 
 def _forget_stale_aliases() -> None:

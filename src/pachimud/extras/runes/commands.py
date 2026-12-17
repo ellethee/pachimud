@@ -13,7 +13,6 @@ from pachimud.api import async_command, command, ext_of, requires_level
 from pachimud.character import equipment as eq
 from pachimud.character.character import Character, cap_counter
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.character.saving import is_immortal
 from pachimud.common.helpers.target import find_item
 from pachimud.command.wiz import IMPLEMENTOR, _find_char
@@ -26,7 +25,7 @@ GROUP_DESCRIPTION = "Rune"
 P = f"commands.{GROUP}"
 
 
-@command("runes", min_position=Position.DEAD)
+@command("runes")
 def runes(character: Creature, *_: str) -> None:
     """Le rune accumulate e quanti oggetti runati hai. (rune)
     usage: runes
@@ -34,7 +33,7 @@ def runes(character: Creature, *_: str) -> None:
     character.message(character.t(f"{P}.show", runes=state.runes if (state := ext_of(character, "runes")) else 0, objects=len(runed_objects(character))))
 
 
-@command("runed", aliases=("runati",), min_position=Position.DEAD)
+@command("runed")
 def runed(character: Creature, *_: str) -> None:
     """Elenca i tuoi oggetti runati. (runati)
     usage: runed
@@ -44,7 +43,7 @@ def runed(character: Creature, *_: str) -> None:
     character.tell(character.t(f"{P}.runed.header"), *lines)
 
 
-@command("sacrifice", aliases=("sacrifico",), min_position=Position.RESTING)
+@command("sacrifice")
 def sacrifice(character: Creature, *words: str) -> None:
     """Sacrifica un oggetto agli Immortali, senza ritorno (in inventario o a terra); un oggetto personale solo il proprietario, uno
     di clan solo i membri. (sacrifico)
@@ -69,7 +68,7 @@ def sacrifice(character: Creature, *words: str) -> None:
         ch.qrm(to_me=f"{P}.sacrifice.me", to_room=f"{P}.sacrifice.room", params={"what": item.short_description})
 
 
-@async_command("giverunes", min_position=Position.DEAD)
+@async_command("giverunes")
 @requires_level(IMPLEMENTOR)
 async def giverunes(character: Creature, *words: str) -> None:
     """Immortali: dà (o toglie, con un numero negativo) rune a un giocatore connesso.
@@ -87,7 +86,7 @@ async def giverunes(character: Creature, *words: str) -> None:
         await target.save_instance()
 
 
-@command("runeobject", min_position=Position.DEAD)
+@command("runeobject")
 @requires_level(IMPLEMENTOR)
 def runeobject(character: Creature, *words: str) -> None:
     """Immortali: runa un oggetto che un giocatore ha con se', rendendolo suo (solo se runabile).
@@ -103,7 +102,7 @@ def runeobject(character: Creature, *words: str) -> None:
         character.message(character.t(f"{P}.rune.done", object=item.short_description, player=target.name))
 
 
-@async_command("runemount", aliases=("runacavalcatura",), min_position=Position.RESTING)
+@async_command("runemount")
 async def runemount(character: Creature, *_: str) -> None:
     """Spende una runa sulla cavalcatura personale in circolazione: punti ferita e movimento in piu', per sempre. (runacavalcatura)
     usage: runemount

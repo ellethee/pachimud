@@ -101,6 +101,9 @@ def test_the_yaml_overrides_the_decorator_and_plus_minus_are_relative_to_it(tmp_
 
         assert zorp.aliases == ("zz", "zp") and zorp.min_position == Position.STANDING
         layers.apply_command_definitions([PACKAGED, extra])
+        order = list(COMMANDS)
+        at = order.index("zorp")  # gli alias dati dal YAML stanno subito dopo il nome: l'ordine decide le abbreviazioni
+        assert order[at:at + 3] == ["zorp", "zp", "zorpa"] and at < order.index("quux")
         assert zorp.aliases == ("zp", "zorpa") and "zz" not in COMMANDS and COMMANDS["zorpa"] is zorp and zorp.min_position == Position.SLEEPING
         assert (quux.min_level, zap.min_level) == (9, 1)
         weak, said = person(level=5)

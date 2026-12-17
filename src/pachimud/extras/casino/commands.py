@@ -6,7 +6,6 @@ from pachimud.api import command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.casino import service
 from pachimud.spec.registry import spec_of
 
@@ -15,7 +14,7 @@ GROUP_DESCRIPTION = "Casa da gioco"
 P = f"commands.{GROUP}"
 
 
-@command("play", aliases=("gioca",), min_position=Position.RESTING)
+@command("play")
 def play(character: Creature, *words: str) -> None:
     """Gioca alla slot machine della casa da gioco con una puntata in oro (di serie la minima).
     usage: play [puntata]

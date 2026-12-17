@@ -1,6 +1,8 @@
 """Sostituti per i test: un `NS(...)` che il controllo dei tipi accetta al posto di qualunque oggetto del motore."""
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from types import SimpleNamespace
 from typing import Any
 
@@ -27,3 +29,14 @@ def races() -> dict[str, Any]:
         _RACES.update({k: BaseRace(race_id=k, kinds=v) for k, v in extra.items()})
         _RACES["fish"] = BaseRace(race_id="fish", kinds=("animal",), aquatic=True)
     return dict(_RACES)
+
+
+@contextmanager
+def command_yaml(extension: Any) -> Iterator[None]:
+    """Applica i `definitions/commands/*.yaml` dell'estensione (alias, posizione, attesa) come fa il server; alla fine tornano gli strati di prima."""
+    from pathlib import Path
+
+    from pachimud.command import layers
+
+    with layers.trial([layers.PACKAGED, Path(extension.definitions_path)]):
+        yield

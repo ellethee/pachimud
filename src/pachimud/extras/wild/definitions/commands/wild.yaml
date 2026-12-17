@@ -1,5 +1,7 @@
 commands:
-  wildlink: {min_level: 53}
+  location: {aliases: [posizione]}
+  surroundings: {aliases: [dintorni]}
+  wildlink: {aliases: [ingressowild], min_position: STANDING, min_level: 53}
   northeast:
     type: move
     group: wild

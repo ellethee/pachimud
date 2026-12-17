@@ -7,7 +7,6 @@ from typing import Any
 from pachimud.api import command
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.character.saving import max_level
 from pachimud.object.object import Object
 
@@ -44,7 +43,7 @@ def pick(inventory: list[Object], wanted: list[int]) -> list[Object] | None:
     return chosen
 
 
-@command("brew", aliases=("distilla",), min_position=Position.STANDING, waits=True)
+@command("brew")
 def brew(character: Creature, *words: str) -> None:
     """Distilla una pozione da una ricetta, consumando gli ingredienti (senza argomenti: l'elenco delle ricette).
     usage: brew [ricetta]

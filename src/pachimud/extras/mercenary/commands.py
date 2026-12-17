@@ -4,7 +4,6 @@ I nomi italiani sono alias in `aliases` del decoratore; le regole stanno in `ser
 
 from pachimud.api import command
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.mercenary import service
 
 
@@ -13,7 +12,7 @@ GROUP_DESCRIPTION = "Mercenari"
 P = f"commands.{GROUP}"
 
 
-@command("hire", aliases=("assoldo",), min_position=Position.STANDING)
+@command("hire")
 def hire(character: Creature, *words: str) -> None:
     """All'agenzia dei mercenari ingaggia un mercenario: paghi subito la prima ora piu' la tassa di assoldo, poi ogni ora-mud.
     usage: hire <mercenario>
@@ -27,7 +26,7 @@ def hire(character: Creature, *words: str) -> None:
     character.message(character.t(f"{P}.hire.{outcome}", name=mob.short_description if mob else words[0], cost=cost, max=service.MAX_ONLINE))
 
 
-@command("mercenaries", aliases=("mercenari",), min_position=Position.RESTING)
+@command("mercenaries")
 def mercenaries(character: Creature) -> None:
     """Mostra i mercenari che hai assoldato (costo e ore di servizio rimaste) e, all'agenzia, quelli disponibili.
     usage: mercenaries
@@ -38,7 +37,7 @@ def mercenaries(character: Creature) -> None:
     character.tell(*lines)
 
 
-@command("dismiss", aliases=("congedo",), min_position=Position.RESTING)
+@command("dismiss")
 def dismiss(character: Creature, *words: str) -> None:
     """Licenzia un mercenario che ti segue.
     usage: dismiss <mercenario>

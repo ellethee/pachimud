@@ -5,7 +5,6 @@ from __future__ import annotations
 from pachimud.api import command
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.dragonlore import service
 from pachimud.spec.registry import spec_of
 
@@ -14,7 +13,7 @@ GROUP_DESCRIPTION = "Draghi"
 P = f"commands.{GROUP}"
 
 
-@command("dragonlore", aliases=("consapevolezza",), min_position=Position.RESTING)
+@command("dragonlore")
 def dragonlore(character: Creature, *words: str) -> None:
     """Mostra la tua consapevolezza del drago; con `study`, in presenza di un saggio, la acquisisci.
     usage: dragonlore [study]

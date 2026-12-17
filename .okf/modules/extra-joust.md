@@ -21,7 +21,7 @@ Funzionamento: `/features/joust.md`, `docs/giostre.md`. Qui la mappa del codice 
 | `__init__.py` | `register()`: importa commands, chiama `setup()` | |
 | `schema.py` | `joust*.yaml` | `Arena` (`id`, `name`, `room_a`, `room_b`, `max_size`=10, `offer`=60 s, `prepare`=30 s, `duration`=600 s, `glory_win`=10, `glory_loss`=5), `JoustFile` (`arenas`) |
 | `service.py` | regole e stato | dataclass `Joust` (`arena`, `host`, `guest`, `size`, `until`, `stage`, `teams`, `origin`, `score`, `fallen`; `side`, `standing`), lista globale `JOUSTS`; `propose`, `answer`, `begin`, `eliminate`, `finish`, `update`, `rescue`, `stats_line`, `gmcp_info`; regole del nucleo: `saver`, `allows_pvp`, `no_quit`, `intercept` |
-| `commands.py` | `@async_command("joust", aliases=("clgiostra",))`: senza argomenti stato, `yes/si/no` risponde, `<n> <sigla>` sfida | `joust` |
+| `commands.py` | `@async_command("joust")` (alias in `definitions/commands/joust.yaml`): senza argomenti stato, `yes/si/no` risponde, `<n> <sigla>` sfida | `joust` |
 | `setup.py` | agganci a `pachimud.api` | `zone_file("joust", JoustFile, check_arenas)`, `@zone_loader load_zone_arenas`, `pvp_allowed`, `death_save`, `quit_blocker`, `spell_blocker`, `command_interceptor`, `on_event("second", update)`, `on_event("login", rescue)`, `gmcp_package("Clan.Joust")` |
 | `check.py` | `validate` | `check_arenas`; codici `arena-duplicate`, `arena-room-missing`, `arena-same-room` |
 

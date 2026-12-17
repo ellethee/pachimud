@@ -4,7 +4,7 @@ import asyncio
 import importlib
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
-from fakes import NS
+from fakes import NS, command_yaml
 from typing import Any, cast
 
 import pytest
@@ -32,7 +32,8 @@ def extension() -> Iterator[None]:
     clan = importlib.reload(importlib.import_module("pachimud.extras.clan.commands"))
     importlib.reload(importlib.import_module("pachimud.extras.clan.setup"))
     extension_module.register()
-    yield
+    with command_yaml(extension_module):
+        yield
     registries.restore(snap)
 
 
@@ -93,7 +94,6 @@ def world() -> World:
 
 
 def test_italian_aliases_point_to_clan_commands() -> None:
-    discover_commands()
     for alias, target in {"cllista": "clanlist", "clinfo": "claninfo", "clurlo": "clanshout", "clesci": "clanleave",
                           "cldiario": "clandiary", "cldico": "clansay", "claggiungi": "clanadd", "clmercenario": "clanmerc",
                           "clvoto": "clanvote", "cltitolo": "clantitle", "clcambia": "clanlevel", "cltogli": "clanremove"}.items():

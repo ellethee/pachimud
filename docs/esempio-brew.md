@@ -65,8 +65,15 @@ Senza, `brew` risponderebbe «non conosci nessuna ricetta» finche' nessuno e' p
 
 ## 3. Il comando
 
+Il codice dice solo il nome; alias, posizione minima e attesa stanno in `definitions/commands/brew.yaml`:
+
+```yaml
+commands:
+  brew: {aliases: [distilla], min_position: STANDING, waits: true}
+```
+
 ```python
-@command("brew", aliases=("distilla",), min_position=Position.STANDING, waits=True)
+@command("brew")
 def brew(character: Creature, *words: str) -> None:
     """Distilla una pozione da una ricetta, consumando gli ingredienti (senza argomenti: l'elenco delle ricette).
     usage: brew [ricetta]

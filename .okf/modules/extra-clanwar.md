@@ -22,7 +22,7 @@ Funzionamento: `/features/clanwar.md`, `docs/guerre-di-clan.md`. Qui la mappa de
 | `settings.py` | `extension_settings.clanwar` (Pydantic `extra="forbid"`) | `Settings` (`mode` pk/safe, `accept_hours`=24, `start_hours`=48, `start_tolerance`=4, `duration_hours`=24, `glory_win`=20, `glory_loss`=10, `cooldown_hours`=72), `load(srv)` |
 | `models.py` | tabella | `ClanWar` (`clan_war`) |
 | `service.py` | regole | dataclass `War` (`side`, `other`), `WARS`, `LIVE`, `CIRCLE=2`; `propose`/`answer` (async), `score`, `on_death`, `saver`, `allows_pvp`, `finish`, `update`, `remind`, `load_wars` (async), `recently_ended`, `_save`, `_reward`, `stats_line`, `gmcp_info` |
-| `commands.py` | `@async_command("clanwar", aliases=("clguerra",))`: `<sigla> <ore>` dichiara, `yes/si/no` risponde, senza argomenti stato | `clanwar` |
+| `commands.py` | `@async_command("clanwar")` (alias in `definitions/commands/clanwar.yaml`): `<sigla> <ore>` dichiara, `yes/si/no` risponde, senza argomenti stato | `clanwar` |
 | `setup.py` | agganci | `model_module(...)`, `pvp_allowed`, `death_save`, `on_event("startup", load_wars)`, `"death"`, `"second"`, `"login"`, `gmcp_package("Clan.War")` |
 
 ## Flussi e invarianti

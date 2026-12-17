@@ -1,0 +1,18 @@
+# Alias, posizione minima e attesa dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  clanlist: {aliases: [cllista], min_position: DEAD}
+  claninfo: {aliases: [clinfo], min_position: DEAD}
+  clanleave: {aliases: [clesci], min_position: DEAD}
+  clanadd: {aliases: [claggiungi], min_position: DEAD}
+  clanmerc: {aliases: [clmercenario], min_position: DEAD}
+  clanremove: {aliases: [cltogli], min_position: DEAD}
+  clanlevel: {aliases: [clcambia], min_position: DEAD}
+  clantitle: {aliases: [cltitolo], min_position: DEAD}
+  clanvote: {aliases: [clvoto], min_position: DEAD}
+  clanshout: {aliases: [clurlo], min_position: RESTING}
+  clansay: {aliases: [cldico], min_position: DEAD}
+  noclan: {min_position: DEAD}
+  clandiary: {aliases: [cldiario], min_position: DEAD}
+  clanfound: {min_position: DEAD}
+  clandisband: {min_position: DEAD}
+  clanglory: {min_position: DEAD}

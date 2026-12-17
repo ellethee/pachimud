@@ -6,7 +6,6 @@ from pachimud.api import async_command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.joust import service
 
 GROUP = "joust"
@@ -14,7 +13,7 @@ GROUP_DESCRIPTION = "Giostre di clan"
 P = f"commands.{GROUP}"
 
 
-@async_command("joust", aliases=("clgiostra",), min_position=Position.RESTING)
+@async_command("joust")
 async def joust(character: Creature, *words: str) -> None:
     """Giostra di clan: `joust <n> <sigla>` sfida un clan con squadre di `n` giocatori (Cerchio di Comando); `joust yes|no` risponde alla sfida; senza argomenti mostra lo stato.
     usage: joust [<n> <sigla> | yes | no]

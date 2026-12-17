@@ -3,7 +3,6 @@
 from pachimud.api import command
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.zone import editor
 from pachimud.zone.editor import EditError
 from pachimud.zone.room.enums import Direction
@@ -17,7 +16,7 @@ GROUP_DESCRIPTION = "Wilderness"
 P = f"commands.{GROUP}"
 
 
-@command("location", aliases=("posizione",))
+@command("location")
 def location(character: Creature, *_: str) -> None:
     """Dove ti trovi: in wilderness il blocco e le coordinate, altrimenti la zona."""
     ch = character
@@ -29,7 +28,7 @@ def location(character: Creature, *_: str) -> None:
     ch.tell(ch.t(f"{P}.location.wild", name=block.model.name, block=block.number, x=x, y=y, terrain=ch.room.name))
 
 
-@command("surroundings", aliases=("dintorni",))
+@command("surroundings")
 def surroundings(character: Creature, *_: str) -> None:
     """I dintorni in wilderness: il terreno nelle quattro direzioni e le aree di gioco in vista."""
     ch = character
@@ -60,7 +59,7 @@ def _wild_file(ch: Creature, number: int) -> tuple[object, object] | None:
     return None
 
 
-@command("wildlink", aliases=("ingressowild",), min_position=Position.STANDING)
+@command("wildlink")
 def wildlink(character: Creature, *words: str) -> None:
     """Fa della stanza in cui sei l'ingresso della cella x,y di un blocco di wilderness (verso la direzione data, nord se manca); riscrive il `wild*.yaml`.
     usage: wildlink <blocco> <x> <y> [direzione]

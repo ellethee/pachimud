@@ -1,0 +1,3 @@
+# Alias, posizione minima e attesa dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  dragonlore: {aliases: [consapevolezza], min_position: RESTING}

@@ -4,7 +4,7 @@ import importlib
 from collections.abc import Iterator
 from pathlib import Path
 from random import Random
-from fakes import NS
+from fakes import NS, command_yaml
 from typing import Any
 
 import pytest
@@ -26,7 +26,8 @@ def extension() -> Iterator[None]:
     importlib.reload(importlib.import_module("pachimud.extras.gather.commands"))
     importlib.reload(importlib.import_module("pachimud.extras.gather.setup"))
     extension_module.register()
-    yield
+    with command_yaml(extension_module):
+        yield
     registries.restore(snap)
     service.STOCKS.clear()
 

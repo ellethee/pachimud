@@ -1,0 +1,4 @@
+# Alias, posizione minima e attesa dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  ransom: {aliases: [riscatto], min_position: RESTING}
+  hunters: {aliases: [cacciatori], min_position: RESTING}

@@ -4,7 +4,7 @@ import importlib
 from collections.abc import Iterator
 
 import asyncio
-from fakes import NS
+from fakes import NS, command_yaml
 from typing import Any, cast
 
 from pachimud.character import equipment as eq
@@ -26,7 +26,8 @@ def extension() -> Iterator[None]:
     snap = registries.snapshot()
     importlib.reload(importlib.import_module("pachimud.extras.runes.commands"))
     extension_module.register()
-    yield
+    with command_yaml(extension_module):
+        yield
     registries.restore(snap)
 
 

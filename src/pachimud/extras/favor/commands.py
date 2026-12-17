@@ -9,7 +9,6 @@ import time
 from pachimud.api import command, find_item
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.favor import service as favor
 from pachimud.spec.registry import spec_of
 
@@ -37,7 +36,7 @@ def _deity(ch: Character):  # noqa: ANN202
     return deity
 
 
-@command("devote", aliases=("devoto",), min_position=Position.RESTING)
+@command("devote")
 def devote(character: Creature, *words: str) -> None:
     """Senza argomenti mostra la divinita' che servi e il tuo favore; con un nome la scegli (all'altare, il favore riparte da 0); `none` la abbandona.
     usage: devote [<dio>|none]
@@ -70,7 +69,7 @@ def devote(character: Creature, *words: str) -> None:
         ch.message(ch.t(f"{P}.devote.chosen", deity=deity.name))
 
 
-@command("tribute", aliases=("tributo", "sacrifica"), min_position=Position.RESTING)
+@command("tribute")
 def tribute(character: Creature, *words: str) -> None:
     """Offri un oggetto alla tua divinita' sull'altare: vale `costo/100` di favore (1-20, doppio per i tipi graditi) e puoi farlo ogni 10 minuti.
     usage: tribute <oggetto>
@@ -91,7 +90,7 @@ def tribute(character: Creature, *words: str) -> None:
         ch.qrm(to_me=f"{P}.tribute.me", to_room=f"{P}.tribute.room", params={"what": item.short_description, "deity": deity.name, "favor": gained})
 
 
-@command("invoke", aliases=("invoca", "prega"), min_position=Position.RESTING)
+@command("invoke")
 def invoke(character: Creature, *words: str) -> None:
     """Invoca la tua divinita' sull'altare: ti da' i doni che il tuo favore merita (o le sue maledizioni, se l'hai fatta arrabbiare).
     usage: invoke

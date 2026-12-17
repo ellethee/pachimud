@@ -1,0 +1,3 @@
+# Alias, posizione minima e attesa dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  gather: {aliases: [raccogli], min_position: STANDING, waits: true}

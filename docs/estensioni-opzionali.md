@@ -19,7 +19,7 @@ src/pachimud/extras/<sistema>/
   __init__.py        definitions_path = <cartella definitions>; register() che importa i moduli e chiama setup()
   setup.py           gli agganci al nucleo: mob_field(...), on_event(...), registrazioni non fatte da decoratori
   service.py ...     le regole (ex src/pachimud/<sistema>/)
-  commands.py        i comandi (GROUP = "<sistema>", `@command` da pachimud.api; alias italiani con `aliases=(...)`)
+  commands.py        i comandi (GROUP = "<sistema>", `@command` da pachimud.api; alias, posizione e attesa in `definitions/commands/<sistema>.yaml`)
   specs.py           le spec_proc (`@mob_special`...)
   schema.py          i modelli Pydantic dei campi YAML
   definitions/       locales/<lingua>/<sistema>.yaml e commands/<sistema>/<sistema>.yaml, gruppo `groups.<sistema>`, classi/skill/tabelle
@@ -31,7 +31,7 @@ tests/test_extra_<sistema>.py   fixture `extension` (sotto) + un test "spenta"
 1. **Codice**: `src/pachimud/<sistema>/` e `command/<sistema>.py` in `extras/<sistema>/` (la storia resta con `git mv`/rename). Gli import dal nucleo si
    sostituiscono con `pachimud.api` o, se serve un helper davvero comune (esempio: `character/category.py`, la categoria dalla media dei livelli,
    usata da mercenari e invasioni), l'helper **resta nel nucleo**.
-2. **Comandi**: `@command` da `pachimud.api`; l'alias italiano e' `aliases=("assoldo",)` del decoratore (o `lang_aliases` in un `commands/*.yaml` dell'estensione: `docs/contenuti.md`);
+2. **Comandi**: `@command` da `pachimud.api`; alias italiano, posizione minima e attesa stanno nel YAML dell'estensione, `definitions/commands/<sistema>.yaml` (`hire: {aliases: [assoldo], min_position: STANDING}`: `docs/contenuti.md`);
    `GROUP`/`GROUP_DESCRIPTION` nel modulo come prima. Spenta, i comandi non esistono (comando sconosciuto), nessun errore.
 3. **Tick**: niente codice in `server/tick.py`. L'estensione si iscrive con `on_event("hour", funzione)` (eventi `hour`, `week`, `month`, stagioni:
    `weather/events.py`); `subscribe` e' idempotente per modulo+nome, quindi la ricarica a caldo non raddoppia. Altri eventi (`weather/events.py`, `emit(evento, *args)`):
@@ -157,7 +157,7 @@ def register() -> None:
 - `server/tick.py` chiamava `mercenary.service.hour`: risolto con l'evento `hour`. Clan e invasioni usavano tick al secondo / manutenzione all'avvio
   (`clan_maintenance` in `run_server`, `invasion.service.tick`): ora sono gli eventi `startup` e `second`.
 - `spec/stalls.py` conteneva la spec e `spec/catalog.py` la descrizione: spostate; la spec nel catalogo resta "riservata".
-- `command/italian.py` conteneva gli alias: ora `aliases=` del decoratore per i comandi delle estensioni (`CLAN`, `MARKET`...) e, per il nucleo, `definitions/commands/*.yaml` (F11.12).
+- `command/italian.py` conteneva gli alias: ora `definitions/commands/*.yaml` sia per i comandi delle estensioni (ognuna il suo) sia, per il nucleo, `definitions/commands/*.yaml` (F11.12).
 - `invasion/service.py` importava `category` dai mercenari: l'helper e' passato al nucleo (`character/category.py`).
 - Dipendenze incrociate: `clan` ha `clmercenario` (mercenari di clan, colonna `mercenary` della tabella clan: restano al clan), `bounty` cita i
   mercenari in un commento, `objectives` ha l'obiettivo `committente` (assolda un mercenario) che oggi non ha un controllo attivo: se lo

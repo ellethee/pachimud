@@ -5,7 +5,6 @@ from typing import Any
 
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.api import command, find_item
 from pachimud.extras.invasion import service, smith
 from pachimud.spec.registry import spec_of
@@ -82,7 +81,7 @@ def _buy(ch: Character, words: tuple[str, ...]) -> None:
         ch.message(ch.t(f"{P}.buy.bought", name=item.short_description, cost=reward.cost))
 
 
-@command("invasions", min_position=Position.RESTING, aliases=("invasioni",))
+@command("invasions")
 def invasions(character: Creature, *words: str) -> None:
     """Le invasioni di zona: `info` (i rapporti degli esploratori), `statistiche`, e dal mastro fabbro `lista` dei premi e `compro` con gli scalpi.
     usage: invasions info|stats|list|buy [premio]
@@ -103,7 +102,7 @@ def invasions(character: Creature, *words: str) -> None:
 PS = f"commands.{GROUP}"
 
 
-@command("repair", min_position=Position.STANDING, aliases=("ripara",))
+@command("repair")
 def repair(character: Creature, *words: str) -> None:
     """Dal mastro fabbro, ripara a pagamento un'armatura o un'arma consumata.
     usage: repair <item>
@@ -121,7 +120,7 @@ def repair(character: Creature, *words: str) -> None:
     character.message(character.t(f"{PS}.repair.{outcome}", name=item.short_description, price=price))
 
 
-@command("reforge", min_position=Position.STANDING, aliases=("riforgia",))
+@command("reforge")
 def reforge(character: Creature, *words: str) -> None:
     """Dal mastro fabbro, riforgia a pagamento un'armatura o un'arma di livello 11 o piu' (una volta sola).
     usage: reforge <item>
@@ -139,7 +138,7 @@ def reforge(character: Creature, *words: str) -> None:
     character.message(character.t(f"{PS}.reforge.{outcome}", name=item.short_description, price=price))
 
 
-@command("eye", min_position=Position.STANDING, aliases=("occhio",))
+@command("eye")
 def eye(character: Creature) -> None:
     """Dal mastro fabbro, per un po' riconosci a vista gli oggetti riforgiati (Occhio del Fabbro).
     usage: eye

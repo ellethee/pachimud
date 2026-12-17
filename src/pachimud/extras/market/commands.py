@@ -10,7 +10,6 @@ from typing import Any
 from pachimud.common.helpers.local_text import text_for
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.enums import Position
 from pachimud.extras.market import rules, service
 from pachimud.extras.market.models import MarketState
 from pachimud.extras.market.schema import MarketProto
@@ -92,7 +91,7 @@ async def _save(*chars: Character) -> None:
         await c.save_instance()
 
 
-@async_command("market", min_position=Position.STANDING, aliases=("mercato",))
+@async_command("market")
 async def market(character: Character, *words: str) -> None:
     """Il mercato: raccolgo, produco, compro, vendo, accetto, inserzioni, dono, trattengo, bancarella, chi, statistiche, classifica.
     usage: market <collect|produce|buy|sell|accept|listings|donate|keep|stall|who|stats|ranking> [argomenti]

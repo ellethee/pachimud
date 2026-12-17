@@ -3,7 +3,7 @@
 import importlib
 from collections.abc import Iterator
 
-from fakes import NS
+from fakes import NS, command_yaml
 from typing import Any
 
 import pytest
@@ -31,7 +31,8 @@ def extension() -> Iterator[None]:
     """L'estensione accesa per il test; a fine test i registri tornano come prima (spenta)."""
     snap = registries.snapshot()
     load_extension()
-    yield
+    with command_yaml(mercenary):
+        yield
     registries.restore(snap)
 
 

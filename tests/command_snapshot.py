@@ -44,6 +44,8 @@ def snapshot(extensions: list[str]) -> dict[str, Any]:
     """La fotografia dei comandi registrati come li registra il server (comandi, estensioni, social)."""
     logging.disable(logging.CRITICAL)
     from pachimud.command import discover_commands
+    from pachimud.command.definitions import PACKAGED
+    from pachimud.command.layers import apply_command_definitions
     from pachimud.command.parser import parse
     from pachimud.command.registry import COMMANDS, GROUPS
     from pachimud.config.paths import PACKAGED_DEFINITIONS
@@ -53,6 +55,8 @@ def snapshot(extensions: list[str]) -> dict[str, Any]:
 
     discover_commands()
     load_extensions(extensions)
+    paths = [getattr(importlib.import_module(e), "definitions_path", None) for e in extensions]
+    apply_command_definitions([PACKAGED, *(Path(x) for x in paths if x is not None)])  # alias e posizioni delle estensioni, come il server
     register_socials(load_socials([PACKAGED_DEFINITIONS]))
     commands: dict[str, Any] = {}
     for cmd in COMMANDS.values():
