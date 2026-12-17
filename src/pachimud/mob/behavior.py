@@ -397,26 +397,26 @@ def aggression_targets(mob: Mob) -> list[Creature]:
     e non chi e' mezzo travestito che si fa credere un altro) e i mob `ANNOYING`. Un mob `META_AGG` attacca invece
     chiunque vede e non e' della sua razza o del suo gruppo, mob compresi, ma non un giocatore `nohassle`."""
 
-    wimpy, meta, aggressive = "WIMPY" in _flags(mob), "META_AGG" in _flags(mob), "AGGRESSIVE" in _flags(mob)
-    out: list[Creature] = []
-    for c in mob.room.characters_present:
-        if c is mob or no_hassle(c) or in_group(mob, c) or same_clan(mob, c):
-            continue
-        if afraid_of(mob, c):
-            continue
-        if any(spare(mob, c) for spare in AGGRESSION_SPARES.values()):  # regole delle estensioni (gli invasori ignorano novizi e campioni)
-            continue
-        if meta:
-            if can_see(mob, c) and not same_race(mob, c) and mob.following is not c:
-                out.append(c)
-        elif not aggressive or (wimpy and awake(c)):
-            continue
-        elif c.is_mob:
-            if "ANNOYING" in _flags(c) and can_see(mob, c):
-                out.append(c)
-        elif not ((c.is_affected("PSYCHIC_IMPERSONATION") or c.is_affected("DISGUISE")) and randint(1, 101) > 50):
-            out.append(c)
-    return out
+    return [c for c in mob.room.characters_present if not _spared(mob, c) and _provokes(mob, c)]
+
+
+def _spared(mob: Mob, c: Creature) -> bool:
+    """`c` non si attacca, qualunque sia l'aggressivita' di `mob`: se stesso, `nohassle`, gruppo, clan, paura o una regola di un'estensione."""
+    if c is mob or no_hassle(c) or in_group(mob, c) or same_clan(mob, c) or afraid_of(mob, c):
+        return True
+    return any(spare(mob, c) for spare in AGGRESSION_SPARES.values())  # es. gli invasori ignorano novizi e campioni
+
+
+def _provokes(mob: Mob, c: Creature) -> bool:
+    """I flag di `mob` (`META_AGG`, `AGGRESSIVE`, `WIMPY`) lo fanno attaccare `c`."""
+    flags = _flags(mob)
+    if "META_AGG" in flags:
+        return can_see(mob, c) and not same_race(mob, c) and mob.following is not c
+    if "AGGRESSIVE" not in flags or ("WIMPY" in flags and awake(c)):
+        return False
+    if c.is_mob:
+        return "ANNOYING" in _flags(c) and can_see(mob, c)
+    return not ((c.is_affected("PSYCHIC_IMPERSONATION") or c.is_affected("DISGUISE")) and randint(1, 101) > 50)
 
 
 # ---------------------------------------------------------------- il giro dei mob

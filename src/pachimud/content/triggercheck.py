@@ -54,6 +54,18 @@ def check_all_triggers(report: Report, mobs: dict[int, Any], objects: dict[int, 
 def _check_condition(report: Report, where: str, kind: str, c: Condition, loc: tuple[Any, ...], file: Path, at: Any, races: Any, classes: Any,
                      forms: dict[str, dict[Any, Any]]) -> None:
     """Chiavi, confronti, razze e classi di una condizione e, ricorsivamente, delle alternative di `or`."""
+    _check_condition_fields(report, where, c, loc, file, at, races, classes)
+    _check_functions(report, where, c, file, at, loc, forms, classes)
+    _check_condition_memory(report, where, c, loc, file, at, forms)
+    if kind != "mob" and c.who == "i":
+        report.add(ERROR, "trigger-condition-invalid", f"{where}: 'who: i' vale solo per i mob", file, at(*loc, "who"))
+
+    for j, alt in enumerate(c.or_ or []):
+        _check_condition(report, where, kind, alt, (*loc, "or", j), file, at, races, classes, forms)
+
+
+def _check_condition_fields(report: Report, where: str, c: Condition, loc: tuple[Any, ...], file: Path, at: Any, races: Any, classes: Any) -> None:
+    """Le chiavi proprie di una condizione: nomi conosciuti, confronti numerici, ora, effetto, razza e classe."""
     for extra in sorted(set(c.model_extra or {}) - set(CONDITIONS)):  # le condizioni scritte in Python si riconoscono
         report.add(ERROR, "trigger-condition-unknown", f"{where}: la condizione '{extra}' non esiste", file, at(*loc))
     for field_, value in (("level", c.level), ("hp", c.hp), ("time", c.time), ("vnum", c.vnum), ("inroom", c.inroom), ("position", c.position),
@@ -68,7 +80,10 @@ def _check_condition(report: Report, where: str, kind: str, c: Condition, loc: t
         report.add(ERROR, "race-unknown", f"{where}: la razza '{c.race}' dell'if non esiste", file, at(*loc, "race"))
     if c.class_ and c.class_ not in classes:
         report.add(ERROR, "class-unknown", f"{where}: la classe '{c.class_}' dell'if non esiste", file, at(*loc, "class"))
-    _check_functions(report, where, c, file, at, loc, forms, classes)
+
+
+def _check_condition_memory(report: Report, where: str, c: Condition, loc: tuple[Any, ...], file: Path, at: Any, forms: dict[str, dict[Any, Any]]) -> None:
+    """Le chiavi `quest:` (quest che esiste, stato valido) e `var:` (nome valido) di una condizione."""
     for qid, want in (c.quest or {}).items():
         if forms.get("quest") is not None and qid not in forms["quest"]:
             report.add(ERROR, "trigger-quest-missing", f"{where}: quest: la quest '{qid}' non esiste", file, at(*loc, "quest", qid))
@@ -77,11 +92,6 @@ def _check_condition(report: Report, where: str, kind: str, c: Condition, loc: t
     for var_name in c.var or {}:
         if not re.fullmatch(r"\w+", var_name):
             report.add(ERROR, "trigger-condition-invalid", f"{where}: 'var: {var_name}' non e' un nome di variabile valido", file, at(*loc, "var"))
-    if kind != "mob" and c.who == "i":
-        report.add(ERROR, "trigger-condition-invalid", f"{where}: 'who: i' vale solo per i mob", file, at(*loc, "who"))
-
-    for j, alt in enumerate(c.or_ or []):
-        _check_condition(report, where, kind, alt, (*loc, "or", j), file, at, races, classes, forms)
 
 
 def check_actions(report: Report, where: str, kind: str, actions: list[Any], file: Path, at: Any, path: tuple[Any, ...], races: Any, classes: Any,
@@ -157,6 +167,13 @@ def _fn_names(report: Report, where: str, c: Any, file: Path, at: Any, loc: tupl
     if c.hasmonoclass is not None and str(c.hasmonoclass).strip().lower() not in {*map(str, numbers), *numbers.values(), *classes} \
             and not str(c.hasmonoclass).strip().isdigit():  # un numero oltre il 10 e' l'index di una classe di un pacchetto
         report.add(WARNING, "class-unknown", f"{where}: hasmonoclass: '{c.hasmonoclass}' non e' un numero di classe ne' un id noto", file, at(*loc, "hasmonoclass"))
+    _fn_places(c, bad)
+
+
+def _fn_places(c: Any, bad: Callable[..., None]) -> None:
+    """Oggetti e posti di una condizione: `isholding`/`iswearing`, `hasslotfilled`, direzioni di `opened`, `objval` e nomi di `pvar`."""
+    from pachimud.trigger.engine import CMP
+
     for key in ("isholding", "iswearing"):
         if getattr(c, key) is not None and not str(getattr(c, key)).isdigit():
             bad(key, f"'{getattr(c, key)}' non e' un vnum")

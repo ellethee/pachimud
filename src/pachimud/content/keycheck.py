@@ -64,13 +64,19 @@ def unknown_keys(
         if not isinstance(key, str):
             continue
         if key in names:
-            fields = [f for m in models for n, f in m.model_fields.items() if key in (n, f.alias, f.validation_alias)]
-            sub = [x for f in fields for x in _models(f.annotation)]
-            if any(_is_mapping(f.annotation) for f in fields) and isinstance(value, dict):  # dict[str, Modello]: le chiavi sono dati
-                out += [r for k, v in value.items() for r in unknown_keys(sub, v, known, (*loc, key, k))]
-            else:
-                out += unknown_keys(sub, value, known, (*loc, key))
+            out += _unknown_in_value(models, key, value, known, loc)
         elif key not in EXTENSION_KEYS and key not in known and not key.startswith(EXTENSION_PREFIXES):
             close = difflib.get_close_matches(key, names, n=1)
             out.append(((*loc, key), key, close[0] if close else None))
     return out
+
+
+def _unknown_in_value(
+    models: list[type[BaseModel]], key: str, value: Any, known: frozenset[str] | set[str], loc: tuple[Any, ...]
+) -> list[tuple[tuple[Any, ...], str, str | None]]:
+    """Le chiavi sconosciute dentro `value`, il valore di un campo `key` conosciuto, secondo i modelli citati dal campo."""
+    fields = [f for m in models for n, f in m.model_fields.items() if key in (n, f.alias, f.validation_alias)]
+    sub = [x for f in fields for x in _models(f.annotation)]
+    if any(_is_mapping(f.annotation) for f in fields) and isinstance(value, dict):  # dict[str, Modello]: le chiavi sono dati
+        return [r for k, v in value.items() for r in unknown_keys(sub, v, known, (*loc, key, k))]
+    return unknown_keys(sub, value, known, (*loc, key))

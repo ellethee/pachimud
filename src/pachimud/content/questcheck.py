@@ -27,48 +27,58 @@ def check_quests(report: "Report", files: list[tuple[Any, Path]], mobs: Store, o
             quests[quest.id] = quest
             origins[quest.id] = file
     report.index.quests = {qid: str(file) for qid, file in origins.items()}
-
-    def ref(kind: str, vnum: int, table: Store, label: str, file: Path, where: str, *loc: Any) -> None:
-        if vnum not in table:
-            report.add(ERROR, f"quest-{kind}-missing", f"{where}: {label} {vnum} non esiste", file, yaml_line(file, loc))
-
     for data, file in files:
         for i, quest in enumerate(data.quests):
-            if quests.get(quest.id) is not quest:
-                continue
-            where = f"quest {quest.id}"
-            for j, obj in enumerate(quest.objectives):
-                at = ("quests", i, "objectives", j)
-                if obj.mob is not None:
-                    ref("mob", obj.mob, mobs, "il mob", file, where, *at, "mob")
-                if obj.object is not None:
-                    ref("object", obj.object, objects, "l'oggetto", file, where, *at, "object")
-                if obj.room is not None:
-                    ref("room", obj.room, rooms, "la stanza", file, where, *at, "room")
-            for j, vnum in enumerate(quest.rewards.objects):
-                ref("object", vnum, objects, "l'oggetto premio", file, where, "quests", i, "rewards", "objects", j)
-            for j, qid in enumerate(quest.requires.quests):
-                if qid not in quests:
-                    report.add(ERROR, "quest-requires-missing", f"{where}: la quest richiesta '{qid}' non esiste", file, yaml_line(file, ("quests", i, "requires", "quests", j)))
-            for j, cid in enumerate(quest.requires.classes):
-                if cid not in classes:
-                    report.add(ERROR, "class-unknown", f"{where}: la classe '{cid}' richiesta non esiste", file, yaml_line(file, ("quests", i, "requires", "classes", j)))
+            if quests.get(quest.id) is quest:
+                _check_quest(report, quest, i, file, quests, mobs, objects, rooms, classes)
         for i, giver in enumerate(data.mission_givers):
-            where = f"assegnatario {giver.mob}"
-            ref("mob", giver.mob, mobs, "il mob", file, where, "mission_givers", i, "mob")
-            for j, vnum in enumerate(giver.mob_targets):
-                ref("mob", vnum, mobs, "il mob bersaglio", file, where, "mission_givers", i, "mob_targets", j)
-            for j, vnum in enumerate(giver.object_targets):
-                ref("object", vnum, objects, "l'oggetto bersaglio", file, where, "mission_givers", i, "object_targets", j)
-            if giver.generated:
-                ref("mob", giver.generated.mob, mobs, "il mob generato", file, where, "mission_givers", i, "generated", "mob")
-                for j, vnum in enumerate(giver.generated.rooms):
-                    ref("room", vnum, rooms, "la stanza del mob generato", file, where, "mission_givers", i, "generated", "rooms", j)
-            for j, reward in enumerate(giver.rewards):
-                if reward.object is not None:
-                    ref("object", reward.object, objects, "l'oggetto premio", file, where, "mission_givers", i, "rewards", j, "object")
+            _check_giver(report, giver, i, file, mobs, objects, rooms)
     _check_cycles(report, quests, origins)
     return quests
+
+
+def _ref(report: Report, kind: str, vnum: int, table: Store, label: str, file: Path, where: str, *loc: Any) -> None:
+    """`quest-<kind>-missing` se `vnum` non e' in `table`."""
+    if vnum not in table:
+        report.add(ERROR, f"quest-{kind}-missing", f"{where}: {label} {vnum} non esiste", file, yaml_line(file, loc))
+
+
+def _check_quest(report: Report, quest: Any, i: int, file: Path, quests: dict[str, Any], mobs: Store, objects: Store, rooms: Store, classes: Any) -> None:
+    """Obiettivi, premi e requisiti di una quest (la numero `i` di `file`)."""
+    where = f"quest {quest.id}"
+    for j, obj in enumerate(quest.objectives):
+        at = ("quests", i, "objectives", j)
+        if obj.mob is not None:
+            _ref(report, "mob", obj.mob, mobs, "il mob", file, where, *at, "mob")
+        if obj.object is not None:
+            _ref(report, "object", obj.object, objects, "l'oggetto", file, where, *at, "object")
+        if obj.room is not None:
+            _ref(report, "room", obj.room, rooms, "la stanza", file, where, *at, "room")
+    for j, vnum in enumerate(quest.rewards.objects):
+        _ref(report, "object", vnum, objects, "l'oggetto premio", file, where, "quests", i, "rewards", "objects", j)
+    for j, qid in enumerate(quest.requires.quests):
+        if qid not in quests:
+            report.add(ERROR, "quest-requires-missing", f"{where}: la quest richiesta '{qid}' non esiste", file, yaml_line(file, ("quests", i, "requires", "quests", j)))
+    for j, cid in enumerate(quest.requires.classes):
+        if cid not in classes:
+            report.add(ERROR, "class-unknown", f"{where}: la classe '{cid}' richiesta non esiste", file, yaml_line(file, ("quests", i, "requires", "classes", j)))
+
+
+def _check_giver(report: Report, giver: Any, i: int, file: Path, mobs: Store, objects: Store, rooms: Store) -> None:
+    """Mob, bersagli, mob generato e premi di un assegnatario di missioni (il numero `i` di `file`)."""
+    where = f"assegnatario {giver.mob}"
+    _ref(report, "mob", giver.mob, mobs, "il mob", file, where, "mission_givers", i, "mob")
+    for j, vnum in enumerate(giver.mob_targets):
+        _ref(report, "mob", vnum, mobs, "il mob bersaglio", file, where, "mission_givers", i, "mob_targets", j)
+    for j, vnum in enumerate(giver.object_targets):
+        _ref(report, "object", vnum, objects, "l'oggetto bersaglio", file, where, "mission_givers", i, "object_targets", j)
+    if giver.generated:
+        _ref(report, "mob", giver.generated.mob, mobs, "il mob generato", file, where, "mission_givers", i, "generated", "mob")
+        for j, vnum in enumerate(giver.generated.rooms):
+            _ref(report, "room", vnum, rooms, "la stanza del mob generato", file, where, "mission_givers", i, "generated", "rooms", j)
+    for j, reward in enumerate(giver.rewards):
+        if reward.object is not None:
+            _ref(report, "object", reward.object, objects, "l'oggetto premio", file, where, "mission_givers", i, "rewards", j, "object")
 
 
 def _check_cycles(report: "Report", quests: dict[str, Any], origins: dict[str, Path]) -> None:

@@ -409,8 +409,13 @@ def _check_skill(report: Report, sid: str, skill: Any, file: Path, classes: dict
 def _check_action(report: Report, sid: str, skill: Any, file: Path, classes: set[str], skills: dict[str, Any], catalogs: dict[str, dict[str, str]]) -> None:
     """`action:` di una skill (`skill/actions.py`): formule che si leggono e nomi che sono fatti dell'azione o classi (`action-invalid`), testi
     dei passi `message`, dei `say` dei controlli e di `no_target`/`self_target` (`action-message-missing`)."""
-    from pachimud.skill.actions import is_fact  # in funzione: importa i moduli dei comandi, gia' scoperti da `_validate`
+    formulas = _action_formulas(report, sid, skill, file)
+    _check_action_formulas(report, sid, formulas, file, classes)
+    _check_action_says(report, sid, skill.action, file, skills, catalogs)
 
+
+def _action_formulas(report: Report, sid: str, skill: Any, file: Path) -> list[tuple[tuple[Any, ...], str | int]]:
+    """Le formule di un `action:` con il loro percorso nel YAML; segnala intanto i passi `message` senza testi."""
     action = skill.action
     formulas: list[tuple[tuple[Any, ...], str | int]] = [(("roll",), action.roll), *((("checks", i, "if"), c.if_) for i, c in enumerate(action.checks))]
     for branch in ("before", "success", "failure"):
@@ -419,6 +424,13 @@ def _check_action(report: Report, sid: str, skill: Any, file: Path, classes: set
                          if (value := getattr(step, "if_" if name == "if" else name)) is not None]
             if step.type == "message" and all(skill.message(f"{part}.{step.key}") is None for part in ("player", "target", "room")):
                 report.add(ERROR, "action-message-missing", f"skill '{sid}': il passo message '{step.key}' non ha testi (player.{step.key}, target.{step.key} o room.{step.key} in messages:)", file, yaml_line(file, ("action", branch, i)))
+    return formulas
+
+
+def _check_action_formulas(report: Report, sid: str, formulas: list[tuple[tuple[Any, ...], str | int]], file: Path, classes: set[str]) -> None:
+    """`action-invalid`: la formula si legge e usa solo fatti dell'azione o classi."""
+    from pachimud.skill.actions import is_fact  # in funzione: importa i moduli dei comandi, gia' scoperti da `_validate`
+
     for loc, formula in formulas:
         try:
             unknown = {n for n in variables(formula) if not is_fact(n)} - classes
@@ -427,6 +439,10 @@ def _check_action(report: Report, sid: str, skill: Any, file: Path, classes: set
             continue
         if unknown:
             report.add(ERROR, "action-invalid", f"skill '{sid}': la formula '{formula}' usa {', '.join(sorted(unknown))}: non sono fatti dell'azione ne' classi", file, yaml_line(file, ("action", *loc)))
+
+
+def _check_action_says(report: Report, sid: str, action: Any, file: Path, skills: dict[str, Any], catalogs: dict[str, dict[str, str]]) -> None:
+    """`action-message-missing`: i `say` dei controlli e i testi `no_target`/`self_target` esistono (nei cataloghi o nella skill indicata)."""
     says = [(("checks", i, "say"), f"del controllo {i}", c.say) for i, c in enumerate(action.checks)]
     says += [((name,), f"di {name}", key) for name in ("no_target", "self_target") if (key := getattr(action, name))]
     for loc, what, say in says:
@@ -490,6 +506,16 @@ def _check_skill_translations(report: Report, roots: list[Path], skills: dict[st
 
 def _check_required(report: Report, roots: list[Path], skills: dict[str, Any]) -> None:
     """I mob e gli oggetti che il codice e le skill evocano o cercano devono esistere (una zona di serie li definisce)."""
+    _check_code_vnums(report)
+    _check_summon_vnums(report, skills)
+    for root in roots:
+        for form in _forms(root):
+            if isinstance(form.get("vnum"), int) and form["vnum"] not in report.index.mobs:
+                report.add(WARNING, "polymorph-form-missing", f"polymorph: la forma '{form.get('name')}' usa il mob {form['vnum']}, che non esiste", root / "tables" / "polymorph.yaml")
+
+
+def _check_code_vnums(report: Report) -> None:
+    """`required-vnum-missing`: gli oggetti e i mob che il codice nomina per vnum (elementali, golem, zombie, cibo e acqua trovati)."""
     index = report.index
     stones = {stone for _, stone in ELEMENTALS.values()}
     try:
@@ -502,6 +528,11 @@ def _check_required(report: Report, roots: list[Path], skills: dict[str, Any]) -
         report.add(ERROR, "required-vnum-missing", f"l'oggetto {vnum} (usato dal codice: pietre degli elementali, cibo e acqua trovati) non esiste")
     for vnum in sorted(({m for m, _ in ELEMENTALS.values()} | {GOLEM_VNUM, ZOMBIE_VNUM}) - index.mobs.keys()):
         report.add(ERROR, "required-vnum-missing", f"il mob {vnum} (usato dal codice: elementali, golem, zombie) non esiste")
+
+
+def _check_summon_vnums(report: Report, skills: dict[str, Any]) -> None:
+    """I mob che gli effetti `summon` delle skill evocano esistono (un vnum mancante dentro `mob_range` e' solo un avviso)."""
+    index = report.index
     ranges: set[int] = set()
     for sid, skill in skills.items():
         for effect in skill.effects:
@@ -515,10 +546,6 @@ def _check_required(report: Report, roots: list[Path], skills: dict[str, Any]) -
                 ranges.update(v for v in range(first, last + 1) if v not in index.mobs)
     for vnum in sorted(ranges):
         report.add(WARNING, "summon-range-missing", f"un intervallo di evocazione include il vnum {vnum}, che non esiste (l'evocazione lo salta)")
-    for root in roots:
-        for form in _forms(root):
-            if isinstance(form.get("vnum"), int) and form["vnum"] not in index.mobs:
-                report.add(WARNING, "polymorph-form-missing", f"polymorph: la forma '{form.get('name')}' usa il mob {form['vnum']}, che non esiste", root / "tables" / "polymorph.yaml")
 
 
 # --- testi lunghi --------------------------------------------------------------------------------------------------------

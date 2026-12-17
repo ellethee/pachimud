@@ -177,28 +177,36 @@ async def remove_member(srv: Any, name: str) -> str | None:
     return None
 
 
+async def _level_refusal(srv: Any, clan: Clan, m: ClanMember, level: int, social: bool) -> str | None:
+    """Perche' il membro `m` non puo' passare a `level` (sociale o militare), o `None` se puo'."""
+    if m.mercenary:
+        return "mercenary_fixed"
+    if not 1 <= level <= rules.ASPIRANT:
+        return "bad_level"
+    if social and m.is_captain and level != 1:
+        return "captain_level"
+    c = await _counts(srv, clan.id)
+    current = m.social_level if social else m.military_level
+    if level == current:
+        return None
+    if social and level == rules.ASPIRANT and c["aspirants"] >= rules.MAX_ASPIRANTS:
+        return "too_many_aspirants"
+    if rules.in_circle(level) and not rules.in_circle(current) and c["social_circle" if social else "military_circle"] >= rules.MAX_CIRCLE:
+        return "circle_full"
+    if social and level == 1 and c["commanders"] >= rules.MAX_COMMANDERS:
+        return "too_many_commanders"
+    return None
+
+
 async def set_level(srv: Any, clan: Clan, name: str, level: int, kind: str) -> str | None:
     """Cambia il livello sociale o militare di un membro, rispettando i limiti del manuale."""
     found_ = await membership(srv, name)
     if found_ is None or found_[1].id != clan.id:
         return "target_not_member"
     m = found_[0]
-    if m.mercenary:
-        return "mercenary_fixed"
-    if not 1 <= level <= rules.ASPIRANT:
-        return "bad_level"
     social = kind == rules.SOCIAL
-    if social and m.is_captain and level != 1:
-        return "captain_level"
-    c = await _counts(srv, clan.id)
-    current = m.social_level if social else m.military_level
-    if level != current:
-        if social and level == rules.ASPIRANT and c["aspirants"] >= rules.MAX_ASPIRANTS:
-            return "too_many_aspirants"
-        if rules.in_circle(level) and not rules.in_circle(current) and c["social_circle" if social else "military_circle"] >= rules.MAX_CIRCLE:
-            return "circle_full"
-        if social and level == 1 and c["commanders"] >= rules.MAX_COMMANDERS:
-            return "too_many_commanders"
+    if refusal := await _level_refusal(srv, clan, m, level, social):
+        return refusal
     async with srv.get_session() as s:
         row = await s.get(ClanMember, m.id)
         assert row is not None

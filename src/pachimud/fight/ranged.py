@@ -216,17 +216,38 @@ def _reaction(ch: Creature, target: Creature, rng: int, missed: bool) -> None:
     target.charging, target.charge_dir = ch, int(seen[0])
 
 
-def range_hit(ch: Creature, target: Creature, rng: int, missile: Object, direction: Direction | None, rng_max: int) -> bool:
-    """`range_hit`: tiro per colpire (come `hit`, ma piu' difficile con la distanza, `20 * rng / max_range`, e senza il bonus di
-    Forza) e danno dei dadi del proiettile (per un'arma lanciata, il triplo). Ritorna se ha colpito."""
+def _range_thac(ch: Creature, target: Creature, rng: int, rng_max: int) -> int:
+    """Il THAC0 di un tiro da lontano: senza il bonus di Forza di `hit`, peggiore con la distanza e contro chi e' seduto o a riposo."""
     thac = combat.thac0(ch, target)
     if ch.strength:
-        thac += combat.tables(ch).tohit(ch.strength)  # `range_hit` non conta il bonus di Forza di `hit`
+        thac += combat.tables(ch).tohit(ch.strength)
     thac += 20 * rng // rng_max if rng_max else 0
     if target.position == Position.SITTING:
         thac += 7
     elif target.position == Position.RESTING:
         thac += 10
+    return thac
+
+
+def _range_miss(ch: Creature, target: Creature, rng: int, name: str, key: str | None) -> None:
+    """Un tiro a vuoto: i messaggi (`key` e' la direzione di provenienza, se da un'altra stanza) e, se il bersaglio e' sveglio, la sua reazione."""
+    if key:
+        _echo(target.room, "miss_far", obj=name, target=target.name, direction=key)
+        ch.message(ch.t("fight.ranged.miss_you", obj=name, target=target.name))
+    else:
+        _echo(target.room, "miss_near", obj=name, target=target.name)
+    if combat.awake(target):
+        if key:
+            target.message(target.t("fight.ranged.dodge_far", obj=name, direction=target.t(f"directions.{key}")))
+        else:
+            target.message(target.t("fight.ranged.dodge_near", player=ch.name, obj=name))
+        _reaction(ch, target, rng, True)
+
+
+def range_hit(ch: Creature, target: Creature, rng: int, missile: Object, direction: Direction | None, rng_max: int) -> bool:
+    """`range_hit`: tiro per colpire (come `hit`, ma piu' difficile con la distanza, `20 * rng / max_range`, e senza il bonus di
+    Forza) e danno dei dadi del proiettile (per un'arma lanciata, il triplo). Ritorna se ha colpito."""
+    thac = _range_thac(ch, target, rng, rng_max)
     die = randint(1, 20)
     ac = int(combat.armor_class(target) / 10)
     if combat.awake(target) and target.dexterity:
@@ -235,17 +256,7 @@ def range_hit(ch: Creature, target: Creature, rng: int, missile: Object, directi
     key = DIRECTION_WORDS[direction.opposite] if rng > 0 and direction is not None else None
     name = missile.short_description
     if die < 20 and (die == 1 or thac - die > ac):  # mancato
-        if key:
-            _echo(target.room, "miss_far", obj=name, target=target.name, direction=key)
-            ch.message(ch.t("fight.ranged.miss_you", obj=name, target=target.name))
-        else:
-            _echo(target.room, "miss_near", obj=name, target=target.name)
-        if combat.awake(target):
-            if key:
-                target.message(target.t("fight.ranged.dodge_far", obj=name, direction=target.t(f"directions.{key}")))
-            else:
-                target.message(target.t("fight.ranged.dodge_near", player=ch.name, obj=name))
-            _reaction(ch, target, rng, True)
+        _range_miss(ch, target, rng, name, key)
         return False
     count, size = missile.weapon_dice
     dam = max(1, roll(count, size))

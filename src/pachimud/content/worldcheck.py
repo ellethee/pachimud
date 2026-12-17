@@ -269,13 +269,18 @@ def _check_mobs(report: Report, mobs: dict[int, Any], objects: dict[int, Any], r
             if name not in known_breaths():
                 report.add(ERROR, "breath-unknown", f"{where}: il soffio '{name}' non e' registrato", file, at("breath"))
         if mob.shop is not None:
-            for ovnum in mob.shop.produces:
-                if ovnum not in objects:
-                    report.add(ERROR, "shop-object-missing", f"{where}: il negozio vende l'oggetto {ovnum}, che non esiste", file, at("shop", "produces"))
-            if mob.shop.room is not None and mob.shop.room not in rooms:
-                report.add(ERROR, "shop-room-missing", f"{where}: la stanza del negozio {mob.shop.room} non esiste", file, at("shop", "room"))
-            if mob.shop.handler and resolve_shop_handler(mob.shop.handler) is None:
-                report.add(ERROR, "handler-missing", f"{where}: l'handler del negozio '{mob.shop.handler}' non esiste", file, at("shop", "handler"))
+            _check_mob_shop(report, where, mob.shop, file, at, objects, rooms)
+
+
+def _check_mob_shop(report: Report, where: str, shop: Any, file: Path, at: Callable[..., int | None], objects: dict[int, Any], rooms: dict[int, Any]) -> None:
+    """Oggetti in vendita, stanza e handler del negozio di un mob."""
+    for ovnum in shop.produces:
+        if ovnum not in objects:
+            report.add(ERROR, "shop-object-missing", f"{where}: il negozio vende l'oggetto {ovnum}, che non esiste", file, at("shop", "produces"))
+    if shop.room is not None and shop.room not in rooms:
+        report.add(ERROR, "shop-room-missing", f"{where}: la stanza del negozio {shop.room} non esiste", file, at("shop", "room"))
+    if shop.handler and resolve_shop_handler(shop.handler) is None:
+        report.add(ERROR, "handler-missing", f"{where}: l'handler del negozio '{shop.handler}' non esiste", file, at("shop", "handler"))
 
 
 _ITEM_KIND = {"POTION": "potion", "SCROLL": "scroll", "WAND": "wand", "STAFF": "staff"}

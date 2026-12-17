@@ -16,6 +16,16 @@ from pachimud.character.light import can_see_obj
 TargetType = TypeVar("TargetType", bound=Creature | Object | Mob)
 
 
+def _parse_target(target: str, position: bool, multiple: bool) -> tuple[float, str | None, str]:
+    """`3.spada`, `2*spada`, `all.spada` o `spada` -> (numero, `.`/`*`/None, parola); un separatore non ammesso e' un errore di sintassi."""
+    if not (found := re.match(r"(\d+|all)(\*|\.)(.+)", target)):
+        return 0, None, target
+    number, act, keyword = found.groups()
+    if (act == "*" and not multiple) or (act == "." and not position):
+        raise CommandSyntaxError()
+    return (int(number) if number != "all" else float("inf")), act, keyword
+
+
 def _get_target(
     tlist: list[TargetType],
     target: str,
@@ -24,16 +34,8 @@ def _get_target(
     allow_all: bool = False,
     force_list: bool = False,
 ) -> TargetType | list[TargetType] | None:
-
-    if found := re.match(r"(\d+|all)(\*|\.)(.+)", target):
-        number, act, keyword = found.groups()
-        if act == "*" and not multiple:
-            raise CommandSyntaxError()
-        if act == "." and not position:
-            raise CommandSyntaxError()
-    else:
-        number, act, keyword = "0", None, target
-    number = int(number) if number != "all" else float("inf")
+    """Gli elementi di `tlist` con una parola chiave che inizia per quella di `target`: il primo, l'ennesimo (`3.x`) o piu' d'uno (`2*x`, `all.x`)."""
+    number, act, keyword = _parse_target(target, position, multiple)
     results = []
     addedd = 0
 

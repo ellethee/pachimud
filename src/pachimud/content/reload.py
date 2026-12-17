@@ -73,33 +73,51 @@ def reload_content(srv: "PachimudServer", kind: str) -> dict[str, list[str]]:
 
     shortcut: i personaggi gia' in gioco tengono i vecchi oggetti razza/classe finche' non rientrano; gli hook Python
     (`@spell_handler`, estensioni) si ricaricano solo con `extensions` (`extensions.reload_extensions`); il codice di PachiMud no."""
+    if kind == "extensions":
+        return _reload_extensions(srv)
     kinds: list[str] = [k for k in KINDS if k != "extensions"] if kind == "all" else [kind]
-    new: dict[str, Any] = {}
-    if kind == "extensions":  # codice delle estensioni: tutto o niente; i contenuti YAML si ricaricano con le altre categorie
-        try:
-            loaded = reload_extensions(list(srv.cfg.extensions))
-            apply_command_definitions(srv.cfg.definition_roots)  # le voci di definitions/commands delle estensioni (e i loro comandi dichiarati)
-            tables.apply_tables(srv.cfg.definition_roots)  # i cataloghi di tables/ delle estensioni
-            return {"extensions": loaded}
-        except Exception as exc:
-            raise ReloadError(str(exc), [_failed(exc)]) from exc
+    out = _install(srv, _read(srv, kinds))
+    if "commands" in kinds:  # dopo i social: i loro comandi devono esserci perche' gli alias di lingua si agganciano
+        out["commands"] = _apply_commands(srv)
+    return out
+
+
+def _reload_extensions(srv: "PachimudServer") -> dict[str, list[str]]:
+    """Il codice delle estensioni, tutto o niente; i contenuti YAML si ricaricano con le altre categorie."""
     try:
-        if "races" in kinds:
-            m = RaceManager(srv)
-            m.load_races()
-            if not m.races:
-                raise ValueError("nessuna razza")
-            new["races"] = m.races
-        if "classes" in kinds:
-            c = ClassManager(srv)
-            c.load_classes()
-            if not c.classes:
-                raise ValueError("nessuna classe")
-            new["classes"] = c.classes
-        if "skills" in kinds:
-            s = SkillManager(srv)
-            s.load_skills()
-            new["skills"] = s.skills
+        loaded = reload_extensions(list(srv.cfg.extensions))
+        apply_command_definitions(srv.cfg.definition_roots)  # le voci di definitions/commands delle estensioni (e i loro comandi dichiarati)
+        tables.apply_tables(srv.cfg.definition_roots)  # i cataloghi di tables/ delle estensioni
+        return {"extensions": loaded}
+    except Exception as exc:
+        raise ReloadError(str(exc), [_failed(exc)]) from exc
+
+
+def _read_managers(srv: "PachimudServer", kinds: list[str], new: dict[str, Any]) -> None:
+    """Razze, classi e skill lette in manager nuovi (il server non cambia); razze e classi non possono restare vuote."""
+    if "races" in kinds:
+        m = RaceManager(srv)
+        m.load_races()
+        if not m.races:
+            raise ValueError("nessuna razza")
+        new["races"] = m.races
+    if "classes" in kinds:
+        c = ClassManager(srv)
+        c.load_classes()
+        if not c.classes:
+            raise ValueError("nessuna classe")
+        new["classes"] = c.classes
+    if "skills" in kinds:
+        s = SkillManager(srv)
+        s.load_skills()
+        new["skills"] = s.skills
+
+
+def _read(srv: "PachimudServer", kinds: list[str]) -> dict[str, Any]:
+    """Legge le categorie `kinds` in oggetti nuovi; con un errore alza `ReloadError`."""
+    new: dict[str, Any] = {}
+    try:
+        _read_managers(srv, kinds, new)
         if "tables" in kinds:
             new["tables"] = (load_ability_tables(srv.cfg.definition_roots), load_liquids(srv.cfg.definition_roots), load_progression(srv.cfg.definition_roots))
         if "socials" in kinds:
@@ -116,6 +134,11 @@ def reload_content(srv: "PachimudServer", kind: str) -> dict[str, list[str]]:
         raise
     except Exception as exc:
         raise ReloadError(str(exc), _issues(srv, kinds, exc)) from exc
+    return new
+
+
+def _install(srv: "PachimudServer", new: dict[str, Any]) -> dict[str, list[str]]:
+    """Sostituisce i registri del server con cio' che `_read` ha letto; ritorna per ogni categoria gli id."""
     out: dict[str, list[str]] = {}
     if "races" in new:
         srv.race_manager.races.clear()
@@ -138,8 +161,6 @@ def reload_content(srv: "PachimudServer", kind: str) -> dict[str, list[str]]:
     if "locales" in new:
         srv.i18n = new["locales"]
         out["locales"] = sorted(srv.i18n.catalogs)
-    if "commands" in kinds:  # dopo i social: i loro comandi devono esserci perche' gli alias di lingua si agganciano
-        out["commands"] = _apply_commands(srv)
     return out
 
 
