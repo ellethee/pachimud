@@ -1,5 +1,7 @@
 # Sistemi opzionali (`pachimud.extras.*`)
 
+Questa pagina dice come e' fatto un sistema opzionale. Per sapere quali ci sono e come si accendono: [Catalogo delle estensioni](catalogo-estensioni.md).
+
 Decisione: il nucleo non conosce i sistemi "di contorno" (mercenari, clan, mercato, taglie, sfide, rune, invasioni, negromante, wild...).
 Ognuno e' un'**estensione** dentro `src/pachimud/extras/<sistema>/`, caricata da `pachimud.yaml`:
 

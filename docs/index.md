@@ -19,5 +19,6 @@ cp .env.example .env && docker compose up -d --build
 
 - **[Gestire un server](gestione-server.md)**: installazione, configurazione, primo immortale, backup e aggiornamenti.
 - **[Contenuti](contenuti.md)**: scrivere zone, classi e abilità e controllarle con `pachimud validate`.
-- **[Estensioni](estendere.md)**: aggiungere comandi, incantesimi e regole in Python.
+- **[Estensioni](estendere.md)**: aggiungere comandi, incantesimi e regole in Python. Quelle già pronte (clan, mercato, mercenari...) sono nel
+  [catalogo](catalogo-estensioni.md).
 - **[Rilasci](rilascio.md)** e **[Changelog](changelog.md)**.

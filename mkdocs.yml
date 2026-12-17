@@ -81,6 +81,7 @@ nav:
       - Abilità in YAML: abilita-yaml.md
   - Estensioni:
       - Estendere PachiMud: estendere.md
+      - Catalogo delle estensioni: catalogo-estensioni.md
       - Sistemi opzionali: estensioni-opzionali.md
       - "Esempio: il comando brew": esempio-brew.md
       - GMCP: gmcp.md
