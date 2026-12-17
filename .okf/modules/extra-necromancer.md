@@ -19,8 +19,8 @@ sources:
 | file | ruolo | simboli |
 |---|---|---|
 | `__init__.py` | `register()` e `definitions_path` (cartella `definitions/`) | |
-| `souls.py` | logica anime | `CLASS_ID`, `BASE_MAX=5`, `souls_max` (`5 + livello // 2`, 0 senza classe), `souls_of`, `gain_souls`, `spend_souls`, `vitals` |
-| `spells.py` | handler magie | `@object_handler`: `extract_soul`, `inviolate_rest`; `@spell_handler`: `extract_soul_major`, `absorb_souls`, `absorb_souls_major`, `black_feast`; helper `has_soul`, `_take_soul`, `_absorb`; costanti `MAJOR_EXTRACT_CORPSES=4`, `ABSORB_COST=2`, `ABSORB_MAJOR_COST=8`, `REST_MIN_SOULS=6` |
+| `souls.py` | logica anime | `CLASS_ID`, `souls_max` (`balance.base_souls + livello // 2`, 0 senza classe), `souls_of`, `gain_souls`, `spend_souls`, `vitals` |
+| `spells.py` | handler magie | `@object_handler`: `extract_soul`, `inviolate_rest`; `@spell_handler`: `extract_soul_major`, `absorb_souls` (anche per la maggiore), `black_feast`; helper `has_soul`, `_take_soul`; i numeri sono in `params:` delle magie e in `definitions/tables/necromancer.yaml` |
 | `setup.py` | agganci | `prompt_token("z")(souls_of)`, `prompt_token("Z")(souls_max)`, `vitals_field(vitals)` (campi `an`/`an_max` di `Char.Vitals`) |
 | `models.py` | persistenza | `NecromancerState` |
 | `definitions/classes/necromancer.yaml` | classe | tiri, titoli, `abilities: [memorize]`, `races`/`race_choices` (dark_dwarf, drow, half_elf, human), `skills:` livelli delle magie di serie |

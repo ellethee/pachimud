@@ -1,0 +1,5 @@
+# Numeri di gioco dell'estensione `necromancer`. Un mondo li cambia con un suo `definitions/tables/necromancer.yaml` che contiene solo le righe da cambiare.
+# I costi e i dadi di ogni magia stanno nel `params:` della magia.
+base_souls: 5  # anime massime: base_souls + livello da necromante / 2
+objective_level: 21  # livello minimo del cadavere perche' l'anima conti per l'obiettivo
+soulless: [undead, demon]  # categorie di razza senza anima: non se ne preleva e partecipano al banchetto nero

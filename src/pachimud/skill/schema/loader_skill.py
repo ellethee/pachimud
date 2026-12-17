@@ -210,6 +210,8 @@ class LoaderSkill(BaseModel):
     """Vnum dell'oggetto che l'abilita' fa avere (`find food`, che serve anche a `carve`, e `find water`)."""
     action: Optional[SkillAction] = None
     """L'abilita' come comando d'azione (`skill/actions.py`): controlli, tiro, passi di riuscita e di fallimento."""
+    params: dict[str, int] = {}
+    """I numeri che l'`handler` (o l'`object_handler`) legge da `skill.params`: costi, dadi, soglie. I nomi li decide l'handler."""
     escape: bool = False
     """Vero: la magia porta altrove chi la lancia o il bersaglio (teletrasporti, richiami, portali, evocazioni); le giostre la vietano."""
     dispellable: bool | Dispellable = False

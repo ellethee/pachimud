@@ -7,20 +7,20 @@ from typing import TYPE_CHECKING
 
 from pachimud.character.creature import is_player
 from pachimud.api import ext_of
+from pachimud.extras.necromancer.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
 CLASS_ID = "necromancer"
-BASE_MAX = 5
-"""shortcut: il massimo dovrebbe dipendere da caratteristiche, classe, livello e oggetti; per ora `5 + livello // 2`
+"""shortcut: il massimo dovrebbe dipendere da caratteristiche, classe, livello e oggetti; per ora `balance.base_souls + livello // 2`
 (AN 0/11 a livello 12 come nella schermata di p. 68), senza caratteristiche ne' oggetti, da rivedere se si sapra' di piu'."""
 
 
 def souls_max(ch: Creature) -> int:
     """Il massimo di anime che `ch` puo' immagazzinare: 0 se non ha la classe Necromante."""
     level = ch.levels.get(CLASS_ID, 0) if hasattr(ch, "levels") else 0
-    return BASE_MAX + level // 2 if level else 0
+    return balance.base_souls + level // 2 if level else 0
 
 
 def souls_of(ch: Creature) -> int:

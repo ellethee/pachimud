@@ -15,6 +15,7 @@ targets:
 violent: false
 fail: 0
 object_handler: inviolate_rest
+params: {min_souls: 6, souls_per_hour: 3}  # anime minime per lanciarla; anime per ogni ora-mud in piu'
 messages:
   name:
     it: "Riposo inviolato"

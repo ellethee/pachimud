@@ -15,6 +15,7 @@ targets:
 violent: false
 fail: 0
 handler: absorb_souls
+params: {cost: 2, dice: 5, sides: 6}  # anime spese; cura dice d sides + anime / 2
 messages:
   name:
     it: "Assorbi anime"

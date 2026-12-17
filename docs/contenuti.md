@@ -94,6 +94,16 @@ web_immune: false       # `web` non le fa nulla
 withers_in_sun: false   # `sunray` le fa il danno pieno, anche col tiro salvezza riuscito
 ```
 
+### I numeri di un handler
+
+Una magia con un `handler:` puo' dargli dei numeri (costi, dadi, soglie) in `params:`; l'handler li legge da `skill.params`. Cosi' due magie che
+cambiano solo per i numeri usano lo stesso codice (`absorb souls` e `absorb souls major` del negromante):
+
+```yaml
+handler: absorb_souls
+params: {cost: 8, dice: 15, sides: 6}
+```
+
 ### Cosa toglie `dispel magic`
 
 Gli effetti delle magie con `dispellable:`. Una protezione nuova che deve potersi dissolvere lo dichiara:

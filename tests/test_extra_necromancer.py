@@ -83,6 +83,19 @@ def test_absorb_souls_heals_and_costs_souls(fake_world: Any, spells: ModuleType)
     assert ch.ext["necromancer"].souls == 8 and ch.hit_points_current >= 10 + 5 + 5
 
 
+def test_absorb_souls_major_is_the_same_handler_with_its_own_numbers(fake_world: Any, spells: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """La maggiore non ha codice suo: costo e dadi vengono dal `params:` della magia."""
+    world, room, _ = fake_world
+    ch = _necro(world, room)
+    rolled: list[tuple[int, int]] = []
+    monkeypatch.setattr(spells, "roll", lambda count, sides: rolled.append((count, sides)) or 30)
+    skill = _skill("absorb_souls_major")
+    assert skill.handler == "absorb_souls"
+    ch.ext["necromancer"].souls = 10
+    spells.absorb_souls(skill, ch, ch, 30)
+    assert rolled == [(15, 6)] and ch.ext["necromancer"].souls == 2 and ch.hit_points_current == 10 + 30 + 5
+
+
 def test_inviolate_rest_needs_six_souls_and_uses_all(fake_world: Any, spells: ModuleType) -> None:
     """`riposo inviolato`: minimo 6 anime, le spende tutte e aggiunge anime/3 ore-mud alla vita del cadavere di un pg."""
     world, room, _ = fake_world

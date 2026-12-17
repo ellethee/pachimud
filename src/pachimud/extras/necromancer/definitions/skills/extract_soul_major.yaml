@@ -15,6 +15,7 @@ targets:
 violent: false
 fail: 0
 handler: extract_soul_major
+params: {max_corpses: 4}  # cadaveri della stanza svuotati in un lancio
 messages:
   name:
     it: "Preleva anima maggiore"

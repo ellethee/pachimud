@@ -14,7 +14,8 @@ targets:
 - IGNORE
 violent: false
 fail: 0
-handler: absorb_souls_major
+handler: absorb_souls
+params: {cost: 8, dice: 15, sides: 6}  # anime spese; cura dice d sides + anime / 2
 messages:
   name:
     it: "Assorbi anime maggiore"

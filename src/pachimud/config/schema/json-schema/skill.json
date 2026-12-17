@@ -728,6 +728,14 @@
       ],
       "default": null
     },
+    "params": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "title": "Params",
+      "type": "object"
+    },
     "escape": {
       "default": false,
       "title": "Escape",
