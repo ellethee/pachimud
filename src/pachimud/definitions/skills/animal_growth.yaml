@@ -15,6 +15,9 @@ targets:
 violent: false
 fail: 40
 handler: growth
+growth:
+  kind: animal
+  checks: [indoors, kind, already, strong, pc]
 affects:
 - ANIMAL_GROWTH
 messages:

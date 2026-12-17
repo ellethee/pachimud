@@ -15,6 +15,11 @@ targets:
 violent: false
 fail: 40
 handler: growth
+growth:
+  kind: veggie
+  duration: 2 * level
+  checks: [kind, already, strong, pc, indoors]
+  doubles_level: true
 affects:
 - VEGGIE_GROWTH
 messages:

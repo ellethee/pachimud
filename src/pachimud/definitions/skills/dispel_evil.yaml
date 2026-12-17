@@ -13,7 +13,11 @@ targets:
 - FIGHT_VICT
 violent: false
 fail: 30
-handler: dispel_evil
+handler: dispel
+dispel:
+  against: evil
+  races: [astral, demon, devil, element, god, planar]
+  resist_damage: 1
 messages:
   name:
     it: Dissolvi male

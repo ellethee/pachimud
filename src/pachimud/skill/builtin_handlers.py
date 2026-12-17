@@ -9,6 +9,7 @@ from pachimud.character.saving import LOW_IMMORTAL, is_immortal, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, everyone, hit_or_miss
 from pachimud.skill.effects import _area, _group_mates, _tell
+from pachimud.skill.expr import evaluate
 from pachimud.skill.handlers import spell_handler
 from pachimud.fight.combat import stop_all_fighting_with
 from pachimud.weather import get_weather
@@ -18,7 +19,6 @@ from random import randint
 from pachimud.skill.effects import _room, apply_affect
 from pachimud.skill.effects import revert_affect, run_object_effects
 from pachimud.fight.combat import attackers, set_fighting
-from pachimud.character.race.kinds import is_kind
 from pachimud.character.leveling import gain_exp
 from pachimud.fight.combat import flee
 from pachimud import objectives
@@ -26,10 +26,6 @@ from pachimud import objectives
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
-
-EXTRA_PLANAR = frozenset({"demon", "devil", "planar", "element", "astral", "god"})
-"""Le razze extraplanari: le sole che `dispel evil` e `dispel good` possono scacciare."""
-
 
 def _top_level(ch: Creature) -> int:
     """Il livello piu' alto tra le classi."""
@@ -109,41 +105,32 @@ def earthquake(skill: LoaderSkill, caster: Creature, target: Creature, level: in
             _tell(skill, "zone", other)
 
 
-def _dispel(skill: LoaderSkill, caster: Creature, victim: Creature, own_side_evil: bool) -> None:
-    """`dispel evil` / `dispel good`: scacciano da questo piano le creature extra-planari. Un lanciatore
-    dell'allineamento sbagliato (malvagio per `dispel evil`, buono per `dispel good`) colpisce sé stesso."""
-    race = (victim.race_id or "").lower()
-    if race not in EXTRA_PLANAR:
+@spell_handler("dispel")
+def dispel(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
+    """Scaccia da questo piano le creature di `dispel:` (`dispel evil`, `dispel good`). Chi lancia stando dal lato
+    che la magia scaccia colpisce sé stesso; un bersaglio del lato opposto è protetto."""
+    spec = skill.dispel
+    assert spec is not None  # lo garantisce lo schema
+    victim = target
+    if not spec.matches(victim.race_id):
         _wmsg(skill, "laugh", caster, victim)
         return
-    evil_side = caster.alignment <= -350 if own_side_evil else caster.alignment >= 350
-    if evil_side:
+    side = -1 if spec.against == "evil" else 1
+    if caster.alignment * side >= 350:
         victim = caster
-    elif (victim.alignment >= 350) if own_side_evil else (victim.alignment <= -350):
+    elif victim.alignment * side <= -350:
         _tell(skill, "protects", caster, target=victim.name)
         return
     if not saves_spell(victim, "spell"):
         _wmsg(skill, "banish", caster, victim)
         if is_player(caster) and victim.is_mob:
             exp = victim.experience // 2
-            gain_exp(caster, exp if own_side_evil else min(exp, 50000))
+            gain_exp(caster, exp if spec.max_exp is None else min(exp, spec.max_exp))
         if victim.is_mob:
             _extract(victim)
-    elif own_side_evil:
+    elif spec.resist_damage:
         _wmsg(skill, "resist", caster, victim)
-        damage(caster, victim, 1, skill)
-
-
-@spell_handler("dispel_evil")
-def dispel_evil(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """`dispel evil`."""
-    _dispel(skill, caster, target, True)
-
-
-@spell_handler("dispel_good")
-def dispel_good(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """`dispel good`."""
-    _dispel(skill, caster, target, False)
+        damage(caster, victim, spec.resist_damage, skill)
 
 
 @spell_handler("feeblemind")
@@ -283,40 +270,30 @@ def protection_from_evil_group(skill: LoaderSkill, caster: Creature, target: Cre
             _tell(skill, "target", who)
 
 
-GROWTH_AFFECT = {"animal_growth": "ANIMAL_GROWTH", "insect_growth": "INSECT_GROWTH", "veggie_growth": "VEGGIE_GROWTH"}
-"""L'effetto di ognuna delle tre magie `growth` (`GROWTH` e' il segno di uno qualsiasi)."""
-_GROWTH_CHECKS = {
-    "animal_growth": ("indoors", "kind", "already", "strong", "pc"),
-    "insect_growth": ("kind", "indoors", "already", "strong", "pc"),
-    "veggie_growth": ("kind", "already", "strong", "pc", "indoors"),
-}
-"""L'ordine dei controlli delle tre magie `growth` (ogni rifiuto ha il suo testo)."""
-
-
 @spell_handler("growth")
 def growth(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Il bersaglio (un mob del tipo giusto, piu' debole
-    di meta' di chi lancia) raddoppia i punti ferita massimi e prende +5 a colpire e danno, +3 ai tiri salvezza per 12 tick
-    (`2*livello` per le piante). I tre effetti sono distinti (`ANIMAL_GROWTH`...) e possono convivere; `veggie growth`
-    raddoppia anche il livello del bersaglio, per sempre."""
+    """Il bersaglio (un mob fra quelli di `growth:`, piu' debole di meta' di chi lancia) raddoppia i punti ferita massimi e
+    prende +5 a colpire e danno, +3 ai tiri salvezza. Effetto in `affects:`; durata, controlli e raddoppio del livello in `growth:`."""
+    spec = skill.growth
+    assert spec is not None  # lo garantisce lo schema
+    affect = skill.affects[0]
 
     def refused(check: str) -> bool:
         return {
             "indoors": "INDOORS" in {f.upper() for f in getattr(caster.room, "flags", ())},
-            "kind": not (target.race_id == "insect" if skill.skill_id == "insect_growth"
-                         else is_kind(target, "animal" if skill.skill_id == "animal_growth" else "veggie")),
-            "already": GROWTH_AFFECT[skill.skill_id] in target.affects,
+            "kind": not spec.matches(target.race_id),
+            "already": affect in target.affects,
             "strong": _top_level(target) * 2 > _top_level(caster),
             "pc": not target.is_mob,
         }[check]
 
-    for check in _GROWTH_CHECKS[skill.skill_id]:
+    for check in spec.checks:
         if refused(check):
             _tell(skill, check, caster, target=target.name, target_gender=target.gender)
             return
-    apply_affect(target, GROWTH_AFFECT[skill.skill_id], 2 * level if skill.skill_id == "veggie_growth" else 12,
+    apply_affect(target, affect, evaluate(spec.duration, level=level),
                  {"hit_points_max": target.hit_points_max, "hitroll": 5, "damroll": 5, "saving_all": 3})
-    if skill.skill_id == "veggie_growth":
+    if spec.doubles_level:
         target.level = 2 * _top_level(target)  # `GET_LEVEL(victim, WARRIOR_LEVEL_IND) = 2*GetMaxLevel(victim)`
     target.room.echo(f"skill:{skill.skill_id}.room", exclude=[target], player=target.name, player_gender=target.gender)
     _tell(skill, "target", target)

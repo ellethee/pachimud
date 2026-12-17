@@ -27,29 +27,15 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-INSECT_RACES = frozenset({"insect", "arachnid", "centipede"})
-"""shortcut: `KINDS` non ha la categoria insetto; qui sono le razze che lo sono (animali piccoli)."""
-APPRAISE_KINDS: dict[str, str | None] = {"appraise_monsters": None, "appraise_animals": "animal", "appraise_insects": "insect",
-                                          "appraise_plants": "veggie", "appraise_infernals": "demon", "appraise_undead": "undead"}
-"""`valuta ...` -> categoria della creatura (`None`: qualunque mostro)."""
 WEB_IMMUNE_RACES = frozenset({"arachnid", "slime", "ghost"})
 """`web`: chi ride della ragnatela."""
 WEB_MOVE_LOSS = 50
 """`web`: -50 punti movimento massimi per `livello` tick."""
 
 
-def _in_category(target: Creature, kind: str | None) -> bool:
-    """`target` e' della categoria `kind` di `valuta` (`insect` e' un insieme di razze locale)."""
-    if kind is None:
-        return True
-    if kind == "insect":
-        return (target.race_id or "").lower() in INSECT_RACES
-    return is_kind(target, kind)
-
-
 @spell_handler("appraise")
 def appraise(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """`valuta mostri/animali/insetti/vegetali/infernali/nonmorti` (11.6): informazioni cumulabili sul mob, piu' precise
+    """`valuta ...`: le creature ammesse sono quelle di `appraise:` nel YAML della magia. Informazioni cumulabili sul mob, piu' precise
     col livello di chi lancia: razza (sempre), punti esperienza (6), livello approssimativo (11), punti ferita (31), numero
     di attacchi (41), dadi a mani nude (46). Un giocatore non e' un mostro; la categoria sbagliata non da' nulla.
     shortcut: mancano `Conoscenze di classe`, razze/classi/allineamenti odiati (21-30) e suscettibilita'/resistenze/immunita'
@@ -58,7 +44,8 @@ def appraise(skill: LoaderSkill, caster: Creature, target: Creature, level: int)
     if isinstance(target, Character):
         _tell(skill, "not_monster", caster)
         return
-    if not _in_category(target, APPRAISE_KINDS.get(skill.skill_id)):
+    assert skill.appraise is not None  # lo garantisce lo schema
+    if not skill.appraise.matches(target.race_id):
         _tell(skill, "wrong_kind", caster, target=target.name)
         return
     race = target.race_def.name if target.race_def else (target.race_id or "?")

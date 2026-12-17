@@ -50,6 +50,34 @@ zone: ne hanno di negativi e stanno in `tables/created_objects.yaml` (vedi «Cat
 Un vnum definito in due posti non da' errore al gioco (vale l'ultimo): `validate` lo segnala come avviso (`vnum-duplicate`,
 `zone-vnum-collision`).
 
+### Magie con un handler e dei parametri
+
+Alcuni handler servono un'intera famiglia di magie e leggono i loro parametri dal YAML: per aggiungerne una basta un file in `skills/`,
+con i suoi `messages:` (si parte copiando la magia di serie).
+
+```yaml
+handler: appraise                # valuta un mob
+appraise:
+  kind: animal                   # oppure `races: [dragon, wyvern]`; `appraise: {}` = qualunque mostro
+
+handler: growth                  # raddoppia i punti ferita di un mob
+affects: [DRAGON_GROWTH]         # l'effetto messo sul bersaglio, uno solo
+growth:
+  races: [dragon]                # o `kind:`
+  duration: 2 * level            # tick, formula su `level`; default 12
+  checks: [kind, indoors, already, strong, pc]   # i rifiuti, in ordine; toglierne uno lo disattiva
+  doubles_level: true            # default false
+
+handler: dispel                  # scaccia un mob da questo piano
+dispel:
+  races: [undead, ghost]         # o `kind:`
+  against: evil                  # o `good`
+  max_exp: 50000                 # tetto all'esperienza; assente = nessuno
+  resist_damage: 1               # danno a chi supera il tiro salvezza; default 0
+```
+
+Le categorie di `kind` sono quelle di `consider` (`animal`, `veggie`, `demon`, `reptile`, `undead`, `giant`, `people`, `other`).
+
 ### Traduzioni
 
 - I testi che il giocatore legge vanno nei cataloghi `locales/<lingua>/` (italiano e inglese); `pachimud locale check` e `validate`

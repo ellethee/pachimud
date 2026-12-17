@@ -14,6 +14,8 @@ targets:
 violent: false
 fail: 0
 handler: appraise
+appraise:
+  kind: undead
 messages:
   name:
     it: Valuta nonmorti

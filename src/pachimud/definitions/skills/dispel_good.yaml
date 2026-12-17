@@ -13,7 +13,11 @@ targets:
 - FIGHT_VICT
 violent: false
 fail: 50
-handler: dispel_good
+handler: dispel
+dispel:
+  against: good
+  races: [astral, demon, devil, element, god, planar]
+  max_exp: 50000
 messages:
   name:
     it: Dissolvi bene

@@ -4,6 +4,10 @@ banchetto degli eroi, controlla tempo, ventriloquo, comprendere lingue, invisibi
 from fakes import NS
 from typing import Any
 
+import pytest
+from pydantic import ValidationError
+
+from pachimud.character import look
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.character.speech import language_tag
@@ -11,6 +15,7 @@ from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.mob.mob import Mob
 from pachimud.skill import advanced_spells as cs
+from pachimud.skill import builtin_handlers
 from pachimud.skill.effects import run_effects
 from pachimud.skill.handlers import CAST_REST
 from pachimud.skill.schema.loader_skill import LoaderSkill
@@ -195,3 +200,34 @@ def test_invisibilita_agli_animali_e_conoscenza_idiomi(fake_world: Any) -> None:
     assert language_tag(a, b) == " [elvish]"
     b.speaks = "common"
     assert language_tag(a, b) == ""
+
+
+def test_una_crescita_nuova_si_definisce_solo_in_yaml(fake_world: Any) -> None:
+    """Razza, effetto e durata vengono dal blocco `growth:`, e il `look` mostra l'aura senza conoscere il nome dell'effetto."""
+    world, room, _ = fake_world
+    a, _ = two(world, room)
+    skill = LoaderSkill.model_validate({"skill_id": "dragon_growth", "name": "dragon growth", "handler": "growth", "affects": ["DRAGON_GROWTH"],
+                                        "growth": {"races": ["dragon"], "duration": "3 * level", "checks": ["kind"]}})
+    world.skill_manager = NS(skills={skill.skill_id: skill}, affect_skill=lambda n: None)
+    mob = Mob(srv=world, name="drago", level=5, race_id="wolf", is_mob=True, hit_points_current=50, hit_points_max=50)
+    mob.room = room
+    viewer: Any = NS(srv=world, t=lambda key, **kw: key)
+    builtin_handlers.growth(skill, a, mob, 10)
+    assert "DRAGON_GROWTH" not in mob.affects and look._aura_lines(viewer, mob) == []
+    mob.race_id = "dragon"
+    builtin_handlers.growth(skill, a, mob, 10)
+    assert mob.affects["DRAGON_GROWTH"] == 30 and look._aura_lines(viewer, mob) == ["room.aura.growth"]
+
+
+@pytest.mark.parametrize("data", [
+    {"handler": "appraise"},
+    {"handler": "dispel"},
+    {"handler": "growth", "growth": {}},
+    {"appraise": {"kind": "draghi"}},
+    {"appraise": {"kind": "animal", "races": ["wolf"]}},
+    {"affects": ["X"], "growth": {"duration": "2 * livello"}},
+])
+def test_parametri_sbagliati_delle_famiglie_si_rifiutano(data: dict[str, Any]) -> None:
+    """Blocco mancante, effetto mancante, categoria inesistente, filtro doppio, formula con nomi ignoti."""
+    with pytest.raises(ValidationError):
+        LoaderSkill.model_validate({"skill_id": "x", "name": "x", **data})

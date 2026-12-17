@@ -89,7 +89,9 @@ def _aura_lines(viewer: Creature, c: Creature) -> list[str]:
     gender = {"player_gender": c.gender}
     darkness = c.is_affected("GLOBE_DARKNESS")
     out: list[str] = []
-    if any(c.is_affected(n) for n in ("ANIMAL_GROWTH", "INSECT_GROWTH", "VEGGIE_GROWTH")):
+    manager = getattr(viewer.srv, "skill_manager", None)
+    skills = manager.skills.values() if manager is not None else ()
+    if any(c.is_affected(s.affects[0]) for s in skills if s.growth):
         out.append(t("room.aura.growth", player=c.name, **gender))
     if c.is_affected("SANCTUARY") and not darkness:
         out.append(t("room.aura.sanctuary", player=c.name, **gender))

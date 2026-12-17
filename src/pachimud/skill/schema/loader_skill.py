@@ -3,6 +3,8 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from pachimud.character.enums import PositionName
+from pachimud.character.race.kinds import KINDS
+from pachimud.skill.expr import variables
 
 STEP_FIELDS: dict[str, tuple[str, ...]] = {
     "damage": ("amount",), "message": ("key",), "position": ("position",), "wait": ("pulses",), "learn": ("cap",), "mana": ("amount",),
@@ -90,6 +92,61 @@ class Conjure(BaseModel):
     """Vnum dell'oggetto da tenere in mano e sacrificare (le pietre di `conjure elemental`)."""
 
 
+class CreatureFilter(BaseModel):
+    """Su quali creature vale una magia: una categoria, un elenco di razze o, senza ne' l'una ne' l'altro, tutte."""
+
+    model_config = ConfigDict(extra="forbid")
+    kind: Optional[str] = None
+    """Una categoria di `character/race/kinds.py` (`animal`, `veggie`, `undead`...)."""
+    races: Optional[list[str]] = None
+    """Gli id delle razze, per cio' che non e' una categoria."""
+
+    @model_validator(mode="after")
+    def _one_known_filter(self) -> "CreatureFilter":
+        """`kind` e `races` si escludono e `kind` deve esistere."""
+        if self.kind is not None and self.races is not None:
+            raise ValueError("'kind' e 'races' non vanno insieme")
+        if self.kind is not None and self.kind not in KINDS:
+            raise ValueError(f"categoria '{self.kind}' sconosciuta: {', '.join(KINDS)}")
+        return self
+
+    def matches(self, race_id: str | None) -> bool:
+        """Vero se una creatura di razza `race_id` e' fra quelle ammesse."""
+        race = (race_id or "").lower()
+        if self.kind is not None:
+            return race in KINDS[self.kind]
+        return self.races is None or race in self.races
+
+
+class Growth(CreatureFilter):
+    """I parametri dell'handler `growth`; l'effetto messo sul bersaglio e' quello di `affects:`."""
+
+    duration: str | int = 12
+    """La durata in tick, una formula su `level` (il livello della magia)."""
+    checks: list[Literal["kind", "indoors", "already", "strong", "pc"]] = ["kind", "indoors", "already", "strong", "pc"]
+    """I rifiuti, nell'ordine in cui si provano; ognuno ha il suo testo in `messages`."""
+    doubles_level: bool = False
+    """Vero: raddoppia anche il livello del bersaglio, per sempre."""
+
+    @model_validator(mode="after")
+    def _duration_uses_level(self) -> "Growth":
+        """La formula di `duration` si legge e usa solo `level`."""
+        if unknown := variables(self.duration) - {"level"}:
+            raise ValueError(f"'duration' puo' usare solo level, non {', '.join(sorted(unknown))}")
+        return self
+
+
+class Dispel(CreatureFilter):
+    """I parametri dell'handler `dispel`: chi si puo' scacciare e da quale lato."""
+
+    against: Literal["evil", "good"]
+    """L'allineamento che la magia scaccia: chi lancia stando da quel lato colpisce se' stesso."""
+    max_exp: Optional[int] = None
+    """Il tetto all'esperienza di chi scaccia un mob (meta' di quella del mob); assente = nessun tetto."""
+    resist_damage: int = 0
+    """Il danno a chi supera il tiro salvezza, coi testi `resist.*`; 0 = non succede nulla."""
+
+
 class LoaderSkill(BaseModel):
     """Un incantesimo o un'abilita', in `skills/*.yaml`: i dati."""
 
@@ -140,6 +197,21 @@ class LoaderSkill(BaseModel):
     """Vnum dell'oggetto che l'abilita' fa avere (`find food`, che serve anche a `carve`, e `find water`)."""
     action: Optional[SkillAction] = None
     """L'abilita' come comando d'azione (`skill/actions.py`): controlli, tiro, passi di riuscita e di fallimento."""
+    appraise: Optional[CreatureFilter] = None
+    """Le creature che sa valutare l'handler `appraise` (`{}`: qualunque mostro)."""
+    growth: Optional[Growth] = None
+    """I parametri dell'handler `growth`."""
+    dispel: Optional[Dispel] = None
+    """I parametri dell'handler `dispel`."""
+
+    @model_validator(mode="after")
+    def _handler_has_its_params(self) -> "LoaderSkill":
+        """Gli handler con parametri vogliono il loro blocco, e `growth` il nome dell'effetto."""
+        if self.handler in ("appraise", "growth", "dispel") and getattr(self, self.handler) is None:
+            raise ValueError(f"l'handler '{self.handler}' vuole il blocco '{self.handler}:'")
+        if self.growth is not None and len(self.affects) != 1:
+            raise ValueError("'growth' vuole un solo effetto in 'affects:'")
+        return self
 
     def title(self, lang: str | None = None, default: str = "en") -> str:
         """Il nome da mostrare nella lingua `lang` (`messages.name`), poi `name`; `name` resta quello che si digita."""

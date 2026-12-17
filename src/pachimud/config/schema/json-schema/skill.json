@@ -203,6 +203,177 @@
       "title": "Conjure",
       "type": "object"
     },
+    "CreatureFilter": {
+      "additionalProperties": false,
+      "description": "Su quali creature vale una magia: una categoria, un elenco di razze o, senza ne' l'una ne' l'altro, tutte.",
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "races": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Races"
+        }
+      },
+      "title": "CreatureFilter",
+      "type": "object"
+    },
+    "Dispel": {
+      "additionalProperties": false,
+      "description": "I parametri dell'handler `dispel`: chi si puo' scacciare e da quale lato.",
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "races": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Races"
+        },
+        "against": {
+          "enum": [
+            "evil",
+            "good"
+          ],
+          "title": "Against",
+          "type": "string"
+        },
+        "max_exp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Exp"
+        },
+        "resist_damage": {
+          "default": 0,
+          "title": "Resist Damage",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "against"
+      ],
+      "title": "Dispel",
+      "type": "object"
+    },
+    "Growth": {
+      "additionalProperties": false,
+      "description": "I parametri dell'handler `growth`; l'effetto messo sul bersaglio e' quello di `affects:`.",
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "races": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Races"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "default": 12,
+          "title": "Duration"
+        },
+        "checks": {
+          "default": [
+            "kind",
+            "indoors",
+            "already",
+            "strong",
+            "pc"
+          ],
+          "items": {
+            "enum": [
+              "kind",
+              "indoors",
+              "already",
+              "strong",
+              "pc"
+            ],
+            "type": "string"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "doubles_level": {
+          "default": false,
+          "title": "Doubles Level",
+          "type": "boolean"
+        }
+      },
+      "title": "Growth",
+      "type": "object"
+    },
     "SkillAction": {
       "description": "L'abilita' come comando d'azione: la esegue un comando `type: skill` di `commands/*.yaml`. Il\nbersaglio e' la creatura nominata o, senza parola, chi combatte con chi agisce.",
       "properties": {
@@ -502,6 +673,39 @@
       "anyOf": [
         {
           "$ref": "#/$defs/SkillAction"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "appraise": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CreatureFilter"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "growth": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Growth"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dispel": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Dispel"
         },
         {
           "type": "null"
