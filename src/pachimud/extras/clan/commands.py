@@ -47,7 +47,7 @@ def _note(ch: Creature, key: str, **params: Any) -> str:
 
 def _fail(ch: Creature, key: str | None, ok: str, **params: Any) -> bool:
     """Dice l'errore `key` o il messaggio `ok`; vero se e' andato a buon fine."""
-    ch.message(ch.t(f"{P}.errors.{key}") if key else ch.t(f"{P}.{ok}", **params))
+    ch.message(ch.t(f"{P}.errors.{key}", members=balance.max_members, aspirants=balance.max_aspirants, circle=balance.max_circle) if key else ch.t(f"{P}.{ok}", **params))
     return key is None
 
 

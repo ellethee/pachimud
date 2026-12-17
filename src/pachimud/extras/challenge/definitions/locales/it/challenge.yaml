@@ -8,10 +8,10 @@ fight:
     already: La sfida è già stata dichiarata definitivamente.
     waiting: "Attendi la risposta di {target}."
     no_item: Per la sfida devi mettere in palio un oggetto che hai nell'inventario e di cui puoi disfarti.
-    offered: "Sfidi {target}, mettendo in palio {object}. Ha un minuto per accettare."
-    received: "{player} ti sfida a duello, mettendo in palio {object}. Per accettare, entro un minuto, usa sfida {player} <oggetto in palio>."
-    accepted: "Accetti la sfida di {target}, mettendo in palio {object}. Ora {target} ha un minuto per confermare."
-    accepted_by: "{player} accetta la tua sfida, mettendo in palio {object}. Per confermare, entro un minuto, ripeti: sfida {player}."
+    offered: "Sfidi {target}, mettendo in palio {object}. Ha {seconds} secondi per accettare."
+    received: "{player} ti sfida a duello, mettendo in palio {object}. Per accettare, entro {seconds} secondi, usa sfida {player} <oggetto in palio>."
+    accepted: "Accetti la sfida di {target}, mettendo in palio {object}. Ora {target} ha {seconds} secondi per confermare."
+    accepted_by: "{player} accetta la tua sfida, mettendo in palio {object}. Per confermare, entro {seconds} secondi, ripeti: sfida {player}."
     expired: "La sfida con {other} è scaduta."
     declared: "Il Banditore annuncia: {a} e {b} si sfideranno a duello mortale tra {minutes} minuti!"
     started: "Il Banditore annuncia: la sfida tra {a} e {b} è iniziata!"

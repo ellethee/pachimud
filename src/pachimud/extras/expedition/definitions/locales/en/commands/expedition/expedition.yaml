@@ -18,7 +18,7 @@ diary:
   won: "Expedition {name}: goal reached, {total} scalps out of {goal}. +{glory} glory."
   lost: "Expedition {name}: goal missed, {total} scalps out of {goal}. +{glory} glory."
 errors:
-  level: "Only the Command Circle (social level 1 or 2) can launch or end an expedition."
+  level: "Only the Command Circle can launch or end an expedition."
   no_expedition: "There is no expedition with that identifier."
   busy: "Your clan, or that expedition, is already busy."
   none: "Your clan has no expedition going on."

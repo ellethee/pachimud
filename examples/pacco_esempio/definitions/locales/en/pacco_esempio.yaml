@@ -10,6 +10,7 @@ fight:
   attack:
     strum: {verb3: "strums", verb2: "strum", noun: "strum"}  # attack type 14 (tables/attacks.yaml)
 pacco_esempio:
+  eco: "The fjord echoes back: {text}"
   bardo:
     saluto: "{player} tunes the lute and sings for {target}."
     cura: "{player} sings you a ballad that closes your wounds."

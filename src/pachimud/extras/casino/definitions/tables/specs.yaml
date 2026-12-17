@@ -1,0 +1,5 @@
+# Le procedure speciali dell'estensione `casino` (catalogo: docs/contenuti.md).
+room:
+  casa_da_gioco:
+    implemented: true
+    description: {it: "La stanza ha la slot machine: qui si usa `play`.", en: "The room has the slot machine: `play` works here."}

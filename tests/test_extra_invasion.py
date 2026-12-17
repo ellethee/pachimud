@@ -29,7 +29,7 @@ from test_mob_alive import mob, player, world  # noqa: F401 - fixture: tre stanz
 def extension() -> Iterator[None]:
     """L'estensione accesa per il test; a fine test i registri tornano come prima."""
     snap = registries.snapshot()
-    for name in ("commands", "specs"):
+    for name in ("commands",):
         importlib.reload(importlib.import_module(f"pachimud.extras.invasion.{name}"))
     extension_module.register()
     with command_yaml(extension_module):

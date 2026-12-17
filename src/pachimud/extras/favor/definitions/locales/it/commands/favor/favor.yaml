@@ -12,7 +12,7 @@ devote:
 tribute:
   help:
     usage: "tribute <oggetto>"
-    description: "Offri un oggetto alla tua divinità sull'altare: vale costo/100 di favore (1-20, doppio per i tipi graditi), ogni 10 minuti."
+    description: "Offri un oggetto alla tua divinità sull'altare: vale costo/100 di favore (doppio per i tipi graditi), con un'attesa fra un'offerta e l'altra."
   what: "Cosa vuoi offrire?"
   nothing: "Non hai nulla del genere."
   wait: "La tua divinità ha già ricevuto un'offerta da poco: riprova tra {minutes} minuti."

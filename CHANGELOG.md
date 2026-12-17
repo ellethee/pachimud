@@ -68,6 +68,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   `definitions/tables/<estensione>.yaml` e un mondo li cambia con un suo file omonimo. Per le estensioni c'e' `api.game_settings`.
 - Magie: `params:` nel YAML sono i numeri che l'handler legge da `skill.params`. Le magie del negromante lo usano, e `absorb_souls_major`
   non e' piu' un handler a parte (e' `absorb_souls` con altri numeri).
+- Le `spec:` delle estensioni che marcano soltanto un mob o una stanza (`altare`, `fabbro`, `guarnigione`, `casa_da_gioco`,
+  `saggio_dei_draghi`) sono righe di `tables/specs.yaml`. Le sigle dei ruoli nelle inserzioni del mercato seguono la lingua, e i testi che
+  citano un limite (membri di un clan, ore delle inserzioni...) prendono il valore in vigore.
 - Il pacchetto e' tipizzato (file `py.typed`, PEP 561): `mypy` e `pyright` di chi scrive un'estensione leggono le annotazioni di PachiMud. `pachimud.api` esporta anche i tipi `Creature`, `Character`, `Mob`, `Object`, `Room` e `LoaderSkill`, per annotare handler, comandi e spec_proc senza importare dai moduli interni.
 - `pachimud doctor`: i controlli da fare prima di avviare il server, in sola lettura (configurazione e chiavi sconosciute, contenuti, database raggiungibile e all'ultima versione, porta libera, log e cartella delle segnalazioni scrivibili, `pg_dump` per PostgreSQL). Righe `OK`/`AVVISO`/`ERRORE` con il rimedio; esce con 1 se c'e' un errore.
 - Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori

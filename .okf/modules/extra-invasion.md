@@ -24,7 +24,7 @@ sources:
 | `schema.py` | YAML `invasion*.yaml` | `LoaderInvasionsFile` (`invasions`, `rewards`), `LoaderInvasion` (`id`, `name`, `entry_rooms`, `invaders`, `weight`, `duration_minutes` max `MAX_DURATION`=30, `siege_rooms`, `siege_threshold`), `LoaderInvader`, `LoaderReward` (`id`, `object`, `cost`) |
 | `service.py` | calendario e eventi | `load_registry`, `registry(srv)`, `invalidate`, `config(srv)`, `plan_day`, `today`, `start`, `march`, `besieged`, `finish`, `award`, `on_kill`, `spares`, `is_spared`, `tick`, `report`, `gmcp_info`; dataclass `Invasion`, `Event`, `Registry`, `Day`; costanti `MAX_SCALPS`=10000, `KILLER_BONUS`=0.2, `SPARED_CATEGORIES`=("newbie","chump"), `MARCH_EVERY`=4 |
 | `smith.py` | mastro fabbro | `quote`, `repair`, `eye_price`, `grant_eye`, `EYE="SMITH_EYE"` |
-| `specs.py` | `@mob_special("fabbro")` (solo marcatore, ritorna `False`) | `fabbro` |
+| `definitions/tables/specs.yaml` | la spec `fabbro`, solo marcatore (`implemented: true`, niente Python) | `fabbro` |
 | `commands.py` | `invasions` (`invasioni`) con sottocomandi `info`, `stats`/`statistiche`, `list`/`lista`, `buy`/`compro`; `repair` (`ripara`), `eye` (`occhio`) | `_smith`, `_info`, `_stats`, `_list`, `_buy` |
 | `check.py` | `check_invasions` per `pachimud validate` | codici `invasion-duplicate`, `invasion-room-missing`, `invasion-room-zone`, `invasion-mob-missing`, `invasion-reward-duplicate`, `invasion-reward-object-missing` |
 | `models.py` | `InvasionState` (`ext_invasion`) | `scalps`, `scalp_fraction`, `scalps_total`, `invasions_joined` |

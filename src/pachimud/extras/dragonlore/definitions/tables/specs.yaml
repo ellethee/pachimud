@@ -1,0 +1,5 @@
+# Le procedure speciali dell'estensione `dragonlore` (catalogo: docs/contenuti.md).
+mob:
+  saggio_dei_draghi:
+    implemented: true
+    description: {it: "Da questo mob si studia la consapevolezza del drago (`dragonlore study`).", en: "Dragon awareness is studied from this mob (`dragonlore study`)."}

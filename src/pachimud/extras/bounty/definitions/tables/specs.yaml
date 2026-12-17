@@ -1,0 +1,8 @@
+# Le procedure speciali dell'estensione `bounty` (catalogo: docs/contenuti.md).
+mob:
+  cacciatore_di_taglie:
+    description: {it: "Cerca il suo ricercato e lo attacca.", en: "Looks for its target and attacks them."}
+room:
+  guarnigione:
+    implemented: true
+    description: {it: "Qui si paga il riscatto e si chiede dei cacciatori (`ransom`, `hunters`).", en: "Where the ransom is paid and hunters are asked about (`ransom`, `hunters`)."}

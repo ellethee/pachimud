@@ -18,7 +18,7 @@ Comando `play [puntata]` (alias `gioca`) solo in stanze con la spec di stanza `c
 | file | ruolo |
 |---|---|
 | `__init__.py` | `register()` |
-| `specs.py` | registra la spec di stanza `casa_da_gioco` |
+| `definitions/tables/specs.yaml` | dichiara la spec di stanza `casa_da_gioco` (`implemented: true`, niente Python) |
 | `commands.py` | comando `play`/`gioca` |
 | `service.py` | regole: tre rulli, premi, montepremi (in memoria, salvato su `ext_casino`), `RNG` iniettabile e parametro `rng` di `play` |
 | `models.py` | tabella `ext_casino` (riga unica col montepremi); `load_pool` all'avvio, `_save` dopo ogni partita |

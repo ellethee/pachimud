@@ -8,10 +8,10 @@ fight:
     already: The challenge has already been declared definitively.
     waiting: "Wait for {target}'s answer."
     no_item: For a challenge you must stake an object that is in your inventory and that you can part with.
-    offered: "You challenge {target}, staking {object}. They have one minute to accept."
-    received: "{player} challenges you to a duel, staking {object}. To accept, within one minute, use challenge {player} <staked object>."
-    accepted: "You accept {target}'s challenge, staking {object}. Now {target} has one minute to confirm."
-    accepted_by: "{player} accepts your challenge, staking {object}. To confirm, within one minute, repeat: challenge {player}."
+    offered: "You challenge {target}, staking {object}. They have {seconds} seconds to accept."
+    received: "{player} challenges you to a duel, staking {object}. To accept, within {seconds} seconds, use challenge {player} <staked object>."
+    accepted: "You accept {target}'s challenge, staking {object}. Now {target} has {seconds} seconds to confirm."
+    accepted_by: "{player} accepts your challenge, staking {object}. To confirm, within {seconds} seconds, repeat: challenge {player}."
     expired: "The challenge with {other} has expired."
     declared: "The Herald announces: {a} and {b} will fight a deadly duel in {minutes} minutes!"
     started: "The Herald announces: the challenge between {a} and {b} has begun!"

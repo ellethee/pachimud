@@ -12,7 +12,7 @@ definitions_path = Path(__file__).resolve().parent / "definitions"
 def register() -> None:
     """Registra comando, spec, tabella e caricamento del montepremi all'avvio."""
     from pachimud.api import model_module, on_event
-    from pachimud.extras.casino import commands, service, specs  # noqa: F401
+    from pachimud.extras.casino import commands, service  # noqa: F401
 
     model_module("pachimud.extras.casino.models")
     on_event("startup", service.load_pool)

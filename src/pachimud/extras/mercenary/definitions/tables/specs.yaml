@@ -1,0 +1,4 @@
+# Le procedure speciali dell'estensione `mercenary` (catalogo: docs/contenuti.md).
+mob:
+  agente_mercenari:
+    description: {it: "L'agente dell'agenzia: `list` elenca i mercenari da assoldare.", en: "The agency's agent: `list` shows the mercenaries for hire."}

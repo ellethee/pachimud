@@ -41,7 +41,7 @@ clanshout:
 clansay:
   help:
     usage: clansay <text>
-    description: Talks to every connected clan member, needs 30 glory (cldico).
+    description: Talks to every connected clan member, needs enough glory (cldico).
 noclan:
   help:
     usage: noclan
@@ -144,13 +144,13 @@ errors:
   no_such_clan: "There is no clan with that tag."
   no_such_player: "There is no character with that name."
   target_in_clan: "That character is already in a clan."
-  clan_full: "The clan already has thirty members."
-  too_many_aspirants: "The clan already has five aspirants."
+  clan_full: "The clan already has {members} members."
+  too_many_aspirants: "The clan already has {aspirants} aspirants."
   same_account: "A player can have only one character in a clan."
   mercenary_fixed: "A mercenary's levels cannot be changed."
   bad_level: "Levels go from 1 to 10."
   captain_level: "The Clan Leader must stay at social level 1."
-  circle_full: "Levels 1 and 2 are already held by six members."
+  circle_full: "Levels 1 and 2 are already held by {circle} members."
   too_many_commanders: "The clan already has three commanders."
   bad_candidate: "You can only vote for a commander (social level 1) of your clan."
   bad_tag: "The tag must be a single word."

@@ -8,6 +8,7 @@ import pytest
 from pachimud import registries
 from pachimud.config import tables
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.spec.catalog import status
 
 EXTRAS = Path(__file__).resolve().parents[1] / "src" / "pachimud" / "extras"
 WITH_BALANCE = sorted(p.parent.name for p in EXTRAS.glob("*/balance.py"))
@@ -35,3 +36,13 @@ def test_un_mondo_cambia_solo_le_righe_che_scrive(tmp_path: Path) -> None:
         assert balance.fee == 5000
     finally:
         tables.apply_tables(before)
+
+
+@pytest.mark.parametrize(
+    ("extension", "kind", "spec"),
+    [("casino", "room", "casa_da_gioco"), ("dragonlore", "mob", "saggio_dei_draghi"), ("favor", "room", "altare"), ("invasion", "mob", "fabbro"), ("bounty", "room", "guarnigione")],
+)
+def test_le_spec_senza_codice_sono_implementate_dal_catalogo(extension: str, kind: str, spec: str) -> None:
+    """Una spec che serve solo a marcare un mob o una stanza e' una riga di `tables/specs.yaml` dell'estensione, senza Python."""
+    with tables.trial([PACKAGED_DEFINITIONS, EXTRAS / extension / "definitions"]):
+        assert status(kind, spec) == "implemented"

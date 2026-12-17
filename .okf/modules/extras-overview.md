@@ -22,7 +22,7 @@ sources:
 | `__init__.py` | docstring con cosa sparisce a estensione spenta; `definitions_path = Path(__file__).parent / "definitions"`; `register()` che importa i moduli (i decoratori registrano) e chiama `setup()` |
 | `setup.py` | `setup()` idempotente (richiamabile dalla ricarica a caldo): registra con `pachimud.api` eventi, hook, `zone_file`, `gmcp_package`, `object_field`... |
 | `models.py` | tabelle proprie su `pachimud.database.base.Base`; dichiarate con `model_module("pachimud.extras.<nome>.models")` |
-| `service.py` | logica (di solito pura o con `srv` passato); `commands.py` i comandi; `schema.py` i modelli Pydantic dei YAML; `check.py` i controlli di `validate`; `specs.py` le `mob_special` |
+| `service.py` | logica (di solito pura o con `srv` passato); `commands.py` i comandi; `schema.py` i modelli Pydantic dei YAML; `check.py` i controlli di `validate`; `specs.py` le `mob_special` che fanno qualcosa (una spec che marca soltanto e' in `definitions/tables/specs.yaml`) |
 | `definitions/` | stessa struttura del nucleo: `locales/<it|en>/<nome>.yaml` e `locales/<lang>/commands/<gruppo>/*.yaml`, `commands/*.yaml`, `skills/`, contenuti |
 
 ## Regole comuni

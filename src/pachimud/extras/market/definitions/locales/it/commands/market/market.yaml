@@ -1,7 +1,7 @@
 market:
   help:
     usage: market <collect|produce|buy|sell|accept|listings|donate|keep|stall|who|stats|ranking> [argomenti]
-    description: "Il mercato (mercato, dal livello 6): raccolgo <materia prima>, produco <oggetto>, compro|vendo <oggetto> <prezzo>, accetto <n>, inserzioni, dono <oggetto>, trattengo <oggetto>, bancarella, chi, statistiche, classifica. Produzione, inserzioni e compravendite si fanno alle bancarelle."
+    description: "Il mercato (mercato): raccolgo <materia prima>, produco <oggetto>, compro|vendo <oggetto> <prezzo>, accetto <n>, inserzioni, dono <oggetto>, trattengo <oggetto>, bancarella, chi, statistiche, classifica. Produzione, inserzioni e compravendite si fanno alle bancarelle."
 usage: "Cosa vuoi fare? raccolgo, produco, compro, vendo, accetto, inserzioni, dono, trattengo, bancarella, chi, statistiche, classifica."
 new: nuovo
 used: usato
@@ -16,8 +16,8 @@ roles:
   "7": Artigiano fabbro
   "8": Mercante
 errors:
-  level: Il mercato si apre dal livello 6.
-  suspended: "La tua licenza di Mercante è sospesa: puoi solo raccogliere, compravendere e donare finché non chiudi 5 transazioni."
+  level: Il mercato si apre dal livello {level}.
+  suspended: "La tua licenza di Mercante è sospesa: puoi solo raccogliere, compravendere e donare finché non chiudi {transactions} transazioni."
   not_stalls: Per questo devi essere alle bancarelle.
   no_item: Non trovi niente del genere.
   not_raw: "Non è una materia prima: usa `prendo`."
@@ -44,7 +44,8 @@ post:
   ok: L'inserzione è affissa.
   announce: "Il rappresentante della Gilda dei Mercanti informa: {player} ha affisso una nuova inserzione."
 listings:
-  header: "=== INSERZIONI (si azzerano ogni 4 ore) ==="
+  role_tags: "RIC|INT|CON|FOR|GIO|PEL|FAB|MER"
+  header: "=== INSERZIONI (si azzerano ogni {hours} ore) ==="
   none: Non ci sono inserzioni.
   sell: "{own}{n:>2}. [{role}] {object} [{state}] in vendita a {price} monete"
   buy: "{own}{n:>2}. [{role}] {object} [{state}] in acquisto a {price} monete"

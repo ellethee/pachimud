@@ -41,7 +41,7 @@ clanshout:
 clansay:
   help:
     usage: clansay <frase>
-    description: Parla a tutti i membri del clan collegati, serve gloria 30 (cldico).
+    description: Parla a tutti i membri del clan collegati, serve abbastanza gloria (cldico).
 noclan:
   help:
     usage: noclan
@@ -144,13 +144,13 @@ errors:
   no_such_clan: "Non esiste un clan con quella sigla."
   no_such_player: "Non esiste un personaggio con quel nome."
   target_in_clan: "Quel personaggio fa gia' parte di un clan."
-  clan_full: "Il clan ha gia' trenta membri."
-  too_many_aspirants: "Il clan ha gia' cinque aspiranti."
+  clan_full: "Il clan ha gia' {members} membri."
+  too_many_aspirants: "Il clan ha gia' {aspirants} aspiranti."
   same_account: "Un giocatore puo' avere un solo personaggio in un clan."
   mercenary_fixed: "I livelli di un mercenario non si possono cambiare."
   bad_level: "I livelli vanno da 1 a 10."
   captain_level: "Il Capoclan deve restare di livello sociale 1."
-  circle_full: "Il livello 1 e 2 sono gia' occupati da sei membri."
+  circle_full: "Il livello 1 e 2 sono gia' occupati da {circle} membri."
   too_many_commanders: "Il clan ha gia' tre comandanti."
   bad_candidate: "Si puo' votare solo un comandante (livello sociale 1) del tuo clan."
   bad_tag: "La sigla deve essere una sola parola."

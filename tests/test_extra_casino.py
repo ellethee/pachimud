@@ -19,7 +19,7 @@ from pachimud.extras.casino import service
 def extension() -> Iterator[None]:
     """Estensione accesa per il test, montepremi azzerato; a fine test i registri tornano come prima."""
     snap = registries.snapshot()
-    for name in ("commands", "specs"):
+    for name in ("commands",):
         importlib.reload(importlib.import_module(f"pachimud.extras.casino.{name}"))
     extension_module.register()
     service.reset_pool()

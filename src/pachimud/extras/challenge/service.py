@@ -131,12 +131,12 @@ def request(ch: Character, target: Character, item_word: str) -> None:
         _tell(ch, "fight.duel.no_item")
     elif existing is None:  # passo 1
         DUELS.append(Duel(ch, target, item, offered_at=now()))
-        _tell(ch, "fight.duel.offered", target=target.name, object=item.short_description)
-        _tell(target, "fight.duel.received", player=ch.name, object=item.short_description)
+        _tell(ch, "fight.duel.offered", target=target.name, object=item.short_description, seconds=balance.step_seconds)
+        _tell(target, "fight.duel.received", player=ch.name, object=item.short_description, seconds=balance.step_seconds)
     else:  # passo 2: lo sfidato accetta
         existing.stake_b, existing.stage, existing.offered_at = item, 2, now()
-        _tell(ch, "fight.duel.accepted", target=target.name, object=item.short_description)
-        _tell(target, "fight.duel.accepted_by", player=ch.name, object=item.short_description)
+        _tell(ch, "fight.duel.accepted", target=target.name, object=item.short_description, seconds=balance.step_seconds)
+        _tell(target, "fight.duel.accepted_by", player=ch.name, object=item.short_description, seconds=balance.step_seconds)
 
 
 def _swap_stake(loser: Character, winner: Character, item: Any) -> None:

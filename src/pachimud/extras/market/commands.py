@@ -34,7 +34,6 @@ ACTIONS = {
 """Parola (italiano e inglese) -> azione."""
 NEEDS_STALLS = {"produce", "buy", "sell", "accept", "listings", "donate", "keep"}
 """Azioni che si fanno solo alle bancarelle."""
-ROLE_TAGS = ("RIC", "INT", "CON", "FOR", "GIO", "PEL", "FAB", "MER")
 
 
 def _srv(ch: Creature) -> Any:
@@ -105,11 +104,11 @@ async def market(character: Character, *words: str) -> None:
     if action is None:
         ch.message(ch.t(f"{P}.usage"))
     elif (err := service.access(ch, full=False)) is not None:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     elif action in NEEDS_STALLS and not _in_stalls(ch):
         ch.message(ch.t(f"{P}.errors.not_stalls"))
     elif action in ("produce", "keep") and (err := service.access(ch)) is not None:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     else:
         await ACTION_HANDLERS[action](ch, args)
         await _save(ch)
@@ -121,7 +120,7 @@ async def _collect(ch: Character, args: tuple[str, ...]) -> None:
     if item is None:
         ch.message(ch.t(f"{P}.errors.no_item"))
     elif (err := service.collect(ch, item, ch.room.objects_present)) is not None:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     else:
         ch.message(ch.t(f"{P}.collect.ok", object=item.short_description))
 
@@ -140,7 +139,7 @@ async def _produce(ch: Character, args: tuple[str, ...]) -> None:
         lines += [ch.t(f"{P}.produce.ingredient", qty=q, object=_name(ch, v)) for v, q in (rules.recipe(proto) or MarketProto()).ingredients.items()]
         ch.tell(*lines)
     elif err:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     else:
         ch.message(ch.t(f"{P}.produce.ok", object=product.short_description))
 
@@ -167,7 +166,7 @@ async def _post(ch: Character, args: tuple[str, ...], kind: str) -> None:
     if vnum is None:
         ch.message(ch.t(f"{P}.errors.no_item"))
     elif (err := service.post(ch, ch.srv, kind, vnum, price)) is not None:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     else:
         ch.message(ch.t(f"{P}.post.ok"))
         _announce(ch, "post.announce", player=ch.name)
@@ -184,9 +183,9 @@ async def _buy(ch: Character, args: tuple[str, ...]) -> None:
 async def _listings(ch: Character, args: tuple[str, ...]) -> None:
     """`market listings`: le inserzioni delle ultime 4 ore; le proprie sono segnate con `*`."""
     rows = service.board_of(ch.srv).current()
-    lines = [ch.t(f"{P}.listings.header")]
+    lines = [ch.t(f"{P}.listings.header", hours=balance.board_hours)]
     for i, ls in enumerate(rows, 1):
-        lines.append(ch.t(f"{P}.listings.{ls.kind}", n=i, role=ROLE_TAGS[ls.role - 1], object=_name(ch, ls.vnum),
+        lines.append(ch.t(f"{P}.listings.{ls.kind}", n=i, role=ch.t(f"{P}.listings.role_tags").split("|")[ls.role - 1], object=_name(ch, ls.vnum),
                           state=ch.t(f"{P}.used") if ls.used else ch.t(f"{P}.new"), price=ls.price, own="*" if ls.owner == ch.name else " "))
     ch.tell(*(lines if rows else [lines[0], ch.t(f"{P}.listings.none")]))
 
@@ -208,7 +207,7 @@ async def _accept(ch: Character, args: tuple[str, ...]) -> None:
     else:
         seller, buyer = (owner, ch) if ls.kind == "sell" else (ch, owner)
         if (err := service.trade(seller, buyer, ls.vnum, ls.used, ls.price)) is not None:
-            ch.message(ch.t(f"{P}.errors.{err}"))
+            ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
             return
         rows.remove(ls)
         for who in (ch, owner):
@@ -221,7 +220,7 @@ async def _donate(ch: Character, args: tuple[str, ...]) -> None:
     items = service.stall(ch)
     index = next((i for i, o in enumerate(items) if args and _match(o.keywords, args[0])), -1)
     if (err := service.donate(ch, index)) is not None:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     else:
         ch.message(ch.t(f"{P}.donate.ok", object=items[index].short_description))
 
@@ -231,7 +230,7 @@ async def _keep(ch: Character, args: tuple[str, ...]) -> None:
     items = service.stall(ch)
     index = next((i for i, o in enumerate(items) if args and _match(o.keywords, args[0])), -1)
     if (err := service.keep(ch, index)) is not None:
-        ch.message(ch.t(f"{P}.errors.{err}"))
+        ch.message(ch.t(f"{P}.errors.{err}", level=balance.min_level, transactions=balance.licence_transactions))
     else:
         ch.message(ch.t(f"{P}.keep.ok", object=items[index].short_description))
 

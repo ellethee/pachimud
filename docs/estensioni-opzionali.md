@@ -99,6 +99,8 @@ Quando un sistema tocca una regola del nucleo, il nucleo tiene la regola di base
 - `game_settings(nome, Modello, definitions_path)`: i numeri di gioco dell'estensione (prezzi, limiti, durate). I valori di serie stanno in
   `definitions/tables/<nome>.yaml` dell'estensione, il modello Pydantic ne dichiara tipi e limiti; un mondo li cambia con un suo
   `definitions/tables/<nome>.yaml` che contiene solo le righe da cambiare (es. `fee: 2000` in `tables/dragonlore.yaml`). Esempio: `extras/dragonlore/balance.py`;
+- una `spec:` che serve solo a **marcare** un mob o una stanza (l'altare, il fabbro) non vuole Python: `implemented: true` nel
+  `definitions/tables/specs.yaml` dell'estensione. `@mob_special`/`@room_special` servono quando la spec fa qualcosa;
 - `quit_blocker(fn(ch) -> chiave | None)`: impedisce `quit`/`rent`;
 - `spell_blocker(fn(skill, caster, target) -> chiave | None)`: impedisce una magia, lanciata o partita da un oggetto (le giostre lo usano per le magie con `escape: true`);
 - `prompt_token("z")(fn(ch))`: una lettera in piu' del prompt (spenta, resta com'e'); `vitals_field(fn(ch) -> dict)`: campi in piu' di `Char.Vitals` per il client italiano;

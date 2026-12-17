@@ -1,0 +1,5 @@
+# Le procedure speciali dell'estensione `favor` (catalogo: docs/contenuti.md).
+room:
+  altare:
+    implemented: true
+    description: {it: "Qui si sceglie la divinita', si fanno le offerte e si invocano i doni (`devote`, `tribute`, `invoke`).", en: "Where a deity is chosen, offerings are made and gifts are invoked (`devote`, `tribute`, `invoke`)."}

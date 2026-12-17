@@ -12,7 +12,7 @@ definitions_path = Path(__file__).resolve().parent / "definitions"
 def register() -> None:
     """Registra stato per personaggio, comando, spec e agganci (importare i moduli basta)."""
     from pachimud.api import character_state, model_module
-    from pachimud.extras.dragonlore import commands, service, specs  # noqa: F401
+    from pachimud.extras.dragonlore import commands, service  # noqa: F401
     from pachimud.extras.dragonlore.models import DragonLoreState
 
     character_state("dragonlore", DragonLoreState)

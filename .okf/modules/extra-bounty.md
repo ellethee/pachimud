@@ -20,7 +20,7 @@ sources:
 |---|---|---|
 | `__init__.py` | `register()`: importa commands/specs, registra lo stato e chiama `setup()`; `definitions_path` (locali it/en) | `register`, `definitions_path` |
 | `service.py` | regole e costanti | `state`, `total`, `add_bounty`, `spawn_hunter`, `hunters_of`, `clear`, `pay`, `respawn_hunters`, `has_entry`, `on_kill`, `on_death`; costanti `HUNTER_SPEC`, `BOUNTY_PER_LEVEL=1000`, `SEARCH_DEPTH=3000`, `HUNTERS_FEE=100`, `REVENGE_LEVEL=20` |
-| `specs.py` | spec_proc | `@mob_special("cacciatore_di_taglie")` (pulse: attacca o fa un passo verso il ricercato via `zone.pathfinding.find_path`), `@room_special("guarnigione")` (solo marcatore) |
+| `specs.py` | spec_proc | `@mob_special("cacciatore_di_taglie")` (pulse: attacca o fa un passo verso il ricercato via `zone.pathfinding.find_path`); la stanza `guarnigione` e' solo un marcatore in `definitions/tables/specs.yaml` |
 | `commands.py` | comandi | `ransom` (alias `riscatto`), `hunters` (alias `cacciatori`), helper `_at_garrison`; `GROUP="bounty"` |
 | `setup.py` | agganci a `pachimud.api` | `on_event("kill", on_kill)`, `on_event("death", on_death)`, `on_event("login", respawn_hunters)` |
 | `models.py` | persistenza | `BountyState` |

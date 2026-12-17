@@ -24,7 +24,7 @@ diary:
   lost: "Giostra contro {other}: persa {mine} a {theirs}. -{glory} gloria."
   draw: "Giostra contro {other}: pareggio {mine} a {theirs}."
 errors:
-  level: "Solo il Cerchio di Comando (livello sociale 1 o 2) può lanciare o accettare una giostra."
+  level: "Solo il Cerchio di Comando può lanciare o accettare una giostra."
   self: "Non puoi sfidare il tuo clan."
   busy: "Uno dei due clan è già in una giostra."
   no_arena: "Non c'è nessuna arena libera."

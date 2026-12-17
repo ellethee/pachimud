@@ -20,5 +20,5 @@ def bardo_esperto(value: Any, ctx: Ctx, who: Any) -> bool:
 def eco(args: list[str], ctx: Ctx) -> bool:
     """Azione `eco <testo>`: chi ha causato l'evento (`$n`) sente l'eco del fiordo ripetere il testo."""
     if ctx.actor is not None:
-        ctx.actor.message(f"L'eco del fiordo ripete: {' '.join(args)}")
+        ctx.actor.message(ctx.actor.t("pacco_esempio.eco", text=" ".join(args)))
     return True

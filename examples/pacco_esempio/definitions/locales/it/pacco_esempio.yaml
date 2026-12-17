@@ -10,6 +10,7 @@ fight:
   attack:
     strum: {verb3: "pizzica", verb2: "Pizzichi", noun: "pizzicata"}  # il tipo d'attacco 14 (tables/attacks.yaml)
 pacco_esempio:
+  eco: "L'eco del fiordo ripete: {text}"
   bardo:
     saluto: "{player} accorda il liuto e canta per {target}."
     cura: "{player} ti canta una ballata che chiude le tue ferite."

@@ -18,11 +18,11 @@ Funzionamento e regole d'uso: `/features/favor.md` e `docs/favori.md`. Qui solo 
 ## File chiave
 | file | ruolo | simboli |
 |---|---|---|
-| `__init__.py` | `register()`: importa commands/specs/triggers, `character_state("favor", FavorState)`, `model_module`, `setup()` | `register` |
+| `__init__.py` | `register()`: importa commands/triggers, `character_state("favor", FavorState)`, `model_module`, `setup()` | `register` |
 | `schema.py` | formato `deities*.yaml` (Pydantic, `extra="forbid"`) | `Gift` (`favor`!=0, `affect` SCREAMING_SNAKE, `duration`=24, `mods`), `Deity` (`id` minuscolo `\w+`, `alignment` good/neutral/evil, `enemies`, `allies`, `liked`, `gifts`, `min_alignment`, `max_alignment`, `drift`=5), `DeityFile` |
 | `service.py` | regole | `deities` (catalogo in `zone_manager.rooms.ext["favor"]`), `deity_of`, `favor_of`, `change`, `allowed`, `choose`, `offer_value`, `wait_left`, `gifts_for`, `invoke`, `kill_delta`, `on_kill`, `hour`; costanti `LIMIT=1000`, `OFFER_WAIT=600`, `OFFER_MAX=20`, `KILL_ENEMY=2`, `KILL_ALLY=-5`, `ALIGN_BAND=350` |
 | `commands.py` | `devote` (`devoto`), `tribute` (`tributo`,`sacrifica`), `invoke` (`invoca`,`prega`) | `_at_altar` (spec di stanza `altare`), `_deity` |
-| `specs.py` | `@room_special("altare")`, solo marcatore | `altare` |
+| `definitions/tables/specs.yaml` | la spec di stanza `altare`, solo marcatore (`implemented: true`, niente Python) | `altare` |
 | `triggers.py` | `@trigger_condition("isfavorpc")` (confronto con `trigger.engine.compare`), `@trigger_condition("isfavorprofile")`, `@trigger_action("mpfavor")` | |
 | `check.py` | controlli `validate` | `check_deities`; codici `deity-duplicate`, `deity-mob-missing`, `deity-type-unknown`, `deity-gift-duplicate`; `object_types()` |
 | `setup.py` | agganci | `@zone_loader load_zone_deities` (legge `deities*.yaml` con `rglob`), `zone_file("deities", DeityFile, check_deities)`, `on_event("kill", on_kill)`, `on_event("hour", hour)` |

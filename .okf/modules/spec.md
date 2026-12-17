@@ -40,7 +40,7 @@ sources:
 Gli strati successivi aggiungono, ridefiniscono o tolgono (`-nome: ~`) le voci; l'ancora YAML `&maestro` condivide i requisiti dei maestri.
 
 ## Punti di estensione
-`@mob_special` / `@object_special` / `@room_special` (riesportati da `pachimud.api`, che espone anche `unregister_special`); le estensioni in `extras/*/specs.py` (bounty, favor, invasion, mercenary) registrano le proprie e `extras/*/commands.py` usano `spec_of` per riconoscere i PNG; nome nuovo anche in `specs.yaml` di un livello di contenuti.
+`@mob_special` / `@object_special` / `@room_special` (riesportati da `pachimud.api`, che espone anche `unregister_special`); le estensioni in `extras/*/specs.py` (bounty, mercenary) registrano quelle che fanno qualcosa, le spec che marcano soltanto sono `implemented: true` nel loro `tables/specs.yaml`, e `extras/*/commands.py` usano `spec_of` per riconoscere i PNG; nome nuovo anche in `specs.yaml` di un livello di contenuti.
 `config/json_schema.py` genera `specs.json` (lista di scelta dell'editor) da `catalog_dict`.
 
 ## Test

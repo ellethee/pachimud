@@ -1,10 +1,10 @@
-"""Le spec_proc delle taglie: `cacciatore_di_taglie` (mob) e `guarnigione` (stanza del riscatto)."""
+"""La spec_proc `cacciatore_di_taglie` (mob). La stanza `guarnigione` non ha codice: e' dichiarata in `definitions/tables/specs.yaml`."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from pachimud.api import mob_special, room_special
+from pachimud.api import mob_special
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.extras.bounty import service as bounty
@@ -38,9 +38,3 @@ def cacciatore_di_taglie(mob: Creature, event: str, **ctx: Any) -> bool:
     here = mob.room
     move(mob, way.name.lower())
     return mob.room is not here
-
-
-@room_special("guarnigione")
-def guarnigione(room: Any, event: str, **ctx: Any) -> bool:
-    """La guarnigione: marca la stanza dove si paga il riscatto (`ransom`) e si chiede dei cacciatori (`hunters`); non fa altro."""
-    return False

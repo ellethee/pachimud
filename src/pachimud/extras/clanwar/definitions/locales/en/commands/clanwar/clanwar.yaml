@@ -1,7 +1,7 @@
 clanwar:
   help:
     usage: "clanwar [<tag> <hours> | yes | no]"
-    description: "Clan war: declare war on another clan (War Circle) starting in about 48 hours, answer with yes or no, with no arguments see the status (clguerra)."
+    description: "Clan war: declare war on another clan (War Circle), answer with yes or no, with no arguments see the status (clguerra)."
 usage: "Usage: clanwar <tag> <hours> | yes | no."
 none: "Your clan has no war declared."
 status_offer: "{host} declared war on {guest}: waiting for an answer, it would start in {hours} hours and {minutes} minutes."
@@ -22,7 +22,7 @@ diary:
   lost: "War against {other}: lost {mine} to {theirs}. -{glory} glory."
   draw: "War against {other}: draw {mine} to {theirs}."
 errors:
-  level: "Only the War Circle (military level 1 or 2) can declare or accept a war."
+  level: "Only the War Circle can declare or accept a war."
   self: "You cannot declare war on your own clan."
   hours: "The hours before the start are not valid: they must be close to the mud's default."
   busy: "One of the two clans already has a war or a declaration going on."

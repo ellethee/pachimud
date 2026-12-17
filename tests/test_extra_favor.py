@@ -21,7 +21,7 @@ from pachimud.trigger.registry import ACTIONS, CONDITIONS
 def extension() -> Iterator[None]:
     """L'estensione accesa per il test; a fine test i registri tornano come prima."""
     snap = registries.snapshot()
-    for name in ("commands", "specs", "triggers"):
+    for name in ("commands", "triggers"):
         importlib.reload(importlib.import_module(f"pachimud.extras.favor.{name}"))
     extension_module.register()
     yield

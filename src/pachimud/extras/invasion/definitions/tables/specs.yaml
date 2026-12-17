@@ -1,0 +1,5 @@
+# Le procedure speciali dell'estensione `invasion` (catalogo: docs/contenuti.md).
+mob:
+  fabbro:
+    implemented: true
+    description: {it: "Il mastro fabbro: da lui si spendono gli scalpi (`invasions list`, `invasions buy`).", en: "The master smith: scalps are spent here (`invasions list`, `invasions buy`)."}

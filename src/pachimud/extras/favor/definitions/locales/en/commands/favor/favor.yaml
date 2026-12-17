@@ -12,7 +12,7 @@ devote:
 tribute:
   help:
     usage: "tribute <object>"
-    description: "Offer an object to your deity on the altar: worth cost/100 favour (1-20, double for liked types), every 10 minutes."
+    description: "Offer an object to your deity on the altar: worth cost/100 favour (double for liked types), with a wait between offerings."
   what: "What do you want to offer?"
   nothing: "You have nothing like that."
   wait: "Your deity has received an offering recently: try again in {minutes} minutes."

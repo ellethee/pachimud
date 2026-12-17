@@ -175,14 +175,17 @@ def _validate(
     """Il corpo di `validate_content`, con i log dei loader spenti."""
     report = Report(known_keys=frozenset(options.known_keys) if options else frozenset(), triggers=triggers or TriggersConfig())
     discover_commands()  # prima delle estensioni, come il server: l'inglese ha la precedenza sugli alias di lingua
+    table_roots = roots
     if extensions is not None:
         try:
-            from pachimud.extensions import load_extensions  # in funzione: serve solo a chi carica le estensioni
+            from pachimud.extensions import definitions_paths, load_extensions  # in funzione: serve solo a chi carica le estensioni
 
             load_extensions(extensions)
+            seen = {r.resolve() for r in roots}  # i cataloghi delle estensioni (le spec senza codice), subito dopo quelli di serie come nel server
+            table_roots = [*roots[:1], *(p for p in definitions_paths(extensions) if p.resolve() not in seen), *roots[1:]]
         except Exception as exc:  # noqa: BLE001 - diventa un problema del rapporto
             report.add(ERROR, "extension-load", f"{type(exc).__name__}: {exc}")
-    with tables.trial(roots, on_error=lambda _exc: None):  # i cataloghi di tables/ degli strati validati (gli errori li da' tablecheck)
+    with tables.trial(table_roots, on_error=lambda _exc: None):  # i cataloghi di tables/ degli strati validati (gli errori li da' tablecheck)
         catalogs = _check_locales(report, roots, default_language)
         _check_tables(report, roots)
         races, classes, skills = _check_definitions(report, roots, catalogs)

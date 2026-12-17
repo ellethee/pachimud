@@ -1,7 +1,7 @@
 market:
   help:
     usage: market <collect|produce|buy|sell|accept|listings|donate|keep|stall|who|stats|ranking> [arguments]
-    description: "The market (from level 6): collect <raw material>, produce <object>, buy|sell <object> <price>, accept <n>, listings, donate <object>, keep <object>, stall, who, stats, ranking. Production, listings and trades happen at the stalls."
+    description: "The market: collect <raw material>, produce <object>, buy|sell <object> <price>, accept <n>, listings, donate <object>, keep <object>, stall, who, stats, ranking. Production, listings and trades happen at the stalls."
 usage: "What do you want to do? collect, produce, buy, sell, accept, listings, donate, keep, stall, who, stats, ranking."
 new: new
 used: used
@@ -16,8 +16,8 @@ roles:
   "7": Blacksmith artisan
   "8": Merchant
 errors:
-  level: The market opens at level 6.
-  suspended: "Your Merchant licence is suspended: you can only collect, trade and donate until you close 5 transactions."
+  level: The market opens at level {level}.
+  suspended: "Your Merchant licence is suspended: you can only collect, trade and donate until you close {transactions} transactions."
   not_stalls: You must be at the stalls for that.
   no_item: You find nothing like that.
   not_raw: "That is not a raw material: use `take`."
@@ -44,7 +44,8 @@ post:
   ok: The listing is posted.
   announce: "The Merchants' Guild representative announces: {player} has posted a new listing."
 listings:
-  header: "=== LISTINGS (reset every 4 hours) ==="
+  role_tags: "RES|CAR|TAN|SML|JEW|FUR|SMI|MER"
+  header: "=== LISTINGS (reset every {hours} hours) ==="
   none: There are no listings.
   sell: "{own}{n:>2}. [{role}] {object} [{state}] for sale at {price} coins"
   buy: "{own}{n:>2}. [{role}] {object} [{state}] wanted at {price} coins"

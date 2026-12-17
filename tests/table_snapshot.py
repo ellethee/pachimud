@@ -254,10 +254,13 @@ def snapshot() -> dict[str, Any]:
     """Tutte le sezioni, con le estensioni dell'esempio caricate."""
     logging.disable(logging.CRITICAL)
     from pachimud.command import discover_commands
-    from pachimud.extensions import load_extensions
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.config.tables import apply_tables
+    from pachimud.extensions import definitions_paths, load_extensions
 
     discover_commands()
     load_extensions(extensions_of_example())
+    apply_tables([PACKAGED_DEFINITIONS, *definitions_paths(extensions_of_example())])  # spec e numeri di gioco delle estensioni, come il server
     return {"flags": flags(), "objectives": objectives(), "specs": specs(), "equipment": equipment(), "attacks": attacks(), "classes": classes()}
 
 

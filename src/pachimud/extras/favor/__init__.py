@@ -13,7 +13,7 @@ definitions_path = Path(__file__).resolve().parent / "definitions"
 def register() -> None:
     """Registra stato per personaggio, comandi, spec, condizioni e azione dei trigger, agganci (importare i moduli basta)."""
     from pachimud.api import character_state, model_module
-    from pachimud.extras.favor import commands, specs, triggers  # noqa: F401
+    from pachimud.extras.favor import commands, triggers  # noqa: F401
     from pachimud.extras.favor.models import FavorState
     from pachimud.extras.favor.setup import setup
 

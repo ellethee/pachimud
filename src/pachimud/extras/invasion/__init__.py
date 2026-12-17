@@ -13,7 +13,7 @@ definitions_path = Path(__file__).resolve().parent / "definitions"
 def register() -> None:
     """Registra comandi, spec, agganci (importare i moduli basta) e lo stato per personaggio (`ext_invasion`)."""
     from pachimud.api import character_state, model_module
-    from pachimud.extras.invasion import commands, specs  # noqa: F401
+    from pachimud.extras.invasion import commands  # noqa: F401
     from pachimud.extras.invasion.models import InvasionState
     from pachimud.extras.invasion.setup import setup
 

@@ -1,7 +1,7 @@
 clanwar:
   help:
     usage: "clanwar [<sigla> <ore> | yes | no]"
-    description: "Guerra di clan: dichiara guerra a un altro clan (Cerchio di Guerra) con inizio fra circa 48 ore, rispondi con yes o no, senza argomenti vedi lo stato (clguerra)."
+    description: "Guerra di clan: dichiara guerra a un altro clan (Cerchio di Guerra), rispondi con yes o no, senza argomenti vedi lo stato (clguerra)."
 usage: "Uso: clguerra <sigla> <ore> | si | no."
 none: "Il tuo clan non ha nessuna guerra dichiarata."
 status_offer: "{host} ha dichiarato guerra a {guest}: aspetta una risposta, e comincerebbe fra {hours} ore e {minutes} minuti."
@@ -22,7 +22,7 @@ diary:
   lost: "Guerra contro {other}: persa {mine} a {theirs}. -{glory} gloria."
   draw: "Guerra contro {other}: pareggio {mine} a {theirs}."
 errors:
-  level: "Solo il Cerchio di Guerra (livello militare 1 o 2) può dichiarare o accettare una guerra."
+  level: "Solo il Cerchio di Guerra può dichiarare o accettare una guerra."
   self: "Non puoi dichiarare guerra al tuo clan."
   hours: "Le ore all'inizio non sono valide: devono essere vicine a quelle di serie del mud."
   busy: "Uno dei due clan ha già una guerra o una dichiarazione in corso."
