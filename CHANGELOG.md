@@ -78,6 +78,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- MSSP: `PLAYERS` non conta piu' gli immortali con `invisible` (il numero e' pubblico: da fuori si capiva quando ne entrava uno).
+- MSSP: `LANGUAGE` era `Italian` anche su un server in inglese. `protocols.mssp.language` ora e' vuoto di serie e prende la lingua da `default_language`.
 - Un mob che esegue `eat`, `drink`, `sip` o `taste` (per esempio un seguace affascinato a cui il padrone dice `order <mob> eat pesce`) dava `AttributeError`: leggeva fame, sete e sbornia, che solo i giocatori hanno. Ora un mob non ha nulla da controllare (`condition` vale -1, come gia' faceva `gain_condition`).
 - I flag di stanza e di mob si normalizzano alla creazione (`no-summon`, `mage` e gli alias valgono come il nome canonico): prima `validate` li accettava ma i controlli scritti a mano nel gioco li ignoravano.
 - Un numero scritto con una cifra non ASCII (per esempio `²`) non fa piu' fallire i comandi `remove <n>`, `scava`, `crea` (redit), la scommessa del casino, `clanwar`, `joust`, `wildlink` e `mpfavor`, ne' i trigger `bribe`/`hour`: usano `is_uint`/`is_int`.

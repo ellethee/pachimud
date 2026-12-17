@@ -16,6 +16,9 @@ if TYPE_CHECKING:
 
 log = getLogger(__name__)
 
+LANGUAGE_NAMES = {"it": "Italian", "en": "English"}
+"""Nome inglese (quello che vuole MSSP) delle lingue di serie, per `LANGUAGE` quando `protocols.mssp.language` e' vuoto."""
+
 
 class _WriterNoMccp3(WriterType):
     """Il writer di telnetlib3 che non offre `WILL MCCP3`: a un `DO MCCP3` non chiesto telnetlib3 risponde gia' `WONT`."""
@@ -134,7 +137,7 @@ def mssp_variables(server: "PachimudServer") -> dict[str, str | list[str]]:
         "STATUS": "Live",
         "GENRE": "Fantasy",
         "GAMEPLAY": "Hack and Slash",
-        "LANGUAGE": cfg.language,
+        "LANGUAGE": cfg.language or LANGUAGE_NAMES.get(server.cfg.default_language, ""),
         "HOSTNAME": cfg.hostname,
         "WEBSITE": cfg.website,
         "CONTACT": cfg.contact,

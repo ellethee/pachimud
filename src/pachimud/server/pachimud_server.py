@@ -437,8 +437,8 @@ class PachimudServer:
 
     @property
     def player_count(self) -> int:
-        """Numero di connessioni giocatore attive (le voci di `pcs`)."""
-        return len(self.pcs)
+        """Giocatori collegati (le voci di `pcs`) senza gli immortali con `invisible`: il numero e' pubblico, lo da' MSSP."""
+        return sum(1 for player in self.pcs.values() if not getattr(player.character, "invis_level", 0))
 
     @property
     def version(self) -> str:

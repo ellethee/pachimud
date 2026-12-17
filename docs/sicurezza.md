@@ -68,7 +68,8 @@ TLS resta il proxy. Codice: `server/protocols.py` (`proxied_server`, `parse_prox
 ### MSSP
 
 `protocols.mssp` (acceso di serie) risponde ai siti di elenco dei MUD con i dati del server. Sono automatici `NAME`
-(`server_name`), `PLAYERS`, `UPTIME` (avvio del server, secondi unix), `PORT`, `CODEBASE` (`PachiMud <versione>`) e valori
+(`server_name`), `PLAYERS` (senza gli immortali con `invisible`), `LANGUAGE` (dalla lingua `default_language`, se
+`language` è vuoto), `UPTIME` (avvio del server, secondi unix), `PORT`, `CODEBASE` (`PachiMud <versione>`) e valori
 fissi (`FAMILY`, `GENRE`, `GAMEPLAY`, `STATUS`, `ANSI`, `UTF-8`, `GMCP`, `MCCP`); si configurano `hostname`, `website`,
 `contact` (pubblico: mettilo solo se vuoi), `language` e `created`. Con `variables:` si aggiungono altri campi o si
 sostituiscono quelli calcolati (valore vuoto = toglie il campo). Il server offre `WILL MSSP` appena parte la sessione e
@@ -79,6 +80,8 @@ invia i dati quando il client risponde `DO MSSP` (se l'aveva già chiesto, subit
 `protocols.mccp` (acceso di serie) comprime l'output per i client che lo chiedono: il server offre `WILL MCCP2` e lo attiva
 solo se il client risponde `DO`; chi non lo negozia riceve testo in chiaro come prima. Dentro TLS la compressione resta spenta.
 `mccp: false` rifiuta ogni offerta di compressione.
+L'offerta parte solo se il client ha accettato almeno un'opzione all'inizio (così fa `telnetlib3`): a un client che rifiuta
+`TTYPE` e non accetta altro MCCP2 non viene proposto, e riceve testo in chiaro.
 
 **MCCP3** (il client comprime quello che scrive) non e' offerto, e a un `DO MCCP3` il server risponde `WONT`: in `telnetlib3`
 5.0.2 perde dati. Il server attiva la decompressione solo a fine pacchetto, quindi i byte compressi che arrivano insieme a

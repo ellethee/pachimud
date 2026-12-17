@@ -122,7 +122,7 @@ protocols:
     hostname: ""
     website: ""
     contact: ""                  # pubblico: mettilo solo se vuoi
-    language: Italian
+    language: ""                 # es. German; vuoto = la lingua di default_language (it, en)
     created: 0                   # anno di apertura (0 = non indicarlo)
     variables: {}                # altri campi (GENRE, FAMILY, GAMEPLAY...) o sostituzioni
 

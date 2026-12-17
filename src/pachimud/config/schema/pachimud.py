@@ -185,7 +185,8 @@ class MsspConfig(BaseModel):
     website: str = ""
     contact: str = ""
     """Email di contatto (campo `CONTACT`): e' pubblica, mettila solo se vuoi."""
-    language: str = "Italian"
+    language: str = ""
+    """Campo `LANGUAGE`, in inglese (`Italian`, `German`...); vuoto = quella di `default_language`, se e' una lingua di serie."""
     created: int = 0
     """Anno di apertura (campo `CREATED`); 0 = non indicarlo."""
     variables: dict[str, str | list[str]] = {}

@@ -290,7 +290,7 @@
           "type": "string"
         },
         "language": {
-          "default": "Italian",
+          "default": "",
           "title": "Language",
           "type": "string"
         },

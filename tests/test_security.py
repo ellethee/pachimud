@@ -9,6 +9,7 @@ import pytest
 from pachimud.config.schema.pachimud import MsspConfig, SecurityConfig
 from pachimud.server import player as player_mod
 from pachimud.server.player import Player
+from pachimud.server.pachimud_server import PachimudServer
 from pachimud.server.protocols import mssp_variables, offer_mssp
 from pachimud.server.security import RateBucket, Security, Throttle, client_ip, minutes_left
 
@@ -183,8 +184,8 @@ class FakeWriter:
         self.sent.append(variables)
 
 
-def _server(**mssp) -> NS:
-    cfg = NS(server_name="Test", port=6101, protocols=NS(mssp=MsspConfig(**mssp), mccp=True))
+def _server(default_language: str = "en", **mssp) -> NS:
+    cfg = NS(server_name="Test", port=6101, default_language=default_language, protocols=NS(mssp=MsspConfig(**mssp), mccp=True))
     return NS(cfg=cfg, player_count=3, started_at=1700000000.0, version="1.2.3")
 
 
@@ -193,6 +194,20 @@ def test_mssp_variables_automatic_configured_and_overridden() -> None:
     assert values["NAME"] == "Test" and values["PLAYERS"] == "3" and values["UPTIME"] == "1700000000"
     assert values["PORT"] == "6101" and values["CODEBASE"] == "PachiMud 1.2.3" and values["WEBSITE"] == "https://x.example"
     assert values["GENRE"] == "Horror" and "ANSI" not in values and "HOSTNAME" not in values and "CONTACT" not in values
+
+
+@pytest.mark.parametrize(("default_language", "configured", "expected"), [
+    ("en", "", "English"), ("it", "", "Italian"), ("de", "", None), ("en", "Latin", "Latin"),
+])
+def test_mssp_language_follows_the_default_language_unless_configured(default_language: str, configured: str, expected: str | None) -> None:
+    """`LANGUAGE` e' quello di `protocols.mssp.language` o, se vuoto, la lingua di serie del server; per una lingua che non si conosce manca."""
+    assert mssp_variables(_server(default_language, language=configured)).get("LANGUAGE") == expected
+
+
+def test_mssp_players_do_not_include_invisible_immortals() -> None:
+    """`PLAYERS` e' pubblico: chi lo interroga non deve accorgersi di un immortale con `invisible`."""
+    pcs = {i: NS(character=NS(invis_level=level)) for i, level in enumerate([0, 0, 51])}
+    assert PachimudServer.player_count.fget(NS(pcs=pcs)) == 2  # type: ignore[attr-defined, arg-type]
 
 
 async def test_offer_mssp_sends_after_client_says_do() -> None:
