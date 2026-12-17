@@ -202,7 +202,7 @@ usano anche i test e puo' usarla l'editor al posto di duplicare i modelli.
 ## `pachimud new`
 
 ```
-uv run pachimud new <tipo> <id|vnum> [--into DIR] [--zone ZONA] [--vnum N] [--bottom B --top T] [--name NOME] [--type TIPO] [--force] [--dry-run]
+uv run pachimud new <tipo> [id|vnum] [--into DIR] [--zone ZONA] [--vnum N] [--bottom B --top T] [--name NOME] [--type TIPO] [--force] [--dry-run]
 ```
 
 `--into` e' la cartella di contenuti in cui scrivere (di default `definition_path` della configurazione). Prima di scrivere `new` controlla
@@ -211,6 +211,7 @@ gia' in `--into`, mai quello di un altro strato). Dopo aver scritto valida i fil
 
 | Tipo | Esempio | Cosa crea |
 |---|---|---|
+| `world` | `new world` | per cominciare da zero: `zones/inizio/` (l'id si puo' cambiare) con tre stanze collegate, la prima alla `start_room` della configurazione; se `pachimud.yaml` non c'e' lo scrive, minimo e con SQLite (`start_room: 3001`), se c'e' non lo tocca |
 | `zone` | `new zone fiordo --vnum 500` | `zones/fiordo/` con `zone.yaml`, `rooms.yaml` (una stanza di esempio), `mobs.yaml`, `objects.yaml`, `resets.yaml`; i vnum delle stanze sono `vnum*100`..`+99` o `--bottom/--top`, senza sovrapporsi alle altre zone |
 | `race` | `new race gnoll` | `races/gnoll.yaml` con i punteggi di una razza media, le classi gia' definite e i campi facoltativi commentati, piu' `locales/<lingua>/race_gnoll.yaml` (nome e descrizione mostrati ai giocatori, da tradurre) |
 | `class` | `new class bardo` | `classes/bardo.yaml` con `extends: warrior` (solo i campi propri, il resto lo eredita) e il prossimo `index` e una sigla liberi, piu' `locales/<lingua>/class_bardo.yaml`; la classe non e' ammessa a nessuna razza finche' non la aggiungi a `class_max_level` delle razze (o il jolly `"*"`) (`new` lo ricorda e `validate` lo segnala) |

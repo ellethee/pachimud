@@ -59,8 +59,7 @@ cd "$repo" && rm -rf "$d"
 ```
 
 `validate --cfg-path prova.yaml` invece da' `start-room-missing`: il pacchetto non ha zone giocabili (`docs/gestione-server.md`). Per una
-prova di avvio: `pachimud new zone inizio --vnum 4000 --cfg-path prova.yaml`, `start_room: 400000` in `prova.yaml`, `pachimud serve
---cfg-path prova.yaml` e un `telnet localhost 6000`.
+prova di avvio, in una cartella vuota: `pachimud new world`, `pachimud db init`, `pachimud serve` e un `telnet localhost 6000`.
 
 Per la 0.1.0 (2026-12-03): wheel su Python 3.12 e sdist su 3.14 installati e provati cosi', tutti i file attesi presenti (44 migrazioni);
 dal wheel anche l'avvio con una zona creata da `pachimud new zone`, un personaggio nuovo via telnet, il primo immortale di

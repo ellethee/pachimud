@@ -34,7 +34,7 @@ Non c'e' import/export di zone qui: l'import dei contenuti sta altrove (vedi `/a
 | `flags.py` | catalogo flag di stanze/mob/oggetti/uscite da `tables/flags.yaml` | `catalog`, `lookup`, `normalize`, `suggest`, `catalog_dict`, `FlagsFile` |
 | `summary.py` | riepilogo per zona (`validate --report`) | `build_summary`, `format_summary` |
 | `reload.py` | ricarica a caldo tutto-o-niente | `reload_content`, `ReloadError`, `zone_issues`, `KINDS`, `FOLDERS` |
-| `scaffold.py` | `pachimud new` (zona, razza, classe, skill, oggetto, mob, stanza, comando) | `plan_new`, `apply_plan`, `Plan`, `ScaffoldError`, `commented_fields` |
+| `scaffold.py` | `pachimud new` (mondo di partenza, zona, razza, classe, skill, oggetto, mob, stanza, comando) | `plan_new`, `apply_plan`, `Plan`, `ScaffoldError`, `commented_fields` |
 
 ## Flussi e invarianti
 - **Pipeline di `_validate`**: `discover_commands()` -> `load_extensions(extensions)` (errore = issue `extension-load`) -> dentro `tables.trial(roots)`:

@@ -42,9 +42,16 @@ non lo toccano.
 ### Con uv, solo il pacchetto
 
 Quando la versione e' pubblicata su PyPI, `uv venv /srv/pachimud/.venv && uv pip install --python /srv/pachimud/.venv pachimud==0.1.0`
-(oppure il wheel di un rilascio al posto del nome). Il pacchetto non ha `pachimud.yaml.example` ne' zone giocabili: la configurazione
-minima e' al punto 3, una prima zona si crea con `pachimud new zone <id> --vnum <n>` (la sua prima stanza e' `<n>00`, da mettere in
-`start_room`).
+(oppure il wheel di un rilascio al posto del nome). Il pacchetto non ha `pachimud.yaml.example` ne' zone giocabili: per cominciare,
+in una cartella vuota
+
+```bash
+pachimud new world      # pachimud.yaml minimo (SQLite) e una zona di tre stanze in definitions/
+pachimud db init
+pachimud serve          # poi: telnet localhost 6000
+```
+
+Per un server vero la configurazione si completa come al punto 3.
 
 ## 3. Configurazione (`pachimud.yaml`)
 

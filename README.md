@@ -34,7 +34,7 @@ percorso: `docs/gestione-server.md`. Le novita' di ogni versione e la politica d
 ## Contenuti
 
 `uv run pachimud validate` controlla tutti i contenuti (schema, riferimenti, collisioni di vnum, traduzioni) con file e riga, senza avviare il
-server; `uv run pachimud new zone|race|class|skill|object|mob|room <id|vnum>` crea i file modello. Dettagli: `docs/contenuti.md`.
+server; `uv run pachimud new zone|race|class|skill|object|mob|room <id|vnum>` crea i file modello (`new world`: un mondo di tre stanze per cominciare da zero). Dettagli: `docs/contenuti.md`.
 
 ## Docker
 

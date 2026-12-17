@@ -88,7 +88,7 @@ async def run_server(cfg_path: str) -> int:
     await pymud_server.room_store.load()  # prima delle zone: le stanze `SAVE_ROOM` ritrovano i loro oggetti
     await emit_async("startup", pymud_server)  # estensioni: lavori una tantum all'avvio (anche asincroni: un errore e' loggato e non ferma l'avvio)
     if pymud_server.zone_manager.load_zone_by_room(pymud_server.cfg.start_room) is None:
-        raise RuntimeError(f"La zona della stanza iniziale {pymud_server.cfg.start_room} non si e' caricata: vedi il log sopra.")
+        raise RuntimeError(f"La zona della stanza iniziale {pymud_server.cfg.start_room} non si e' caricata: vedi il log sopra. Se non hai ancora un mondo, `pachimud new world` ne crea uno di tre stanze.")
     if pymud_server.cfg.performance.gc_freeze:
         gc.collect()  # prima dei clienti: la raccolta grande si paga ora, non a metà di una partita
         gc.freeze()  # definizioni e mondo iniziale non si scandiscono piu' a ogni raccolta (docs/prestazioni.md)
@@ -318,8 +318,8 @@ def doctor(
 
 @app.command("new")
 def new_content(
-    kind: str = typer.Argument(..., help="Cosa creare: zone, race, class, skill, object, mob, room, shop o command."),
-    ident: str = typer.Argument(..., help="L'id (zone, race, class, skill), il nome (command) o il vnum (object, mob, room, shop)."),
+    kind: str = typer.Argument(..., help="Cosa creare: world (tre stanze per cominciare, e pachimud.yaml se manca), zone, race, class, skill, object, mob, room, shop o command."),
+    ident: str | None = typer.Argument(None, help="L'id (zone, race, class, skill; per world facoltativo, di serie `inizio`), il nome (command) o il vnum (object, mob, room, shop)."),
     into: Path | None = typer.Option(None, "--into", help="Cartella di contenuti in cui scrivere (default: `definition_path` della configurazione)."),
     cfg_path: str = typer.Option("pachimud.yaml", "--cfg-path", help="La configurazione, per gli strati di contenuti in cui cercare id e vnum gia' usati."),
     zone: str | None = typer.Option(None, "--zone", help="La zona (cartella in zones/) di un oggetto, un mob o una stanza."),
@@ -334,13 +334,20 @@ def new_content(
     """Crea i file YAML modello di un contenuto nel posto giusto di una cartella di contenuti, rifiutando id e vnum gia' usati in
     qualunque strato; poi li valida. `shop` stampa il blocco da incollare nel mob."""
 
+    if kind == "world":
+        ident = ident or "inizio"
+    elif not ident:
+        typer.echo(f"Errore: `new {kind}` vuole un id o un vnum", err=True)
+        raise typer.Exit(2)
     roots, extras = roots_from_config(cfg_path)
-    target = (into or Path(extras["definition_path"])).resolve()
+    config = Path(cfg_path).resolve()
+    target = (into or config.parent / extras["definition_path"]).resolve()
     if target not in [r.resolve() for r in roots]:
         roots.append(target)
     index = validate_content(roots, extras["default_language"]).index
     try:
-        plan = plan_new(kind, ident, target, index, zone=zone, vnum=vnum, bottom=bottom, top=top, name=name, obj_type=obj_type, force=force)
+        plan = plan_new(kind, ident, target, index, zone=zone, vnum=vnum, bottom=bottom, top=top, name=name, obj_type=obj_type, force=force,
+                        config=config, start_room=extras["start_room"])
         if plan.stdout:
             typer.echo(plan.stdout, nl=False)
             return

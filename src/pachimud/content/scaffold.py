@@ -1,8 +1,9 @@
-"""`pachimud new`: crea i file YAML modello di un contenuto (zona, razza, classe, skill, oggetto, mob, stanza) nel posto giusto di una
+"""`pachimud new`: crea i file YAML modello di un contenuto (mondo di partenza, zona, razza, classe, skill, oggetto, mob, stanza) nel posto giusto di una
 cartella di contenuti, con i campi di default e quelli facoltativi commentati. Rifiuta id e vnum gia' usati in qualunque strato."""
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,12 +14,13 @@ from pydantic import BaseModel
 from pydantic_core import PydanticUndefined
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.config.schema.pachimud import PachimudConfig
 
 from .report import Index
 from pachimud.character.race.schema.loader_race import LoaderRace
 from pachimud.command.definitions import KINDS as COMMAND_KINDS
 
-KINDS = ("zone", "race", "class", "skill", "object", "mob", "room", "shop", "command")
+KINDS = ("world", "zone", "race", "class", "skill", "object", "mob", "room", "shop", "command")
 _ID = re.compile(r"^[a-z][a-z0-9_]*$")
 _ZONE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
@@ -119,11 +121,15 @@ def plan_new(
     name: str | None = None,
     obj_type: str = "TRASH",
     force: bool = False,
+    config: Path | None = None,
+    start_room: int | None = None,
 ) -> Plan:
     """Prepara i file di `new <kind> <ident>` in `into`, controllando id e vnum su tutti gli strati (`index`); con `force` un id
     il cui file e' gia' in `into` si rifa'."""
     if kind not in KINDS:
         raise ScaffoldError(f"tipo '{kind}' sconosciuto: scegli tra {', '.join(KINDS)}")
+    if kind == "world":
+        return _world(ident, into, index, name, force, config, start_room)
     if kind == "zone":
         return _zone(ident, into, index, vnum, bottom, top, name, force)
     if kind in ("race", "class", "skill"):
@@ -246,6 +252,81 @@ resets:
             folder / "resets.yaml": resets_yaml,
         }
     )
+
+
+# --- mondo di partenza ------------------------------------------------------------------------------------------------
+
+_WORLD_START = 3001
+"""La `start_room` della configurazione che `new world` scrive quando non ce n'e' una."""
+
+
+def _world(zone_id: str, into: Path, index: Index, name: str | None, force: bool, config: Path | None, start_room: int | None) -> Plan:
+    """Una zona con tre stanze collegate, la prima alla `start_room` della configurazione; se `config` non esiste scrive anche quella,
+    minima e con SQLite. Una configurazione che c'e' gia' non si tocca mai."""
+    new_config = config is not None and not config.exists()
+    start = _WORLD_START if new_config else start_room or PachimudConfig.model_fields["start_room"].default
+    if start in index.rooms and not force:
+        raise ScaffoldError(f"la stanza di partenza {start} esiste gia' ({index.rooms[start]}): il mondo c'e' gia', per un'altra zona usa `pachimud new zone`")
+    bottom = start // 100 * 100
+    vnum = start // 100
+    while index.zones.get(vnum, zone_id) != zone_id:  # il primo vnum di zona libero da li' in su
+        vnum += 1
+    plan = _zone(zone_id, into, index, vnum, bottom, max(bottom + 99, start + 2), name, force)
+    plan.files[into / "zones" / zone_id / "rooms.yaml"] = f"""# Le tre stanze di partenza: cambiale come vuoi. {start} e' la `start_room` di pachimud.yaml.
+rooms:
+  - vnum: {start}
+    name: La piazza
+    description: |
+      Una piazza lastricata, con un vecchio pozzo di pietra nel mezzo e qualche
+      panca consumata tutto intorno: e' da qui che questo mondo comincia.
+      A nord si vede l'insegna di una locanda, che cigola piano nel vento.
+      A est le case finiscono e parte un sentiero verso la campagna.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: {start + 1}
+      east:
+        target_vnum: {start + 2}
+  - vnum: {start + 1}
+    name: La locanda
+    description: |
+      Una sala bassa e calda, con il soffitto annerito dal fumo e pochi tavoli
+      di legno grezzo sistemati attorno a un grande camino acceso.
+      Dalla cucina arriva un odore di pane e di zuppa di cipolle.
+      La porta che da' sulla piazza e' alle tue spalle, verso sud.
+    sector_type: INSIDE
+    exits:
+      south:
+        target_vnum: {start}
+  - vnum: {start + 2}
+    name: Un sentiero
+    description: |
+      Un sentiero di terra battuta si allontana dal paese fra l'erba alta, con
+      due solchi profondi lasciati negli anni dalle ruote dei carri.
+      Si sentono i grilli e, piu' lontano, il rumore di un torrente.
+      Verso ovest si vedono ancora i tetti e si torna alla piazza.
+    sector_type: FIELD
+    exits:
+      west:
+        target_vnum: {start}
+"""
+    cfg_flag = "" if config is None or config.name == "pachimud.yaml" else f" --cfg-path {config}"
+    if new_config:
+        assert config is not None
+        definitions = os.path.relpath(into, config.parent)
+        plan.files[config] = f"""# Configurazione minima, creata da `pachimud new world`. Le altre chiavi: docs/gestione-server.md.
+server_name: PachiMud
+definition_path: {_q(definitions)}
+default_language: it
+database_url: "sqlite+aiosqlite:///pachimud.db"  # per un server vero: PostgreSQL
+start_room: {start}
+host: 127.0.0.1  # solo questa macchina; 0.0.0.0 per accettare connessioni da fuori
+port: 6000
+"""
+        plan.notes += [f"pachimud db init{cfg_flag}", f"pachimud serve{cfg_flag}", "telnet localhost 6000"]
+    else:
+        plan.notes.append(f"{config or 'la configurazione'} c'e' gia' e non l'ho toccata: controlla che `definition_path` o `extra_definition_paths` comprendano {into}")
+    return plan
 
 
 # --- razza, classe, skill -------------------------------------------------------------------------------------------------

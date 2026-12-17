@@ -19,7 +19,7 @@ Classi, razze, abilità, zone, tabelle e locali sono dati in `src/pachimud/defin
 - Comandi semplici, alias e livelli: `definitions/commands/*.yaml` (il YAML vince sul decorator).
 - Abilità e incantesimi: `definitions/skills/`, messaggi per lingua nello stesso file.
 - Tabelle (flag, obiettivi, spec, equipaggiamento, attacchi, nomi): `definitions/tables/`, controllate da `content/tablecheck.py`.
-- Strumenti: `pachimud validate [--strict]`, `pachimud new zone|race|class|skill|object|mob|room|shop`, `pachimud json-schema`, `pachimud locale check`.
+- Strumenti: `pachimud validate [--strict]`, `pachimud new world|zone|race|class|skill|object|mob|room|shop`, `pachimud json-schema`, `pachimud locale check`.
 
 Le funzionalità opzionali vivono come estensioni (es. [mercenari](/features/mercenaries.md)).
 

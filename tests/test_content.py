@@ -310,6 +310,28 @@ def test_the_cli_new_dry_run_writes_nothing_and_a_duplicate_exits_1(tmp_path: Pa
     assert dup.exit_code == 1 and "esiste gia" in dup.output
 
 
+def test_the_cli_new_world_from_an_empty_folder_gives_a_config_and_a_valid_start(tmp_path: Path) -> None:
+    cfg = tmp_path / "pachimud.yaml"
+    done = runner.invoke(app, ["new", "world", "--cfg-path", str(cfg)])
+    assert done.exit_code == 0, done.output
+    raw = yaml.safe_load(cfg.read_text(encoding="utf-8"))
+    assert raw["start_room"] == 3001 and raw["definition_path"] == "definitions"
+    report = validate_content([PACKAGED_DEFINITIONS, tmp_path / "definitions"], "it", [], start_room=3001, inert=True)
+    assert not report.issues, [i.format() for i in report.issues]
+    assert {3001, 3002, 3003} <= set(report.index.rooms)
+    again = runner.invoke(app, ["new", "world", "--cfg-path", str(cfg)])
+    assert again.exit_code == 1 and "esiste gia" in again.output
+
+
+def test_the_cli_new_world_uses_the_start_room_of_an_existing_config_and_leaves_it_alone(tmp_path: Path) -> None:
+    cfg = put(tmp_path, "pachimud.yaml", "definition_path: ./mondo\nstart_room: 7798\n")
+    done = runner.invoke(app, ["new", "world", "borgo", "--cfg-path", str(cfg), "--force"])
+    assert done.exit_code == 0, done.output
+    assert cfg.read_text(encoding="utf-8") == "definition_path: ./mondo\nstart_room: 7798\n"
+    index = validate_content([PACKAGED_DEFINITIONS, tmp_path / "mondo"], "en", []).index
+    assert {7798, 7799, 7800} <= set(index.rooms) and index.zones[77] == "borgo"
+
+
 def test_mp_command_errors_have_line_and_exact_messages(broken) -> None:
     report, root = broken
     mine = [i for i in report.errors if i.code.startswith("trigger-") and "mob 700110, trigger 2" in i.message]
