@@ -1,4 +1,4 @@
-# Oggetti 13 e 21 (`FOUND_WATER`, `FOUND_FOOD`), carta e penna di `write` (17005, 17006) e le bacheche 3097-3099.
+# Oggetti 13 e 21 (`creates:` di find_water e find_food), carta e penna di `write` (17005, 17006) e le bacheche 3097-3099.
 objects:
 - vnum: 13
   keywords: bicchiere

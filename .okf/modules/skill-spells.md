@@ -22,7 +22,7 @@ Importati tutti insieme da `handlers.load_builtin_handlers()` (la prima volta ch
 | `advanced_spells.py` | `appraise`, `entangle`, `web`, `gust_of_wind`, `sunray`, `light_dart`, `green_slime`, `faerie_fog`, `heroes_feast`, `control_weather`, `ventriloquate` |
 | `utility_spells.py` | `chain_lightning`, `know_alignment`, `detect_poison`, `turn_undead`, `calm`; oggetto: `enchant_armor` |
 | `object_spells.py` | `create_food`, `goodberry`, `light`, `continual_light`; oggetto: `create_water`, `enchant_weapon`, `identify`, `locate_object` (`OBJ_WORLD`), `dispel_magic_object` |
-| `conjuring.py` | `conjure_elemental` (pietre come componenti, mob evocati = contenuto delle zone), `golem`; oggetto: `animate_dead`; helper `no_summon` |
+| `conjuring.py` | `conjure_elemental` (pietre come componenti; vnum di mob e pietre in `conjures:` nel YAML della magia), `golem`; oggetto: `animate_dead`; helper `no_summon` |
 | `travel.py` | `teleport`, `word_of_recall`, `summon`, `portal`, `succor`, `astral_walk`; `make_portal`, `make_recall_scroll`, `_find_world` (usata da `casting._target` per `CHAR_WORLD`) |
 | `psi.py` | (usati con `mind '<potere>'`) `disintegrate`, `telekinesis`, `cell_adjustment`, `chameleon`, `psi_strength`, `psychic_crush`, `ultra_blast` |
 | `drain.py` | `energy_drain` (toglie un livello a un giocatore; a un mob livello di PF/esperienza che va a chi lancia; immunita' = flag `NEGATIVE`) |

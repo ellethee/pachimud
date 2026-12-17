@@ -397,8 +397,26 @@ def _basic_checks(cond: Condition, ctx: Ctx) -> bool:
     return _owner_checks(cond, ctx) and (cond.or_ is None or any(check(c, ctx) for c in cond.or_))
 
 
+def _anyone(cond: Condition, ctx: Ctx) -> Creature | None:
+    """Il primo giocatore nella stanza per cui regge una condizione `who: any` (un mob guarda solo chi vede; mai chi ha `nohassle`)."""
+    from pachimud.character.saving import no_hassle  # in funzione: rompe un ciclo di import
+    from pachimud.zone.room.room import can_see  # in funzione: rompe un ciclo di import
+
+    owner = ctx.owner
+    room = owner.room if hasattr(owner, "is_mob") else ctx.room
+    as_actor = cond.model_copy(update={"who": "n"})
+    for c in list(getattr(room, "characters_present", ())):
+        if c.is_mob or no_hassle(c) or (hasattr(owner, "is_mob") and not can_see(owner, c)):
+            continue
+        if check(as_actor, replace(ctx, actor=c)):
+            return c
+    return None
+
+
 def check(cond: Condition, ctx: Ctx) -> bool:
     """Tutte le verifiche della condizione sono vere (le chiavi sconosciute le segnala `validate`: qui sono false)."""
+    if cond.who == "any":
+        return _anyone(cond, ctx) is not None
     if not _basic_checks(cond, ctx) or not functions.world_checks(cond, ctx):
         return False
     who = ctx.actor if cond.who == "n" else ctx.owner
@@ -514,7 +532,12 @@ def _run(actions: list[Action], ctx: Ctx, cfg: TriggersConfig) -> bool:
     key = (id(ctx.owner), ctx.kind)
     for action in actions:
         if isinstance(action, IfBlock):
-            if not _run(action.then if check(action.if_, ctx) else action.else_, ctx, cfg):
+            if action.if_.who == "any":
+                found = _anyone(action.if_, ctx)
+                branch, inner = (action.then, replace(ctx, actor=found)) if found is not None else (action.else_, ctx)
+            else:
+                branch, inner = action.then if check(action.if_, ctx) else action.else_, ctx
+            if not _run(branch, inner, cfg):
                 return False
             continue
         if _budget.get(key, 0) >= cfg.max_actions_per_pulse:
@@ -531,9 +554,12 @@ def _find_srv(owner: Any, actor: Any, room: Any) -> Any:
     return getattr(owner, "srv", None) or getattr(actor, "srv", None) or getattr(getattr(room, "manager", None), "srv", None)
 
 
-def _due(trigger: Trigger, idx: int, owner: Any, text: str, item: Object | None, done: set[int] | None) -> bool:
-    """Il trigger `idx` di `owner` scatta ora: il tipo e il testo combaciano, tira la sua probabilita' e, per `hitprcnt`, i punti ferita sono
-    scesi sotto la soglia e non e' gia' scattato in questo combattimento (`done`)."""
+def _due(trigger: Trigger, idx: int, owner: Any, text: str, item: Object | None, done: set[int] | None, ran: set[bool]) -> bool:
+    """Il trigger `idx` di `owner` scatta ora: il testo combacia, tira la sua probabilita' e, per `hitprcnt`, i punti ferita sono
+    scesi sotto la soglia e non e' gia' scattato in questo combattimento (`done`). Dei tipi `_FIRST_ONLY` scatta uno solo fra i trigger
+    del possessore e uno solo fra quelli della sua spec (`ran`: chi dei due e' gia' scattato)."""
+    if trigger.type in _FIRST_ONLY and trigger.from_spec in ran:
+        return False
     if not matches(trigger, text, item) or randint(1, 100) > trigger.chance:
         return False
     if trigger.type == "hitprcnt":
@@ -563,16 +589,18 @@ def fire(owner: Any, type_: str, actor: Creature | None = None, text: str = "", 
     ctx = Ctx(owner, actor, text, item, room, srv, victim, item2, holder, consumed, type_)
     done: set[int] | None = getattr(owner, "fired_triggers", None)
     fired = False
+    ran: set[bool] = set()
     _depth += 1
     _active.add(id(owner))
     try:
         for idx, trigger in enumerate(all_triggers):
-            if trigger.type != type_ or not _due(trigger, idx, owner, text, item, done):
+            if trigger.type != type_ or not _due(trigger, idx, owner, text, item, done, ran):
                 continue
             fired = True
             if consumed is not None and trigger.block:
                 consumed.append(True)
-            if not _run(trigger.actions, ctx, cfg) or type_ in _FIRST_ONLY:
+            ran.add(trigger.from_spec)
+            if not _run(trigger.actions, ctx, cfg):
                 break
     finally:
         _depth -= 1

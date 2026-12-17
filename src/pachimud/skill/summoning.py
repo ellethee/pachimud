@@ -36,15 +36,14 @@ def _pick(effect: dict[str, Any], level: int) -> int | None:
 
 
 def referenced_mob_vnums(roots: list[Path] | None = None) -> set[int]:
-    """I vnum dei mob che i dati e il codice evocano: l'effetto `summon` delle skill (`mobs`, `mob_range`, `by_level`), gli
-    elementali, il golem, lo zombie e le forme di `polymorph self`. Servono nei prototipi (zona `summons` di serie)."""
-    from pachimud.skill.conjuring import ELEMENTALS, GOLEM_VNUM, ZOMBIE_VNUM  # in funzione: rompe un ciclo di import
-
+    """I vnum dei mob che i dati evocano: `conjures` e l'effetto `summon` delle skill (`mobs`, `mob_range`, `by_level`) e le forme di `polymorph self`. Servono nei prototipi (zona `summons` di serie)."""
     roots = roots or [PACKAGED_DEFINITIONS]
-    vnums = {mob for mob, _ in ELEMENTALS.values()} | {GOLEM_VNUM, ZOMBIE_VNUM} | {f["vnum"] for f in load_forms(roots)}
+    vnums = {f["vnum"] for f in load_forms(roots)}
     for root in roots:
         for path in sorted((root / "skills").glob("*.yaml")):
-            for effect in (load_yaml(path, dict).get("effects") or []):
+            data = load_yaml(path, dict)
+            vnums.update(c["mob"] for c in (data.get("conjures") or {}).values())
+            for effect in (data.get("effects") or []):
                 if effect.get("type") != "summon":
                     continue
                 vnums.update(effect.get("mobs") or [])

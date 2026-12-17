@@ -1,6 +1,6 @@
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from pachimud.character.enums import PositionName
 
@@ -80,6 +80,16 @@ class SkillAction(BaseModel):
     failure: list[ActionStep] = []
 
 
+class Conjure(BaseModel):
+    """Cosa evoca una magia con handler: il mob e, se serve, l'oggetto da sacrificare."""
+
+    model_config = ConfigDict(extra="forbid")
+    mob: int
+    """Vnum del mob evocato."""
+    item: Optional[int] = None
+    """Vnum dell'oggetto da tenere in mano e sacrificare (le pietre di `conjure elemental`)."""
+
+
 class LoaderSkill(BaseModel):
     """Un incantesimo o un'abilita', in `skills/*.yaml`: i dati."""
 
@@ -123,6 +133,11 @@ class LoaderSkill(BaseModel):
     object_handler: Optional[str] = None
     """Come `handler`, per una magia lanciata su un oggetto (o, con `OBJ_WORLD`, su una parola): `(skill, caster, oggetto o
     parola, livello)`."""
+    conjures: dict[str, Conjure] = {}
+    """I mob che evoca un `handler` di evocazione: per la parola scritta dopo il nome (`fire`, `water`... di `conjure elemental`), o
+    `default` se la magia ne evoca uno solo (`golem`, `animate dead`)."""
+    creates: Optional[int] = None
+    """Vnum dell'oggetto che l'abilita' fa avere (`find food`, che serve anche a `carve`, e `find water`)."""
     action: Optional[SkillAction] = None
     """L'abilita' come comando d'azione (`skill/actions.py`): controlli, tiro, passi di riuscita e di fallimento."""
 

@@ -117,7 +117,9 @@ def test_every_warning_code_is_reported_with_the_warning_level(broken) -> None:
 
 
 def test_without_the_packaged_layer_the_required_vnums_are_missing(tmp_path: Path) -> None:
-    """Gli elementali, le pietre, il golem e lo zombie che il codice evoca sono contenuto: senza la zona di serie mancano."""
+    """Gli oggetti che le skill nominano (`creates`, le pietre di `conjures`) sono contenuto: senza la zona di serie mancano."""
+    (tmp_path / "skills").mkdir()
+    (tmp_path / "skills" / "find_food.yaml").write_text("skill_id: find_food\nkind: skill\nname: find food\ncreates: 21\n")
     codes = {i.code for i in validate_content([tmp_path]).errors}
     assert "required-vnum-missing" in codes
 

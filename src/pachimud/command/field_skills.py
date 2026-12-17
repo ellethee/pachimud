@@ -21,7 +21,7 @@ from pachimud.fight.combat import learn_from_mistake, set_wait, violence_pulses
 from pachimud.fight.hatred import rem_hated
 from pachimud.zone.room.room import seen_as
 
-from .explore_skills import FOUND_FOOD
+from .explore_skills import new_created
 from .fight_skills import _can, _learned
 from .registry import command
 from pachimud.skill.effects import apply_affect
@@ -116,9 +116,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
         set_wait(ch, violence_pulses(ch) * 3)
     else:
         ch.qrm(to_me="skill:ration.player.done", to_room="skill:ration.room.done", params={"object": corpse.short_description})
-        try:
-            food = ch.srv.object_manager.get_new_instance(FOUND_FOOD)
-        except (ValueError, AttributeError):
+        if (food := new_created(ch, "find_food")) is None:
             return  # la razione non esiste nel mondo
         name = corpse.state.get("of") or corpse.short_description.removeprefix(CORPSE_PREFIX)
         food.overrides.update(
@@ -187,7 +185,7 @@ def _tan(ch: Creature, corpse: Object, kind: str) -> None:
         objectives.add(ch, "adept_skinned")
     corpse.state["level"] = 0
     try:
-        item = ch.srv.object_manager.get_new_instance(hides.KINDS[kind][0])
+        item = ch.srv.object_manager.get_new_instance(hides.KINDS[kind].vnum)
     except (ValueError, AttributeError):
         item = None  # l'oggetto non esiste nel mondo: non si ottiene niente
     if item is not None:

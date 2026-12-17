@@ -133,6 +133,7 @@ la stanza dove agisce il comando interno (che per oggetti e stanze puo' essere s
 | `mpmovecorpse <chi> <vnum stanza>` | porta nella stanza il cadavere del giocatore `chi` (il nome intero) dovunque sia nel mondo; quello di un mob non si tocca |
 | `mpobtadvance <chi> <contatore> [quanto]` | fa avanzare di `quanto` (1-1000, default 1) un contatore degli obiettivi dell'account del giocatore (`definitions/tables/objectives.yaml`); come il resto del gioco non conta in una stanza `ARENA` |
 | `mpbreath <soffio> [chi]` | **solo mob**: soffia con uno dei soffi registrati (`fire`, `frost`, `acid`, `gas`, `lightning`, `geyser`, o quelli delle estensioni) senza spendere mana: paura, vittime scelte e tiro salvezza come in combattimento. Mira a `chi`, o a chi combatte, o a `$n` |
+| `mpmessage <chiave> [chiave per $n]` | testo dei cataloghi delle lingue, ognuno nella lingua di chi legge, con `{player}` (il mob) e `{target}` (`$n`): con due chiavi la prima va alla stanza e la seconda a `$n`, con una va a tutti; solo mob |
 | `mphelpclan` | **solo mob**: i mob con lo stesso `clan_id` (campo `clan_id` del mob) nella sua zona, liberi e non in combattimento, accorrono nella sua stanza e attaccano il suo avversario |
 
 Labirinti (estensione `pachimud.extras.maze`, `docs/labirinti.md`): `mpgenerate`, `mpdestroy`, `mpclean`.
@@ -157,7 +158,8 @@ Anche i mob possono essere l'attore (`$n`): `speech`, `give`, `tell`, `bribe`, `
 ### if / then / else
 
 Un'azione puo' essere un blocco `{if: <condizione>, then: [azioni], else: [azioni]}` (`else` facoltativo), al massimo 25 `if` uno
-dentro l'altro. Le verifiche della condizione valgono tutte insieme (e) e guardano `$n`, o il mob con `who: i`:
+dentro l'altro. Le verifiche della condizione valgono tutte insieme (e) e guardano `$n`, il mob con `who: i` o i giocatori nella
+stanza con `who: any`:
 
 | chiave | vera quando |
 |---|---|
@@ -191,7 +193,7 @@ dentro l'altro. Le verifiche della condizione valgono tutte insieme (e) e guarda
 | `ismobinvis` | `true` se e' invisibile (effetto `INVISIBLE`) |
 | `isgroupnumberhere` | quanti del gruppo di chi e' guardato sono nella sua stanza (1 se non e' in gruppo) |
 | `or` | lista di condizioni: vera se almeno una lo e'; ognuna ha le sue chiavi e il suo `who`, si puo' annidare un altro `or`; con le altre chiavi della stessa condizione vale "e" |
-| `who` | `n` (default) o `i`: a chi si riferiscono le verifiche |
+| `who` | a chi si riferiscono le verifiche: `n` (default), `i` (il mob) o `any` (un giocatore nella stanza, visibile al mob e senza `nohassle`: nel `then` diventa `$n`) |
 
 Altre funzioni di verifica. Il confronto e' sempre un numero o `">= 3"`; le funzioni con argomento si scrivono come
 mappa `argomento: confronto` (`mobexists(1000) > 0` e' `mobexists: {1000: "> 0"}`). Quelle sul mondo e sull'oggetto dell'evento non guardano `who`:
@@ -217,6 +219,7 @@ mappa `argomento: confronto` (`mobexists(1000) > 0` e' `mobexists: {1000: "> 0"}
 | `stat` | mappa `str\|int\|wis\|con\|dex\|cha: confronto` (`{str: "> 15"}`) |
 | `hasmonoclass` | ha la classe: id (`thief`) o numero 0-11 (mago, chierico, guerriero, ladro, druido, monaco, barbaro, stregone, paladino, ranger, psionico; il necromante non c'e') |
 | `ischarmed`, `ismounted`, `isflying`, `isfollow` | `CHARM`, in sella, `FLYING`, segue qualcuno che e' nella sua stanza (`true`/`false`) |
+| `iskiller` | e' un giocatore segnato come assassino (`PLR_KILLER`) |
 | `isresistant`, `isimmune`, `issusceptible` | tipo di danno: `FUOCO`, `FREDDO`, `ELETTRICITA`, `ENERGIA`, `VELENO`, `ACIDO`, `RISUCCHIO`, `ARMI_SMUSSATE`, `ARMI_DA_TAGLIO`, `ARMI_A_PUNTA`, `INCANTARE` o un nome di `ResistanceFlags`; `isimmune` anche `NON_MAGICO`, `+1`..`+4` (immunita' alle armi) e `BLOCCO` (haste e slow non hanno effetto); razza, prototipo, oggetti e magie |
 | `isholding`, `iswearing` | vnum di un oggetto impugnato / afferrato / luce, o indossato in qualunque posizione |
 | `ovnuminv`, `ovnumwear`, `ovnumcarry` | mappa `vnum: confronto` sugli oggetti in inventario / indossati / entrambi di chi e' guardato |
@@ -238,6 +241,18 @@ Esempio con `or` e `/`:
 ```yaml
 - if: {or: [{name: "/ ladro"}, {gold: "> 1000"}, {alignment: evil}], is_player: true}
   then: [say Non mi fido di te, $n.]
+```
+
+Una guardia che attacca gli assassini, sia chi entra sia chi e' gia' li' (in un `random` non c'e' `$n`: lo sceglie `who: any`):
+
+```yaml
+triggers:
+  - type: random
+    actions:
+      - if: {who: any, iskiller: true}
+        then:
+          - emote si lancia su $N urlando!
+          - mpkill $n
 ```
 
 ## Condizioni e azioni scritte in Python

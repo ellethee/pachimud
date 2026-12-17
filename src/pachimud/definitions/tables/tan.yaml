@@ -1,0 +1,38 @@
+# `tan`: che pelle da' il cadavere di ogni razza e cosa se ne ricava. `halve`: il livello del morto vale la meta'.
+# `items`: la parola da scrivere dopo il cadavere -> vnum dell'oggetto, CA in piu' (`armor`) e bonus di CA in piu' (`bonus`).
+default: {hide: leather}
+races:
+  human: {hide: human, halve: true}
+  elf: {hide: elf, halve: true}
+  gold_elf: {hide: elf, halve: true}
+  wild_elf: {hide: elf, halve: true}
+  half_elf: {hide: elf, halve: true}
+  dwarf: {hide: dwarf, halve: true}
+  halfling: {hide: halfling, halve: true}
+  gnome: {hide: gnome, halve: true}
+  drow: {hide: drow, halve: true}
+  orc: {hide: orc, halve: true}
+  half_orc: {hide: orc, halve: true}
+  goblin: {hide: goblin, halve: true}
+  hobgoblin: {hide: goblin, halve: true}
+  zombie: {hide: rotting, halve: true}
+  lizard: {hide: reptile}
+  wyvern: {hide: reptile}
+  snake: {hide: snake}
+  dragon: {hide: dragon}
+  troll: {hide: troll}
+  giant: {hide: giant}
+  half_giant: {hide: giant}
+  half_ogre: {hide: giant}
+  centipede: {hide: insect}
+  song_bird: {hide: feathery, halve: true}
+  water_fowl: {hide: feathery, halve: true}
+items:
+  shield: {vnum: 67, armor: 1, bonus: 1}
+  jacket: {vnum: 68, armor: 5, bonus: 2}
+  boots: {vnum: 69, armor: -1, bonus: -1}
+  gloves: {vnum: 70, armor: -1, bonus: -1}
+  leggings: {vnum: 71, armor: 1, bonus: 1}
+  sleeves: {vnum: 72, armor: 1, bonus: 1}
+  helmet: {vnum: 73, armor: -1, bonus: -1}
+  bag: {vnum: 14, armor: 0, bonus: 0}

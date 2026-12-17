@@ -6,6 +6,7 @@ description: Find food.
 levels:
   ranger: 2
   barbarian: 6
+creates: 21
 messages:
   errors.untrained:
     it: Cerchi alla cieca qualsiasi cosa, ma non trovi nulla.

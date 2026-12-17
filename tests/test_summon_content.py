@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from pachimud.skill.conjuring import ELEMENTALS
+from pachimud.config.loader import load_yaml
+from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.skill.summoning import referenced_mob_vnums
 
 
@@ -26,7 +27,8 @@ def test_every_summoned_vnum_exists_in_the_default_content(fresh_server) -> None
     vnums = referenced_mob_vnums(fresh_server.cfg.definition_roots)
     assert len(vnums) > 100
     assert vnums <= set(fresh_server.mob_manager.mobs_protos)
-    assert {stone for _, stone in ELEMENTALS.values()} <= set(fresh_server.object_manager.objects_protos)
+    conjures = load_yaml(PACKAGED_DEFINITIONS / "skills" / "conjure_elemental.yaml", dict)["conjures"]
+    assert {c["item"] for c in conjures.values()} <= set(fresh_server.object_manager.objects_protos)
 
 
 def test_default_summons_load_as_instances_without_warnings(fresh_server, caplog) -> None:
@@ -44,6 +46,5 @@ def test_the_prototype_zone_has_no_rooms_and_is_never_a_room_zone(fresh_server) 
 
 
 def test_find_food_water_and_carve_objects_exist_in_the_default_content(fresh_server) -> None:
-    from pachimud.command.explore_skills import FOUND_FOOD, FOUND_WATER
-
-    assert {FOUND_FOOD, FOUND_WATER} <= set(fresh_server.object_manager.objects_protos)
+    creates = {load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{s}.yaml", dict)["creates"] for s in ("find_food", "find_water")}
+    assert creates <= set(fresh_server.object_manager.objects_protos)

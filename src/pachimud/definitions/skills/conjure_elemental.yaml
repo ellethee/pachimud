@@ -17,6 +17,11 @@ targets:
 violent: false
 fail: 0
 handler: conjure_elemental
+conjures:
+  fire: {mob: 10, item: 5233}
+  water: {mob: 11, item: 5230}
+  air: {mob: 12, item: 5243}
+  earth: {mob: 13, item: 5239}
 messages:
   name:
     it: Evoca elementale

@@ -34,7 +34,7 @@ NUMBER_KEYS = ("pcinzone", "pcinroom", "pcinzonenoimmo", "pcinroomnoimmo", "iswe
 """Funzioni sul mondo o sull'oggetto dell'evento, senza argomento: un numero o un confronto (`objtype` anche il nome; e' l'ultima)."""
 CHAR_NUMBER_KEYS = ("age", "numclass", "manaprcnt", "moveprcnt", "goldbank", "isgroupnumber", "isgroupnumberhere", "nquest")
 """Funzioni su un personaggio: un numero o un confronto."""
-CHAR_BOOL_KEYS = ("ischarmed", "ismounted", "isflying", "isfollow", "hashit", "washit", "ifsaves", "ismobinvis")
+CHAR_BOOL_KEYS = ("ischarmed", "ismounted", "isflying", "isfollow", "iskiller", "hashit", "washit", "ifsaves", "ismobinvis")
 """Funzioni su un personaggio: vere o false."""
 CHAR_NAME_KEYS = ("hasmonoclass", "isresistant", "isimmune", "issusceptible", "isholding", "iswearing", "hasslotfilled", "hasquest")
 """Funzioni su un personaggio con un valore da cercare (classe, tipo di danno, vnum di un oggetto, posizione, quest)."""
@@ -243,6 +243,7 @@ def who_checks(cond: Condition, who: Any, ctx: Ctx) -> list[bool]:
     booleans = {
         "ischarmed": lambda: who.is_affected("CHARM"), "ismounted": lambda: who.is_mounted, "isflying": lambda: who.is_affected("FLYING"),
         "isfollow": lambda: getattr(who, "following", None) is not None and who.following.room is who.room,
+        "iskiller": lambda: getattr(who, "is_player_killer", False),
         "hashit": lambda: opponent is not None and hit_or_miss(who, opponent),
         "washit": lambda: ctx.kind == "fightwashit" and who is ctx.holder, "ifsaves": lambda: _saves(who),
         "ismobinvis": lambda: who.is_affected("INVISIBLE"),

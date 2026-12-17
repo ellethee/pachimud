@@ -80,6 +80,7 @@ USAGE = {
     "mpobtadvance": "mpobtadvance <chi> <contatore> [quanto]",
     "mpbreath": "mpbreath <soffio> [chi]",
     "mphelpclan": "mphelpclan",
+    "mpmessage": "mpmessage <chiave per la stanza> [chiave per $n]",
 }
 PVAR_BASE = {"mpsetvar": "mpset", "mpaddvar": "mpadd", "mpunsetvar": "mpunset"}
 """I comandi sulle variabili persistenti di un giocatore -> il loro gemello sulle variabili di chi ha il trigger."""
@@ -278,7 +279,7 @@ _PARSERS: dict[str, Parser] = {
     "mpopen": _parse_door, "mpclose": _parse_door,
     "mpcommand": _parse_mpcommand,
     "mpjunk": _arity(1), "mpscrap": _arity(1), "mpimpugno": _arity(1), "mpposo": _arity(1), "block": _arity(1), "mpkill": _arity(1),
-    "mpprendo": _arity(1, 2),
+    "mpprendo": _arity(1, 2), "mpmessage": _arity(1, 2),
     "mppurge": _arity(0, 1),
     "mpaggressive": _parse_aggressive,
     "mpposition": _parse_position,
@@ -721,6 +722,16 @@ def _cast_spell(name: str, args: list[str], ctx: Ctx) -> None:
     cast_for_trigger(mob, spell, who, lambda key: mob if key.lower() == "self" else _find(ctx, key), silent=name == "mpscast")
 
 
+def _message(args: list[str], ctx: Ctx) -> None:
+    """`mpmessage <chiave> [chiave per $n]`: testi dei cataloghi delle lingue, ognuno nella lingua di chi legge, con `{player}` il mob e
+    `{target}` `$n`. Senza la seconda chiave la prima va a tutta la stanza, `$n` compreso."""
+    mob, victim = ctx.owner, ctx.actor
+    if len(args) > 1 and victim is not None:
+        mob.qrm(to_target=(victim, args[1]), to_room=args[0])
+    else:
+        mob.qrm(to_room=args[0], params={"target": victim.name} if victim is not None else None)
+
+
 def _run_command(args: list[str], ctx: Ctx) -> None:
     """`mpcommand <comando>`: il mob esegue un comando normale, senza controlli di posizione."""
     from pachimud.command.registry import execute_command
@@ -834,6 +845,7 @@ _HANDLERS: dict[str, Callable[[str, list[str], Ctx, int], None]] = {
     "mpobtadvance": lambda name, args, ctx, cap: _advance_objective(args, ctx),
     "mpbreath": lambda name, args, ctx, cap: _breathe(args, ctx),
     "mphelpclan": lambda name, args, ctx, cap: _help_clan(ctx),
+    "mpmessage": lambda name, args, ctx, cap: _message(args, ctx),
 }
 """L'esecuzione di ogni verbo MP (`mppurge` e `mpcall` sono a parte: possono fermare le azioni; `mpdelay` lo gestisce il motore)."""
 

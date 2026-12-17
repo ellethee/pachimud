@@ -14,6 +14,8 @@ targets:
 violent: false
 fail: 0
 handler: golem
+conjures:
+  default: {mob: 38}
 messages:
   name:
     it: Golem

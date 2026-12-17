@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from pachimud import spec
+from pachimud.command.mounts import stable_sales
 from pachimud.command.registry import COMMANDS
 from pachimud.config.schema.pachimud import MountsConfig
 from pachimud.fight.combat import attacks_per_round
@@ -49,7 +50,7 @@ def horse_mob(world: Any, name: str, keywords: str, **kw: Any) -> Any:
 def ask(sw: Any, name: str, *args: str) -> list[str]:
     """Il comando di un giocatore ascoltato dallo stalliere; ritorna i messaggi nuovi."""
     before = len(sw.hero.said)
-    assert spec.run("mob", sw.keeper, "command", who=sw.hero, name=name, args=list(args))
+    assert stable_sales(sw.hero, NS(name=name), list(args))
     return sw.hero.said[before:]
 
 
@@ -166,7 +167,7 @@ def test_the_ridden_mount_obeys_follow_rider(sw: Any) -> None:
 
 
 def test_stalliere_spec_is_implemented_and_needs_the_field() -> None:
-    assert spec.status("mob", "stalliere") == "implemented" and spec.catalog("mob")["stalliere"].requires == ("stable",)
+    assert spec.status("mob", "stalliere") == "alias" and spec.catalog("mob")["stalliere"].requires == ("stable",)
 
 
 def bought_and_out(sw: Any) -> Any:

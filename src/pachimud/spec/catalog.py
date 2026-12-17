@@ -1,9 +1,10 @@
 """Catalogo delle `spec_proc`, per `pachimud validate`, `pachimud json-schema`
 (`specs.json`, la lista di scelta dell'editor) e il campo `spec:` di mob, oggetti e stanze.
 
-I dati stanno in `definitions/tables/specs.yaml`, a strati (`config/tables.py`); gli handler restano Python (`@mob_special`...). Ogni nome
-e' in snake_case (es. `guardia_cittadina`). Una spec e':
-- `implemented`: ha una funzione registrata (`@mob_special`...), nel pacchetto o in un'estensione (o `implemented: true` nel catalogo);
+I dati stanno in `definitions/tables/specs.yaml`, a strati (`config/tables.py`). Ogni nome e' in snake_case (es. `guardia_cittadina`).
+Una spec e':
+- `implemented`: ha dei `triggers:` nel catalogo (solo i mob) o una funzione registrata da un'estensione (`@mob_special`...), o
+  `implemented: true` nel catalogo;
 - `alias`: il suo comportamento esiste gia' in un campo del prototipo (`requires`: `shop`, `postmaster`...; `breath`): il nome e'
   accettato e `validate` controlla che il campo ci sia (`spec-field-missing`);
 - `inert`: nome riservato, accettato ma senza effetto (il comportamento non e' derivabile dalle fonti): `validate --strict` lo segnala
@@ -20,6 +21,7 @@ from pydantic import BaseModel, Field
 from pachimud.config import tables
 from pachimud.spec.registry import handler
 from pachimud.spec.registry import names
+from pachimud.trigger.schema import Trigger
 
 KINDS = ("mob", "object", "room")
 
@@ -54,10 +56,17 @@ class SpecEntry(BaseModel):
     """La descrizione per lingua (`it`, `en`...), per l'editor e `specs.json`."""
 
 
+class MobSpecEntry(SpecEntry):
+    """Una spec dei mob: puo' essere fatta di soli trigger."""
+
+    triggers: list[Trigger] = Field(default_factory=list)
+    """I trigger che riceve ogni mob con questa `spec:`, in aggiunta ai suoi."""
+
+
 class SpecsFile(BaseModel):
     """`tables/specs.yaml`: le spec per tipo, per nome."""
 
-    mob: dict[str, SpecEntry] = Field(default_factory=dict)
+    mob: dict[str, MobSpecEntry] = Field(default_factory=dict)
     object: dict[str, SpecEntry] = Field(default_factory=dict)
     room: dict[str, SpecEntry] = Field(default_factory=dict)
 
@@ -65,17 +74,25 @@ class SpecsFile(BaseModel):
 _CATALOG: dict[str, dict[str, SpecInfo]] = {kind: {} for kind in KINDS}
 BREATH_ALIASES: dict[str, str] = {}
 """Le spec `Soffio*` (`breath:` nel catalogo) equivalgono al campo `breath` col soffio indicato: se il mob non ha `breath`, lo prende da qui."""
+_MOB_TRIGGERS: dict[str, list[Trigger]] = {}
 
 
 def _install(table: SpecsFile) -> None:
     """Copia il catalogo letto negli indici del modulo."""
     BREATH_ALIASES.clear()
+    _MOB_TRIGGERS.clear()
+    _MOB_TRIGGERS.update({name: [t.as_spec() for t in e.triggers] for name, e in table.mob.items() if e.triggers})
     for kind in KINDS:
         entries = getattr(table, kind).items()
         _CATALOG[kind].clear()
-        _CATALOG[kind].update({name: SpecInfo(kind, name, "implemented" if e.implemented else "alias" if e.requires or e.breath else "inert",
+        _CATALOG[kind].update({name: SpecInfo(kind, name, "implemented" if e.implemented or getattr(e, "triggers", None) else "alias" if e.requires or e.breath else "inert",
                                               tuple(e.requires), e.description.get("it", ""), e.description.get("en", "")) for name, e in entries})
         BREATH_ALIASES.update({name: e.breath for name, e in entries if kind == "mob" and e.breath})
+
+
+def mob_triggers(proto: Any) -> list[Trigger]:
+    """I trigger di un mob col prototipo `proto`: i suoi, poi quelli della sua `spec:`."""
+    return [*proto.triggers, *_MOB_TRIGGERS.get(proto.spec or "", ())]
 
 
 def catalog(kind: str) -> dict[str, SpecInfo]:

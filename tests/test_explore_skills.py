@@ -106,6 +106,7 @@ def test_find_food_e_water(fake_world: Any, monkeypatch: Any) -> None:
     ch, said = pg(world, room, skill_percentages={"find_food": 100, "find_water": 100})
     proto = FoodProto(vnum=21, object_type="FOOD", hours=4, keywords="b", short_description="bacche", long_description="l", wear_flags=["TAKE"])
     world.object_manager = NS(get_new_instance=lambda vnum: Object(proto) if vnum == 21 else (_ for _ in ()).throw(ValueError("no")))
+    world.skill_manager = NS(skills={"find_food": NS(creates=21), "find_water": NS(creates=13)})
     monkeypatch.setattr(explore_skills, "randint", lambda a, b: 1)
     find_cmd(ch, "food")
     assert said[-1] == "skill:find_food.player.found" and [o.short_description for o in ch.inventory] == ["bacche"]

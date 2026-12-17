@@ -176,6 +176,33 @@
       "title": "ActionStep",
       "type": "object"
     },
+    "Conjure": {
+      "additionalProperties": false,
+      "description": "Cosa evoca una magia con handler: il mob e, se serve, l'oggetto da sacrificare.",
+      "properties": {
+        "mob": {
+          "title": "Mob",
+          "type": "integer"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item"
+        }
+      },
+      "required": [
+        "mob"
+      ],
+      "title": "Conjure",
+      "type": "object"
+    },
     "SkillAction": {
       "description": "L'abilita' come comando d'azione: la esegue un comando `type: skill` di `commands/*.yaml`. Il\nbersaglio e' la creatura nominata o, senza parola, chi combatte con chi agisce.",
       "properties": {
@@ -450,6 +477,26 @@
       ],
       "default": null,
       "title": "Object Handler"
+    },
+    "conjures": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Conjure"
+      },
+      "default": {},
+      "title": "Conjures",
+      "type": "object"
+    },
+    "creates": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Creates"
     },
     "action": {
       "anyOf": [

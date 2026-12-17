@@ -6,6 +6,7 @@ description: Find water.
 levels:
   ranger: 2
   barbarian: 6
+creates: 13
 messages:
   errors.untrained:
     it: Cerchi alla cieca qualsiasi cosa, ma non trovi nulla.

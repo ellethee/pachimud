@@ -34,12 +34,14 @@ leggono (`validate` li segnala come `file-not-loaded`).
 
 ### Vnum riservati
 
-Alcuni vnum sono usati dal codice e dalle magie e hanno i prototipi nelle zone di serie, che non vanno riutilizzate:
+Alcuni vnum sono usati dal codice e dalle magie e hanno i prototipi nelle zone di serie, che non vanno riutilizzate (quali mob evocano
+`conjure elemental`, `golem` e `animate dead`, e con quali pietre, lo dice `conjures:` nel YAML della magia):
 
 - `summons` (zona 9999, solo prototipi): elementali 10-13, golem 38, servitori 40-43, zombie 100, `monsum` 16034, 9191 e 221-270,
   `animal summon` 9007-9026 (il 9012 non c'e'), `familiar` 3090-3094, le forme di `polymorph self` e le pietre degli
   elementali (5230, 5233, 5239, 5243);
-- `survival` (zona 9998, solo prototipi): gli oggetti 13 e 21 (acqua e cibo trovati da `find water`, `find food`, `carve`), carta e penna
+- `survival` (zona 9998, solo prototipi): gli oggetti 13 e 21 (acqua e cibo trovati da `find water`, `find food`, `carve`: sono
+  `creates:` nel YAML delle due abilita'), carta e penna
   di `write` (17005, 17006), le bacheche 3097-3099, l'impiegato postale 3008, il receptionist 3005 e pelli e armature di `tan` (14, 67-73).
 
 Gli oggetti che crea il gioco (cadaveri, monete, resti, il fungo di `create food`, il portale, la posta...) **non** occupano vnum delle
@@ -304,6 +306,7 @@ con `definitions_path`, `definition_path`, `extra_definition_paths`: `config/tab
 | `attacks.yaml` | `attacks: {weapon_type: tipo}`, `locations`, `favoured`, `damage_levels` | i messaggi di colpo (`fight.attack.<tipo>.*`, `fight.hitloc.<punto>`, `fight.dam.<livello>.*` nei cataloghi) |
 | `names.yaml` | `forbidden: [...]`: i nomi vietati ai personaggi nuovi, senza maiuscole: intero (`all`), inizio (`dio*`), fine (`*killer`) o pezzo (`*merda*`) | la scelta del nome alla creazione; `pachimud db names` elenca i personaggi gia' esistenti con un nome ora vietato (non li rinomina) |
 | `created_objects.yaml` | `objects: {id: {proto, short, long, extra}}`: gli oggetti che crea il gioco, col prototipo (anche `spec:` e `scripts:`) e i testi per lingua; segnaposto `{name}`, `{amount}`, `{room}` | cadaveri, monete, resti, `create food`, `goodberry`, `light`, `portal`, `succor`, la posta |
+| `tan.yaml` | `default`, `races: {razza: {hide, halve}}`, `items: {parola: {vnum, armor, bonus}}`: che pelle da' un cadavere e cosa se ne fa con `tan` | 25 razze, 8 oggetti |
 
 **Regola di fusione** (uguale per tutti, la stessa `+campo`/`-campo` di classi e razze):
 
@@ -366,19 +369,36 @@ ripristinati prima del reset di zona; al massimo 50 per stanza), `NO_REGAIN`, `N
 
 I mob, gli oggetti (`ObjectBaseProto`) e le stanze hanno il campo opzionale `spec:` con il nome di una `spec_proc` in snake_case
 (`guardia_cittadina`). `tables/specs.yaml` (letto da `pachimud.spec.catalog`; un'estensione ne aggiunge altre nel suo
-strato, gli handler restano Python) elenca quelle che hanno un comportamento (30, 1 e 2 voci; le altre 105 erano segnaposto e sono state tolte: `docs/segnaposto-inerti.md`);
+strato) elenca quelle che hanno un comportamento (30, 1 e 2 voci; le altre 105 erano segnaposto e sono state tolte: `docs/segnaposto-inerti.md`);
 `pachimud json-schema` scrive l'elenco in `json-schema/specs.json` per le liste di scelta dell'editor:
 `{mob: [{name, status, requires, description: {it, en}}, ...], object: [...], room: [...]}`. `status` e':
 
-- `implemented`: il pacchetto (o un'estensione) ha la funzione;
+- `implemented`: la spec ha dei `triggers:` nel catalogo (solo i mob), o un'estensione ne ha registrato la funzione Python;
 - `alias`: il comportamento esiste gia' in un campo del prototipo e `requires` dice quale (`campo`, `flag:X` o `type:X`; uno basta). `validate`
   avvisa se manca (`spec-field-missing`). Le `soffio_*` valgono `breath` col soffio corrispondente: un mob senza `breath` lo riceve dalla spec;
 - `inert`: nome riservato a un'estensione, senza effetto finche' l'estensione non lo registra (`validate --strict`: `spec-inert`).
 
 Oggi: implementate `velenoso` (in combattimento morde e lancia `poison`) e `guardia_cittadina` (attacca chi ha `PLR_KILLER`);
-alias di `shop` (`negoziante`), `receptionist` (`locandiere`), `postmaster` (`postino`), `teaches_class_ids`/`teaches_skill_ids`/`GUILDMASTER` (i 16 `maestro_*`),
+alias di `stable` (`stalliere`), `shop` (`negoziante`), `receptionist` (`locandiere`), `postmaster` (`postino`), `teaches_class_ids`/`teaches_skill_ids`/`GUILDMASTER` (i 16 `maestro_*`),
 `breath` (`soffio_acido`, `soffio_gassoso`, `soffio_elettrico`, `soffio_gelido`, `soffio_infuocato`), `object_type: BOARD` (`bacheca`), flag `BANK` (`banca`);
 le registrate dalle estensioni (`agente_mercenari`, `cacciatore_di_taglie`, `fabbro`, `guarnigione`) sono `inert` a estensione spenta.
+
+Una spec dei mob si scrive in YAML, senza Python: e' un nome per dei trigger (`docs/trigger.md`), che ogni mob con quella `spec:`
+riceve oltre ai suoi. Di serie `velenoso` e `guardia_cittadina` sono fatte cosi'; un mondo aggiunge le sue nel proprio
+`tables/specs.yaml`:
+
+```yaml
+mob:
+  ubriacone:
+    description: {it: "Saluta chi vede.", en: "Greets whoever it sees."}
+    triggers:
+      - type: greet
+        chance: 30
+        actions:
+          - say Un goccetto, $n?
+```
+
+La funzione Python serve solo per cio' che i trigger non sanno fare.
 
 Un nome che non c'e' e' un errore `spec-unknown` (con «intendevi X?» e la riga). Una spec si scrive come funzione `func(owner, event, **ctx) -> bool`
 registrata con `@mob_special("nome")`, `@object_special("nome")` o `@room_special("nome")` (da `pachimud.spec`, anche in un'estensione);

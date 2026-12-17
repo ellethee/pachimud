@@ -21,7 +21,7 @@ Funzionalita', regole di gioco e numeri: vedi `/features/mounts.md` e `docs/cava
 | `mount/schema.py` | campo `stable:` del mob stalliere | `StableProto` (`mounts`, `min_ride=86`, `quest`, `name_cost`, `color_cost`, `gear`, `insurance_percent=20`, `rune_hp/rune_mv=20`, `max_runes=5`), `StableMount` (`mob`, `price`, `rent`), `HarnessItem` (`slot` saddle/barding/bags; `hp`, `mv`, `armor`, `ride`, `carry`), `MAX_OWNED=8` |
 | `mount/personal.py` | logica di stato | `state`, `owned`, `active_record`, `refusal`, `find_mount`, `buy`, `stable_of`, `apply_bonuses`, `food_mods`, `feed`, `summon`, `rent`, `park`, `sacrifice`, `on_death`, `on_second`, `on_hour`, `display_name`; costanti `COLORS`, `RESTORE_SECONDS=1800`, `FLEE_PERCENT=25`, `FOOD="MOUNT_FOOD"`, `PERMANENT`, prefisso locale `P="mounts"` |
 | `command/mounts.py` | comando `steed` (alias YAML) e sottocomandi `_list/_call/_dismiss/_name/_equipment/_insurance/_rent/_feed/_color/_stats/_sacrifice/_approve/_reject`; `tie` | |
-| `spec/stalls.py` | spec mob `stalliere` (`@mob_special("stalliere")`) | |
+| `command/mounts.py::stable_sales` | intercettatore di `list`/`buy` quando in stanza c'e' un mob libero con `stable:` | |
 
 ## Flussi e invarianti
 - **Stato**: `Character.personal_mounts` (colonna JSON, `character/models.py`) = `{"owned": [record], "active": indice|None}`; record `{mob, name, color, dead, hp, mv, parked, food, gear, insured, ...}`. `state()` crea le chiavi al primo uso. La cavalcatura in gioco e' `Character.active_mount` (solo memoria): un `Mob` seguace con `mount_owner` (nome del padrone). Una cavalcatura **in affitto** e' lo stesso `Mob` ma senza record (`Mob.rent_price > 0`).
@@ -33,7 +33,7 @@ Funzionalita', regole di gioco e numeri: vedi `/features/mounts.md` e `docs/cava
 - Rune: `extras/runes/commands.py` usa `personal` (estensione opzionale `runes`, `rune_hp/rune_mv/max_runes` dello stalliere).
 
 ## Punti di estensione
-`stable:` nel YAML del mob stalliere (prezzi, finimenti, quest richiesta); spec `stalliere`; estensione `runes`.
+`stable:` nel YAML del mob stalliere (prezzi, finimenti, quest richiesta); estensione `runes`.
 
 ## Persistenza
 `characters.personal_mounts` (JSON). Nessuna tabella propria.
@@ -44,4 +44,4 @@ Funzionalita', regole di gioco e numeri: vedi `/features/mounts.md` e `docs/cava
 ## Collegamenti
 `/features/mounts.md`, `/modules/mob.md`, `/modules/character.md`, `/modules/weather.md` (eventi), `/modules/spec.md`; `docs/cavalcature.md`.
 
-[^src]: mount/schema.py, mount/personal.py; command/mounts.py, spec/stalls.py, character/models.py (intestazioni)
+[^src]: mount/schema.py, mount/personal.py; command/mounts.py, character/models.py (intestazioni)

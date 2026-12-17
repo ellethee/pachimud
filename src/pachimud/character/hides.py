@@ -1,31 +1,68 @@
-"""Pelli e armature che `tan` ricava da un cadavere: il tipo di pelle dipende dalla razza e il
-livello del morto (dimezzato per le razze piccole) da' la CA dell'oggetto."""
+"""Pelli e armature che `tan` ricava da un cadavere: il tipo di pelle dipende dalla razza e il livello del morto (dimezzato per
+le razze piccole) da' la CA dell'oggetto. I dati stanno in `definitions/tables/tan.yaml`."""
 
 from __future__ import annotations
 
-HIDES: dict[str, tuple[str, bool]] = {
-    "human": ("human", True),
-    "elf": ("elf", True), "gold_elf": ("elf", True), "wild_elf": ("elf", True), "half_elf": ("elf", True),
-    "dwarf": ("dwarf", True), "halfling": ("halfling", True), "gnome": ("gnome", True), "drow": ("drow", True),
-    "orc": ("orc", True), "half_orc": ("orc", True), "goblin": ("goblin", True), "hobgoblin": ("goblin", True),
-    "zombie": ("rotting", True),
-    "lizard": ("reptile", False), "wyvern": ("reptile", False), "snake": ("snake", False), "dragon": ("dragon", False),
-    "troll": ("troll", False), "giant": ("giant", False), "half_giant": ("giant", False), "half_ogre": ("giant", False),
-    "centipede": ("insect", False), "song_bird": ("feathery", True), "water_fowl": ("feathery", True),
-}
-"""Razza -> (tipo di pelle, il livello del morto vale la meta'); le razze che non ci sono danno `leather`."""
+from pydantic import BaseModel, ConfigDict
 
-# oggetto -> (vnum del prototipo, CA in piu' dell'oggetto, bonus di CA in piu')
-KINDS: dict[str, tuple[int, int, int]] = {
-    "shield": (67, 1, 1), "jacket": (68, 5, 2), "boots": (69, -1, -1), "gloves": (70, -1, -1),
-    "leggings": (71, 1, 1), "sleeves": (72, 1, 1), "helmet": (73, -1, -1), "bag": (14, 0, 0),
-}
-"""Cio' che si puo' fare con una pelle: (vnum, `acapply`, `acbonus`)."""
+from pachimud.config import tables
+
+
+class Hide(BaseModel):
+    """La pelle di una razza."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    hide: str
+    """Il tipo di pelle (`human`, `dragon`...), come nei testi di `tan`."""
+    halve: bool = False
+    """Il livello del morto vale la meta'."""
+
+
+class TanItem(BaseModel):
+    """Una cosa che si puo' fare con una pelle."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    vnum: int
+    """Il prototipo dell'oggetto."""
+    armor: int = 0
+    """CA dell'oggetto in piu'."""
+    bonus: int = 0
+    """Bonus di CA in piu'."""
+
+
+class TanFile(BaseModel):
+    """`tables/tan.yaml`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    default: Hide
+    """La pelle delle razze che non sono in `races`."""
+    races: dict[str, Hide]
+    items: dict[str, TanItem]
+
+
+HIDES: dict[str, Hide] = {}
+"""Razza -> pelle."""
+KINDS: dict[str, TanItem] = {}
+"""La parola di `tan <cadavere> <cosa>` -> l'oggetto che ne esce."""
+_default: list[Hide] = []
+
+
+def _install(table: TanFile) -> None:
+    """Copia nelle strutture del modulo il catalogo fuso dagli strati."""
+    HIDES.clear()
+    HIDES.update({race.lower(): hide for race, hide in table.races.items()})
+    KINDS.clear()
+    KINDS.update(table.items)
+    _default[:] = [table.default]
 
 
 def hide_for(race_id: str) -> tuple[str, bool]:
     """Tipo di pelle (`human`, `dragon`...) e se il livello si dimezza."""
-    return HIDES.get((race_id or "").lower(), ("leather", False))
+    found = HIDES.get((race_id or "").lower(), _default[0])
+    return found.hide, found.halve
 
 
 def armor_values(level: int, halve: bool, kind: str, bonus: int) -> tuple[int, int]:
@@ -35,6 +72,8 @@ def armor_values(level: int, halve: bool, kind: str, bonus: int) -> tuple[int, i
     acapply = acbonus = level // 10
     acbonus += bonus
     acapply, acbonus = max(acapply, 0), max(acbonus, 0)
-    _, d_apply, d_bonus = KINDS[kind]
-    acapply, acbonus = max(acapply + d_apply, 0), max(acbonus + d_bonus, 0)
-    return acapply, acbonus
+    item = KINDS[kind]
+    return max(acapply + item.armor, 0), max(acbonus + item.bonus, 0)
+
+
+tables.register("tan", TanFile, _install)

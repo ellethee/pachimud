@@ -84,7 +84,7 @@ def test_a_layer_adds_a_spec_and_validate_checks_its_references(layer: Path) -> 
                                   "room:\n  pozzo: {requires: ['flag:NIENTE', 'type:BOH'], breath: fire}\n")
     tables.apply_tables([PACKAGED_DEFINITIONS, layer])
     assert BREATH_ALIASES["soffio_nero"] == "acid" and status("mob", "soffio_nero") == "alias" and catalog("mob")["negoziante"].requires == ("shop", "postmaster")
-    assert "velenoso" not in catalog("mob") and status("mob", "velenoso") == "implemented"  # l'handler registrato resta
+    assert "velenoso" not in catalog("mob") and status("mob", "velenoso") is None  # e' fatta di soli dati: tolta la voce, la spec non c'e' piu'
     issues = sorted((i.code, i.line) for i in validate_content([PACKAGED_DEFINITIONS, layer], "en").issues if i.file == str(path))
     assert issues == [("breath-unknown", 6), ("spec-description-missing", 6), ("spec-description-missing", 6), ("spec-requires-unknown", 6),
                       ("spec-requires-unknown", 6)]  # `negoziante` tiene la descrizione di serie

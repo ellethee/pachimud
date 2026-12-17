@@ -22,8 +22,8 @@ sources:
 |---|---|---|
 | `spec/registry.py` | 3 Registry (`mob`, `object`, `room`), smistamento | `mob_special`, `object_special`, `room_special`, `run`, `room_event`, `pulse`, `handler`, `names`, `spec_of`, `unregister` |
 | `spec/catalog.py` | catalogo dalla tabella `specs` | `SpecEntry`, `SpecsFile`, `SpecInfo`, `catalog`, `status`, `suggest`, `satisfied`, `catalog_dict`, `BREATH_ALIASES`, `tables.register("specs", ...)` |
-| `spec/mobs.py` | spec di serie | `velenoso` (a ogni giro di combattimento lancia `poison`), `guardia_cittadina` (attacca chi ha `PLR_KILLER`) |
-| `spec/stalls.py` | spec stalliere | `stalliere` (comandi `list`/`buy` cavalcature, `mount/personal.py`) |
+| `definitions/tables/specs.yaml` | spec di serie dei mob | `velenoso` e `guardia_cittadina` sono `triggers:`; `spec.catalog.mob_triggers` li aggiunge a `Mob.triggers` (`Trigger.from_spec`: i tipi `_FIRST_ONLY` contano a parte) |
+| `command/mounts.py::stable_sales` | stalliere | nessuna spec: `list`/`buy` si accendono dal campo `stable:` del mob |
 | `spec/__init__.py` | importa mobs/stalls (le registra) e riesporta l'API | |
 
 ## Eventi (`event`)

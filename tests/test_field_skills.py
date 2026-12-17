@@ -4,6 +4,8 @@ from typing import Any, cast
 
 import pytest
 
+from fakes import NS
+
 from pachimud.character.character import Character
 from pachimud.command.field_skills import SWIM_TIRED, carve_cmd, sign_cmd, swim_cmd
 from pachimud.object.object import make_corpse_object
@@ -95,6 +97,7 @@ def test_carve_makes_a_ration_and_wears_the_corpse(fake_world: Any, monkeypatch:
     food = type("Mgr", (), {"get_new_instance": lambda s, vnum: __import__("pachimud.object.object", fromlist=["Object"]).Object(
         FoodProto(vnum=vnum, object_type="FOOD", hours=12, **base(keywords="bacche")))})()
     world.object_manager = food
+    world.skill_manager = NS(skills={"find_food": NS(creates=21)})
     carve_cmd(c, "cadavere")
     rations = [o for o in room.objects_present if o is not corpse]
     assert len(rations) == 1 and rations[0].short_description == "skill:ration.object.short"

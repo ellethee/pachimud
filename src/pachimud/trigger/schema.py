@@ -3,7 +3,7 @@
 import re
 from typing import Annotated, Any, Literal, Union
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PrivateAttr, model_validator
 
 
 def _num_to_str(value: Any) -> Any:
@@ -43,16 +43,16 @@ zona, `mpechoworld` a tutto il mondo, `mpechoworldnozone` a tutto il mondo trann
 MP_VERBS = ("mptransfer", "mpgoto", "mpat", "mpload", "mppurge", "mpkill", "mpforce", "mpset", "mpunset", "mpadd", "mpdamage", "mpheal",
             "mpgiveexp", "mpgivemoney", "mpcast", "mpscast", "block", "mpopen", "mpclose", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo",
             "mpimpugno", "mpaggressive", "mpposition", "mpquest", "mpsetvar", "mpaddvar", "mpunsetvar", "mpcall", "mpdelay", "mplog", "mpmovecorpse",
-            "mpobtadvance", "mpbreath", "mphelpclan")
+            "mpobtadvance", "mpbreath", "mphelpclan", "mpmessage")
 """Comandi MP veri (`trigger/mpcommands.py`); oggetti e stanze possono usarli tranne `MOB_ONLY_MP` (e `mppurge self`)."""
 MOB_ONLY_MP = ("mpgoto", "mpkill", "mpforce", "mpcast", "mpscast", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo", "mpimpugno", "mpbreath",
-               "mphelpclan")
+               "mphelpclan", "mpmessage")
 """I comandi MP che richiedono un corpo: li usano solo i mob."""
 CONDITION_KEYS = frozenset({"chance", "level", "hp", "sex", "race", "class", "carries", "is_player", "who", "time", "is_night", "is_fighting", "has_effect", "vnum", "var",
                             "sameroom", "cansee", "isimmort", "ispresent", "inroom", "position", "alignment", "gold", "mana", "move", "hit_points", "name", "text", "or",
                             "mobexists", "objexists", "mobinroom", "ovnumhere", "ovnumroom", "otypehere", "ovnuminv", "ovnumwear", "ovnumcarry",
                             "pcinzone", "pcinroom", "isweather", "isday", "ismonth", "ovnum", "objtype", "age", "numclass", "manaprcnt", "moveprcnt",
-                            "goldbank", "isgroupnumber", "ischarmed", "ismounted", "isflying", "isfollow", "hashit", "washit", "ifsaves", "hasmonoclass",
+                            "goldbank", "isgroupnumber", "ischarmed", "ismounted", "isflying", "isfollow", "iskiller", "hashit", "washit", "ifsaves", "hasmonoclass",
                             "isresistant", "isimmune", "issusceptible", "isholding", "iswearing", "stat", "quest", "pvar",
                             "pcinzonenoimmo", "pcinroomnoimmo", "isgroupnumberhere", "otyperoom", "otypeinv", "otypewear", "otypecarry", "ovnumherecomplete",
                             "hasslotfilled", "ismobinvis", "zone", "opened", "lastcmd", "objval", "hasquest", "nquest"})
@@ -170,6 +170,8 @@ class Condition(BaseModel):
     """`isflying($*)`: vola (effetto `FLYING`)."""
     isfollow: bool | None = None
     """`isfollow($*)`: segue qualcuno che e' nella sua stanza."""
+    iskiller: bool | None = None
+    """E' un giocatore segnato come assassino (`PLR_KILLER`)."""
     hashit: bool | None = None
     """`hashit($*)`: tira per colpire il suo avversario (`$T`, o chi combatte) e riesce; falso se non ha avversari. Un tiro a ogni verifica."""
     washit: bool | None = None
@@ -232,8 +234,9 @@ class Condition(BaseModel):
     """`nquest($*) OP n`: quante quest di zona ha in corso."""
     or_: list["Condition"] | None = Field(default=None, alias="or", min_length=1)
     """`OR`: vera se lo e' almeno una delle condizioni elencate (ognuna con le sue chiavi e il suo `who`); si combina in "e" con le altre chiavi."""
-    who: Literal["n", "i"] = "n"
-    """Chi guardano le verifiche: `n` chi ha causato l'evento (default), `i` il mob stesso."""
+    who: Literal["n", "i", "any"] = "n"
+    """Chi guardano le verifiche: `n` chi ha causato l'evento (default), `i` il mob stesso, `any` i giocatori nella stanza (visibili al
+    mob, senza `nohassle`): vera se le regge uno di loro, che nel `then` diventa `$n` (serve ai `random`, dove `$n` non c'e')."""
 
 
 Condition.model_rebuild()
@@ -291,6 +294,18 @@ class Trigger(BaseModel):
     """Probabilita' in percentuale che l'evento faccia scattare le azioni (come il numero di `greet_prog` di MUDProg)."""
     actions: list[Action] = Field(min_length=1)
     """Comandi in ordine (`say Ciao $n`), come se li avesse scritti il mob, oppure blocchi `if`/`then`/`else`; variabili in `VARIABLES`."""
+    _from_spec: bool = PrivateAttr(default=False)
+
+    @property
+    def from_spec(self) -> bool:
+        """Viene dalla `spec:` del mob (`tables/specs.yaml`) e non dai suoi `triggers:`."""
+        return self._from_spec
+
+    def as_spec(self) -> "Trigger":
+        """Una copia segnata come trigger di una spec."""
+        copy = self.model_copy()
+        copy._from_spec = True
+        return copy
 
     @model_validator(mode="after")
     def _check(self) -> "Trigger":

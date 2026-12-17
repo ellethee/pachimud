@@ -1,8 +1,7 @@
 """Evocazioni con componenti: conjure elemental, golem, animate dead.
 
-I mob evocati (e i loro vnum) sono contenuto delle zone: elementali 10-13, golem 38, zombie 100, servitori 40-43 (questi
-ultimi sono magie in YAML con l'effetto `summon`, vedi `skill/summoning.py`); se il mondo non li definisce la magia fallisce.
-Le pietre del `conjure elemental` sono gli oggetti 5233 (fuoco), 5230 (acqua), 5243 (aria), 5239 (terra)."""
+Quali mob si evocano (e con quali pietre) lo dice `conjures:` nel YAML della magia; i mob sono contenuto delle zone e se il
+mondo non li definisce la magia fallisce. Le evocazioni senza componenti sono l'effetto `summon` (`skill/summoning.py`)."""
 
 from __future__ import annotations
 
@@ -23,10 +22,6 @@ if TYPE_CHECKING:
     from pachimud.object.object import Object
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-ELEMENTALS = {"fire": (10, 5233), "water": (11, 5230), "air": (12, 5243), "earth": (13, 5239)}
-"""Tipo di elementale -> (vnum del mob, vnum della pietra da sacrificare)."""
-GOLEM_VNUM = 38
-ZOMBIE_VNUM = 100
 _GOLEM_PIECES = (("HEAD", P.HEAD, 1), ("FEET", P.FEET, 1), ("BODY", P.BODY, 3), ("LEGS", P.LEGS, 2), ("ARMS", P.ARMS, 2),
                  ("HANDS", P.HANDS, 1))
 """I sei pezzi di armatura del golem: flag di indosso, posizione e moltiplicatore della CA nella somma."""
@@ -48,9 +43,11 @@ def no_summon(skill: LoaderSkill, caster: Creature) -> bool:
     return True
 
 
-def _new_mob(caster: Creature, vnum: int) -> Mob | None:
+def _new_mob(skill: LoaderSkill, caster: Creature, key: str = "default") -> Mob | None:
+    """Un'istanza del mob che `skill` evoca per `key`, se la magia lo dichiara e il mondo lo definisce."""
     manager = getattr(caster.srv, "mob_manager", None)
-    return manager.get_new_instance(vnum) if manager else None
+    conjure = skill.conjures.get(key)
+    return manager.get_new_instance(conjure.mob) if manager and conjure else None
 
 
 @spell_handler("conjure_elemental")
@@ -59,11 +56,11 @@ def conjure_elemental(skill: LoaderSkill, caster: Creature, target: Creature, le
     giusta in mano; la pietra esplode e l'elementale esce dal fumo e segue chi lancia (affascinato per 20 tick)."""
     if no_summon(skill, caster):
         return
-    kind = ELEMENTALS.get(CAST_WORD.get().lower())
+    word = CAST_WORD.get().lower()
+    kind = skill.conjures.get(word)
     if kind is None:
         _say(skill, caster, "no_type")
         return
-    mob_vnum, stone_vnum = kind
     sac = caster.equipped.get(P.HOLD)
     if sac is None:
         _say(skill, caster, "no_stone")
@@ -71,10 +68,10 @@ def conjure_elemental(skill: LoaderSkill, caster: Creature, target: Creature, le
     unapply_item(caster, P.HOLD)  # la pietra torna nello zaino anche se e' quella sbagliata
     del caster.equipped[P.HOLD]
     caster.inventory.append(sac)
-    if sac.vnum != stone_vnum:
+    if sac.vnum != kind.item:
         _say(skill, caster, "wrong_item")
         return
-    elemental = _new_mob(caster, mob_vnum)
+    elemental = _new_mob(skill, caster, word)
     if elemental is None:
         _say(skill, caster, "no_type")
         return
@@ -110,7 +107,7 @@ def golem(skill: LoaderSkill, caster: Creature, target: Creature, level: int) ->
     if pieces is None:
         _say(skill, caster, "pieces")
         return
-    mob = _new_mob(caster, GOLEM_VNUM)
+    mob = _new_mob(skill, caster)
     if mob is None:
         _say(skill, caster, "pieces")
         return
@@ -141,7 +138,7 @@ def animate_dead(skill: LoaderSkill, caster: Creature, corpse: Object, level: in
     if not corpse.is_corpse:
         _say(skill, caster, "not_corpse")
         return
-    mob = _new_mob(caster, ZOMBIE_VNUM)
+    mob = _new_mob(skill, caster)
     if mob is None:
         _say(skill, caster, "fails")
         return

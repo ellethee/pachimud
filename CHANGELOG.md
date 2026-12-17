@@ -40,6 +40,14 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - Gli oggetti che crea il gioco (cadaveri, monete, resti, il fungo di `create food`, il mirtillo, la palla di luce, il portale, la
   pergamena di ritorno, la posta) stanno in `tables/created_objects.yaml`: uno strato di contenuti ne cambia testi e valori o gli da'
   una `spec:` o degli `scripts:`. I loro nomi e le loro descrizioni sono nella lingua di chi legge (prima erano sempre in italiano).
+- Trigger: condizione `iskiller` (giocatore segnato come assassino) e `who: any` negli `if` (un giocatore nella stanza, che nel
+  `then` diventa `$n`): una guardia cittadina si scrive in YAML.
+- Magie: `conjures:` nel YAML dice quali mob evocano `conjure elemental`, `golem` e `animate dead` (e con quali pietre); prima i
+  vnum erano nel codice.
+- Procedure speciali dei mob in YAML: una voce di `tables/specs.yaml` con `triggers:` e' una `spec:` completa. `velenoso` e
+  `guardia_cittadina` sono passate li'; `stalliere` si accende dal campo `stable:`. Nuova azione dei trigger `mpmessage <chiave>`
+  per i testi tradotti.
+- L'oggetto di `find food` e `find water` e' `creates:` nel YAML dell'abilita'; pelli e oggetti di `tan` stanno in `tables/tan.yaml`.
 - Il pacchetto e' tipizzato (file `py.typed`, PEP 561): `mypy` e `pyright` di chi scrive un'estensione leggono le annotazioni di PachiMud. `pachimud.api` esporta anche i tipi `Creature`, `Character`, `Mob`, `Object`, `Room` e `LoaderSkill`, per annotare handler, comandi e spec_proc senza importare dai moduli interni.
 - `pachimud doctor`: i controlli da fare prima di avviare il server, in sola lettura (configurazione e chiavi sconosciute, contenuti, database raggiungibile e all'ultima versione, porta libera, log e cartella delle segnalazioni scrivibili, `pg_dump` per PostgreSQL). Righe `OK`/`AVVISO`/`ERRORE` con il rimedio; esce con 1 se c'e' un errore.
 - Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori

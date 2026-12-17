@@ -42,7 +42,7 @@ Il nome e' in `spec_<CamelCase>`; l'elenco e' per tipo.
 
 ## spec_proc che restano (non sono inerti)
 
-- **implementate dal nucleo**: `velenoso`, `guardia_cittadina`, `stalliere` (mob).
+- **implementate dal nucleo**: `velenoso`, `guardia_cittadina` (mob, definite da trigger in `tables/specs.yaml`); `stalliere` e' un alias di `stable:`.
 - **registrate da un'estensione** (nel nucleo il nome resta "riservato", cioe' `inert` finche' l'estensione e' spenta): `agente_mercenari` (`mercenary`), `cacciatore_di_taglie` (`bounty`), `fabbro` (`invasion`), `guarnigione` stanza (`bounty`).
 - **alias di un campo** (`shop`, `receptionist`, `postmaster`, `stable`, `breath`, `teaches_*`/`GUILDMASTER`, `type: BOARD`, flag `BANK`): `negoziante`, `locandiere`, `postino`, `bacheca`, `banca`, i cinque `soffio_*` e i `maestro_*`.
 

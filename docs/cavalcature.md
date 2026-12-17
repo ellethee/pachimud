@@ -7,7 +7,7 @@ Prezzi, percentuale di «Perfetto» e colori li scrive chi costruisce.
 ```yaml
 mobs:
   - vnum: 400060
-    spec: stalliere              # richiede il campo stable
+    # e' il campo `stable:` a farne uno stalliere: non serve altro
     stable:
       mounts: [{mob: 400061, price: 500}]   # mob con il flag PERSONAL_MOUNT
       min_ride: 86               # percentuale di `ride` per «Perfetto»
@@ -46,7 +46,7 @@ In `pachimud.yaml`, `mounts.name_approval: true` fa approvare i nomi agli immort
 - Una cavalcatura personale la monta solo il padrone, nessun giocatore puo' attaccarla; se la uccide un mob diventa «morta» e si riacquista a meta' prezzo.
 - `ordino <cavalcatura> segui cavaliere` funziona senza gruppo, a chi la sta montando.
 - `cavalcatura chiamo` funziona anche in wilderness (`docs/wild.md`), oltre che ai box delle stalle.
-- Il flag `PERSONAL_MOUNT` e la spec `stalliere` sono attivi. Persistenza: colonna JSON `player_character.personal_mounts` (migrazione `e6b2c8d4f1a9`).
+- Un mob vende cavalcature se ha `stable:` (la spec `stalliere` e' solo un nome descrittivo, facoltativo). Persistenza: colonna JSON `player_character.personal_mounts` (migrazione `e6b2c8d4f1a9`).
 
 ## Finimenti, assicurazione, affitto, cibo e rune
 

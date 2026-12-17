@@ -92,7 +92,13 @@ def _specs(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> N
     """Soffi registrati, requisiti `flag:X`/`type:X` che esistono, descrizioni in ogni lingua."""
     from pachimud.content.flags import lookup
     from pachimud.fight.breath import known_breaths
+    from pachimud.content.triggercheck import check_actions
 
+    for name, entry in table.mob.items():
+        file, line = where("mob", name)
+        for trigger in entry.triggers:
+            check_actions(report, f"spec mob {name}", "mob", trigger.actions, file or Path(), lambda *_k, line=line: line, (),
+                          ctx["races"], ctx["classes"], {})
 
     flag_kind = {"mob": "mob", "object": "object_extra", "room": "room"}
     for kind in ("mob", "object", "room"):

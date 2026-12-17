@@ -12,6 +12,7 @@ from pachimud.object.object import Object
 from pachimud.server.base_manager import BaseManager
 from pachimud.hooks import ZONE_LOADERS
 from pachimud.quest import registry as quests
+from pachimud.spec.catalog import mob_triggers
 from pachimud.trigger import programs
 from pachimud.transport import service as transports
 from pachimud.weather.events import emit
@@ -231,7 +232,7 @@ class ZoneManager(BaseManager):
         mobs, objects = self.srv.mob_manager, self.srv.object_manager
         for mob in mobs.mobs.values():
             if (proto := mobs.mobs_protos.get(mob.vnum)) is not None:
-                mob.triggers = list(proto.triggers)
+                mob.triggers = mob_triggers(proto)
         for obj in self._objects_in_world():
             if (proto := objects.objects_protos.get(obj.vnum)) is not None:
                 obj.proto = proto

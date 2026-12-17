@@ -10,10 +10,11 @@ from pachimud.character.creature import Creature, is_mob
 from pachimud.character.saving import is_immortal
 from pachimud.config.schema.pachimud import MountsConfig
 from pachimud.mount import personal
+from pachimud.mount.schema import StableProto
 from pachimud.zone.room.flag_helpers import room_has_flag
 from pachimud.zone.room.room import can_see
 
-from .registry import command
+from .registry import CommandWithInfos, command, command_interceptor
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.character.riding import is_rideable
 from pachimud.common.helpers.target import find_item
@@ -25,6 +26,45 @@ SUBCOMMANDS = (("lista", "list"), ("chiamo", "call"), ("congedo", "dismiss"), ("
                ("statistiche", "stats"), ("equipaggiamento", "equipment"), ("assicurazione", "insurance"), ("sacrificio", "sacrifice"),
                ("affitto", "rent"), ("nutri", "feed"), ("approva", "approve"), ("rifiuta", "reject"))
 """I sotto-comandi (nome italiano, nome inglese); basta l'inizio, se non e' ambiguo."""
+
+
+@command_interceptor
+def stable_sales(character: Creature, func: CommandWithInfos, args: list[str]) -> bool:
+    """Un mob libero con `stable:` nella stanza risponde a `list` (le cavalcature in vendita) e a `buy <nome>` (ne compra una)."""
+    from pachimud.mob.behavior import is_free  # in funzione: rompe un ciclo di import
+
+    if func.name not in ("list", "buy") or not isinstance(character, Character) or character.room is None:
+        return False
+    stable = next((m.stable for m in character.room.characters_present
+                   if is_mob(m) and getattr(m, "stable", None) is not None and is_free(m)), None)
+    if stable is None:
+        return False
+    _sell(character, stable, func.name, args)
+    return True
+
+
+def _sell(who: Character, stable: StableProto, name: str, args: list[str]) -> None:
+    """La risposta dello stalliere a `list` o `buy`."""
+    key = "mounts.stable"
+    if (why := personal.refusal(who, stable)) is not None:
+        who.message(who.t(f"{key}.{why}", ride=stable.min_ride))
+        return
+    protos = who.srv.mob_manager.mobs_protos
+    if name == "list":
+        lines = [who.t(f"{key}.header")]
+        for item in stable.mounts:
+            proto = protos.get(item.mob)
+            lines.append(who.t(f"{key}.line", name=proto.short_description if proto else item.mob, level=proto.level if proto else 0,
+                               price=item.price))
+        who.tell(*lines)
+        return
+    item = personal.find_mount(stable, args[0], who.srv) if args else None
+    if item is None:
+        who.message(who.t(f"{key}.no_such"))
+        return
+    outcome = personal.buy(who, stable, item)
+    proto = protos.get(item.mob)
+    who.message(who.t(f"{key}.{outcome}", name=proto.short_description if proto else item.mob, price=item.price, max=personal.MAX_OWNED))
 
 
 def _keeper(ch: Creature) -> Any:

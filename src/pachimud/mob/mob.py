@@ -13,7 +13,7 @@ from pachimud.mount.schema import StableProto
 from pachimud.mob.schema.extra_fields import MOB_FIELDS
 from pachimud.mob.schema.loader_mob import LoaderMob, MobNoise
 from pachimud.shop.schema import ShopProto
-from pachimud.spec.catalog import BREATH_ALIASES
+from pachimud.spec.catalog import BREATH_ALIASES, mob_triggers
 from pachimud.trigger.schema import Trigger
 
 
@@ -154,7 +154,7 @@ class Mob(Creature):
             teaches_skill_ids=list(proto.teaches_skill_ids)
             if proto.teaches_skill_ids is not None
             else None,
-            triggers=list(proto.triggers),
+            triggers=mob_triggers(proto),
         )
 
     def loginfo(self) -> str:

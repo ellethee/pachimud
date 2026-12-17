@@ -6,13 +6,22 @@
 #   `type:X` l'`object_type`; `validate` controlla che ci sia, `spec-field-missing`); `breath: <soffio>` equivale a `breath: [<soffio>]`
 #   del mob (se non ne ha);
 # - riservata (inerte): nome accettato ma senza effetto, `validate --strict` lo segnala come `spec-inert`.
-# Gli handler restano Python. Uno strato dopo aggiunge una spec con un nome nuovo, ne ridefinisce i campi, la toglie con `-nome: ~`;
+# Una spec dei mob con `triggers:` e' tutta qui: il mob con quella `spec:` riceve quei trigger (docs/trigger.md) oltre ai suoi.
+# Uno strato dopo aggiunge una spec con un nome nuovo, ne ridefinisce i campi, la toglie con `-nome: ~`;
 # i maestri condividono requisiti e descrizione con l'ancora YAML `&maestro`.
 mob:
   agente_mercenari:           {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}
   cacciatore_di_taglie:       {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}
   fabbro:                     {description: {it: "Procedura speciale: nome riservato, non ancora implementato.", en: "Special procedure: reserved name, not implemented yet."}}
-  guardia_cittadina:          {implemented: true, description: {it: "Attacca chi e' stato segnato come assassino (`PLR_KILLER`).", en: "Attacks anyone marked as a killer (`PLR_KILLER`)."}}
+  guardia_cittadina:
+    description: {it: "Attacca chi e' stato segnato come assassino (`PLR_KILLER`).", en: "Attacks anyone marked as a killer (`PLR_KILLER`)."}
+    triggers:
+      - type: random
+        actions:
+          - if: {who: any, iskiller: true}
+            then:
+              - mpmessage spec.guardia_cittadina.room
+              - mpkill $n
   locandiere:                 {requires: [receptionist], description: {it: "E' il locandiere: serve `receptionist: true`.", en: "The innkeeper: needs `receptionist: true`."}}
   maestro_alchimista:         &maestro {requires: [teaches_class_ids, teaches_skill_ids, "flag:GUILDMASTER"], description: {it: "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.", en: "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."}}
   maestro_araldica:           {<<: *maestro}
@@ -37,8 +46,15 @@ mob:
   soffio_gassoso:             {breath: gas, description: {it: "Soffia in combattimento: equivale a `breath: [gas]`.", en: "Breathes in combat: same as `breath: [gas]`."}}
   soffio_gelido:              {breath: frost, description: {it: "Soffia in combattimento: equivale a `breath: [frost]`.", en: "Breathes in combat: same as `breath: [frost]`."}}
   soffio_infuocato:           {breath: fire, description: {it: "Soffia in combattimento: equivale a `breath: [fire]`.", en: "Breathes in combat: same as `breath: [fire]`."}}
-  stalliere:                  {implemented: true, requires: [stable], description: {it: "Lo stalliere dei box: serve `stable` (cavalcature personali in vendita con `list` e `buy`).", en: "The stable master: needs `stable` (personal mounts sold with `list` and `buy`)."}}
-  velenoso:                   {implemented: true, description: {it: "In combattimento morde e avvelena.", en: "Bites and poisons in combat."}}
+  stalliere:                  {requires: [stable], description: {it: "Lo stalliere dei box: serve `stable` (cavalcature personali in vendita con `list` e `buy`).", en: "The stable master: needs `stable` (personal mounts sold with `list` and `buy`)."}}
+  velenoso:
+    description: {it: "In combattimento morde e avvelena.", en: "Bites and poisons in combat."}
+    triggers:
+      - type: fight
+        chance: 50  # un round dura circa la meta' di un giro dei mob
+        actions:
+          - mpmessage spec.velenoso.room spec.velenoso.victim
+          - mpscast 'poison'
 object:
   bacheca: {requires: ["type:BOARD"], description: {it: "L'oggetto e' una bacheca: serve `object_type: BOARD`.", en: "The object is a bulletin board: needs `object_type: BOARD`."}}
 room:

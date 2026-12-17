@@ -71,7 +71,6 @@ from pachimud.trigger.schema import MOB_ONLY_MP, MP_VERBS, ROOM_VERBS, VAR_REF, 
 from pachimud.character.race.enums import AffectedByFlags  # noqa: F401
 from pachimud.trigger import mpcommands  # noqa: F401
 from pachimud.trigger.schema import OWNER_TYPES  # noqa: F401
-from pachimud.skill.conjuring import ELEMENTALS, GOLEM_VNUM, ZOMBIE_VNUM
 from pachimud.trigger import functions as fn  # noqa: F401
 
 from . import triggercheck, worldcheck  # noqa: F401
@@ -187,7 +186,7 @@ def _validate(
         catalogs = _check_locales(report, roots, default_language)
         _check_tables(report, roots)
         races, classes, skills = _check_definitions(report, roots, catalogs)
-        tablecheck.check_tables(report, roots, {"languages": sorted(catalogs), "catalogs": catalogs, "classes": classes, "skills": skills})
+        tablecheck.check_tables(report, roots, {"languages": sorted(catalogs), "catalogs": catalogs, "races": races, "classes": classes, "skills": skills})
         forms = [f for root in roots for f in _forms(root)]
         zones = worldcheck.check_zones(report, roots, races, classes, skills, forms, inert, start_room, options or ValidateOptions())
         _check_required(report, roots, skills)
@@ -506,7 +505,6 @@ def _check_skill_translations(report: Report, roots: list[Path], skills: dict[st
 
 def _check_required(report: Report, roots: list[Path], skills: dict[str, Any]) -> None:
     """I mob e gli oggetti che il codice e le skill evocano o cercano devono esistere (una zona di serie li definisce)."""
-    _check_code_vnums(report)
     _check_summon_vnums(report, skills)
     for root in roots:
         for form in _forms(root):
@@ -514,27 +512,18 @@ def _check_required(report: Report, roots: list[Path], skills: dict[str, Any]) -
                 report.add(WARNING, "polymorph-form-missing", f"polymorph: la forma '{form.get('name')}' usa il mob {form['vnum']}, che non esiste", root / "tables" / "polymorph.yaml")
 
 
-def _check_code_vnums(report: Report) -> None:
-    """`required-vnum-missing`: gli oggetti e i mob che il codice nomina per vnum (elementali, golem, zombie, cibo e acqua trovati)."""
-    index = report.index
-    stones = {stone for _, stone in ELEMENTALS.values()}
-    try:
-        from pachimud.command.explore_skills import FOUND_FOOD, FOUND_WATER  # in funzione: rompe un ciclo di import
-
-        stones |= {FOUND_FOOD, FOUND_WATER}
-    except ImportError:
-        pass
-    for vnum in sorted(stones - index.objects.keys()):
-        report.add(ERROR, "required-vnum-missing", f"l'oggetto {vnum} (usato dal codice: pietre degli elementali, cibo e acqua trovati) non esiste")
-    for vnum in sorted(({m for m, _ in ELEMENTALS.values()} | {GOLEM_VNUM, ZOMBIE_VNUM}) - index.mobs.keys()):
-        report.add(ERROR, "required-vnum-missing", f"il mob {vnum} (usato dal codice: elementali, golem, zombie) non esiste")
-
-
 def _check_summon_vnums(report: Report, skills: dict[str, Any]) -> None:
     """I mob che gli effetti `summon` delle skill evocano esistono (un vnum mancante dentro `mob_range` e' solo un avviso)."""
     index = report.index
     ranges: set[int] = set()
     for sid, skill in skills.items():
+        if skill.creates is not None and skill.creates not in index.objects:
+            report.add(ERROR, "required-vnum-missing", f"skill '{sid}': l'oggetto {skill.creates} di `creates` non esiste")
+        for conjure in skill.conjures.values():
+            if conjure.mob not in index.mobs:
+                report.add(ERROR, "summon-vnum-missing", f"skill '{sid}': evoca il mob {conjure.mob}, che non esiste")
+            if conjure.item is not None and conjure.item not in index.objects:
+                report.add(ERROR, "required-vnum-missing", f"skill '{sid}': l'oggetto {conjure.item} da sacrificare non esiste")
         for effect in skill.effects:
             if effect.get("type") != "summon":
                 continue

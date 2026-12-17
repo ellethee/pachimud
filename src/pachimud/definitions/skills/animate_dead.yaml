@@ -16,6 +16,8 @@ targets:
 violent: false
 fail: 0
 object_handler: animate_dead
+conjures:
+  default: {mob: 100}
 messages:
   name:
     it: Anima corpo

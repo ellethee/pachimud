@@ -524,7 +524,7 @@ Il riferimento completo e' `docs/trigger.md`.
 | cataloghi dei messaggi | `locales/<lingua>/*.yaml` | chiavi nuove o sostitutive, per lingua |
 | effetto di magia | skill `handler:` | `@spell_handler` o `pacchetto.modulo:funzione` |
 | magia su oggetto | skill `object_handler:` | `@object_handler` |
-| procedure speciali | campo `spec:` | `@mob_special`, `@object_special`, `@room_special`; descrizione e alias in `tables/specs.yaml` |
+| procedure speciali | campo `spec:`, e `triggers:` delle spec dei mob in `tables/specs.yaml` | `@mob_special`, `@object_special`, `@room_special`; descrizione e alias in `tables/specs.yaml` |
 | flag, obiettivi, equipaggiamento, tipi d'attacco | `tables/*.yaml` di un pacchetto o dei contenuti | voci nuove o ridefinite, `-voce: ~` per toglierle, `+lista`/`-lista` (`docs/contenuti.md`, «Cataloghi del nucleo») |
 | comandi | `extensions` / entry point | `@command`; senza Python `type: toggle\|move\|position\|text\|skill` in `definitions/commands/` |
 | abilita' di combattimento semplici | skill `action:` + comando `type: skill` | YAML (vocabolario delle azioni) |

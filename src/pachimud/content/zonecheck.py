@@ -11,10 +11,9 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
+import pachimud.command.explore_skills  # noqa: F401  # qui: rompe un ciclo di import e fissa l'ordine dei comandi (le abbreviazioni)
 from pachimud.zone.room.enums import Direction
-from pachimud.command.explore_skills import FOUND_FOOD, FOUND_WATER
 from pachimud.object import object as object_module
-from pachimud.skill.conjuring import ELEMENTALS, GOLEM_VNUM, ZOMBIE_VNUM
 from .report import Report, yaml_line
 
 
@@ -108,8 +107,9 @@ def _contents(items: Any) -> set[int]:
 def _loaded_by_code(skills: dict[str, Any], forms: list[dict[str, Any]]) -> tuple[set[int], set[int]]:
     """I vnum di mob e oggetti che il codice o le skill caricano senza passare dai reset: (mob, oggetti)."""
 
-    mobs = {m for m, _ in ELEMENTALS.values()} | {GOLEM_VNUM, ZOMBIE_VNUM}
-    objects = {s for _, s in ELEMENTALS.values()} | {FOUND_FOOD, FOUND_WATER}
+    conjures = [c for skill in skills.values() for c in skill.conjures.values()]
+    mobs = {c.mob for c in conjures}
+    objects = {c.item for c in conjures if c.item is not None} | {s.creates for s in skills.values() if s.creates is not None}
     objects |= {v for name, v in vars(object_module).items() if name.endswith("_VNUM") and isinstance(v, int)}
     for skill in skills.values():
         for effect in skill.effects:

@@ -3,8 +3,8 @@
 Zona di **soli prototipi** (`prototypes_only: true`: nessuna stanza, nessun reset, vnum 9998) con gli oggetti che le
 abilità di sopravvivenza creano, così che funzionino anche in un'installazione senza altri contenuti:
 
-- **13**, un bicchiere pieno d'acqua: lo trova `find water` (`FOUND_WATER`);
-- **21**, un mazzo di bacche e radici: lo trova `find food` (`FOUND_FOOD`) ed è la razione di `carve`, che ne cambia i
+- **13**, un bicchiere pieno d'acqua: lo trova `find water` (`creates:` di `skills/find_water.yaml`);
+- **21**, un mazzo di bacche e radici: lo trova `find food` (`creates:` di `skills/find_food.yaml`) ed è la razione di `carve`, che ne cambia i
   testi con il nome della creatura.
 - **17005** e **17006**, la pergamena e la penna d'oca (`NOTE` e `PEN`): con `write <foglio> <penna>` si scrive una nota;
 - **3097**, **3098** e **3099**, le bacheche (`BOARD`: `board_id`, livelli minimi per leggere, scrivere e togliere); i messaggi

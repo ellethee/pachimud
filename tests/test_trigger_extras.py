@@ -300,3 +300,19 @@ def test_validate_duplicate_trigger_ids_and_programs() -> None:
     report = validate.Report()
     assert set(triggercheck.check_programs(report, files, {}, {}, {})) == {"p"}
     assert sorted(i.code for i in report.issues) == ["trigger-call-missing", "trigger-id-duplicate"]
+
+
+GUARD = [{"if": {"who": "any", "iskiller": True}, "then": ["mpkill $n"], "else": ["mpecho calma"]}]
+
+
+def test_random_guard_attacks_only_a_visible_killer(mp: Any) -> None:
+    """La `guardia_cittadina` scritta in YAML: in un `random` non c'e' `$n`, lo sceglie `who: any`."""
+    mp.boss.triggers = [Trigger.model_validate({"type": "random", "actions": GUARD})]
+    for killer, hidden, attacks in ((False, False, False), (True, False, True), (True, True, False)):
+        mp.cmds.clear()
+        mp.hero.said.clear()
+        mp.hero.is_player_killer, mp.hero.hidden = killer, hidden
+        engine.new_pulse()
+        engine.fire(mp.boss, "random")
+        assert mp.cmds == ([("Capo", "attack", "Eroe")] if attacks else [])
+        assert mp.hero.said == ([] if attacks else ["calma"])

@@ -1,6 +1,7 @@
 """Abilita' di esplorazione e sopravvivenza: `scan` (`spot`), `first aid`, `find food` e `find water`."""
 
 from random import randint
+from typing import TYPE_CHECKING
 
 from pachimud.character.creature import Creature, has_skills
 from pachimud.character.enums import Position
@@ -14,12 +15,11 @@ from pachimud.zone.room.room import Room, can_see, is_outside
 from .fight_skills import _learned
 from .registry import command
 
+if TYPE_CHECKING:
+    from pachimud.object.object import Object
+
 GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
-FOUND_FOOD = 21
-"""Vnum dell'oggetto che `find food` fa trovare; se non esiste nel mondo non si trova nulla."""
-FOUND_WATER = 13
-"""Vnum dell'oggetto che `find water` fa trovare."""
 _DIRECTIONS = ("north", "east", "south", "west", "up", "down")
 
 
@@ -106,7 +106,18 @@ def first_aid_cmd(character: Creature, *_: str) -> None:
         learn_from_mistake(ch, "first_aid", 95, silent=True)
 
 
-def _find(ch: Creature, skill_id: str, vnum: int) -> None:
+def new_created(ch: Creature, skill_id: str) -> "Object | None":
+    """Un'istanza dell'oggetto di `creates:` dell'abilita' `skill_id`; `None` se l'abilita' non lo dichiara o il mondo non lo ha."""
+    skill = ch.srv.skill_manager.skills.get(skill_id)
+    if skill is None or skill.creates is None:
+        return None
+    try:
+        return ch.srv.object_manager.get_new_instance(skill.creates)
+    except (ValueError, AttributeError):
+        return None
+
+
+def _find(ch: Creature, skill_id: str) -> None:
     """`find food` / `find water`: all'aperto e almeno in piedi, riesce con la percentuale dell'abilita' e da' un oggetto."""
     if ch.is_mob:
         return
@@ -118,10 +129,8 @@ def _find(ch: Creature, skill_id: str, vnum: int) -> None:
         ch.qrm(to_me=f"skill:{skill_id}.player.fail", to_room=f"skill:{skill_id}.room.fail")
     else:
         ch.qrm(to_me=f"skill:{skill_id}.player.found", to_room=f"skill:{skill_id}.room.found")
-        try:
-            ch.inventory.append(ch.srv.object_manager.get_new_instance(vnum))
-        except (ValueError, AttributeError):
-            pass  # l'oggetto non c'e' nel mondo
+        if (item := new_created(ch, skill_id)) is not None:
+            ch.inventory.append(item)
     if ch.position > Position.SITTING and _learned(ch, skill_id) and is_outside(ch.room):
         set_wait(ch, 3 * violence_pulses(ch))
 
@@ -131,9 +140,9 @@ def find_cmd(character: Creature, *words: str) -> None:
     """`find food` o `find water`: cerca qualcosa da mangiare o da bere all'aperto (rangers)."""
     what = words[0] if words else ""
     if what == "food":
-        _find(character, "find_food", FOUND_FOOD)
+        _find(character, "find_food")
     elif what == "water":
-        _find(character, "find_water", FOUND_WATER)
+        _find(character, "find_water")
     else:
         character.message(character.t("commands.skills.find.errors.usage"))
 
