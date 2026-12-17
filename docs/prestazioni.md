@@ -78,6 +78,20 @@ server (da `/proc`, ogni 5 s; la pendenza dell'RSS in MB/minuto e' la spia di un
 satura le latenze sarebbero gonfiate dal client). La cartella temporanea di sistema e' spesso in RAM (tmpfs): per SQLite su disco serve
 `--workdir`.
 
+I numeri di fine prova non dicono **quando** le latenze salgono, quindi durante la misura si scrive anche una riga JSON ogni 10 secondi
+(`--interval`, 0 = spento), in `<nome del --json>.intervalli.jsonl` oppure, senza `--json`, in `load-<data-ora>.intervalli.jsonl` nella
+`--workdir` (o nella cartella corrente). Ogni riga ha l'ora, p50/p95/p99/max dei comandi finiti nell'intervallo, cosa ha fatto il server
+(per `lag`, `pulse`, `gc`, `save_round`...: quante volte, media in ms, quante oltre il budget; la durata del reset di Ravnfjord), RSS e
+CPU del server, CPU dei client e lo stato della macchina (load average, pressione su CPU e disco da `/proc/pressure`, frequenza dei
+core). Alla fine viene stampato il riepilogo: andamento in 12 fette, p95 con e senza salvataggio/GC/reset, i 5 intervalli peggiori. Le
+righe sono su disco man mano: di una prova morta a meta' il riepilogo si rifa' con
+`uv run python tools/load_test.py --report <file>.intervalli.jsonl`.
+
+Per leggerlo: p95 che sale fetta dopo fetta con `load`, `psi` e MHz fermi e' un rallentamento del server; p95 che segue `load`, `psi` o
+un calo dei MHz e' la macchina; fette buone con pochi intervalli pessimi sono picchi, e la riga dice cosa e' successo li'. Salvataggio e
+reset hanno di serie lo stesso periodo (60 s) e possono cadere negli stessi intervalli: per separarli usare `--reset-every 47`. Due prove
+si confrontano solo con lo stesso `--db`: SQLite e PostgreSQL danno latenze molto diverse.
+
 ## Misure (2026-12-02/03)
 
 Macchina: portatile i7-1165G7 (4 core / 8 thread, 2,8-4,7 GHz), 30 GB di RAM, Linux 7.0, Python 3.14.4, SQLite 3.46.1 su ext4 sopra

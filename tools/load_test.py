@@ -10,7 +10,9 @@ who, combattimento coi fantocci, raccolta). Si misurano:
 - i tempi dei pulse del server (livectl `perf.stats`: per handler, `pulse`, `lag`, `save_round`), azzerati dopo il riscaldamento;
 - la latenza comando -> prompt vista dal client (p50/p95/p99);
 - i reset delle zone (livectl `zone.reset`, tempo del giro sul socket) e l'arresto con tutti collegati (salva tutti);
-- memoria (RSS) e CPU del processo del server nel tempo, e la CPU del processo dei client (se satura, le latenze sono gonfiate).
+- memoria (RSS) e CPU del processo del server nel tempo, e la CPU del processo dei client (se satura, le latenze sono gonfiate);
+- ogni `--interval` secondi, su file (`load_intervals.py`): latenze dell'intervallo, pulse/GC/salvataggi/reset avvenuti, stato della
+  macchina. Il riepilogo si stampa alla fine; `--report file.jsonl` lo rifa' da un file (anche di una prova morta a meta').
 
 Uso:
 
@@ -44,6 +46,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench_perf import build_world  # noqa: E402  (tools/ non e' un pacchetto)
+from load_intervals import Recorder, read_rows, report  # noqa: E402
+from load_intervals import percentile as pct  # noqa: E402
 
 RAVNFJORD = ROOT / "definitions" / "zones" / "RavnFjord"
 START_ROOM = 400000
@@ -63,14 +67,6 @@ def free_port() -> int:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         return sock.getsockname()[1]
-
-
-def pct(xs: list[float], q: float) -> float:
-    """Il percentile `q` (0-100) di `xs` (0 se vuota)."""
-    if not xs:
-        return 0.0
-    s = sorted(xs)
-    return s[min(len(s) - 1, int(q / 100 * (len(s) - 1) + 0.5))]
 
 
 def ravnfjord_rooms() -> list[int]:
@@ -312,9 +308,9 @@ class Bot:
         return "social", self.rng.choice(["smile", "nod", "grin", "laugh"])
 
     async def play(self, think: float, stop: asyncio.Event, lat: dict[str, list[float]], measuring: list[bool],
-                   errors: list[str]) -> None:
+                   errors: list[str], recent: list[float]) -> None:
         """Gioca finche' `stop`: pausa casuale (0.5-1.5 x `think`), comando, attesa del prompt; la latenza va in `lat` solo mentre
-        `measuring[0]`."""
+        `measuring[0]`, anche in `recent` (l'intervallo in corso)."""
         while not stop.is_set():
             await self.idle(self.rng.uniform(0.5, 1.5) * think)  # combattimento, altri giocatori: non contano
             kind, line = self.choose()
@@ -330,7 +326,9 @@ class Bot:
                 errors.append(str(e))
                 return
             if measuring[0]:
-                lat[kind].append((time.perf_counter() - t0) * 1000)
+                ms = (time.perf_counter() - t0) * 1000
+                lat[kind].append(ms)
+                recent.append(ms)
             self.learn(text)
 
     def close(self) -> None:
@@ -401,20 +399,30 @@ async def run_once(n: int, db_url: str, tmp: Path, args: argparse.Namespace) -> 
         stop, measuring = asyncio.Event(), [False]
         lat: dict[str, list[float]] = defaultdict(list)
         errors: list[str] = []
-        tasks = [asyncio.create_task(b.play(args.think, stop, lat, measuring, errors)) for b in bots]
+        sampler = Sampler(proc.pid)
+        rec = Recorder(args.intervals, args.interval, n, args.db, sampler.read)
+        tasks = [asyncio.create_task(b.play(args.think, stop, lat, measuring, errors, rec.latencies)) for b in bots]
         await asyncio.sleep(args.warmup)
 
         await live.call("perf.stats", reset=True)
-        sampler = Sampler(proc.pid)
         sampling = asyncio.create_task(sampler.run())
+        if args.interval:
+            rec.start()
         measuring[0] = True
         cpu0, wall0 = client_cpu(), time.monotonic()
         ravn_resets: list[float] = []
         end = time.monotonic() + args.duration
-        while (left := end - time.monotonic()) > 0:
-            await asyncio.sleep(min(args.reset_every, left))
-            if time.monotonic() < end:
-                ravn_resets.append(await live.timed("zone.reset", zone=400))  # ripopola i fantocci e misura il reset con N giocatori
+        next_reset = time.monotonic() + args.reset_every
+        while (now := time.monotonic()) < end:  # un solo giro per reset e intervalli: il canale livectl fa una richiesta alla volta
+            await asyncio.sleep(max(0.0, min(next_reset, rec.next, end) - now))
+            if next_reset <= time.monotonic() < end:
+                rec.reset_ms = await live.timed("zone.reset", zone=400)  # ripopola i fantocci e misura il reset con N giocatori
+                ravn_resets.append(rec.reset_ms)
+                next_reset = time.monotonic() + args.reset_every
+            if time.monotonic() >= rec.next:
+                rec.sample(await live.call("perf.stats"), len(errors))
+        if args.interval and time.monotonic() - rec.last >= 1:  # l'ultimo intervallo, piu' corto
+            rec.sample(await live.call("perf.stats"), len(errors))
         measuring[0] = False
         out["client_cpu_pct"] = round(100 * (client_cpu() - cpu0) / (time.monotonic() - wall0), 1)
         stats = await live.call("perf.stats")
@@ -516,9 +524,20 @@ async def main() -> None:
                     help="una chiave di `performance:` da impostare (ripetibile), es. `--perf gc_freeze=true --perf gc_threshold=[50000,20,20]`")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--json", type=Path, help="scrive qui tutte le misure")
+    ap.add_argument("--interval", type=float, default=10, help="secondi per riga delle misure nel tempo (0 = spente)")
+    ap.add_argument("--report", type=Path, metavar="FILE.jsonl", help="non fa nessuna prova: stampa il riepilogo di un file di intervalli")
     ap.add_argument("--workdir", type=Path, help="dove creare la cartella temporanea (SQLite, log, config): di serie quella di sistema, "
                     "spesso in RAM (tmpfs); per misurare SQLite su disco indicane una su disco")
     args = ap.parse_args()
+    if args.report:
+        print(report(read_rows(args.report)))
+        return
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    args.intervals = (args.json.with_suffix(".intervalli.jsonl") if args.json
+                      else (args.workdir or Path.cwd()) / f"load-{stamp}.intervalli.jsonl").resolve()
+    if args.interval:
+        args.intervals.write_text("")
+        print(f"misure nel tempo, una riga ogni {args.interval:g} s: {args.intervals}", flush=True)
     results = []
     for n in (int(x) for x in args.clients.split(",")):
         hard = resource.getrlimit(resource.RLIMIT_NOFILE)[1]
@@ -533,6 +552,8 @@ async def main() -> None:
                     pg_drop(args.pg_base, name)
         print_run(r)
         results.append(r)
+        if args.interval:
+            print(report([row for row in read_rows(args.intervals) if row["clients"] == n]), flush=True)
         if args.json:
             args.json.write_text(json.dumps(results, indent=1))
 
