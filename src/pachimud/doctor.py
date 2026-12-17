@@ -98,10 +98,24 @@ def _sqlite_state(url: sa.URL) -> tuple[bool, str | None]:
         engine.dispose()
 
 
+def _missing_sqlite_file(url: sa.URL) -> Check | None:
+    """L'esito per un file SQLite che non c'e' (aprirlo lo creerebbe vuoto), o `None` se il database si puo' aprire."""
+    if url.get_backend_name() != "sqlite" or url.database in (None, "", ":memory:") or "uri" in url.query:
+        return None
+    path = Path(str(url.database)).resolve()
+    if path.exists():
+        return None
+    if path.parent.is_dir():
+        return Check(WARNING, "database", f"{path} non esiste", "`pachimud db init` lo crea; se doveva esserci, controlla `database_url`")
+    return Check(ERROR, "database", f"{path} non esiste, e nemmeno la sua cartella", "controlla `database_url`")
+
+
 def check_database(cfg: PachimudConfig) -> list[Check]:
     """Il database risponde e ha lo schema all'ultima versione (senza tabelle: `db init`; versione vecchia: `db upgrade`)."""
     url = sa.engine.make_url(cfg.database_url)
     shown = url.render_as_string(hide_password=True)
+    if missing := _missing_sqlite_file(url):
+        return [missing]
     try:
         if url.get_backend_name() == "sqlite":
             has_tables, revision = _sqlite_state(url)

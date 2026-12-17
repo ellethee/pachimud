@@ -53,6 +53,7 @@ def test_refuso_nelle_chiavi_e_un_avviso_con_suggerimento(tmp_path: Path) -> Non
 def test_database_vuoto_avviso_poi_aggiornato_poi_versione_vecchia(tmp_path: Path) -> None:
     """Vuoto: `db init`; all'ultima versione: OK; con un'altra versione segnata: errore con `db upgrade`."""
     cfg = load_pachimud_config(cfg_file(tmp_path))
+    (tmp_path / "g.db").touch()
     assert levels(check_database(cfg)) == {"database": OK, "schema": WARNING}
     migrate.init(cfg.database_url)
     assert levels(check_database(cfg)) == {"database": OK, "schema": OK}
@@ -71,6 +72,15 @@ def test_database_irraggiungibile_e_un_errore_senza_password(tmp_path: Path) -> 
     assert check.level == ERROR and "segreto" not in check.detail
 
 
+def test_un_file_sqlite_che_non_esiste_e_un_avviso_e_non_viene_creato(tmp_path: Path) -> None:
+    """Un refuso in `database_url` non deve lasciare un database vuoto col nome sbagliato ne' risultare `OK`."""
+    path = tmp_path / "refuso.db"
+    cfg = load_pachimud_config(cfg_file(tmp_path, database_url=f"sqlite+aiosqlite:///{path}"))
+    (check,) = check_database(cfg)
+    assert check.level == WARNING and "non esiste" in check.detail and "db init" in check.hint
+    assert not path.exists()
+
+
 def test_un_file_sqlite_che_non_si_apre_non_lascia_un_thread_sul_loop_chiuso(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Se il file non si apre aiosqlite chiude senza aspettare il suo thread, che poi trova il loop di `asyncio.run` chiuso e stampa un
     traceback `Event loop is closed`. Il ritardo in `stop` rende il caso certo invece che saltuario."""
@@ -85,7 +95,7 @@ def test_un_file_sqlite_che_non_si_apre_non_lascia_un_thread_sul_loop_chiuso(tmp
 
     monkeypatch.setattr(threading, "excepthook", lambda args: crashed.append(f"{args.exc_type.__name__}: {args.exc_value}"))
     monkeypatch.setattr(aiosqlite.core.Connection, "stop", slow_stop)
-    cfg = load_pachimud_config(cfg_file(tmp_path, database_url="sqlite+aiosqlite:////non/esiste/g.db"))
+    cfg = load_pachimud_config(cfg_file(tmp_path, database_url=f"sqlite+aiosqlite:///{tmp_path}"))
     assert [c.level for c in check_database(cfg)] == [ERROR]
     for thread in threads:
         thread.join(5)
