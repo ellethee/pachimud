@@ -2,8 +2,12 @@
 
 import socket
 import sqlite3
+import threading
+import time
 from pathlib import Path
+from typing import Any
 
+import aiosqlite.core
 import pytest
 
 import yaml
@@ -67,6 +71,27 @@ def test_database_irraggiungibile_e_un_errore_senza_password(tmp_path: Path) -> 
     assert check.level == ERROR and "segreto" not in check.detail
 
 
+def test_un_file_sqlite_che_non_si_apre_non_lascia_un_thread_sul_loop_chiuso(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Se il file non si apre aiosqlite chiude senza aspettare il suo thread, che poi trova il loop di `asyncio.run` chiuso e stampa un
+    traceback `Event loop is closed`. Il ritardo in `stop` rende il caso certo invece che saltuario."""
+    crashed: list[str] = []
+    threads: list[threading.Thread] = []
+    original = aiosqlite.core.Connection.stop
+
+    def slow_stop(self: Any) -> Any:
+        threads.append(self._thread)
+        self._tx.put_nowait((None, lambda: time.sleep(0.2)))
+        return original(self)
+
+    monkeypatch.setattr(threading, "excepthook", lambda args: crashed.append(f"{args.exc_type.__name__}: {args.exc_value}"))
+    monkeypatch.setattr(aiosqlite.core.Connection, "stop", slow_stop)
+    cfg = load_pachimud_config(cfg_file(tmp_path, database_url="sqlite+aiosqlite:////non/esiste/g.db"))
+    assert [c.level for c in check_database(cfg)] == [ERROR]
+    for thread in threads:
+        thread.join(5)
+    assert crashed == []
+
+
 def test_porta_occupata_e_un_avviso(tmp_path: Path) -> None:
     """Una porta gia' in ascolto: avviso (potrebbe essere questo stesso server); libera: OK."""
     with socket.socket() as busy:
@@ -83,7 +108,6 @@ def test_cartelle_non_scrivibili_sono_errori(tmp_path: Path) -> None:
     assert levels(check_folders(cfg)) == {"log": OK, "segnalazioni": ERROR}
 
 
-@pytest.mark.filterwarnings("ignore::pytest.PytestUnhandledThreadExceptionWarning")  # aiosqlite: con un file che non si apre il thread di connessione puo' scrivere a loop gia' chiuso
 def test_comando_doctor_esce_con_1_se_ci_sono_errori(tmp_path: Path) -> None:
     """Un database che non si raggiunge: stampa le righe ed esce con 1; con il database a posto esce con 0."""
     runner = CliRunner()

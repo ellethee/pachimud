@@ -70,19 +70,32 @@ def check_content(cfg_path: str) -> Check:
     return Check(OK, "contenuti", detail)
 
 
+def _schema_state(conn: sa.Connection) -> tuple[bool, str | None]:
+    """(il database ha tabelle, la versione dello schema segnata o `None`)."""
+    tables = sa.inspect(conn).get_table_names()
+    revision = MigrationContext.configure(conn).get_current_revision() if "alembic_version" in tables else None
+    return bool(tables), revision
+
+
 async def _db_state(url: str) -> tuple[bool, str | None]:
-    """(il database ha tabelle, la versione dello schema segnata o `None`), in sola lettura."""
+    """`_schema_state` del database a `url`, col driver asincrono."""
     engine = create_engine(url)
     try:
         async with engine.connect() as conn:
-            def inspect(sync_conn: sa.Connection) -> tuple[bool, str | None]:
-                tables = sa.inspect(sync_conn).get_table_names()
-                revision = MigrationContext.configure(sync_conn).get_current_revision() if "alembic_version" in tables else None
-                return bool(tables), revision
-
-            return await conn.run_sync(inspect)
+            return await conn.run_sync(_schema_state)
     finally:
         await engine.dispose()
+
+
+def _sqlite_state(url: sa.URL) -> tuple[bool, str | None]:
+    """`_schema_state` di un database SQLite, col driver sincrono: se il file non si apre aiosqlite chiude senza aspettare il suo
+    thread, che poi trova il loop chiuso e stampa un traceback `Event loop is closed`."""
+    engine = sa.create_engine(url.set(drivername="sqlite"))
+    try:
+        with engine.connect() as conn:
+            return _schema_state(conn)
+    finally:
+        engine.dispose()
 
 
 def check_database(cfg: PachimudConfig) -> list[Check]:
@@ -90,7 +103,10 @@ def check_database(cfg: PachimudConfig) -> list[Check]:
     url = sa.engine.make_url(cfg.database_url)
     shown = url.render_as_string(hide_password=True)
     try:
-        has_tables, revision = asyncio.run(asyncio.wait_for(_db_state(cfg.database_url), DB_TIMEOUT))
+        if url.get_backend_name() == "sqlite":
+            has_tables, revision = _sqlite_state(url)
+        else:
+            has_tables, revision = asyncio.run(asyncio.wait_for(_db_state(cfg.database_url), DB_TIMEOUT))
     except Exception as exc:  # noqa: BLE001 - qualunque guasto di rete o di driver e' lo stesso esito: non si raggiunge
         reason = str(exc).strip().splitlines()[0] if str(exc).strip() else type(exc).__name__
         return [Check(ERROR, "database", f"{shown}: {type(exc).__name__}: {reason}", "controlla `database_url` e che il database sia acceso")]
