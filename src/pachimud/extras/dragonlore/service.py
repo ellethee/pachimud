@@ -1,23 +1,17 @@
 """Le regole della consapevolezza del drago.
 
 Scelte inventate: serve aver ucciso almeno un drago (mob di razza `dragon`), si studia da un saggio (`saggio_dei_draghi`) pagando
-`FEE` monete, una volta sola; da consapevoli i soffi fanno il `REDUCTION`% di danno in meno."""
+`balance.fee` monete, una volta sola; da consapevoli i soffi fanno il `balance.reduction`% di danno in meno."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from pachimud.extras.dragonlore.balance import balance
 from pachimud import objectives
 from pachimud.api import breath_resistance, breath_warning, on_event
 from pachimud.fight.responsible import responsible
 
-"""Razza dei mob che contano come draghi."""
-FEE = 5000
-"""Monete da pagare al saggio."""
-REDUCTION = 40
-"""Percentuale di danno dei soffi tolta a chi e' consapevole."""
-SLAIN_NEEDED = 1
-"""Draghi da aver ucciso prima di poter studiare."""
 
 GROUP = "dragonlore"
 P = f"commands.{GROUP}"
@@ -42,11 +36,11 @@ def learn(ch: Any) -> str:
     row = ch.ext["dragonlore"]
     if row.aware:
         return "already"
-    if row.slain < SLAIN_NEEDED:
+    if row.slain < balance.slain_needed:
         return "no_kill"
-    if ch.gold < FEE:
+    if ch.gold < balance.fee:
         return "no_gold"
-    ch.gold -= FEE
+    ch.gold -= balance.fee
     row.aware = True
     objectives.once(ch, "dragon_awareness")  # ALITO PESANTE
     return "ok"
@@ -54,7 +48,7 @@ def learn(ch: Any) -> str:
 
 def resistance(victim: Any, kind: str) -> int:
     """Regola di `breath_resistance`: i consapevoli resistono ai soffi."""
-    return REDUCTION if is_aware(victim) else 0
+    return balance.reduction if is_aware(victim) else 0
 
 
 def warn(breather: Any, victim: Any) -> None:

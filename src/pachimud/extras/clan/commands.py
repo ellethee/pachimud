@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pachimud.extras.clan.balance import balance
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.api import IMPLEMENTOR, async_command, requires_level
@@ -235,8 +236,8 @@ async def clansay(character: Creature, *words: str) -> None:
     """
     if (ctx := await _ctx(character, rules.ASPIRANT - 1)) is None:
         return
-    if ctx[1].glory < rules.GLORY_FOR_CHANNEL:
-        character.message(character.t(f"{P}.errors.glory", glory=rules.GLORY_FOR_CHANNEL))
+    if ctx[1].glory < balance.glory_for_channel:
+        character.message(character.t(f"{P}.errors.glory", glory=balance.glory_for_channel))
     elif "noclan" in getattr(character, "preferences", []):
         character.message(character.t(f"{P}.errors.listening_off"))
     elif not words:

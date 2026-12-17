@@ -14,6 +14,7 @@ from pachimud import hooks, registries
 from pachimud.character.character import Character
 from pachimud.command.registry import COMMANDS
 from pachimud.database import migrate
+from pachimud.extras.challenge.balance import balance
 from pachimud.extras import challenge as extension_module
 from pachimud.extras.challenge import service as duel
 from pachimud.weather import events
@@ -66,7 +67,7 @@ def _declare(a: Character, b: Character, clock: list[float]) -> duel.Duel:
     COMMANDS["challenge"](a, "Beta")
     d = duel.find(a)
     assert d is not None and d.stage == 3
-    clock[0] += duel.PREPARATION_SECONDS
+    clock[0] += balance.preparation_seconds
     duel.update(a.srv)
     assert d.started
     return d
@@ -83,11 +84,11 @@ def test_three_steps_declare_and_timing(two: Any, _clock: list[float]) -> None:
     assert d is not None and d.stage == 3 and not d.started and sa[-1] == "fight.duel.declared"
     COMMANDS["challenge"](a, "tempo")
     assert sa[-1] == "commands.duel.preparation"
-    _clock[0] += duel.PREPARATION_SECONDS
+    _clock[0] += balance.preparation_seconds
     duel.update(a.srv)
     COMMANDS["challenge"](b, "info")
     assert d.started and sb[-1] == "commands.duel.running"
-    _clock[0] += duel.DURATION_SECONDS
+    _clock[0] += balance.duration_seconds
     duel.update(a.srv)
     assert duel.find(a) is None and sa[-1] == "fight.duel.draw"  # scaduto senza morti: nessun vincitore
 
@@ -95,7 +96,7 @@ def test_three_steps_declare_and_timing(two: Any, _clock: list[float]) -> None:
 def test_a_step_missed_within_a_minute_cancels_the_duel(two: Any, _clock: list[float]) -> None:
     a, b, sa, _ = two
     COMMANDS["challenge"](a, "Beta", "spada")
-    _clock[0] += duel.STEP_SECONDS + 1
+    _clock[0] += balance.step_seconds + 1
     COMMANDS["challenge"](b, "Alfa", "spada")  # tardi: la sfida non c'e' piu', e' una nuova offerta di Beta
     assert duel.find(a).challenger is b and "fight.duel.expired" in sa  # type: ignore[union-attr]
 
@@ -114,7 +115,7 @@ def test_winner_takes_the_stake_loser_pays_five_percent_and_no_hole(two: Any, _c
     stake_b = d.stake_b
     assert duel.settle(b, a) is True  # b e' ucciso da a: niente hole
     assert stake_b in a.inventory and stake_b not in b.inventory and b.experience == 950
-    assert duel.stats(a) == {"wins": 1, "losses": 0, "points": duel.POINTS_PER_WIN} and duel.stats(b)["losses"] == 1
+    assert duel.stats(a) == {"wins": 1, "losses": 0, "points": balance.points_per_win} and duel.stats(b)["losses"] == 1
     assert duel.find(a) is None
 
 
@@ -145,7 +146,7 @@ def test_pkill_is_forbidden_except_in_the_arena_or_a_started_duel(two: Any, _clo
     COMMANDS["challenge"](b, "Alfa", "spada")
     COMMANDS["challenge"](a, "Beta")
     assert hooks.pvp_error(a, b) is not None  # in preparazione non si combatte
-    _clock[0] += duel.PREPARATION_SECONDS
+    _clock[0] += balance.preparation_seconds
     duel.update(a.srv)
     assert hooks.pvp_error(a, b) is None and hooks.pvp_error(a, NS()) is None  # un mob: nessun divieto
 

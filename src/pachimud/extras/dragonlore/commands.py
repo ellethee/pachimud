@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pachimud.extras.dragonlore.balance import balance
 from pachimud.api import command
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -23,9 +24,9 @@ def dragonlore(character: Creature, *words: str) -> None:
     ch = character
     if not (words and words[0].lower() in ("study", "studia")):
         key = "aware" if service.is_aware(ch) else "unaware"
-        ch.message(ch.t(f"{P}.status.{key}", slain=ch.ext["dragonlore"].slain, reduction=service.REDUCTION))
+        ch.message(ch.t(f"{P}.status.{key}", slain=ch.ext["dragonlore"].slain, reduction=balance.reduction))
     elif not any(spec_of("mob", m) == "saggio_dei_draghi" for m in ch.room.characters_present if m is not ch):
         ch.message(ch.t(f"{P}.errors.no_sage"))
     else:
         result = service.learn(ch)
-        ch.message(ch.t(f"{P}.study.{result}", fee=service.FEE, needed=service.SLAIN_NEEDED, reduction=service.REDUCTION))
+        ch.message(ch.t(f"{P}.study.{result}", fee=balance.fee, needed=balance.slain_needed, reduction=balance.reduction))

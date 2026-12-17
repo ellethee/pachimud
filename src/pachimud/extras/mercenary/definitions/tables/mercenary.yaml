@@ -1,0 +1,6 @@
+# Numeri di gioco dell'estensione `mercenary`. Un mondo li cambia con un suo `definitions/tables/mercenary.yaml` che contiene solo le righe da cambiare.
+max_hours: 100  # ore-mud di servizio
+tax_hours: 2  # ore di paga in piu' da versare all'assunzione
+max_online: 5  # oltre questi giocatori connessi della stessa categoria non si assolda
+max_level: 70  # livello massimo dei mercenari generati
+objective_hours: 30  # ore di servizio che contano per l'obiettivo

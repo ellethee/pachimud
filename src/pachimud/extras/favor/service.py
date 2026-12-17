@@ -8,6 +8,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, Any
 
+from pachimud.extras.favor.balance import balance
 from pachimud.api import apply_affect
 from pachimud.extras.favor.schema import Deity
 from pachimud.fight.responsible import responsible
@@ -15,17 +16,6 @@ from pachimud.fight.responsible import responsible
 if TYPE_CHECKING:
     from pachimud.character.character import Character
 
-LIMIT = 1000
-"""Il favore sta tra `-LIMIT` e `+LIMIT`."""
-OFFER_WAIT = 600
-"""Secondi tra due offerte dello stesso personaggio."""
-OFFER_MAX = 20
-"""Favore massimo di una sola offerta (prima del raddoppio)."""
-KILL_ENEMY = 2
-KILL_ALLY = -5
-"""Variazione del favore per un nemico e per un alleato della divinita' uccisi."""
-ALIGN_BAND = 350
-"""Un mob e' «buono» da questo allineamento in su, «malvagio» da questo in giu'."""
 
 
 def deities(srv: Any) -> dict[str, Deity]:
@@ -48,7 +38,7 @@ def change(ch: Character, amount: int) -> int:
     row = ch.ext["favor"]
     if not row.deity:
         return 0
-    new = max(-LIMIT, min(LIMIT, row.favor + amount))
+    new = max(-balance.limit, min(balance.limit, row.favor + amount))
     done, row.favor = new - row.favor, new
     return done
 
@@ -65,14 +55,14 @@ def choose(ch: Character, deity: Deity | None) -> None:
 
 
 def offer_value(item: Any, deity: Deity) -> int:
-    """Favore di un'offerta: `costo/100` tra 1 e `OFFER_MAX`, doppio per un tipo gradito."""
-    value = max(1, min(OFFER_MAX, item.cost // 100))
+    """Favore di un'offerta: `costo/100` tra 1 e `balance.offer_max`, doppio per un tipo gradito."""
+    value = max(1, min(balance.offer_max, item.cost // 100))
     return value * 2 if item.proto.object_type in deity.liked else value
 
 
 def wait_left(ch: Character, now: float | None = None) -> int:
     """Secondi che mancano alla prossima offerta (0 se si puo' fare)."""
-    return max(0, int(ch.ext["favor"].offered_at + OFFER_WAIT - (time.time() if now is None else now)))
+    return max(0, int(ch.ext["favor"].offered_at + balance.offer_wait - (time.time() if now is None else now)))
 
 
 def gifts_for(ch: Character) -> list[Any]:
@@ -93,7 +83,7 @@ def invoke(ch: Character) -> list[Any]:
 
 def _band(alignment: int) -> int:
     """`1` buono, `-1` malvagio, `0` neutrale."""
-    return 1 if alignment >= ALIGN_BAND else -1 if alignment <= -ALIGN_BAND else 0
+    return 1 if alignment >= balance.align_band else -1 if alignment <= -balance.align_band else 0
 
 
 def kill_delta(deity: Deity, victim: Any) -> int:
@@ -101,9 +91,9 @@ def kill_delta(deity: Deity, victim: Any) -> int:
     sides = {"good": 1, "evil": -1, "neutral": 0}[deity.alignment]
     mob_band, vnum = _band(victim.alignment), getattr(victim, "vnum", None)
     if vnum in deity.allies or (sides and mob_band == sides):
-        return KILL_ALLY
+        return balance.kill_ally
     if vnum in deity.enemies or (sides and mob_band == -sides):
-        return KILL_ENEMY
+        return balance.kill_enemy
     return 0
 
 
@@ -115,7 +105,7 @@ def on_kill(killer: Any, victim: Any) -> None:
     if delta := kill_delta(deity, victim):
         change(who, delta)
         if side := {"good": 1, "evil": -1, "neutral": 0}[deity.alignment]:
-            who.alignment = max(-LIMIT, min(LIMIT, who.alignment + side * deity.drift * (1 if delta > 0 else -1)))
+            who.alignment = max(-1000, min(1000, who.alignment + side * deity.drift * (1 if delta > 0 else -1)))
 
 
 def hour(srv: Any) -> None:

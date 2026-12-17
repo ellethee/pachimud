@@ -1,0 +1,6 @@
+# Numeri di gioco dell'estensione `clan`. Un mondo li cambia con un suo `definitions/tables/clan.yaml` che contiene solo le righe da cambiare.
+max_members: 30  # membri di un clan
+max_aspirants: 5  # aspiranti nello stesso momento
+max_circle: 6  # posti in ciascun cerchio
+max_commanders: 3  # membri al livello sociale 1
+glory_for_channel: 30  # gloria per usare il canale `clanshout`

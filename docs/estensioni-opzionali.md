@@ -96,6 +96,9 @@ Quando un sistema tocca una regola del nucleo, il nucleo tiene la regola di base
 
 - `pvp_allowed(fn(ch, target) -> bool)`: ammette il PKILL tra due giocatori (il nucleo lo vieta, salvo in arena: `hooks.pvp_error`, messaggio `fight.pvp.no_pkill`);
 - `death_rule(fn(victim, killer) -> bool)`: chiamata prima che un giocatore muoia, vero se non si applica la perdita di esperienza (`hooks.death_no_hole`; l'arena e' del nucleo);
+- `game_settings(nome, Modello, definitions_path)`: i numeri di gioco dell'estensione (prezzi, limiti, durate). I valori di serie stanno in
+  `definitions/tables/<nome>.yaml` dell'estensione, il modello Pydantic ne dichiara tipi e limiti; un mondo li cambia con un suo
+  `definitions/tables/<nome>.yaml` che contiene solo le righe da cambiare (es. `fee: 2000` in `tables/dragonlore.yaml`). Esempio: `extras/dragonlore/balance.py`;
 - `quit_blocker(fn(ch) -> chiave | None)`: impedisce `quit`/`rent`;
 - `spell_blocker(fn(skill, caster, target) -> chiave | None)`: impedisce una magia, lanciata o partita da un oggetto (le giostre lo usano per le magie con `escape: true`);
 - `prompt_token("z")(fn(ch))`: una lettera in piu' del prompt (spenta, resta com'e'); `vitals_field(fn(ch) -> dict)`: campi in piu' di `Char.Vitals` per il client italiano;

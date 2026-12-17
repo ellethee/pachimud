@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.extras.invasion.balance import balance
 from pachimud.object.schema.loader_object import ArmorProto, WeaponProto
 from pachimud.config.schema.pachimud import InvasionsConfig
 from pachimud.skill.followers import tables
@@ -67,8 +68,6 @@ def repair(ch: Creature, obj: Object) -> tuple[str, int]:
     return "ok", price
 
 
-REFORGE_MIN_LEVEL = 11
-"""Livello (`min_level`) minimo dell'oggetto per essere riforgiato (e per far contare l'obiettivo a chi lo raccoglie)."""
 
 
 def reforge(ch: Creature, obj: Object) -> tuple[str, int]:
@@ -79,7 +78,7 @@ def reforge(ch: Creature, obj: Object) -> tuple[str, int]:
         return "not_reforgeable", 0
     if obj.is_reforged:
         return "already", 0
-    if (obj.proto.min_level or 0) < REFORGE_MIN_LEVEL:
+    if (obj.proto.min_level or 0) < balance.reforge_min_level:
         return "too_low", 0
     price = _price(ch, obj.proto.cost * cfg.reforge_cost_percent // 100)
     if ch.gold < price:

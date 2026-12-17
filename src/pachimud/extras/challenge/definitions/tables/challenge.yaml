@@ -1,0 +1,7 @@
+# Numeri di gioco dell'estensione `challenge`. Un mondo li cambia con un suo `definitions/tables/challenge.yaml` che contiene solo le righe da cambiare.
+step_seconds: 60  # secondi per rispondere a ogni passo della sfida
+preparation_seconds: 300  # secondi fra la dichiarazione e l'inizio
+duration_seconds: 600  # durata del duello, in secondi
+exp_loss_percent: 5  # esperienza persa da chi e' sconfitto, in percentuale
+points_per_win: 100  # punti a chi vince
+ranking_from: 200  # punti per entrare in classifica

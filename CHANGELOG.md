@@ -64,6 +64,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   YAML; per le estensioni c'e' l'aggancio `spell_blocker`.
 - Alias, posizione minima e attesa dei comandi delle estensioni di serie stanno nel loro `definitions/commands/<estensione>.yaml`, come
   quelli del nucleo. Gli alias dati dal YAML di un'estensione si registrano subito dopo il nome del comando (contano per le abbreviazioni).
+- I numeri di gioco delle estensioni di serie (prezzi, taglie, durate, limiti di clan, mercato e mercenari...) stanno in
+  `definitions/tables/<estensione>.yaml` e un mondo li cambia con un suo file omonimo. Per le estensioni c'e' `api.game_settings`.
 - Il pacchetto e' tipizzato (file `py.typed`, PEP 561): `mypy` e `pyright` di chi scrive un'estensione leggono le annotazioni di PachiMud. `pachimud.api` esporta anche i tipi `Creature`, `Character`, `Mob`, `Object`, `Room` e `LoaderSkill`, per annotare handler, comandi e spec_proc senza importare dai moduli interni.
 - `pachimud doctor`: i controlli da fare prima di avviare il server, in sola lettura (configurazione e chiavi sconosciute, contenuti, database raggiungibile e all'ultima versione, porta libera, log e cartella delle segnalazioni scrivibili, `pg_dump` per PostgreSQL). Righe `OK`/`AVVISO`/`ERRORE` con il rimedio; esce con 1 se c'e' un errore.
 - Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori

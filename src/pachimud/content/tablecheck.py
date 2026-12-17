@@ -168,6 +168,7 @@ def check_tables(report: "Report", roots: list[Path], ctx: dict[str, Any]) -> No
 
     for name, model in tables.MODELS.items():
         layers: list[tuple[Path, dict[str, Any]]] = []
+        base = tables.read(name, [])  # i valori di serie di un catalogo di estensione (vuoto per quelli del nucleo): uno strato puo' scriverne solo alcuni
         for path in tables.files(name, roots):
             try:
                 data = tables.parse(path)
@@ -179,13 +180,13 @@ def check_tables(report: "Report", roots: list[Path], ctx: dict[str, Any]) -> No
                 continue
             report.unknown_keys(path, [model], data)
             try:
-                model.model_validate(deep_merge({}, data))
+                model.model_validate(deep_merge(base, data))
             except ValidationError as exc:
                 _schema_issues(report, path, exc)
                 continue
             layers.append((path, data))
         try:
-            merged = model.model_validate(reduce(deep_merge, (d for _, d in layers), {}))
+            merged = model.model_validate(reduce(deep_merge, (d for _, d in layers), base))
         except ValidationError as exc:
             report.add(ERROR, "table-invalid", f"{name}: gli strati insieme non vanno: {str(exc).splitlines()[0]}", layers[-1][0] if layers else None)
             continue

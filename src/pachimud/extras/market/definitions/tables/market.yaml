@@ -1,0 +1,9 @@
+# Numeri di gioco dell'estensione `market`. Un mondo li cambia con un suo `definitions/tables/market.yaml` che contiene solo le righe da cambiare.
+min_level: 6  # livello da cui si usa il mercato
+roles: [[6, 0], [11, 700], [16, 1700], [21, 2900], [26, 4400], [31, 6300], [36, 9500], [40, 14500]]  # per gli 8 ruoli, dal Ricercatore al Mercante: [livello minimo, punti mercato]
+stall_limit: 25  # oggetti in una bancarella
+licence_days: 15  # giorni reali di durata della licenza di Mercante
+licence_transactions: 5  # transazioni per rinnovarla
+keep_limit: 5  # oggetti da mercante che il Mercante puo' tenere per se'
+board_hours: 4  # ore reali dopo cui le inserzioni si azzerano
+prestige: {collect: 1, produce: 2, trade: 5}  # punti prestigio per azione

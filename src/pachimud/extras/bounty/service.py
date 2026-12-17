@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pachimud.extras.bounty.balance import balance
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.fight.combat import everyone, has_flag
@@ -20,14 +21,8 @@ from pachimud.fight.responsible import responsible, vanish
 
 HUNTER_SPEC = "cacciatore_di_taglie"
 """Nome (snake_case) della spec dei cacciatori."""
-BOUNTY_PER_LEVEL = 1000
-"""Monete di taglia per livello della vittima (il manuale dice solo che piu' e' grave il crimine, piu' e' alta). shortcut: lineare."""
 SEARCH_DEPTH = 3000
 """Stanze che un cacciatore esplora cercando il ricercato."""
-HUNTERS_FEE = 100
-"""L'obolo per sapere chi e' sulle proprie tracce (non quantificato dal manuale)."""
-REVENGE_LEVEL = 20
-"""Livello minimo della taglia con cui i colleghi vendicano un cacciatore ucciso senza motivo."""
 
 
 def state(ch: Character) -> dict[str, Any]:
@@ -71,7 +66,7 @@ def add_bounty(ch: Character, level: int, victim_name: str) -> dict[str, Any] | 
     if vnum is None:
         return None
     entries = state(ch)["hunters"]
-    entry = {"id": max((e["id"] for e in entries), default=0) + 1, "vnum": vnum, "amount": max(level, 1) * BOUNTY_PER_LEVEL, "victim": victim_name}
+    entry = {"id": max((e["id"] for e in entries), default=0) + 1, "vnum": vnum, "amount": max(level, 1) * balance.bounty_per_level, "victim": victim_name}
     entries.append(entry)
     hunter = spawn_hunter(ch, entry)
     ch.message(ch.t("fight.bounty.assigned", hunter=hunter.name if hunter else str(vnum), amount=entry["amount"]))
@@ -137,7 +132,7 @@ def on_kill(killer: Any, victim: Any) -> None:
         if entry is not None and killer is who:
             clear(who, entry, by_kill=True)
     else:
-        add_bounty(who, max(victim.level, REVENGE_LEVEL), victim.name)
+        add_bounty(who, max(victim.level, balance.revenge_level), victim.name)
 
 
 def on_death(victim: Any, killer: Any) -> None:

@@ -1,0 +1,4 @@
+# Numeri di gioco dell'estensione `bounty`. Un mondo li cambia con un suo `definitions/tables/bounty.yaml` che contiene solo le righe da cambiare.
+bounty_per_level: 1000  # monete di taglia per livello
+hunters_fee: 100  # monete per sapere chi ti cerca
+revenge_level: 20  # livello minimo con cui si calcola la taglia di vendetta

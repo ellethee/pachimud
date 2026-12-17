@@ -1,0 +1,4 @@
+# Numeri di gioco dell'estensione `dragonlore`. Un mondo li cambia con un suo `definitions/tables/dragonlore.yaml` che contiene solo le righe da cambiare.
+fee: 5000  # monete per lo studio dal saggio, una volta sola
+reduction: 40  # percentuale di danno in meno dai soffi
+slain_needed: 1  # draghi da avere ucciso per poter studiare

@@ -10,6 +10,7 @@ from typing import Any
 
 from sqlalchemy import delete, func, select
 
+from pachimud.extras.clan.balance import balance
 from pachimud.character.character import cap_counter
 from pachimud.character.models import PlayerCharacter
 from pachimud.extras.clan.models import Clan, ClanDiary, ClanMember
@@ -142,9 +143,9 @@ async def add_member(srv: Any, clan: Clan, name: str, mercenary: bool = False) -
     if await membership(srv, row[0]):
         return "target_in_clan"
     c = await _counts(srv, clan.id)
-    if c["total"] >= rules.MAX_MEMBERS:
+    if c["total"] >= balance.max_members:
         return "clan_full"
-    if not mercenary and c["aspirants"] >= rules.MAX_ASPIRANTS:
+    if not mercenary and c["aspirants"] >= balance.max_aspirants:
         return "too_many_aspirants"
     async with srv.get_session() as s:  # un solo personaggio per profilo di gioco
         others = {r for r in (await s.execute(select(ClanMember.account_id))).scalars() if r is not None}
@@ -153,7 +154,7 @@ async def add_member(srv: Any, clan: Clan, name: str, mercenary: bool = False) -
     social, military = rules.ASPIRANT, rules.ASPIRANT
     if mercenary:
         social = rules.MERCENARY_SOCIAL
-        military = rules.MERCENARY_MILITARY if c["military_circle"] < rules.MAX_CIRCLE else rules.ASPIRANT
+        military = rules.MERCENARY_MILITARY if c["military_circle"] < balance.max_circle else rules.ASPIRANT
     async with srv.get_session() as s:
         s.add(ClanMember(clan_id=clan.id, name_key=_key(row[0]), name=row[0], account_id=row[1], social_level=social,
                          military_level=military, mercenary=mercenary))
@@ -189,11 +190,11 @@ async def _level_refusal(srv: Any, clan: Clan, m: ClanMember, level: int, social
     current = m.social_level if social else m.military_level
     if level == current:
         return None
-    if social and level == rules.ASPIRANT and c["aspirants"] >= rules.MAX_ASPIRANTS:
+    if social and level == rules.ASPIRANT and c["aspirants"] >= balance.max_aspirants:
         return "too_many_aspirants"
-    if rules.in_circle(level) and not rules.in_circle(current) and c["social_circle" if social else "military_circle"] >= rules.MAX_CIRCLE:
+    if rules.in_circle(level) and not rules.in_circle(current) and c["social_circle" if social else "military_circle"] >= balance.max_circle:
         return "circle_full"
-    if social and level == 1 and c["commanders"] >= rules.MAX_COMMANDERS:
+    if social and level == 1 and c["commanders"] >= balance.max_commanders:
         return "too_many_commanders"
     return None
 

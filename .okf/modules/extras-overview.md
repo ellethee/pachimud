@@ -27,6 +27,7 @@ sources:
 
 ## Regole comuni
 
+- **Numeri di gioco in YAML**: prezzi, limiti e durate stanno in `definitions/tables/<nome>.yaml` dell'estensione, letti da `balance.py` con `api.game_settings`; in Python restano solo le costanti tecniche.
 - **Solo `pachimud.api`** (`api.py`): `command`/`async_command`, `on_event` (`startup`, `second`, `hour`, `week`, `kill`, `enter`...), `zone_file`, `zone_loader`, `gmcp_package`, `object_field`, `mob_field`, `mob_special`, `trigger_condition`/`trigger_action`, `take_refusal`, `room_view`, `area_info`, `aggression_spare`, `pvp_allowed`, `death_rule`, `death_save`, `quit_blocker`, `spell_blocker`, `prompt_token`, `vitals_field`, `character_state`, `model_module`, `character_deleter`. Eccezioni oggi presenti: import diretti di moduli interni dai service (es. `pachimud.character.character`, `pachimud.fight.responsible`).
 - **Stato per personaggio**: `character_state("<nome>", Modello)` con `Modello(CharacterExt, Base)` e `__tablename__ = "ext_<nome>"`; si usa come `ch.ext["<nome>"]` (mai `None`; riga creata ai default, scritta solo se cambia; `ON DELETE CASCADE`). Colonne JSON `data` con `rules.new_state()` per i sistemi complessi (market, challenge).
 - **Tabelle non per personaggio** (clan, clanwar) con `model_module` + `character_deleter` per pulire alla cancellazione. `db init|upgrade|copy` vedono solo le estensioni accese.

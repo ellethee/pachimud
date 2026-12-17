@@ -13,6 +13,7 @@ import pytest
 from pachimud.character.character import Character
 from pachimud import registries
 from pachimud.command.registry import COMMANDS
+from pachimud.extras.market.balance import balance
 from pachimud.extras import market as extension_module
 from pachimud.extras.market import rules, service
 from pachimud.extras.market.schema import MarketProto
@@ -90,7 +91,7 @@ def _obj(vnum: int) -> Object:
 
 def test_ruoli_della_tabella_del_manuale() -> None:
     assert rules.role_of(5, 99999) == 0
-    assert [rules.role_of(lv, pm) for lv, pm in rules.ROLES] == [1, 2, 3, 4, 5, 6, 7, 8]
+    assert [rules.role_of(lv, pm) for lv, pm in balance.roles] == [1, 2, 3, 4, 5, 6, 7, 8]
     assert rules.role_of(40, 699) == 1  # servono livello e punti insieme
     assert rules.role_of(10, 99999) == 1
     assert rules.next_role(6, 100) == (2, 600, 11)
@@ -121,10 +122,10 @@ def test_il_ruolo_basso_non_produce(srv: Any) -> None:
 
 def test_bancarella_piena_e_dono(srv: Any) -> None:
     c, _ = _pg(srv, "Dan")
-    service.put_stall(c, [_obj(1) for _ in range(rules.STALL_LIMIT)])
+    service.put_stall(c, [_obj(1) for _ in range(balance.stall_limit)])
     ground = [_obj(1)]
     assert service.collect(c, ground[0], ground) == "full"
-    assert service.donate(c, 0) is None and len(service.stall(c)) == rules.STALL_LIMIT - 1
+    assert service.donate(c, 0) is None and len(service.stall(c)) == balance.stall_limit - 1
     assert service.donate(c, 99) == "no_item"
 
 
@@ -175,10 +176,10 @@ def test_trattengo_e_licenza_di_mercante(srv: Any) -> None:
     mer, _ = _pg(srv, "Mer", level=40, points=14500)
     service.put_stall(mer, [_obj(3) for _ in range(6)])
     assert service.role(mer, NOW) == 8 and mer.ext["market"].data["licence"]
-    for _ in range(rules.KEEP_LIMIT):
+    for _ in range(balance.keep_limit):
         assert service.keep(mer, 0, NOW) is None
     assert service.keep(mer, 0, NOW) == "keep_limit" and len(mer.inventory) == 5
-    later = datetime.fromisoformat(mer.ext["market"].data["licence"]) + timedelta(days=rules.LICENCE_DAYS, minutes=1)
+    later = datetime.fromisoformat(mer.ext["market"].data["licence"]) + timedelta(days=balance.licence_days, minutes=1)
     assert rules.licence_suspended(mer.ext["market"].data, later)  # 15 giorni e 0 transazioni: sospesa
     assert service.access(mer, at=later) == "suspended" and service.access(mer, full=False, at=later) is None
     mer.ext["market"].data.update(traded=5, prestige=77)
@@ -192,7 +193,7 @@ def test_inserzioni_si_azzerano_dopo_4_ore(srv: Any) -> None:
     assert service.post(a, srv, "buy", 1, 10) is None
     board = service.board_of(srv)
     assert len(board.current()) == 1
-    assert board.current(datetime.now(UTC) + timedelta(hours=rules.BOARD_HOURS, minutes=1)) == []
+    assert board.current(datetime.now(UTC) + timedelta(hours=balance.board_hours, minutes=1)) == []
 
 
 def test_comando_accetto_chiude_se_presenti_e_avvisa_se_assenti(srv: Any) -> None:

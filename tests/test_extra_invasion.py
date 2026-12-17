@@ -14,6 +14,7 @@ from pachimud import registries
 from pachimud.character.enums import Position
 from pachimud.command.registry import COMMANDS
 from pachimud.config.schema.pachimud import InvasionsConfig
+from pachimud.extras.invasion.balance import balance
 from pachimud.extras import invasion as extension_module
 from pachimud.extras.invasion import service, smith
 from pachimud.extras.invasion.schema import LoaderInvader, LoaderInvasion, LoaderInvasionsFile
@@ -120,8 +121,8 @@ def test_scalp_fractions_follow_the_manual_examples() -> None:
     assert service.award(hero, 0.35) == 0 and hero.ext["invasion"].scalp_fraction == pytest.approx(0.35)
     assert service.award(hero, 1.90) == 2 and hero.ext["invasion"].scalp_fraction == pytest.approx(0.25)
     assert (hero.ext["invasion"].scalps, hero.ext["invasion"].scalps_total, hero.ext["invasion"].invasions_joined) == (2, 2, 2)
-    hero.ext["invasion"].scalps = service.MAX_SCALPS - 1
-    assert service.award(hero, 5) == 1 and hero.ext["invasion"].scalps == service.MAX_SCALPS  # al massimo 10.000
+    hero.ext["invasion"].scalps = balance.max_scalps - 1
+    assert service.award(hero, 5) == 1 and hero.ext["invasion"].scalps == balance.max_scalps  # al massimo 10.000
     from pachimud.character.character import MAX_COUNTER
 
     hero.ext["invasion"].scalps, hero.ext["invasion"].scalps_total, hero.ext["invasion"].invasions_joined = 0, MAX_COUNTER - 1, MAX_COUNTER

@@ -16,24 +16,13 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
+from pachimud.extras.challenge.balance import balance
 from pachimud.api import online_characters
 from pachimud.character.character import Character
 from pachimud import objectives
 from pachimud.fight.responsible import responsible
 from pachimud.shop import keeper
 
-STEP_SECONDS = 60
-"""Il tempo che ognuno dei passi ha per essere compiuto."""
-PREPARATION_SECONDS = 5 * 60
-"""Dalla conferma all'inizio della sfida."""
-DURATION_SECONDS = 10 * 60
-"""Durata della sfida (tempo reale)."""
-EXP_LOSS_PERCENT = 5
-"""Punti esperienza persi dallo sconfitto."""
-POINTS_PER_WIN = 100
-"""Punti-sfida di una vittoria (non quantificati dal manuale)."""
-RANKING_FROM = 200
-"""Punti-sfida per entrare in classifica."""
 
 
 @dataclass
@@ -90,7 +79,7 @@ def active(ch: Any) -> Duel | None:
 def expire_offers() -> None:
     """Toglie le sfide che non hanno compiuto il loro passo entro un minuto."""
     t = now()
-    for d in [d for d in DUELS if d.stage < 3 and t - d.offered_at > STEP_SECONDS]:
+    for d in [d for d in DUELS if d.stage < 3 and t - d.offered_at > balance.step_seconds]:
         DUELS.remove(d)
         _tell(d.challenger, "fight.duel.expired", other=d.challenged.name)
         _tell(d.challenged, "fight.duel.expired", other=d.challenger.name)
@@ -130,9 +119,9 @@ def request(ch: Character, target: Character, item_word: str) -> None:
         return
     if existing is not None and existing.challenger is ch and existing.stage == 2:  # passo 3: la conferma non vuole un oggetto
         existing.stage = 3
-        existing.start_at = now() + PREPARATION_SECONDS
-        existing.end_at = existing.start_at + DURATION_SECONDS
-        announce(ch.srv, "fight.duel.declared", a=ch.name, b=target.name, minutes=PREPARATION_SECONDS // 60)
+        existing.start_at = now() + balance.preparation_seconds
+        existing.end_at = existing.start_at + balance.duration_seconds
+        announce(ch.srv, "fight.duel.declared", a=ch.name, b=target.name, minutes=balance.preparation_seconds // 60)
         return
     if existing is not None and existing.challenger is ch:  # lo sfidante che ripete il passo 1
         _tell(ch, "fight.duel.waiting", target=target.name)
@@ -175,12 +164,12 @@ def settle(victim: Any, killer: Any) -> bool:
         winner = d.other(victim)
         mine = d.stake_a if victim is d.challenger else d.stake_b
         _swap_stake(victim, winner, mine)
-        victim.experience -= victim.experience * EXP_LOSS_PERCENT // 100
+        victim.experience -= victim.experience * balance.exp_loss_percent // 100
         stats(victim)["losses"] += 1
         stats(winner)["wins"] += 1
 
         objectives.add(winner, "duel_wins", arena_ok=True)  # GLADIATORE
-        stats(winner)["points"] += POINTS_PER_WIN
+        stats(winner)["points"] += balance.points_per_win
         DUELS.remove(d)
         announce(victim.srv, "fight.duel.won", winner=winner.name, loser=victim.name)
         return True
@@ -212,6 +201,6 @@ def remaining(d: Duel) -> tuple[str, int]:
 
 
 def ranking(srv: Any) -> list[Character]:
-    """I giocatori connessi in classifica (almeno `RANKING_FROM` punti e una sfida), dal primo."""
-    ranked = [c for c in _everyone_online(srv) if stats(c)["points"] >= RANKING_FROM and stats(c)["wins"] + stats(c)["losses"] > 0]
+    """I giocatori connessi in classifica (almeno `balance.ranking_from` punti e una sfida), dal primo."""
+    ranked = [c for c in _everyone_online(srv) if stats(c)["points"] >= balance.ranking_from and stats(c)["wins"] + stats(c)["losses"] > 0]
     return sorted(ranked, key=lambda c: -stats(c)["points"])

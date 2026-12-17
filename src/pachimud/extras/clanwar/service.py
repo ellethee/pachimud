@@ -14,6 +14,7 @@ from typing import Any
 
 from sqlalchemy import select
 
+from pachimud.extras.clanwar.balance import balance
 from pachimud.api import clan_of, online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
@@ -28,8 +29,6 @@ from pachimud.fight.combat import stop_all_fighting_with
 _spawn = partial(spawn, label="guerra di clan: scrittura non riuscita")
 """Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
-CIRCLE = 2
-"""Chi dichiara o accetta: livello militare 1 o 2 (Cerchio di Guerra)."""
 WARLORD_TOTAL, WARLORD_SINGLE = 800, 20
 """SIGNORE DELLA GUERRA: punteggio del suo clan e uccisioni personali minime alla fine della guerra."""
 LIVE = ("offer", "scheduled", "active")
@@ -71,7 +70,7 @@ def now() -> datetime:
 
 def in_circle(ch: Any) -> bool:
     """`ch` e' del Cerchio di Guerra (livello militare 1 o 2) del suo clan."""
-    return clan_of(ch) is not None and (getattr(ch, "clan_military", None) or 99) <= CIRCLE
+    return clan_of(ch) is not None and (getattr(ch, "clan_military", None) or 99) <= balance.circle
 
 
 def involved(tag: str) -> War | None:

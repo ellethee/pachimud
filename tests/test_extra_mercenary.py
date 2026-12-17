@@ -10,6 +10,7 @@ import pytest
 
 from pachimud import registries, spec
 from pachimud.command.registry import COMMANDS
+from pachimud.extras.mercenary.balance import balance
 from pachimud.extras import mercenary
 from pachimud.extras.mercenary import service
 from pachimud.extras.mercenary.schema import MercenaryProto
@@ -107,7 +108,7 @@ def test_each_mud_hour_costs_and_service_ends_after_100(mw: Any) -> None:
     gold = hero.gold
     service.hour(mw.world.srv)
     assert hero.gold == gold - 10 and (service.hired_state(mw.a) or {})["hours"] == 1
-    (service.hired_state(mw.a) or {})["hours"] = service.MAX_HOURS - 1
+    (service.hired_state(mw.a) or {})["hours"] = balance.max_hours - 1
     service.hour(mw.world.srv)
     assert mw.a not in mw.world.rooms[1].characters_present and "mercenary.left.expired" in hero.said
 

@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
+from pachimud.extras.joust.balance import balance
 from pachimud.api import clan_of, members_online, online_characters, send_to_room
 from pachimud import objectives
 from pachimud.character.character import Character
@@ -25,8 +26,6 @@ from pachimud.fight.responsible import responsible
 _spawn = partial(spawn, label="giostra: gloria non assegnata")
 """Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
-CIRCLE = 2
-"""Chi lancia o accetta una giostra: livello sociale 1 o 2 (Cerchio di Comando)."""
 BLOCKED_COMMANDS = frozenset({"flee", "portal", "doorway"})
 """Comandi e incantesimi che portano fuori dall'arena (si cerca l'incantesimo per prefisso, da 3 lettere)."""
 
@@ -96,7 +95,7 @@ def _tell(ch: Any, key: str, **kw: Any) -> None:
 
 def leaders_online(srv: Any, tag: str) -> list[Character]:
     """I membri connessi del Cerchio di Comando di `tag`."""
-    return [c for c in members_online(srv, tag) if (c.clan_social or 99) <= CIRCLE]
+    return [c for c in members_online(srv, tag) if (c.clan_social or 99) <= balance.circle]
 
 
 def available(srv: Any, tag: str) -> list[Character]:
@@ -121,7 +120,7 @@ def _announce(srv: Any, j: Joust, key: str, **kw: Any) -> None:
 def propose(ch: Character, size: int, target_tag: str) -> str | None:
     """`ch` (del Cerchio di Comando) sfida il clan `target_tag` con squadre di `size`; ritorna la chiave dell'errore o `None`."""
     srv, mine = ch.srv, clan_of(ch)
-    if mine is None or (ch.clan_social or 99) > CIRCLE:
+    if mine is None or (ch.clan_social or 99) > balance.circle:
         return "level"
     if target_tag == mine:
         return "self"
@@ -146,7 +145,7 @@ def answer(ch: Character, yes: bool) -> str | None:
     j = involved(tag) if tag else None
     if j is None or j.stage != "offer" or j.guest != tag:
         return "no_offer"
-    if (ch.clan_social or 99) > CIRCLE:
+    if (ch.clan_social or 99) > balance.circle:
         return "level"
     if not yes:
         JOUSTS.remove(j)

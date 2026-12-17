@@ -9,6 +9,7 @@ import pytest
 
 from pachimud import objectives, registries
 from pachimud.character.character import Character
+from pachimud.extras.dragonlore.balance import balance
 from pachimud.extras import dragonlore as extension_module
 from pachimud.extras.dragonlore import service
 from pachimud.fight import breath
@@ -56,7 +57,7 @@ def test_i_consapevoli_resistono_ai_soffi() -> None:
     assert breath._RESISTANCES  # registrata dall'estensione
     assert service.resistance(c, "fire") == 0
     c.ext["dragonlore"].aware = True
-    assert service.resistance(c, "fire") == service.REDUCTION
+    assert service.resistance(c, "fire") == balance.reduction
 
 
 def test_solo_i_consapevoli_sono_avvisati_del_soffio() -> None:

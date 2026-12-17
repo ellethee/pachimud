@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from pachimud.extras.market.balance import balance
 from pachimud.api import object_field, take_refusal
 from pachimud.extras.market import rules
 from pachimud.extras.market.schema import MarketProto
@@ -10,7 +11,7 @@ from pachimud.extras.market.schema import MarketProto
 @take_refusal
 def raw_material(character: Any, item: Any, container: Any) -> str | None:
     """Dal livello 6 una materia prima a terra non si prende con `take` (8.5.4: serve `market collect`)."""
-    if container is None and character.level >= rules.MIN_LEVEL and rules.category(item) == rules.RAW:
+    if container is None and character.level >= balance.min_level and rules.category(item) == rules.RAW:
         return "market_raw"
     return None
 

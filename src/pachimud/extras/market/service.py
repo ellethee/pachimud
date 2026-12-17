@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from pachimud.extras.market.balance import balance
 from pachimud.character.character import MAX_COUNTER, Character
 from pachimud.object.object import Object
 
@@ -75,7 +76,7 @@ def collect(ch: Character, item: Object, room_objects: list[Object]) -> str | No
     if rules.category(item) != rules.RAW:
         return "not_raw"
     items = stall(ch)
-    if len(items) >= rules.STALL_LIMIT:
+    if len(items) >= balance.stall_limit:
         return "full"
     room_objects.remove(item)
     items.append(item)
@@ -140,7 +141,7 @@ def keep(ch: Character, index: int, at: datetime | None = None) -> str | None:
     items = stall(ch)
     if not 0 <= index < len(items) or rules.category(items[index]) != rules.MERCHANT_GOOD:
         return "not_merchant_good"
-    if market["kept"] >= rules.KEEP_LIMIT:
+    if market["kept"] >= balance.keep_limit:
         return "keep_limit"
     ch.inventory.append(items.pop(index))
     put_stall(ch, items)
@@ -164,7 +165,7 @@ class Listing:
 
 @dataclass
 class Board:
-    """Le inserzioni del server: si azzerano ogni `BOARD_HOURS` ore reali (8.5.5)."""
+    """Le inserzioni del server: si azzerano ogni `balance.board_hours` ore reali (8.5.5)."""
 
     listings: list[Listing] = field(default_factory=list)
     next_id: int = 1
@@ -173,7 +174,7 @@ class Board:
     def current(self, at: datetime | None = None) -> list[Listing]:
         """Le inserzioni di adesso (azzera la lista se il ciclo di 4 ore e' finito)."""
         at = at or now()
-        if at >= self.cycle + timedelta(hours=rules.BOARD_HOURS):
+        if at >= self.cycle + timedelta(hours=balance.board_hours):
             self.listings.clear()
             self.cycle = at
         return self.listings
@@ -230,7 +231,7 @@ def trade(seller: Character, buyer: Character, vnum: int, used: bool, price: int
     if seller.gold + price > MAX_COUNTER:  # la borsa ha il tetto a 32 bit: il di piu' sparirebbe in silenzio
         return "seller_full"
     bought = stall(buyer)
-    if not retail and len(bought) >= rules.STALL_LIMIT:
+    if not retail and len(bought) >= balance.stall_limit:
         return "full"
     seller.link_for_save(buyer)  # oro e oggetto cambiano di mano: si salvano insieme (`Character.link_for_save`)
     items.pop(idx)
@@ -248,7 +249,7 @@ def trade(seller: Character, buyer: Character, vnum: int, used: bool, price: int
         put_stall(buyer, bought)
     for who, stat in ((seller, "sold"), (buyer, "bought")):
         market = market_of(who)
-        market["prestige"] += rules.PRESTIGE["trade"]
+        market["prestige"] += balance.prestige["trade"]
         market["traded"] += 1
         market["stats"][stat] += 1
         rules.refresh_licence(market, role(who, at), at or now())

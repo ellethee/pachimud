@@ -1,7 +1,7 @@
 """Le spedizioni di clan (`docs/spedizioni-di-clan.md`): il Cerchio di Comando lancia una spedizione, i membri connessi si uniscono entro `gather` secondi
 (portati nella stanza d'ingresso), poi per `duration` secondi ogni mob ucciso da un partecipante nelle stanze della spedizione vale 1 scalpo al clan e a lui.
 Finisce al raggiungimento dell'obiettivo (chiude chi porta lo scalpo decisivo), a fine tempo o a comando (chiude chi la lancia o chi la termina):
-gloria e nota di diario al clan; chi chiude con almeno `MIN_SCALPS` scalpi suoi fa avanzare l'obiettivo di profilo.
+gloria e nota di diario al clan; chi chiude con almeno `balance.min_scalps` scalpi suoi fa avanzare l'obiettivo di profilo.
 
 Scelte inventate: una spedizione per clan e per definizione, solo in memoria (un riavvio le annulla), nessun divieto di fuga o di uscita, i mob delle stanze
 tornano con i reset della zona. shortcut: i morti in spedizione muoiono normalmente; migliorare se serve la morte 'sicura' come nelle giostre."""
@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
+from pachimud.extras.expedition.balance import balance
 from pachimud.api import clan_of, members_online, send_to_room
 from pachimud import objectives
 from pachimud.character.character import Character
@@ -25,10 +26,6 @@ from pachimud.fight.responsible import responsible
 _spawn = partial(spawn, label="spedizione: gloria non assegnata")
 """Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
-CIRCLE = 2
-"""Chi lancia o chiude una spedizione: livello sociale 1 o 2 (Cerchio di Comando)."""
-MIN_SCALPS = 5
-"""Scalpi personali minimi perche' chiudere la spedizione conti per l'obiettivo di profilo."""
 
 
 @dataclass
@@ -92,7 +89,7 @@ def _announce(srv: Any, r: Run, key: str, **kw: Any) -> None:
 def launch(ch: Character, exp_id: str) -> str | None:
     """`ch` (del Cerchio di Comando) lancia la spedizione `exp_id` per il proprio clan; ritorna la chiave dell'errore o `None`."""
     tag = clan_of(ch)
-    if tag is None or (ch.clan_social or 99) > CIRCLE:
+    if tag is None or (ch.clan_social or 99) > balance.circle:
         return "level"
     if (exp := catalog(ch.srv).get(exp_id)) is None:
         return "no_expedition"
@@ -125,7 +122,7 @@ def end(ch: Character) -> str | None:
     r = of_clan(clan_of(ch))
     if r is None:
         return "none"
-    if (ch.clan_social or 99) > CIRCLE:
+    if (ch.clan_social or 99) > balance.circle:
         return "level"
     finish(ch.srv, r, ch.name)
     return None
@@ -147,7 +144,7 @@ def on_kill(killer: Any, victim: Any) -> None:
 
 def finish(srv: Any, r: Run, finisher: str) -> None:
     """Fine: i partecipanti tornano dov'erano, gloria (`glory_win` se l'obiettivo e' raggiunto, piu' `glory_scalp` per scalpo) e diario al clan;
-    chi chiude, connesso e con almeno `MIN_SCALPS` scalpi suoi, fa avanzare l'obiettivo di profilo."""
+    chi chiude, connesso e con almeno `balance.min_scalps` scalpi suoi, fa avanzare l'obiettivo di profilo."""
     if r in RUNS:
         RUNS.remove(r)
     people = {c.name: c for c in members_online(srv, r.clan)}
@@ -157,7 +154,7 @@ def finish(srv: Any, r: Run, finisher: str) -> None:
     won = r.total >= r.exp.goal
     glory = r.exp.glory_scalp * r.total + (r.exp.glory_win if won else 0)
     _announce(srv, r, "ended", name=r.exp.name, total=r.total, goal=r.exp.goal, result=srv.i18n.t(f"commands.expedition.{'success' if won else 'failure'}"))
-    if (c := people.get(finisher)) is not None and r.scalps.get(finisher, 0) >= MIN_SCALPS:
+    if (c := people.get(finisher)) is not None and r.scalps.get(finisher, 0) >= balance.min_scalps:
         objectives.add(c, "expeditions_ended")
     note = srv.i18n.t(f"commands.expedition.diary.{'won' if won else 'lost'}", name=r.exp.name, total=r.total, goal=r.exp.goal, glory=glory)
     _spawn(_reward(srv, r.clan, glory, note))

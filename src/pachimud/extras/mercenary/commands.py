@@ -2,6 +2,7 @@
 
 I nomi italiani sono alias in `aliases` del decoratore; le regole stanno in `service.py` (`docs/mercenari.md`)."""
 
+from pachimud.extras.mercenary.balance import balance
 from pachimud.api import command
 from pachimud.character.creature import Creature
 from pachimud.extras.mercenary import service
@@ -23,7 +24,7 @@ def hire(character: Creature, *words: str) -> None:
     outcome = service.hire(character, words[0])
     mob = next((m for m in service.hired_by(character) if any(k.startswith(words[0].lower()) for k in m.keywords.lower().split())), None)
     cost = service.hire_cost(mob) if mob is not None and outcome == "hired" else 0
-    character.message(character.t(f"{P}.hire.{outcome}", name=mob.short_description if mob else words[0], cost=cost, max=service.MAX_ONLINE))
+    character.message(character.t(f"{P}.hire.{outcome}", name=mob.short_description if mob else words[0], cost=cost, max=balance.max_online))
 
 
 @command("mercenaries")

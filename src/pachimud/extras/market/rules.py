@@ -6,29 +6,12 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any
 
+from pachimud.extras.market.balance import balance
 from pachimud.object.object import Object
 
 from .schema import MarketProto
 
-MIN_LEVEL = 6
-"""Dal livello 6 si puo' usare il mercato (ruolo 1, assegnato in automatico)."""
-ROLES: tuple[tuple[int, int], ...] = (
-    (6, 0), (11, 700), (16, 1_700), (21, 2_900), (26, 4_400), (31, 6_300), (36, 9_500), (40, 14_500),
-)
-"""Per ruolo 1-8 (Ricercatore, Raffinatori intagliatore/conciatore/forgiatore, Artigiani gioielliere/pellicciaio/fabbro, Mercante):
-livello minimo del personaggio e punti mercato richiesti (tabella 8.5.3)."""
 MERCHANT = 8
-STALL_LIMIT = 25
-"""Oggetti che stanno in una bancarella (8.5.6)."""
-LICENCE_DAYS = 15
-LICENCE_TRANSACTIONS = 5
-"""La licenza di Mercante dura 15 giorni reali e si rinnova con almeno 5 transazioni (8.5.9)."""
-KEEP_LIMIT = 5
-"""Oggetti da mercante che il Mercante puo' trattenere per se' a licenza (8.5.9)."""
-BOARD_HOURS = 4
-"""Le inserzioni si azzerano ogni 4 ore reali (8.5.5)."""
-PRESTIGE = {"collect": 1, "produce": 2, "trade": 5}
-"""Punti prestigio per azione. shortcut: i valori sono nostri, con un solo vincolo: una compravendita pesa piu' di una produzione."""
 
 RAW, PROCESSED, CRAFTED, MERCHANT_GOOD = "raw", "processed", "crafted", "merchant"
 _CATEGORY = {"RAW_MATERIAL": RAW, "PROCESSED_MATERIAL": PROCESSED, "CRAFTED": CRAFTED, "MERCHANT": MERCHANT_GOOD}
@@ -62,7 +45,7 @@ def state_of(market: dict[str, Any]) -> dict[str, Any]:
 
 def role_of(level: int, points: int) -> int:
     """Il ruolo piu' alto (1-8) di cui si hanno livello e punti; 0 sotto il livello 6."""
-    return max((i for i, (lv, pm) in enumerate(ROLES, 1) if level >= lv and points >= pm), default=0)
+    return max((i for i, (lv, pm) in enumerate(balance.roles, 1) if level >= lv and points >= pm), default=0)
 
 
 def next_role(level: int, points: int) -> tuple[int, int, int] | None:
@@ -70,14 +53,14 @@ def next_role(level: int, points: int) -> tuple[int, int, int] | None:
     role = role_of(level, points)
     if role >= MERCHANT:
         return None
-    lv, pm = ROLES[role]
+    lv, pm = balance.roles[role]
     return role + 1, max(0, pm - points), lv
 
 
 def licence_suspended(market: dict[str, Any], now: datetime) -> bool:
     """La licenza e' scaduta e non ci sono ancora le 5 transazioni per rinnovarla (solo il Mercante ne ha una)."""
     lic = market.get("licence")
-    return bool(lic) and now >= datetime.fromisoformat(lic) + timedelta(days=LICENCE_DAYS) and market["traded"] < LICENCE_TRANSACTIONS
+    return bool(lic) and now >= datetime.fromisoformat(lic) + timedelta(days=balance.licence_days) and market["traded"] < balance.licence_transactions
 
 
 def refresh_licence(market: dict[str, Any], role: int, now: datetime) -> None:
@@ -88,7 +71,7 @@ def refresh_licence(market: dict[str, Any], role: int, now: datetime) -> None:
     lic = market.get("licence")
     if not lic:
         market["licence"] = now.isoformat()
-    elif now >= datetime.fromisoformat(lic) + timedelta(days=LICENCE_DAYS) and market["traded"] >= LICENCE_TRANSACTIONS:
+    elif now >= datetime.fromisoformat(lic) + timedelta(days=balance.licence_days) and market["traded"] >= balance.licence_transactions:
         market["best"] = max(market["best"], market["prestige"])
         market.update(prestige=0, traded=0, kept=0, licence=now.isoformat())
 
@@ -96,4 +79,4 @@ def refresh_licence(market: dict[str, Any], role: int, now: datetime) -> None:
 def gain(market: dict[str, Any], action: str, points: int) -> None:
     """Accredita i punti mercato e il prestigio di un'azione (`collect`, `produce`, `trade`)."""
     market["points"] += points
-    market["prestige"] += PRESTIGE[action]
+    market["prestige"] += balance.prestige[action]

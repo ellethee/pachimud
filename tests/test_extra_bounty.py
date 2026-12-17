@@ -14,6 +14,7 @@ from pachimud import registries
 from pachimud.character.character import Character
 from pachimud.command.registry import COMMANDS
 from pachimud.database import migrate
+from pachimud.extras.bounty.balance import balance
 from pachimud.extras import bounty as extension_module
 from pachimud.extras.bounty import service as bounty
 from pachimud.spec import registry as spec_registry
@@ -71,7 +72,7 @@ def test_killing_a_protected_mob_assigns_the_closest_hunter(fake_world: Any) -> 
     made = _world(world)
     c, said = _pg(world, room)
     bounty.on_kill(c, _victim(45))
-    assert [e["vnum"] for e in c.ext["bounty"].data["hunters"]] == [2] and c.ext["bounty"].data["hunters"][0]["amount"] == 45 * bounty.BOUNTY_PER_LEVEL
+    assert [e["vnum"] for e in c.ext["bounty"].data["hunters"]] == [2] and c.ext["bounty"].data["hunters"][0]["amount"] == 45 * balance.bounty_per_level
     assert made[0].ext["bounty_target"] == "Bo" and made[0].room.vnum == 2 and "fight.bounty.assigned" in said[-1]
     bounty.on_kill(c, NS(name="Orco", level=5, levels={}, flags=[], is_mob=True))  # un mob qualunque: nulla
     assert len(c.ext["bounty"].data["hunters"]) == 1
@@ -112,7 +113,7 @@ def test_killing_a_hunter_of_someone_else_calls_the_colleagues(fake_world: Any) 
     c, _ = _pg(world, room)
     bounty.on_kill(other, _victim(20))
     bounty.on_kill(c, made[0])
-    assert len(c.ext["bounty"].data["hunters"]) == 1 and c.ext["bounty"].data["hunters"][0]["amount"] == bounty.REVENGE_LEVEL * bounty.BOUNTY_PER_LEVEL
+    assert len(c.ext["bounty"].data["hunters"]) == 1 and c.ext["bounty"].data["hunters"][0]["amount"] == balance.revenge_level * balance.bounty_per_level
 
 
 def test_dying_by_the_hunter_removes_that_bounty_only(fake_world: Any) -> None:
@@ -155,10 +156,10 @@ def test_ransom_and_hunters_need_the_garrison(fake_world: Any) -> None:
     made[0].is_dead = False
     made[0].ext["bounty_id"] = 1
     COMMANDS["hunters"](c)
-    assert c.gold == 50_000 - bounty.HUNTERS_FEE and "commands.bounty.hunters.header" in said[-2]
+    assert c.gold == 50_000 - balance.hunters_fee and "commands.bounty.hunters.header" in said[-2]
     made[0].is_dead = True
     COMMANDS["ransom"](c)
-    assert c.gold == 50_000 - bounty.HUNTERS_FEE - 20_000 and c.ext["bounty"].data["hunters"] == []
+    assert c.gold == 50_000 - balance.hunters_fee - 20_000 and c.ext["bounty"].data["hunters"] == []
     COMMANDS["ransom"](c)
     assert said[-1].startswith("commands.bounty.ransom.none")
 

@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from pachimud import registries
 from pachimud.character.character import Character
+from pachimud.extras.favor.balance import balance
 from pachimud.extras import favor as extension_module
 from pachimud.extras.favor import service as favor
 from pachimud.extras.favor.schema import Deity, DeityFile
@@ -89,8 +90,8 @@ def test_il_favore_resta_nei_limiti_e_senza_dio_non_cambia(world_pg: Any) -> Non
     c, _, _ = world_pg
     assert favor.change(c, 5) == 0
     favor.choose(c, favor.deities(c.srv)["sole"])
-    assert favor.change(c, 5000) == favor.LIMIT and favor.favor_of(c) == favor.LIMIT
-    assert favor.change(c, -5000) == -2 * favor.LIMIT and favor.favor_of(c) == -favor.LIMIT
+    assert favor.change(c, 5000) == balance.limit and favor.favor_of(c) == balance.limit
+    assert favor.change(c, -5000) == -2 * balance.limit and favor.favor_of(c) == -balance.limit
 
 
 def test_offerta_vale_costo_su_cento_il_doppio_se_gradito_e_ha_attesa(world_pg: Any) -> None:
@@ -100,12 +101,12 @@ def test_offerta_vale_costo_su_cento_il_doppio_se_gradito_e_ha_attesa(world_pg: 
     rock = NS(keywords="sasso", cost=10_000, short_description="un sasso", proto=NS(object_type="ROCK"))
     c.inventory.extend([sword, rock])
     assert favor.offer_value(sword, favor.deity_of(c)) == 14  # type: ignore[arg-type]
-    assert favor.offer_value(rock, favor.deity_of(c)) == favor.OFFER_MAX  # type: ignore[arg-type]
+    assert favor.offer_value(rock, favor.deity_of(c)) == balance.offer_max  # type: ignore[arg-type]
     cmd().tribute(c, "spada")
     assert favor.favor_of(c) == 14 and sword not in c.inventory
     cmd().tribute(c, "sasso")
     assert favor.favor_of(c) == 14 and rock in c.inventory and "tribute.wait" in said[-1]
-    c.ext["favor"].offered_at -= favor.OFFER_WAIT
+    c.ext["favor"].offered_at -= balance.offer_wait
     cmd().tribute(c, "sasso")
     assert favor.favor_of(c) == 34
 
@@ -127,14 +128,14 @@ def test_uccisioni_cambiano_il_favore_secondo_allineamento_e_vnum(world_pg: Any)
     c, _, _ = world_pg
     favor.choose(c, favor.deities(c.srv)["sole"])
     favor.on_kill(c, _victim(alignment=-800))
-    assert favor.favor_of(c) == favor.KILL_ENEMY
+    assert favor.favor_of(c) == balance.kill_enemy
     favor.on_kill(c, _victim(alignment=800))
-    assert favor.favor_of(c) == favor.KILL_ENEMY + favor.KILL_ALLY
+    assert favor.favor_of(c) == balance.kill_enemy + balance.kill_ally
     favor.on_kill(c, _victim(alignment=0, vnum=77))
     favor.on_kill(c, _victim(alignment=0, vnum=1))
-    assert favor.favor_of(c) == 2 * favor.KILL_ENEMY + favor.KILL_ALLY
+    assert favor.favor_of(c) == 2 * balance.kill_enemy + balance.kill_ally
     favor.on_kill(c, NS(is_mob=False, alignment=-800, vnum=0))  # un giocatore ucciso non conta
-    assert favor.favor_of(c) == 2 * favor.KILL_ENEMY + favor.KILL_ALLY
+    assert favor.favor_of(c) == 2 * balance.kill_enemy + balance.kill_ally
 
 
 def test_ogni_ora_il_favore_si_avvicina_a_zero(world_pg: Any) -> None:
@@ -191,7 +192,7 @@ def test_vincolo_di_allineamento_alla_scelta_e_spostamento_con_le_uccisioni(worl
     cmd().devote(c, "ombra")
     assert favor.deity_of(c).id == "ombra"  # type: ignore[union-attr]
     favor.on_kill(c, _victim(alignment=800))  # buono ucciso: gradito, allineamento verso il male
-    assert c.alignment == -410 and favor.favor_of(c) == favor.KILL_ENEMY
+    assert c.alignment == -410 and favor.favor_of(c) == balance.kill_enemy
     favor.on_kill(c, _victim(alignment=-800))  # malvagio ucciso: sgradito, allineamento verso il bene
     assert c.alignment == -400
     c.alignment = -995

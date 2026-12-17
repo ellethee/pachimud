@@ -19,7 +19,7 @@ from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 import yaml
 from pydantic import BaseModel
@@ -35,6 +35,9 @@ MODELS: dict[str, type[BaseModel]] = {}
 """I cataloghi registrati: nome -> modello del file (per `validate` e `pachimud json-schema`)."""
 _installers: dict[str, list[Callable[[Any], None]]] = {}
 _roots: list[Path] = [PACKAGED_DEFINITIONS]
+_bases: dict[str, list[Path]] = {}
+"""Per i cataloghi delle estensioni, la cartella che ne porta i valori di serie: vale come primo strato anche se non e' fra quelli applicati."""
+M = TypeVar("M", bound=BaseModel)
 
 
 def files(name: str, roots: Iterable[Path]) -> list[Path]:
@@ -56,7 +59,8 @@ def _parsed(path: str, _mtime_ns: int) -> Any:
 def read(name: str, roots: Iterable[Path]) -> dict[str, Any]:
     """Il catalogo `name` fuso da tutti gli strati, non ancora validato."""
     data: dict[str, Any] = {}
-    for path in files(name, roots):
+    base = _bases.get(name, [])
+    for path in files(name, [*base, *(r for r in roots if Path(r).resolve() not in base)]):
         layer = parse(path)
         if not isinstance(layer, dict):
             raise ValueError(f"{path}: atteso un elenco di sezioni (chiave: valore)")
@@ -70,6 +74,22 @@ def register(name: str, model: type[BaseModel], install: Callable[[Any], None]) 
     MODELS[name] = model
     _installers.setdefault(name, []).append(install)
     install(model.model_validate(read(name, _roots)))
+
+
+def settings(name: str, model: type[M], definitions_path: Path) -> M:
+    """I numeri di gioco di un'estensione: registra il catalogo `name`, con i valori di serie in `<definitions_path>/tables/<name>.yaml`,
+    e ritorna l'istanza in vigore, aggiornata sul posto a ogni `apply_tables` (un mondo cambia i valori con un suo `tables/<name>.yaml`)."""
+    _bases[name] = [Path(definitions_path).resolve()]
+    current = model.model_validate(read(name, []))
+
+    def install(value: M) -> None:
+        """Copia i valori nuovi nell'istanza che l'estensione tiene."""
+        for field in model.model_fields:
+            setattr(current, field, getattr(value, field))
+
+    _installers.pop(name, None)  # il modulo ricaricato sostituisce il suo, non ne aggiunge un altro
+    register(name, model, install)
+    return current
 
 
 def apply_tables(roots: Iterable[Path] | None = None) -> None:

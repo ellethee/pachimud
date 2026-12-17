@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pachimud.extras.market.balance import balance
 from pachimud.common.helpers.local_text import text_for
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -238,7 +239,7 @@ async def _keep(ch: Character, args: tuple[str, ...]) -> None:
 async def _stall(ch: Character, args: tuple[str, ...]) -> None:
     """`market stall`: la propria bancarella."""
     items = service.stall(ch)
-    ch.tell(ch.t(f"{P}.stall.header", n=len(items), limit=rules.STALL_LIMIT),
+    ch.tell(ch.t(f"{P}.stall.header", n=len(items), limit=balance.stall_limit),
             *(_stall_line(ch, i, o) for i, o in enumerate(items, 1)))
 
 
@@ -262,8 +263,8 @@ async def _stats(ch: Character, args: tuple[str, ...]) -> None:
               ch.t(f"{P}.stats.activity", **m["stats"])]
     if m.get("licence"):
         state = "suspended" if rules.licence_suspended(m, service.now()) else "active"
-        lines.append(ch.t(f"{P}.stats.licence_{state}", since=m["licence"][:10], done=m["traded"], need=rules.LICENCE_TRANSACTIONS,
-                          kept=m["kept"], keep=rules.KEEP_LIMIT))
+        lines.append(ch.t(f"{P}.stats.licence_{state}", since=m["licence"][:10], done=m["traded"], need=balance.licence_transactions,
+                          kept=m["kept"], keep=balance.keep_limit))
     ch.tell(*lines)
 
 

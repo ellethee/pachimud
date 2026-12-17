@@ -1,0 +1,7 @@
+# Numeri di gioco dell'estensione `favor`. Un mondo li cambia con un suo `definitions/tables/favor.yaml` che contiene solo le righe da cambiare.
+limit: 1000  # il favore sta fra -limit e +limit
+offer_wait: 600  # secondi fra due offerte dello stesso personaggio
+offer_max: 20  # favore massimo di una sola offerta, prima del raddoppio
+kill_enemy: 2  # favore per un nemico della divinita' ucciso
+kill_ally: -5  # favore per un alleato della divinita' ucciso
+align_band: 350  # un mob e' buono da questo allineamento in su, malvagio da -questo in giu'

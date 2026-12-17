@@ -1,0 +1,3 @@
+# Numeri di gioco dell'estensione `expedition`. Un mondo li cambia con un suo `definitions/tables/expedition.yaml` che contiene solo le righe da cambiare.
+circle: 2  # lancia e chiude chi ha livello sociale fino a questo (Cerchio di Comando)
+min_scalps: 5  # scalpi propri perche' chiudere la spedizione conti per l'obiettivo

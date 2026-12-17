@@ -1,0 +1,5 @@
+# Numeri di gioco dell'estensione `invasion`. Un mondo li cambia con un suo `definitions/tables/invasion.yaml` che contiene solo le righe da cambiare.
+max_scalps: 10000  # scalpi che un personaggio puo' avere
+killer_bonus: 0.2  # quota in piu' a chi da' il colpo di grazia
+reforge_min_level: 11  # livello minimo di un oggetto da riforgiare
+march_every: 4  # secondi fra due passi degli invasori verso le stanze d'assedio

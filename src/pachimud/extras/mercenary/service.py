@@ -11,6 +11,7 @@ from itertools import cycle, islice
 from math import ceil
 from typing import TYPE_CHECKING, Any
 
+from pachimud.extras.mercenary.balance import balance
 from pachimud.character.creature import is_mob
 from pachimud.api import apply_affect
 from pachimud.character.category import CATEGORIES, average_level, category  # noqa: F401 - `category` e' riesportata ai test
@@ -24,21 +25,12 @@ if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
 
 P = "mercenary"
-MAX_HOURS = 100
-"""Ore-mud di servizio al massimo."""
-TAX_HOURS = 2
-"""La tassa di assoldo all'agenzia, in ore di servizio del mercenario (una tantum)."""
-MAX_ONLINE = 5
-"""Si assolda solo se i giocatori collegati della propria categoria sono al massimo tanti."""
 HIRED = "mercenary_hired"
 """Chiave di `Mob.ext` con lo stato di un mercenario assoldato: `{"owner": nome, "hours": ore gia' passate, "cost": costo orario}`."""
 GENERATED = "mercenary_generated"
 """Chiave di `Mob.ext` dei mercenari nati dalla rotazione dell'agenzia (non assoldati, a fine turno se ne vanno)."""
 AGENCY_HOURS = "agency_hours"
 """Chiave di `Mob.ext` dell'agente: ore-mud passate dall'ultima rotazione (il campo `agency:` e' in `Mob.ext["agency"]`)."""
-MAX_LEVEL = 70
-OBJECTIVE_HOURS = 30
-"""COMMITTENTE: ore-mud di servizio del mercenario per contare l'assoldo. shortcut: l'esperienza del mercenario e il livello adepto non si controllano."""
 
 
 def online_same_category(ch: Creature) -> int:
@@ -90,7 +82,7 @@ def own_lines(who: Creature) -> list[str]:
     if not mine:
         return [who.t("mercenary.mine.none")]
     return [who.t("mercenary.mine.header")] + [
-        who.t("mercenary.mine.line", name=m.short_description, level=m.level, cost=m.ext[HIRED]["cost"], left=MAX_HOURS - m.ext[HIRED]["hours"]) for m in mine]
+        who.t("mercenary.mine.line", name=m.short_description, level=m.level, cost=m.ext[HIRED]["cost"], left=balance.max_hours - m.ext[HIRED]["hours"]) for m in mine]
 
 
 def top_level(srv: Any) -> int:
@@ -106,7 +98,7 @@ def rotate(srv: Any, agent: Mob) -> int:
         return 0
     for old in [m for m in agent.room.characters_present if is_mob(m) and getattr(m, "ext", {}).get(GENERATED) and not hired_state(m)]:
         extract_mob(old)
-    level, made = min(MAX_LEVEL, top + proto.level_bonus), 0
+    level, made = min(balance.max_level, top + proto.level_bonus), 0
     for vnum in islice(cycle(random.sample(proto.pool, len(proto.pool))), proto.slots + len(proto.pool)):  # un vnum inesistente non toglie un posto
         if made == proto.slots:
             break
@@ -123,7 +115,7 @@ def rotate(srv: Any, agent: Mob) -> int:
 
 def hire_cost(mob: Mob) -> int:
     """Quanto si paga subito: la prima ora piu' la tassa di assoldo."""
-    return mob.ext["mercenary"].cost * (1 + TAX_HOURS)
+    return mob.ext["mercenary"].cost * (1 + balance.tax_hours)
 
 
 def hire(ch: Creature, word: str) -> str:
@@ -131,7 +123,7 @@ def hire(ch: Creature, word: str) -> str:
 
     if agent_in_room(ch) is None:
         return "no_agency"
-    if online_same_category(ch) > MAX_ONLINE:
+    if online_same_category(ch) > balance.max_online:
         return "too_many_players"
     mob = next((m for m in available(ch) if any(k.startswith(word.lower()) for k in m.keywords.lower().split())), None)
     if mob is None:
@@ -173,11 +165,11 @@ def hour(srv: Any) -> None:
         assert state is not None
         owner = owners.get(state["owner"])
         state["hours"] += 1
-        if state["hours"] == OBJECTIVE_HOURS and owner is not None:
+        if state["hours"] == balance.objective_hours and owner is not None:
             objectives.add(owner, "mercenary_hires")  # COMMITTENTE
         if owner is None:
             dismiss(mob)
-        elif state["hours"] >= MAX_HOURS:
+        elif state["hours"] >= balance.max_hours:
             dismiss(mob, "expired")
         elif owner.gold < state["cost"]:
             dismiss(mob, "no_money")

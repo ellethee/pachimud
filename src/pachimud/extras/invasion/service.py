@@ -13,6 +13,7 @@ from logging import getLogger
 from random import Random, choice, randint, sample
 from typing import TYPE_CHECKING, Any
 
+from pachimud.extras.invasion.balance import balance
 from pachimud.config import load_yaml
 from pachimud.config.schema.pachimud import InvasionsConfig
 
@@ -33,11 +34,6 @@ if TYPE_CHECKING:
 
 log = getLogger(__name__)
 P = "invasion"
-MAX_SCALPS = 10_000
-"""Scalpi accumulabili al massimo da un personaggio."""
-KILLER_BONUS = 0.2
-"""Quota dell'invasore in piu' per chi da' il colpo di grazia: con 2 personaggi 0.60/0.40 come nell'esempio di riferimento (con 7 viene
-0.31/0.11 contro 0.28/0.02: i valori di riferimento sono «puramente indicativi»)."""
 SPARED_CATEGORIES = ("newbie", "chump")
 """Novizi e campioni: gli invasori li ignorano (se non attaccano per primi)."""
 
@@ -201,8 +197,6 @@ def start(srv: Any, event: Event) -> None:
     announce(srv, "started", zone=inv.name)
 
 
-MARCH_EVERY = 4
-"""Ogni quanti secondi gli invasori di un assedio fanno un passo verso le stanze da occupare."""
 
 
 def besieged(event: Event, inv: Invasion) -> int:
@@ -237,11 +231,11 @@ def finish(srv: Any, event: Event, lost: bool = False) -> None:
 
 
 def award(ch: Character, fraction: float) -> int:
-    """Aggiunge a `ch` la frazione guadagnata alla rimanenza e gli assegna gli scalpi interi (al massimo `MAX_SCALPS`); ritorna quanti."""
+    """Aggiunge a `ch` la frazione guadagnata alla rimanenza e gli assegna gli scalpi interi (al massimo `balance.max_scalps`); ritorna quanti."""
 
     st = ch.ext["invasion"]
     total = st.scalp_fraction + fraction
-    whole = max(0, min(int(total), MAX_SCALPS - st.scalps))
+    whole = max(0, min(int(total), balance.max_scalps - st.scalps))
     st.scalp_fraction = total - int(total)
     st.invasions_joined = cap_counter(st.invasions_joined + 1, "invasions_joined", ch.name)  # colonne a 32 bit
     objectives.add(ch, "invasion_defences")  # VIGILANTE
@@ -257,7 +251,7 @@ def award(ch: Character, fraction: float) -> int:
 
 def on_kill(killer: Any, victim: Any) -> None:
     """Un invasore e' morto: ogni giocatore del gruppo di chi l'ha ucciso, presente in stanza, ne ha una frazione di scalpo in parti uguali,
-    con una quota in piu' per chi ha dato il colpo di grazia (`KILLER_BONUS`)."""
+    con una quota in piu' per chi ha dato il colpo di grazia (`balance.killer_bonus`)."""
 
     tag = getattr(victim, "ext", {}).get("invasion")
     who = responsible(killer)
@@ -266,9 +260,9 @@ def on_kill(killer: Any, victim: Any) -> None:
     event, scalps = tag
     members = [m for m in (group_members(who) if who.grouped else []) if isinstance(m, Character) and m.player is not None and m is not who]
     n = len(members) + 1
-    event.earned[who.name] = event.earned.get(who.name, 0.0) + scalps * (1 / n + (1 - 1 / n) * KILLER_BONUS)
+    event.earned[who.name] = event.earned.get(who.name, 0.0) + scalps * (1 / n + (1 - 1 / n) * balance.killer_bonus)
     for m in members:
-        event.earned[m.name] = event.earned.get(m.name, 0.0) + scalps * (1 - KILLER_BONUS) / n
+        event.earned[m.name] = event.earned.get(m.name, 0.0) + scalps * (1 - balance.killer_bonus) / n
 
 
 def is_spared(ch: Any) -> bool:
@@ -298,7 +292,7 @@ def _advance(srv: Any, event: Event, inv: Invasion | None, cfg: Any, sec: int) -
         finish(srv, event, lost=True)  # l'assedio e' riuscito
     elif event.phase == "active" and (sec >= event.end or not alive(event)):
         finish(srv, event)
-    elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and sec % MARCH_EVERY == 0:
+    elif event.phase == "active" and inv is not None and inv.proto.siege_rooms and sec % balance.march_every == 0:
         march(event, inv)
 
 

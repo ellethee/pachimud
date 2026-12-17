@@ -4,6 +4,7 @@ Le regole stanno in `service.py`; i nomi italiani sono alias in `aliases` del de
 
 from __future__ import annotations
 
+from pachimud.extras.bounty.balance import balance
 from pachimud.api import command
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -50,9 +51,9 @@ def hunters(character: Creature, *words: str) -> None:
     entries = bounty.state(ch)["hunters"]
     if not entries:
         ch.message(ch.t(f"{P}.hunters.none"))
-    elif ch.gold < bounty.HUNTERS_FEE:
-        ch.message(ch.t(f"{P}.hunters.fee", fee=bounty.HUNTERS_FEE))
+    elif ch.gold < balance.hunters_fee:
+        ch.message(ch.t(f"{P}.hunters.fee", fee=balance.hunters_fee))
     else:
-        ch.gold -= bounty.HUNTERS_FEE
+        ch.gold -= balance.hunters_fee
         names = {m.ext.get("bounty_id"): m.name for m in bounty.hunters_of(ch)}
         ch.tell(ch.t(f"{P}.hunters.header"), *(ch.t(f"{P}.hunters.line", hunter=names.get(e["id"], "?"), amount=e["amount"], victim=e["victim"]) for e in entries))
