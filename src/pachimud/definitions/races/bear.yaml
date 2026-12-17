@@ -13,3 +13,4 @@ parts:
   - BIPED
   - CLAWS
   - FANGS
+kinds: [animal]

@@ -29,9 +29,8 @@ def test_testi_degli_effetti() -> None:
     assert _skill("bless").message("room", "it") == "Gli Dei sono ora con {target}."
     assert _skill("sanctuary").message("wear_off", "it") == "L'aura bianca intorno al tuo corpo si dissolve."
     assert _skill("shield").message("target", "it") == "Vieni circondat{sexend} da uno scudo di forza."
-    dispel = _skill("dispel_magic")
-    assert dispel.message("effect.SILENCE", "it") == "Puoi nuovamente parlare adesso."
-    assert dispel.message("room.SANCTUARY", "it") == "L'aura bianca attorno a {target} svanisce."
+    assert _skill("silence").message("dispelled", "it") == "Puoi nuovamente parlare adesso."
+    assert _skill("sanctuary").message("dispelled.room", "it") == "L'aura bianca attorno a {target} svanisce."
 
 
 def test_pre_avviso_di_scadenza() -> None:

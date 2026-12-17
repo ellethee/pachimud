@@ -22,7 +22,11 @@ effects:
   unless_affected:
   - GLOBE_DARKNESS
   already_to: caster
+dispellable: true
 messages:
+  dispelled:
+    it: Il tuo globo di oscurita' svanisce.
+    en: Your darkness globe vanishes.
   name:
     it: Globo di tenebra
     en: globe of darkness

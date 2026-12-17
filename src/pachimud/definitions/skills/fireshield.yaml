@@ -23,7 +23,15 @@ effects:
   duration: 3
   unless_affected:
   - FIRESHIELD
+dispellable:
+  angers: true
 messages:
+  dispelled:
+    it: Non ti senti piu' infiammat{sexend}.
+    en: You don't feel so fiery anymore.
+  dispelled.room:
+    it: Lo scudo di fuoco attorno a {target} svanisce.
+    en: The fiery aura around {target}'s body fades.
   name:
     it: Scudo infuocato
     en: fireshield

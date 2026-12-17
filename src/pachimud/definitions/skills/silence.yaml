@@ -23,7 +23,12 @@ effects:
   duration: level
   save: spell
   join: true
+dispellable:
+  always: true
 messages:
+  dispelled:
+    it: Puoi nuovamente parlare adesso.
+    en: You don't feel so quiet anymore.
   name:
     it: Silenzio
     en: silence

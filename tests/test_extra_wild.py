@@ -158,7 +158,7 @@ def test_steed_call_works_in_the_wild(wild: Any, world: Any, monkeypatch: pytest
     srv.mob_manager = NS(mobs=srv.mobs, mobs_protos={61: NS(short_description="un destriero", keywords="destriero cavallo", level=10)},
                          get_new_instance=lambda v: make_mob(world, 1, name="Destriero", race_id="horse", vnum=v))
     hero = player(world, 1)
-    hero.personal_mounts = {"owned": [{"mob": 61, "name": "", "color": "marrone", "dead": False, "parked": None, "hp": None, "mv": None}], "active": None}
+    hero.personal_mounts = {"owned": [{"mob": 61, "name": "", "color": "brown", "dead": False, "parked": None, "hp": None, "mv": None}], "active": None}
     say = lambda *w: (hero.said.clear(), COMMANDS[w[0]](hero, *w[1:]), list(hero.said))[2]  # noqa: E731
     assert say("steed", "call", "destriero") == ["commands.mounts.steed.call.not_here"]
     hero.room = wild.rooms[700101]

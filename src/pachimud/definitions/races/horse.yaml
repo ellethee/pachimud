@@ -9,3 +9,5 @@ form:
 parts:
   - QUADRUPED
   - TAIL
+kinds: [animal]
+rideable: true

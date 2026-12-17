@@ -68,3 +68,4 @@ class_skills:  # percentuali di partenza delle competenze di una classe (il ladr
     backstab: 10
     pick_lock: 10
 order: 5  # posizione nella scelta della razza
+kinds: [people]

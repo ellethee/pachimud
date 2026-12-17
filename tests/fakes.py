@@ -11,3 +11,19 @@ class NS(SimpleNamespace, Any):
     I test usano il duck typing apposta (basta qualche attributo); senza questo ogni chiamata
     avrebbe bisogno di un `# type: ignore[arg-type]`.
     """
+
+
+_RACES: dict[str, Any] = {}
+
+
+def races() -> dict[str, Any]:
+    """Le razze per i mondi finti: quelle di serie, piu' alcune che di serie non esistono e servono ai test sulle loro proprieta'."""
+    from pachimud.character.race.base_race import BaseRace
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+
+    if not _RACES:
+        _RACES.update({p.stem: BaseRace.load_from_yaml(p) for p in (PACKAGED_DEFINITIONS / "races").glob("*.yaml")})
+        extra = {"demon": ("demon",), "devil": ("demon",), "veggie": ("veggie",), "tree": ("veggie",)}
+        _RACES.update({k: BaseRace(race_id=k, kinds=v) for k, v in extra.items()})
+        _RACES["fish"] = BaseRace(race_id="fish", kinds=("animal",), aquatic=True)
+    return dict(_RACES)

@@ -11,3 +11,4 @@ form:
 parts:
   - CANINE
   - TAIL
+kinds: [animal]

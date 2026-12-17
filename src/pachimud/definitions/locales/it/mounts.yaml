@@ -1,4 +1,10 @@
 mounts:
+  color:
+    brown: "marrone"
+    black: "nero"
+    white: "bianco"
+    grey: "grigio"
+    bay: "baio"
   died: "La tua cavalcatura {name} è morta! Puoi riacquistarla dallo stalliere."
   insured_died: "La tua cavalcatura {name} è morta, ma era assicurata: la ritrovi alla stalla con i suoi finimenti."
   rent_died: "La cavalcatura che avevi in affitto, {name}, è morta."

@@ -1,7 +1,8 @@
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from pachimud.character.race.kinds import Kind
 from pachimud.character.schema.stats import Stats
 
 
@@ -62,3 +63,19 @@ class LoaderRace(BaseModel):
     """Punti ferita in piu' al primo livello (mezzo gigante: 15)."""
     move_modifier: int = 0
     """Ritocco al movimento massimo (`move_limit`: nano -35, elfo +20)."""
+    kinds: list[Kind] = []
+    """Le categorie della razza: contano per `consider <tipo>` e per le magie che valgono solo su animali, non morti..."""
+    rideable: bool = False
+    """I mob di questa razza si possono cavalcare."""
+    dragon: bool = False
+    """E' un drago: cavalcarlo e' una prova di volonta' e ucciderlo conta per l'obiettivo dei cacciatori di draghi."""
+    always_evil: bool = False
+    """L'allineamento resta -1000, qualunque cosa faccia."""
+    hunt_multiplier: int = Field(default=1, ge=1)
+    """Moltiplica la distanza a cui si seguono le tracce (elfo: 2), come quello delle classi."""
+    aquatic: bool = False
+    """Un mob di questa razza non esce dall'acqua."""
+    web_immune: bool = False
+    """La ragnatela di `web` non fa nulla."""
+    withers_in_sun: bool = False
+    """`sunray` fa il danno pieno, anche a chi supera il tiro salvezza."""

@@ -17,7 +17,15 @@ effects:
 - type: affect
   name: SANCTUARY
   duration: 3 + (level // 51) * (level - 3)
+dispellable:
+  angers: true
 messages:
+  dispelled:
+    it: Non ti senti piu' cosi' invulnerabile.
+    en: You don't feel so invulnerable anymore.
+  dispelled.room:
+    it: L'aura bianca attorno a {target} svanisce.
+    en: The white glow around {target}'s body fades.
   name:
     it: Santificazione
     en: sanctuary

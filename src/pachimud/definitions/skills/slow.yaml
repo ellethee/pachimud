@@ -21,7 +21,12 @@ effects:
   duration: level
   unless_affected:
   - SLOW
+dispellable:
+  always: true
 messages:
+  dispelled:
+    it: Riprendi a muoverti ad una velocita' normale.
+    en: You don't feel so slow anymore.
   name:
     it: Lentezza
     en: slow

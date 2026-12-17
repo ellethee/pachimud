@@ -22,7 +22,11 @@ effects:
   apply:
     ac: -20
   annul: false
+dispellable: true
 messages:
+  dispelled:
+    it: Non ti senti piu' cosi' ben protett{sexend}.
+    en: You don't feel so well protected.
   name:
     it: Armatura
     en: armor

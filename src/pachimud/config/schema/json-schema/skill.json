@@ -210,6 +210,16 @@
         "kind": {
           "anyOf": [
             {
+              "enum": [
+                "animal",
+                "veggie",
+                "demon",
+                "reptile",
+                "undead",
+                "giant",
+                "people",
+                "other"
+              ],
               "type": "string"
             },
             {
@@ -245,6 +255,16 @@
         "kind": {
           "anyOf": [
             {
+              "enum": [
+                "animal",
+                "veggie",
+                "demon",
+                "reptile",
+                "undead",
+                "giant",
+                "people",
+                "other"
+              ],
               "type": "string"
             },
             {
@@ -301,6 +321,24 @@
       "title": "Dispel",
       "type": "object"
     },
+    "Dispellable": {
+      "additionalProperties": false,
+      "description": "Come `dispel magic` toglie gli effetti di una magia. I testi sono `messages.dispelled` (al bersaglio; se manca, `wear_off`)\ne, se c'e', `messages.\"dispelled.room\"` (alla stanza).",
+      "properties": {
+        "always": {
+          "default": false,
+          "title": "Always",
+          "type": "boolean"
+        },
+        "angers": {
+          "default": false,
+          "title": "Angers",
+          "type": "boolean"
+        }
+      },
+      "title": "Dispellable",
+      "type": "object"
+    },
     "Growth": {
       "additionalProperties": false,
       "description": "I parametri dell'handler `growth`; l'effetto messo sul bersaglio e' quello di `affects:`.",
@@ -308,6 +346,16 @@
         "kind": {
           "anyOf": [
             {
+              "enum": [
+                "animal",
+                "veggie",
+                "demon",
+                "reptile",
+                "undead",
+                "giant",
+                "people",
+                "other"
+              ],
               "type": "string"
             },
             {
@@ -679,6 +727,18 @@
         }
       ],
       "default": null
+    },
+    "dispellable": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/Dispellable"
+        }
+      ],
+      "default": false,
+      "title": "Dispellable"
     },
     "appraise": {
       "anyOf": [

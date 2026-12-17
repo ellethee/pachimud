@@ -20,7 +20,11 @@ effects:
   duration: level * 2
   unless_affected:
   - TRUE_SIGHT
+dispellable: true
 messages:
+  dispelled:
+    it: Il tuo sguardo e' meno acuto.
+    en: You feel less keen.
   name:
     it: Seconda vista
     en: true sight

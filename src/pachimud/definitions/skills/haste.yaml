@@ -23,7 +23,12 @@ effects:
   hold_immune: true
   unless_affected:
   - HASTE
+dispellable:
+  always: true
 messages:
+  dispelled:
+    it: I tuoi ritmi vitali rallentano.
+    en: You don't feel so fast anymore.
   name:
     it: Velocità
     en: haste

@@ -28,7 +28,11 @@ effects:
 - type: object_flags
   flags:
   - INVISIBLE
+dispellable: true
 messages:
+  dispelled:
+    it: Ti senti ora espost{sexend}.
+    en: You feel exposed.
   name:
     it: Invisibilità
     en: invisibility

@@ -22,7 +22,11 @@ effects:
   unless_affected:
   - GLOBE_MINOR_INV
   already_to: caster
+dispellable: true
 messages:
+  dispelled:
+    it: Il tuo globo protettivo minore svanisce.
+    en: You see your globe of protection vanish.
   name:
     it: Invulnerabilità minore
     en: globe of minor invulnerability

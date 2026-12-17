@@ -12,3 +12,4 @@ parts:
   - CANINE
   - CLAWS
   - TAIL
+kinds: [animal]

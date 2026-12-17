@@ -1,6 +1,6 @@
 """Magie di utilita': protezioni, scudi, potenziamenti, danno, fascino, utilita'."""
 
-from fakes import NS
+from fakes import NS, races
 from typing import Any
 
 import pytest
@@ -267,6 +267,7 @@ def charmer(world: Any, room: Any, monkeypatch: Any, level: int = 30) -> Charact
     pg.room = room
     room.echo = lambda *a, **k: None
     monkeypatch.setattr(Mob, "race_def", property(lambda self: None))
+    monkeypatch.setattr(followers, "is_kind", lambda who, kind: kind in races()[who.race_id].kinds)  # la razza e' tolta, le categorie no
     monkeypatch.setattr(followers, "saves_spell", lambda who, kind: False)
     return pg
 

@@ -23,7 +23,11 @@ effects:
   duration: 10
   apply:
     hitroll: 1
+dispellable: true
 messages:
+  dispelled:
+    it: Ti senti meno aiutat{sexend} dagli Dei.
+    en: You feel less aided.
   name:
     it: Aiuto divino
     en: aid

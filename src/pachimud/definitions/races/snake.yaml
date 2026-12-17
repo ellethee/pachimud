@@ -19,3 +19,4 @@ form:
 parts:
   - REPTILE
   - FANGS
+kinds: [animal, reptile]

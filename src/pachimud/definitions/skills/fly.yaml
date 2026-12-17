@@ -22,7 +22,11 @@ effects:
   duration: level + 3
   unless_affected:
   - FLYING
+dispellable: true
 messages:
+  dispelled:
+    it: Non ti senti piu' legger{sexend} come l'aria.
+    en: You don't feel lighter than air anymore.
   name:
     it: Volo
     en: fly

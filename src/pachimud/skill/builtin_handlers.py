@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pachimud.character.creature import has_skills, is_player
 from pachimud.character.saving import LOW_IMMORTAL, is_immortal, saves_spell
@@ -11,6 +11,7 @@ from pachimud.fight.combat import damage, everyone, hit_or_miss
 from pachimud.skill.effects import _area, _group_mates, _tell
 from pachimud.skill.expr import evaluate
 from pachimud.skill.handlers import spell_handler
+from pachimud.skill.schema.loader_skill import Dispellable
 from pachimud.fight.combat import stop_all_fighting_with
 from pachimud.weather import get_weather
 from pachimud.weather.state import SKY_RAINING
@@ -112,7 +113,7 @@ def dispel(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
     spec = skill.dispel
     assert spec is not None  # lo garantisce lo schema
     victim = target
-    if not spec.matches(victim.race_id):
+    if not spec.matches(victim):
         _wmsg(skill, "laugh", caster, victim)
         return
     side = -1 if spec.against == "evil" else 1
@@ -211,39 +212,34 @@ def remove_curse(skill: LoaderSkill, caster: Creature, target: Creature, level: 
         caster.alignment += 2
 
 
-DISPEL_ORDER: tuple[tuple[str, bool], ...] = (
-    ("INVISIBLE", False), ("DETECT_INVIS", False), ("DETECT_EVIL", False), ("DETECT_MAGIC", False), ("SENSE_LIFE", False),
-    ("SANCTUARY", False), ("PROTECT_EVIL", False), ("INFRARED", False), ("SLEEP", False), ("CHARM", False), ("WEAKNESS", False),
-    ("STRENGTH", False), ("ARMOR", False), ("DETECT_POISON", False), ("BLESS", False), ("FLYING", False), ("WATER_BREATH", False),
-    ("FIRESHIELD", False), ("FAERIE_FIRE", False), ("SILENCE", True), ("HASTE", True), ("SLOW", True), ("BARKSKIN", True),
-    ("AID", False), ("SHIELD", False), ("TRUE_SIGHT", False), ("GLOBE_DARKNESS", False), ("GLOBE_MINOR_INV", False),
-    ("GLOBE_MAJOR_INV", False), ("PROT_ENERGY_DRAIN", False), ("PROT_DRAGON_BREATH", False),
-)
-"""Gli effetti che `dispel magic` sa togliere, in ordine; `True`: li toglie senza tiro salvezza (stone skin,
-curse, cecita', paralisi, veleno e le protezioni elementali no)."""
-_AGGRESSIVE = ("SANCTUARY", "FIRESHIELD")
-"""Chi ha questi effetti, se e' un mob che non combatte, attacca chi li dissolve."""
-_ROOM_TEXT = ("SANCTUARY", "FIRESHIELD", "FAERIE_FIRE")
-"""Gli effetti che, dissolti, hanno anche un testo per la stanza."""
+def _dispellable(manager: Any) -> dict[str, tuple[LoaderSkill, Dispellable]]:
+    """Gli effetti che `dispel magic` sa togliere: per nome, la prima magia `dispellable` che lo mette e le sue regole."""
+    found: dict[str, tuple[LoaderSkill, Dispellable]] = {}
+    for skill in manager.skills.values() if manager is not None else ():
+        if skill.dispellable is False:
+            continue
+        rules = Dispellable() if skill.dispellable is True else skill.dispellable
+        for name in skill.affect_names():
+            found.setdefault(name, (skill, rules))
+    return found
 
 
 def _dispel_all(caster: Creature, victim: Creature, sure: bool) -> None:
-    """Toglie da `victim` gli effetti di `DISPEL_ORDER`: tutti se `sure` (chi lancia e' almeno del suo
-    livello), altrimenti solo quando il tiro salvezza fallisce, uno per uno; silence, haste, slow e barkskin sempre. Ognuno ha il
-    suo testo (`skill:dispel_magic.effect.<NOME>`); un mob che non combatte e aveva sanctuary o fireshield attacca chi lo dissolve."""
-
-    for name, always in DISPEL_ORDER:
+    """Toglie da `victim` gli effetti delle magie `dispellable`: tutti se `sure` (chi lancia e' almeno del suo livello), altrimenti
+    solo quando il tiro salvezza fallisce, uno per uno; quelli con `always` sempre."""
+    for name, (skill, rules) in _dispellable(getattr(caster.srv, "skill_manager", None)).items():
         if name not in victim.affects:
             continue
-        if always or sure or not saves_spell(victim, "spell"):
+        if rules.always or sure or not saves_spell(victim, "spell"):
             revert_affect(victim, name)
             if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= LOW_IMMORTAL:  # SCACCIA MAGICO
-
                 objectives.add(caster, "sanctuary_dispels")
-            victim.message(victim.t(f"skill:dispel_magic.effect.{name}"))
-            if name in _ROOM_TEXT:
-                victim.room.echo(f"skill:dispel_magic.room.{name}", exclude=[victim], target=victim.name)
-        if name in _AGGRESSIVE and victim is not caster and victim.is_mob and attackers(victim) < 6 and victim.fighting is None:
+            key = next((k for k in ("dispelled", "wear_off") if skill.message(k) is not None), None)
+            if key is not None:
+                victim.message(victim.t(f"skill:{skill.skill_id}.{key}"))
+            if skill.message("dispelled.room") is not None:
+                victim.room.echo(f"skill:{skill.skill_id}.dispelled.room", exclude=[victim], target=victim.name)
+        if rules.angers and victim is not caster and victim.is_mob and attackers(victim) < 6 and victim.fighting is None:
             set_fighting(victim, caster)
 
 
@@ -281,7 +277,7 @@ def growth(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
     def refused(check: str) -> bool:
         return {
             "indoors": "INDOORS" in {f.upper() for f in getattr(caster.room, "flags", ())},
-            "kind": not spec.matches(target.race_id),
+            "kind": not spec.matches(target),
             "already": affect in target.affects,
             "strong": _top_level(target) * 2 > _top_level(caster),
             "pc": not target.is_mob,

@@ -46,6 +46,14 @@ class BaseRace:
     stat_modifiers: dict[str, int] = field(default_factory=dict)  # ritocchi ai punteggi alla creazione
     start_hp_bonus: int = 0
     move_modifier: int = 0
+    kinds: tuple[str, ...] = ()  # categorie (`kinds.KINDS`); il significato dei campi da qui in poi e' in `LoaderRace`
+    rideable: bool = False
+    dragon: bool = False
+    always_evil: bool = False
+    hunt_multiplier: int = 1
+    aquatic: bool = False
+    web_immune: bool = False
+    withers_in_sun: bool = False
 
     def class_limit(self, class_id: str) -> int:
         """Livello massimo della razza per la classe: la sua voce, altrimenti il jolly `*`, altrimenti 0 (non ammessa).
@@ -88,5 +96,13 @@ class BaseRace:
             stat_modifiers=data.stat_modifiers,
             start_hp_bonus=data.start_hp_bonus,
             move_modifier=data.move_modifier,
+            kinds=tuple(data.kinds),
+            rideable=data.rideable,
+            dragon=data.dragon,
+            always_evil=data.always_evil,
+            hunt_multiplier=data.hunt_multiplier,
+            aquatic=data.aquatic,
+            web_immune=data.web_immune,
+            withers_in_sun=data.withers_in_sun,
         )
         return self

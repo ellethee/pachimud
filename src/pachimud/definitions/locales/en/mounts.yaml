@@ -1,4 +1,10 @@
 mounts:
+  color:
+    brown: "brown"
+    black: "black"
+    white: "white"
+    grey: "grey"
+    bay: "bay"
   died: "Your mount {name} has died! You can buy it again from the stable master."
   insured_died: "Your mount {name} has died, but it was insured: you find it at the stable with its harness."
   rent_died: "The mount you were renting, {name}, has died."

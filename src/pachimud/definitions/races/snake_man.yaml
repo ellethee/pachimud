@@ -56,3 +56,4 @@ default_language: reptilian
 class_skills:
   thief: {}
 order: 13
+kinds: [people]

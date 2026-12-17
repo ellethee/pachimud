@@ -52,3 +52,4 @@ default_language: dwarvish
 class_skills:
   thief: {}
 order: 15
+kinds: [people]

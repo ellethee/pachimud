@@ -125,13 +125,8 @@ def group_cmd(character: Creature, *args: str) -> None:
         ch.qrm(to_me="commands.fight.group.player.joined", to_target=(who, "commands.fight.group.target.joined"),
                to_room="commands.fight.group.room.joined")
         if not ch.group_name and ch.followers:  # primo gruppo: un nome a caso
-            ch.group_name = random.choice(GROUP_NAMES)
+            ch.group_name = random.choice(ch.t("commands.fight.group.player.random_names").split("|"))
             ch.message(ch.t("commands.fight.group.player.formed", name=ch.group_name))
-
-
-GROUP_NAMES = ("The Seekers", "The Subclan of Harpers", "The Farwalkers", "The God Squad", "The Vampire Slayers",
-               "The Nobody Crew", "The Dragon Hunters")
-"""I nomi a caso per un gruppo nuovo."""
 
 
 @command("gname")

@@ -19,7 +19,11 @@ effects:
   duration: level * 5
   unless_affected:
   - SENSE_LIFE
+dispellable: true
 messages:
+  dispelled:
+    it: Senti di non poter piu' percepire forme di vita tanto facilmente.
+    en: You feel less in touch with living things.
   name:
     it: Percepisci vita
     en: sense life

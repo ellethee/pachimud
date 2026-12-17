@@ -13,15 +13,10 @@ from pachimud.character.saving import max_level
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
-RIDEABLE_RACES = frozenset({"horse", "dragon", "dragon_red", "dragon_black", "dragon_green", "dragon_white", "dragon_blue",
-                            "dragon_silver", "dragon_gold", "dragon_bronze", "dragon_copper", "dragon_brass"})
-"""Le razze che si possono cavalcare (cavallo e draghi)."""
-DRAGONS = frozenset(r for r in RIDEABLE_RACES if r.startswith("dragon"))
-
-
 def is_rideable(horse: Creature) -> bool:
     """Un mob di una razza cavalcabile (o segnato `is_rideable`); un giocatore mai."""
-    return horse.is_mob and (horse.is_rideable or (horse.race_id or "").lower() in RIDEABLE_RACES)
+    race = horse.race_def
+    return horse.is_mob and (horse.is_rideable or (race is not None and race.rideable))
 
 
 def is_humanoid(ch: Creature) -> bool:
@@ -41,7 +36,7 @@ def _ride(ch: Creature) -> int:
 
 def mount_ego_check(ch: Creature, horse: Creature) -> int:
     """Piu' e' alto, piu' la cavalcatura si ribella (oltre 5 attacca, da 0 a 5 si scansa)."""
-    if (horse.race_id or "").lower() in DRAGONS:
+    if (race := horse.race_def) is not None and race.dragon:
         drag = max_level(horse) * 2 + (max_level(horse) if "AGGRESSIVE" in {f.upper() for f in getattr(horse, "flags", ())} else 0)
         ride = _ride(ch) // 10 + max_level(ch) // 2
         align = abs(ch.alignment - horse.alignment) // 100 - 5

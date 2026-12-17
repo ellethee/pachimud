@@ -24,7 +24,12 @@ effects:
   unless_affected:
   - BARKSKIN
   - ARMOR
+dispellable:
+  always: true
 messages:
+  dispelled:
+    it: La tua pelle smette di avere l'aspetto di una corteccia.
+    en: You don't feel so barky anymore.
   name:
     it: Pelle di albero
     en: barkskin

@@ -1,6 +1,6 @@
 """Indossare, impugnare, togliere, mangiare e bere."""
 
-from fakes import NS
+from fakes import NS, races
 from typing import Any, cast
 
 import pytest
@@ -396,7 +396,7 @@ def test_ride_check_mount_ego_e_cadute(monkeypatch) -> None:
     from pachimud.mob.mob import Mob
 
     rider: Any = Character(name="Cav", class_levels={"ranger": 10}, skill_percentages={"ride": 100})
-    horse: Any = Mob(is_mob=True, name="cavallo", race_id="horse", level=10)
+    horse: Any = Mob(is_mob=True, name="cavallo", race_id="horse", level=10, srv=NS(race_manager=NS(races=races())))
     assert is_rideable(horse) and not is_rideable(rider)
     monkeypatch.setattr("pachimud.character.riding.randint", lambda a, b: 1)
     assert ride_check(rider, 0)  # 1 > 100 + 0 e' falso: riesce

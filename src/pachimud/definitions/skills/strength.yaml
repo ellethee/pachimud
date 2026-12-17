@@ -20,7 +20,11 @@ effects:
   duration: 2 * level
   apply:
     strength: number(1, 4)
+dispellable: true
 messages:
+  dispelled:
+    it: Senti di non essere piu' cosi' forte.
+    en: You don't feel so strong.
   name:
     it: Forza
     en: strength

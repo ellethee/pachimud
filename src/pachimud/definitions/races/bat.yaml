@@ -14,3 +14,4 @@ form:
 parts:
   - QUADRUPED
   - WINGS
+kinds: [animal]

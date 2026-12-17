@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from pachimud.api import object_handler, roll, spell_handler, tell as _tell
 from pachimud.character.enums import Position
-from pachimud.character.race.kinds import KINDS, is_kind
+from pachimud.character.race.kinds import is_kind
 from pachimud.extras.necromancer.souls import gain_souls, souls_max, souls_of, spend_souls
 from pachimud.skill.effects import _group_mates
 from pachimud import objectives
@@ -31,8 +31,8 @@ _NO_SOUL_KINDS = ("undead", "demon")
 
 def has_soul(corpse: Object) -> bool:
     """Il cadavere ha ancora un'anima da prelevare: e' un cadavere, non e' gia' stato spogliato, non e' di un non morto."""
-    race = str(corpse.state.get("race", "")).lower()
-    return corpse.is_corpse and not corpse.state.get("soul_taken") and not any(race in KINDS[k] for k in _NO_SOUL_KINDS)
+    kinds = corpse.state.get("kinds", ())
+    return corpse.is_corpse and not corpse.state.get("soul_taken") and not any(k in kinds for k in _NO_SOUL_KINDS)
 
 
 def _take_soul(skill: LoaderSkill, caster: Creature, corpse: Object) -> bool:

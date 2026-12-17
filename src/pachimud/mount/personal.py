@@ -19,8 +19,8 @@ if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
 
 P = "mounts"
-COLORS = ("marrone", "nero", "bianco", "grigio", "baio")
-"""I colori scelti con `cavalcatura colore` (il manuale non ne da' l'elenco; alla consegna il manto e' marrone, il primo)."""
+COLORS = ("brown", "black", "white", "grey", "bay")
+"""Gli id dei colori di `cavalcatura colore`, salvati nel personaggio; il nome da mostrare e' il testo `mounts.color.<id>`. Alla consegna il manto e' il primo."""
 RESTORE_SECONDS = 30 * 60
 """Dopo tanti secondi reali dal congedo la cavalcatura torna con punti ferita e movimento al massimo (manuale 9.4.9.2)."""
 PERMANENT = 1_000_000
@@ -170,7 +170,7 @@ def summon(ch: Character, index: int) -> Mob | None:
         mob.keywords = f"{mob.keywords} {record['name']}"
         mob.name = f"{record['name']}"
     if record["color"] != COLORS[0]:
-        mob.long_description = f"{mob.long_description.rstrip()} ({record['color']})"
+        mob.long_description = f"{mob.long_description.rstrip()} ({ch.t('mounts.color.' + record['color'])})"
     apply_bonuses(mob, record)
     if record.get("food"):
         hours, mods = record["food"]

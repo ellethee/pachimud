@@ -18,7 +18,11 @@ effects:
   unless_affected:
   - PROT_DRAGON_BREATH
   already_to: caster
+dispellable: true
 messages:
+  dispelled:
+    it: Senti l'urgenza di evitare i draghi ora.
+    en: You feel the urge to avoid dragons now.
   name:
     it: Protezione dai soffi
     en: protection from dragon breath

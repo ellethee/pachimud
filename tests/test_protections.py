@@ -124,19 +124,35 @@ def test_protection_from_evil_da_4_al_thac0_dei_malvagi(fake_world: Any) -> None
 
 def test_dispel_magic_toglie_gli_effetti_magici(fake_world: Any, monkeypatch: Any) -> None:
     world, room, _ = fake_world
-    a, b = two(world, room)
+    a, b = two(world, room, "shield", "haste", "stone_skin")
     apply_affect(b, "SHIELD", 5, {"ac": -10})
     apply_affect(b, "STONE_SKIN", 5, {})
     apply_affect(b, "BLIND", 5, {})
     said: list[str] = []
     b.message = said.append  # type: ignore[method-assign]
     run_effects(spell("dispel_magic"), a, b, 30)
-    assert "SHIELD" not in b.affects and "STONE_SKIN" in b.affects and "BLIND" in b.affects and said == ["skill:dispel_magic.effect.SHIELD"]
+    assert "SHIELD" not in b.affects and "STONE_SKIN" in b.affects and "BLIND" in b.affects and said == ["skill:shield.dispelled"]
     # anti-magic shell: chi lo erge si toglie i suoi effetti
     apply_affect(a, "HASTE", 5, {})
     run_effects(spell("anti_magic_shell"), a, a, 30)
     assert "HASTE" not in a.affects and a.affects["ANTI_MAGIC_SHELL"] == 1
     run_effects(spell("anti_magic_shell"), a, a, 30)  # gia' attivo: nulla
+
+
+def test_dispel_magic_toglie_una_protezione_definita_solo_in_yaml(fake_world: Any) -> None:
+    """Basta `dispellable: true`; senza il campo l'effetto resta. Senza testo `dispelled` si usa `wear_off`."""
+    world, room, _ = fake_world
+    a, b = two(world, room)
+    base = {"name": "x", "effects": [{"type": "affect", "name": "RUNE_WARD"}], "messages": {"wear_off": "La runa si spegne."}}
+    world.skill_manager.skills["rune_ward"] = LoaderSkill.model_validate({**base, "skill_id": "rune_ward"})
+    said: list[str] = []
+    b.message = said.append  # type: ignore[method-assign]
+    apply_affect(b, "RUNE_WARD", 5, {})
+    run_effects(spell("dispel_magic"), a, b, 30)
+    assert "RUNE_WARD" in b.affects and said == []
+    world.skill_manager.skills["rune_ward"] = LoaderSkill.model_validate({**base, "skill_id": "rune_ward", "dispellable": True})
+    run_effects(spell("dispel_magic"), a, b, 30)
+    assert "RUNE_WARD" not in b.affects and said == ["skill:rune_ward.wear_off"]
 
 
 def test_globe_e_group_protection(fake_world: Any) -> None:
@@ -156,7 +172,7 @@ def test_dispel_magic_messaggi_incondizionati_e_oggetti(fake_world: Any, monkeyp
     from pachimud.skill.object_spells import dispel_magic_object
 
     world, room, _ = fake_world
-    a, b = two(world, room)
+    a, b = two(world, room, "shield", "haste")
     b.class_levels = {"warrior": 50}  # piu' forte di chi lancia: servono i tiri salvezza
     monkeypatch.setattr("pachimud.skill.builtin_handlers.saves_spell", lambda who, kind: True)  # li superano tutti
     apply_affect(b, "SHIELD", 5, {})
@@ -164,7 +180,7 @@ def test_dispel_magic_messaggi_incondizionati_e_oggetti(fake_world: Any, monkeyp
     said: list[str] = []
     b.message = said.append  # type: ignore[method-assign]
     run_effects(spell("dispel_magic"), a, b, 30)
-    assert "SHIELD" in b.affects and "HASTE" not in b.affects and said == ["skill:dispel_magic.effect.HASTE"]
+    assert "SHIELD" in b.affects and "HASTE" not in b.affects and said == ["skill:haste.dispelled"]
     from pachimud.object.object import Object
     from pachimud.object.schema.loader_object import GenericProto
 

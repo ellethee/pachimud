@@ -9,3 +9,4 @@ form:
 parts:
   - CANINE
   - CLAWS
+kinds: [animal]

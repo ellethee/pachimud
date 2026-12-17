@@ -351,13 +351,13 @@ def _color(ch: Character, *words: str) -> None:
     if (record := _active(ch)) is None or (keeper := _need_keeper(ch)) is None:
         return
     if not words or not is_uint(words[0]) or not 1 <= int(words[0]) <= len(personal.COLORS):
-        ch.tell(ch.t(f"{P}.steed.color.header"), *(ch.t(f"{P}.steed.color.line", number=i, color=c) for i, c in enumerate(personal.COLORS, 1)))
+        ch.tell(ch.t(f"{P}.steed.color.header"), *(ch.t(f"{P}.steed.color.line", number=i, color=ch.t(f"mounts.color.{c}")) for i, c in enumerate(personal.COLORS, 1)))
     elif ch.gold < (cost := keeper.stable.color_cost):
         ch.message(ch.t(f"{P}.steed.no_money", cost=cost))
     else:
         ch.gold -= cost
         record["color"] = personal.COLORS[int(words[0]) - 1]
-        ch.message(ch.t(f"{P}.steed.color.done", color=record["color"]))
+        ch.message(ch.t(f"{P}.steed.color.done", color=ch.t(f"mounts.color.{record['color']}")))
 
 
 def _stats(ch: Character, *_: str) -> None:
@@ -369,7 +369,7 @@ def _stats(ch: Character, *_: str) -> None:
         return
     if (record := _active(ch)) is None or mob is None:
         return
-    ch.tell(ch.t(f"{P}.steed.stats", name=personal.display_name(ch, record), color=record["color"], level=mob.level,
+    ch.tell(ch.t(f"{P}.steed.stats", name=personal.display_name(ch, record), color=ch.t(f"mounts.color.{record['color']}"), level=mob.level,
                  hp=mob.hit_points_current, hp_max=mob.hit_points_max, mv=mob.move_current, mv_max=mob.move_max))
 
 

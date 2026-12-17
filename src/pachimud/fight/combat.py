@@ -389,7 +389,7 @@ def _on_mob_killed(ch: Creature, victim: Creature) -> None:
                 objectives.add(who, "adept_undead_kills")
             if is_kind(victim, "demon"):  # CACCIATORE DI INFERNALI
                 objectives.add(who, "adept_demon_kills")
-        if (victim.race_id or "").lower() == "dragon":  # CACCIATORE DI DRAGHI
+        if (race := victim.race_def) is not None and race.dragon:  # CACCIATORE DI DRAGHI
             objectives.add(who, "dragon_kills")
 
 
@@ -545,10 +545,6 @@ def group_gain(ch: Creature, victim: Creature) -> None:
         change_alignment(m, victim)
 
 
-_EVIL_RACES = {"orc", "goblin", "troll", "dark_dwarf", "deep_gnome"}
-"""Razze che hanno sempre allineamento -1000 (`change_alignment`)."""
-
-
 def _faith_check(ch: Creature, change: int) -> None:
     """Chi ha una classe con una via (`faith:` della classe: druidi, paladini e ranger) e devia e' avvisato e poi perde un livello; `change` e' lo spostamento che sta per essere applicato."""
     if not is_player(ch):
@@ -583,7 +579,8 @@ def change_alignment(ch: Creature, victim: Creature) -> None:
     if change == 0:
         change = (victim.alignment > 0) - (victim.alignment < 0)
     _faith_check(ch, change)
-    ch.alignment = -1000 if ch.race_id in _EVIL_RACES else max(-1000, min(1000, ch.alignment - change))
+    race = ch.race_def
+    ch.alignment = -1000 if race is not None and race.always_evil else max(-1000, min(1000, ch.alignment - change))
     _excommunicate(ch)
 
 

@@ -22,7 +22,11 @@ effects:
   save: spell
   position: SLEEPING
   join: true
+dispellable: true
 messages:
+  dispelled:
+    it: Non ti senti piu' cosi' stanc{sexend}.
+    en: You don't feel so tired.
   name:
     it: Sonno
     en: sleep

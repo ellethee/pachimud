@@ -25,7 +25,14 @@ effects:
     ac: 20
   unless_affected:
   - FAERIE_FIRE
+dispellable: true
 messages:
+  dispelled:
+    it: Non ti senti piu' rosa come prima.
+    en: You don't feel so pink anymore.
+  dispelled.room:
+    it: L'aura rosa attorno al corpo di {target} svanisce.
+    en: The pink glow around {target}'s body fades.
   name:
     it: Fuoco fatuo
     en: faerie fire

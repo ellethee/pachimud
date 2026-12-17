@@ -10,3 +10,4 @@ form:
   - MAMMAL
 parts:
   - FELINE
+kinds: [animal]

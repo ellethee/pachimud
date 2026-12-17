@@ -18,7 +18,13 @@ violent: true
 fail: 0
 effects:
 - type: charm
+affects:
+- CHARM
+dispellable: true
 messages:
+  dispelled:
+    it: Ti senti meno entusiasta a proposito del tuo padrone.
+    en: You feel less enthused about your master.
   name:
     it: Incanta persona
     en: charm person

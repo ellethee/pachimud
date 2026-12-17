@@ -22,7 +22,11 @@ effects:
   duration: level * 5
   unless_affected:
   - DETECT_MAGIC
+dispellable: true
 messages:
+  dispelled:
+    it: Smetti di notare gli oggetti magici che ti circondano.
+    en: You stop noticing the magic in your life.
   name:
     it: Individua magico
     en: detect magic

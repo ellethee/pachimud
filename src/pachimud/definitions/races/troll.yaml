@@ -21,3 +21,5 @@ parts:
   - HUMANOID
   - CLAWS
   - FANGS
+kinds: [giant]
+always_evil: true

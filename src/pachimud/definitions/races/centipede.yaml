@@ -18,3 +18,4 @@ parts:
   - HEAD
   - LEGS
   - EYE
+kinds: [animal]

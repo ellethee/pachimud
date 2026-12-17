@@ -23,7 +23,11 @@ effects:
   unless_affected:
   - PROT_ENERGY_DRAIN
   already_to: caster
+dispellable: true
 messages:
+  dispelled:
+    it: Temi nuovamente le creature vampiro.
+    en: You feel fearful of vampiric creatures.
   name:
     it: Protezione dal risucchio di energia
     en: protection from energy drain

@@ -24,7 +24,11 @@ effects:
   save: spell
   unless_affected:
   - WEAKNESS
+dispellable: true
 messages:
+  dispelled:
+    it: Non ti senti piu' cosi' debole.
+    en: You don't feel so weak.
   name:
     it: Debolezza
     en: weakness

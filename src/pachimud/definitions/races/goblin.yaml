@@ -14,3 +14,5 @@ form:
   - HUMANOID
 parts:
   - HUMANOID
+kinds: [giant, people]
+always_evil: true

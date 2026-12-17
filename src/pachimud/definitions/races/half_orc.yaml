@@ -42,3 +42,4 @@ default_language: orcish  # lingua parlata all'inizio
 class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
   thief: {}
 order: 9  # posizione nella scelta della razza
+kinds: [giant]

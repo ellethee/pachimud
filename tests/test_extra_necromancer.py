@@ -67,7 +67,7 @@ def test_extract_soul_takes_one_soul_once_per_corpse(fake_world: Any, spells: Mo
     spells.extract_soul(_skill("extract_soul"), ch, corpse, 30)
     assert ch.ext["necromancer"].souls == 1 and corpse.state["soul_taken"]
     zombie = make_corpse_object("zombi", "zombi", 5)
-    zombie.state["race"] = "zombie"
+    zombie.state["kinds"] = ["undead"]
     spells.extract_soul(_skill("extract_soul"), ch, zombie, 30)
     assert ch.ext["necromancer"].souls == 1
 

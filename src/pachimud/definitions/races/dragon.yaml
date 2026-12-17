@@ -25,3 +25,6 @@ parts:
   - FINGERS
   - CLAWS
   - FANGS
+kinds: [reptile]
+rideable: true
+dragon: true

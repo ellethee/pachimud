@@ -22,7 +22,11 @@ effects:
   duration: level * 5
   unless_affected:
   - DETECT_INVIS
+dispellable: true
 messages:
+  dispelled:
+    it: Ti senti meno percettiv{sexend}.
+    en: You feel less perceptive.
   name:
     it: Vedi invisibile
     en: detect invisible

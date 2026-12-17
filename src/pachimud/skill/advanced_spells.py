@@ -27,8 +27,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-WEB_IMMUNE_RACES = frozenset({"arachnid", "slime", "ghost"})
-"""`web`: chi ride della ragnatela."""
 WEB_MOVE_LOSS = 50
 """`web`: -50 punti movimento massimi per `livello` tick."""
 
@@ -45,7 +43,7 @@ def appraise(skill: LoaderSkill, caster: Creature, target: Creature, level: int)
         _tell(skill, "not_monster", caster)
         return
     assert skill.appraise is not None  # lo garantisce lo schema
-    if not skill.appraise.matches(target.race_id):
+    if not skill.appraise.matches(target):
         _tell(skill, "wrong_kind", caster, target=target.name)
         return
     race = target.race_def.name if target.race_def else (target.race_id or "?")
@@ -89,7 +87,7 @@ def entangle(skill: LoaderSkill, caster: Creature, target: Creature, level: int)
 def web(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """`web` (ragnatela): ragni, melme e fantasmi ridono; chi fallisce il tiro salvezza perde 50 punti di movimento
     massimi per `livello` tick. shortcut: manca la rabbia del bersaglio (`pissed`: lo attacca)."""
-    if (target.race_id or "").lower() in WEB_IMMUNE_RACES:
+    if (race := target.race_def) is not None and race.web_immune:
         caster.qrm(to_me=f"skill:{skill.skill_id}.laughs.you", to_target=(target, f"skill:{skill.skill_id}.laughs.victim"),
                    to_room=f"skill:{skill.skill_id}.laughs.room")
         return
@@ -128,10 +126,10 @@ def sunray(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
         if not saved and not victim.is_affected("BLIND"):
             apply_affect(victim, "BLIND", level // 2, {"hitroll": -4, "ac": 20})
             _tell(skill, "blind", victim)
-        vegman = (victim.race_id or "").lower() == "vegman"
-        weak = is_kind(victim, "undead") or vegman
+        withers = victim.race_def is not None and victim.race_def.withers_in_sun
+        weak = is_kind(victim, "undead") or withers
         dam = roll(6, 8) if weak else roll(3, 6)
-        damage(caster, victim, dam >> 1 if saved and not vegman else dam, skill)
+        damage(caster, victim, dam >> 1 if saved and not withers else dam, skill)
 
 
 @spell_handler("light_dart")

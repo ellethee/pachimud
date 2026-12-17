@@ -33,13 +33,13 @@ def _named(prey: Creature, name: str) -> bool:
 
 
 def hunt_distance(ch: Creature) -> int:
-    """La distanza massima della ricerca: la percentuale di `hunt` per l'`hunt_multiplier` di ogni classe (ranger x3, ladro x2), x2 elfo;
+    """La distanza massima della ricerca: la percentuale di `hunt` per l'`hunt_multiplier` di ogni classe (ranger x3, ladro x2) e della razza (elfo x2);
     demoni, diavoli e immortali sempre al massimo."""
     dist = 100 if is_immortal(ch) else getattr(ch, "skill_percentages", {}).get("hunt", 0)
     for cls in classes_of(ch).values():
         dist *= cls.hunt_multiplier
-    if (ch.race_id or "") == "elf":
-        dist *= 2
+    if (race := ch.race_def) is not None:
+        dist *= race.hunt_multiplier
     if is_kind(ch, "demon") or is_immortal(ch):
         dist = MAX_ROOMS
     return dist

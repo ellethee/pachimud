@@ -13,3 +13,4 @@ form:
   - BIRD
 parts:
   - BIRD
+kinds: [animal]

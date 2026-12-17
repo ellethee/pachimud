@@ -28,3 +28,4 @@ max_stats:
   intelligence: 15
   wisdom: 18
   charisma: 18
+kinds: [giant]

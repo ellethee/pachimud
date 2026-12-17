@@ -11,7 +11,6 @@ from pachimud import objectives
 from pachimud.api import breath_resistance, breath_warning, on_event
 from pachimud.fight.responsible import responsible
 
-RACE = "dragon"
 """Razza dei mob che contano come draghi."""
 FEE = 5000
 """Monete da pagare al saggio."""
@@ -28,7 +27,7 @@ P = f"commands.{GROUP}"
 def on_kill(killer: Any, victim: Any) -> None:
     """Conta i draghi uccisi da chi risponde dell'uccisione."""
     who = responsible(killer)
-    if who is not None and getattr(who, "ext", None) is not None and getattr(victim, "race_id", None) == RACE and "dragonlore" in who.ext:
+    if who is not None and getattr(who, "ext", None) is not None and getattr(getattr(victim, "race_def", None), "dragon", False) and "dragonlore" in who.ext:
         who.ext["dragonlore"].slain += 1
 
 

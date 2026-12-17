@@ -11,6 +11,7 @@ group:
     header: "Il tuo gruppo è composto da:"
     header_named: 'Il tuo gruppo "{name}" è composto da:'
     formed: "Formi il gruppo di avventurieri <{name}>!"
+    random_names: "I Cercatori|La Confraternita degli Arpisti|I Viandanti|La Squadra Divina|Gli Ammazzavampiri|La Banda di Nessuno|I Cacciatori di Draghi"
     member: "  {head} {name:<15} PF:{hp}% MANA:{mana}% MV:{move}%"
     joined: "{target} ora fa parte del tuo gruppo."
     kicked: "{target} è stato cacciato dal tuo gruppo!"

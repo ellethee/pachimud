@@ -12,7 +12,7 @@ from pachimud.database import migrate
 from pachimud.database.database import create_engine, create_session_factory
 from testdb import columns, old_character, rows, run_on_db
 
-MOUNTS = {"owned": [{"mob": 61, "name": "Fulmine", "color": "nero", "dead": False, "hp": 12, "mv": 30, "parked": 1.5}], "active": None}
+MOUNTS = {"owned": [{"mob": 61, "name": "Fulmine", "color": "black", "dead": False, "hp": 12, "mv": 30, "parked": 1.5}], "active": None}
 
 
 def test_personal_mounts_roundtrip_in_the_database(tmp_path: Path) -> None:

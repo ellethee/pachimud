@@ -28,7 +28,11 @@ effects:
   flag: BLESS
   weight_factor: 5
   unless: ANTI_GOOD
+dispellable: true
 messages:
+  dispelled:
+    it: Non ti senti piu' benedett{sexend}.
+    en: You don't feel so blessed.
   name:
     it: Benedizione
     en: bless

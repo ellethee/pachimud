@@ -19,7 +19,11 @@ effects:
 - type: affect
   name: WATER_BREATH
   duration: level + 3
+dispellable: true
 messages:
+  dispelled:
+    it: Senti di non avere piu' le abilita' di un pesce.
+    en: You don't feel so fishy anymore.
   name:
     it: Branchie
     en: water breath

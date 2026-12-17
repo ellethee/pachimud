@@ -21,6 +21,7 @@ def make_corpse(victim: Creature) -> Object:
     corpse = make_corpse_object(victim.name, getattr(victim, "keywords", ""), NPC_CORPSE_TICKS if victim.is_mob else PC_CORPSE_TICKS)
     corpse.state["pc"] = not victim.is_mob  # per `riposo inviolato`
     corpse.state["race"], corpse.state["level"] = victim.race_id or "", max_level(victim)  # `affected[0]`/`[1]`: per `tan`
+    corpse.state["kinds"] = list(race.kinds) if (race := victim.race_def) is not None else []
     corpse.contents.extend([*victim.equipped.values(), *victim.inventory])
     for pos in list(victim.equipped):
         unequip(victim, pos)

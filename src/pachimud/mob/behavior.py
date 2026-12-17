@@ -134,7 +134,7 @@ def _can_enter(mob: Mob, exit_: Any) -> bool:
         return False
     if "STAY_SECTOR" in _flags(mob) and nxt.sector_type != mob.room.sector_type:
         return False
-    if (mob.race_id or "").lower() == "fish" and nxt.sector_type not in WATER:
+    if (race := mob.race_def) is not None and race.aquatic and nxt.sector_type not in WATER:
         return False
     return terrain_error(mob, nxt) is None
 

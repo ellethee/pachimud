@@ -11,6 +11,7 @@ group:
     header: "Your group consists of:"
     header_named: 'Your group "{name}" consists of:'
     formed: "You form <{name}> adventuring group!"
+    random_names: "The Seekers|The Subclan of Harpers|The Farwalkers|The God Squad|The Vampire Slayers|The Nobody Crew|The Dragon Hunters"
     member: "  {head} {name:<15} HP:{hp}% MANA:{mana}% MV:{move}%"
     joined: "{target} is now a member of your group."
     kicked: "{target} has been kicked out of your group!"

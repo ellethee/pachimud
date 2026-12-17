@@ -14,6 +14,9 @@ from pachimud.mob.mob import Mob
 from pachimud.object.enums import ObjectWearPosition
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import WeaponProto
+from pachimud.config.loader import load_yaml
+from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 @pytest.fixture
@@ -189,6 +192,8 @@ def test_scaccia_magico(fake_world: Any, adds: list[tuple[str, int]]) -> None:
     from pachimud.skill.builtin_handlers import _dispel_all
 
     world, room, _ = fake_world
+    sanctuary = LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / "sanctuary.yaml", dict))
+    world.skill_manager = NS(skills={"sanctuary": sanctuary}, affect_skill=lambda n: None)
     ch = _pg(world, room)
     boss = _mob(world, room, level=55, affects={"SANCTUARY": 10})
     _dispel_all(ch, boss, True)

@@ -14,3 +14,4 @@ parts:
   - ARMS
   - LEGS
   - HEART
+kinds: [undead]

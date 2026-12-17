@@ -22,7 +22,11 @@ effects:
     ac: -10
   unless_affected:
   - SHIELD
+dispellable: true
 messages:
+  dispelled:
+    it: Lo scudo di forza svanisce.
+    en: You feel less shielded.
   name:
     it: Scudo
     en: shield

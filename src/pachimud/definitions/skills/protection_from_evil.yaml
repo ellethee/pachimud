@@ -21,7 +21,11 @@ effects:
   duration: 24
   unless_affected:
   - PROTECT_EVIL
+dispellable: true
 messages:
+  dispelled:
+    it: Ti senti meno protett{sexend} dalle cose malvagie.
+    en: You feel less morally protected.
   name:
     it: Protezione dal male
     en: protection from evil

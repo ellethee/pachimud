@@ -34,9 +34,9 @@ def _pc(gold: int = 10000) -> Character:
 
 def test_si_contano_i_draghi_e_serve_aver_ucciso() -> None:
     c = _pc()
-    service.on_kill(c, NS(race_id="human"))
+    service.on_kill(c, NS(race_def=NS(dragon=False)))
     assert c.ext["dragonlore"].slain == 0 and service.learn(c) == "no_kill"
-    service.on_kill(c, NS(race_id="dragon"))
+    service.on_kill(c, NS(race_def=NS(dragon=True)))
     assert c.ext["dragonlore"].slain == 1
 
 

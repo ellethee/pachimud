@@ -57,3 +57,4 @@ default_language: gnomish
 class_skills:
   thief: {}
 order: 16
+kinds: [people]

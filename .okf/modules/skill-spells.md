@@ -18,7 +18,7 @@ Importati tutti insieme da `handlers.load_builtin_handlers()` (la prima volta ch
 
 | modulo | handler (nome registrato) |
 |---|---|
-| `builtin_handlers.py` | `harm`, `pword_kill`, `call_lightning`, `earthquake`, `dispel` (parametri in `dispel:` nel YAML), `feeblemind`, `slow_poison`, `fear`, `scare`, `pword_blind`, `fly_group`, `remove_curse`, `dispel_magic`, `anti_magic_shell`, `protection_from_evil_group`, `growth` (parametri in `growth:`; il `look` ricava l'aura dalle skill con `growth:`) |
+| `builtin_handlers.py` | `harm`, `pword_kill`, `call_lightning`, `earthquake`, `dispel` (parametri in `dispel:` nel YAML), `feeblemind`, `slow_poison`, `fear`, `scare`, `pword_blind`, `fly_group`, `remove_curse`, `dispel_magic` (toglie gli effetti delle magie con `dispellable:`), `anti_magic_shell`, `protection_from_evil_group`, `growth` (parametri in `growth:`; il `look` ricava l'aura dalle skill con `growth:`) |
 | `advanced_spells.py` | `appraise` (creature in `appraise:` nel YAML), `entangle`, `web`, `gust_of_wind`, `sunray`, `light_dart`, `green_slime`, `faerie_fog`, `heroes_feast`, `control_weather`, `ventriloquate` |
 | `utility_spells.py` | `chain_lightning`, `know_alignment`, `detect_poison`, `turn_undead`, `calm`; oggetto: `enchant_armor` |
 | `object_spells.py` | `create_food`, `goodberry`, `light`, `continual_light`; oggetto: `create_water`, `enchant_weapon`, `identify`, `locate_object` (`OBJ_WORLD`), `dispel_magic_object` |

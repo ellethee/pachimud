@@ -19,7 +19,11 @@ effects:
 - type: affect
   name: INFRARED
   duration: 4 * level
+dispellable: true
 messages:
+  dispelled:
+    it: Non riesci piu' a vedere le fonti di calore.
+    en: Your sight grows dimmer.
   name:
     it: Infravisione
     en: infravision

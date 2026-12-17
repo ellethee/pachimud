@@ -78,6 +78,42 @@ dispel:
 
 Le categorie di `kind` sono quelle di `consider` (`animal`, `veggie`, `demon`, `reptile`, `undead`, `giant`, `people`, `other`).
 
+### Cosa e' una razza
+
+Le regole del gioco non guardano l'id di una razza: guardano questi campi di `races/<id>.yaml`, tutti facoltativi.
+
+```yaml
+race_id: grifone
+kinds: [animal]         # animal, veggie, demon, reptile, undead, giant, people, other: per `consider` e per le magie su una categoria
+rideable: true          # i suoi mob si cavalcano
+dragon: false           # cavalcarla e' una prova di volonta' e ucciderla conta come uccidere un drago
+always_evil: false      # allineamento fisso a -1000
+hunt_multiplier: 1      # distanza a cui segue le tracce (elfo: 2)
+aquatic: false          # i suoi mob non escono dall'acqua
+web_immune: false       # `web` non le fa nulla
+withers_in_sun: false   # `sunray` le fa il danno pieno, anche col tiro salvezza riuscito
+```
+
+### Cosa toglie `dispel magic`
+
+Gli effetti delle magie con `dispellable:`. Una protezione nuova che deve potersi dissolvere lo dichiara:
+
+```yaml
+effects:
+- type: affect
+  name: RUNE_WARD
+dispellable: true       # oppure `{always: true}` (senza tiro salvezza) e/o `{angers: true}` (il mob attacca chi la dissolve)
+messages:
+  dispelled:            # a chi la perde; se manca si usa `wear_off`
+    it: La runa sulla tua pelle si spegne.
+    en: The rune on your skin goes dark.
+  dispelled.room:       # facoltativo: alla stanza
+    it: La runa su {target} si spegne.
+    en: The rune on {target} goes dark.
+```
+
+Se l'effetto lo mette un `handler`, il suo nome va anche in `affects:`.
+
 ### Traduzioni
 
 - I testi che il giocatore legge vanno nei cataloghi `locales/<lingua>/` (italiano e inglese); `pachimud locale check` e `validate`

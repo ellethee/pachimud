@@ -54,3 +54,4 @@ class_skills:  # percentuali di partenza delle competenze di una classe (il ladr
     hide: 5
     steal: 10
 order: 8  # posizione nella scelta della razza
+kinds: [people]

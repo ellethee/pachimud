@@ -1,10 +1,15 @@
-from typing import Any, Literal, Optional
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from pachimud.character.enums import PositionName
-from pachimud.character.race.kinds import KINDS
+from pachimud.character.race.kinds import Kind, is_kind
 from pachimud.skill.expr import variables
+
+if TYPE_CHECKING:
+    from pachimud.character.creature import Creature
 
 STEP_FIELDS: dict[str, tuple[str, ...]] = {
     "damage": ("amount",), "message": ("key",), "position": ("position",), "wait": ("pulses",), "learn": ("cap",), "mana": ("amount",),
@@ -96,26 +101,23 @@ class CreatureFilter(BaseModel):
     """Su quali creature vale una magia: una categoria, un elenco di razze o, senza ne' l'una ne' l'altro, tutte."""
 
     model_config = ConfigDict(extra="forbid")
-    kind: Optional[str] = None
-    """Una categoria di `character/race/kinds.py` (`animal`, `veggie`, `undead`...)."""
+    kind: Optional[Kind] = None
+    """Una categoria di creature: e' della categoria chi ha una razza che la elenca in `kinds:`."""
     races: Optional[list[str]] = None
     """Gli id delle razze, per cio' che non e' una categoria."""
 
     @model_validator(mode="after")
     def _one_known_filter(self) -> "CreatureFilter":
-        """`kind` e `races` si escludono e `kind` deve esistere."""
+        """`kind` e `races` si escludono."""
         if self.kind is not None and self.races is not None:
             raise ValueError("'kind' e 'races' non vanno insieme")
-        if self.kind is not None and self.kind not in KINDS:
-            raise ValueError(f"categoria '{self.kind}' sconosciuta: {', '.join(KINDS)}")
         return self
 
-    def matches(self, race_id: str | None) -> bool:
-        """Vero se una creatura di razza `race_id` e' fra quelle ammesse."""
-        race = (race_id or "").lower()
+    def matches(self, creature: Creature) -> bool:
+        """Vero se `creature` e' fra quelle ammesse."""
         if self.kind is not None:
-            return race in KINDS[self.kind]
-        return self.races is None or race in self.races
+            return is_kind(creature, self.kind)
+        return self.races is None or (creature.race_id or "").lower() in self.races
 
 
 class Growth(CreatureFilter):
@@ -145,6 +147,17 @@ class Dispel(CreatureFilter):
     """Il tetto all'esperienza di chi scaccia un mob (meta' di quella del mob); assente = nessun tetto."""
     resist_damage: int = 0
     """Il danno a chi supera il tiro salvezza, coi testi `resist.*`; 0 = non succede nulla."""
+
+
+class Dispellable(BaseModel):
+    """Come `dispel magic` toglie gli effetti di una magia. I testi sono `messages.dispelled` (al bersaglio; se manca, `wear_off`)
+    e, se c'e', `messages."dispelled.room"` (alla stanza)."""
+
+    model_config = ConfigDict(extra="forbid")
+    always: bool = False
+    """Vero: li toglie senza tiro salvezza."""
+    angers: bool = False
+    """Vero: un mob che li ha e non sta combattendo attacca chi prova a dissolverli."""
 
 
 class LoaderSkill(BaseModel):
@@ -197,6 +210,8 @@ class LoaderSkill(BaseModel):
     """Vnum dell'oggetto che l'abilita' fa avere (`find food`, che serve anche a `carve`, e `find water`)."""
     action: Optional[SkillAction] = None
     """L'abilita' come comando d'azione (`skill/actions.py`): controlli, tiro, passi di riuscita e di fallimento."""
+    dispellable: bool | Dispellable = False
+    """Vero (o le sue opzioni): `dispel magic` toglie gli effetti che questa magia mette."""
     appraise: Optional[CreatureFilter] = None
     """Le creature che sa valutare l'handler `appraise` (`{}`: qualunque mostro)."""
     growth: Optional[Growth] = None
@@ -211,7 +226,14 @@ class LoaderSkill(BaseModel):
             raise ValueError(f"l'handler '{self.handler}' vuole il blocco '{self.handler}:'")
         if self.growth is not None and len(self.affects) != 1:
             raise ValueError("'growth' vuole un solo effetto in 'affects:'")
+        if self.dispellable is not False and not self.affect_names():
+            raise ValueError("'dispellable' vuole almeno un effetto, in 'affects:' o fra gli 'effects' di tipo affect")
         return self
+
+    def affect_names(self) -> list[str]:
+        """Gli effetti che la magia mette: quelli dichiarati in `affects` e quelli dei suoi `effects` di tipo `affect`."""
+        named = [str(e["name"]) for e in self.effects if e.get("type") == "affect" and e.get("name")]
+        return list(dict.fromkeys([*self.affects, *named]))
 
     def title(self, lang: str | None = None, default: str = "en") -> str:
         """Il nome da mostrare nella lingua `lang` (`messages.name`), poi `name`; `name` resta quello che si digita."""

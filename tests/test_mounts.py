@@ -73,12 +73,12 @@ def test_requirements_and_purchase(sw: Any) -> None:
     assert ask(sw, "buy", "zzz") == ["mounts.stable.no_such"]
     assert ask(sw, "buy", "destriero") == ["mounts.stable.bought"] and hero.gold == 900
     assert ask(sw, "buy", "destriero") == ["mounts.stable.already"]
-    assert personal.owned(hero)[0]["color"] == "marrone"
+    assert personal.owned(hero)[0]["color"] == "brown"
 
 
 def test_at_most_eight_and_no_money(sw: Any) -> None:
     hero = sw.hero
-    hero.personal_mounts = {"owned": [{"mob": 100 + i, "name": "", "color": "marrone", "dead": False} for i in range(8)], "active": None}
+    hero.personal_mounts = {"owned": [{"mob": 100 + i, "name": "", "color": "brown", "dead": False} for i in range(8)], "active": None}
     assert ask(sw, "buy", "destriero") == ["mounts.stable.too_many"]
     hero.personal_mounts = {}
     hero.gold = 99
@@ -119,7 +119,7 @@ def test_name_color_stats_and_sacrifice(sw: Any) -> None:
     assert say(hero, "steed", "name", "Fulmine") == ["commands.mounts.steed.name.done"] and hero.gold == 895
     assert hero.active_mount.name == "Fulmine"
     assert len(say(hero, "steed", "color")) == 1 + len(personal.COLORS)  # intestazione e un colore per riga
-    assert say(hero, "steed", "color", "2") == ["commands.mounts.steed.color.done"] and personal.owned(hero)[0]["color"] == "nero"
+    assert say(hero, "steed", "color", "2") == ["commands.mounts.steed.color.done"] and personal.owned(hero)[0]["color"] == "black"
     assert hero.gold == 888 and len(say(hero, "steed", "stats")) == 1
     assert say(hero, "steed", "sacrifice", "fulmine") == ["commands.mounts.steed.sacrifice.done"]
     assert personal.owned(hero) == [] and hero.active_mount is None
