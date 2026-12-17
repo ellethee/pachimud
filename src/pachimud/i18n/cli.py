@@ -34,16 +34,29 @@ _REQUIRED_HELP = ("usage", "description")
 _DATA_DRIVEN = ("race.", "class.")
 
 
+def _is_off(path: Path, src: Path, roots: set[Path]) -> bool:
+    """Vero se `path` e' codice di un sistema opzionale (`extras/<nome>/`) i cui contenuti non sono fra gli strati `roots`."""
+    parts = path.relative_to(src).parts
+    if len(parts) < 3 or parts[0] != "extras":
+        return False
+    definitions = src / "extras" / parts[1] / "definitions"
+    return definitions.is_dir() and definitions.resolve() not in roots
+
+
 def _load(cfg_path: str) -> tuple[Translator, Path]:
     """Carica i cataloghi indicati dalla configurazione; ritorna anche la cartella dei sorgenti."""
     cfg = load_pachimud_config(cfg_path)
     return Translator.load([r / "locales" for r in cfg.definition_roots], cfg.default_language), Path(__file__).parent.parent
 
 
-def _keys_used_in_code(src: Path) -> set[str]:
-    """Chiavi citate come stringa letterale nel codice (le chiavi composte dinamicamente non si vedono)."""
+def _keys_used_in_code(src: Path, roots: list[Path]) -> set[str]:
+    """Chiavi citate come stringa letterale nel codice (le chiavi composte dinamicamente non si vedono), senza il codice dei
+    sistemi opzionali spenti: i loro cataloghi non sono fra gli strati `roots`."""
+    active = {r.resolve() for r in roots}
     used: set[str] = set()
     for path in src.rglob("*.py"):
+        if _is_off(path, src, active):
+            continue
         text = path.read_text(encoding="utf-8")
         for rx in _USED:
             used |= set(rx.findall(text))
@@ -75,7 +88,7 @@ def check(
                 if key not in tr.catalogs[lang] and f"commands.{cmd.group}.help.{name}" not in tr.catalogs[lang]:  # o l'help del gruppo
                     typer.echo(f"[{lang}] comando senza help: {key}")
                     errors += 1
-    for key in sorted(_keys_used_in_code(src) - base.keys()):
+    for key in sorted(_keys_used_in_code(src, load_pachimud_config(cfg_path).definition_roots) - base.keys()):
         typer.echo(f"[{tr.default}] usata nel codice ma non definita: {key}")
         errors += 1
     for lang in tr.languages:
@@ -84,7 +97,7 @@ def check(
     if unused:
 
         literal, prefixes = keys_in_code(src, {k.split(".")[0] for k in base})
-        literal |= _keys_used_in_code(src) | declared_keys(load_pachimud_config(cfg_path).definition_roots)  # i comandi dichiarati in YAML
+        literal |= _keys_used_in_code(src, load_pachimud_config(cfg_path).definition_roots) | declared_keys(load_pachimud_config(cfg_path).definition_roots)  # i comandi dichiarati in YAML
         sources = "\n".join(p.read_text(encoding="utf-8") for p in src.rglob("*.py"))
         for key in sorted(base.keys() - literal):
             if "." not in key and (f'"{key}"' in sources or f"'{key}'" in sources):

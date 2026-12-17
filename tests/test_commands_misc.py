@@ -65,6 +65,16 @@ def test_locale_check_and_find(cfg_path) -> None:
     assert runner.invoke(app, ["locale", "find", "chiusa", "--cfg-path", str(cfg_path)]).exit_code == 0
 
 
+def test_locale_check_ignores_the_extras_that_are_off(tmp_path: Path) -> None:
+    """Le chiavi usate dal codice di un'estensione spenta stanno nei suoi cataloghi, che non si caricano: non mancano."""
+    from pachimud import app
+
+    config = tmp_path / "pachimud.yaml"
+    config.write_text('database_url: "sqlite+aiosqlite:///x.db"\n', encoding="utf-8")
+    checked = CliRunner().invoke(app, ["locale", "check", "--cfg-path", str(config)])
+    assert "usata nel codice ma non definita" not in checked.output
+
+
 def test_version_has_one_source_pyproject() -> None:
     """`pachimud --version` (come MSSP, livectl e `world`) legge la versione del pacchetto installato, che viene da pyproject.toml."""
     import tomllib
@@ -146,6 +156,9 @@ def test_show_exits_marks_closed_doors_and_hides_secret_ones() -> None:
         Direction.SOUTH: Exit(direction=Direction.SOUTH, target_vnum=5, door_flag=DoorFlag.CLOSABLE, keywords="secret"),
         Direction.WEST: Exit(direction=Direction.WEST, target_vnum=99),  # stanza non caricata: saltata
     }
+    here = NS(rooms=manager.rooms, characters_present=[])
+    for exit_ in exits.values():
+        exit_.room = here
     out = Room.show_exits(NS(exits=exits, manager=manager, cfg=manager.cfg, vnum=1), NS(t=lambda key: key))
     assert "room.exit_closed" in out and out.count("Piazza") == 2 and "directions.south" not in out
 

@@ -34,6 +34,7 @@ sources:
 
 ## Flussi e invarianti
 - **Accesso**: `ZoneManager.get(vnum)` -> se la stanza non e' in `rooms` chiama `load_zone_by_room` -> cerca la zona con `bottom_vnum <= vnum <= top_vnum` (non `prototypes_only`) -> `load_zone`. Se non esiste torna `VOID_ROOM` con warning. Un errore di caricamento svuota la zona e si riprova al prossimo accesso.
+- **Uscite**: `Exit.target_room` carica la zona di arrivo solo se nella stanza di partenza c'e' un giocatore (uscite visibili, `max_level`, terreno); per mob, pathfinding e simili una zona non caricata resta `None`.
 - **`load_zones`** (all'avvio): legge tutti i `zone.yaml`; `enabled: false` in uno strato successivo toglie la zona; `extends_zone: N` aggiunge la cartella a `Zone.extra_paths` (stanze/prototipi con stesso vnum sostituiscono, reset si sommano). `Zone.files(pattern)` elenca i file di una zona e delle sue estensioni. Poi `load_prototypes` per tutte (mob/oggetti senza stanze, servono agli inventari salvati).
 - **`load_zone`**: stanze (+ `ZONE_LOADERS` delle estensioni) -> oggetti -> mob -> reset -> `_restore_saved_rooms` -> `reset_zone(first=True)`.
 - **`reset_zone`** aggiunge solo cio' che manca (mai toglie): `_count_objects` una volta, poi `_reset_objects`, `_reset_mobs` (con inventario/`wear_slot`), `_reset_doors`; infine `engine.zone_event(... "init")` solo la prima volta e `"reset"`. Tetti: `max_existing` (mondo), `room_limit` (stanza), `repop_percent` (lista: probabilita' per la 1a, 2a... copia, l'ultima vale per le successive; vedi `repop_roll`). Contenitori annidati via `contains` (`_fill`).

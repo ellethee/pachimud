@@ -78,6 +78,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- Un'uscita verso una zona che nessuno aveva ancora visitato dall'avvio non compariva fra le uscite, e il primo giocatore che la prendeva saltava i controlli sulla stanza di arrivo (`max_level` della zona, terreno). Ora la zona si carica quando un giocatore guarda o prende l'uscita.
+- `pachimud locale check` non segnala piu' come mancanti le chiavi dei sistemi opzionali spenti (15 errori falsi con una configurazione senza `extensions`).
 - Docker: il `pachimud.yaml` generato accende tutti i 17 sistemi opzionali, come `pachimud.yaml.example` (ne mancavano 8).
 - Dopo `content.reload kind=extensions` (riuscito o fallito) le tabelle `ext_*` delle estensioni con uno stato per personaggio restavano fuori dai modelli (`Base.metadata`), pur con lo stato registrato. Ora rientrano insieme allo stato.
 - MSSP: `PLAYERS` non conta piu' gli immortali con `invisible` (il numero e' pubblico: da fuori si capiva quando ne entrava uno).

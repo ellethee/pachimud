@@ -245,7 +245,7 @@ class Room:
         if not critter.is_affected("DANGER_SENSE"):
             return ""
         for exit in self.exits.values():
-            room = self.manager.rooms.get(exit.target_vnum or VOID_ROOM_ID)
+            room = exit.target_room
             if room is not None and "DEATH" in {f.upper() for f in room.flags}:
                 return "\r\n" + critter.t("room.danger_sense")
         return ""
@@ -273,7 +273,7 @@ class Room:
         output = ""
         exits = []
         for exit in self.exits.values():
-            room = self.manager.rooms.get(exit.target_vnum or VOID_ROOM_ID)
+            room = exit.target_room
             if not room:
                 log.warning(
                     "Stanza %s: l'uscita %s porta a %s, non caricata.",
@@ -438,12 +438,18 @@ class Exit:
 
     @property
     def target_room(self) -> Room | None:
-        """La stanza in cui porta l'uscita (`target_vnum`), o None se non e' caricata."""
-        if self.target_vnum is None:
+        """La stanza in cui porta l'uscita (`target_vnum`), o None se non esiste o la sua zona non e' caricata.
+
+        Se nella stanza di partenza c'e' un giocatore la zona si carica qui: serve a mostrare l'uscita e ai controlli di chi la prende
+        (`max_level` della zona, terreno, stanze mortali). Per i soli mob no, o il mondo si caricherebbe a catena."""
+        if self.target_vnum is None or not self.room:
             return None
-        if not self.room:
-            return None
-        return self.room.rooms.get(self.target_vnum)  # Assuming Room has a class method to get a room by vnum
+        target = self.room.rooms.get(self.target_vnum)
+        if target is None and any(not c.is_mob for c in self.room.characters_present):
+            target = self.room.manager.get(self.target_vnum)
+            if target.is_void:
+                return None
+        return target
 
     def __repr__(self):
         return f"Exit(direction={self.direction}, target_vnum={self.target_vnum})"

@@ -256,7 +256,6 @@ def test_danger_sense_avverte_di_una_trappola_mortale_vicina(flag: bool, expecte
 
     room = Room.__new__(Room)
     near = NS(flags=["DEATH"] if flag else [])
-    room.exits = {0: NS(target_vnum=7)}  # type: ignore[assignment]
-    room.manager = NS(rooms={7: near})
+    room.exits = {0: NS(target_room=near)}  # type: ignore[assignment]
     critter = NS(is_affected=lambda n: n == "DANGER_SENSE", t=lambda key, **kw: key)
     assert bool(room._danger(critter)) is expected
