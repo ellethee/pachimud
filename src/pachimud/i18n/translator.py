@@ -8,6 +8,7 @@ from typing import Any
 
 import yaml
 
+from pachimud.common.helpers.local_text import localized
 from pachimud.config.yaml_loader import YamlLoader
 from pachimud.server.colors import is_color_tag
 
@@ -142,6 +143,7 @@ class Translator:
     def fill(template: str, key: str, lang: str | None, /, **args: Any) -> str:
         """Mette `args` nei segnaposto di `text` (i tag colore senza argomento restano com'e'); `key` e `lang` per il log."""
 
+        args = {k: localized(v, lang) for k, v in args.items()}  # nomi degli oggetti creati dal gioco: nella lingua di chi legge
         template = _escape_color_tags(template, frozenset(args))
         if lang == "it":
             template = _contract(template, args)

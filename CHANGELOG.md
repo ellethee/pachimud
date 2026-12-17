@@ -37,6 +37,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 - `pachimud new world`: un mondo di partenza di tre stanze e, se manca, un `pachimud.yaml` minimo con SQLite. Dopo un'installazione da
   zero bastano `pachimud new world`, `pachimud db init` e `pachimud serve`.
+- Gli oggetti che crea il gioco (cadaveri, monete, resti, il fungo di `create food`, il mirtillo, la palla di luce, il portale, la
+  pergamena di ritorno, la posta) stanno in `tables/created_objects.yaml`: uno strato di contenuti ne cambia testi e valori o gli da'
+  una `spec:` o degli `scripts:`. I loro nomi e le loro descrizioni sono nella lingua di chi legge (prima erano sempre in italiano).
 - Il pacchetto e' tipizzato (file `py.typed`, PEP 561): `mypy` e `pyright` di chi scrive un'estensione leggono le annotazioni di PachiMud. `pachimud.api` esporta anche i tipi `Creature`, `Character`, `Mob`, `Object`, `Room` e `LoaderSkill`, per annotare handler, comandi e spec_proc senza importare dai moduli interni.
 - `pachimud doctor`: i controlli da fare prima di avviare il server, in sola lettura (configurazione e chiavi sconosciute, contenuti, database raggiungibile e all'ultima versione, porta libera, log e cartella delle segnalazioni scrivibili, `pg_dump` per PostgreSQL). Righe `OK`/`AVVISO`/`ERRORE` con il rimedio; esce con 1 se c'e' un errore.
 - Mob: inseguono chi fugge (flag `HUNTING`, o gli altri modi di `mobs.hunting`) e il flag `AFRAID` li fa fuggire dai giocatori
@@ -80,6 +83,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- Un oggetto di zona con vnum 0, 10, 11, 12, 20, 30, 32 o 33, salvato in un inventario o in una stanza, tornava come un oggetto creato
+  dal gioco (il vnum 11 diventava un fungo magico). Gli oggetti creati dal gioco hanno ora vnum negativi; i salvataggi di prima si
+  leggono ancora. Tornando a una versione precedente, gli oggetti creati dal gioco e salvati dopo l'aggiornamento non si ricaricano.
 - Un'uscita verso una zona che nessuno aveva ancora visitato dall'avvio non compariva fra le uscite, e il primo giocatore che la prendeva saltava i controlli sulla stanza di arrivo (`max_level` della zona, terreno). Ora la zona si carica quando un giocatore guarda o prende l'uscita.
 - `pachimud locale check` non segnala piu' come mancanti le chiavi dei sistemi opzionali spenti (15 errori falsi con una configurazione senza `extensions`).
 - Docker: il `pachimud.yaml` generato accende tutti i 17 sistemi opzionali, come `pachimud.yaml.example` (ne mancavano 8).

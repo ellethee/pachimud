@@ -2,10 +2,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any, TypeVar, cast
 
-from pachimud.object.schema.loader_object import (
-    ContainerProto, FoodProto, GenericProto, LightProto, MoneyProto, ObjectBaseProto, ObjectProto, ScrollProto,
-)
-from pachimud.zone.room.schema.loader_room import ExtraDescriptionProto
+from pachimud.common.helpers.local_text import LocalText
+from pachimud.object import created
+from pachimud.object.schema.loader_object import ObjectBaseProto, ObjectProto
 from pachimud.zone.room.flag_helpers import canonical_flag
 
 ProtoT = TypeVar("ProtoT", bound=ObjectBaseProto)
@@ -53,12 +52,23 @@ class Object:
     @property
     def short_description(self) -> str:
         """Descrizione breve: quella dell'istanza o, altrimenti, del prototipo."""
+        if self.proto.vnum < 0 and "short_description" not in self.overrides:  # creato dal gioco: testo per lingua, dallo stato
+            return created.text(self.proto.vnum, "short", self.state) or self._get("short_description")
         return self._get("short_description")
 
     @property
     def long_description(self) -> str:
         """Descrizione lunga (a terra): quella dell'istanza o, altrimenti, del prototipo."""
+        if self.proto.vnum < 0 and "long_description" not in self.overrides:
+            return created.text(self.proto.vnum, "long", self.state) or self._get("long_description")
         return self._get("long_description")
+
+    @property
+    def extra_descriptions(self) -> list[tuple[str, str]]:
+        """I testi di `look <parola>` dell'oggetto: `(parole chiave, testo)`."""
+        if self.proto.vnum < 0:
+            return [*created.extras(self.proto.vnum, self.state)]
+        return [(e.keywords, e.text) for e in self.proto.extra_descriptions]
 
     @property
     def cost(self) -> int:
@@ -239,18 +249,8 @@ class Object:
     def from_json(cls, data: dict[str, Any], new_instance: Callable[[int], "Object"]) -> "Object":
         """Ricrea un oggetto da `to_json`; `new_instance(vnum)` ne crea l'istanza dal prototipo (ValueError se il vnum non
         esiste piu'). Un oggetto contenuto con vnum sconosciuto viene saltato."""
-        if data["vnum"] == MONEY_VNUM:  # mucchio di monete posato da un giocatore: non ha un prototipo nelle zone
-            return make_money(data["state"]["gold"], data["overrides"]["short_description"])
-        if data["vnum"] == SCRAP_VNUM:  # resti di un oggetto distrutto: come i soldi, non hanno un prototipo nelle zone
-            scrap = make_scrap_pile("", data["state"]["decay"])
-            scrap.overrides = dict(data["overrides"])
-            return scrap
-        if data["vnum"] == CORPSE_VNUM:  # un cadavere raccolto: non ha un prototipo nelle zone, il contenuto si ricrea
-            obj = make_corpse_object("", "", 0)
-        elif data["vnum"] in CREATED:  # un oggetto creato da una magia: lo stato (ore) si rilegge sotto
-            obj = CREATED[data["vnum"]]()
-        else:
-            obj = new_instance(data["vnum"])
+        key = created.saved_key(data, new_instance)  # creato dal gioco: non ha un prototipo nelle zone
+        obj = new_instance(data["vnum"]) if key is None else cls(created.proto(key))
         obj.overrides = dict(data.get("overrides") or {})
         obj.state = dict(data.get("state") or {})
         for entry in data.get("contents") or []:
@@ -261,154 +261,60 @@ class Object:
         return obj
 
 
-MONEY_VNUM = 0
-"""Vnum dei mucchi di monete creati da `make_money`: non esistono nei file delle zone."""
+MONEY_VNUM = created.VNUMS["money"]
+SCRAP_VNUM = created.VNUMS["scrap"]
+CORPSE_VNUM = created.VNUMS["corpse"]
+MUSHROOM_VNUM = created.VNUMS["mushroom"]
+BERRY_VNUM = created.VNUMS["berry"]
+LIGHT_BALL_VNUM = created.VNUMS["light_ball"]
+PORTAL_VNUM = created.VNUMS["portal"]
+RECALL_SCROLL_VNUM = created.VNUMS["recall_scroll"]
+MAIL_VNUM = created.VNUMS["letter"]
 
 
-def make_money(amount: int, description: str) -> Object:
-    """Un mucchio di monete d'oro da posare a terra; `description` e' il testo breve.
-    Quantita' e testo stanno nell'istanza (`state`/`overrides`), cosi' si salvano come ogni altro oggetto."""
-    proto = MoneyProto(
-        vnum=MONEY_VNUM,
-        keywords="coin coins monete moneta",
-        short_description="monete d'oro",
-        long_description="monete d'oro",
-        object_type="MONEY",
-        wear_flags=["TAKE"],
-    )
-    return Object(
-        proto,
-        overrides={"short_description": description, "long_description": description},
-        state={"gold": amount},
-    )
-
-
-SCRAP_VNUM = 30
-"""Vnum dei resti di un oggetto distrutto (il 30); non esiste nelle zone."""
+def make_money(amount: int, description: str | None = None) -> Object:
+    """Un mucchio di `amount` monete d'oro da posare a terra; `description` sostituisce il testo della tabella."""
+    overrides = {"short_description": description, "long_description": description} if description else {}
+    return Object(created.proto("money"), overrides=overrides, state={"gold": amount})
 
 
 def make_scrap_pile(item: str, decay: int) -> Object:
-    """I resti di `item`: si possono raccogliere e marciscono dopo `decay` tick. Il testo sta nell'istanza
-    (`overrides`), cosi' si salvano come ogni altro oggetto."""
-    proto = GenericProto(
-        vnum=SCRAP_VNUM,
-        keywords="resti pezzi scrap scraps pile",
-        short_description="i resti",
-        long_description="i resti",
-        object_type="TRASH",
-        wear_flags=["TAKE"],  # i resti si raccolgono
-    )
-    return Object(
-        proto,
-        overrides={
-            "short_description": f"i pezzi di {item}",
-            "long_description": f"Ci sono i pezzi di {item} qui in terra.",
-        },
-        state={"decay": decay},
-    )
-
-
-CORPSE_VNUM = 10
-"""Vnum del cadavere (il 10); non esiste nelle zone. Il nome del morto sta nell'istanza (`overrides`)."""
+    """I resti di `item` (la sua descrizione breve): si possono raccogliere e marciscono dopo `decay` tick."""
+    of = dict(item.texts) if isinstance(item, LocalText) else item
+    return Object(created.proto("scrap"), state={"decay": decay, "of": of})
 
 
 def make_corpse_object(name: str, keywords: str, decay: int) -> Object:
-    """Il cadavere di `name`: un contenitore da prendere, che marcisce dopo `decay` tick. I testi
-    stanno nell'istanza (`overrides`), cosi' si salvano come ogni altro oggetto."""
-    proto = ContainerProto(
-        vnum=CORPSE_VNUM, keywords="cadavere corpse", short_description="un cadavere", long_description="Un cadavere giace qui.",
-        object_type="CONTAINER", wear_flags=["TAKE"], corpse=True, weight=100,
-    )
-    return Object(
-        proto,
-        overrides={
-            "keywords": f"cadavere corpse {keywords or name}",
-            "short_description": f"il cadavere di {name}",
-            "long_description": f"Il cadavere di {name} giace qui.",
-        },
-        state={"decay": decay},
-    )
-
-
-MUSHROOM_VNUM = 11
-BERRY_VNUM = 12
-LIGHT_BALL_VNUM = 20
-"""Gli oggetti creati dalle magie (`create food`, `goodberry`, `light`): non esistono nei file delle zone. Il 20 e' la palla di
-luce; le ore (livello della magia) stanno nell'istanza (`state`)."""
+    """Il cadavere di `name`: un contenitore da prendere, che marcisce dopo `decay` tick."""
+    proto = created.proto("corpse")
+    return Object(proto, overrides={"keywords": f"{proto.keywords} {keywords or name}"}, state={"decay": decay, "of": name})
 
 
 def make_mushroom(level: int = 1) -> Object:
     """Il fungo magico di `create food`: `5 + level` ore di sazieta'."""
-    proto = FoodProto(
-        vnum=MUSHROOM_VNUM, keywords="mushroom fungo", short_description="un fungo magico",
-        long_description="Un delizioso fungo magico giace qui.", object_type="FOOD", wear_flags=["TAKE", "HOLD"],
-        weight=1, cost=10,
-    )
-    return Object(proto, state={"hours": 5 + level})
+    return Object(created.proto("mushroom"), state={"hours": 5 + level})
 
 
 def make_goodberry() -> Object:
-    """Il mirtillo di `goodberry`: 10 ore di sazieta' e, mangiato, una `cure serious wounds`."""
-    proto = FoodProto(
-        vnum=BERRY_VNUM, keywords="berry mirtillo", short_description="un grosso mirtillo",
-        long_description="C'e' un delizioso mirtillo qui in terra.", object_type="FOOD", wear_flags=["TAKE", "HOLD"],
-        weight=1, cost=10, extra_flags=["MAGIC"], affects={"EAT_SPELL:cure_serious": 1}, hours=10,
-    )
-    return Object(proto)
+    """Il mirtillo di `goodberry`."""
+    return Object(created.proto("berry"))
 
 
 def make_light_ball(hours: int = -1) -> Object:
-    """La palla di luce (oggetto 20) di `light` (`24 + level` ore) e `continual light` (eterna, `-1`)."""
-    proto = LightProto(
-        vnum=LIGHT_BALL_VNUM, keywords="ball light palla luce", short_description="una palla di luce",
-        long_description="Una palla di luce fluttua qui.", object_type="LIGHT", wear_flags=["TAKE", "HOLD"], extra_flags=["GLOW"],
-        hours=hours,
-    )
-    return Object(proto)
-
-
-PORTAL_VNUM = 31
-RECALL_SCROLL_VNUM = 32
-"""Il portale (oggetto 31) di `portal` e la pergamena di ritorno di `succor` (qui un vnum basso per non
-confondersi con le zone); non esistono nei file delle zone."""
+    """La palla di luce di `light` (`24 + level` ore) e di `continual light` (eterna, `-1`)."""
+    return Object(created.proto("light_ball", hours=hours))
 
 
 def make_portal(to_room: int, to_room_name: str, ticks: int) -> Object:
-    """Il portale magico verso la stanza `to_room`: ci si entra con `enter portal` e svanisce dopo `ticks` tick
-    (`level / 5`). Non si raccoglie. La stanza e il tempo stanno nell'istanza (`state`)."""
-    proto = GenericProto(
-        vnum=PORTAL_VNUM, keywords="portal gate portale", short_description="un portale nebbioso",
-        long_description="Un portale nebbioso fluttua qui, invitandoti a entrare, se osi!", object_type="TRASH", weight=1000,
-        extra_descriptions=[ExtraDescriptionProto(
-            keywords="portal gate portale", text=f"Attraverso la nebbia del portale riesci ad intravedere {to_room_name}")],
-    )
-    return Object(proto, state={"decay": ticks, "portal_to": to_room})
+    """Il portale magico verso la stanza `to_room`: ci si entra con `enter portal` e svanisce dopo `ticks` tick."""
+    return Object(created.proto("portal"), state={"decay": ticks, "portal_to": to_room, "room": to_room_name})
 
 
 def make_recall_scroll() -> Object:
-    """La pergamena di `succor` (oggetto 3052): letta, lancia `word of recall` (livello 12)."""
-    proto = ScrollProto(
-        vnum=RECALL_SCROLL_VNUM, keywords="pergamena ritorno scroll recall", short_description="una pergamena di ritorno",
-        long_description="Una pergamena giace qui dimenticata", object_type="SCROLL", wear_flags=["TAKE", "HOLD"],
-        extra_flags=["MAGIC"], level=12, spells=["word_of_recall"], cost=0,
-        extra_descriptions=[ExtraDescriptionProto(keywords="pergamena scroll", text="C'e' scritto: Civitas Reverto!")],
-    )
-    return Object(proto)
-
-
-MAIL_VNUM = 33
-"""La lettera consegnata dalla posta, creata senza prototipo."""
+    """La pergamena di ritorno di `succor`."""
+    return Object(created.proto("recall_scroll"))
 
 
 def make_mail_letter(text: str) -> Object:
     """Un pezzo di posta: una nota col testo gia' scritto, che si legge con `read`/`look`."""
-    proto = GenericProto(
-        vnum=MAIL_VNUM, keywords="mail paper letter posta lettera", short_description="un pezzo di posta",
-        long_description="Qualcuno ha lasciato qui un pezzo di posta.", object_type="NOTE", wear_flags=["TAKE", "HOLD"],
-        weight=1, cost=30,
-    )
-    return Object(proto, state={"text": text})
-
-
-CREATED = {MAIL_VNUM: lambda: make_mail_letter(""), MUSHROOM_VNUM: make_mushroom, BERRY_VNUM: make_goodberry, LIGHT_BALL_VNUM: make_light_ball,
-           RECALL_SCROLL_VNUM: make_recall_scroll}
+    return Object(created.proto("letter"), state={"text": text})

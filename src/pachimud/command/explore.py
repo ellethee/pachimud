@@ -1,6 +1,7 @@
 from logging import getLogger
 from random import randint
 
+from pachimud.common.helpers.local_text import text_for
 from pachimud.character.creature import Creature
 from pachimud.character.light import can_see_obj
 from pachimud.character.look import affect_lines, object_marks
@@ -64,7 +65,7 @@ def look_inside(character: Creature, box: Object, intro: str = "") -> None:
             if box in character.inventory
             else "here"
         )
-        items = "\r\n".join(f"- {o.short_description}{object_marks(character, o)}" for o in box.contents)
+        items = "\r\n".join(f"- {text_for(character, o.short_description)}{object_marks(character, o)}" for o in box.contents)
         character.message(
             intro
             + character.t(
@@ -142,7 +143,7 @@ def _peek_inventory(character: Creature, target: Creature) -> None:
     character.tell(
         character.t(f"commands.explore.look.peek.{header}"),
         *(
-            [f"{o.short_description}{object_marks(character, o)}" for o in seen]
+            [f"{text_for(character, o.short_description)}{object_marks(character, o)}" for o in seen]
             or [character.t(f"commands.explore.look.peek.{nothing}")]
         ),
     )
@@ -154,7 +155,7 @@ def _gmcp_look(character: Creature, target: object) -> None:
     if isinstance(target, Creature):
         kind, name = ("mob", getattr(target, "short_description", "") or target.name) if target.is_mob else ("player", target.name)
     elif isinstance(target, Object):
-        kind, name = "object", target.short_description
+        kind, name = "object", text_for(character, target.short_description)
     else:
         return
     italian.emit(character, "Char.Look", italian.look_event(kind, getattr(target, "vnum", 0), name))

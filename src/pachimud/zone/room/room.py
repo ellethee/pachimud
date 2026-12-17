@@ -10,6 +10,7 @@ from tabulate import tabulate
 
 from .enums import Direction, DoorFlag, SectorType
 from .flag_helpers import canonical_flag, room_has_flag
+from pachimud.common.helpers.local_text import text_for
 from pachimud.content.flags import IMPLIES, canonical
 from .schema.loader_room import RoomCurrent, RoomTeleport
 from pachimud.character.compose import Composed
@@ -219,7 +220,7 @@ class Room:
         for _, group in groupby(sorted((o for o in self.objects_present if can_see_obj(critter, o)), key=same), key=same):
             objs = list(group)
             obj = objs[0]
-            short = obj.short_description + object_marks(critter, obj, False)
+            short = text_for(critter, obj.short_description) + object_marks(critter, obj, False)
             if len(objs) > 1:
                 output += critter.t("room.object.multiple", count=len(objs), short=short, long=obj.long_description) + "\r\n"
             else:

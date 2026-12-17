@@ -1,3 +1,4 @@
+from pachimud.common.helpers.local_text import text_for
 from pachimud.character import ego
 from pachimud.character.character import Character
 from pachimud.character import equipment as eq
@@ -185,7 +186,7 @@ def _drop_gold(character: Creature, amount: int) -> None:
     else:
         character.gold -= amount
         key = "coin" if amount == 1 else "coins"
-        character.room.objects_present.append(make_money(amount, character.t(f"commands.actions.drop.other.{key}", amount=amount)))
+        character.room.objects_present.append(make_money(amount))
         character.qrm(
             to_me=f"commands.actions.drop.player.{key}",
             to_room=f"commands.actions.drop.room.{key}",
@@ -319,5 +320,5 @@ def inventory_cmd(chr: Creature, *_: str) -> None:
     if not chr.inventory:
         chr.message(chr.t("commands.actions.inventory.player.empty"))
         return
-    inventory_list = "\r\n".join(f"- {item.short_description}{object_marks(chr, item)}" for item in chr.inventory)
+    inventory_list = "\r\n".join(f"- {text_for(chr, item.short_description)}{object_marks(chr, item)}" for item in chr.inventory)
     chr.message(chr.t("commands.actions.inventory.player.list", items=inventory_list))

@@ -1,0 +1,75 @@
+# Gli oggetti che crea il gioco, senza una zona: prototipo (`proto`, gli stessi campi di un oggetto in objects.yaml, compresi
+# `spec:` e `scripts:`) e testi per lingua. Segnaposto: {name} il morto o l'oggetto distrutto, {amount} le monete, {room} la
+# stanza dove porta il portale. Uno strato di contenuti cambia un campo riscrivendo solo quello, nel suo tables/created_objects.yaml.
+# I vnum (negativi) non si scrivono: li da' il codice. Docs: docs/contenuti.md.
+objects:
+  money:
+    proto: {object_type: MONEY, keywords: "coin coins monete moneta", wear_flags: [TAKE]}
+    short: {it: "{amount} monete d'oro", en: "{amount} gold coins"}
+    long: {it: "{amount} monete d'oro", en: "{amount} gold coins"}
+    short_one: {it: "una moneta d'oro", en: "a gold coin"}
+    long_one: {it: "una moneta d'oro", en: "a gold coin"}
+
+  corpse:
+    proto: {object_type: CONTAINER, keywords: "cadavere corpse", wear_flags: [TAKE], corpse: true, weight: 100}
+    short: {it: "il cadavere di {name}", en: "the corpse of {name}"}
+    long: {it: "Il cadavere di {name} giace qui.", en: "The corpse of {name} lies here."}
+
+  scrap:
+    proto: {object_type: TRASH, keywords: "resti pezzi scrap scraps pile", wear_flags: [TAKE]}
+    short: {it: "i pezzi di {name}", en: "the pieces of {name}"}
+    long: {it: "Ci sono i pezzi di {name} qui in terra.", en: "The pieces of {name} are lying on the ground here."}
+
+  mushroom:
+    proto: {object_type: FOOD, keywords: "mushroom fungo", wear_flags: [TAKE, HOLD], weight: 1, cost: 10}
+    short: {it: "un fungo magico", en: "a magic mushroom"}
+    long: {it: "Un delizioso fungo magico giace qui.", en: "A delicious magic mushroom is lying here."}
+
+  berry:
+    proto:
+      object_type: FOOD
+      keywords: "berry mirtillo"
+      wear_flags: [TAKE, HOLD]
+      weight: 1
+      cost: 10
+      hours: 10
+      extra_flags: [MAGIC]
+      affects: {"EAT_SPELL:cure_serious": 1}
+    short: {it: "un grosso mirtillo", en: "a large blueberry"}
+    long: {it: "C'e' un delizioso mirtillo qui in terra.", en: "A delicious blueberry is lying on the ground here."}
+
+  light_ball:
+    proto: {object_type: LIGHT, keywords: "ball light palla luce", wear_flags: [TAKE, HOLD], extra_flags: [GLOW]}
+    short: {it: "una palla di luce", en: "a ball of light"}
+    long: {it: "Una palla di luce fluttua qui.", en: "A ball of light is floating here."}
+
+  portal:
+    proto: {object_type: TRASH, keywords: "portal gate portale", weight: 1000}
+    short: {it: "un portale nebbioso", en: "a misty portal"}
+    long:
+      it: "Un portale nebbioso fluttua qui, invitandoti a entrare, se osi!"
+      en: "A misty portal is floating here, inviting you in, if you dare!"
+    extra:
+      - keywords: "portal gate portale"
+        text:
+          it: "Attraverso la nebbia del portale riesci ad intravedere {room}"
+          en: "Through the mist of the portal you can make out {room}"
+
+  recall_scroll:
+    proto:
+      object_type: SCROLL
+      keywords: "pergamena ritorno scroll recall"
+      wear_flags: [TAKE, HOLD]
+      extra_flags: [MAGIC]
+      level: 12
+      spells: [word_of_recall]
+    short: {it: "una pergamena di ritorno", en: "a scroll of recall"}
+    long: {it: "Una pergamena giace qui dimenticata", en: "A scroll lies here, forgotten"}
+    extra:
+      - keywords: "pergamena scroll"
+        text: {it: "C'e' scritto: Civitas Reverto!", en: "It reads: Civitas Reverto!"}
+
+  letter:
+    proto: {object_type: NOTE, keywords: "mail paper letter posta lettera", wear_flags: [TAKE, HOLD], weight: 1, cost: 30}
+    short: {it: "un pezzo di posta", en: "a piece of mail"}
+    long: {it: "Qualcuno ha lasciato qui un pezzo di posta.", en: "Someone has left a piece of mail here."}

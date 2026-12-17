@@ -24,6 +24,7 @@ from pachimud.character.classes.manager import ClassManager
 from pachimud.character.race.manager import RaceManager
 from pachimud.command import discover_commands
 from pachimud.command.layers import apply_command_definitions
+from pachimud.common.helpers.local_text import LocalText
 from pachimud.config.tables import apply_tables
 from pachimud.extensions import load_extensions
 from pachimud.skill.manager import SkillManager
@@ -159,6 +160,7 @@ class PachimudServer:
 
     def _load_locales(self) -> Translator:
         """Legge i cataloghi da `locales` di ogni cartella di contenuti: le ultime sostituiscono le chiavi delle prime."""
+        LocalText.default_language = self.cfg.default_language
         return Translator.load([root / "locales" for root in self.cfg.definition_roots], self.cfg.default_language)
 
     def reload_locales(self) -> int:

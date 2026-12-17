@@ -120,7 +120,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
             food = ch.srv.object_manager.get_new_instance(FOUND_FOOD)
         except (ValueError, AttributeError):
             return  # la razione non esiste nel mondo
-        name = corpse.short_description.removeprefix(CORPSE_PREFIX)
+        name = corpse.state.get("of") or corpse.short_description.removeprefix(CORPSE_PREFIX)
         food.overrides.update(
             keywords=f"ration slice filet food razione {name}", short_description=ch.t("skill:ration.object.short", name=name),
             long_description=ch.t("skill:ration.object.long", name=name),

@@ -43,7 +43,7 @@ def test_create_food_light_e_goodberry(fake_world: Any) -> None:
     ball, = pg.inventory
     assert mushroom.state["hours"] == 15 and getattr(ball.proto, "hours") == 34 and "GLOW" in ball.extra_flags
     restored = Object.from_json(mushroom.to_json(), lambda v: mushroom)
-    assert restored.state["hours"] == 15 and restored.vnum == 11
+    assert restored.state["hours"] == 15 and restored.vnum == -11
 
 
 def test_enchant_weapon_e_create_water(fake_world: Any) -> None:

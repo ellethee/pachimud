@@ -26,7 +26,7 @@ def make_corpse(victim: Creature) -> Object:
         unequip(victim, pos)
     victim.inventory.clear()
     if victim.gold > 0:
-        corpse.contents.append(make_money(victim.gold, f"{victim.gold} monete d'oro"))
+        corpse.contents.append(make_money(victim.gold))
         victim.gold = 0
     victim.room.objects_present.append(corpse)
     return corpse

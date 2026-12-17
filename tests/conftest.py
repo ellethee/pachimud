@@ -51,6 +51,16 @@ def _no_global_weather():
 
 
 @pytest.fixture(autouse=True)
+def _default_text_language():
+    """La lingua predefinita dei testi per lingua e' globale e la imposta il server: ogni test parte da quella di serie."""
+    from pachimud.common.helpers.local_text import LocalText
+
+    LocalText.default_language = "it"
+    yield
+    LocalText.default_language = "it"
+
+
+@pytest.fixture(autouse=True)
 def _packaged_tables():
     """I cataloghi di `tables/` sono globali: un test che avvia un server (o applica uno strato) li lascia con i suoi strati. Finito il
     test tornano quelli di serie."""

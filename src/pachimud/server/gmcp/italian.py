@@ -12,6 +12,7 @@ import unicodedata
 import zlib
 from typing import TYPE_CHECKING, Any
 
+from pachimud.common.helpers.local_text import localized
 from pachimud.character.enums import Sex
 from pachimud.character.equipment import equip_bonus, flags as wear_flags, mods_mask
 from pachimud.character.race.enums import ResistanceFlags
@@ -240,7 +241,7 @@ def eq_event(pos: P, item: Object, action: int) -> dict[str, Any]:
     """`Char.Eq`: `azione` 1 indossato, 2 tolto; usura e danneggiamento dalla perdita dell'oggetto, `runato`/`riforgiato`/`trattato` dai suoi flag."""
     wear, damage = wear_band(item)
     return {
-        "azione": action, "posizione": SLOTS.get(pos, pos.name.lower()), "oggetto": item.short_description, "danneggiamento": damage,
+        "azione": action, "posizione": SLOTS.get(pos, pos.name.lower()), "oggetto": localized(item.short_description, "it"), "danneggiamento": damage,
         "usura": wear, "riforgiato": yes_no(item.is_reforged), "runato": yes_no(item.is_runed), "trattato": yes_no(item.is_treated),
         "tipo": object_type(item),
     }
@@ -256,7 +257,7 @@ def eq_at(character: Character, index: int) -> list[dict[str, Any]]:
 
 def object_row(item: Object) -> dict[str, Any]:
     """Una riga di `Char.Inv`, `Room.Objs` e `Shop.Objs`: nome, tipo e dove si indossa (`posizione`, -1 se non si indossa)."""
-    return {"oggetto": item.short_description, "tipo": object_type(item), "posizione": wear_number(item)}
+    return {"oggetto": localized(item.short_description, "it"), "tipo": object_type(item), "posizione": wear_number(item)}
 
 
 def char_inv(character: Character) -> list[dict[str, Any]]:

@@ -9,7 +9,7 @@ from pachimud.command.movement import enter
 from pachimud.mob.mob import Mob
 from pachimud.object.damage import decay_scraps
 from pachimud.object.enums import ObjectWearPosition as P
-from pachimud.object.object import CREATED, RECALL_SCROLL_VNUM, Object, make_corpse_object
+from pachimud.object.object import RECALL_SCROLL_VNUM, Object, make_corpse_object
 from pachimud.object.schema.loader_object import ArmorProto, GenericProto
 from pachimud.skill.effects import run_effects, run_object_effects
 from pachimud.skill.handlers import CAST_WORD, run_handler
@@ -105,7 +105,7 @@ def test_portale_si_entra_e_svanisce(fake_world: Any) -> None:
     friend.room = there
     run_handler(spell("portal"), pg, friend, 30)
     gate = here.objects_present[0]
-    assert gate.state == {"decay": 6, "portal_to": 2}
+    assert gate.state == {"decay": 6, "portal_to": 2, "room": there.name}
     enter(pg, "portal")
     assert pg.room is there
     for _ in range(6):
@@ -120,7 +120,7 @@ def test_succor_da_una_pergamena_di_ritorno(fake_world: Any) -> None:
     world, here, there, pg = _setup(fake_world)
     run_handler(spell("succor"), pg, pg, 30)
     scroll = pg.inventory[0]
-    assert scroll.vnum == RECALL_SCROLL_VNUM and getattr(scroll.proto, "spells", None) == ["word_of_recall"] and CREATED[scroll.vnum]().vnum == scroll.vnum
+    assert scroll.vnum == RECALL_SCROLL_VNUM and getattr(scroll.proto, "spells", None) == ["word_of_recall"] and Object.from_json(scroll.to_json(), lambda v: (_ for _ in ()).throw(ValueError(v))).vnum == scroll.vnum
 
 
 def test_astral_walk_porta_il_gruppo_nel_piano_astrale(fake_world: Any) -> None:

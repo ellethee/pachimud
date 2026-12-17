@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pachimud.common.helpers.local_text import text_for
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
@@ -82,7 +83,7 @@ def _price(words: tuple[str, ...]) -> int:
 def _stall_line(ch: Creature, i: int, item: Object) -> str:
     """Una riga della bancarella."""
     state = ch.t(f"{P}.used") if item.state.get("traded") else ch.t(f"{P}.new")
-    return f"{i:>3}. {item.short_description} [{state}]"
+    return f"{i:>3}. {text_for(ch, item.short_description)} [{state}]"
 
 
 async def _save(*chars: Character) -> None:

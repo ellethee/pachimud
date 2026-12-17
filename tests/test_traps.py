@@ -359,7 +359,7 @@ def test_scraps_can_be_taken_and_survive_save_and_load() -> None:
     scrap = make_scrap_pile("una spada", 7)
     assert scrap.can_take
     back = Object.from_json(scrap.to_json(), lambda vnum: (_ for _ in ()).throw(ValueError(vnum)))
-    assert back.short_description == "i pezzi di una spada" and back.state == {"decay": 7} and back.can_take
+    assert back.short_description == "i pezzi di una spada" and back.state == {"decay": 7, "of": "una spada"} and back.can_take
 
 
 @pytest.mark.parametrize(

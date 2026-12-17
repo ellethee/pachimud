@@ -2,6 +2,7 @@
 
 from typing import Any, cast
 
+from pachimud.common.helpers.local_text import text_for
 from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -187,7 +188,7 @@ def _where_objects(ch: Creature, name: str, count: int) -> list[str]:
         """Aggiunge la riga di `obj` se corrisponde al nome e si vede, poi scende nel suo contenuto."""
         keywords = obj.keywords.lower().split()
         if all(any(k.startswith(w) for k in keywords) for w in words) and can_see_obj(ch, obj):
-            lines.append(f"[{count + len(lines) + 1:2}] {obj.short_description:<40}- {where}")
+            lines.append(f"[{count + len(lines) + 1:2}] {text_for(ch, obj.short_description):<40}- {where}")
         for inner in obj.contents:
             add(inner, t("commands.players.where.in_object", object=obj.short_description))
 

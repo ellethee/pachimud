@@ -42,6 +42,9 @@ Alcuni vnum sono usati dal codice e dalle magie e hanno i prototipi nelle zone d
 - `survival` (zona 9998, solo prototipi): gli oggetti 13 e 21 (acqua e cibo trovati da `find water`, `find food`, `carve`), carta e penna
   di `write` (17005, 17006), le bacheche 3097-3099, l'impiegato postale 3008, il receptionist 3005 e pelli e armature di `tan` (14, 67-73).
 
+Gli oggetti che crea il gioco (cadaveri, monete, resti, il fungo di `create food`, il portale, la posta...) **non** occupano vnum delle
+zone: ne hanno di negativi e stanno in `tables/created_objects.yaml` (vedi «Cataloghi del nucleo»).
+
 Un vnum definito in due posti non da' errore al gioco (vale l'ultimo): `validate` lo segnala come avviso (`vnum-duplicate`,
 `zone-vnum-collision`).
 
@@ -288,7 +291,7 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`MOVEMENT
 
 ### Cataloghi del nucleo (`tables/`)
 
-I dati che il codice usava come tabelle Python stanno in sei file di `tables/`, letti a strati come tutto il resto (pacchetto, estensioni
+I dati che il codice usava come tabelle Python stanno in file di `tables/`, letti a strati come tutto il resto (pacchetto, estensioni
 con `definitions_path`, `definition_path`, `extra_definition_paths`: `config/tables.py`). Si leggono una volta all'avvio del server (e con
 `reload tables`, tutto o niente), non a ogni uso; il Python resta come caricatore, indici e logica.
 
@@ -300,6 +303,7 @@ con `definitions_path`, `definition_path`, `extra_definition_paths`: `config/tab
 | `equipment.yaml` | `keywords`, `chain`, `slots`, `show_order`, `armor_factor`, `anti_classes`, `anti_barbarian`, `stat_apply`, `skill_apply`, `immunity` | `wear`, `equipment`, `remove`, CA, `APPLY_*` degli oggetti |
 | `attacks.yaml` | `attacks: {weapon_type: tipo}`, `locations`, `favoured`, `damage_levels` | i messaggi di colpo (`fight.attack.<tipo>.*`, `fight.hitloc.<punto>`, `fight.dam.<livello>.*` nei cataloghi) |
 | `names.yaml` | `forbidden: [...]`: i nomi vietati ai personaggi nuovi, senza maiuscole: intero (`all`), inizio (`dio*`), fine (`*killer`) o pezzo (`*merda*`) | la scelta del nome alla creazione; `pachimud db names` elenca i personaggi gia' esistenti con un nome ora vietato (non li rinomina) |
+| `created_objects.yaml` | `objects: {id: {proto, short, long, extra}}`: gli oggetti che crea il gioco, col prototipo (anche `spec:` e `scripts:`) e i testi per lingua; segnaposto `{name}`, `{amount}`, `{room}` | cadaveri, monete, resti, `create food`, `goodberry`, `light`, `portal`, `succor`, la posta |
 
 **Regola di fusione** (uguale per tutti, la stessa `+campo`/`-campo` di classi e razze):
 

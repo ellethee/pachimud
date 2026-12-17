@@ -560,10 +560,10 @@ def _move_corpse(args: list[str], ctx: Ctx) -> None:
     if manager is None or target is None:
         log.warning("trigger: mpmovecorpse: la stanza %s non esiste (%s)", args[1], _owner(ctx))
         return
-    want = f"il cadavere di {args[0]}".lower()
+    who = args[0].lower()
     for room in list(manager.rooms.values()):
         for obj in list(room.objects_present):
-            if obj.vnum == CORPSE_VNUM and obj.state.get("pc") and obj.short_description.lower() == want:
+            if obj.vnum == CORPSE_VNUM and obj.state.get("pc") and who in (str(obj.state.get("of", "")).lower(), obj.short_description.lower().removeprefix("il cadavere di ")):  # il secondo: salvataggi fino alla 0.1.4
                 room.objects_present.remove(obj)
                 target.objects_present.append(obj)
                 return

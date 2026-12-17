@@ -74,9 +74,9 @@ def get_object_extra(character: Creature, target: str) -> RoomExtraDescription |
     """Extra description di un oggetto (equipaggiamento, inventario, stanza) con una parola chiave che inizia per `target`."""
     objects = [*character.equipped.values(), *character.inventory, *character.room.objects_present]
     for obj in objects:
-        for extra in obj.proto.extra_descriptions:
-            if any(k.startswith(target.lower()) for k in extra.keywords.lower().split()):
-                return RoomExtraDescription(extra.keywords, extra.text)
+        for keywords, text in obj.extra_descriptions:
+            if any(k.startswith(target.lower()) for k in keywords.lower().split()):
+                return RoomExtraDescription(keywords, text)
     return None
 
 

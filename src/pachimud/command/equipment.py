@@ -3,6 +3,7 @@
 import re
 from random import randint
 
+from pachimud.common.helpers.local_text import text_for
 from pachimud.object.schema.loader_object import DrinkConProto
 from pachimud.character import equipment as eq
 from pachimud.character.creature import Creature
@@ -158,7 +159,7 @@ def show_equipment(viewer: Creature, target: Creature, numbered: bool) -> None:
         where = viewer.t(f"commands.actions.equipment.where.{pos.name.lower()}")
         lines.append(
             (f"[{n:2d}] " if numbered else "")
-            + f"{where:<24} {item.short_description}{object_marks(viewer, item)}"
+            + f"{where:<24} {text_for(viewer, item.short_description)}{object_marks(viewer, item)}"
         )
     viewer.tell(*lines)
 

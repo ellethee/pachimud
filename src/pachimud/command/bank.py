@@ -7,6 +7,7 @@ import logging
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Any
 
+from pachimud.common.helpers.local_text import text_for
 from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import MAX_COUNTER, Character
 from pachimud.character.classes.abilities import classes_of
@@ -317,7 +318,7 @@ async def safebox(character: Character, *words: str) -> None:
     elif ch.safe_box is None:
         ch.message(ch.t(f"{P}.safebox.none", price=BOX_PRICE))
     else:
-        items = [f"  {o.short_description}" for o in ch.safe_box] or [ch.t(f"{P}.safebox.empty")]
+        items = [f"  {text_for(ch, o.short_description)}" for o in ch.safe_box] or [ch.t(f"{P}.safebox.empty")]
         ch.tell(ch.t(f"{P}.safebox.header", used=len(ch.safe_box), slots=BOX_SLOTS), *items)
     await _save(ch)
 
@@ -340,7 +341,7 @@ async def statement(character: Character, *_: str) -> None:
         lines.append(ch.t(f"{P}.safebox.none", price=BOX_PRICE))
     else:
         lines += [ch.t(f"{P}.safebox.header", used=len(ch.safe_box), slots=BOX_SLOTS),
-                  *([f"  {o.short_description}" for o in ch.safe_box] or [ch.t(f"{P}.safebox.empty")])]
+                  *([f"  {text_for(ch, o.short_description)}" for o in ch.safe_box] or [ch.t(f"{P}.safebox.empty")])]
     ch.tell(*lines)
     await _save(ch)
 
