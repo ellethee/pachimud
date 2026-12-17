@@ -78,6 +78,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- Docker: il `pachimud.yaml` generato accende tutti i 17 sistemi opzionali, come `pachimud.yaml.example` (ne mancavano 8).
 - Dopo `content.reload kind=extensions` (riuscito o fallito) le tabelle `ext_*` delle estensioni con uno stato per personaggio restavano fuori dai modelli (`Base.metadata`), pur con lo stato registrato. Ora rientrano insieme allo stato.
 - MSSP: `PLAYERS` non conta piu' gli immortali con `invisible` (il numero e' pubblico: da fuori si capiva quando ne entrava uno).
 - MSSP: `LANGUAGE` era `Italian` anche su un server in inglese. `protocols.mssp.language` ora e' vuoto di serie e prende la lingua da `default_language`.
