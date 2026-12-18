@@ -11,6 +11,11 @@ from pachimud.skill.expr import variables
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
+Target = Literal[
+    "CHAR_ROOM", "CHAR_WORLD", "FIGHT_VICT", "FIGHT_SELF", "SELF_ONLY", "SELF_NONO", "IGNORE", "OBJ_INV", "OBJ_ROOM", "OBJ_EQUIP", "OBJ_WORLD"
+]
+"""I bersagli che `skill/casting.py` sa leggere (`targets` di una magia)."""
+
 STEP_FIELDS: dict[str, tuple[str, ...]] = {
     "damage": ("amount",), "message": ("key",), "position": ("position",), "wait": ("pulses",), "learn": ("cap",), "mana": ("amount",),
     "affect": ("name", "duration"), "update_pos": (),
@@ -180,8 +185,8 @@ class LoaderSkill(BaseModel):
     """Probabilita' di fallire in piu' in combattimento (`spellfail`: intero se ci sono attaccanti, meta' se si combatte)."""
     min_position: str = "STANDING"
     """Posizione minima (`minimum_position`)."""
-    targets: list[str] = []
-    """Bersagli ammessi (`TAR_*`: `CHAR_ROOM`, `FIGHT_VICT`, `OBJ_INV`, `SELF_ONLY`, ...)."""
+    targets: list[Target] = []
+    """Bersagli ammessi (`Target`: `CHAR_ROOM`, `FIGHT_VICT`, `OBJ_INV`, `SELF_ONLY`, ...)."""
     violent: bool = False
     """Un atto ostile (`TAR_VIOLENT`)."""
     max_learn: int = 95

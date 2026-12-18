@@ -64,6 +64,9 @@ class EquipmentFile(BaseModel):
     """`APPLY_*` -> l'abilita' di cui cambia la percentuale."""
     immunity: dict[int, Resistance] = Field(default_factory=dict)
     """Bit d'immunita' -> `ResistanceFlags`."""
+    other_apply: list[str] = Field(default_factory=list)
+    """Gli altri `APPLY_*` che il gioco legge dagli oggetti (CA, tiro per colpire, danno, tiri salvezza, eta', sesso, immunita'): `validate`
+    segnala un `affects` che non e' qui, ne' in `stat_apply` o `skill_apply`."""
 
 
 KEYWORDS: dict[str, str] = {}
@@ -85,6 +88,8 @@ STAT_APPLY: dict[str, str] = {}
 danno, tiri salvezza) si leggono dagli oggetti indossati quando servono (`equip_bonus`)."""
 SKILL_APPLY: dict[str, str] = {}
 """Bonus degli oggetti -> l'abilita' di cui cambiano la percentuale."""
+OTHER_APPLY: set[str] = set()
+"""Gli altri `APPLY_*` che il gioco legge (`other_apply` di `tables/equipment.yaml`)."""
 _IMMUNITY: dict[int, str] = {}
 """Bit d'immunita' -> `ResistanceFlags` (gli altri bit non hanno un equivalente)."""
 _ANTI_BARBARIAN: set[str] = set()
@@ -105,6 +110,7 @@ def _install(table: EquipmentFile) -> None:
     _refill(STAT_APPLY, table.stat_apply)
     _refill(SKILL_APPLY, table.skill_apply)
     _refill(_IMMUNITY, table.immunity)
+    _refill(OTHER_APPLY, table.other_apply)
     _refill(_ANTI_BARBARIAN, table.anti_barbarian)
     CHAIN[:] = table.chain
     SHOW_ORDER[:] = [P[p] for p in table.show_order]

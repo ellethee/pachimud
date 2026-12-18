@@ -88,8 +88,8 @@ entrare con un mago di livello 3 e provare `cast scintilla <bersaglio>`.
 |---|---|
 | Non compare fra le magie | `levels` non nomina la classe del personaggio, o il livello è troppo alto |
 | Si legge `skill:scintilla.hit.you` | manca la chiave in `messages` per quella lingua |
-| Non colpisce chi vuoi | `targets` non ammette quel bersaglio. I nomi non sono controllati da `validate`: un refuso in `CHAR_ROOM` non dà errore |
-| Un `effect` incompleto | `validate` lo dice con file e riga (per esempio manca `amount` in un `damage`). Una chiave scritta male in più non è segnalata |
+| Non colpisce chi vuoi | `targets` non ammette quel bersaglio. Un nome che non esiste (`CHAR_ROM`) è un errore `schema` con la riga |
+| Un `effect` incompleto | `validate` lo dice con file e riga (per esempio manca `amount` in un `damage`). Una chiave scritta male *in più* non è segnalata |
 | `handler-missing` | `handler:` nomina una funzione Python che non esiste |
 
 ## Più in là

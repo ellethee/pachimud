@@ -72,5 +72,10 @@ stat_apply: {STR: strength, DEX: dexterity, CON: constitution, INT: intelligence
 # `APPLY_BACKSTAB`... -> l'abilita' di cui cambiano la percentuale.
 skill_apply: {BACKSTAB: backstab, KICK: kick, SNEAK: sneak, HIDE: hide, BASH: bash, PICK: pick_lock, STEAL: steal, TRACK: hunt}
 
+# Gli altri `APPLY_*` che il gioco legge dagli oggetti indossati (`equip_bonus`, tiri salvezza, `apply_item`): `validate` segnala un `affects`
+# che non e' qui, in `stat_apply` o in `skill_apply`. Valgono anche `WEAPON_SPELL:<magia>` e `EAT_SPELL:<magia>`.
+other_apply: [AC, ARMOR, HITROLL, DAMROLL, HITNDAM, SAVING_PARA, SAVING_ROD, SAVING_PETRI, SAVING_BREATH, SAVING_SPELL, SAVE_ALL, AGE, SEX,
+              IMMUNE, SUSC, M_IMMUNE]
+
 # I bit `IMM_*` (`APPLY_IMMUNE`, `APPLY_SUSC`, `APPLY_M_IMMUNE`) -> `ResistanceFlags` (gli altri bit non hanno un equivalente).
 immunity: {1: FIRE, 2: COLD, 4: LIGHTNING, 8: ENERGY, 16: BASH, 32: PIERCE, 64: SLASH, 128: ACID, 256: POISON}

@@ -11,7 +11,6 @@ beats: 35
 min_position: FIGHTING
 targets:
 - CHAR_ROOM
-- VIOLENT
 - FIGHT_VICT
 - IGNORE
 violent: true

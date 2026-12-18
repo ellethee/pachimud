@@ -5,6 +5,7 @@ Il rapporto e l'orchestrazione restano in `validate.py`, che chiama `check_zones
 
 from __future__ import annotations
 
+import difflib
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -210,6 +211,7 @@ def check_zones(
     _check_rooms(report, rooms, objects)
     _check_mobs(report, mobs, objects, rooms, races, classes, skills)
     _check_objects(report, objects, skills)
+    _check_affects(report, objects, skills)
     quests = questcheck.check_quests(report, scan.quest_files, mobs, objects, rooms, classes)
     transportcheck.check_transports(report, scan.transport_files, rooms)
     for kind in ZONE_FILES.values():
@@ -299,6 +301,25 @@ def _check_objects(report: Report, objects: dict[int, Any], skills: Any) -> None
             elif kind and skill.item_types is not None and kind not in skill.item_types:
                 report.add(WARNING, "item-spell-not-allowed", f"oggetto {vnum}: l'incantesimo '{name}' non puo' stare in un oggetto {obj.object_type} "
                            f"(ammessi: {', '.join(skill.item_types) or 'nessuno'})", file, yaml_line(file, ("objects", i, "spells")))
+
+
+def _check_affects(report: Report, objects: dict[int, Any], skills: Any) -> None:
+    """Ogni chiave di `affects` di un oggetto e' un `APPLY_*` che il gioco legge (`tables/equipment.yaml`: `stat_apply`, `skill_apply`,
+    `other_apply`) o `WEAPON_SPELL:`/`EAT_SPELL:` con una magia che esiste; il prefisso `APPLY_` e le maiuscole sono facoltativi."""
+    from pachimud.character.equipment import OTHER_APPLY, SKILL_APPLY, STAT_APPLY
+
+    known = {*STAT_APPLY, *SKILL_APPLY, *OTHER_APPLY}
+    for vnum, (_zone, file, i, obj) in objects.items():
+        for raw in obj.affects:
+            key = raw.upper().removeprefix("APPLY_")
+            where = yaml_line(file, ("objects", i, "affects", raw))
+            prefix, _, spell = key.partition(":")
+            if prefix in ("WEAPON_SPELL", "EAT_SPELL"):
+                if skills.get(spell.lower()) is None:
+                    report.add(WARNING, "skill-unknown", f"oggetto {vnum}: {prefix} nomina la magia '{spell.lower()}', che non esiste", file, where)
+            elif key not in known:
+                hint = f" (intendevi {s[0]}?)" if (s := difflib.get_close_matches(key, sorted(known), 1, 0.7)) else ""
+                report.add(WARNING, "affect-unknown", f"oggetto {vnum}: l'effetto '{raw}' non lo legge nessuno{hint}", file, where)
 
 
 def check_flags(report: Report, rooms: dict[int, Any], mobs: dict[int, Any], objects: dict[int, Any], inert: bool, classes: Any = ()) -> None:

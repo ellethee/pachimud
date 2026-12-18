@@ -15,7 +15,7 @@ Codici degli errori (il gioco non parte, o un contenuto non funziona): `yaml-syn
 `wild-link-target-missing` (estensione `wild`), `command-file-invalid`, `command-unknown`, `command-declared-exists`, `command-group-missing`,
 `command-alias-duplicate`, `command-alias-shadows`, `command-alias-invalid`, `command-message-missing`, `command-skill-missing` (`content/commandcheck.py`),
 `action-invalid`, `action-message-missing` (le azioni delle skill, `action:`),
-`flag-alias-duplicate`, `flag-implies-unknown`, `spec-requires-unknown`, `equipment-flag-unknown`, `equipment-slot-missing`, `table-duplicate`
+`affect-unknown` (`content/worldcheck.py`), `flag-alias-duplicate`, `flag-implies-unknown`, `spec-requires-unknown`, `equipment-flag-unknown`, `equipment-slot-missing`, `table-duplicate`
 (`content/tablecheck.py`, i cataloghi di `tables/`).
 
 Codici degli avvisi (per `--strict` falliscono): `zone-vnum-collision`, `vnum-duplicate`, `zone-range-overlap`, `room-out-of-range`,

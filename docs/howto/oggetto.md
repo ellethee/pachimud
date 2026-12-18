@@ -52,7 +52,7 @@ objects:
 - `wear_flags` dice dove si porta; `TAKE` da solo è un oggetto che si raccoglie e basta.
 - `extra_flags` sono le proprietà (`MAGIC`, `NODROP`, `ANTI_<classe>`...): il catalogo è `tables/flags.yaml`.
 - `affects` accetta `STR`, `DEX`, `HITROLL`, `DAMROLL`, `AC` e gli altri bonus che il gioco legge dagli oggetti indossati (al massimo 5
-  per oggetto). `validate` **non** controlla questi nomi: un refuso non dà errore e il bonus non fa nulla.
+  per oggetto). Un nome che il gioco non legge è l'avviso `affect-unknown` (con «intendevi HITROLL?»); la lista è `stat_apply`, `skill_apply` e `other_apply` di `tables/equipment.yaml`.
 - Ogni tipo ha i suoi campi: `ARMOR` ha `armor_class`, `CONTAINER` la capienza, `LIGHT` le ore. Sono tutti nello schema `objects.json`
   (`pachimud json-schema`).
 
@@ -95,7 +95,7 @@ pachimud validate --strict
 |---|---|
 | `object-never-loaded` | nessun reset, negozio o codice lo carica: passo 3 |
 | `flag-unknown` | refuso in `wear_flags` o `extra_flags` (il messaggio propone il nome giusto) |
-| Il bonus non si vede | nome sbagliato in `affects` (non controllato), o l'oggetto non è indossato |
+| Il bonus non si vede | `affect-unknown`: nome sbagliato in `affects`; oppure l'oggetto non è indossato |
 | Non si impugna | manca `WIELD` in `wear_flags` |
 | Un oggetto di un altro strato cambia | stesso vnum: lo strato dopo sostituisce il prototipo |
 

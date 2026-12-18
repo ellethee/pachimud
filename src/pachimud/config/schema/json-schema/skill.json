@@ -599,6 +599,19 @@
     "targets": {
       "default": [],
       "items": {
+        "enum": [
+          "CHAR_ROOM",
+          "CHAR_WORLD",
+          "FIGHT_VICT",
+          "FIGHT_SELF",
+          "SELF_ONLY",
+          "SELF_NONO",
+          "IGNORE",
+          "OBJ_INV",
+          "OBJ_ROOM",
+          "OBJ_EQUIP",
+          "OBJ_WORLD"
+        ],
         "type": "string"
       },
       "title": "Targets",

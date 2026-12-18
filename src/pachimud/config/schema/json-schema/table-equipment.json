@@ -73,6 +73,13 @@
       },
       "title": "Immunity",
       "type": "object"
+    },
+    "other_apply": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Other Apply",
+      "type": "array"
     }
   },
   "title": "EquipmentFile",
