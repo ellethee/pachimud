@@ -1,0 +1,2 @@
+object_extra:
+  ANTI_PSIONIST: {aliases: [ANTI_PSI], description: {it: "Non lo usano gli psionici.", en: "Not for psionists."}}

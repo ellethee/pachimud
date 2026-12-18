@@ -89,9 +89,9 @@ def test_create_builds_a_complete_character(name) -> None:
 
 
 def test_multiclass_choices_come_from_the_race_table() -> None:
-    classes = {c.class_id: c for c in (cls(n) for n in ("mage", "cleric", "warrior", "thief", "druid", "monk", "barbarian", "paladin", "ranger", "psi"))}
+    classes = {c.class_id: c for c in (cls(n) for n in ("mage", "cleric", "warrior", "thief", "druid", "monk", "barbarian", "paladin", "ranger"))}
     human = [[c.class_id for c in combo] for combo in class_options(race("human"), classes)]
-    assert ["warrior", "cleric", "mage"] in human and ["thief", "cleric", "mage"] in human and len(human) == 16
+    assert ["warrior", "cleric", "mage"] in human and ["thief", "cleric", "mage"] in human and len(human) == 15
     assert [[c.class_id for c in combo] for combo in class_options(race("half_giant"), classes)] == [["warrior"], ["barbarian"]]
     assert ["mage", "warrior"] not in [[c.class_id for c in o] for o in class_options(race("dwarf"), classes)]
 
@@ -115,7 +115,7 @@ def test_all_playable_races_are_defined() -> None:
     names = ("dwarf", "elf", "gold_elf", "wild_elf", "human", "gnome", "halfling", "half_elf", "half_orc", "half_ogre", "half_giant", "drow")
     for name in names:
         r = race(name)
-        assert not r.mob_only and len(r.class_max_level) == 11 and r.class_choices, name
+        assert not r.mob_only and len(r.class_max_level) == 10 and r.class_choices, name
         for combo in r.class_choices:
             assert all(r.class_max_level[cid] > 0 for cid in combo), (name, combo)  # nessuna classe a 0 nelle scelte
 
@@ -125,11 +125,11 @@ def test_race_limits_table_like_show_race_choice() -> None:
 
     rows = race_limits_table(
         [("Dwarf", race("dwarf")), ("Human", race("human"))],
-        class_columns({c: cls(c) for c in ("mage", "cleric", "warrior", "thief", "druid", "monk", "barbarian", "sorcerer", "paladin", "ranger", "psi")}),
+        class_columns({c: cls(c) for c in ("mage", "cleric", "warrior", "thief", "druid", "monk", "barbarian", "sorcerer", "paladin", "ranger")}),
     )
     assert rows[0].split()[:3] == ["#", "mu", "cl"]
-    assert rows[1].split()[2:] == ["Dwarf", "0", "51", "51", "35", "0", "0", "0", "0", "45", "30", "0"]  # massimi di classe del nano
-    assert rows[2].split()[3:] == ["51"] * 11
+    assert rows[1].split()[2:] == ["Dwarf", "0", "51", "51", "35", "0", "0", "0", "0", "45", "30"]  # massimi di classe del nano
+    assert rows[2].split()[3:] == ["51"] * 10
 
 
 def test_prestige_races_have_their_roll_tables_and_classes() -> None:
@@ -140,11 +140,11 @@ def test_prestige_races_have_their_roll_tables_and_classes() -> None:
     assert (hdwarf.stats.intelligence, hdwarf.max_stats.dexterity, hdwarf.points) == (8, 15, 17)
     assert (hgnome.stats.charisma, hgnome.max_stats.charisma, hgnome.points) == (7, 12, 15)
     for r in (snake, dark, hdwarf, hgnome):
-        assert not r.mob_only and len(r.class_max_level) == 11 and r.class_choices
+        assert not r.mob_only and len(r.class_max_level) == 10 and r.class_choices
         for combo in r.class_choices:
             assert all(r.class_max_level[cid] > 0 for cid in combo)
     assert ["mage", "warrior"] in snake.class_choices and snake.class_max_level["mage"] == 50
-    assert ["warrior"] not in dark.class_choices and ["psi"] in dark.class_choices
+    assert ["warrior"] not in dark.class_choices
     assert ["cleric", "thief"] in race("dwarf").class_choices and race("half_elf").class_max_level["cleric"] == 35  # i tetti di razza restano
 
 

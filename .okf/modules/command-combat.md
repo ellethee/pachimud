@@ -22,11 +22,11 @@ sources:
 | `fight.py` (fight) | base del combattimento e gruppi | `attack`, `flee_cmd`, `wimpy_cmd`, `group_cmd`, `gname_cmd` |
 | `fight_skills.py` (fight) | abilita' base | `backstab` (solo ladri, fuori combattimento), `rescue`, `assist` (l'attesa colpisce l'aiutato), `too_big` |
 | `class_skills.py` (fight) | abilita' attive di classe | `disarm`, `doorbash`, `feign`, `bellow`, `quivering`; paladini: `heroic`, `blessing`, `layhands`, `warcry` |
-| `psi_skills.py` (skills) | poteri psionici (testi in YAML della skill, chiave `skill:<id>.<chiave>`) | `doorway portal summon canibalize flame aura great blast hypnotize scry psinvis adrenalize meditate shield esp` |
+| (estensione `psionic`, `extras/psionic/commands.py`) | poteri psionici (testi in YAML della skill, chiave `skill:<id>.<chiave>`; vedi `/modules/extra-psionic.md`) | `doorway portal summon canibalize flame aura great blast hypnotize scry psinvis adrenalize meditate shield esp` |
 | `thief_skills.py` (skills) | ladri | `sneak hide steal` |
 | `field_skills.py` (skills) | abilita' di campo | `swim sign carve tan disguise` |
 | `explore_skills.py` (skills) | vedi [command-world](/modules/command-world.md) | `scan first find spy` |
-| `skills.py` (skills) | gilda e magia | `practice` (dal maestro), `skills`, `cast` (-> `skill.casting.cast`), `allspells`, `mind` (psionici puri), `how_good` |
+| `skills.py` (skills) | gilda e magia | `practice` (dal maestro), `skills`, `cast` (-> `skill.casting.cast`), `allspells`, `how_good` |
 | `memorize.py` (skills) | libro incantesimi | `memorize` (studio per tick), `recall` (lancia senza mana, la copia si perde); `interrupt_study`/`stop_learning` in `skill/memorize.py`; `stop` e' in `general.py` |
 | `magic_items.py` (actions) | oggetti magici | `quaff` (pozioni), `recite` (pergamene), `use` (bastone: tutti nella stanza; bacchetta: bersaglio) |
 | `ranged.py` (fight) | armi da lancio | `load` (`notch`), `fire`, `shoot` (solo in piedi, non in combattimento), `throw` (flag `THROW`) |
@@ -41,7 +41,7 @@ sources:
 - **Limiti per classe/tempo**: `quivering` una volta alla settimana, `blessing` ogni tre giorni, `layhands` al giorno, `disguise`/`pray` al giorno: il controllo e' nel comando (messaggio `skill:<id>.errors.once`), non nel decoratore `cooldown`.
 - I messaggi delle skill psioniche e di classe sono chiavi `skill:<id>.<chiave>` nel YAML della skill (it + en).
 - `order`: solo seguaci affascinati obbediscono; esegue via `registry.execute_command`.
-- Shortcut dichiarati nei docstring dei moduli (limiti noti): niente memoria odio/paura dei mob (`class_skills`, `field_skills`), niente piani astrali (`psi_skills`), pergamene che insegnano assenti e bastone senza scelta del bersaglio per magia (`magic_items`).
+- Shortcut dichiarati nei docstring dei moduli (limiti noti): niente memoria odio/paura dei mob (`class_skills`, `field_skills`), niente piani astrali (`extras/psionic/commands.py`), pergamene che insegnano assenti e bastone senza scelta del bersaglio per magia (`magic_items`).
 
 ## Punti di estensione
 `@command` nelle estensioni, `action:` e `messages:` nei YAML delle skill (`definitions/skills/`), `definitions/commands/fight.yaml` e `skills.yaml` per alias/livelli, classe `abilities` per gli accessi (`character/classes/abilities.py`).
@@ -55,4 +55,4 @@ Nessuna diretta: percentuali delle abilita', libro incantesimi e cooldown sono s
 ## Collegamenti
 [command-core](/modules/command-core.md), [fight](/modules/fight.md), [skill](/modules/skill.md), [character](/modules/character.md), [mercenaries](/features/mercenaries.md), [joust](/features/joust.md).
 
-[^src]: fight.py, fight_skills.py, class_skills.py, psi_skills.py, thief_skills.py, field_skills.py, explore_skills.py, skills.py, memorize.py, magic_items.py, ranged.py, order.py, shapes.py, consider.py, track.py, declared.py, definitions/commands/fight.yaml.
+[^src]: fight.py, fight_skills.py, class_skills.py, thief_skills.py, field_skills.py, explore_skills.py, skills.py, memorize.py, magic_items.py, ranged.py, order.py, shapes.py, consider.py, track.py, declared.py, definitions/commands/fight.yaml.

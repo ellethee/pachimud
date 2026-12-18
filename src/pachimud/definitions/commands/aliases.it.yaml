@@ -135,14 +135,6 @@ commands:
   skills: {lang_aliases: {it: [conoscenze]}}
   sign: {lang_aliases: {it: [gesticolo]}}
   disguise: {lang_aliases: {it: [camuffo]}}
-  canibalize: {lang_aliases: {it: [cannibalizzo]}}
-  adrenalize: {lang_aliases: {it: [adrenalizza]}}
-  shield: {lang_aliases: {it: [scudo]}}
-  flame: {lang_aliases: {it: [fiamme]}}
-  hypnotize: {lang_aliases: {it: [ipnotizzo]}}
-  scry: {lang_aliases: {it: [scruto]}}
-  meditate: {lang_aliases: {it: [medito]}}
-  mind: {lang_aliases: {it: [penso]}}
   vis: {lang_aliases: {it: [visibile]}}
   gain: {lang_aliases: {it: [livello]}}
   levels: {lang_aliases: {it: [livelli]}}

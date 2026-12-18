@@ -1,16 +1,20 @@
 """I poteri psionici (`mind`): classe, tetti, effetti dei dati e degli handler."""
 
-from fakes import NS
+import importlib
+from collections.abc import Iterator
 from typing import Any
 
 import pytest
+from fakes import NS, command_yaml
 
+from pachimud import registries
 from pachimud.character.character import Character
+from pachimud.character.classes.base_class import BaseClass
 from pachimud.character.regen import tick_character
 from pachimud.config.loader import load_yaml
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.extras import psionic as extension_module
 from pachimud.mob.mob import Mob
-from pachimud.skill import casting, effects, psi
+from pachimud.skill import casting, effects
 from pachimud.skill.casting import cast
 from pachimud.skill.handlers import CAST_REST
 from pachimud.skill.schema.loader_skill import LoaderSkill
@@ -20,8 +24,26 @@ POWERS = ("mind_burn", "clairvoyance", "danger_sense", "disintegrate", "telekine
           "mindblank", "psychic_impersonation", "ultra_blast")
 
 
+psi: Any = None
+"""Il modulo dei poteri (`extras/psionic/powers.py`), ricaricato dalla fixture a ogni test."""
+
+
+@pytest.fixture(autouse=True)
+def _extension(stock_classes: dict[str, Any]) -> Iterator[None]:
+    """L'estensione accesa per il test (poteri e comandi, con alias e posizioni del suo YAML); a fine test i registri tornano come prima."""
+    global psi
+    snap = registries.snapshot()
+    psi = importlib.reload(importlib.import_module("pachimud.extras.psionic.powers"))
+    importlib.reload(importlib.import_module("pachimud.extras.psionic.commands"))
+    stock_classes["psi"] = BaseClass.load_from_yaml(extension_module.definitions_path / "classes" / "psi.yaml")  # la classe dell'estensione
+    with command_yaml(extension_module):
+        yield
+    del stock_classes["psi"]
+    registries.restore(snap)
+
+
 def power(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return LoaderSkill.model_validate(load_yaml(extension_module.definitions_path / "skills" / f"{name}.yaml", dict))
 
 
 def psionist(world: Any, room: Any, level: int = 40, classes: dict[str, int] | None = None) -> tuple[Character, list[str]]:

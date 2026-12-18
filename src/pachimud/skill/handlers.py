@@ -49,7 +49,7 @@ def unregister_object_handler(name: str) -> bool:
 
 def load_builtin_handlers() -> None:
     """Importa i moduli degli handler di serie (si registrano all'import; la prima volta soltanto)."""
-    from pachimud.skill import advanced_spells, builtin_handlers, conjuring, drain, object_spells, polymorph, psi, travel, utility_spells  # noqa: F401
+    from pachimud.skill import advanced_spells, builtin_handlers, conjuring, drain, object_spells, polymorph, travel, utility_spells  # noqa: F401
 
 
 def resolve_handler(ref: str) -> SpellHandler | None:

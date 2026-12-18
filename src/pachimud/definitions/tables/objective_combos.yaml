@@ -1,8 +1,6 @@
 # Combinazioni di classi "particolari" per l'obiettivo SPERIMENTATORE: portare un personaggio con una di queste combo al livello adepto.
 # L'ordine delle classi non conta. Uno strato di contenuti sostituisce l'elenco o aggiunge con `+combos`.
 combos:
-  - [warrior, psi]
-  - [thief, psi]
   - [cleric, ranger]
   - [warrior, druid]
   - [mage, warrior, thief]

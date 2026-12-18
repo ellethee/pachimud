@@ -20,8 +20,9 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 def spell(name: str) -> LoaderSkill:
     """La skill di serie `name`."""
     path = PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml"
-    if not path.exists():  # le magie del Necromante stanno nell'estensione
-        path = PACKAGED_DEFINITIONS.parent / "extras" / "necromancer" / "definitions" / "skills" / f"{name}.yaml"
+    for extension in ("necromancer", "psionic"):  # le magie del Necromante e i poteri mentali stanno nelle estensioni
+        if not path.exists():
+            path = PACKAGED_DEFINITIONS.parent / "extras" / extension / "definitions" / "skills" / f"{name}.yaml"
     return LoaderSkill.model_validate(load_yaml(path, dict))
 
 

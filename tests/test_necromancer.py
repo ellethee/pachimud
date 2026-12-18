@@ -36,8 +36,8 @@ def test_equivalence_races_with_the_extension_on() -> None:
     on.load_races()
     limits = {rid: class_limit(r.class_max_level, "necromancer") for rid, r in on.races.items() if r.class_max_level}
     assert {k: v for k, v in limits.items() if v} == {"human": 50, "drow": 50, "dark_dwarf": 50, "half_elf": 45}
-    assert all(len(r.class_max_level) == 12 for r in on.races.values() if r.class_max_level and not r.mob_only)
-    assert on.races["human"].class_choices[-1] == ["necromancer"] and len(on.races["human"].class_choices) == 17
+    assert all(len(r.class_max_level) == 11 for r in on.races.values() if r.class_max_level and not r.mob_only)
+    assert on.races["human"].class_choices[-1] == ["necromancer"] and len(on.races["human"].class_choices) == 16
     assert on.races["half_elf"].class_choices[-2:] == [["warrior", "necromancer"], ["thief", "necromancer"]]
     assert on.races["drow"].class_choices[-4:] == [["necromancer"], ["warrior", "necromancer"], ["thief", "necromancer"], ["warrior", "thief", "necromancer"]]
     assert ["necromancer"] not in on.races["elf"].class_choices

@@ -24,8 +24,6 @@ COMMAND_CATEGORY: dict[str, int] = {
     **dict.fromkeys(("junk", "split", "carve", "tan", "steal"), 4),
     **dict.fromkeys(("group", "gname", "order", "assist", "follow", "unfollow", "guard"), 6),
     **dict.fromkeys(("cast", "memorize", "recall", "allspells"), 8),
-    **dict.fromkeys(("mind", "esp", "blast", "aura", "psinvis", "flame", "shield", "hypnotize", "scry", "adrenalize",
-                     "canibalize", "doorway", "portal", "summon", "meditate", "great"), 10),
     **dict.fromkeys(("brief", "compact", "set", "alias", "prompt", "title", "language", "afk"), 12),
     **dict.fromkeys(("highfive", "insult", "pray", "pose"), 11),
 }
@@ -35,7 +33,7 @@ COMMAND_CATEGORY: dict[str, int] = {
 def category_of(name: str) -> int:
     """Categoria del comando `name` (anche un alias): 13 se non e' classificato."""
     func = COMMANDS[name]
-    return COMMAND_CATEGORY.get(func.name, GROUP_CATEGORY.get(func.group, 13))
+    return func.category or COMMAND_CATEGORY.get(func.name, GROUP_CATEGORY.get(func.group, 13))
 
 
 def command_names(character: Creature, category: int = 0) -> list[str]:

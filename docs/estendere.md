@@ -121,7 +121,7 @@ Poi:
 
    Le fette `races`/`race_choices`/`skills` si applicano ai dati letti a strati prima della validazione (`character/classes/overlay.py`) e **non sovrascrivono mai**
    quanto la razza o la skill scrive gia' per quella classe (`class_max_level[<id>]`, `levels[<id>]`). Una razza senza `class_max_level` (nessun limite) o senza
-   `class_choices` non si tocca. Una classe di un'estensione (il Necromante, `extras/necromancer`) cosi' non riscrive i file di razza e di skill di serie;
+   `class_choices` non si tocca. Una classe di un'estensione (il Necromante, `extras/necromancer`; lo Psionico, `extras/psionic`) cosi' non riscrive i file di razza e di skill di serie;
 
 4. **cosa sa fare**: `abilities:` (sotto). Nessun comando guarda l'id della classe: guarda le sue capacita'.
 
@@ -172,7 +172,6 @@ di `first_aid` sono il livello piu' alto fra le classi del personaggio che hanno
 | `hunt_multiplier` | moltiplica la distanza di `hunt`/`track` (piu' classi: si moltiplicano) | ranger 3, ladro 2 |
 | `tan_bonus` | CA in piu' sul bonus degli oggetti conciati | ranger 1 |
 | `poses` | la colonna di `tables/poses.yaml` con cui la classe fa `pose` (senza: nessuna posa) | mago, chierico, ladro, guerriero |
-| `psi_strength_die` | le facce del dado di Forza di `psi strength` (il piu' grande fra le classi; default 4) | guerriero e barbaro 8; chierico, ladro, psionico 6 |
 | `poverty_below` | fino a questo livello (il piu' alto del personaggio, escluso) niente ricchezze in banca (testo `commands.bank.errors.monk`) | monaco 40 |
 | `rent_max_items` | quanti oggetti al massimo la locanda custodisce (testo `commands.reception.errors.monk`) | monaco 20 |
 

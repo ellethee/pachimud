@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-18
+* **Update**: new concept modules/extra-psionic.md (class Psionico and mental powers moved to an extension); balance.yaml (core numbers) and command `category` field.
+
 ## 2026-12-15
 * **Update**: objectives: rewards, targets and counters for every objective; new systems (extensions casino, gather, expedition, dragonlore; reforging in invasion; rejuvenate spell; objective combos; haste tracking). New concepts modules/extra-{casino,gather,expedition,dragonlore}.md.
 * **Update**: modules/ aligned after fixes: removed dead code (BaseSkill, LoadableDefinition, CharacterClass, ZoneCommandType), maze handler is `service.update`, tbaMUD/etemud docstrings rewritten.

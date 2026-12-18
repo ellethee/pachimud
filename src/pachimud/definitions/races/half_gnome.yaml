@@ -33,19 +33,15 @@ class_max_level:  # livello massimo per classe (0 = non ammessa); le classi con 
   sorcerer: 50
   paladin: 0
   ranger: 50
-  psi: 50
 class_choices:  # classi singole e combinazioni multi-classe
   - [mage]
   - [cleric]
   - [thief]
   - [sorcerer]
-  - [psi]
   - [cleric, ranger]
   - [mage, cleric]
   - [cleric, thief]
   - [mage, warrior, thief]
-  - [warrior, psi]
-  - [thief, psi]
 body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
   male:
     height: [100, 150]

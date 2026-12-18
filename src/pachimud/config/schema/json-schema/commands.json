@@ -168,6 +168,20 @@
           "default": null,
           "title": "Group Description"
         },
+        "category": {
+          "anyOf": [
+            {
+              "maximum": 13,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
         "before": {
           "anyOf": [
             {

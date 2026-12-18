@@ -1,0 +1,19 @@
+# Alias, posizione minima, attesa e categoria dei comandi dell'estensione. Vedi docs/contenuti.md, sezione «Comandi».
+# La categoria 10 e' quella dei «poteri mentali» dell'elenco `comandi`.
+commands:
+  mind: {min_position: SITTING, waits: true, category: 10, lang_aliases: {it: [penso]}}
+  doorway: {min_position: STANDING, waits: true, category: 10}
+  portal: {min_position: STANDING, waits: true, category: 10}
+  summon: {min_position: STANDING, waits: true, category: 10}
+  canibalize: {min_position: STANDING, waits: true, category: 10, lang_aliases: {it: [cannibalizzo]}}
+  flame: {min_position: STANDING, waits: true, category: 10, lang_aliases: {it: [fiamme]}}
+  aura: {min_position: RESTING, waits: true, category: 10}
+  great: {min_position: RESTING, waits: true, category: 10}
+  blast: {min_position: FIGHTING, waits: true, category: 10}
+  hypnotize: {min_position: STANDING, waits: true, category: 10, lang_aliases: {it: [ipnotizzo]}}
+  scry: {min_position: RESTING, waits: true, category: 10, lang_aliases: {it: [scruto]}}
+  psinvis: {min_position: STANDING, waits: true, category: 10}
+  adrenalize: {min_position: STANDING, waits: true, category: 10, lang_aliases: {it: [adrenalizza]}}
+  meditate: {min_position: RESTING, waits: true, category: 10, lang_aliases: {it: [medito]}}
+  shield: {min_position: STANDING, waits: true, category: 10, lang_aliases: {it: [scudo]}}
+  esp: {min_position: STANDING, waits: true, category: 10}

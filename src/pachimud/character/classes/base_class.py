@@ -50,7 +50,6 @@ class BaseClass:
     poses: str | None = None
     spell_column: int | None = None
     letters: str = ""
-    psi_strength_die: int = 4
     poverty_below: int | None = None
     rent_max_items: int | None = None
 

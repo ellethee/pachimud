@@ -54,6 +54,7 @@ sources:
 | `market` | mercato: ruoli, raccolta, produzione, bancarella, inserzioni, licenza di Mercante | `/modules/extra-market.md` |
 | `maze` | labirinti generati a runtime da `mazes*.yaml`, azioni trigger `mpgenerate`/`mpdestroy`/`mpclean`, niente tabelle | `/features/mazes.md` |
 | `mercenary` | mercenari assoldabili (`hire`/`dismiss`), spec `agente_mercenari`, stato in `Mob.ext` | `/features/mercenaries.md` |
+| `psionic` | classe Psionico, poteri mentali (`mind`) e abilita' | `/modules/extra-psionic.md` |
 | `necromancer` | classe Necromante e anime (`ext_necromancer`, prompt `%z`, GMCP `an`/`an_max`) | `/modules/extra-necromancer.md` |
 | `runes` | rune e oggetti runati (`runes`, `runed`, `sacrifice`, `giverunes`, `runeobject`), `ext_runes` | `/modules/extra-runes.md` |
 | `wild` | wilderness a celle su richiesta (`wild*.yaml`), comandi `location`/`surroundings`, GMCP `Wild.Info` | `/modules/extra-wild.md` |

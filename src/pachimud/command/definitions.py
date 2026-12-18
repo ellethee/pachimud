@@ -66,6 +66,8 @@ class CommandEntry(BaseModel):
     """Gruppo del comando (default: `GROUP` del modulo); obbligatorio per i comandi dichiarati."""
     group_description: str | None = None
     """Descrizione del gruppo, se il gruppo e' nuovo."""
+    category: int | None = Field(default=None, ge=1, le=13)
+    """La categoria di `comandi` (1-13, `command/catalog.py`); senza, quella del nome o del gruppo."""
     # --- solo con `type` ---
     before: str | None = None
     """Dove sta nel registro: subito prima di questo comando. Le abbreviazioni scelgono il primo comando che combacia, quindi un comando
@@ -119,6 +121,8 @@ class Meta:
     description: str = ""
     group: str = ""
     group_description: str = ""
+    category: int = 0
+    """0: la categoria dice il nome o il gruppo (`command/catalog.py`)."""
 
 
 Entry = tuple[Path, str, dict[str, Any]]
@@ -149,7 +153,7 @@ def fold_meta(base: Meta, entries: Iterable[Mapping[str, Any]]) -> Meta:
     entries = list(entries)
     meta = replace(base, aliases=tuple(fold_names(entries, "aliases", base.aliases)))
     for entry in entries:
-        for key in ("min_level", "waits", "internal", "description", "group", "group_description"):
+        for key in ("min_level", "waits", "internal", "description", "group", "group_description", "category"):
             if key in entry and entry[key] is not None:
                 meta = replace(meta, **{key: entry[key]})
         if "min_position" in entry:

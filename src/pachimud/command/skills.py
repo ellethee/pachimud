@@ -148,9 +148,3 @@ def spells_cmd(character: Creature, *_: str) -> None:
         lines.append("[%3d] %-30s  <%3d> %s" % (number, spell.title(getattr(character.player, "language", None)), spell.mana, levels))
     character.message("\n".join(lines))
 
-
-@command("mind")
-def mind_cmd(character: Creature, *words: str) -> None:
-    """Usa un potere psionico (`mind 'psychic crush' orco`): solo per gli psionici puri, senza parole e senza anti-magia."""
-
-    cast(character, words, mode="mind")

@@ -38,6 +38,7 @@ class CommandWithInfos(Protocol[R]):
     waits: bool = False
     min_level: int = 0
     min_position: "Position | None" = None
+    category: int = 0
     defaults: Meta
     """I valori del decoratore (o di chi ha dichiarato il comando): i YAML di `definitions/commands/` ci si sovrappongono."""
     hard_aliases: tuple[str, ...]
@@ -178,7 +179,7 @@ def command(
 def set_meta(cmd: CommandWithInfos, meta: Meta) -> None:
     """Mette in `cmd` i valori di `meta` (tranne la riconciliazione degli alias col registro, che spetta a `layers`). Le guardie
     leggono questi attributi a ogni uso: cambiarli cambia subito il comando."""
-    cmd.description, cmd.group = meta.description, meta.group
+    cmd.description, cmd.group, cmd.category = meta.description, meta.group, meta.category
     cmd.internal, cmd.waits, cmd.min_position, cmd.min_level = meta.internal, meta.waits, meta.min_position, meta.min_level
     if cmd.level_cell is not None:
         cmd.level_cell[0] = meta.min_level

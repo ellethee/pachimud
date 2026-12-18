@@ -21,7 +21,6 @@ class_max_level:  # livello massimo per classe, 0 = non ammessa
   sorcerer: 30
   paladin: 51
   ranger: 51
-  psi: 40
 class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
   - [mage]
   - [cleric]
@@ -31,14 +30,12 @@ class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
   - [monk]
   - [paladin]
   - [ranger]
-  - [psi]
   - [warrior, mage]
   - [warrior, thief]
   - [mage, thief]
   - [mage, warrior, thief]
   - [mage, cleric, warrior]
   - [cleric, ranger]
-  - [warrior, psi]
   - [warrior, druid]
 move_modifier: 20  # modificatore del movimento massimo
 body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo

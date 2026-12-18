@@ -1,7 +1,7 @@
 # Abilita' di combattimento in YAML (F11.12 punto 4, F12.1)
 
 Le abilita' d'azione (`kick`, `bash`...) erano comandi Python in `command/fight_skills.py`, `class_skills.py`, `thief_skills.py`,
-`field_skills.py` e `psi_skills.py`. Questo documento e' la **misura** fatta prima di spostarle: per ognuna dice se si esprime con un
+`field_skills.py` e `psi_skills.py` (poi spostato in `extras/psionic/commands.py`). Questo documento e' la **misura** fatta prima di spostarle: per ognuna dice se si esprime con un
 vocabolario piccolo e chiaro (gruppo **a**) o se resta in Python perche' ha regole proprie (gruppo **b**).
 
 Il criterio: un'abilita' e' del gruppo **a** se e' "chi combatte con me (o l'argomento) + controlli che rifiutano con un messaggio + un tiro
@@ -37,7 +37,7 @@ vorrebbe dire un linguaggio di programmazione, non un vocabolario.
 | `sneak`, `hide` | thief_skills | non sono azioni contro qualcuno: stato di chi le usa, bonus di Destrezza, regole di classe in dati (`hide`, `thievery`, `outdoors_only`) e di stanza |
 | `steal` | thief_skills | monete o oggetti (inventario o indossati), peso trasportabile, chi scopre il furto attacca, allineamento |
 | `swim`, `sign`, `carve`, `tan`, `disguise` | field_skills | fuori dal combattimento: acqua, testo storpiato, oggetti creati da un cadavere, memoria dei mob |
-| abilita' psioniche (`doorway`, `portal`, `summon`, `scry`, `canibalize`, `blast`, `hypnotize`, `adrenalize`, `meditate`, `flame`, `aura`, `great`, `psinvis`, `shield`, `esp`) | psi_skills | hanno un'altra forma: la guardia comune (classe psionica, `feeblemind`, mana con meta' perso se fallisce); viaggi e bersagli nel mondo, tabella di potenza (`blast`), fascino (`hypnotize`). Quelle che mettono un effetto su di se' (`flame`, `shield`, `esp`, `psinvis`) si potranno dichiarare con gli `effects:` delle magie quando servira' quella guardia, non con il vocabolario delle azioni |
+| abilita' psioniche (`doorway`, `portal`, `summon`, `scry`, `canibalize`, `blast`, `hypnotize`, `adrenalize`, `meditate`, `flame`, `aura`, `great`, `psinvis`, `shield`, `esp`) | psionic | hanno un'altra forma: la guardia comune (classe psionica, `feeblemind`, mana con meta' perso se fallisce); viaggi e bersagli nel mondo, tabella di potenza (`blast`), fascino (`hypnotize`). Quelle che mettono un effetto su di se' (`flame`, `shield`, `esp`, `psinvis`) si potranno dichiarare con gli `effects:` delle magie quando servira' quella guardia, non con il vocabolario delle azioni |
 
 ## Cose viste misurando
 
@@ -88,7 +88,7 @@ scrivendole nel suo YAML (il bardo di `examples/pacco_esempio`: `hide`, `scrolls
 |---|---|---|
 | punti del codice che decidevano con un id di classe | 28 regole in 20 moduli | 0 (restano solo quelli in «Limiti noti» di `docs/estendere.md`) |
 | capacita' del motore | 18 | 29 (`martial_arts`, `hide`, `thievery`, `tan`, `first_aid`, `ambidextrous`, `shuns_magic`, `scrolls`, `prayer`, `arcane`, `psionic`) |
-| campi della classe nuovi | - | 13 (`attacks`, `to_hit_bonus`, `hold_immune_level`, `affects`, `affects_min_alignment`, `faith`, `outdoors_only`, `hunt_multiplier`, `tan_bonus`, `poses`, `psi_strength_die`, `poverty_below`, `rent_max_items`) |
+| campi della classe nuovi | - | 12 (`attacks`, `to_hit_bonus`, `hold_immune_level`, `affects`, `affects_min_alignment`, `faith`, `outdoors_only`, `hunt_multiplier`, `tan_bonus`, `poses`, `poverty_below`, `rent_max_items`) |
 | righe dei moduli delle regole | 6191 | 6213 (stessa logica, letta dai dati; il resto e' docstring) |
 | schema, capacita' e controlli | 1465 | 1571 (`loader_class.py` 101 -> 166, `validate.py` +34) |
 

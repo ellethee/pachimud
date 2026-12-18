@@ -156,6 +156,3 @@ class:
   ranger:
     name: Ranger
     description: "A wilderness warrior skilled in tracking and the bow."
-  psi:
-    name: Psionist
-    description: "Wields the power of the mind."

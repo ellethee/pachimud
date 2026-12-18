@@ -1,29 +1,47 @@
 """I comandi psionici (canibalize, shield, adrenalize, blast, hypnotize, meditate...)."""
 
-from fakes import NS
+import importlib
+from collections.abc import Iterator
 from typing import Any
 
 import pytest
+from fakes import NS, command_yaml
 
+from pachimud import registries
 from pachimud.character.character import Character
+from pachimud.character.classes.base_class import BaseClass
 from pachimud.character.regen import tick_character
-from pachimud.command import psi_skills
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.extras import psionic as extension_module
 from pachimud.mob.mob import Mob
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
 IDS = ("canibalize", "psi_shield", "esp", "adrenalize", "psionic_blast", "hypnosis", "meditate", "flame_shroud", "doorway", "scry", "psi_portal", "psi_summon")
 
 
+psi_skills: Any = None
+"""Il modulo dei comandi (`extras/psionic/commands.py`), ricaricato dalla fixture a ogni test."""
+
+
 @pytest.fixture(autouse=True)
-def _lucky_rolls(monkeypatch: Any) -> None:
-    """I tiri di riuscita (`randint(1, 101)` contro la percentuale) falliscono 1 volta su 101 anche al 100%: sempre il minimo."""
+def _extension(monkeypatch: Any, stock_classes: dict[str, Any]) -> Iterator[None]:
+    """L'estensione accesa per il test (con alias e posizioni del suo YAML); i tiri di riuscita (`randint(1, 101)` contro la percentuale)
+    falliscono 1 volta su 101 anche al 100%, e qui sono sempre il minimo. A fine test i registri tornano come prima."""
+    global psi_skills
+    snap = registries.snapshot()
+    importlib.reload(importlib.import_module("pachimud.extras.psionic.powers"))
+    psi_skills = importlib.reload(importlib.import_module("pachimud.extras.psionic.commands"))
     monkeypatch.setattr(psi_skills, "randint", lambda a, b: 1)
+    stock_classes["psi"] = BaseClass.load_from_yaml(extension_module.definitions_path / "classes" / "psi.yaml")  # la classe dell'estensione
+    with command_yaml(extension_module):
+        yield
+    del stock_classes["psi"]
+    registries.restore(snap)
 
 
 def psionist(world: Any, room: Any, classes: dict[str, int] | None = None, **kw: Any) -> tuple[Character, list[str]]:
-    world.skill_manager = NS(skills={n: LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{n}.yaml", dict)) for n in IDS},
+    world.skill_manager = NS(skills={n: LoaderSkill.model_validate(load_yaml(extension_module.definitions_path / "skills" / f"{n}.yaml", dict)) for n in IDS},
                              affect_skill=lambda n: None)
     lines: list[str] = []
     player = NS(t=lambda key, **kw: key, send_message=lines.append, tell=lambda *ls: lines.extend(ls), writelines=lines.extend, write=lines.append, show_room=lambda **_: None)

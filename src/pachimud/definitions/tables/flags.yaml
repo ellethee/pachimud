@@ -86,7 +86,6 @@ object_extra:
   ANTI_BARBARIAN: {description: {it: "Non lo usano i barbari.", en: "Not for barbarians."}}
   ANTI_RANGER:    {description: {it: "Non lo usano i ranger.", en: "Not for rangers."}}
   ANTI_PALADIN:   {description: {it: "Non lo usano i paladini.", en: "Not for paladins."}}
-  ANTI_PSIONIST:  {aliases: [ANTI_PSI], description: {it: "Non lo usano gli psionici.", en: "Not for psionists."}}
   ANTI_MONK:      {description: {it: "Non lo usano i monaci.", en: "Not for monks."}}
   ANTI_DRUID:     {description: {it: "Non lo usano i druidi.", en: "Not for druids."}}
   ONLY_CLASS:     {description: {it: "Solo per le classi nominate.", en: "Only for the named classes."}}

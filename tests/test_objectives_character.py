@@ -51,7 +51,7 @@ def test_haste_is_remembered_on_the_character() -> None:
 
 
 @pytest.mark.parametrize("classes, expected", [
-    ({"psi": 40, "warrior": 20}, 1),  # combo particolare, ordine indifferente
+    ({"ranger": 40, "cleric": 20}, 1),  # combo particolare, ordine indifferente
     ({"warrior": 40, "thief": 20}, None),  # combo comune
     ({"warrior": 40}, None),  # classe singola
 ])

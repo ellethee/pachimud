@@ -60,7 +60,7 @@ def test_real_content_loads_through_layers(tmp_path: Path) -> None:
     manager = ClassManager(NS(cfg=NS(definition_roots=[defs, tmp_path])))
     manager.load_classes()
     assert manager.classes["mage"].name == "Archmage" and manager.classes["mage"].index == 0
-    assert "warrior" not in manager.classes and len(manager.classes) == 10
+    assert "warrior" not in manager.classes and len(manager.classes) == 9
 
 
 def test_python_extensions_are_imported_and_registered(tmp_path: Path, monkeypatch) -> None:

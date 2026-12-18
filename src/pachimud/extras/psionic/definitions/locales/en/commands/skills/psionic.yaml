@@ -1,0 +1,65 @@
+# Texts of the commands of the `psionic` extension (`help <command>`).
+mind:
+  help:
+    usage: mind 'power' [target]
+    description: Use a psionic power (psionicists only).
+doorway:
+  help:
+    usage: doorway <chi>
+    description: "Opens a portal to a person and steps through."
+portal:
+  help:
+    usage: portal <chi>
+    description: "Opens a portal to a person and brings your group."
+summon:
+  help:
+    usage: summon <chi>
+    description: "Brings a person here."
+canibalize:
+  help:
+    usage: canibalize <punti>
+    description: "Converts hit points into mana, doubled."
+flame:
+  help:
+    usage: flame
+    description: "A flaming aura around you."
+aura:
+  help:
+    usage: aura
+    description: "See auras (detect evil and detect magic)."
+great:
+  help:
+    usage: great
+    description: "Enhanced sight (detect invisible, sense life, true sight)."
+blast:
+  help:
+    usage: blast [chi]
+    description: "A blast of psionic energy against an enemy."
+hypnotize:
+  help:
+    usage: hypnotize <chi>
+    description: "Hypnotizes a creature: it follows you for 36 ticks."
+scry:
+  help:
+    usage: scry <chi>
+    description: "See the room of a distant person."
+psinvis:
+  help:
+    usage: psinvis
+    description: "Psionic invisibility."
+adrenalize:
+  help:
+    usage: adrenalize <chi>
+    description: "More damage, less accuracy and defence for 5 ticks."
+meditate:
+  help:
+    usage: meditate
+    description: "Meditate: more mana for 2 ticks."
+shield:
+  help:
+    usage: shield
+    description: "A psionic shield that improves AC."
+esp:
+  help:
+    usage: esp
+    description: "Open your mind to others' thoughts."

@@ -171,6 +171,8 @@ def test_uscita_e_fughe_sono_bloccate_solo_a_chi_gioca(clans: dict[str, Any]) ->
     assert joust.intercept(pg["Ada"], NS(name="look"), []) is False
 
 
+PSIONIC = SKILLS.parents[1] / "extras" / "psionic" / "definitions"
+"""La magia di fuga dei poteri mentali sta nell'estensione `psionic`."""
 ESCAPES = ("teleport", "psi_teleport", "word_of_recall", "portal", "succor", "astral_walk", "summon")
 
 
@@ -179,7 +181,7 @@ def test_le_magie_di_fuga_non_partono_in_giostra(clans: dict[str, Any], monkeypa
     """`run_effects` e' la strada comune di `cast`, pergamene, pozioni e bacchette: la regola vale li'."""
     pg, ran = clans["pg"], []
     monkeypatch.setattr(effects, "run_handler", lambda skill, caster, target, level: ran.append(skill.skill_id))
-    spell = load_yaml(SKILLS / f"{spell_id}.yaml", LoaderSkill).model_copy(update={"effects": []})
+    spell = load_yaml(PSIONIC / "skills" / f"{spell_id}.yaml" if spell_id == "psi_teleport" else SKILLS / f"{spell_id}.yaml", LoaderSkill).model_copy(update={"effects": []})
     assert spell.escape
     effects.run_effects(spell, pg["Ada"], pg["Ada"], 20)
     assert ran == [spell_id]  # senza giostra parte

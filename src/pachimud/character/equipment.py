@@ -79,7 +79,7 @@ ARMOR_FACTOR: dict[P, int] = {}
 _ALIASES = FLAG_ALIASES["object_wear"]
 """Gli alias dei flag di indossabilita' (`WAISTE`, `EARS`...): quelli del catalogo dei flag."""
 _ANTI_ALIASES: dict[str, str] = {}
-"""`ANTI_FIGHTER`/`ANTI_PSIONIST`: i nomi canonici; per il resto `ANTI_<ID CLASSE>`."""
+"""`ANTI_FIGHTER`: il nome canonico; per il resto `ANTI_<ID CLASSE>`."""
 STAT_APPLY: dict[str, str] = {}
 """Gli `APPLY_*` degli oggetti che cambiano un punteggio o un massimo; gli altri (CA, tiro per colpire,
 danno, tiri salvezza) si leggono dagli oggetti indossati quando servono (`equip_bonus`)."""

@@ -114,6 +114,13 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 - Esempio di estensione `examples/brew` (comando `brew`, ricette in `brew*.yaml`, controllo in `validate`, testi it/en), spiegato in `docs/esempio-brew.md` e provato dai test.
 - API delle estensioni: registri `breath_resistance` (riduzione dei soffi fissi di un personaggio) e `breath_warning` (avviso a chi sta per essere colpito).
 - Bundle OKF (`.okf/`, un concetto per pacchetto in `.okf/modules/`).
+- Estensione `psionic`: la classe Psionico, le sue 33 skill (18 poteri mentali e 15 abilità) e i 16 comandi (`mind`, `doorway`, `portal`, `summon`, `blast`,
+  `meditate`...) escono dal nucleo, come il Necromante. Si accende con `extensions: [pachimud.extras.psionic]` (accesa in `pachimud.yaml.example` e
+  nel template Docker). La classe porta da sola le razze che la ammettono e i livelli di `swim`, `sign` e `language_lore`; il dado di `psi strength`
+  sta in `tables/psionic.yaml` (il campo di classe `psi_strength_die` non esiste più); `ANTI_PSIONIST`, la classe in `anti_classes` e le combinazioni
+  dell'obiettivo SPERIMENTATORE arrivano con l'estensione. Chi aveva personaggi psionici deve accenderla. Cambiano due abbreviazioni (`ad` è `advance`,
+  `mi` è `mission`) e nell'aiuto i comandi psionici stanno in fondo al gruppo «Abilità»; nella scelta di classe le combinazioni con `psi` seguono le altre.
+- Comandi in YAML: il campo `category` (1-13) dice la categoria dell'elenco `comandi` senza nominare il comando in `command/catalog.py`.
 
 ### Corretto
 

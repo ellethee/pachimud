@@ -217,7 +217,7 @@ mappa `argomento: confronto` (`mobexists(1000) > 0` e' `mobexists: {1000: "> 0"}
 | `ovnum`, `objtype` | vnum e tipo (`WEAPON`, `arma`, il numero del tipo, anche con confronto: `">= 5"`) dell'oggetto dell'evento (`$o`) |
 | `age`, `numclass`, `manaprcnt`, `moveprcnt`, `goldbank`, `isgroupnumber` | anni (solo giocatori, con gli oggetti `APPLY_AGE`), numero di classi, percentuale di mana / movimento, monete in banca (solo giocatori), membri del gruppo (anche fuori stanza; 1 se solo) |
 | `stat` | mappa `str\|int\|wis\|con\|dex\|cha: confronto` (`{str: "> 15"}`) |
-| `hasmonoclass` | ha la classe: id (`thief`) o numero 0-11 (mago, chierico, guerriero, ladro, druido, monaco, barbaro, stregone, paladino, ranger, psionico; il necromante non c'e') |
+| `hasmonoclass` | ha la classe: id (`thief`) o numero 0-11 (mago, chierico, guerriero, ladro, druido, monaco, barbaro, stregone, paladino, ranger, psionico; il necromante non c'e'; il psionico esiste solo con l'estensione `psionic`) |
 | `ischarmed`, `ismounted`, `isflying`, `isfollow` | `CHARM`, in sella, `FLYING`, segue qualcuno che e' nella sua stanza (`true`/`false`) |
 | `iskiller` | e' un giocatore segnato come assassino (`PLR_KILLER`) |
 | `isresistant`, `isimmune`, `issusceptible` | tipo di danno: `FUOCO`, `FREDDO`, `ELETTRICITA`, `ENERGIA`, `VELENO`, `ACIDO`, `RISUCCHIO`, `ARMI_SMUSSATE`, `ARMI_DA_TAGLIO`, `ARMI_A_PUNTA`, `INCANTARE` o un nome di `ResistanceFlags`; `isimmune` anche `NON_MAGICO`, `+1`..`+4` (immunita' alle armi) e `BLOCCO` (haste e slow non hanno effetto); razza, prototipo, oggetti e magie |

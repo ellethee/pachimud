@@ -1,0 +1,65 @@
+# Testi dei comandi dell'estensione `psionic` (aiuto di `help <comando>`).
+mind:
+  help:
+    usage: mind 'potere' [bersaglio]
+    description: Usa un potere psionico (solo per gli psionici).
+doorway:
+  help:
+    usage: doorway <chi>
+    description: "Apre un portale verso una persona e lo attraversa."
+portal:
+  help:
+    usage: portal <chi>
+    description: "Apre un portale verso una persona e vi porta il gruppo."
+summon:
+  help:
+    usage: summon <chi>
+    description: "Porta qui una persona."
+canibalize:
+  help:
+    usage: canibalize <punti>
+    description: "Converte punti ferita in mana, al doppio."
+flame:
+  help:
+    usage: flame
+    description: "Un'aura di fiamme intorno a te."
+aura:
+  help:
+    usage: aura
+    description: "Vedi le aure (detect evil e detect magic)."
+great:
+  help:
+    usage: great
+    description: "Vista potenziata (detect invisible, sense life, true sight)."
+blast:
+  help:
+    usage: blast [chi]
+    description: "Esplosione di energia psionica contro un nemico."
+hypnotize:
+  help:
+    usage: hypnotize <chi>
+    description: "Ipnotizza una creatura: ti segue per 36 tick."
+scry:
+  help:
+    usage: scry <chi>
+    description: "Vedi la stanza di una persona lontana."
+psinvis:
+  help:
+    usage: psinvis
+    description: "Invisibilità psionica."
+adrenalize:
+  help:
+    usage: adrenalize <chi>
+    description: "Più danno, meno precisione e difesa per 5 tick."
+meditate:
+  help:
+    usage: meditate
+    description: "Medita: più mana per 2 tick."
+shield:
+  help:
+    usage: shield
+    description: "Uno scudo psionico che migliora la CA."
+esp:
+  help:
+    usage: esp
+    description: "Apri la mente ai pensieri altrui."

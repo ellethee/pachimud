@@ -1,0 +1,8 @@
+# Numeri di gioco dell'estensione `psionic`. Un mondo li cambia con un suo `definitions/tables/psionic.yaml` che contiene solo le righe da cambiare.
+strength_die:  # facce del dado di Forza di `psi strength`, per classe di chi lancia (vale il piu' grande fra le sue classi)
+  warrior: 8
+  barbarian: 8
+  cleric: 6
+  thief: 6
+  psi: 6
+default_strength_die: 4  # per le classi che non sono elencate qui

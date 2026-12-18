@@ -35,15 +35,12 @@ class_max_level:  # livello massimo per classe (0 = non ammessa); Necromante com
   sorcerer: 50
   paladin: 0
   ranger: 0
-  psi: 50
 class_choices:  # classi singole e combinazioni multi-classe
   - [mage]
   - [thief]
   - [sorcerer]
-  - [psi]
   - [mage, warrior]
   - [mage, thief]
-  - [warrior, psi]
 body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
   male:
     height: [100, 150]

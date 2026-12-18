@@ -1,4 +1,4 @@
-"""I poteri psionici  che i dati YAML non descrivono: si usano con
+"""I poteri psionici che i dati YAML non descrivono: si usano con
 `mind '<potere>' [bersaglio]` (`cast` con `mode="mind"`).
 
 shortcut: `disintegrate` tira
@@ -20,6 +20,7 @@ from pachimud.object.damage import FIRE, item_save
 from pachimud.skill.effects import _area, _group_mates, _room, _tell, apply_affect
 from pachimud.skill.handlers import CAST_REST, spell_handler
 from pachimud.fight.combat import has_flag
+from pachimud.extras.psionic.balance import balance
 from pachimud.fight.ranged import direction_of
 from pachimud.command.movement import move
 
@@ -124,15 +125,15 @@ def chameleon(skill: LoaderSkill, caster: Creature, victim: Creature, level: int
 
 @spell_handler("psi_strength")
 def psi_strength(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -> None:
-    """+Forza per `2*level` tick: un mob 1d6, altrimenti il dado piu' grande fra il `psi_strength_die` delle classi di
-    chi lancia (guerriero o barbaro 1d8, chierico, ladro o psionico 1d6, altri 1d4)."""
+    """+Forza per `2*level` tick: un mob 1d6, altrimenti il dado piu' grande fra quelli delle classi di
+    chi lancia (`tables/psionic.yaml`: guerriero o barbaro 1d8, chierico, ladro o psionico 1d6, altri 1d4)."""
     if victim.is_affected("PSI_STRENGTH"):
         _tell(skill, "nothing", caster)
         return
     if victim.is_mob:
         bonus = randint(1, 6)
     else:
-        bonus = randint(1, max((c.psi_strength_die for c in classes_of(caster).values()), default=4))
+        bonus = randint(1, balance.die_for(list(classes_of(caster))))
     apply_affect(victim, "PSI_STRENGTH", 2 * level, {"strength": bonus})
     _tell(skill, "target", victim)
     _room(skill, "room", caster, victim)

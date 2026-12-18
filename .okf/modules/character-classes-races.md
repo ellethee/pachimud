@@ -13,7 +13,7 @@ sources:
 ---
 # Classi e razze
 
-**Scopo.** Le classi (`definitions/classes/*.yaml`: barbarian, cleric, druid, mage, monk, paladin, psi, ranger, sorcerer, thief, warrior) e le razze
+**Scopo.** Le classi (`definitions/classes/*.yaml`: barbarian, cleric, druid, mage, monk, paladin, ranger, sorcerer, thief, warrior) e le razze
 (`definitions/races/*.yaml`) sono dati YAML caricati a strati. I comandi controllano **capacita'** (`abilities:`) e non gli id di classe, cosi' una classe di un pacchetto
 si comporta come quelle di serie. Estendere: `docs/contenuti.md`, `docs/estendere.md`; pagina razze `docs/razze.html`.
 

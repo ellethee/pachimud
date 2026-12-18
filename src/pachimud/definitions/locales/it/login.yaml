@@ -156,6 +156,3 @@ class:
   ranger:
     name: Ranger
     description: "Guerriero della natura esperto di tracce e di arco."
-  psi:
-    name: Psionico
-    description: "Maneggia il potere della mente."

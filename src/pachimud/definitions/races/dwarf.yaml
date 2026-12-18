@@ -40,7 +40,6 @@ class_max_level:  # livello massimo per classe, 0 = non ammessa
   sorcerer: 0
   paladin: 45
   ranger: 30
-  psi: 0
 class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
   - [cleric]
   - [warrior]

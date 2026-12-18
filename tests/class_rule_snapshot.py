@@ -204,7 +204,8 @@ def snapshot() -> dict[str, Any]:
             out.setdefault("first_aid", {})[key(combo, level)] = ch.hit_points_current
 
     # --- magia, preghiera, pose ----------------------------------------------------------------------------------------------
-    from pachimud.skill import casting, followers, psi
+    from pachimud.extras.psionic import powers as psi
+    from pachimud.skill import casting, followers
 
     skills = srv.skill_manager.skills
     for combo in COMBOS:

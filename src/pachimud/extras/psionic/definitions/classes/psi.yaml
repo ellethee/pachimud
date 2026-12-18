@@ -100,6 +100,47 @@ cast_order: 5  # ordine di `cast_level` (la prima classe che si ha decide il liv
 abilities: [memorize, psionic]  # capacita' controllate dai comandi (docs/estendere.md)
 spell_column: 7  # colonna in `allspells`
 letters: i  # lettere di `advance`
-psi_strength_die: 6  # `mind_psi_strength`: 1d6 di Forza
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 12, low: 10, high: 2, minimum: 4}
+
+races:  # livello massimo per razza; le altre non lo ammettono
+  "*": 0
+  dark_dwarf: 50
+  drow: 40
+  elf: 40
+  gnome: 50
+  gold_elf: 40
+  half_elf: 40
+  half_gnome: 50
+  human: 51
+  wild_elf: 40
+race_choices:  # combinazioni selezionabili alla creazione
+  dark_dwarf:
+    - [psi]
+    - [warrior, psi]
+  drow:
+    - [psi]
+    - [thief, psi]
+  elf:
+    - [psi]
+    - [warrior, psi]
+    - [thief, psi]
+  gnome:
+    - [thief, psi]
+  gold_elf:
+    - [psi]
+  half_elf:
+    - [psi]
+    - [warrior, psi]
+  half_gnome:
+    - [psi]
+    - [warrior, psi]
+    - [thief, psi]
+  human:
+    - [psi]
+  wild_elf:
+    - [psi]
+skills:  # a che livello impara le abilita' di serie (quelle solo sue hanno il livello nel proprio file)
+  language_lore: 1
+  sign: 1
+  swim: 1

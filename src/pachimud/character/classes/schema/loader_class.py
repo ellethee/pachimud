@@ -143,8 +143,6 @@ class LoaderClass(BaseModel):
     """Posizione della classe fra le colonne di `allspells` (`None`: nessuna colonna); l'intestazione e' `abbreviation`."""
     letters: str = ""
     """Le lettere con cui `advance` indica la classe (guerriero `wf`); a parita' vince la classe con `index` piu' basso."""
-    psi_strength_die: int = 4
-    """Le facce del dado di Forza di `psi strength` lanciato da questa classe (guerriero e barbaro 8; chierico, ladro, psionico 6)."""
     poverty_below: Optional[int] = None
     """Fino a questo livello (escluso) chi ha la classe non puo' avere ricchezze in banca (`bank`: i voti del monaco, 40)."""
     rent_max_items: Optional[int] = None

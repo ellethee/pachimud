@@ -133,7 +133,7 @@ def test_allspells_elenca_le_magie_con_mana_e_livelli(fake_world: Any, stock_cla
     ch, said = pg(world, room)
     spells_cmd(ch)
     lines = said[0].split("\n")
-    assert lines[0] == "[#  ] %-30s  MANA, Cl, Mu, Dr, So, Pa, Ra, Ps" % "SPELL/SKILL"  # colonne: `spell_column` delle classi
+    assert lines[0] == "[#  ] %-30s  MANA, Cl, Mu, Dr, So, Pa, Ra" % "SPELL/SKILL"  # colonne: `spell_column` delle classi
     assert len(lines) == 2 and "fireball" in lines[1] and "<" in lines[1]
 
 
@@ -154,4 +154,4 @@ def test_lettere_di_advance_dalle_classi(stock_classes: dict) -> None:
 
     letters = _class_letters(NS(srv=NS(class_manager=NS(classes=stock_classes))))
     assert letters == {"m": "mage", "t": "thief", "w": "warrior", "f": "warrior", "c": "cleric", "d": "druid",
-                       "k": "monk", "b": "barbarian", "s": "sorcerer", "p": "paladin", "r": "ranger", "i": "psi"}
+                       "k": "monk", "b": "barbarian", "s": "sorcerer", "p": "paladin", "r": "ranger"}

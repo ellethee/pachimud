@@ -59,7 +59,7 @@ armor_factor: {BODY: 3, HEAD: 2, LEGS: 2, FEET: 1, HANDS: 1, ARMS: 1, SHIELD: 1,
 
 # `ANTI_<nome>` dei flag degli oggetti che non e' l'id della classe -> id della classe (per il resto vale `ANTI_<ID CLASSE>`, anche
 # per le classi dei pacchetti).
-anti_classes: {FIGHTER: warrior, PSIONIST: psi}
+anti_classes: {FIGHTER: warrior}
 
 # `anti_barbarian_stuff`: un oggetto con uno di questi flag (alone, brusio, magico, benedetto, maledetto) non lo usa un barbaro.
 anti_barbarian: [GLOW, HUM, MAGIC, BLESS, NODROP, NO_DROP]

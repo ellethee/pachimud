@@ -1,4 +1,4 @@
-"""Le abilita' psionice: doorway, portal, summon, canibalize, flame, aura, great, blast, hypnotize, scry,
+"""I comandi psionici: mind, doorway, portal, summon, canibalize, flame, aura, great, blast, hypnotize, scry,
 psinvis, adrenalize, meditate, shield, esp. Ogni testo e' nel YAML della skill (`skill:<id>.<chiave>`).
 
 shortcut: niente piani astrali (come in `skill/travel.py`); `psinvis` e' il comando di "psionic invisibility"; in `blast` l'accecamento controlla la vittima e non chi attacca."""
@@ -20,6 +20,7 @@ from pachimud.command.consider import _hitroll
 from pachimud.command.registry import command
 from pachimud.fight.combat import can_fight, check_peaceful, damage, learn_from_mistake, set_fighting, set_wait, stop_fighting, update_pos, violence_pulses
 from pachimud.fight.immunity import holds_immune, weapon_immunity
+from pachimud.skill.casting import cast
 from pachimud.skill.effects import _group_mates, apply_affect, run_effects
 from pachimud.zone.room.enums import SectorType
 from pachimud.common.helpers.numbers import is_uint
@@ -32,6 +33,13 @@ if TYPE_CHECKING:
     from pachimud.zone.room.room import Room
 
 GROUP = "skills"
+
+
+@command("mind")
+def mind_cmd(character: Creature, *words: str) -> None:
+    """Usa un potere psionico (`mind 'psychic crush' orco`): solo per gli psionici puri, senza parole e senza anti-magia."""
+
+    cast(character, words, mode="mind")
 
 
 def _say(ch: Creature, skill_id: str, key: str, **params: Any) -> None:

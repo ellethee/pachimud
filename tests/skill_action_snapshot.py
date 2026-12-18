@@ -61,7 +61,7 @@ def server() -> Any:
 
     folder = Path(tempfile.mkdtemp())
     cfg = folder / "cfg.yaml"
-    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{folder / 'x.db'}'\ndefinition_path: '{folder}'\nextensions: []\n")
+    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{folder / 'x.db'}'\ndefinition_path: '{folder}'\nextensions: [pachimud.extras.psionic]\n")
     return PachimudServer(cfg)
 
 

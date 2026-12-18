@@ -1,0 +1,2 @@
+# `ANTI_PSIONIST` (alias `ANTI_PSI`) e' il nome canonico del flag per la classe `psi`: per le altre vale `ANTI_<ID CLASSE>`.
+anti_classes: {PSIONIST: psi}

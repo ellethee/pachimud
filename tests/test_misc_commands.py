@@ -5,6 +5,8 @@ from pathlib import Path
 from fakes import NS
 from typing import Any
 
+import pytest
+
 from pachimud.character.character import Character
 from pachimud.command import misc
 from pachimud.command.registry import COMMANDS
@@ -115,7 +117,11 @@ def test_il_parser_separa_apice_e_due_punti() -> None:
     assert parse("'ciao a tutti")[0] is COMMANDS["say"] and parse(":sorride")[0] is COMMANDS["emote"]
 
 
-def test_telepathy_solo_psionici_e_costa_mana(fake_world: Any, tmp_path: Path) -> None:
+def test_telepathy_solo_psionici_e_costa_mana(fake_world: Any, tmp_path: Path, stock_classes: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    from pachimud.character.classes.base_class import BaseClass
+    from pachimud.extras import psionic
+
+    monkeypatch.setitem(stock_classes, "psi", BaseClass.load_from_yaml(psionic.definitions_path / "classes" / "psi.yaml"))  # la classe e' dell'estensione
     w, room = world(fake_world, tmp_path)
     a, said_a = person(room, "Alfa", w, class_levels={"psi": 5})
     b, said_b = person(room, "Beta", w)

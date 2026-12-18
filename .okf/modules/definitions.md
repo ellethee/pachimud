@@ -20,7 +20,7 @@ poi `definitions_path` delle estensioni, `definition_path`, `extra_definition_pa
 ## Cartelle
 | cartella | contenuto (n. file di serie) | letto da |
 |---|---|---|
-| `classes/` | una per classe, 11 (warrior, mage, cleric, thief, druid, monk, barbarian, sorcerer, paladin, ranger, psi) | `character/classes` via `config/layers.py::load_layered` |
+| `classes/` | una per classe, 10 (warrior, mage, cleric, thief, druid, monk, barbarian, sorcerer, paladin, ranger; Necromante e Psionico sono nelle estensioni) | `character/classes` via `config/layers.py::load_layered` |
 | `races/` | 45 razze (anche animali: bat, horse, wolf...) | `character/race` |
 | `skills/` | ~260 file, uno per skill/magia: `messages:` per lingua (`skill:<id>.<key>`), `effects:`, `action:` per skill di combattimento semplici (`docs/abilita-yaml.md`) | `skill/manager.py` |
 | `tables/` | cataloghi: `ability_scores`, `attacks`, `balance`, `equipment`, `flags`, `liquids`, `names`, `objectives`, `polymorph`, `poses`, `progression`, `socials` (+`socials.en`), `specs` | `config/tables.py` (`register`, `apply_tables`), `social/loader.py` |
