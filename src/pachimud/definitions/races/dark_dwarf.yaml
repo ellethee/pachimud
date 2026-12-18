@@ -49,8 +49,6 @@ body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e 
     height: [100, 150]
     weight: [100, 160]
 default_language: dwarvish
-class_skills:
-  thief: {}
 order: 14
 kinds: [people]
 always_evil: true

@@ -10,7 +10,7 @@ from pachimud.command import explore_skills
 from pachimud.command.explore_skills import clear_path, find_cmd, first_aid_cmd, scan_cmd
 from pachimud.command.skills import spells_cmd
 from pachimud.config.loader import load_yaml
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.mob.mob import Mob
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import FoodProto
@@ -128,7 +128,7 @@ def test_find_food_e_water(fake_world: Any, monkeypatch: Any) -> None:
 def test_allspells_elenca_le_magie_con_mana_e_livelli(fake_world: Any, stock_classes: dict) -> None:
     world, room, _ = fake_world
     world.class_manager = NS(classes=stock_classes)
-    fireball = LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / "fireball.yaml", dict))
+    fireball = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "fireball.yaml", dict))
     world.skill_manager = NS(skills={"fireball": fireball, "kick": LoaderSkill(skill_id="kick", name="kick", kind="skill")})
     ch, said = pg(world, room)
     spells_cmd(ch)

@@ -50,7 +50,5 @@ body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e 
     height: [100, 150]
     weight: [100, 160]
 default_language: gnomish
-class_skills:
-  thief: {}
 order: 16
 kinds: [people]

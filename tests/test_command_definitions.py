@@ -13,6 +13,7 @@ from pachimud.command.definitions import PACKAGED, CommandsFile, read_entries
 from pachimud.command.parser import parse
 from pachimud.command.registry import COMMANDS, command, requires_level
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content.validate import validate_content
 from pachimud.registries import isolated
 
@@ -118,7 +119,7 @@ def test_language_aliases_never_take_an_english_name(tmp_path: Path) -> None:
     """Un alias di lingua che e' il nome di un comando o l'abbreviazione di un comando inglese finisce in `SKIPPED`; un nome libero si registra."""
     extra = layer(tmp_path, "commands:\n  look: {lang_aliases: {fr: [regarde, kill]}}\n  kick: {lang_aliases: {fr: [coupe, qui]}, shortcuts: [ki]}\n")
     with isolated():
-        layers.apply_command_definitions([PACKAGED, extra])
+        layers.apply_command_definitions([PACKAGED, CLASSIC_DEFINITIONS, extra])
         assert COMMANDS["regarde"] is COMMANDS["look"] and COMMANDS["coupe"] is COMMANDS["kick"]
         assert ("kill", "look", f"gia' il comando {COMMANDS['kill'].name}") in layers.SKIPPED
         assert COMMANDS["ki"] is COMMANDS["kick"]  # un nome breve vale anche se e' l'abbreviazione di un altro comando
@@ -131,7 +132,7 @@ def test_language_aliases_never_take_an_english_name(tmp_path: Path) -> None:
 def issues(tmp_path: Path, text: str) -> list[tuple[str, str, str | None, int | None]]:
     """I problemi di `validate` per uno strato di soli comandi (sopra quello di serie)."""
     extra = layer(tmp_path, text)
-    report = validate_content([PACKAGED_DEFINITIONS, extra], "en", [], None)
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, extra], "en", [], None)
     return [(i.level, i.code, Path(i.file).name if i.file else None, i.line) for i in report.issues if i.code.startswith("command-") or i.code in ("schema", "unknown-key")]
 
 
@@ -158,7 +159,7 @@ def test_validate_flags_a_declared_command_that_already_exists_and_a_missing_gro
 
 def test_validate_is_clean_on_the_packaged_content() -> None:
     """Il contenuto di serie non ha problemi di comandi (nemmeno avvisi: gli alias italiani non confliggono)."""
-    report = validate_content([PACKAGED_DEFINITIONS], "en", [], None)
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], "en", [], None)
     assert [i for i in report.issues if i.code.startswith("command-")] == []
 
 
@@ -174,14 +175,14 @@ def test_new_command_writes_a_template_that_validates(tmp_path: Path, kind: str)
     (TODO a parte) e il comando poi funziona; un nome gia' usato si rifiuta."""
     from pachimud.content.scaffold import ScaffoldError, apply_plan, plan_new
 
-    report = validate_content([PACKAGED_DEFINITIONS], "en", [], None)
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], "en", [], None)
     root = tmp_path / "mio"
     written = apply_plan(plan_new("command", f"mio{kind}", root, report.index, obj_type=kind))
     assert (root / "commands" / f"mio{kind}.yaml") in written and (root / "locales" / "it" / f"command_mio{kind}.yaml") in written
-    after = validate_content([PACKAGED_DEFINITIONS, root], "en", [], None)
+    after = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root], "en", [], None)
     assert [(i.code, i.message) for i in after.issues if i.level == "error" or i.code.startswith("command-")] == []
     with isolated():
-        layers.apply_command_definitions([PACKAGED_DEFINITIONS, root])
+        layers.apply_command_definitions([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root])
         assert COMMANDS[f"mio{kind}"].group == f"mio{kind}"
         layers.apply_command_definitions()
     with pytest.raises(ScaffoldError):

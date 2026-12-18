@@ -1,0 +1,11 @@
+---
+# Le competenze di partenza: nel nucleo la razza non nomina skill, che stanno qui.
+race_id: gold_elf
+extends: gold_elf
+class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
+  thief:
+    sneak: 10
+    hide: 5
+    steal: 15
+    backstab: 10
+    pick_lock: 10

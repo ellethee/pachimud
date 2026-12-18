@@ -9,6 +9,7 @@ from pachimud.character.character import Character
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.fight.combat import armor_class, damage
 from pachimud.mob.mob import Mob
 from pachimud.fight.immunity import pre_proc_dam
@@ -19,7 +20,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 def spell(name: str) -> LoaderSkill:
     """La skill di serie `name`."""
-    path = PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml"
+    path = CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml"
     for extension in ("necromancer", "psionic"):  # le magie del Necromante e i poteri mentali stanno nelle estensioni
         if not path.exists():
             path = PACKAGED_DEFINITIONS.parent / "extras" / extension / "definitions" / "skills" / f"{name}.yaml"

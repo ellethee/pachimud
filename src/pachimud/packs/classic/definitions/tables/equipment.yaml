@@ -1,0 +1,2 @@
+# `APPLY_BACKSTAB`... -> l'abilita' di cui cambiano la percentuale.
+skill_apply: {BACKSTAB: backstab, KICK: kick, SNEAK: sneak, HIDE: hide, BASH: bash, PICK: pick_lock, STEAL: steal, TRACK: hunt}

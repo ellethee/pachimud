@@ -1,0 +1,35 @@
+# Comandi di combattimento che eseguono una skill di serie: l'azione sta nel YAML della skill (`action:`). Vedi docs/contenuti.md, sezione «Comandi».
+commands:
+  bash:  # l'azione sta nel YAML della skill (skills/bash.yaml, `action:`)
+    type: skill
+    skill: bash
+    group: fight
+    description: "Butta a terra l'avversario con una spallata: guerrieri, paladini, ranger e barbari."
+    before: rescue  # il posto che aveva in Python: le abbreviazioni scelgono il primo comando che combacia
+    min_position: FIGHTING
+    waits: true
+  kick:  # l'azione sta nel YAML della skill (skills/kick.yaml, `action:`)
+    type: skill
+    skill: kick
+    group: fight
+    description: "Prende a calci l'avversario: guerrieri, barbari, ranger, paladini e monaci."
+    before: rescue  # il posto che aveva in Python: le abbreviazioni scelgono il primo comando che combacia
+    min_position: FIGHTING
+    waits: true
+  berserk:  # l'azione sta nel YAML della skill (skills/berserk.yaml, `action:`)
+    type: skill
+    skill: berserk
+    group: fight
+    description: "Ti fa entrare in una furia omicida: piu' danno, meno precisione, niente fuga (barbari, in combattimento)."
+    before: quivering  # il posto che aveva in Python: le abbreviazioni scelgono il primo comando che combacia
+    min_position: FIGHTING
+    waits: true
+  springleap:  # l'azione sta nel YAML della skill (skills/spring_leap.yaml, `action:`)
+    type: skill
+    skill: spring_leap
+    group: fight
+    description: "Attacca da seduto con un calcio, rialzandoti (monaci)."
+    before: quivering
+    aliases: [spring]
+    min_position: SITTING
+    waits: true

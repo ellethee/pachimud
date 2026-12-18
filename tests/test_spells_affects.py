@@ -7,7 +7,7 @@ from pachimud.character.character import Character
 from pachimud.character.light import can_see_obj
 from pachimud.character.regen import tick_affects
 from pachimud.config.loader import load_yaml
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.fight.combat import thac0, update_pos, armor_class
 from pachimud.mob.mob import Mob
 from pachimud.skill import effects
@@ -17,7 +17,7 @@ from pachimud.zone.room.room import can_see
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
 
 
 def two(world: Any, room: Any) -> tuple[Character, Character]:

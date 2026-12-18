@@ -37,9 +37,7 @@ commands:
   tie: {lang_aliases: {it: [lego]}}
   # Combattimento e gruppo
   attack: {lang_aliases: {it: [attacco, uccido, colpisco]}}
-  bash: {lang_aliases: {it: [carico]}}
   backstab: {lang_aliases: {it: [pugnalo]}}
-  kick: {lang_aliases: {it: [calcio]}}
   rescue: {lang_aliases: {it: [soccorro]}}
   assist: {lang_aliases: {it: [assisto]}}
   disarm: {lang_aliases: {it: [disarmo]}}

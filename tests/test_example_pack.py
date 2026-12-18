@@ -13,6 +13,7 @@ from pachimud.character.enums import Position
 from pachimud.character.creation import class_allowed, class_options
 from pachimud.command.registry import COMMANDS
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content.validate import validate_content
 from pachimud.skill.casting import cast
 from pachimud.registries import isolated
@@ -54,7 +55,7 @@ def config(tmp_path: Path) -> Path:
     ne' `extra_definition_paths`, i contenuti li dichiara il pacchetto stesso (`definitions_path`)."""
     cfg = tmp_path / "cfg.yaml"
     cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{ROOT / 'definitions'}'\n"
-                   f"extensions: ['{PACK}:pacco_esempio']\n")
+                   f"extensions: [pachimud.packs.classic, '{PACK}:pacco_esempio']\n")
     return cfg
 
 
@@ -115,7 +116,7 @@ def test_extension_carries_its_content_and_its_path(config: Path, clean_pack: No
     from pachimud.config.loader import load_pachimud_config
 
     roots = load_pachimud_config(config).definition_roots
-    assert PACK / "definitions" in roots and roots.index(PACK / "definitions") == 1 and roots[0] == PACKAGED_DEFINITIONS
+    assert PACK / "definitions" in roots and roots.index(PACK / "definitions") == 2 and roots[:2] == [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]
     assert str(PACK) in sys.path
 
 
@@ -387,7 +388,7 @@ def test_the_pack_adds_an_attack_type_with_its_texts(srv: Any) -> None:
 
 
 def test_validate_strict_passes_with_the_pack(pack_on_path: None) -> None:
-    roots = [PACKAGED_DEFINITIONS, ROOT / "definitions", PACK / "definitions"]
+    roots = [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, ROOT / "definitions", PACK / "definitions"]
     report = validate_content(roots, "it", ["pacco_esempio"], None, inert=True)
     assert [(i.code, i.message) for i in report.issues] == []
 
@@ -398,7 +399,7 @@ def test_validate_rejects_malformed_effects(tmp_path: Path, pack_on_path: None) 
     (tmp_path / "skills" / "rotta.yaml").write_text(
         "skill_id: rotta\nkind: spell\nname: rotta\nmessages: {name: {it: rotta, en: broken}}\neffects:\n"
         "  - {type: damage, amout: '1d4'}\n  - {type: affect, name: SLOW, duration: abc}\n  - {type: restore, stat: hp, amount: 3}\n")
-    report = validate_content([PACKAGED_DEFINITIONS, ROOT / "definitions", PACK / "definitions", tmp_path], "it", ["pacco_esempio"], None)
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, ROOT / "definitions", PACK / "definitions", tmp_path], "it", ["pacco_esempio"], None)
     assert [i.code for i in report.issues if i.code == "effect-invalid"] == ["effect-invalid"] * 3
 
 

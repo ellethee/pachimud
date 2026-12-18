@@ -1,0 +1,6 @@
+---
+# Le competenze di partenza: nel nucleo la razza non nomina skill, che stanno qui.
+race_id: dark_dwarf
+extends: dark_dwarf
+class_skills:
+  thief: {}

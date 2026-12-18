@@ -6,6 +6,7 @@ from fakes import NS
 import pytest
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content import validate_content
 from pachimud.skill.casting import find_spell
 from pachimud.skill.manager import SkillManager
@@ -14,7 +15,7 @@ from pachimud.skill.manager import SkillManager
 @pytest.fixture(scope="module")
 def manager() -> SkillManager:
     """Le skill di serie."""
-    m = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS])))
+    m = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])))
     m.load_skills()
     return m
 
@@ -56,7 +57,7 @@ def _validate(tmp_path: Path, spells: str, extra_skill: str = ""):
     if extra_skill:
         (tmp_path / "skills").mkdir()
         (tmp_path / "skills" / "nope.yaml").write_text(extra_skill)
-    return validate_content([PACKAGED_DEFINITIONS, tmp_path], "en")
+    return validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path], "en")
 
 
 def test_validate_warns_about_a_spell_not_allowed_in_that_object(tmp_path: Path) -> None:

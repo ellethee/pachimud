@@ -13,12 +13,13 @@ from pachimud import registries
 from pachimud.character.character import Character
 from pachimud.config.loader import load_yaml
 from pachimud.extras import joust as extension_module
+from pachimud.packs.classic import definitions_path as CLASSIC
 from pachimud.extras.joust import service as joust
 from pachimud.extras.joust.schema import Arena, JoustFile
 from pachimud.skill import effects
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
-SKILLS = Path(effects.__file__).resolve().parents[1] / "definitions" / "skills"
+SKILLS = CLASSIC / "skills"
 
 
 @pytest.fixture(autouse=True)
@@ -171,7 +172,7 @@ def test_uscita_e_fughe_sono_bloccate_solo_a_chi_gioca(clans: dict[str, Any]) ->
     assert joust.intercept(pg["Ada"], NS(name="look"), []) is False
 
 
-PSIONIC = SKILLS.parents[1] / "extras" / "psionic" / "definitions"
+PSIONIC = Path(extension_module.__file__).resolve().parents[1] / "psionic" / "definitions"
 """La magia di fuga dei poteri mentali sta nell'estensione `psionic`."""
 ESCAPES = ("teleport", "psi_teleport", "word_of_recall", "portal", "succor", "astral_walk", "summon")
 

@@ -61,7 +61,7 @@ def server() -> Any:
 
     folder = Path(tempfile.mkdtemp())
     cfg = folder / "cfg.yaml"
-    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{folder / 'x.db'}'\ndefinition_path: '{folder}'\nextensions: [pachimud.extras.psionic]\n")
+    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{folder / 'x.db'}'\ndefinition_path: '{folder}'\nextensions: [pachimud.packs.classic, pachimud.extras.psionic]\n")
     return PachimudServer(cfg)
 
 
@@ -79,6 +79,11 @@ def snapshot() -> dict[str, Any]:
     from pachimud.zone.room.room import Room
 
     discover_commands()
+    from pachimud.command.definitions import PACKAGED
+    from pachimud.command.layers import apply_command_definitions
+    from pachimud.packs.classic import definitions_path
+
+    apply_command_definitions([PACKAGED, definitions_path])  # i comandi `type: skill` stanno nel pacchetto, come li applica il server
     pulse_s = srv.cfg.pulse_ms / 1000
 
     def person(name: str, language: str, room: Room, **kw: Any) -> Character:

@@ -10,13 +10,14 @@ from pachimud.character.character import Character
 from pachimud.command.memorize import memorize_cmd
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.skill import casting, memorize
 from pachimud.skill.casting import cast
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def _skill(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
 
 
 def sorcerer(world: Any, room: Any, levels: dict[str, int] | None = None) -> tuple[Character, list[str]]:

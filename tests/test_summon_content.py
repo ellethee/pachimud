@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from pachimud.config.loader import load_yaml
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.skill.summoning import referenced_mob_vnums
 
 
@@ -17,7 +17,7 @@ def fresh_server(tmp_path: Path):
 
     cfg = tmp_path / "cfg.yaml"
     (tmp_path / "empty").mkdir()
-    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{tmp_path / 'empty'}'\n")
+    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{tmp_path / 'empty'}'\nextensions: [pachimud.packs.classic]\n")
     srv = PachimudServer(cfg)
     srv.zone_manager.load_zones()
     return srv
@@ -27,7 +27,7 @@ def test_every_summoned_vnum_exists_in_the_default_content(fresh_server) -> None
     vnums = referenced_mob_vnums(fresh_server.cfg.definition_roots)
     assert len(vnums) > 100
     assert vnums <= set(fresh_server.mob_manager.mobs_protos)
-    conjures = load_yaml(PACKAGED_DEFINITIONS / "skills" / "conjure_elemental.yaml", dict)["conjures"]
+    conjures = load_yaml(CLASSIC_DEFINITIONS / "skills" / "conjure_elemental.yaml", dict)["conjures"]
     assert {c["item"] for c in conjures.values()} <= set(fresh_server.object_manager.objects_protos)
 
 
@@ -46,5 +46,5 @@ def test_the_prototype_zone_has_no_rooms_and_is_never_a_room_zone(fresh_server) 
 
 
 def test_find_food_water_and_carve_objects_exist_in_the_default_content(fresh_server) -> None:
-    creates = {load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{s}.yaml", dict)["creates"] for s in ("find_food", "find_water")}
+    creates = {load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{s}.yaml", dict)["creates"] for s in ("find_food", "find_water")}
     assert creates <= set(fresh_server.object_manager.objects_protos)

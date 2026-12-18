@@ -1,0 +1,6 @@
+---
+# Le competenze di partenza: nel nucleo la razza non nomina skill, che stanno qui.
+race_id: half_ogre
+extends: half_ogre
+class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
+  thief: {}

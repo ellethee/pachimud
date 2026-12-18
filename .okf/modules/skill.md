@@ -13,7 +13,7 @@ sources:
 ---
 # Skill e magie: dati YAML, lancio, effetti, azioni
 
-**Scopo.** Un'abilita' (`kind: skill`) o una magia (`kind: spell`) e' un file YAML in `definitions/skills/<id>.yaml` (86 skill, 180 magie nel pacchetto).
+**Scopo.** Un'abilita' (`kind: skill`) o una magia (`kind: spell`) e' un file YAML in `packs/classic/definitions/skills/<id>.yaml` (71 skill, 163 magie; il nucleo non ne ha, vedi [/modules/packs-classic.md](/modules/packs-classic.md)).
 Il codice Python in `src/pachimud/skill/` carica i dati, esegue il lancio (`cast`), applica gli `effects:` dichiarativi e chiama un `handler:` Python solo
 per cio' che i dati non descrivono. Le magie con handler specifici sono in [/modules/skill-spells.md](/modules/skill-spells.md).
 

@@ -35,7 +35,7 @@ def test_berserk_toglie_precisione_e_passa_alla_fine_dello_scontro(fake_world: A
     from fakes import NS
 
     from pachimud.command import declared
-    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
     from pachimud.fight.combat import thac0
     from pachimud.config.loader import load_yaml
     from pachimud.skill import expr
@@ -43,7 +43,7 @@ def test_berserk_toglie_precisione_e_passa_alla_fine_dello_scontro(fake_world: A
 
     world, room, _ = fake_world
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
-    world.skill_manager = NS(skills={"berserk": LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / "berserk.yaml", dict))})
+    world.skill_manager = NS(skills={"berserk": LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "berserk.yaml", dict))})
     ch = _pg(world, room, class_levels={"barbarian": 20}, level=20, mana_current=50, skill_percentages={"berserk": 100})
     foe = _orc(world, room)
     set_fighting(ch, foe)

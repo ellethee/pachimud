@@ -6,6 +6,7 @@ from fakes import NS as SimpleNamespace
 from typing import Any
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content import validate_content
 from pachimud.extras.expedition.schema import ExpeditionFile
 from pachimud.config import load_yaml
@@ -17,7 +18,7 @@ EXTENSIONS = ["pachimud.extras.casino", "pachimud.extras.expedition", "pachimud.
 
 
 def test_example_layer_validates_on_top_of_the_world() -> None:
-    report = validate_content([PACKAGED_DEFINITIONS, ROOT / "definitions", EXAMPLE], extensions=EXTENSIONS)
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, ROOT / "definitions", EXAMPLE], extensions=EXTENSIONS)
     assert [i for i in report.issues if i.level in ("error", "warning")] == []
 
 

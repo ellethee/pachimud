@@ -14,15 +14,15 @@ SRC = Path(__file__).parent.parent / "src" / "pachimud"
 EXT = ("runes", "necromancer", "invasion", "market", "bounty", "challenge", "favor", "dragonlore", "casino")
 
 
-def test_nucleo_non_importa_extras() -> None:
-    """Nessun modulo fuori da `extras/` ha un `import`/`from` di `pachimud.extras` (le stringhe nei docstring non contano)."""
+def test_nucleo_non_importa_extras_ne_packs() -> None:
+    """Nessun modulo fuori da `extras/` e `packs/` ha un `import`/`from` di `pachimud.extras` o `pachimud.packs` (le stringhe nei docstring non contano)."""
     bad: list[str] = []
     for path in SRC.rglob("*.py"):
-        if path.relative_to(SRC).parts[0] == "extras":
+        if path.relative_to(SRC).parts[0] in ("extras", "packs"):
             continue
         for node in ast.walk(ast.parse(path.read_text())):
             names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
-            if any(n == "pachimud.extras" or n.startswith("pachimud.extras.") for n in names):
+            if any(n.split(".")[:2] in (["pachimud", "extras"], ["pachimud", "packs"]) for n in names):
                 bad.append(f"{path.relative_to(SRC)}:{getattr(node, 'lineno', 0)}")
     assert not bad, bad
 

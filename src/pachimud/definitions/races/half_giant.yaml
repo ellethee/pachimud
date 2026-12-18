@@ -41,7 +41,5 @@ body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e 
     height: [290, 350]
     weight: [250, 800]
 default_language: giantish  # lingua parlata all'inizio
-class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
-  thief: {}
 order: 11  # posizione nella scelta della razza
 kinds: [giant]

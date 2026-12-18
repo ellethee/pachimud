@@ -22,6 +22,7 @@ from pachimud.character.enums import Sex
 from pachimud.character.race.base_race import BaseRace
 from pachimud.common.helpers.stats_helper import generate_stats
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
 DEFS = PACKAGED_DEFINITIONS
 
@@ -153,9 +154,9 @@ def test_extra_languages_are_defined_as_skills() -> None:
     from pachimud.character.speech import LANGUAGES
 
     for name in ("necromantic", "draconic", "reptilian", "planar", "ancient", "mixed"):
-        assert name in LANGUAGES and (DEFS / "skills" / f"lang_{name}.yaml").exists(), name
+        assert name in LANGUAGES and (CLASSIC_DEFINITIONS / "skills" / f"lang_{name}.yaml").exists(), name
     assert race("snake_man").default_language == "reptilian"
-    assert all((DEFS / "skills" / f"lang_{name}.yaml").exists() for name in LANGUAGES)
+    assert all((CLASSIC_DEFINITIONS / "skills" / f"lang_{name}.yaml").exists() for name in LANGUAGES)
 
 
 def test_wildcard_class_limit_covers_unlisted_classes() -> None:

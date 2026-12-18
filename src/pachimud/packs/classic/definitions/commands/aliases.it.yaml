@@ -1,0 +1,4 @@
+# Alias italiani dei comandi di skill del pacchetto.
+commands:
+  bash: {lang_aliases: {it: [carico]}}
+  kick: {lang_aliases: {it: [calcio]}}

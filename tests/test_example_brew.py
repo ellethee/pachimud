@@ -13,6 +13,7 @@ from pachimud.character.character import Character
 from pachimud.command.registry import COMMANDS
 from pachimud.content.validate import validate_content
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.object.object import Object
 from pachimud.registries import isolated
 
@@ -88,7 +89,7 @@ def test_validate_accepts_the_example_and_catches_a_broken_recipe(tmp_path: Path
     monkeypatch.setattr(sys, "path", list(sys.path))
     with isolated():
         monkeypatch.syspath_prepend(str(PACK))
-        roots = [PACKAGED_DEFINITIONS, PACK / "definitions"]
+        roots = [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, PACK / "definitions"]
         assert [i for i in validate_content(roots, extensions=["brew_esempio"]).issues if i.level in ("error", "warning")] == []
         broken = tmp_path / "zones" / "rotta"
         broken.mkdir(parents=True)

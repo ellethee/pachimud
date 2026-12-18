@@ -320,6 +320,7 @@ definition_path: {_q(definitions)}
 default_language: it
 database_url: "sqlite+aiosqlite:///pachimud.db"  # per un server vero: PostgreSQL
 start_room: {start}
+extensions: [pachimud.packs.classic]  # classi, razze, skill e social di serie: tolto, il nucleo parte vuoto
 host: 127.0.0.1  # solo questa macchina; 0.0.0.0 per accettare connessioni da fuori
 port: 6000
 """

@@ -8,6 +8,7 @@ import pytest
 from pachimud.config import tables
 from pachimud.config.layers import deep_merge
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content import validate_content
 from pachimud.content.flags import catalog, lookup
 
@@ -49,7 +50,7 @@ def test_a_broken_layer_changes_nothing(layer: Path) -> None:
     _write(layer, "flags", "room:\n  ECHO: {implemented: forse}\n")
     with pytest.raises(Exception):
         tables.apply_tables([PACKAGED_DEFINITIONS, layer])
-    assert "ECHO" not in catalog("room") and tables.current_roots() == [PACKAGED_DEFINITIONS]
+    assert "ECHO" not in catalog("room") and tables.current_roots() == [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]
 
 
 def test_validate_checks_the_table_files_with_file_and_line(layer: Path) -> None:

@@ -13,6 +13,7 @@ from pachimud.command.fight_skills import too_big
 from pachimud.command.registry import COMMANDS
 from pachimud.command.misc import guard
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.config.schema.pachimud import MobsConfig, PachimudConfig
 from pachimud.fight import combat
 from pachimud.mob import behavior
@@ -443,7 +444,11 @@ def test_un_enorme_non_si_butta_a_terra_se_non_si_e_giganti(world: Any) -> None:
     from pachimud.config.loader import load_yaml
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-    bash = LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / "bash.yaml", dict))
+    bash = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "bash.yaml", dict))
+    from pachimud.command.definitions import PACKAGED
+    from pachimud.command.layers import apply_command_definitions
+
+    apply_command_definitions([PACKAGED, CLASSIC_DEFINITIONS])  # `bash` e' un comando YAML del pacchetto
     world.srv.skill_manager = NS(skills={"bash": bash})  # `bash` e' un comando `type: skill`: l'azione sta nel YAML della skill
     COMMANDS["bash"](hero, "orco")
     assert "skill:bash.errors.too_big" in hero.said
@@ -456,7 +461,7 @@ def test_mob_deadly_il_veleno_uccide(world: Any, monkeypatch: Any) -> None:
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
     hero = player(world)
-    spell = LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / "poison.yaml", dict))
+    spell = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "poison.yaml", dict))
     monkeypatch.setattr(effects, "saves_spell", lambda *a: False)
     seen: list[int] = []
     who: list[tuple[Any, Any]] = []

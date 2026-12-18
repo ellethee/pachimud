@@ -69,8 +69,8 @@ anti_barbarian: [GLOW, HUM, MAGIC, BLESS, NODROP, NO_DROP]
 stat_apply: {STR: strength, DEX: dexterity, CON: constitution, INT: intelligence, WIS: wisdom, CHR: charisma, HIT: hit_points_max,
              MANA: mana_max, MOVE: move_max, CHAR_HEIGHT: height, CHAR_WEIGHT: weight}
 
-# `APPLY_BACKSTAB`... -> l'abilita' di cui cambiano la percentuale.
-skill_apply: {BACKSTAB: backstab, KICK: kick, SNEAK: sneak, HIDE: hide, BASH: bash, PICK: pick_lock, STEAL: steal, TRACK: hunt}
+# `APPLY_BACKSTAB`... -> l'abilita' di cui cambiano la percentuale (il nucleo non nomina skill: quelle di serie sono in `packs/classic`).
+skill_apply: {}
 
 # Gli altri `APPLY_*` che il gioco legge dagli oggetti indossati (`equip_bonus`, tiri salvezza, `apply_item`): `validate` segnala un `affects`
 # che non e' qui, in `stat_apply` o in `skill_apply`. Valgono anche `WEAPON_SPELL:<magia>` e `EAT_SPELL:<magia>`.

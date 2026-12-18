@@ -33,6 +33,14 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ## [Non rilasciato]
 
+### Cambiato
+
+- Il nucleo non porta piu' nessuna skill: i 234 file di `skills/` (163 magie e 71 abilita') sono nel pacchetto
+  `pachimud.packs.classic` (`src/pachimud/packs/classic/definitions/`), da accendere in `extensions` (lo fanno `pachimud.yaml.example`, il
+  template Docker e `pachimud new world`). Con lui vanno quello che nomina le skill: i comandi `type: skill` (`kick`, `bash`, `berserk`,
+  `springleap`) e i loro alias italiani, le `class_skills` di 15 razze, `equipment.skill_apply` e `balance.blessing_steps`. `validate` sul
+  nucleo da solo non da' errori. Chi ha un `pachimud.yaml` con `extensions:` senza il pacchetto resta senza skill: va aggiunto.
+
 ### Aggiunto
 
 - `definitions/tables/balance.yaml`: i numeri di bilanciamento che stavano in Python (peso trasportabile per Forza, costo di movimento per

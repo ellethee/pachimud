@@ -62,13 +62,17 @@ def _default_text_language():
 
 @pytest.fixture(autouse=True)
 def _packaged_tables():
-    """I cataloghi di `tables/` sono globali: un test che avvia un server (o applica uno strato) li lascia con i suoi strati. Finito il
-    test tornano quelli di serie."""
+    """I cataloghi di `tables/` sono globali: un test che avvia un server (o applica uno strato) li lascia con i suoi strati. Prima e dopo
+    ogni test sono quelli di serie: il nucleo e il pacchetto `classic` (che porta, per esempio, `skill_apply`)."""
     from pachimud.config import tables
+    from pachimud.packs.classic import definitions_path
 
+    roots = [tables.PACKAGED_DEFINITIONS, definitions_path]
+    if tables.current_roots() != roots:
+        tables.apply_tables(roots)
     yield
-    if tables.current_roots() != [tables.PACKAGED_DEFINITIONS]:
-        tables.apply_tables()
+    if tables.current_roots() != roots:
+        tables.apply_tables(roots)
 
 
 @pytest.fixture(autouse=True)

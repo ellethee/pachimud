@@ -6,6 +6,7 @@ from typing import Any
 from pachimud.character.character import Character
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.fight import breath
 from pachimud.fight.combat import armor_class, attacks_per_round, thac0
 from pachimud.fight.immunity import pre_proc_dam
@@ -18,7 +19,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
 
 
 def setup(world: Any, room: Any, hp: int = 1000) -> tuple[Character, Character]:

@@ -7,7 +7,7 @@ welcome_message: "@@WELCOME_MESSAGE@@"
 default_language: @@DEFAULT_LANGUAGE@@
 definition_path: "@@DEFINITION_PATH@@"
 extra_definition_paths: @@EXTRA_DEFINITION_PATHS@@
-extensions: [pachimud.extras.psionic, pachimud.extras.mercenary, pachimud.extras.bounty, pachimud.extras.challenge, pachimud.extras.runes, pachimud.extras.necromancer, pachimud.extras.invasion, pachimud.extras.wild, pachimud.extras.market, pachimud.extras.clan, pachimud.extras.maze, pachimud.extras.favor, pachimud.extras.joust, pachimud.extras.clanwar, pachimud.extras.casino, pachimud.extras.expedition, pachimud.extras.gather, pachimud.extras.dragonlore]   # sistemi opzionali (docs/estensioni-opzionali.md)
+extensions: [pachimud.packs.classic, pachimud.extras.psionic, pachimud.extras.mercenary, pachimud.extras.bounty, pachimud.extras.challenge, pachimud.extras.runes, pachimud.extras.necromancer, pachimud.extras.invasion, pachimud.extras.wild, pachimud.extras.market, pachimud.extras.clan, pachimud.extras.maze, pachimud.extras.favor, pachimud.extras.joust, pachimud.extras.clanwar, pachimud.extras.casino, pachimud.extras.expedition, pachimud.extras.gather, pachimud.extras.dragonlore]   # sistemi opzionali (docs/estensioni-opzionali.md)
 database_url: "postgresql+asyncpg://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}"
 start_room: @@START_ROOM@@
 port: 6001

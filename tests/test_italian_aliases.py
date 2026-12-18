@@ -3,9 +3,12 @@
 import pytest
 
 from pachimud.command import discover_commands, layers
+from pachimud.command.definitions import PACKAGED
+from pachimud.command.layers import apply_command_definitions
 from pachimud.command.parser import parse
 from pachimud.command.registry import COMMANDS
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.social.actions import register_socials
 from pachimud.social.loader import load_socials
 
@@ -35,6 +38,7 @@ def short_names() -> set[str]:
 def _registry() -> None:
     """Comandi e social registrati (gli alias italiani dei social arrivano con `register_socials`)."""
     discover_commands()
+    apply_command_definitions([PACKAGED, CLASSIC_DEFINITIONS])  # i verbi dei comandi di skill (`calcio`, `carico`) stanno nel pacchetto
     register_socials(load_socials([PACKAGED_DEFINITIONS]))
 
 

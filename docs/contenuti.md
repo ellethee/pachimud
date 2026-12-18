@@ -10,9 +10,25 @@ aiutano a scriverli e a controllarli senza avviare il server:
 
 Le cartelle di contenuti si applicano in quest'ordine, e l'ultima vince:
 
-1. quella del pacchetto (`src/pachimud/definitions`, sempre presente);
-2. `definition_path` di `pachimud.yaml` (di default `./definitions`);
-3. ogni cartella di `extra_definition_paths`, nell'ordine indicato.
+1. quella del nucleo (`src/pachimud/definitions`, sempre presente);
+2. quelle delle estensioni di `extensions` (`definitions_path`, nell'ordine in cui sono elencate);
+3. `definition_path` di `pachimud.yaml` (di default `./definitions`);
+4. ogni cartella di `extra_definition_paths`, nell'ordine indicato.
+
+### Il nucleo e i contenuti di serie
+
+Il nucleo porta il motore, i comandi, i cataloghi di meccanica (flag, equipaggiamento, attacchi...), i testi di sistema e le classi e le
+razze. Le **skill e le magie di serie** (234 file `skills/*.yaml`), i comandi che le eseguono e i dati che le nominano stanno nel pacchetto
+`pachimud.packs.classic` (`src/pachimud/packs/classic/definitions/`), che si accende come un'estensione:
+
+```yaml
+extensions: [pachimud.packs.classic]    # pachimud.yaml.example e `pachimud new world` lo scrivono gia'
+```
+
+Senza, il server parte con nessuna skill: per scegliere tu cosa c'e', spegni il pacchetto e metti le tue in `definition_path`. Il
+nucleo non nomina nessuna skill (`validate` sul nucleo da solo non da' ne' errori ne' avvisi): le competenze di partenza delle razze
+(`class_skills`), i `skill_apply` degli oggetti (`APPLY_BACKSTAB`...), i `blessing_steps` di `balance.yaml` e i comandi `type: skill`
+(`kick`, `bash`, `berserk`, `springleap`) stanno nel pacchetto e fondono i campi sopra a quelli del nucleo (`extends`, tabelle).
 
 Ogni cartella ha la stessa struttura:
 

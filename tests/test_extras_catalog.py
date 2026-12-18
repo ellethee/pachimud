@@ -21,4 +21,6 @@ def test_every_extra_is_enabled_in_the_shipped_configs(config: str) -> None:
     line = re.search(r"^extensions: \[(.*?)\]", (ROOT / config).read_text(), re.MULTILINE)
     assert line is not None
     extras = {p.parent.name for p in (ROOT / "src" / "pachimud" / "extras").glob("*/__init__.py")}
-    assert {n.strip().removeprefix("pachimud.extras.") for n in line.group(1).split(",")} == extras
+    names = [n.strip() for n in line.group(1).split(",")]
+    assert "pachimud.packs.classic" in names  # i contenuti di serie: senza, il server non ha ne' classi ne' skill
+    assert {n.removeprefix("pachimud.extras.") for n in names if n != "pachimud.packs.classic"} == extras

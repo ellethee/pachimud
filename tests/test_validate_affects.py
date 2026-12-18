@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content import validate_content
 
 
@@ -27,7 +28,7 @@ def _world(root: Path, affects: str, targets: str) -> Path:
 def _codes(root: Path) -> dict[str, list[str]]:
     """Il rapporto di `validate`: codice -> messaggi."""
     found: dict[str, list[str]] = {}
-    for issue in validate_content([PACKAGED_DEFINITIONS, root], "en").issues:
+    for issue in validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root], "en").issues:
         found.setdefault(issue.code, []).append(issue.message)
     return found
 

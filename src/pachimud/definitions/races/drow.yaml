@@ -51,12 +51,5 @@ body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e 
     height: [150, 180]
     weight: [80, 230]
 default_language: elvish  # lingua parlata all'inizio
-class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
-  thief:
-    sneak: 20
-    hide: 15
-    steal: 25
-    backstab: 20
-    pick_lock: 5
 order: 12  # posizione nella scelta della razza
 kinds: [people]

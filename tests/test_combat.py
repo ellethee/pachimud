@@ -1,6 +1,7 @@
 from fakes import NS
 from typing import Any, cast
 
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.fight import combat
@@ -339,7 +340,7 @@ def test_tetto_pe_di_gruppo_cresce_con_i_membri() -> None:
     from pachimud.character.progression import load_progression
     from pachimud.config.paths import PACKAGED_DEFINITIONS
 
-    cap = load_progression([PACKAGED_DEFINITIONS]).group_exp_cap
+    cap = load_progression([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]).group_exp_cap
     assert [cap.cap(n) for n in (0, 1, 2, 5, 6, 7, 10)] == [150000, 250000, 350000, 650000, 750000, 800000, 800000]
 
 
@@ -363,14 +364,13 @@ def test_in_una_stanza_pacifica_damage_non_fa_nulla_salvo_il_veleno(fake_world: 
     """Se chi colpisce e' in una stanza `PEACEFUL` il danno e' annullato senza messaggi e nessuno inizia a
     combattere (colpi, abilita', magie, soffi, tiri a distanza); passano solo `SPELL_POISON` e `SPELL_HEAT_STUFF`."""
     from pachimud.config.loader import load_yaml
-    from pachimud.config.paths import PACKAGED_DEFINITIONS
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
     world, room, other = fake_world
     a, b = mob(world, room), mob(world, room)
     world_of(world, a, b)
     room.flags = ["peaceful"]
-    fireball, poison = (LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{n}.yaml", dict)) for n in ("fireball", "poison"))
+    fireball, poison = (LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{n}.yaml", dict)) for n in ("fireball", "poison"))
     damage(a, b, 5)
     damage(a, b, 5, fireball)
     assert b.hit_points_current == 10 and a.fighting is None and b.fighting is None

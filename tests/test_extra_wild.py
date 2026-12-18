@@ -13,6 +13,7 @@ from pydantic import ValidationError
 from pachimud import registries
 from pachimud.command.registry import COMMANDS
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content import validate_content
 from pachimud.extras import wild as extension_module
 from pachimud.extras.wild.blocks import WildBlock, cells_of
@@ -178,7 +179,7 @@ def test_validate_wild(tmp_path: Path) -> None:
         {**block, "block": 8},
         {**block, "block": 9, "terrains": {".": {"name": "P"}}},
     ]}))
-    codes = [i.code for i in validate_content([PACKAGED_DEFINITIONS, tmp_path]).issues]
+    codes = [i.code for i in validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path]).issues]
     assert codes.count("wild-duplicate") == 1 and codes.count("wild-link-target-missing") == 1 and codes.count("wild-flag-unknown") == 2
     assert codes.count("wild-link-no-return") == 1 and codes.count("wild-no-links") == 2 and codes.count("wild-range") == 1
     assert "exit-target-missing" not in codes  # 800101 e' una cella del blocco 8 (x=1, y=1), non una stanza scritta in un file
@@ -189,7 +190,7 @@ def test_zone_manager_loads_the_example_block(monkeypatch: pytest.MonkeyPatch) -
     from pachimud.zone.manager import ZoneManager
 
     root = EXAMPLE.parents[2]
-    srv = NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, root.parents[1] / "definitions", root]), object_manager=NS(load_zone_objects=lambda z: None),
+    srv = NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root.parents[1] / "definitions", root]), object_manager=NS(load_zone_objects=lambda z: None),
              mob_manager=NS(load_zone_mobs=lambda z: None))
     zm = ZoneManager(srv=srv)
     monkeypatch.setattr(ZoneManager, "reset_zone", lambda self, zone, first=False: None)
@@ -212,7 +213,7 @@ def test_switched_off_nothing_exists(wild: Any, world: Any) -> None:  # noqa: F8
 def test_example_block_validates_on_top_of_the_world() -> None:
     """Lo strato `examples/wild` (blocco di prova + uscita nord del sentiero) sul mondo: nessun errore di `validate`."""
     root = EXAMPLE.parents[2]
-    report = validate_content([PACKAGED_DEFINITIONS, root.parents[1] / "definitions", root])
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root.parents[1] / "definitions", root])
     assert [i for i in report.issues if i.level == "error"] == []
 
 

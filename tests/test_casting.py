@@ -10,6 +10,7 @@ from pachimud.character.character import Character
 from pachimud.character.regen import tick_affects
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.fight.combat import armor_class
 from pachimud.mob.mob import Mob
 from pachimud.skill import casting, effects
@@ -19,7 +20,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(PACKAGED_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
 
 
 def mage(world: Any, room: Any, **kw: Any) -> Character:
@@ -114,7 +115,7 @@ def test_i_testi_delle_magie_sono_nel_yaml_e_localizzati() -> None:
 
 
 def test_ogni_magia_e_ogni_abilita_si_carica_con_i_testi_in_due_lingue() -> None:
-    for path in (PACKAGED_DEFINITIONS / "skills").glob("*.yaml"):
+    for path in (CLASSIC_DEFINITIONS / "skills").glob("*.yaml"):
         skill = LoaderSkill.model_validate(load_yaml(path, dict))
         for key, text in skill.messages.items():
             assert isinstance(text, str) or {"it", "en"} <= set(text), (path.name, key)
