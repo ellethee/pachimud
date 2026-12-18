@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from operator import le
 from typing import TYPE_CHECKING
 
 from pachimud import objectives
@@ -10,6 +11,7 @@ from pachimud.character.leveling import guildmaster_in_room, lore_skills_in_room
 from pachimud.character.saving import LOW_IMMORTAL, is_immortal
 from pachimud.command.registry import command
 from pachimud.config.balance import balance
+from pachimud.config.presentation import presentation
 from pachimud.skill.casting import cast
 
 if TYPE_CHECKING:
@@ -19,12 +21,10 @@ if TYPE_CHECKING:
 GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
 
-_HOW_GOOD = ((0, "not_learned"), (10, "awful"), (20, "bad"), (40, "poor"), (55, "average"), (70, "fair"), (80, "good"), (85, "very_good"))
-
 
 def how_good(percent: int) -> str:
     """Il giudizio sulla percentuale (chiave `commands.skills.how_good.<giudizio>`)."""
-    return next((name for limit, name in _HOW_GOOD if percent <= limit), "superb")
+    return presentation.how_good.pick(percent, le)
 
 
 def _teachable(character: Character, master: Mob, skill: LoaderSkill) -> bool:

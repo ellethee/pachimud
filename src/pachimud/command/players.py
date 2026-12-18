@@ -6,7 +6,6 @@ from pachimud.common.helpers.local_text import text_for
 from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.prompt import PRESETS
 from pachimud.character.saving import MAX_MORT, SAINT, is_immortal, max_level
 from pachimud.object.object import Object
 from pachimud.zone.room.flag_helpers import room_has_flag
@@ -20,16 +19,12 @@ from pachimud.character.models import PlayerCharacter
 from pachimud.character.prompt import mask_for
 import sqlalchemy as sa
 from pachimud.quest.state import is_legend as legend
+from pachimud.config.balance import balance
+from pachimud.config.presentation import presentation
 
 GROUP = "players"
 GROUP_DESCRIPTION = "Giocatori"
 
-TITLE_MAX = 150
-"""Lunghezza massima del titolo (oltre i 200 si taglia a 150)."""
-ALIAS_MAX = 80
-"""Lunghezza massima di un alias."""
-WHO_COLUMN = 26
-"""Larghezza della colonna di livello e classi in `who`."""
 
 
 def _class_abbreviations(ch: Character) -> str:
@@ -80,7 +75,7 @@ def _who_lines(viewer: Creature, zone_only: bool, name_mask: str, gods_only: boo
             label = f"{_rank(person)} {_class_abbreviations(person)}".strip() if not is_immortal(person) else _rank(person)
             if getattr(person, "clan_captain", False):  # il Capoclan al posto della categoria
                 label = viewer.t("commands.players.who.clan_captain")
-            line = viewer.t("commands.players.who.line", label=label.center(WHO_COLUMN), name=person.name,
+            line = viewer.t("commands.players.who.line", label=label.center(balance.limits.who_label_width), name=person.name,
                             title=getattr(person, "clan_title", "") or person.title)
         if not zone_only and is_legend(person):
             line += viewer.t("commands.players.who.legend")
@@ -212,7 +207,7 @@ def title(character: Character, *words: str) -> None:
     if len(text) > 200:
         character.message(character.t("commands.players.title.too_long"))
         return
-    text = text[:TITLE_MAX]
+    text = text[:balance.limits.title_max]
     character.title = text
     character.message(character.t("commands.players.title.done", title=text))
 
@@ -267,7 +262,7 @@ def alias(character: Character, *words: str) -> None:
         character.message(character.t("commands.players.alias.nested"))
     elif "alias".startswith(first.lower()):
         character.message(character.t("commands.players.alias.itself"))
-    elif len(line) > ALIAS_MAX:
+    elif len(line) > balance.limits.alias_max:
         character.message(character.t("commands.players.alias.long"))
     else:
         character.aliases[number] = line
@@ -295,9 +290,9 @@ def prompt(character: Character, *words: str) -> None:
         number = int(text)
         if number > 39 and not is_immortal(character):
             character.message(character.t("commands.players.prompt.eh"))
-        elif number not in PRESETS:
+        elif number not in presentation.prompt.presets:
             character.message(character.t("commands.players.prompt.invalid"))
         else:
-            character.prompt = PRESETS[number]
+            character.prompt = presentation.prompt.presets[number]
     else:
         character.prompt = text

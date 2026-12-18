@@ -22,8 +22,6 @@ if TYPE_CHECKING:
 GROUP = "explore"
 GROUP_DESCRIPTION = "Esplorazione"
 
-MAX_ROOMS = 5000
-
 
 def _named(prey: Creature, name: str) -> bool:
     """`isname`: una parola chiave del bersaglio inizia per `name`."""
@@ -40,7 +38,7 @@ def hunt_distance(ch: Creature) -> int:
     if (race := ch.race_def) is not None:
         dist *= race.hunt_multiplier
     if is_kind(ch, "demon") or is_immortal(ch):
-        dist = MAX_ROOMS
+        dist = balance.limits.track_max_rooms
     return dist
 
 

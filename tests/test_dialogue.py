@@ -8,6 +8,7 @@ import pytest
 from pachimud.command.socials import npc_answer
 from pachimud.config.schema.pachimud import LlmConfig
 from pachimud.npc.dialogue import Busy, Dialogue, clean
+from pachimud.config.balance import balance
 
 
 class FakeOllama:
@@ -68,7 +69,7 @@ async def test_history_is_limited() -> None:
 async def test_conversations_remembered_are_capped(monkeypatch: pytest.MonkeyPatch) -> None:
     """Le conversazioni sono per coppia giocatore-mob e ogni reset ricrea i mob: senza un tetto la memoria crescerebbe per sempre.
     Oltre il tetto si dimentica quella iniziata per prima."""
-    monkeypatch.setattr("pachimud.npc.dialogue.MAX_CONVERSATIONS", 3)
+    monkeypatch.setattr(balance.limits, "npc_conversations_max", 3)
     d = _dialogue(FakeOllama())
     mobs = [NS(name=f"guardia {i}", persona="Una guardia.") for i in range(5)]
     for mob in mobs:

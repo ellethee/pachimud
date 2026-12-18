@@ -5,10 +5,11 @@ from typing import Any
 
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
-from pachimud.character.prompt import PRESETS, expand
+from pachimud.character.prompt import expand
 from pachimud.command import channels, players
 from pachimud.command.registry import COMMANDS
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.config.presentation import presentation
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.social import load_socials, register_socials, run_social
 
@@ -131,7 +132,7 @@ def test_prompt_maschera_e_preset(fake_world: Any) -> None:
     a, _said = person(room, "Alfa", w)
     assert expand(a, "H:%h/%H M:%m %% %g") == "H:10/10 M:20 % 0"
     players.prompt(a, "5")
-    assert a.prompt == PRESETS[5]
+    assert a.prompt == presentation.prompt.presets[5]
     players.prompt(a, "H:%h>")
     assert a.prompt == "H:%h>"
 

@@ -1,4 +1,5 @@
 from logging import getLogger
+from operator import ge
 from random import randint
 
 from pachimud.common.helpers.local_text import text_for
@@ -8,6 +9,7 @@ from pachimud.character.look import affect_lines, object_marks
 from pachimud.character.classes.abilities import has_ability
 from pachimud.character.saving import MAX_MORT, is_immortal, max_level
 from pachimud.common.helpers.target import LookInside, LookMissing, get_param
+from pachimud.config.presentation import presentation
 from pachimud.object.object import Object
 from pachimud.zone.room.enums import DoorFlag
 from pachimud.zone.room.room import Exit
@@ -21,16 +23,6 @@ log = getLogger(__name__)
 
 GROUP = "explore"
 GROUP_DESCRIPTION = "Esplorazione"
-
-_STATUS_THRESHOLDS: tuple[tuple[float, str], ...] = (
-    (100, "commands.explore.look.status.excellent"),
-    (80, "commands.explore.look.status.few_scratches"),
-    (60, "commands.explore.look.status.some_cuts"),
-    (40, "commands.explore.look.status.injured"),
-    (20, "commands.explore.look.status.bleeding"),
-    (0, "commands.explore.look.status.severe_wounds"),
-)
-_STATUS_DYING = "commands.explore.look.status.dying"
 
 
 def look_inside(character: Creature, box: Object, intro: str = "") -> None:
@@ -115,14 +107,9 @@ def _weight_description(character: Creature, target: Creature) -> str:
 
 def _status_description(character: Creature, target: Creature) -> str:
     """Restituisce una stringa con lo stato del bersaglio, localizzata."""
-    if target.hit_points_max <= 0:
-        return character.t(_STATUS_DYING, target_gender=target.gender)
-
-    percent = 100 * target.hit_points_current / target.hit_points_max
-    for threshold, key in _STATUS_THRESHOLDS:
-        if percent >= threshold:
-            return character.t(key, target_gender=target.gender)
-    return character.t(_STATUS_DYING, target_gender=target.gender)
+    percent = 100 * target.hit_points_current / target.hit_points_max if target.hit_points_max > 0 else -1
+    name = presentation.health.look.pick(percent, ge)
+    return character.t(f"commands.explore.look.status.{name}", target_gender=target.gender)
 
 
 def _peek_inventory(character: Creature, target: Creature) -> None:

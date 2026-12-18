@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from pachimud.config.schema.pachimud import TriggersConfig
 from pachimud.trigger import Trigger, engine
 from pachimud.trigger.schema import Condition, IfBlock
+from pachimud.config.balance import balance
 
 
 class FakeMob:
@@ -234,14 +235,13 @@ def test_if_conditions(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_if_depth_limit() -> None:
-    from pachimud.trigger.schema import MAX_IF_DEPTH
 
     deep: Any = ["say x"]
-    for _ in range(MAX_IF_DEPTH + 1):
+    for _ in range(balance.limits.trigger_if_depth_max + 1):
         deep = [ifb({"chance": 50}, deep)]
     with pytest.raises(ValidationError):
         Trigger(type="speech", actions=deep)
-    Trigger(type="speech", actions=deep[0]["then"])  # MAX_IF_DEPTH livelli: va bene
+    Trigger(type="speech", actions=deep[0]["then"])  # `trigger_if_depth_max` livelli: va bene
 
 
 def test_object_and_room_triggers_echo(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -326,9 +326,9 @@ def test_state_variables_set_add_unset_and_conditions(mp: Any) -> None:
 
 def test_state_variables_are_capped() -> None:
     owner = NS(name="x")
-    for n in range(engine.MAX_VARS + 5):
+    for n in range(balance.limits.trigger_vars_max + 5):
         engine.set_var(owner, f"v{n}", "y" * 500)
-    assert len(owner.trigger_vars) == engine.MAX_VARS and len(owner.trigger_vars["v0"]) == engine.MAX_VALUE
+    assert len(owner.trigger_vars) == balance.limits.trigger_vars_max and len(owner.trigger_vars["v0"]) == balance.limits.trigger_value_max
 
 
 def test_mptransfer_all_and_group(mp: Any) -> None:
@@ -1179,11 +1179,10 @@ def test_f104_conditions_are_validated() -> None:
 
 
 def test_if_nesting_limit_is_25_and_runs_safely(mp: Any) -> None:
-    from pachimud.trigger.schema import MAX_IF_DEPTH
 
-    assert MAX_IF_DEPTH == 25
+    assert balance.limits.trigger_if_depth_max == 25
     actions: list[Any] = ["say Fondo"]
-    for _ in range(MAX_IF_DEPTH):
+    for _ in range(balance.limits.trigger_if_depth_max):
         actions = [{"if": {"chance": 100}, "then": actions}]
     mp.boss.triggers[:] = [Trigger(type="speech", actions=actions)]
     engine.new_pulse()

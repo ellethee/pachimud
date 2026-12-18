@@ -223,14 +223,15 @@ def test_look_at_object_and_exit_without_description_say_nothing_special(make_ob
 
 def test_help_table_fits_in_80_columns_and_shows_aliases() -> None:
     from pachimud.command import discover_commands
-    from pachimud.command.help import WIDTH, _help_tables, help_table
+    from pachimud.command.help import _help_tables, help_table
+    from pachimud.config.balance import balance
     from pachimud.command.registry import GROUPS
 
     discover_commands()
     _help_tables.clear()
     player = NS(language="x", t=lambda key, **_: key.rsplit(".", 1)[-1], server=NS(i18n=NS(has=lambda key: False)))
     text = help_table(player)
-    assert all(len(line) <= WIDTH for line in text.splitlines()), max(map(len, text.splitlines()))
+    assert all(len(line) <= balance.limits.help_width for line in text.splitlines()), max(map(len, text.splitlines()))
     assert len(text.splitlines()) > len(GROUPS)
     flat = " ".join(text.replace("│", " ").split())
     assert "north (n, nord)" in flat and "look (guarda, l, guardo, g)" in flat

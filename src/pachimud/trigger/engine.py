@@ -17,6 +17,7 @@ from pachimud.config.schema.pachimud import TriggersConfig
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.trigger import functions, registry
 from pachimud.trigger.schema import MOB_ONLY_MP, MP_VERBS, ROOM_VERBS, VAR_REF, Action, Condition, IfBlock
+from pachimud.config.balance import balance
 from pachimud import spec
 
 if TYPE_CHECKING:
@@ -141,8 +142,6 @@ def _name(thing: Any) -> str:
     return getattr(thing, "name", None) or getattr(thing, "short_description", "") or ""
 
 
-MAX_VARS = 50
-MAX_VALUE = 200
 
 
 def state_vars(owner: Any) -> dict[str, str]:
@@ -158,12 +157,12 @@ def state_vars(owner: Any) -> dict[str, str]:
 
 
 def set_var(owner: Any, name: str, value: str | None) -> None:
-    """Imposta (o, con `None`, toglie) una variabile di stato; i limiti `MAX_VARS` e `MAX_VALUE` tengono la memoria sotto controllo."""
+    """Imposta (o, con `None`, toglie) una variabile di stato; i limiti `limits.trigger_vars_max` e `limits.trigger_value_max` tengono la memoria sotto controllo."""
     store = state_vars(owner)
     if value is None:
         store.pop(name, None)
-    elif name in store or len(store) < MAX_VARS:
-        store[name] = value[:MAX_VALUE]
+    elif name in store or len(store) < balance.limits.trigger_vars_max:
+        store[name] = value[:balance.limits.trigger_value_max]
     else:
         log.warning("trigger: troppe variabili di stato su %s, '%s' scartata", _name(owner), name)
 

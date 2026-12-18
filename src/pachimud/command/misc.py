@@ -139,10 +139,6 @@ def report(character: Character, *_: str) -> None:
     character.qrm(to_me="commands.misc.report.player", to_room="commands.misc.report.room", params=params)
 
 
-NOTE_MAX_LINE = 500
-"""Caratteri massimi di una segnalazione (`bug`, `idea`, `typo`)."""
-NOTE_MAX_FILE = 1024 * 1024
-"""Dimensione massima di `<kind>.txt`: oltre, le segnalazioni si rifiutano (`reports_dir` non deve poter riempire il disco)."""
 
 
 def _note(character: Creature, kind: str, words: tuple[str, ...], with_room: bool) -> None:
@@ -157,10 +153,10 @@ def _note(character: Creature, kind: str, words: tuple[str, ...], with_room: boo
     try:
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / f"{kind}.txt"
-        if path.exists() and path.stat().st_size > NOTE_MAX_FILE:
+        if path.exists() and path.stat().st_size > balance.limits.report_file_max:
             raise OSError("file delle segnalazioni pieno")
         with open(path, "a", encoding="utf-8") as fh:  # shortcut: scrittura sincrona ma di una riga con tetto, niente thread
-            fh.write(f"**{character.name}{place}: {text[:NOTE_MAX_LINE]}\n")
+            fh.write(f"**{character.name}{place}: {text[:balance.limits.report_line_max]}\n")
     except OSError:
         character.message(character.t(f"commands.misc.{kind}.error"))
         return

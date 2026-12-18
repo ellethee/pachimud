@@ -21,6 +21,7 @@ from .registry import async_command, command
 from .wiz import _find_char, _keywords
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.common.helpers.target import find_item
+from pachimud.config.balance import balance
 
 log = getLogger(__name__)
 
@@ -28,8 +29,6 @@ GROUP = "wiz"
 GROUP_DESCRIPTION = "Immortali"
 P = f"commands.{GROUP}"
 
-MAX_SHOW_LINES = 200
-"""Righe di `show` oltre le quali l'elenco si tronca (senza impaginazione)."""
 
 
 def _class_letters(ch: Creature) -> dict[str, str]:
@@ -268,8 +267,8 @@ def show(character: Creature, *words: str) -> None:
                       mob_protos=len(srv.mob_manager.mobs_protos), object_protos=len(srv.object_manager.objects_protos))]
     else:
         lines = [ch.t(f"{P}.show.usage")]
-    if len(lines) > MAX_SHOW_LINES:
-        lines = [*lines[:MAX_SHOW_LINES], ch.t(f"{P}.show.truncated", shown=MAX_SHOW_LINES, total=len(lines))]
+    if len(lines) > balance.limits.show_max_lines:
+        lines = [*lines[:balance.limits.show_max_lines], ch.t(f"{P}.show.truncated", shown=balance.limits.show_max_lines, total=len(lines))]
     ch.tell(*lines)
 
 

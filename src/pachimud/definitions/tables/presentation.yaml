@@ -1,0 +1,192 @@
+# Le soglie con cui il gioco racconta i numeri a parole e le categorie dei comandi (`config/presentation.py`, docs/contenuti.md).
+# `name` e' la fine della chiave di traduzione: `pachimud validate` controlla che ci sia in ogni lingua.
+
+consider:
+  # diff <= limit; oltre l'ultimo, `beyond`
+  level:
+    steps:
+      - {limit: -10, name: trivial}
+      - {limit: -5, name: easy5}
+      - {limit: -3, name: easy3}
+      - {limit: -2, name: easy2}
+      - {limit: -1, name: easy1}
+      - {limit: 0, name: even}
+      - {limit: 1, name: luck1}
+      - {limit: 2, name: luck2}
+      - {limit: 3, name: luck3}
+      - {limit: 5, name: cocky}
+      - {limit: 10, name: fool}
+      - {limit: 30, name: mad}
+    beyond: suicide
+  # rapporto > limit; sotto l'ultimo, `beyond`
+  ratio:
+    steps:
+      - {limit: 1.0, name: max}
+      - {limit: 0.75, name: one_half}
+      - {limit: 0.6, name: third}
+      - {limit: 0.4, name: same}
+      - {limit: 0.3, name: bit_lower}
+      - {limit: 0.1, name: lower}
+    beyond: lowest
+  # danno medio <= limit (il danno e' un multiplo di 0,5: sotto 1 vuol dire <= 0,5)
+  damage:
+    steps:
+      - {limit: 0.5, name: minimal}
+      - {limit: 2.0, name: low}
+      - {limit: 4.0, name: noticeable}
+      - {limit: 10.0, name: high}
+      - {limit: 15.0, name: very_high}
+      - {limit: 25.0, name: painful}
+      - {limit: 35.0, name: extremely_painful}
+    beyond: deadly
+  # attacchi per round < limit
+  attacks:
+    steps:
+      - {limit: 1.0, name: few}
+      - {limit: 2.0, name: two}
+      - {limit: 3.0, name: some}
+      - {limit: 5.0, name: quite_a_few}
+      - {limit: 9.0, name: many}
+    beyond: enormous
+
+# percentuale <= limit
+how_good:
+  steps:
+    - {limit: 0, name: not_learned}
+    - {limit: 10, name: awful}
+    - {limit: 20, name: bad}
+    - {limit: 40, name: poor}
+    - {limit: 55, name: average}
+    - {limit: 70, name: fair}
+    - {limit: 80, name: good}
+    - {limit: 85, name: very_good}
+  beyond: superb
+
+health:
+  # percentuale di vita >= limit
+  look:
+    steps:
+      - {limit: 100, name: excellent}
+      - {limit: 80, name: few_scratches}
+      - {limit: 60, name: some_cuts}
+      - {limit: 40, name: injured}
+      - {limit: 20, name: bleeding}
+      - {limit: 0, name: severe_wounds}
+    beyond: dying
+  # le parole del prompt (`%C`, `%c`) si mostrano cosi' come sono scritte
+  prompt:
+    steps:
+      - {limit: 100, name: excellent}
+      - {limit: 80, name: scratched}
+      - {limit: 60, name: cut}
+      - {limit: 40, name: wounded}
+      - {limit: 20, name: bleeding}
+      - {limit: 0, name: gashed}
+    beyond: dying
+
+prompt:
+  default: "H:%h M:%m V:%v> "
+  default_immortal: "H:%h R:%R> "
+  presets:
+    1: "hp:%h/%H mana:%m/%M mov:%v/%V xp:%x coin:%g %S %n:%c %N:%C> "
+    2: "H:%h V:%v> "
+    3: "H:%h M:%m V:%v> "
+    4: "H:%h/%H V:%v/%V> "
+    5: "H:%h/%H M:%m/%M V:%v/%V> "
+    6: "H:%h V:%v C:%C> "
+    7: "H:%h M:%m V:%v AN:%z/%Z C:%C> "
+    8: "H:%h V:%v AN:%z/%Z C:%C %S> "
+    9: "H:%h M:%m V:%v AN:%z/%Z C:%C %S> "
+    40: "H:%h R:%R> "
+    41: "H:%h R:%R i%iI+> "
+  affect_letters:
+    - {affect: FIRESHIELD, letter: F}
+    - {affect: SANCTUARY, letter: S}
+    - {affect: INVISIBLE, letter: I}
+    - {affect: TRUE_SIGHT, letter: T}
+    - {affect: PROT_ENERGY_DRAIN, letter: D}
+    - {affect: ANTI_MAGIC_SHELL, letter: A}
+
+# 1 informativi, 2 comunicazione, 3 movimento, 4 oggetti, 5 combattimento, 6 gruppi, 7 moduli speciali, 8 magia, 9 abilita',
+# 10 poteri mentali, 11 sociali, 12 impostazione, 13 vari
+command_categories:
+  groups:
+    explore: 1
+    stats: 1
+    help: 1
+    players: 1
+    wild: 1
+    channels: 2
+    socials: 2
+    boards: 2
+    mail: 2
+    movement: 3
+    position: 3
+    exits: 4
+    actions: 4
+    shop: 4
+    bank: 4
+    fight: 5
+    clan: 7
+    skills: 9
+    social_actions: 11
+    settings: 12
+    leveling: 13
+    reception: 13
+    session: 13
+    misc: 13
+    general: 13
+    wiz: 13
+    admin: 13
+  commands:
+    news: 1
+    credits: 1
+    info: 1
+    wizlist: 1
+    world: 1
+    levels: 1
+    report: 1
+    commands: 1
+    experience: 1
+    colors: 1
+    channels: 1
+    followers: 1
+    compare: 1
+    light: 1
+    gtell: 2
+    gwho: 2
+    telepathy: 2
+    run: 3
+    land: 3
+    leave: 3
+    junk: 4
+    split: 4
+    carve: 4
+    tan: 4
+    steal: 4
+    group: 6
+    gname: 6
+    order: 6
+    assist: 6
+    follow: 6
+    unfollow: 6
+    guard: 6
+    cast: 8
+    memorize: 8
+    recall: 8
+    allspells: 8
+    brief: 12
+    compact: 12
+    set: 12
+    alias: 12
+    prompt: 12
+    title: 12
+    language: 12
+    afk: 12
+    highfive: 11
+    insult: 11
+    pray: 11
+    pose: 11
+
+report:
+  level_bands: [[1, 10], [11, 20], [21, 30], [31, 40], [41, 50], [51, 70]]

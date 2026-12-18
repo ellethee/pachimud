@@ -25,10 +25,6 @@ log = getLogger(__name__)
 
 MAX_LINE = 4096
 MAX_RESPONSE = 65536
-HELLO_TIMEOUT = 5.0
-IDLE_TIMEOUT = 300.0
-RATE_PER_SEC = 20
-MIN_TOKEN = 32
 LIMITS = {
     "max_line": MAX_LINE, "max_response": MAX_RESPONSE, "max_pending": 8,
     "request_timeout_ms": 2000, "max_text": 400,
@@ -53,8 +49,8 @@ class LivectlServer:
     async def start(self) -> bool:
         """Avvia il canale; ritorna False (e logga) se non puo' partire. Il gioco parte comunque."""
         token = os.environ.pop("LIVECTL_TOKEN", "")
-        if len(token) < MIN_TOKEN:
-            log.warning("livectl non attivo: LIVECTL_TOKEN assente o piu' corto di %d caratteri", MIN_TOKEN)
+        if len(token) < self.cfg.min_token:
+            log.warning("livectl non attivo: LIVECTL_TOKEN assente o piu' corto di %d caratteri", self.cfg.min_token)
             return False
         path = Path(self.cfg.socket_path)
         if not path.is_absolute():
@@ -114,7 +110,7 @@ class LivectlServer:
     async def _handle(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         self.conn_seq += 1
         self.writers.add(writer)
-        st: dict[str, Any] = {"conn": self.conn_seq, "authed": False, "fails": 0, "actor": "-", "bucket": float(RATE_PER_SEC), "t": time.monotonic()}
+        st: dict[str, Any] = {"conn": self.conn_seq, "authed": False, "fails": 0, "actor": "-", "bucket": float(self.cfg.rate_per_second), "t": time.monotonic()}
         try:
             uid = self._peer_uid(writer)
             if uid != os.getuid():
@@ -138,7 +134,7 @@ class LivectlServer:
 
     async def _loop(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter, st: dict[str, Any]) -> None:
         while True:
-            timeout = IDLE_TIMEOUT if st["authed"] else HELLO_TIMEOUT
+            timeout = self.cfg.idle_timeout if st["authed"] else self.cfg.hello_timeout
             try:
                 raw = await asyncio.wait_for(reader.readuntil(b"\n"), timeout)
             except (asyncio.TimeoutError, asyncio.IncompleteReadError):
@@ -163,7 +159,8 @@ class LivectlServer:
 
     def _rate(self, st: dict[str, Any]) -> None:
         now = time.monotonic()
-        st["bucket"] = min(RATE_PER_SEC, st["bucket"] + (now - st["t"]) * RATE_PER_SEC)
+        rate = self.cfg.rate_per_second
+        st["bucket"] = min(rate, st["bucket"] + (now - st["t"]) * rate)
         st["t"] = now
         if st["bucket"] < 1:
             raise Err("rate_limited", "troppe richieste", retry_after_ms=100)

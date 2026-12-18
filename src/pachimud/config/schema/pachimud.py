@@ -17,6 +17,10 @@ class LivectlConfig(BaseModel):
     allow_write: bool = False  # abilita la classe `write` (zone.reset, zone.reload)
     audit_path: str = ""  # default: livectl.audit accanto al socket
     max_connections: int = 4
+    hello_timeout: float = Field(default=5.0, gt=0)  # secondi per presentarsi con il token
+    idle_timeout: float = Field(default=300.0, gt=0)  # secondi di silenzio dopo i quali una connessione autenticata si chiude
+    rate_per_second: int = Field(default=20, ge=1)  # richieste al secondo per connessione
+    min_token: int = Field(default=32, ge=1)  # lunghezza minima di `LIVECTL_TOKEN`: piu' corto, il canale non parte
 
 
 class MobSavingThrowsConfig(BaseModel):
@@ -170,7 +174,8 @@ class SecurityConfig(BaseModel):
     """Caratteri massimi di una riga in ingresso: il resto viene ignorato."""
     max_tracked: int = Field(default=2000, ge=10)
     """Indirizzi (e coppie account+indirizzo) con errori di login tenuti in memoria: oltre si buttano prima le voci scadute, poi
-    le piu' vecchie non bloccate (molti indirizzi IPv6 non fanno crescere la memoria senza limite)."""
+    le piu' vecchie non bloccate (molti indirizzi IPv6 non fanno crescere la memoria senza limite). Vale anche per gli indirizzi con
+    account creati di recente."""
     exempt_ips: list[str] = ["127.0.0.1", "::1"]
     """Indirizzi mai bloccati ne' limitati nelle connessioni (di serie: localhost)."""
 

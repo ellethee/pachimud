@@ -2,38 +2,17 @@
 
 from __future__ import annotations
 
+from operator import ge
 from typing import TYPE_CHECKING
 
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.character.saving import is_immortal
+from pachimud.config.presentation import presentation
 from pachimud.hooks import PROMPT_TOKENS
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
-
-DEFAULT = "H:%h M:%m V:%v> "
-DEFAULT_IMMORTAL = "H:%h R:%R> "
-PRESETS: dict[int, str] = {
-    1: "hp:%h/%H mana:%m/%M mov:%v/%V xp:%x coin:%g %S %n:%c %N:%C> ",
-    2: "H:%h V:%v> ",
-    3: "H:%h M:%m V:%v> ",
-    4: "H:%h/%H V:%v/%V> ",
-    5: "H:%h/%H M:%m/%M V:%v/%V> ",
-    6: "H:%h V:%v C:%C> ",
-    7: "H:%h M:%m V:%v AN:%z/%Z C:%C> ",
-    8: "H:%h V:%v AN:%z/%Z C:%C %S> ",
-    9: "H:%h M:%m V:%v AN:%z/%Z C:%C %S> ",
-    40: "H:%h R:%R> ",
-    41: "H:%h R:%R i%iI+> ",
-}
-"""I prompt numerati: `prompt <n>`; da 40 in su solo per gli immortali."""
-AFFECT_LETTERS = (
-    ("FIRESHIELD", "F"), ("SANCTUARY", "S"), ("INVISIBLE", "I"), ("TRUE_SIGHT", "T"),
-    ("PROT_ENERGY_DRAIN", "D"), ("ANTI_MAGIC_SHELL", "A"),
-)
-"""`%S`: una lettera per ogni protezione attiva, maiuscola se dura ancora piu' di un tick (`%s` mostra anche `-` per le spente)."""
-CONDITIONS = ((100, "excellent"), (80, "scratched"), (60, "cut"), (40, "wounded"), (20, "bleeding"), (0, "gashed"))
 
 
 def _condition(creature: Creature | None) -> str:
@@ -41,13 +20,14 @@ def _condition(creature: Creature | None) -> str:
     if creature is None or creature.hit_points_max <= 0:
         return "*"
     percent = 100 * creature.hit_points_current // creature.hit_points_max
-    return next((word for limit, word in CONDITIONS if percent >= limit), "dying")
+    return presentation.health.prompt.pick(percent, ge)
 
 
 def _affects(ch: Creature, dashes: bool) -> str:
     """Le lettere delle protezioni attive (`%S`; con `dashes` -- `%s` -- un `-` per ogni spenta)."""
     out = ""
-    for name, letter in AFFECT_LETTERS:
+    for entry in presentation.prompt.affect_letters:
+        name, letter = entry.affect, entry.letter
         ticks = ch.affects.get(name) if hasattr(ch, "affects") else None
         if ticks is not None or ch.is_affected(name):
             out += letter if (ticks or 2) > 1 else letter.lower()
@@ -87,4 +67,4 @@ def expand(ch: Creature, mask: str) -> str:
 
 def mask_for(ch: Creature) -> str:
     """La maschera scelta dal giocatore, o quella predefinita (per gli immortali un'altra)."""
-    return getattr(ch, "prompt", "") or (DEFAULT_IMMORTAL if is_immortal(ch) else DEFAULT)
+    return getattr(ch, "prompt", "") or (presentation.prompt.default_immortal if is_immortal(ch) else presentation.prompt.default)

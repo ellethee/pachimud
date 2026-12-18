@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from pachimud.common.helpers.numbers import is_int, is_uint
+from pachimud.config.balance import balance
 
 
 def test_superscript_digits_are_not_numbers() -> None:
@@ -26,8 +27,8 @@ def test_notes_have_a_line_and_file_cap(tmp_path: Path) -> None:
     got: list[str] = []
     ch = NS(name="Ann", room=NS(vnum=1), srv=NS(cfg=NS(reports_dir=str(tmp_path))), t=lambda k, **_: k, message=got.append)
     misc._note(ch, "bug", ("x" * 5000,), True)
-    assert len((tmp_path / "bug.txt").read_text().strip()) < misc.NOTE_MAX_LINE + 40
-    (tmp_path / "bug.txt").write_text("a" * (misc.NOTE_MAX_FILE + 1))
+    assert len((tmp_path / "bug.txt").read_text().strip()) < balance.limits.report_line_max + 40
+    (tmp_path / "bug.txt").write_text("a" * (balance.limits.report_file_max + 1))
     misc._note(ch, "bug", ("ciao",), True)
     assert got[-1] == "commands.misc.bug.error"
 

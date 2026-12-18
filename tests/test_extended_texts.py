@@ -51,7 +51,10 @@ def test_pager_a_pagine_con_invio_e_c() -> None:
     """Dopo 22 righe chiede INVIO o C per continuare; qualunque altro testo (o la disconnessione) esce."""
     import asyncio
 
-    from pachimud.command.pager import PAGE_LINES, paginate
+    from pachimud.command.pager import paginate
+    from pachimud.config.balance import balance
+
+    page = balance.limits.page_lines
 
     def run(replies: list[str | None]) -> list[str]:
         out: list[str] = []
@@ -61,12 +64,12 @@ def test_pager_a_pagine_con_invio_e_c() -> None:
             return replies.pop(0)
 
         ch: Any = NS(player=NS(ask=ask), tell=lambda *lines: out.extend(lines), t=lambda key: "PROMPT")
-        asyncio.run(paginate(ch, [str(i) for i in range(PAGE_LINES * 2 + 1)]))
+        asyncio.run(paginate(ch, [str(i) for i in range(page * 2 + 1)]))
         return out
 
-    assert len(run(["", "c"])) == PAGE_LINES * 2 + 1  # tutte le pagine
-    assert len(run(["x"])) == PAGE_LINES  # esce alla prima domanda
-    assert len(run([None])) == PAGE_LINES  # disconnesso
+    assert len(run(["", "c"])) == page * 2 + 1  # tutte le pagine
+    assert len(run(["x"])) == page  # esce alla prima domanda
+    assert len(run([None])) == page  # disconnesso
 
 
 def test_menu_dei_comandi_a_colonne() -> None:

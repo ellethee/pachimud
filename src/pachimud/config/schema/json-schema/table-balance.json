@@ -411,6 +411,139 @@
       "title": "ItemSave",
       "type": "object"
     },
+    "LimitsSection": {
+      "additionalProperties": false,
+      "description": "I limiti di lunghezza e di quantita' che il gioco impone ai testi e agli elenchi.",
+      "properties": {
+        "login_tries": {
+          "minimum": 1,
+          "title": "Login Tries",
+          "type": "integer"
+        },
+        "password_min": {
+          "minimum": 1,
+          "title": "Password Min",
+          "type": "integer"
+        },
+        "description_max": {
+          "minimum": 1,
+          "title": "Description Max",
+          "type": "integer"
+        },
+        "board_note_max": {
+          "minimum": 1,
+          "title": "Board Note Max",
+          "type": "integer"
+        },
+        "report_line_max": {
+          "minimum": 1,
+          "title": "Report Line Max",
+          "type": "integer"
+        },
+        "report_file_max": {
+          "minimum": 1,
+          "title": "Report File Max",
+          "type": "integer"
+        },
+        "title_max": {
+          "minimum": 1,
+          "title": "Title Max",
+          "type": "integer"
+        },
+        "alias_max": {
+          "minimum": 1,
+          "title": "Alias Max",
+          "type": "integer"
+        },
+        "who_label_width": {
+          "minimum": 1,
+          "title": "Who Label Width",
+          "type": "integer"
+        },
+        "help_width": {
+          "minimum": 1,
+          "title": "Help Width",
+          "type": "integer"
+        },
+        "help_columns": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Help Columns",
+          "type": "array"
+        },
+        "page_lines": {
+          "minimum": 1,
+          "title": "Page Lines",
+          "type": "integer"
+        },
+        "track_max_rooms": {
+          "minimum": 1,
+          "title": "Track Max Rooms",
+          "type": "integer"
+        },
+        "show_max_lines": {
+          "minimum": 1,
+          "title": "Show Max Lines",
+          "type": "integer"
+        },
+        "npc_input_max": {
+          "minimum": 1,
+          "title": "Npc Input Max",
+          "type": "integer"
+        },
+        "npc_conversations_max": {
+          "minimum": 1,
+          "title": "Npc Conversations Max",
+          "type": "integer"
+        },
+        "trigger_vars_max": {
+          "minimum": 1,
+          "title": "Trigger Vars Max",
+          "type": "integer"
+        },
+        "trigger_value_max": {
+          "minimum": 1,
+          "title": "Trigger Value Max",
+          "type": "integer"
+        },
+        "trigger_objective_step_max": {
+          "minimum": 1,
+          "title": "Trigger Objective Step Max",
+          "type": "integer"
+        },
+        "trigger_if_depth_max": {
+          "minimum": 1,
+          "title": "Trigger If Depth Max",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "login_tries",
+        "password_min",
+        "description_max",
+        "board_note_max",
+        "report_line_max",
+        "report_file_max",
+        "title_max",
+        "alias_max",
+        "who_label_width",
+        "help_width",
+        "help_columns",
+        "page_lines",
+        "track_max_rooms",
+        "show_max_lines",
+        "npc_input_max",
+        "npc_conversations_max",
+        "trigger_vars_max",
+        "trigger_value_max",
+        "trigger_objective_step_max",
+        "trigger_if_depth_max"
+      ],
+      "title": "LimitsSection",
+      "type": "object"
+    },
     "MailSection": {
       "additionalProperties": false,
       "description": "La posta.",
@@ -929,6 +1062,9 @@
     },
     "admin": {
       "$ref": "#/$defs/AdminSection"
+    },
+    "limits": {
+      "$ref": "#/$defs/LimitsSection"
     }
   },
   "required": [
@@ -956,7 +1092,8 @@
     "quest",
     "shop",
     "zone",
-    "admin"
+    "admin",
+    "limits"
   ],
   "title": "Balance",
   "type": "object"

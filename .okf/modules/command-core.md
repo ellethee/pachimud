@@ -27,7 +27,7 @@ sources:
 | `layers.py` | applica gli strati al registro | `apply_command_definitions`, `apply_aliases`, `trial`, `SKIPPED`, `DECLARED`, `current_roots` |
 | `declared.py` | comandi `type:` in YAML | `BUILDERS` (`toggle`, `move`, `position`, `text`, `skill`), `declare` |
 | `exceptions.py` | errori | `CommandError`, `CommandSyntaxError` (con `key` di catalogo) |
-| `catalog.py` | 13 categorie di `commands` | `CATEGORIES`, `GROUP_CATEGORY`, `COMMAND_CATEGORY`, `category_of`, `command_names`, `columns` |
+| `catalog.py` | 13 categorie di `commands` | `CATEGORIES`, `category_of` (le categorie stanno in `tables/presentation.yaml`, `command_categories`), `command_names`, `columns` |
 | `help.py` | `help`, `helpsearch` | `help_table`, `HelpEntry`, `topic_entries`, `command_entries`, `find_entry`, `search_entries` |
 | `pager.py` | output a pagine | `paginate` (`PAGE_LINES=22`) |
 | `__init__.py` | scoperta | `discover_commands` |
@@ -46,7 +46,7 @@ sources:
 - **File di serie**: per gruppo (`movement`, `fight`, `misc`, `admin`, `channels`, `position`...), piu' `aliases.it.yaml` (verbi italiani), `shortcuts.yaml` (tastierino/pulsanti), `settings.yaml`. Tipi dichiarati: `toggle` (admin, channels, misc), `move` (movement), `position` (position), `text` (misc), `skill` (fight: esegue l'`action:` della skill via `skill/actions.py::perform`).
 - **Ricarica**: `admin.reload_commands` ricarica i moduli (tranne `KEEP`: registry, definitions, layers, declared) e riapplica `layers.current_roots()`; se fallisce rimette il vecchio `COMMANDS`.
 - **Help**: `commands.<gruppo>.<nome>.help.description|usage` nei cataloghi (fallback `commands.<gruppo>.help`, poi docstring); argomenti `help.topics.<id>.title|category|keywords|text`; la tabella e' in cache per lingua (`_help_tables`; non si invalida da sola).
-- **Catalog**: `category_of` usa `COMMAND_CATEGORY` poi `GROUP_CATEGORY`, default 13; alimenta `commands` in `misc.py`.
+- **Catalog**: `category_of` usa `command_categories.commands` poi `.groups` di `presentation`, default 13; alimenta `commands` in `misc.py`.
 
 ## Punti di estensione
 `@command`/`@async_command` (anche da estensioni), `@command_interceptor`, YAML in `extra_definition_paths`/`definition_path` (`commands/*.yaml`), `Arg` personalizzati, chiavi catalogo `commands.*`. Vedi `docs/estendere.md`, `docs/contenuti.md` (sezione Comandi).

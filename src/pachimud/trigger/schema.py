@@ -5,6 +5,8 @@ from typing import Annotated, Any, Literal, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PrivateAttr, model_validator
 
+from pachimud.config.balance import balance
+
 
 def _num_to_str(value: Any) -> Any:
     """In YAML `argument: 50` e `carries: 90020` sono interi: si leggono come testo."""
@@ -56,8 +58,6 @@ CONDITION_KEYS = frozenset({"chance", "level", "hp", "sex", "race", "class", "ca
                             "isresistant", "isimmune", "issusceptible", "isholding", "iswearing", "stat", "quest", "pvar",
                             "pcinzonenoimmo", "pcinroomnoimmo", "isgroupnumberhere", "otyperoom", "otypeinv", "otypewear", "otypecarry", "ovnumherecomplete",
                             "hasslotfilled", "ismobinvis", "zone", "opened", "lastcmd", "objval", "hasquest", "nquest"})
-MAX_IF_DEPTH = 25
-"""Quanti `if` possono stare uno dentro l'altro."""
 
 
 class Condition(BaseModel):
@@ -319,8 +319,8 @@ class Trigger(BaseModel):
             raise ValueError("hour: argument vuoto o -1 (ogni ora) oppure un'ora da 1 a 24")
         if self.type in ("ocommand", "rcommand") and not re.fullmatch(r"[pi] \S+( \S+)*", self.argument.strip()):
             raise ValueError(f"{self.type}: argument vuole 'p' o 'i' e poi l'azione e il bersaglio (es. 'i premo borchia')")
-        if if_depth(self.actions) > MAX_IF_DEPTH:
-            raise ValueError(f"al massimo {MAX_IF_DEPTH} if uno dentro l'altro")
+        if if_depth(self.actions) > balance.limits.trigger_if_depth_max:
+            raise ValueError(f"al massimo {balance.limits.trigger_if_depth_max} if uno dentro l'altro")
         return self
 
 
@@ -334,8 +334,8 @@ class Program(BaseModel):
 
     @model_validator(mode="after")
     def _check(self) -> "Program":
-        if if_depth(self.actions) > MAX_IF_DEPTH:
-            raise ValueError(f"al massimo {MAX_IF_DEPTH} if uno dentro l'altro")
+        if if_depth(self.actions) > balance.limits.trigger_if_depth_max:
+            raise ValueError(f"al massimo {balance.limits.trigger_if_depth_max} if uno dentro l'altro")
         return self
 
 

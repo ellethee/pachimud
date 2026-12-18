@@ -207,8 +207,40 @@ def _calendar(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -
                 report.add(WARNING, "catalog-missing", f"[{lang}] manca la chiave {key} (il calendario)", *where("months_per_year"))
 
 
+def _ladders(table: Any) -> list[tuple[str, str, Any, bool, tuple[str, ...]]]:
+    """Le scale di `presentation`: (nome, sezione, scala, crescente, modelli delle chiavi di traduzione del nome del gradino)."""
+    c, e = table.consider, "commands.explore."
+    return [("consider.level", "consider", c.level, True, (e + "consider.level.{}",)),
+            ("consider.ratio", "consider", c.ratio, False, (e + "consider.ratio_m.{}", e + "consider.ratio_f.{}")),
+            ("consider.damage", "consider", c.damage, True, (e + "consider.damage_level.{}",)),
+            ("consider.attacks", "consider", c.attacks, True, (e + "consider.attack_count.{}",)),
+            ("how_good", "how_good", table.how_good, True, ("commands.skills.how_good.{}",)),
+            ("health.look", "health", table.health.look, False, (e + "look.status.{}",)),
+            ("health.prompt", "health", table.health.prompt, False, ())]
+
+
+def _presentation(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
+    """Le scale di `presentation`: soglie nell'ordine giusto, testo di ogni gradino in ogni lingua; categorie dei comandi da 1 a 13; prompt numerati."""
+    for name, section, ladder, rising, patterns in _ladders(table):
+        limits = [step.limit for step in ladder.steps]
+        if limits != sorted(set(limits), reverse=not rising):
+            report.add(ERROR, "table-invalid", f"presentation.{name}: le soglie devono essere {'crescenti' if rising else 'decrescenti'}", *where(section))
+        for lang in ctx["languages"]:
+            for pattern in patterns:
+                for step_name in [*(step.name for step in ladder.steps), ladder.beyond]:
+                    if (key := pattern.format(step_name)) not in ctx["catalogs"][lang]:
+                        report.add(WARNING, "catalog-missing", f"[{lang}] manca la chiave {key} (presentation.{name})", *where(section))
+    categories = table.command_categories
+    for kind, values in (("groups", categories.groups), ("commands", categories.commands)):
+        for key, number in values.items():
+            if not 1 <= number <= 13:
+                report.add(ERROR, "table-invalid", f"presentation.command_categories.{kind}.{key}: la categoria va da 1 a 13", *where("command_categories", kind))
+    if bad := [n for n in table.prompt.presets if n < 1]:
+        report.add(ERROR, "table-invalid", f"presentation.prompt.presets: numeri da 1 in su ({bad})", *where("prompt", "presets"))
+
+
 CHECKS: dict[str, Check] = {"flags": _flags, "objectives": _objectives, "specs": _specs, "equipment": _equipment, "attacks": _attacks,
-                            "balance": _balance, "calendar": _calendar}
+                            "balance": _balance, "calendar": _calendar, "presentation": _presentation}
 """I controlli sul catalogo fuso, per nome del catalogo."""
 
 

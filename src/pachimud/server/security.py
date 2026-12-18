@@ -14,10 +14,6 @@ from pachimud.config.schema.pachimud import SecurityConfig
 
 log = getLogger(__name__)
 
-_MAX_ENTRIES = 2000
-"""Tetto di serie delle chiavi tenute (`security.max_tracked`) e degli indirizzi con account creati: oltre si buttano quelle
-scadute, poi le piu' vecchie (un attaccante non deve poter riempire la memoria)."""
-
 
 @dataclass
 class _Entry:
@@ -32,8 +28,7 @@ class Throttle:
     secondi bloccano per `lockout` secondi; ogni blocco ripetuto raddoppia l'attesa fino a `lockout_max`."""
 
     def __init__(
-        self, max_failures: int, window: float, lockout: float, lockout_max: float, clock: Callable[[], float] = time.monotonic,
-        max_entries: int = _MAX_ENTRIES,
+        self, max_failures: int, window: float, lockout: float, lockout_max: float, max_entries: int, clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.max_failures, self.window, self.lockout, self.lockout_max = max_failures, window, lockout, lockout_max
         self.max_entries = max_entries
@@ -114,7 +109,7 @@ class Security:
     def __init__(self, cfg: SecurityConfig, clock: Callable[[], float] = time.monotonic) -> None:
         self.cfg = cfg
         self.clock = clock
-        args = (cfg.login_window, cfg.login_lockout, cfg.login_lockout_max, clock, cfg.max_tracked)
+        args = (cfg.login_window, cfg.login_lockout, cfg.login_lockout_max, cfg.max_tracked, clock)
         self.by_ip = Throttle(cfg.login_max_failures, *args)
         self.by_account = Throttle(cfg.account_max_failures, *args)
         self.connections: dict[str, int] = {}
@@ -205,7 +200,7 @@ class Security:
         """Registra un account creato da `ip`."""
         if self.active and not self.exempt(ip):
             self.created.setdefault(ip, []).append(self.clock())
-            if len(self.created) > _MAX_ENTRIES:  # buttiamo gli indirizzi senza creazioni recenti
+            if len(self.created) > self.cfg.max_tracked:  # buttiamo gli indirizzi senza creazioni recenti
                 now = self.clock()
                 self.created = {k: v for k, v in self.created.items() if any(now - t < 3600 for t in v)}
 

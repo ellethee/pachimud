@@ -26,7 +26,7 @@ class Clock:
 
 def test_throttle_locks_after_max_failures_then_doubles_and_clears() -> None:
     clock = Clock()
-    t = Throttle(max_failures=3, window=60, lockout=100, lockout_max=350, clock=clock)
+    t = Throttle(max_failures=3, window=60, lockout=100, lockout_max=350, max_entries=2000, clock=clock)
     assert [t.fail("ip"), t.fail("ip"), t.fail("ip")] == [0.0, 0.0, 100.0]
     assert t.locked("ip") == 100
     clock.now += 101
@@ -59,7 +59,7 @@ def test_security_passes_max_tracked_to_both_throttles() -> None:
 
 def test_throttle_failures_expire_with_the_window() -> None:
     clock = Clock()
-    t = Throttle(max_failures=3, window=60, lockout=100, lockout_max=100, clock=clock)
+    t = Throttle(max_failures=3, window=60, lockout=100, lockout_max=100, max_entries=2000, clock=clock)
     t.fail("ip")
     t.fail("ip")
     clock.now += 61

@@ -1,5 +1,6 @@
 """`consider`: quanto e' forte un mob rispetto a te, piu' i dettagli delle abilita' `consider <tipo>`."""
 
+from operator import gt, le, lt
 from random import randint
 
 from pachimud.character.creature import Creature
@@ -11,16 +12,10 @@ from pachimud.fight.combat import armor_class, attacks_per_round, has_flag, set_
 from .args import MaybeCritter
 from .registry import command
 from pachimud.fight.combat import thac0
+from pachimud.config.presentation import presentation
 
 GROUP = "explore"
 GROUP_DESCRIPTION = "Esplorazione"
-
-_LEVEL_STEPS = ((-10, "trivial"), (-5, "easy5"), (-3, "easy3"), (-2, "easy2"), (-1, "easy1"), (0, "even"), (1, "luck1"), (2, "luck2"),
-                (3, "luck3"), (5, "cocky"), (10, "fool"), (30, "mad"))
-"""`diff` (livello e classi del mob meno i tuoi) fino a cui vale la frase; oltre l'ultimo, `suicide`."""
-_RATIO_STEPS = ((1.0, "max"), (0.75, "one_half"), (0.6, "third"), (0.4, "same"), (0.3, "bit_lower"), (0.1, "lower"))
-_DAMAGE_STEPS = ((2.0, "low"), (4.0, "noticeable"), (10.0, "high"), (15.0, "very_high"), (25.0, "painful"), (35.0, "extremely_painful"))
-_ATTACK_STEPS = ((1.0, "few"), (2.0, "two"), (3.0, "some"), (5.0, "quite_a_few"), (9.0, "many"))
 
 
 def get_approx(num: int, perc: int) -> int:
@@ -50,7 +45,7 @@ def _damroll(ch: Creature) -> int:
 
 def _ratio(ch: Creature, key: str, value: float) -> str:
     """Il rapporto tra il valore del mob e il tuo, come frase."""
-    name = next((n for limit, n in _RATIO_STEPS if value > limit), "lowest")
+    name = presentation.consider.ratio.pick(value, gt)
     return ch.t(f"commands.explore.consider.{key}.{name}")
 
 
@@ -63,12 +58,12 @@ def _detail(ch: Creature, victim: Creature, learn: int) -> list[str]:
     lines.append(t("commands.explore.consider.ac", ratio=_ratio(ch, "ratio_f", int(num / mine))))
     if learn > 60:
         attacks = get_approx(int(attacks_per_round(victim)), learn)
-        name = next((n for limit, n in _ATTACK_STEPS if attacks < limit), "enormous")
+        name = presentation.consider.attacks.pick(attacks, lt)
         lines.append(t("commands.explore.consider.attacks", count=t(f"commands.explore.consider.attack_count.{name}")))
     if learn > 70:
         dice, size = get_approx(getattr(victim, "damage_dice_count", 0), learn), get_approx(getattr(victim, "damage_die_size", 0), learn) or 1
         dam = dice * (size / 2.0)
-        name = "minimal" if dam < 1.0 else next((n for limit, n in _DAMAGE_STEPS if dam <= limit), "deadly")
+        name = presentation.consider.damage.pick(dam, le)
         lines.append(t("commands.explore.consider.damage", level=t(f"commands.explore.consider.damage_level.{name}")))
     if learn > 80:
 
@@ -99,7 +94,7 @@ def consider_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
         ch.message(ch.t("commands.explore.consider.errors.immortal", target=target.name))
         return
     diff = (max_level(target) + max(1, len(target.levels)) - max_level(ch) - max(1, len(ch.levels))) + mob_level_bonus(target)
-    lines = [ch.t(f"commands.explore.consider.level.{next((n for limit, n in _LEVEL_STEPS if diff <= limit), 'suicide')}")]
+    lines = [ch.t(f"commands.explore.consider.level.{presentation.consider.level.pick(diff, le)}")]
     percent = getattr(ch, "skill_percentages", {})
     learn = 0
     for kind in KINDS:

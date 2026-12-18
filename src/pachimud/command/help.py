@@ -4,6 +4,8 @@ from typing import NamedTuple
 
 from tabulate import tabulate
 
+from pachimud.config.balance import balance
+
 from .pager import paginate
 from .registry import COMMANDS, GROUPS, CommandWithInfos, command
 
@@ -50,10 +52,6 @@ def _command_help(player, cmd) -> list[str]:
     return lines
 
 
-WIDTH = 80
-"""Larghezza massima della tabella: sta in un terminale da 80 colonne."""
-COLUMN_WIDTHS = (16, 50)
-"""Larghezza massima del testo di ogni colonna (categoria, comandi): il resto va a capo nella cella."""
 NBSP = "\u00a0"
 
 
@@ -66,7 +64,7 @@ def _command_label(cmd: CommandWithInfos) -> str:
 def help_table(player) -> str:
     """Tabella delle categorie di comandi (in ordine alfabetico), con gli alias, nella lingua del giocatore (in cache per lingua).
 
-    Le celle vanno a capo (`COLUMN_WIDTHS`) in modo che la tabella resti entro `WIDTH` colonne."""
+    Le celle vanno a capo (`limits.help_columns`) in modo che la tabella resti entro `limits.help_width` colonne."""
     if table := _help_tables.get(player.language):
         return table
     rows = sorted(
@@ -74,7 +72,7 @@ def help_table(player) -> str:
         for group, (gdescription, cmds) in GROUPS.items()
     )
     headers = [player.t(f"commands.help.help.player.{h}") for h in ("description", "commands")]
-    table = tabulate(rows, headers=headers, tablefmt="rounded_grid", maxcolwidths=list(COLUMN_WIDTHS))
+    table = tabulate(rows, headers=headers, tablefmt="rounded_grid", maxcolwidths=list(balance.limits.help_columns))
     _help_tables[player.language] = "\n".join([player.t("commands.help.help.player.title"), table.replace(NBSP, " ")])
     return _help_tables[player.language]
 

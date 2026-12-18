@@ -11,9 +11,13 @@ livectl:
   allow_write: false                              # true abilita zone.reset, zone.reload, content.reload, board.delete e board.clear
   audit_path: ""                                  # default: livectl.audit accanto al socket
   max_connections: 4
+  hello_timeout: 5.0                              # secondi per presentarsi con il token
+  idle_timeout: 300.0                             # secondi di silenzio dopo i quali una connessione autenticata si chiude
+  rate_per_second: 20                             # richieste al secondo per connessione
+  min_token: 32                                   # lunghezza minima del token
 ```
 
-Token: variabile d'ambiente `LIVECTL_TOKEN` (almeno 32 caratteri), letta all'avvio e rimossa dall'ambiente. Se manca o e' corta il canale non parte e il gioco si avvia comunque.
+Token: variabile d'ambiente `LIVECTL_TOKEN` (almeno `min_token` caratteri, 32 di serie), letta all'avvio e rimossa dall'ambiente. Se manca o e' corta il canale non parte e il gioco si avvia comunque.
 
 ## Comandi
 

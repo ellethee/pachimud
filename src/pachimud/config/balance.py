@@ -340,6 +340,50 @@ class AdminSection(BaseModel):
     """Secondi mancanti a cui il conto alla rovescia di `shutdown <secondi>` ripete l'avviso a tutti."""
 
 
+class LimitsSection(BaseModel):
+    """I limiti di lunghezza e di quantita' che il gioco impone ai testi e agli elenchi."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    login_tries: int = Field(ge=1)
+    """Tentativi per ogni domanda del collegamento (password, nome, scelte) prima di chiudere la connessione."""
+    password_min: int = Field(ge=1)
+    description_max: int = Field(ge=1)
+    """Caratteri della descrizione del personaggio scritta alla creazione."""
+    board_note_max: int = Field(ge=1)
+    """Caratteri di una nota sulla bacheca."""
+    report_line_max: int = Field(ge=1)
+    """Caratteri di una segnalazione (`bug`, `idea`, `typo`)."""
+    report_file_max: int = Field(ge=1)
+    """Byte di `<tipo>.txt`: oltre, le segnalazioni si rifiutano (`reports_dir` non deve poter riempire il disco)."""
+    title_max: int = Field(ge=1)
+    alias_max: int = Field(ge=1)
+    who_label_width: int = Field(ge=1)
+    """Larghezza della colonna di livello e classi in `who`."""
+    help_width: int = Field(ge=1)
+    """Larghezza massima della tabella di `help`: sta in un terminale da 80 colonne."""
+    help_columns: list[int] = Field(min_length=1)
+    """Larghezza massima del testo di ogni colonna di `help` (categoria, comandi): il resto va a capo nella cella."""
+    page_lines: int = Field(ge=1)
+    """Righe per pagina dei testi lunghi."""
+    track_max_rooms: int = Field(ge=1)
+    """Stanze che `track` esamina al massimo."""
+    show_max_lines: int = Field(ge=1)
+    """Righe di `show` oltre le quali l'elenco si tronca."""
+    npc_input_max: int = Field(ge=1)
+    """Caratteri del messaggio del giocatore che arrivano al modello di un NPC."""
+    npc_conversations_max: int = Field(ge=1)
+    """Coppie giocatore-NPC ricordate: oltre, si dimentica la conversazione iniziata per prima."""
+    trigger_vars_max: int = Field(ge=1)
+    """Variabili di stato (`mpset`) per mob, stanza o oggetto."""
+    trigger_value_max: int = Field(ge=1)
+    """Caratteri del valore di una variabile di stato."""
+    trigger_objective_step_max: int = Field(ge=1)
+    """Quanto puo' far avanzare un contatore un solo `mpobtadvance`."""
+    trigger_if_depth_max: int = Field(ge=1)
+    """Quanti `if` possono stare uno dentro l'altro in un trigger."""
+
+
 class Balance(BaseModel):
     """Il contenuto di `tables/balance.yaml`."""
 
@@ -377,6 +421,7 @@ class Balance(BaseModel):
     shop: ShopSection
     zone: ZoneSection
     admin: AdminSection
+    limits: LimitsSection
 
     def carry(self, strength: int) -> int:
         """Il peso trasportabile (x10) dalla Forza."""

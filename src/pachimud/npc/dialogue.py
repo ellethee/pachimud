@@ -13,16 +13,13 @@ from collections.abc import Callable
 from logging import getLogger
 from typing import Any
 
+from pachimud.config.balance import balance
 from pachimud.config.schema.pachimud import LlmConfig
 
 log = getLogger(__name__)
 
 LANGUAGES = {"it": "Italian", "en": "English"}
 """Nome inglese della lingua per il prompt; un codice sconosciuto si usa com'e'."""
-MAX_INPUT = 300
-"""Caratteri del messaggio del giocatore che arrivano al modello."""
-MAX_CONVERSATIONS = 1000
-"""Coppie giocatore-NPC ricordate: oltre, si dimentica la conversazione iniziata per prima (ogni reset ricrea i mob con un id nuovo)."""
 
 SYSTEM_PROMPT = (
     "You are {name}, a character in a fantasy text game (a MUD). {persona}\n"
@@ -80,10 +77,10 @@ class Dialogue:
             name=mob.name, persona=mob.persona.strip(), language=LANGUAGES.get(language, language), speaker=speaker
         )
         key = (speaker, id(mob))
-        if key not in self._history and len(self._history) >= MAX_CONVERSATIONS:
+        if key not in self._history and len(self._history) >= balance.limits.npc_conversations_max:
             del self._history[next(iter(self._history))]
         history = self._history.setdefault(key, deque(maxlen=self.cfg.history * 2))
-        return [{"role": "system", "content": system}, *history, {"role": "user", "content": text[:MAX_INPUT]}]
+        return [{"role": "system", "content": system}, *history, {"role": "user", "content": text[:balance.limits.npc_input_max]}]
 
     def _request(self, messages: list[dict[str, str]]) -> tuple[str, dict]:
         """URL e corpo della richiesta per l'API scelta (`cfg.api`)."""
@@ -125,6 +122,6 @@ class Dialogue:
         if not answer:
             return None
         history = self._history.setdefault((speaker, id(mob)), deque(maxlen=self.cfg.history * 2))  # tolta se il tetto e' scattato nell'attesa
-        history.append({"role": "user", "content": text[:MAX_INPUT]})
+        history.append({"role": "user", "content": text[:balance.limits.npc_input_max]})
         history.append({"role": "assistant", "content": answer})
         return answer

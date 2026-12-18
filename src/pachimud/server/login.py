@@ -2,7 +2,7 @@
 
 Flusso: account (nome, password; se nuovo: conferma, password due volte, lingua) -> scelta del personaggio
 (o creazione: nome, razza, sesso, classe) -> MOTD -> menu (gioca, descrizione, storia, password, cancella).
-Ogni domanda riprova `MAX_TRIES` volte prima di chiudere la connessione, come per la password.
+Ogni domanda riprova `limits.login_tries` volte prima di chiudere la connessione, come per la password.
 Scrivere `<` a una domanda torna al passo precedente; `?` nella scelta di razza e classe mostra l'aiuto."""
 
 import re
@@ -30,18 +30,15 @@ from pachimud.character.saving import MAX_MORT, max_level
 from pachimud.server.security import minutes_left
 from pachimud.server.metrics import METRICS
 from pachimud.common.helpers.numbers import is_uint
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from .player import Player
 
 log = getLogger(__name__)
 
-MAX_TRIES = 3
 ACCOUNT_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{2,14}")
 CHARACTER_NAME = re.compile(r"[A-Za-z]{3,15}")
-MIN_PASSWORD = 6
-MAX_DESCRIPTION = 480
-"""Lunghezza massima della descrizione del personaggio (240)."""
 BACK = "<"
 """Risposta che torna al passo precedente."""
 
@@ -86,8 +83,8 @@ class Login:
         return answer
 
     async def ask_yes_no(self, key: str, **args: Any) -> bool | None:
-        """`True`/`False`, o `None` se si disconnette o sbaglia `MAX_TRIES` volte."""
-        for _ in range(MAX_TRIES):
+        """`True`/`False`, o `None` se si disconnette o sbaglia `limits.login_tries` volte."""
+        for _ in range(balance.limits.login_tries):
             if (answer := await self.ask(key, **args)) is None:
                 return None
             answer = answer.lower()
@@ -103,7 +100,7 @@ class Login:
         self, key: str, valid: Callable[[str], Awaitable[str | None]], secret: bool = False, **args: Any
     ) -> str | None:
         """Ripete `key` finche' `valid(risposta)` non ritorna `None` (= ok) o un messaggio d'errore da mostrare."""
-        for _ in range(MAX_TRIES):
+        for _ in range(balance.limits.login_tries):
             if (answer := await self.ask(key, secret=secret, **args)) is None:
                 return None
             if (error := await valid(answer)) is None:
@@ -117,7 +114,7 @@ class Login:
 
         Con `helps` (un testo per opzione), `?` li mostra."""
         listing = [f"{i}. {name}" for i, name in enumerate(options, start=1)]
-        for _ in range(MAX_TRIES):
+        for _ in range(balance.limits.login_tries):
             self.p.tell(self.t(key), *listing)
             if (answer := await self.ask("login.choice_prompt_help" if helps else "login.choice_prompt")) is None:
                 return None
@@ -139,9 +136,9 @@ class Login:
         """Chiede una password nuova due volte."""
 
         async def valid(value: str) -> str | None:
-            return None if len(value) >= MIN_PASSWORD else self.t("login.password_short", minimum=MIN_PASSWORD)
+            return None if len(value) >= balance.limits.password_min else self.t("login.password_short", minimum=balance.limits.password_min)
 
-        for _ in range(MAX_TRIES):
+        for _ in range(balance.limits.login_tries):
             if (first := await self.ask_valid(key, valid, secret=True)) is None:
                 return None
             if (second := await self.ask("login.password_again", secret=True)) is None:
@@ -153,11 +150,11 @@ class Login:
         return None
 
     async def check_password(self, account: Account, key: str = "login.password") -> bool:
-        """Chiede la password dell'account `MAX_TRIES` volte. Troppi errori (`security`) bloccano l'IP e l'account per un po'."""
+        """Chiede la password dell'account `limits.login_tries` volte. Troppi errori (`security`) bloccano l'IP e l'account per un po'."""
         security, ip = self.p.server.security, self.p.ip
         if self.refused(account.username):
             return False
-        for _ in range(MAX_TRIES):
+        for _ in range(balance.limits.login_tries):
             if (password := await self.ask(key, secret=True)) is None:
                 return False
             if self.refused(account.username):  # bloccato mentre questa connessione aspettava al prompt
@@ -213,7 +210,7 @@ class Login:
         async def valid(value: str) -> str | None:
             return None if ACCOUNT_NAME.fullmatch(value) else self.t("login.account_invalid")
 
-        for _ in range(MAX_TRIES):
+        for _ in range(balance.limits.login_tries):
             try:
                 if (name := await self.ask_valid("login.account_name", valid)) is None:
                     return None
@@ -407,7 +404,7 @@ class Login:
         """Sceglie un personaggio dell'account o ne crea uno nuovo. `Back` (da `<`) torna al login dell'account."""
         account = await Account.get_by_username(account.username) or account  # elenco aggiornato
         names = [c.name for c in account.characters]
-        for _ in range(MAX_TRIES):
+        for _ in range(balance.limits.login_tries):
             if not names:
                 self.say("login.no_characters")
                 return await self.create_character(account)  # senza personaggi `Back` torna al login
@@ -442,10 +439,10 @@ class Login:
     # --- menu ------------------------------------------------------------------------------------------------
 
     async def read_description(self, account: Account, character: Character) -> None:
-        """Righe di testo fino a una riga con solo `@`, al massimo `MAX_DESCRIPTION` caratteri."""
+        """Righe di testo fino a una riga con solo `@`, al massimo `limits.description_max` caratteri."""
         if character.description:
             self.p.tell(self.t("login.description_old"), character.description)
-        self.say("login.description_prompt", limit=MAX_DESCRIPTION)
+        self.say("login.description_prompt", limit=balance.limits.description_max)
         lines: list[str] = []
         while True:
             if (line := await self.p.ask("", secret=False, strip=False)) is None:
@@ -453,11 +450,11 @@ class Login:
             if line.strip() == "@":
                 break
             lines.append(line)
-            if sum(len(x) + 1 for x in lines) >= MAX_DESCRIPTION:
+            if sum(len(x) + 1 for x in lines) >= balance.limits.description_max:
                 self.say("login.description_full")
                 break
         if fresh := await self.current(account, character.name):  # mentre si scriveva puo' aver giocato altrove
-            fresh.description = "\n".join(lines)[:MAX_DESCRIPTION]
+            fresh.description = "\n".join(lines)[:balance.limits.description_max]
             await fresh.save_to_db()
 
     async def change_password(self, account: Account) -> None:
@@ -489,7 +486,7 @@ class Login:
 
     async def menu(self, account: Account, character: Character) -> str:
         """Menu principale; ritorna `"play"`, `"deleted"`, `"back"` (altro personaggio) o `"quit"`."""
-        for _ in range(MAX_TRIES * 3):
+        for _ in range(balance.limits.login_tries * 3):
             self.p.tell(self.t("login.menu", character=character.name))
             try:
                 choice = await self.ask("login.menu_prompt")

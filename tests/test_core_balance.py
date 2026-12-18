@@ -148,3 +148,15 @@ def test_validate_controlla_le_tabelle_di_gioco(tmp_path: Path) -> None:
     assert any("'ENORME'" in m for m in errors) and any("'FLYING'" in m for m in errors)
     assert any("character.categories" in m for m in errors) and any("alignment.steps" in m for m in errors)
     assert any("lang_klingon" in i.message for i in report.issues)
+
+
+def test_i_limiti_di_serie() -> None:
+    """I limiti di lunghezza e di quantita' che erano costanti nei moduli valgono ancora; quelli del canale di controllo stanno in `pachimud.yaml`."""
+    from pachimud.config.schema.pachimud import LivectlConfig
+
+    limits = balance.limits
+    assert (limits.login_tries, limits.password_min, limits.description_max) == (3, 6, 480)
+    assert (limits.page_lines, limits.help_width, limits.help_columns, limits.title_max, limits.alias_max) == (22, 80, [16, 50], 150, 80)
+    assert (limits.trigger_vars_max, limits.trigger_value_max, limits.trigger_if_depth_max, limits.trigger_objective_step_max) == (50, 200, 25, 1000)
+    live = LivectlConfig()
+    assert (live.hello_timeout, live.idle_timeout, live.rate_per_second, live.min_token) == (5.0, 300.0, 20, 32)

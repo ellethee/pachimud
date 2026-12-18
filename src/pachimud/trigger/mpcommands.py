@@ -31,6 +31,7 @@ from pachimud.quest.registry import get_book
 from pachimud.character.enums import Position
 from pachimud.common.helpers.target import find_item
 from pachimud.trigger.programs import get_programs
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.trigger.engine import Ctx
@@ -84,8 +85,6 @@ USAGE = {
 }
 PVAR_BASE = {"mpsetvar": "mpset", "mpaddvar": "mpadd", "mpunsetvar": "mpunset"}
 """I comandi sulle variabili persistenti di un giocatore -> il loro gemello sulle variabili di chi ha il trigger."""
-MAX_OBJECTIVE_STEP = 1000
-"""Quanto puo' far avanzare un contatore un solo `mpobtadvance`."""
 BOOLEANS = {"1": True, "on": True, "si": True, "true": True, "0": False, "off": False, "no": False, "false": False}
 """Il valore booleano di `mpaggressive`."""
 DICE = re.compile(r"(\d{1,4})d(\d{1,4})", re.IGNORECASE)
@@ -264,7 +263,7 @@ def _parse_breath(name: str, args: list[str], bad: str) -> Parsed:
 
 def _parse_advance(name: str, args: list[str], bad: str) -> Parsed:
     """`mpobtadvance <chi> <contatore> [quanto]`."""
-    ok = len(args) in (2, 3) and re.fullmatch(r"\w+", args[1]) is not None and (len(args) == 2 or (args[2].isdecimal() and 1 <= int(args[2]) <= MAX_OBJECTIVE_STEP))
+    ok = len(args) in (2, 3) and re.fullmatch(r"\w+", args[1]) is not None and (len(args) == 2 or (args[2].isdecimal() and 1 <= int(args[2]) <= balance.limits.trigger_objective_step_max))
     return _outcome(ok, bad, [("counter", args[1])] if ok else None)
 
 

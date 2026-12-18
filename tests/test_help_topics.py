@@ -66,7 +66,7 @@ def test_caiuto_cerca_per_stringa_e_senza_stringa_elenca_le_categorie() -> None:
 
 
 def test_testo_lungo_va_a_pagine() -> None:
-    from pachimud.command.pager import PAGE_LINES
+    from pachimud.config.balance import balance
 
     asked: list[str] = []
 
@@ -77,6 +77,6 @@ def test_testo_lungo_va_a_pagine() -> None:
     ch, said = _character()
     ch.player.ask = ask
     entries = help_cmd.topic_entries(ch.player)
-    long = entries[0]._replace(lines=[str(i) for i in range(PAGE_LINES + 3)])
+    long = entries[0]._replace(lines=[str(i) for i in range(balance.limits.page_lines + 3)])
     asyncio.run(help_cmd.paginate(ch, long.lines))
-    assert len(said) == PAGE_LINES + 3 and len(asked) == 1
+    assert len(said) == balance.limits.page_lines + 3 and len(asked) == 1

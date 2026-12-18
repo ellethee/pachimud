@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: presentation thresholds (`consider`, `practice`, `look` health, prompt, command categories, report bands) moved from Python tuples into `tables/presentation.yaml` (`config/presentation.py`); text/number limits (login tries, notes, `help`, pages, trigger and NPC-dialogue limits) into `balance.limits`; `livectl` timeouts/rate/token length into `pachimud.yaml` (modules/config.md, command-core.md).
 * **Update**: game tables moved from Python to `tables/balance.yaml` (body by size, `who` categories, regeneration by position, alignment steps, rent returns, mount colors, object blow thresholds, shop refused commands, stab weapon types, shutdown countdown, gibberish words); the language list is empty in the core and carried by `pachimud.packs.classic` (modules/config.md, character.md).
 * **Update**: the moon (cycle, hours, phases), the pressure limits/thresholds and the start-up night hours moved into `tables/calendar.yaml` (`moon`, `pressure`, `night`) (modules/weather.md).
 * **Update**: `start_room` has no default value in the config (required); the astral plane entrance moved from a constant to `balance.zone.astral_entrance` (empty in the core, checked by `validate`) (modules/config.md, skill-spells.md).

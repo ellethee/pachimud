@@ -386,10 +386,17 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
   (tiro salvezza degli oggetti per tipo e danno), `memorize_times` e `memorize_beyond_divisor`, `blessing_steps` (le magie di `blessing`),
   `golem_armor` (i sei pezzi del golem e il peso della loro CA), e i numeri di gioco a gruppi: `character` (eta' iniziale, pratiche, bisogni, veleno, `body_by_size` e `body_spread` per altezza e peso, `categories` di `who`, `regen_percent` per posizione, `languages` e `gibberish`: le lingue le porta il pacchetto classic),
   `alignment` (soglie buono/malvagio e `steps` di `know alignment`), `bank`, `mail`, `rent` (pensione, oggetti rari per livello, ego, ritorni), `movement`, `channels`, `skills`, `combat` (anche `stab_weapon_types`),
-  `mobs`, `mounts` (anche `colors`), `objects` (anche `blow_thresholds`), `quest`, `shop` (anche i comandi rifiutati), `admin` (`countdown_marks` di `shutdown`), `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
+  `mobs`, `mounts` (anche `colors`), `objects` (anche `blow_thresholds`), `quest`, `shop` (anche i comandi rifiutati), `admin` (`countdown_marks` di `shutdown`), `limits` (lunghezze e quantita': tentativi e password del collegamento, note, titolo, alias, pagine, `help`, `track`, dialoghi con gli NPC e variabili dei trigger), `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
   uso, quindi un mondo li cambia senza toccare il codice (`bank: {box_price: 500000}` cambia solo il prezzo della cassetta). Una mappa si fonde
   voce per voce (`movement_cost: {MOUNTAIN: 9}` cambia solo la montagna), una lista si sostituisce intera; `validate` controlla i nomi di terreni,
   tipi di oggetto, pezzi e magie.
+- `presentation.yaml`: le soglie con cui il gioco racconta i numeri a parole (`config/presentation.py`): le scale di `consider` (`level`, `ratio`,
+  `damage`, `attacks`), `how_good` (il giudizio di `practice` e `skills`), `health` (lo stato di chi guardi e le parole di `%C`/`%c` del prompt),
+  `prompt` (maschere di serie, quelle numerate di `prompt <n>`, lettere delle protezioni di `%S`), `command_categories` (la categoria di ogni
+  gruppo di comandi e le eccezioni per comando, per `commands`) e `report.level_bands` (le fasce di `validate --report`). Ogni gradino e'
+  `{limit, name}` e `name` e' la fine della chiave di traduzione (`validate` avvisa se manca in una lingua); il confronto lo sceglie chi usa
+  la scala. Una lista si sostituisce intera: per cambiare una scala la si riscrive tutta. Il profilo GMCP italiano
+  (`server/gmcp/italian.py`: allineamento, CA, bonus, stato) resta in Python.
 - `calendar.yaml`: il calendario (`weather/calendar.py`): `hours_per_day`, `days_per_month`, `months_per_year`, `days_per_week`, `played_secs_per_hour`
   (solo per l'eta' del personaggio), `month_messages` (i mesi con una frase d'inizio, `weather.month.N`), `seasons` (da quale mese si emette
   `spring`/`summer`/`fall`/`winter`), `daylight` (alba e tramonto per intervalli di mesi, ogni mese in uno solo), `warm_months` (pioggia e non neve),

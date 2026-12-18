@@ -16,6 +16,7 @@ from .registry import async_command, command_interceptor
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.common.helpers.target import find_item
 from pachimud.common.helpers.tasks import spawn
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from .registry import CommandWithInfos
@@ -66,14 +67,10 @@ async def write_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t(f"{P}.errors.already_written"))
     else:
         ch.room.echo(f"{P}.room.writes_note", exclude=[ch], player=ch.name)
-        text = await ch.player.edit_text(ch.t(f"{P}.write.note_intro"), max_length=MAX_NOTE_LENGTH)
+        text = await ch.player.edit_text(ch.t(f"{P}.write.note_intro"), max_length=balance.limits.board_note_max)
         if text:
             paper.state["text"] = text
             ch.dirty = True
-
-
-MAX_NOTE_LENGTH = 1024
-"""La lunghezza di una nota."""
 
 
 async def _write_board(ch: Character, board: Object, title: str) -> None:
