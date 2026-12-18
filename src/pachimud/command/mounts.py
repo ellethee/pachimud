@@ -351,13 +351,13 @@ def _color(ch: Character, *words: str) -> None:
     """`cavalcatura colore [numero]`: senza numero elenca i colori, con il numero cambia il manto (a pagamento)."""
     if (record := _active(ch)) is None or (keeper := _need_keeper(ch)) is None:
         return
-    if not words or not is_uint(words[0]) or not 1 <= int(words[0]) <= len(personal.COLORS):
-        ch.tell(ch.t(f"{P}.steed.color.header"), *(ch.t(f"{P}.steed.color.line", number=i, color=ch.t(f"mounts.color.{c}")) for i, c in enumerate(personal.COLORS, 1)))
+    if not words or not is_uint(words[0]) or not 1 <= int(words[0]) <= len(balance.mounts.colors):
+        ch.tell(ch.t(f"{P}.steed.color.header"), *(ch.t(f"{P}.steed.color.line", number=i, color=ch.t(f"mounts.color.{c}")) for i, c in enumerate(balance.mounts.colors, 1)))
     elif ch.gold < (cost := keeper.stable.color_cost):
         ch.message(ch.t(f"{P}.steed.no_money", cost=cost))
     else:
         ch.gold -= cost
-        record["color"] = personal.COLORS[int(words[0]) - 1]
+        record["color"] = balance.mounts.colors[int(words[0]) - 1]
         ch.message(ch.t(f"{P}.steed.color.done", color=ch.t(f"mounts.color.{record['color']}")))
 
 

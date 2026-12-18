@@ -103,11 +103,33 @@ character:
   poison_damage: 2
   poison_strength: 2
   ego_min_cost: 10000
+  body_by_size:
+    TINY: {height: 30, weight: 2}
+    SMALL: {height: 120, weight: 30}
+    MEDIUM: {height: 175, weight: 70}
+    LARGE: {height: 230, weight: 150}
+    HUGE: {height: 350, weight: 400}
+    GIANT: {height: 500, weight: 900}
+  body_spread: 0.1
+  categories:
+    - {below: 11, name: newbie}
+    - {below: 21, name: chump}
+    - {below: 31, name: medium}
+    - {below: 41, name: expert}
+  category_beyond: adept
+  regen_percent: {SLEEPING: 200, RESTING: 150, SITTING: 125}
+  languages: []
+  gibberish: [
+    argle, bargle, glop, glyph, hussamah, rodina, mustafah, angina, il, fribble, fnort, frobozz, zarp, ripple, yrk, yid, yerf, oork,
+    grapple, rosso, blu, tu, me, ftagn, hastur, brob, gnort, lram, truck, uccidi, cthulhu, huzzah, acetacitacilicio, idroxipropilene,
+    summah, hummah, biscotti, ema, voglia, wadapatang, pterodactilo, frob, yuma, gomma, lo-pan, sushi, yaya, yoyodine, yaazr, bipsnop,
+  ]
 
-# Soglie dell'allineamento: da `good` in su buono, da `evil` in giu' malvagio.
+# Soglie dell'allineamento: da `good` in su buono, da `evil` in giu' malvagio; `steps` sono le soglie di `know alignment`.
 alignment:
   good: 350
   evil: -350
+  steps: [700, 350, 100, 25, -25, -100, -350, -700]
 
 # Banca: accrediti al giorno, monete custodite per livello (nessun tetto da `unlimited_from`), cassetta di sicurezza.
 bank:
@@ -138,6 +160,9 @@ rent:
     - {up_to: 40, max: 16}
     - {up_to: 45, max: 17}
   rare_items_beyond: 18
+  ego_floor: -10
+  restore_after_hours: 12
+  clear_affects_after_hours: 24
 
 # Movimento senza terreno, scalate, fatica del nuoto, livello da cui le tracce attraversano le zone.
 movement:
@@ -166,6 +191,7 @@ combat:
   exp_cap: 150000
   see_range: 6
   max_throw: 20
+  stab_weapon_types: [1, 10, 11]
 
 # Mob: stanze visitate cercando una strada, giri dell'inseguimento senza configurazione del server.
 mobs:
@@ -177,6 +203,8 @@ mounts:
   permanent_ticks: 1000000
   flee_percent: 25
   max_owned: 8
+  colors: [brown, black, white, grey, bay]
+  restore_seconds: 1800
 
 # Oggetti: usura massima per colpo, vita dei resti, sonno delle trappole, affects per oggetto, oggetti salvati per stanza.
 objects:
@@ -185,15 +213,22 @@ objects:
   trap_sleep_ticks: 12
   max_affects: 5
   max_saved_per_room: 50
+  blow_thresholds: {blunt: 10, slash: 30}
 
 quest:
   max_points: 20000
 
 shop:
   max_bunch: 9
+  refused_attacks: [attack, bash, kick, bellow, blast, warcry]
+  refused_magic: [cast, recite, use, recall, mind]
 
 # Il conto alla rovescia di una zona parla ogni `countdown_step` pulse; `astral_entrance` e' la stanza d'ingresso del piano astrale
 # (`astral_walk`): il nucleo non ha zone, quindi vuota (nessun piano astrale) finche' un mondo non scrive il vnum.
 zone:
   countdown_step: 15
   astral_entrance: null
+
+# Amministrazione: i secondi mancanti a cui `shutdown <secondi>` ripete l'avviso.
+admin:
+  countdown_marks: [600, 300, 120, 60, 30, 10, 5]

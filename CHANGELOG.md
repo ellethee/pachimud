@@ -35,6 +35,14 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- Le tabelle di gioco che stavano in Python sono in `tables/balance.yaml`: altezza e peso per taglia (`character.body_by_size`, `body_spread`),
+  le categorie di `who` (`character.categories`), la rigenerazione per posizione (`character.regen_percent`), le parole dei discorsi non
+  riusciti (`character.gibberish`), le soglie di `know alignment` (`alignment.steps`), i valori della locanda (`rent.ego_floor`,
+  `restore_after_hours`, `clear_affects_after_hours`), i colori e il ritorno delle cavalcature (`mounts.colors`, `restore_seconds`), le soglie
+  di rottura degli oggetti (`objects.blow_thresholds`), i comandi che il negoziante rifiuta (`shop.refused_attacks`, `refused_magic`), i tipi
+  d'arma per colpire alle spalle (`combat.stab_weapon_types`) e gli avvisi di `shutdown` (`admin.countdown_marks`). L'elenco delle lingue
+  parlate (`character.languages`) e' vuoto nel nucleo e lo porta `pachimud.packs.classic`; `validate` controlla taglie, posizioni, ordine delle
+  soglie e l'abilita' `lang_<nome>` di ogni lingua.
 - `start_room` non ha piu' un valore di serie (era 400001, la stanza della zona di prova): e' obbligatoria in `pachimud.yaml`, e senza la
   configurazione non si carica. L'ingresso del piano astrale non e' piu' la stanza 2701 scritta nel codice: e' `zone.astral_entrance` di
   `tables/balance.yaml`, vuoto nel nucleo (`astral_walk` dice che non si arriva), e `validate` controlla che la stanza esista. Un mondo con la

@@ -22,19 +22,13 @@ FIRE, COLD, BLOW, ACID = 1, 2, 4, 5  # 3 e' ELEC: nessuna trappola lo usa
 """`FIRE`..`ACID`: il tipo di danno agli oggetti (indice 1-5 nelle tabelle)."""
 _ELEMENT = {"fire": FIRE, "cold": COLD, "energy": BLOW, "acid": ACID}
 """Danni elementali delle trappole -> tipo di danno agli oggetti."""
-_BLOW_THRESHOLD = {"blunt": 10, "slash": 30}
-"""Soglia di danno sopra cui un colpo fisico puo' rovinare un oggetto indossato.
-
-`pierce` non c'e' di proposito: il perforante non rovina mai l'equipaggiamento (lo fissa `test_traps.py`).
-"""
-
 
 def damage_stuff(victim: "Creature", kind: str, amount: int) -> None:
     """Se il danno `kind` (nome di `TrapDamage`) e' abbastanza forte, rovina l'equipaggiamento di `victim`."""
     if kind in _ELEMENT:
         if amount >= random.randint(1, 50):
             _damage_all(victim, _ELEMENT[kind])
-    elif amount > _BLOW_THRESHOLD.get(kind, amount):
+    elif amount > balance.objects.blow_thresholds.get(kind, amount):
         if item := victim.equipped.get(random.choice(list(ObjectWearPosition))):  # slot a caso: spesso vuoto
             _damage_one(victim, item, BLOW)
 
@@ -111,8 +105,6 @@ def _make_scrap(victim: "Creature", obj: Object) -> None:
     room.objects_present.append(scrap)
     room.objects_present.extend(obj.contents)
     obj.contents.clear()
-
-
 
 
 def _rot(items: list[Object], spill: list[Object], room: "Room", carrier: "Creature | None" = None, *, floor: bool = False) -> None:

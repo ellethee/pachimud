@@ -159,26 +159,42 @@ def _attacks(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) ->
 
 
 def _balance(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
-    """Terreni, tipi di oggetto e pezzi d'armatura che esistono (e che ci sono tutti i terreni), scaglioni crescenti, magie note."""
-    from pachimud.object.enums import ObjectWearPosition
-    from pachimud.zone.room.enums import SectorType
-
-    if missing := [s for s in SectorType.__members__ if s not in table.movement_cost]:
-        report.add(ERROR, "table-invalid", f"balance.movement_cost: manca il costo di {', '.join(missing)}", *where("movement_cost"))
-    for section, names, valid in (("movement_cost", table.movement_cost, SectorType.__members__), ("item_saves", table.item_saves, ObjectType.__members__),
-                                  ("golem_armor", table.golem_armor, ObjectWearPosition.__members__)):
-        for name in names:
-            if name not in valid:
-                report.add(ERROR, "table-invalid", f"balance.{section}: '{name}' non e' un nome valido", *where(section, name))
+    """Nomi che esistono (terreni, tipi di oggetto, pezzi d'armatura, taglie, posizioni, magie, lingue), valori ordinati, scaglioni crescenti."""
+    _balance_names(report, table, where)
+    for section, values in ((("character", "categories"), [c.below for c in table.character.categories]), (("alignment", "steps"), [-v for v in table.alignment.steps]),
+                            (("admin", "countdown_marks"), [-v for v in table.admin.countdown_marks]), (("memorize_times",), [s.below for s in table.memorize_times])):
+        if any(b <= a for a, b in zip(values, values[1:])):
+            report.add(ERROR, "table-invalid", f"balance.{'.'.join(section)}: i valori devono essere ordinati (crescenti le categorie, i livelli, decrescenti il resto)",
+                       *where(section[0]))
     limits = [f.up_to for f in table.bank_fees]
     if None in limits[:-1] or limits[-1] is not None or any(b <= a for a, b in zip(limits[:-2], limits[1:-1])):
         report.add(ERROR, "table-invalid", "balance.bank_fees: gli scaglioni devono crescere e l'ultimo non ha limite (`up_to: null`)", *where("bank_fees"))
-    below = [s.below for s in table.memorize_times]
-    if any(b <= a for a, b in zip(below, below[1:])):
-        report.add(ERROR, "table-invalid", f"balance.memorize_times: i livelli `below` devono crescere ({below})", *where("memorize_times"))
     for step in table.blessing_steps:
         if step.spell not in ctx["skills"]:
             report.add(WARNING, "skill-unknown", f"balance.blessing_steps: la magia '{step.spell}' non esiste", *where("blessing_steps"))
+    for language in table.character.languages:
+        if f"lang_{language}" not in ctx["skills"]:
+            report.add(WARNING, "skill-unknown", f"balance.character.languages: manca l'abilita' lang_{language}", *where("character"))
+
+
+def _balance_names(report: "Report", table: Any, where: Where) -> None:
+    """I nomi di `SectorType`, `ObjectType`, `ObjectWearPosition`, `SizeType` e `Position` che le sezioni di `balance` nominano (e che ci siano tutti i
+    terreni e tutte le taglie)."""
+    from pachimud.character.enums import Position
+    from pachimud.character.race.enums import SizeType
+    from pachimud.object.enums import ObjectWearPosition
+    from pachimud.zone.room.enums import SectorType
+
+    named = ((("movement_cost",), table.movement_cost, SectorType), (("item_saves",), table.item_saves, ObjectType),
+             (("golem_armor",), table.golem_armor, ObjectWearPosition), (("character", "body_by_size"), table.character.body_by_size, SizeType),
+             (("character", "regen_percent"), table.character.regen_percent, Position))
+    for section, names, valid in named:
+        for name in names:
+            if name not in valid.__members__:
+                report.add(ERROR, "table-invalid", f"balance.{'.'.join(section)}: '{name}' non e' un nome valido", *where(section[0], name))
+    for section, names, valid in (named[0], named[3]):
+        if missing := [s for s in valid.__members__ if s not in names]:
+            report.add(ERROR, "table-invalid", f"balance.{'.'.join(section)}: manca {', '.join(missing)}", *where(section[0]))
 
 
 def _calendar(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:

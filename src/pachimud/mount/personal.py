@@ -20,10 +20,6 @@ if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
 
 P = "mounts"
-COLORS = ("brown", "black", "white", "grey", "bay")
-"""Gli id dei colori di `cavalcatura colore`, salvati nel personaggio; il nome da mostrare e' il testo `mounts.color.<id>`. Alla consegna il manto e' il primo."""
-RESTORE_SECONDS = 30 * 60
-"""Dopo tanti secondi reali dal congedo la cavalcatura torna con punti ferita e movimento al massimo (manuale 9.4.9.2)."""
 FOOD = "MOUNT_FOOD"
 """Il nome dell'effetto temporaneo del cibo (e il tipo dell'oggetto)."""
 
@@ -91,7 +87,7 @@ def buy(ch: Character, stable: StableProto, item: StableMount) -> str:
     if dead is not None:
         dead.update(dead=False, hp=None, mv=None, parked=None)
         return "rebought"
-    records.append({"mob": item.mob, "name": "", "color": COLORS[0], "dead": False, "hp": None, "mv": None, "parked": None})
+    records.append({"mob": item.mob, "name": "", "color": balance.mounts.colors[0], "dead": False, "hp": None, "mv": None, "parked": None})
     return "bought"
 
 
@@ -166,13 +162,13 @@ def summon(ch: Character, index: int) -> Mob | None:
     if record["name"]:
         mob.keywords = f"{mob.keywords} {record['name']}"
         mob.name = f"{record['name']}"
-    if record["color"] != COLORS[0]:
+    if record["color"] != balance.mounts.colors[0]:
         mob.long_description = f"{mob.long_description.rstrip()} ({ch.t('mounts.color.' + record['color'])})"
     apply_bonuses(mob, record)
     if record.get("food"):
         hours, mods = record["food"]
         feed(mob, mods, hours)
-    restored = record["parked"] is None or now() - record["parked"] >= RESTORE_SECONDS
+    restored = record["parked"] is None or now() - record["parked"] >= balance.mounts.restore_seconds
     mob.hit_points_current = mob.hit_points_max if restored else min(mob.hit_points_max, record["hp"] or mob.hit_points_max)
     mob.move_current = mob.move_max if restored else min(mob.move_max, record["mv"] or mob.move_max)
     state(ch)["active"] = index

@@ -108,3 +108,43 @@ def test_il_tiro_salvezza_di_un_oggetto_ha_cinque_danni() -> None:
     """`against` legge fuoco, freddo, elettricita', colpo e acido nell'ordine dei tipi di danno 1-5."""
     save = ItemSave(fire=1, cold=2, elec=3, blow=4, acid=5)
     assert [save.against(n) for n in range(1, 6)] == [1, 2, 3, 4, 5]
+
+
+def test_le_tabelle_di_gioco_vengono_dal_bilanciamento(tmp_path: Path) -> None:
+    """Corpo per taglia, categorie, rigenerazione e lingue sono del mondo, non del codice; il nucleo da solo non ha lingue."""
+    import random
+
+    from pachimud.character.body import random_body
+    from pachimud.character.category import category
+    from pachimud.character.race.enums import SizeType
+
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text(
+        "character:\n  body_by_size: {MEDIUM: {height: 100, weight: 10}}\n  body_spread: 0\n  categories: [{below: 5, name: piccolo}]\n"
+        "  category_beyond: grande\n  languages: [common]\nadmin: {countdown_marks: [9, 3]}\n")
+    ch = NS(levels={"warrior": 4}, level=4)
+    before = tables.current_roots()
+    try:
+        tables.apply_tables([PACKAGED_DEFINITIONS, tmp_path])
+        assert random_body(SizeType.MEDIUM, random.Random(1)) == (100, 10) and random_body(SizeType.TINY, random.Random(1)) == (30, 2)
+        assert category(ch) == "piccolo" and category(NS(levels={"warrior": 5}, level=5)) == "grande"
+        assert balance.character.languages == ["common"] and balance.admin.countdown_marks == [9, 3]
+    finally:
+        tables.apply_tables(before)
+    assert category(ch) == "newbie" and balance.admin.countdown_marks[0] == 600
+    assert tables.read("balance", [PACKAGED_DEFINITIONS])["character"]["languages"] == []  # il nucleo da solo non ha lingue: le porta il pacchetto classic
+    assert "gnomish" in tables.read("balance", [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])["character"]["languages"]
+
+
+def test_validate_controlla_le_tabelle_di_gioco(tmp_path: Path) -> None:
+    """Una taglia o una posizione che non esistono, soglie disordinate e una lingua senza abilita' sono segnalate."""
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text(
+        "character:\n  body_by_size: {MEDIUM: {height: 1, weight: 1}, ENORME: {height: 1, weight: 1}}\n  regen_percent: {FLYING: 100}\n"
+        "  categories: [{below: 20, name: a}, {below: 10, name: b}]\n  languages: [klingon]\n"
+        "alignment: {steps: [10, 20]}\n")
+    report = validate_content([PACKAGED_DEFINITIONS, tmp_path])
+    errors = [i.message for i in report.issues if i.level == "error"]
+    assert any("'ENORME'" in m for m in errors) and any("'FLYING'" in m for m in errors)
+    assert any("character.categories" in m for m in errors) and any("alignment.steps" in m for m in errors)
+    assert any("lang_klingon" in i.message for i in report.issues)

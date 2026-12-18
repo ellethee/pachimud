@@ -152,12 +152,14 @@ def test_prestige_races_have_their_roll_tables_and_classes() -> None:
 
 def test_extra_languages_are_defined_as_skills() -> None:
     """Le sei lingue in piu' hanno la loro abilita' `lang_*` e l'uomo serpente parla il Rettiloide."""
-    from pachimud.character.speech import LANGUAGES
+    from pachimud.config.balance import balance
+
+    languages = balance.character.languages
 
     for name in ("necromantic", "draconic", "reptilian", "planar", "ancient", "mixed"):
-        assert name in LANGUAGES and (CLASSIC_DEFINITIONS / "skills" / f"lang_{name}.yaml").exists(), name
+        assert name in languages and (CLASSIC_DEFINITIONS / "skills" / f"lang_{name}.yaml").exists(), name
     assert race("snake_man").default_language == "reptilian"
-    assert all((CLASSIC_DEFINITIONS / "skills" / f"lang_{name}.yaml").exists() for name in LANGUAGES)
+    assert all((CLASSIC_DEFINITIONS / "skills" / f"lang_{name}.yaml").exists() for name in languages)
 
 
 def test_wildcard_class_limit_covers_unlisted_classes() -> None:

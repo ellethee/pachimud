@@ -1,8 +1,9 @@
 from logging import getLogger
 
+from pachimud.config.balance import balance
 from pachimud.character.creature import Creature
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
-from pachimud.character.speech import LANGUAGES, always_understands, language_tag, spoken, understands
+from pachimud.character.speech import always_understands, language_tag, spoken, understands
 from pachimud.common.helpers.target import get_character_target
 from pachimud.common.helpers.tasks import spawn
 from pachimud.npc.dialogue import Busy
@@ -169,7 +170,7 @@ def speak(character: "Creature", language: str | None = None, *_: str) -> None:
     """
     if not language:
         character.message(character.t("commands.socials.speak.errors.which"))
-    elif (chosen := next((name for name in LANGUAGES if name in language.lower()), None)) is None:
+    elif (chosen := next((name for name in balance.character.languages if name in language.lower()), None)) is None:
         character.message(character.t("commands.socials.speak.errors.unknown"))
     else:
         character.speaks = chosen  # non controlla se la sai

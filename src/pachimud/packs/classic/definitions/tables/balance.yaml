@@ -11,3 +11,7 @@ blessing_steps:
   - {above: 34, spell: remove_poison}
   - {above: 34, spell: remove_paralysis}
   - {above: 39, spell: heal}
+
+# Le lingue parlate: ognuna ha la sua abilita' `lang_<nome>` (`gnomish` e' la Runica). `speak` accetta solo queste.
+character:
+  languages: [common, elvish, halfling, dwarvish, orcish, giantish, ogre, gnomish, necromantic, draconic, reptilian, planar, ancient, mixed]

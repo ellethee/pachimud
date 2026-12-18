@@ -4,12 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pachimud.config.balance import balance
+
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
-
-CATEGORIES = ((11, "newbie"), (21, "chump"), (31, "medium"), (41, "expert"))
-"""Limite (escluso) della media dei livelli -> categoria; oltre l'ultimo e' `adept`."""
-
 
 def average_level(ch: Creature) -> int:
     """La media dei livelli del personaggio nelle sue classi (il livello, se non ne ha)."""
@@ -20,4 +18,4 @@ def average_level(ch: Creature) -> int:
 def category(ch: Creature) -> str:
     """La categoria del personaggio dalla media dei suoi livelli."""
     avg = average_level(ch)
-    return next((name for limit, name in CATEGORIES if avg < limit), "adept")
+    return next((c.name for c in balance.character.categories if avg < c.below), balance.character.category_beyond)

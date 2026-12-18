@@ -16,7 +16,7 @@ from pachimud.character.enums import Position
 from pachimud.character.riding import is_humanoid
 from pachimud.character.classes.abilities import classes_of, has_ability
 from pachimud.character.saving import is_immortal
-from pachimud.character.speech import RANDOM_WORDS
+from pachimud.character.speech import random_word
 from pachimud.common.helpers.target import get_object_target
 from pachimud.fight.combat import learn_from_mistake, set_wait, violence_pulses
 from pachimud.fight.hatred import rem_hated
@@ -59,7 +59,7 @@ def swim_cmd(character: Creature, *_: str) -> None:
 
 def _garble(text: str, learned: int) -> str:
     """Il testo dei segni: ogni parola riesce con probabilita' legata all'abilita', altrimenti e' una parola a caso."""
-    return " ".join(w if randint(1, 75 + len(w)) < learned else RANDOM_WORDS[randint(0, 49)] for w in text.split())
+    return " ".join(w if randint(1, 75 + len(w)) < learned else random_word() for w in text.split())
 
 
 @command("sign")

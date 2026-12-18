@@ -25,12 +25,7 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
 SECS_PER_DAY = 24 * 3600
-EGO_FLOOR = -10
-"""Sotto questo scontro di ego la locanda non tiene l'oggetto."""
-RESTORE_AFTER = 12 * 3600
-"""Dopo 12 ore fuori si rientra in piena forma."""
-CLEAR_AFFECTS_AFTER = 24 * 3600
-"""Dopo 24 ore fuori scompaiono tutti gli effetti, anche quelli cattivi."""
+"""Secondi di un giorno reale: la pensione si paga al giorno."""
 SYNTHETIC_VNUMS = frozenset({MONEY_VNUM, SCRAP_VNUM, CORPSE_VNUM})
 """Oggetti senza prototipo: monete, resti e cadaveri non si custodiscono."""
 
@@ -69,7 +64,7 @@ def _add(ch: Creature, item: Object, offer: RentOffer) -> None:
     """Il costo di `item` e di quanto contiene; il primo oggetto che la locanda non tiene azzera l'offerta."""
     if not offer.ok:
         return
-    if item.vnum not in SYNTHETIC_VNUMS and ego_clash(ch, item) >= EGO_FLOOR and cost_per_day(item) >= 0:
+    if item.vnum not in SYNTHETIC_VNUMS and ego_clash(ch, item) >= balance.rent.ego_floor and cost_per_day(item) >= 0:
         offer.cost += cost_per_day(item)
         offer.carried += 1
         offer.lines.append((item, cost_per_day(item), item.cost >= balance.rent.rare_item_cost))
@@ -124,17 +119,17 @@ def start(ch: Character, offer: RentOffer, now: datetime | None = None) -> None:
 
 
 def apply_on_login(ch: Character, now: datetime | None = None) -> list[tuple[str, dict]]:
-    """Al rientro di chi era in pensione addebita `rent_cost` per i giorni trascorsi; con piu' di 12 ore fuori si
-    e' in piena forma e con piu' di 24 senza effetti. Chi non ha abbastanza monete perde equipaggiamento e inventario.
+    """Al rientro di chi era in pensione addebita `rent_cost` per i giorni trascorsi; con piu' di `restore_after_hours` fuori si
+    e' in piena forma e con piu' di `clear_affects_after_hours` senza effetti. Chi non ha abbastanza monete perde equipaggiamento e inventario.
     Ritorna i messaggi da mostrare (chiave del catalogo, parametri)."""
     if ch.rented_at is None:
         return []
     now = now or datetime.now(UTC)
     elapsed = max(0.0, (now - ch.rented_at).total_seconds())
     messages: list[tuple[str, dict]] = []
-    if elapsed > RESTORE_AFTER:
+    if elapsed > balance.rent.restore_after_hours * 3600:
         ch.hit_points_current, ch.mana_current, ch.move_current = ch.hit_points_max, ch.mana_max, ch.move_max
-    if elapsed > CLEAR_AFFECTS_AFTER:
+    if elapsed > balance.rent.clear_affects_after_hours * 3600:
         _remove_all_affects(ch)
     bill = int(ch.rent_cost * elapsed / SECS_PER_DAY)
     messages.append(("commands.reception.bill", {"amount": bill}))

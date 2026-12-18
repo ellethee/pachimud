@@ -8,6 +8,7 @@ import pytest
 from pachimud import spec
 from pachimud.command.mounts import stable_sales
 from pachimud.command.registry import COMMANDS
+from pachimud.config.balance import balance
 from pachimud.config.schema.pachimud import MountsConfig
 from pachimud.fight.combat import attacks_per_round
 from pachimud.mount import personal
@@ -118,7 +119,7 @@ def test_name_color_stats_and_sacrifice(sw: Any) -> None:
     say(hero, "steed", "call", "destriero")
     assert say(hero, "steed", "name", "Fulmine") == ["commands.mounts.steed.name.done"] and hero.gold == 895
     assert hero.active_mount.name == "Fulmine"
-    assert len(say(hero, "steed", "color")) == 1 + len(personal.COLORS)  # intestazione e un colore per riga
+    assert len(say(hero, "steed", "color")) == 1 + len(balance.mounts.colors)  # intestazione e un colore per riga
     assert say(hero, "steed", "color", "2") == ["commands.mounts.steed.color.done"] and personal.owned(hero)[0]["color"] == "black"
     assert hero.gold == 888 and len(say(hero, "steed", "stats")) == 1
     assert say(hero, "steed", "sacrifice", "fulmine") == ["commands.mounts.steed.sacrifice.done"]

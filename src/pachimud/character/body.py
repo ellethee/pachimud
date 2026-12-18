@@ -7,22 +7,13 @@ from pachimud.character.race.enums import SizeType
 from pachimud.config.balance import balance
 from pachimud.weather.calendar import calendar
 
-BODY_BY_SIZE: dict[SizeType, tuple[int, int]] = {
-    SizeType.TINY: (30, 2),
-    SizeType.SMALL: (120, 30),
-    SizeType.MEDIUM: (175, 70),
-    SizeType.LARGE: (230, 150),
-    SizeType.HUGE: (350, 400),
-    SizeType.GIANT: (500, 900),
-}
-"""Altezza (cm) e peso (kg) medi per taglia."""
-
 
 def random_body(size: SizeType, rng: random.Random | None = None) -> tuple[int, int]:
-    """Altezza (cm) e peso (kg) a caso, attorno alla media della taglia (+-10%)."""
+    """Altezza (cm) e peso (kg) a caso, attorno alla media della taglia (entro `body_spread`)."""
     rng = rng or random.Random()
-    height, weight = BODY_BY_SIZE[size]
-    return round(height * rng.uniform(0.9, 1.1)), round(weight * rng.uniform(0.9, 1.1))
+    body = balance.character.body_by_size[size.name]
+    spread = balance.character.body_spread
+    return round(body.height * rng.uniform(1 - spread, 1 + spread)), round(body.weight * rng.uniform(1 - spread, 1 + spread))
 
 
 def age_years(played_seconds: int) -> int:

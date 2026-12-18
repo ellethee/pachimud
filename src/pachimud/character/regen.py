@@ -14,12 +14,12 @@ from pachimud.skill.effects import revert_affect
 from .saving import is_immortal, is_immortal_mob
 
 
-
 def poison_damage(creature: Creature) -> int:
     """Il danno di un tick di veleno: con `slow poison` un quarto, almeno 1."""
     return max(1, balance.character.poison_damage // 4) if creature.is_affected("SLOW_POISON") else balance.character.poison_damage
-POSITION_REGEN_PERCENT = {Position.SLEEPING: 200, Position.RESTING: 150, Position.SITTING: 125}
-"""Moltiplicatore percentuale della rigenerazione per posizione; le altre posizioni valgono 100."""
+def _regen_percent(position: Position) -> int:
+    """Il moltiplicatore percentuale della rigenerazione in `position` (`balance.character.regen_percent`; 100 se non e' elencata)."""
+    return balance.character.regen_percent.get(position.name, 100)
 
 
 def _regen(current: int, maximum: int, percent: int) -> int:
@@ -114,7 +114,7 @@ def tick_character(character: Character, room: Room | None = None) -> list[str]:
         messages.append("tick.light_out")
     messages.extend(tick_memorize(character))
 
-    percent = POSITION_REGEN_PERCENT.get(character.position, 100)
+    percent = _regen_percent(character.position)
     if character.poison_ticks > 0:
         character.poison_ticks -= 1
         messages.append("tick.poison_burn")
@@ -155,7 +155,7 @@ def tick_mob(mob: Creature) -> None:
     if mob.mana_current < mob.mana_max:  # recupero del mana dei mob: un punto per livello; serve ai soffi, che lo portano sotto zero
         mob.mana_current = min(mob.mana_max, mob.mana_current + max(1, mob.level))
     if not bleed(mob) and mob.hit_points_current < mob.hit_points_max and mob.position > Position.INCAPACITATED:
-        mob.hit_points_current = _regen(mob.hit_points_current, mob.hit_points_max, POSITION_REGEN_PERCENT.get(mob.position, 100))
+        mob.hit_points_current = _regen(mob.hit_points_current, mob.hit_points_max, _regen_percent(mob.position))
         update_pos(mob)
     if mob.move_current < mob.move_max:  # anche i mob recuperano il movimento, che ogni passo (vagare) consuma
-        mob.move_current = _regen(mob.move_current, mob.move_max, POSITION_REGEN_PERCENT.get(mob.position, 100))
+        mob.move_current = _regen(mob.move_current, mob.move_max, _regen_percent(mob.position))

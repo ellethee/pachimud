@@ -13,17 +13,10 @@ if TYPE_CHECKING:
     from pachimud.character.character import Character
     from pachimud.character.creature import Creature
 
-LANGUAGES = ("common", "elvish", "halfling", "dwarvish", "orcish", "giantish", "ogre", "gnomish",
-             "necromantic", "draconic", "reptilian", "planar", "ancient", "mixed")
-"""Le lingue parlate, comprese Necromantica, Draconica, Rettiloide,
-Extra-planare, Antica, Mista), con le abilita' `lang_<nome>`. `gnomish` e' la Runica."""
-RANDOM_WORDS = (
-    "argle", "bargle", "glop", "glyph", "hussamah", "rodina", "mustafah", "angina", "il", "fribble", "fnort", "frobozz", "zarp",
-    "ripple", "yrk", "yid", "yerf", "oork", "grapple", "rosso", "blu", "tu", "me", "ftagn", "hastur", "brob", "gnort", "lram",
-    "truck", "uccidi", "cthulhu", "huzzah", "acetacitacilicio", "idroxipropilene", "summah", "hummah", "biscotti", "ema", "voglia",
-    "wadapatang", "pterodactilo", "frob", "yuma", "gomma", "lo-pan", "sushi", "yaya", "yoyodine", "yaazr", "bipsnop",
-)
-"""Le parole che prendono il posto di quelle che non si riesce a pronunciare."""
+def random_word() -> str:
+    """Una parola a caso di `balance.character.gibberish`, al posto di una che non si riesce a pronunciare."""
+    words = balance.character.gibberish
+    return words[randint(0, len(words) - 1)]
 
 
 def learned(ch: Creature, language: str) -> int:
@@ -37,7 +30,7 @@ def spoken(ch: Creature, text: str) -> str:
     if is_immortal(ch):
         return text
     percent = learned(ch, getattr(ch, "speaks", "common"))
-    return " ".join(w if randint(1, 75 + len(w)) < percent else RANDOM_WORDS[randint(0, 49)] for w in text.split())
+    return " ".join(w if randint(1, 75 + len(w)) < percent else random_word() for w in text.split())
 
 
 def always_understands(listener: Creature, speaker: Creature) -> bool:

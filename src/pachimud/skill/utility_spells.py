@@ -19,8 +19,6 @@ if TYPE_CHECKING:
     from pachimud.object.object import Object
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-ALIGNMENT_STEPS = (700, 350, 100, 25, -25, -100, -350, -700)
-"""Le soglie di `know alignment`: sopra la prima `align.0`, ... sotto l'ultima `align.8`."""
 NO_FURTHER = ("ARMOR", "SAVE_ALL", "SAVING_PARA", "SAVING_ROD", "SAVING_PETRI", "SAVING_BREATH", "SAVING_SPELL")
 """Gli `affects` che dicono che un'armatura e' gia' stata incantata."""
 
@@ -42,7 +40,7 @@ def chain_lightning(skill: LoaderSkill, caster: Creature, target: Creature, leve
 @spell_handler("know_alignment")
 def know_alignment(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """Una frase sull'allineamento del bersaglio, da `align.0` (santo) a `align.8` (non si dice nulla)."""
-    step = sum(1 for limit in ALIGNMENT_STEPS if target.alignment <= limit)
+    step = sum(1 for limit in balance.alignment.steps if target.alignment <= limit)
     caster.message(caster.t(f"skill:{skill.skill_id}.align.{step}", target=target.name))
 
 

@@ -3,6 +3,7 @@
 
 from random import randint
 
+from pachimud.config.balance import balance
 from pachimud.character.classes.abilities import ability_level, has_ability
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
@@ -20,9 +21,6 @@ from .registry import command
 
 GROUP = "fight"
 GROUP_DESCRIPTION = "Combattimento"
-
-_STAB_TYPES = {1, 10, 11}
-"""`value[3]` delle armi con cui si colpisce alle spalle: pugnale, puntura, punta."""
 
 
 def _can(ch: Creature, ability: str) -> bool:
@@ -91,7 +89,7 @@ def backstab_cmd(character: Creature, target: Critter, *_: str) -> None:
     weapon = ch.equipped.get(ObjectWearPosition.WIELD)
     if weapon is None:
         ch.message(ch.t("skill:backstab.errors.no_weapon"))
-    elif getattr(weapon.proto, "weapon_type", None) not in _STAB_TYPES:
+    elif getattr(weapon.proto, "weapon_type", None) not in balance.combat.stab_weapon_types:
         ch.message(ch.t("skill:backstab.errors.wrong_weapon"))
     elif ch.fighting or ch.mounted_on or attackers(ch):
         ch.message(ch.t("skill:backstab.errors.busy"))

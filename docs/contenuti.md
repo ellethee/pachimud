@@ -384,9 +384,9 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
 - `balance.yaml`: i numeri di bilanciamento del nucleo (`config/balance.py`): `str_carry` (peso trasportabile per Forza), `movement_cost` (costo di
   un passo per terreno, per nome di `SectorType`), `bank_fees` (scaglioni della commissione sugli accrediti), `item_saves` e `item_save_default`
   (tiro salvezza degli oggetti per tipo e danno), `memorize_times` e `memorize_beyond_divisor`, `blessing_steps` (le magie di `blessing`),
-  `golem_armor` (i sei pezzi del golem e il peso della loro CA), e i numeri di gioco a gruppi: `character` (eta' iniziale, pratiche, bisogni, veleno),
-  `alignment` (soglie buono/malvagio), `bank`, `mail`, `rent` (pensione e oggetti rari per livello), `movement`, `channels`, `skills`, `combat`,
-  `mobs`, `mounts`, `objects`, `quest`, `shop`, `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
+  `golem_armor` (i sei pezzi del golem e il peso della loro CA), e i numeri di gioco a gruppi: `character` (eta' iniziale, pratiche, bisogni, veleno, `body_by_size` e `body_spread` per altezza e peso, `categories` di `who`, `regen_percent` per posizione, `languages` e `gibberish`: le lingue le porta il pacchetto classic),
+  `alignment` (soglie buono/malvagio e `steps` di `know alignment`), `bank`, `mail`, `rent` (pensione, oggetti rari per livello, ego, ritorni), `movement`, `channels`, `skills`, `combat` (anche `stab_weapon_types`),
+  `mobs`, `mounts` (anche `colors`), `objects` (anche `blow_thresholds`), `quest`, `shop` (anche i comandi rifiutati), `admin` (`countdown_marks` di `shutdown`), `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
   uso, quindi un mondo li cambia senza toccare il codice (`bank: {box_price: 500000}` cambia solo il prezzo della cassetta). Una mappa si fonde
   voce per voce (`movement_cost: {MOUNTAIN: 9}` cambia solo la montagna), una lista si sostituisce intera; `validate` controlla i nomi di terreni,
   tipi di oggetto, pezzi e magie.

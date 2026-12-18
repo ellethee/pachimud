@@ -1,5 +1,23 @@
 {
   "$defs": {
+    "AdminSection": {
+      "additionalProperties": false,
+      "description": "Gli immortali: i comandi di amministrazione.",
+      "properties": {
+        "countdown_marks": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Countdown Marks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "countdown_marks"
+      ],
+      "title": "AdminSection",
+      "type": "object"
+    },
     "AlignmentSection": {
       "additionalProperties": false,
       "description": "Le soglie dell'allineamento: da `good` in su e' buono, da `evil` in giu' malvagio, in mezzo bilanciato.",
@@ -11,11 +29,20 @@
         "evil": {
           "title": "Evil",
           "type": "integer"
+        },
+        "steps": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
         }
       },
       "required": [
         "good",
-        "evil"
+        "evil",
+        "steps"
       ],
       "title": "AlignmentSection",
       "type": "object"
@@ -129,6 +156,48 @@
       "title": "BlessingStep",
       "type": "object"
     },
+    "BodySize": {
+      "additionalProperties": false,
+      "description": "Altezza (cm) e peso (kg) medi di una taglia.",
+      "properties": {
+        "height": {
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "weight": {
+          "minimum": 1,
+          "title": "Weight",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "height",
+        "weight"
+      ],
+      "title": "BodySize",
+      "type": "object"
+    },
+    "Category": {
+      "additionalProperties": false,
+      "description": "Una categoria dalla media dei livelli: `name` per chi ha una media sotto `below`.",
+      "properties": {
+        "below": {
+          "title": "Below",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "below",
+        "name"
+      ],
+      "title": "Category",
+      "type": "object"
+    },
     "ChannelsSection": {
       "additionalProperties": false,
       "description": "Costi dei canali.",
@@ -201,6 +270,53 @@
           "minimum": 0,
           "title": "Ego Min Cost",
           "type": "integer"
+        },
+        "body_by_size": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BodySize"
+          },
+          "title": "Body By Size",
+          "type": "object"
+        },
+        "body_spread": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Body Spread",
+          "type": "number"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/Category"
+          },
+          "minItems": 1,
+          "title": "Categories",
+          "type": "array"
+        },
+        "category_beyond": {
+          "title": "Category Beyond",
+          "type": "string"
+        },
+        "regen_percent": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Regen Percent",
+          "type": "object"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        },
+        "gibberish": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Gibberish",
+          "type": "array"
         }
       },
       "required": [
@@ -212,7 +328,14 @@
         "pkill_min_level",
         "poison_damage",
         "poison_strength",
-        "ego_min_cost"
+        "ego_min_cost",
+        "body_by_size",
+        "body_spread",
+        "categories",
+        "category_beyond",
+        "regen_percent",
+        "languages",
+        "gibberish"
       ],
       "title": "CharacterSection",
       "type": "object"
@@ -235,12 +358,20 @@
           "minimum": 1,
           "title": "Max Throw",
           "type": "integer"
+        },
+        "stab_weapon_types": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Stab Weapon Types",
+          "type": "array"
         }
       },
       "required": [
         "exp_cap",
         "see_range",
-        "max_throw"
+        "max_throw",
+        "stab_weapon_types"
       ],
       "title": "CombatSection",
       "type": "object"
@@ -370,12 +501,27 @@
           "minimum": 1,
           "title": "Max Owned",
           "type": "integer"
+        },
+        "colors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Colors",
+          "type": "array"
+        },
+        "restore_seconds": {
+          "minimum": 0,
+          "title": "Restore Seconds",
+          "type": "integer"
         }
       },
       "required": [
         "permanent_ticks",
         "flee_percent",
-        "max_owned"
+        "max_owned",
+        "colors",
+        "restore_seconds"
       ],
       "title": "MountsSection",
       "type": "object"
@@ -442,6 +588,13 @@
           "minimum": 1,
           "title": "Max Saved Per Room",
           "type": "integer"
+        },
+        "blow_thresholds": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Blow Thresholds",
+          "type": "object"
         }
       },
       "required": [
@@ -449,7 +602,8 @@
         "scrap_ticks",
         "trap_sleep_ticks",
         "max_affects",
-        "max_saved_per_room"
+        "max_saved_per_room",
+        "blow_thresholds"
       ],
       "title": "ObjectsSection",
       "type": "object"
@@ -522,6 +676,20 @@
           "minimum": 0,
           "title": "Rare Items Beyond",
           "type": "integer"
+        },
+        "ego_floor": {
+          "title": "Ego Floor",
+          "type": "integer"
+        },
+        "restore_after_hours": {
+          "minimum": 0,
+          "title": "Restore After Hours",
+          "type": "integer"
+        },
+        "clear_affects_after_hours": {
+          "minimum": 0,
+          "title": "Clear Affects After Hours",
+          "type": "integer"
         }
       },
       "required": [
@@ -529,7 +697,10 @@
         "max_objects",
         "rare_item_cost",
         "rare_items",
-        "rare_items_beyond"
+        "rare_items_beyond",
+        "ego_floor",
+        "restore_after_hours",
+        "clear_affects_after_hours"
       ],
       "title": "RentSection",
       "type": "object"
@@ -542,10 +713,26 @@
           "minimum": 1,
           "title": "Max Bunch",
           "type": "integer"
+        },
+        "refused_attacks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refused Attacks",
+          "type": "array"
+        },
+        "refused_magic": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refused Magic",
+          "type": "array"
         }
       },
       "required": [
-        "max_bunch"
+        "max_bunch",
+        "refused_attacks",
+        "refused_magic"
       ],
       "title": "ShopSection",
       "type": "object"
@@ -739,6 +926,9 @@
     },
     "zone": {
       "$ref": "#/$defs/ZoneSection"
+    },
+    "admin": {
+      "$ref": "#/$defs/AdminSection"
     }
   },
   "required": [
@@ -765,7 +955,8 @@
     "objects",
     "quest",
     "shop",
-    "zone"
+    "zone",
+    "admin"
   ],
   "title": "Balance",
   "type": "object"

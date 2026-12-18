@@ -6,6 +6,7 @@ from typing import Any
 from pachimud.character.character import Character
 from pachimud.command import wiz
 from pachimud.command.registry import COMMANDS
+from pachimud.config.balance import balance
 
 
 def person(room: Any, name: str, srv: Any, level: int = 1, **kw: Any) -> tuple[Character, list[str]]:
@@ -94,7 +95,7 @@ def test_shutdown_conto_alla_rovescia_ripete_l_avviso_poi_ferma_il_gioco(fake_wo
     w, room, _ = setup(fake_world)
     god, said = person(room, "Dio", w, level=58)
     w.shutdown_countdown, w.reboot = None, False
-    monkeypatch.setattr(wiz, "COUNTDOWN_MARKS", (1,))
+    monkeypatch.setattr(balance.admin, "countdown_marks", [1])
 
     async def run() -> bool:
         w.stop_event = asyncio.Event()

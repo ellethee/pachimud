@@ -6,6 +6,7 @@ import inspect
 from logging import getLogger
 from typing import Any, cast
 
+from pachimud.config.balance import balance
 from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -26,7 +27,6 @@ log = getLogger(__name__)
 
 GROUP = "wiz"
 GROUP_DESCRIPTION = "Immortali"
-
 
 
 def _keywords(c: Creature) -> list[str]:
@@ -464,10 +464,6 @@ def frozen(character: Creature, func: Any, args: list[str]) -> bool:
     return False
 
 
-COUNTDOWN_MARKS = (600, 300, 120, 60, 30, 10, 5)
-"""Secondi mancanti a cui il conto alla rovescia di `shutdown <secondi>` ripete l'avviso a tutti."""
-
-
 @command("shutdow")
 def shutdow(character: Creature, *_: str) -> None:
     """Prende le abbreviazioni (`shut`...), perche' `shutdown` va scritto per intero. Registrato prima di
@@ -486,10 +482,10 @@ def _stop(srv: Any, name: str, reboot: bool) -> None:
 
 
 async def _countdown(srv: Any, name: str, reboot: bool, seconds: int) -> None:
-    """Il conto alla rovescia di `shutdown <secondi>`: l'avviso a tutti subito e a ogni `COUNTDOWN_MARKS`, poi `_stop`."""
+    """Il conto alla rovescia di `shutdown <secondi>`: l'avviso a tutti subito e a ogni `balance.admin.countdown_marks`, poi `_stop`."""
     loop = asyncio.get_running_loop()
     end = loop.time() + seconds
-    for left in (seconds, *(m for m in COUNTDOWN_MARKS if m < seconds)):
+    for left in (seconds, *(m for m in balance.admin.countdown_marks if m < seconds)):
         await asyncio.sleep(end - left - loop.time())
         announce(srv, f"commands.wiz.shutdown.{'reboot_in' if reboot else 'shutdown_in'}", seconds=left, name=name)
     await asyncio.sleep(end - loop.time())

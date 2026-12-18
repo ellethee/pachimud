@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from pachimud.config.balance import balance
 from pachimud.character.creature import Creature
 from pachimud.shop import keeper as shop
 
@@ -15,11 +16,6 @@ if TYPE_CHECKING:
 
 GROUP = "shop"
 GROUP_DESCRIPTION = "Negozi"
-
-ATTACKS = {"attack", "bash", "kick", "bellow", "blast", "warcry"}
-"""I comandi con cui si attacca."""
-MAGIC = {"cast", "recite", "use", "recall", "mind"}
-"""I comandi magici che il negoziante non vuole in negozio (`cast`, `recite`, `use`, `recall`, `mind`)."""
 
 
 def _trade(character: Creature, words: tuple[str, ...], action: Callable[[Creature, Creature, list[str]], None]) -> None:
@@ -69,14 +65,14 @@ def keeper_intercepts(character: Creature, func: CommandWithInfos, args: list[st
         return False
     if (proto := shop.shop_of(keeper)) is None:
         return False
-    if func.name in ATTACKS and args and any(k.startswith(args[0].lower()) for k in getattr(keeper, "keywords", "").lower().split()):
+    if func.name in balance.shop.refused_attacks and args and any(k.startswith(args[0].lower()) for k in getattr(keeper, "keywords", "").lower().split()):
         match proto.attacked_reaction:
             case "warn":
                 shop.tell(keeper, character, "attacked_warn")
             case "insult":
                 shop.tell(keeper, character, "attacked_insult")
         return True
-    if func.name in MAGIC:
+    if func.name in balance.shop.refused_magic:
         shop.tell(keeper, character, "no_magic")
         return True
     return False

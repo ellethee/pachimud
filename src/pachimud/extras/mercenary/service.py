@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any
 from pachimud.extras.mercenary.balance import balance
 from pachimud.character.creature import is_mob
 from pachimud.api import apply_affect
-from pachimud.character.category import CATEGORIES, average_level, category  # noqa: F401 - `category` e' riesportata ai test
+from pachimud.character.category import average_level, category  # noqa: F401 - `category` e' riesportata ai test
 from pachimud.mob.extract import extract_mob
 from pachimud.extras.mercenary.schema import MercenaryProto
 from pachimud.skill.followers import tables

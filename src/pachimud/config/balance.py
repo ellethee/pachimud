@@ -59,6 +59,24 @@ class BlessingStep(BaseModel):
     """L'effetto che, se il beneficiario ce l'ha gia', fa saltare la magia."""
 
 
+class BodySize(BaseModel):
+    """Altezza (cm) e peso (kg) medi di una taglia."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    height: int = Field(ge=1)
+    weight: int = Field(ge=1)
+
+
+class Category(BaseModel):
+    """Una categoria dalla media dei livelli: `name` per chi ha una media sotto `below`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    below: int
+    name: str
+
+
 class CharacterSection(BaseModel):
     """Numeri del personaggio: eta', pratiche, bisogni, veleno."""
 
@@ -82,6 +100,19 @@ class CharacterSection(BaseModel):
     """Forza tolta dal veleno delle trappole a ogni puntura, restituita quando finisce o alla morte."""
     ego_min_cost: int = Field(ge=0)
     """Costo minimo sotto il quale un oggetto non ha ego."""
+    body_by_size: dict[str, BodySize]
+    """Altezza e peso medi per taglia (nome di `SizeType`)."""
+    body_spread: float = Field(ge=0, lt=1)
+    """Altezza e peso di un personaggio nuovo variano a caso di questa frazione attorno alla media."""
+    categories: list[Category] = Field(min_length=1)
+    """La categoria (come in `who`) dalla media dei livelli: la prima riga con `below` sopra la media; `category_beyond` per chi le supera."""
+    category_beyond: str
+    regen_percent: dict[str, int]
+    """Moltiplicatore percentuale della rigenerazione per posizione (nome di `Position`); le altre posizioni valgono 100."""
+    languages: list[str]
+    """Le lingue parlate (ognuna con l'abilita' `lang_<nome>`): vuote nel nucleo, le porta il pacchetto dei contenuti."""
+    gibberish: list[str] = Field(min_length=1)
+    """Le parole che prendono il posto di quelle che non si riesce a pronunciare."""
 
 
 class AlignmentSection(BaseModel):
@@ -91,6 +122,8 @@ class AlignmentSection(BaseModel):
 
     good: int
     evil: int
+    steps: list[int] = Field(min_length=1)
+    """Le soglie di `know alignment`, dal piu' alto: sopra la prima il testo `align.0`, ... sotto l'ultima `align.N`."""
 
 
 class BankSection(BaseModel):
@@ -148,6 +181,12 @@ class RentSection(BaseModel):
     rare_items: list[RareItemCap] = Field(min_length=1)
     """Oggetti rari custoditi per livello: la prima riga con `up_to` >= livello; oltre l'ultima vale `rare_items_beyond`."""
     rare_items_beyond: int = Field(ge=0)
+    ego_floor: int
+    """Sotto questo scontro di ego la locanda non tiene l'oggetto."""
+    restore_after_hours: int = Field(ge=0)
+    """Dopo queste ore reali fuori si rientra in piena forma."""
+    clear_affects_after_hours: int = Field(ge=0)
+    """Dopo queste ore reali fuori scompaiono tutti gli effetti, anche quelli cattivi."""
 
 
 class MovementSection(BaseModel):
@@ -208,6 +247,8 @@ class CombatSection(BaseModel):
     """Quante stanze in linea retta vede chi corre verso chi ha sparato."""
     max_throw: int = Field(ge=1)
     """Quante stanze al massimo percorre un oggetto lanciato senza bersaglio."""
+    stab_weapon_types: list[int]
+    """I tipi di attacco (`value[3]` delle armi) con cui si colpisce alle spalle."""
 
 
 class MobsSection(BaseModel):
@@ -232,6 +273,10 @@ class MountsSection(BaseModel):
     """Sotto questa percentuale di punti ferita, in combattimento, la cavalcatura fugge alla stalla."""
     max_owned: int = Field(ge=1)
     """Le cavalcature personali al massimo per personaggio."""
+    colors: list[str] = Field(min_length=1)
+    """Gli id dei colori del manto (`cavalcatura colore`), salvati nel personaggio; il testo e' `mounts.color.<id>`. Alla consegna e' il primo."""
+    restore_seconds: int = Field(ge=0)
+    """Dopo tanti secondi reali dal congedo la cavalcatura torna con punti ferita e movimento al massimo."""
 
 
 class ObjectsSection(BaseModel):
@@ -249,6 +294,8 @@ class ObjectsSection(BaseModel):
     """Quanti `affects` ha al massimo un oggetto."""
     max_saved_per_room: int = Field(ge=1)
     """Al massimo cosi' tanti oggetti salvati per stanza."""
+    blow_thresholds: dict[str, int]
+    """Danno sopra cui un colpo fisico (`blunt`, `slash`) puo' rovinare un oggetto indossato; il tipo non elencato (`pierce`) non lo rovina mai."""
 
 
 class QuestSection(BaseModel):
@@ -267,6 +314,10 @@ class ShopSection(BaseModel):
 
     max_bunch: int = Field(ge=1)
     """Quanti oggetti si comprano insieme con `buy 5*spada`."""
+    refused_attacks: list[str]
+    """I comandi con cui si attacca: il negoziante li rifiuta se il bersaglio e' lui."""
+    refused_magic: list[str]
+    """I comandi magici che il negoziante non vuole in negozio."""
 
 
 class ZoneSection(BaseModel):
@@ -278,6 +329,15 @@ class ZoneSection(BaseModel):
     """Ogni quanti pulse parla il conto alla rovescia."""
     astral_entrance: int | None = None
     """La stanza d'ingresso del piano astrale (`astral_walk`); senza, la magia dice che non si arriva. `validate` controlla che esista."""
+
+
+class AdminSection(BaseModel):
+    """Gli immortali: i comandi di amministrazione."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    countdown_marks: list[int]
+    """Secondi mancanti a cui il conto alla rovescia di `shutdown <secondi>` ripete l'avviso a tutti."""
 
 
 class Balance(BaseModel):
@@ -316,6 +376,7 @@ class Balance(BaseModel):
     quest: QuestSection
     shop: ShopSection
     zone: ZoneSection
+    admin: AdminSection
 
     def carry(self, strength: int) -> int:
         """Il peso trasportabile (x10) dalla Forza."""
