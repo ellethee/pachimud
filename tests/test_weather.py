@@ -210,13 +210,15 @@ def test_un_calendario_incoerente_e_rifiutato() -> None:
     import pytest
     from pydantic import ValidationError
 
-    from pachimud.weather.calendar import Calendar
+    from pachimud.weather.calendar import Calendar, calendar
 
-    base = {"hours_per_day": 24, "days_per_month": 30, "months_per_year": 4, "days_per_week": 7, "played_secs_per_hour": 60, "month_messages": [],
+    base = {**calendar.model_dump(include={"moon", "pressure", "night"}), "hours_per_day": 24, "days_per_month": 30, "months_per_year": 4, "days_per_week": 7, "played_secs_per_hour": 60, "month_messages": [],
             "seasons": [], "daylight": [{"first": 0, "last": 3, "sun_rise": 6, "sun_set": 18}], "warm_months": {"first": 0, "last": 3},
             "low_pressure_months": {"first": 0, "last": 3}, "calm_start_months": {"first": 0, "last": 3}}
     assert Calendar.model_validate(base).sun_hours(3) == (6, 18)
-    for change in ({"daylight": [{"first": 0, "last": 2, "sun_rise": 6, "sun_set": 18}]},  # il mese 3 senza luce
+    moon = calendar.moon.model_dump()
+    for change in ({"moon": {**moon, "rise_hour": 30}}, {"moon": {**moon, "bright": {"first": 5, "last": 40}}},
+                   {"daylight": [{"first": 0, "last": 2, "sun_rise": 6, "sun_set": 18}]},  # il mese 3 senza luce
                    {"daylight": [*base["daylight"], {"first": 3, "last": 3, "sun_rise": 6, "sun_set": 18}]},  # il mese 3 due volte
                    {"seasons": [{"month": 1, "signal": "monsoon"}]}, {"month_messages": [4]}, {"warm_months": {"first": 2, "last": 9}}):
         with pytest.raises(ValidationError):
@@ -232,3 +234,32 @@ def test_validate_cerca_i_testi_del_calendario(tmp_path: Any) -> None:
     report = validate_content([PACKAGED_DEFINITIONS, _world_calendar(tmp_path, text)])
     missing = [i.message for i in report.issues if i.code == "catalog-missing" and "calendario" in i.message]
     assert any("weather.months.17" in m for m in missing) and not any("weather.months.16" in m for m in missing)
+
+
+def test_la_luna_e_la_pressione_vengono_dal_calendario(tmp_path: Any) -> None:
+    """Il ciclo (e le fasi) della luna e la pressione massima sono del mondo; un ciclo piu' corto delle fasce di luce e' rifiutato."""
+    import pytest
+    from pydantic import ValidationError
+
+    from pachimud.config import tables
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.weather.calendar import calendar
+
+    assert [calendar.moon.phase(d) for d in (1, 4, 12, 20, 28, 32)] == ["new", "waxing", "full", "waning", "new", "new"]
+    before = tables.current_roots()
+    try:
+        world = "moon: {cycle_days: 20, bright: {first: 8, last: 10}, dark_at_set: {first: 9, last: 12}, phases: [{below: 11, phase: crescent}, {below: 21, phase: gibbous}]}\n"
+        tables.apply_tables([PACKAGED_DEFINITIONS, _world_calendar(tmp_path, world + "pressure: {max: 1000}\n")])
+        w = Weather.start(GameTime(12, 0, 8, 0))
+        w.moontype = 20
+        w.update(GameTime(13, 0, 8, 0))
+        w.update(GameTime(12, 1, 8, 0))  # attraversa la mezzanotte: il ciclo ricomincia da 1
+        assert w.moontype == 1 and calendar.moon.phase(15) == "gibbous"
+        w.pressure = 1000
+        w._weather_change()
+        assert w.pressure <= 1000
+        with pytest.raises(ValidationError):
+            tables.apply_tables([PACKAGED_DEFINITIONS, _world_calendar(tmp_path, "moon: {cycle_days: 10}\n")])
+    finally:
+        tables.apply_tables(before)
+    assert calendar.moon.cycle_days == 32 and calendar.pressure.max == 1040

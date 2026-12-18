@@ -29,15 +29,13 @@ def dice(n: int, size: int) -> int:
 class Weather:
     """Lo stato del cielo, la pressione e il livello di luce globale (0 buio, 4 giorno)."""
 
-    pressure: int = 960
+    pressure: int = field(default_factory=lambda: calendar.pressure.start_base)
     change: int = 0
     sky: int = SKY_CLOUDLESS
     light_level: int = 4
     moontype: int = 1
-    sun_rise: int = 5
-    sun_set: int = 18
-    moon_rise: int = 22
-    moon_set: int = 3
+    sun_rise: int = field(default_factory=lambda: calendar.sun_hours(0)[0])
+    sun_set: int = field(default_factory=lambda: calendar.sun_hours(0)[1])
     hour: int = 0
     day: int = 0
     month: int = 0
@@ -52,8 +50,9 @@ class Weather:
         """Lo stato all'avvio: luna dal giorno, luce dall'ora, pressione dalla stagione."""
         w = cls(moontype=now.day or 1, hour=now.hours, day=now.day, month=now.month)
         w.season(now.month)
-        w.light_level = 0 if now.hours <= 4 or now.hours >= 21 else 4
-        w.pressure = 960 + (dice(1, 50) if calendar.calm_start_months.contains(now.month) else dice(1, 80))
+        w.light_level = 0 if now.hours <= calendar.night.dark_until or now.hours >= calendar.night.dark_from else 4
+        p = calendar.pressure
+        w.pressure = p.start_base + dice(1, p.start_calm_dice if calendar.calm_start_months.contains(now.month) else p.start_other_dice)
         return w
 
     def set_eclipse(self, on: bool) -> None:
@@ -76,7 +75,7 @@ class Weather:
                 break
             self.hour = (self.hour + 1) % calendar.hours_per_day
             if self.hour == 0:
-                self.moontype = self.moontype + 1 if self.moontype < 32 else 1
+                self.moontype = self.moontype + 1 if self.moontype < calendar.moon.cycle_days else 1
                 self.day += 1
                 if self.day < calendar.days_per_month and (self.day + 1) % calendar.days_per_week == 0:
                     self.signals.append("week")
@@ -96,11 +95,11 @@ class Weather:
     def _hour_events(self, hour: int) -> list[Event]:
         """`another_hour`: alba, tramonto, luna e mezzogiorno."""
         events: list[Event] = []
-        if hour == self.moon_rise:
-            phase = "new" if self.moontype < 4 else "waxing" if self.moontype < 12 else "full" if self.moontype < 20 else "waning" if self.moontype < 28 else "new"
+        moon = calendar.moon
+        if hour == moon.rise_hour:
             self.light_level = 1  # `switch_light(MOON_RISE)`
-            events.append(Event("weather.moon_rise", params={"phase": phase}))
-            if 16 < self.moontype < 22:
+            events.append(Event("weather.moon_rise", params={"phase": moon.phase(self.moontype)}))
+            if moon.bright.contains(self.moontype):
                 self.light_level += 1  # luna quasi piena: piu' luce
         if hour == self.sun_rise and not self.eclipse:
             events.append(Event("weather.sun_rise"))
@@ -112,41 +111,47 @@ class Weather:
         if hour == self.sun_set + 1:
             self.light_level = 0
             events.append(Event("weather.night"))
-        if hour == self.moon_set:
-            if 15 < self.moontype < 25:
+        if hour == moon.set_hour:
+            if moon.dark_at_set.contains(self.moontype):
                 self.light_level = 0
                 events.append(Event("weather.moon_set_dark"))
             else:
                 events.append(Event("weather.moon_set"))
-        if hour == 12:
+        if hour == moon.noon_hour:
             events.append(Event("weather.noon"))
         return events
 
     def _weather_change(self) -> list[Event]:
         """La pressione cambia e con lei il cielo."""
-        month = self.month
-        diff = (-2 if self.pressure > 985 else 2) if calendar.low_pressure_months.contains(month) else (-2 if self.pressure > 1015 else 2)
-        self.change = max(-12, min(12, self.change + dice(1, 4) * diff + dice(2, 6) - dice(2, 6)))
-        self.pressure = max(960, min(1040, self.pressure + self.change))
+        t = calendar.pressure
+        target = t.target_unstable if calendar.low_pressure_months.contains(self.month) else t.target_stable
+        diff = -2 if self.pressure > target else 2
+        self.change = max(-t.max_change, min(t.max_change, self.change + dice(1, 4) * diff + dice(2, 6) - dice(2, 6)))
+        self.pressure = max(t.min, min(t.max, self.pressure + self.change))
         p, change = self.pressure, 0
+
+        def maybe() -> bool:
+            """Una volta ogni `maybe_one_in`."""
+            return dice(1, t.maybe_one_in) == 1
+
         if self.sky == SKY_CLOUDLESS:
-            change = 1 if p < 990 or (p < 1010 and dice(1, 4) == 1) else 0
+            change = 1 if p < t.clear_to_cloudy or (p < t.clear_to_cloudy_maybe and maybe()) else 0
         elif self.sky == SKY_CLOUDY:
-            if p < 970:
+            if p < t.cloudy_to_rain:
                 change = 2
-            elif p < 990:
-                change = 2 if dice(1, 4) == 1 else 0
-            elif p > 1030 and dice(1, 4) == 1:
+            elif p < t.cloudy_to_rain_maybe:
+                change = 2 if maybe() else 0
+            elif p > t.cloudy_to_clear and maybe():
                 change = 3
         elif self.sky == SKY_RAINING:
-            if p < 970:
-                change = 4 if dice(1, 4) == 1 else 0
-            elif p > 1030:
+            if p < t.rain_to_storm_maybe:
+                change = 4 if maybe() else 0
+            elif p > t.rain_to_cloudy:
                 change = 5
-            elif p > 1010 and dice(1, 4) == 1:
+            elif p > t.rain_to_cloudy_maybe and maybe():
                 change = 5
         elif self.sky == SKY_LIGHTNING:
-            if p > 1010 or (p > 990 and dice(1, 4) == 1):
+            if p > t.storm_to_cloudy or (p > t.storm_to_cloudy_maybe and maybe()):
                 change = 6
         else:
             self.sky = SKY_CLOUDLESS

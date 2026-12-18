@@ -40,6 +40,77 @@ class Season(BaseModel):
     signal: str
 
 
+class MoonPhase(BaseModel):
+    """Una fase della luna: vale per i giorni del ciclo prima di `below` (la prima che corrisponde; l'ultima prende il resto)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    below: int = Field(ge=1)
+    phase: str
+    """Il nome che entra nel messaggio `weather.moon_rise` (`{phase}`)."""
+
+
+class Moon(BaseModel):
+    """Il ciclo della luna e le ore in cui sorge, cala e fa luce."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    cycle_days: int = Field(ge=1)
+    """I giorni del ciclo (`moontype` va da 1 a questo numero)."""
+    rise_hour: int = Field(ge=0)
+    set_hour: int = Field(ge=0)
+    noon_hour: int = Field(ge=0)
+    """L'ora del messaggio di mezzogiorno."""
+    phases: list[MoonPhase] = Field(min_length=1)
+    bright: MonthSpan
+    """I giorni del ciclo (qui `first`-`last` sono giorni) in cui al sorgere la luna fa un grado di luce in piu'."""
+    dark_at_set: MonthSpan
+    """I giorni del ciclo in cui, calando, la luna lascia il buio."""
+
+    def phase(self, day: int) -> str:
+        """Il nome della fase per il giorno del ciclo."""
+        return next((p.phase for p in self.phases if day < p.below), self.phases[-1].phase)
+
+
+class Pressure(BaseModel):
+    """La pressione e le soglie con cui cambia il cielo (sereno, nuvoloso, pioggia, temporale)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min: int
+    max: int
+    max_change: int = Field(ge=0)
+    """Quanto puo' cambiare la pressione in un'ora."""
+    start_base: int
+    start_calm_dice: int = Field(ge=1)
+    start_other_dice: int = Field(ge=1)
+    """All'avvio la pressione e' `start_base` piu' 1d`start_calm_dice` (mesi calmi) o 1d`start_other_dice`."""
+    target_unstable: int
+    target_stable: int
+    """Verso cui tende la pressione: nei mesi `low_pressure_months` `target_unstable`, altrimenti `target_stable`."""
+    maybe_one_in: int = Field(ge=1)
+    """Le soglie `*_maybe` fanno cambiare il cielo una volta su tanto."""
+    clear_to_cloudy: int
+    clear_to_cloudy_maybe: int
+    cloudy_to_rain: int
+    cloudy_to_rain_maybe: int
+    cloudy_to_clear: int
+    rain_to_storm_maybe: int
+    rain_to_cloudy: int
+    rain_to_cloudy_maybe: int
+    storm_to_cloudy: int
+    storm_to_cloudy_maybe: int
+
+
+class Night(BaseModel):
+    """Le ore di buio con cui parte il server prima del primo cambio d'ora."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    dark_until: int
+    dark_from: int
+
+
 SEASON_SIGNALS = ("spring", "summer", "fall", "winter")
 """Gli eventi di stagione che il motore conosce (`weather.events.EVENTS`)."""
 
@@ -66,7 +137,11 @@ class Calendar(BaseModel):
     low_pressure_months: MonthSpan
     """I mesi in cui la pressione tende a 985 invece che a 1015 (cielo piu' instabile)."""
     calm_start_months: MonthSpan
-    """I mesi in cui all'avvio la pressione sale al massimo di 1d50 invece di 1d80."""
+    """I mesi in cui all'avvio la pressione sale poco (`pressure.start_calm_dice`)."""
+    moon: Moon
+    pressure: Pressure
+    night: Night
+    """Fino a quest'ora (compresa) e da quest'ora in poi il server che parte vede il buio."""
 
     @model_validator(mode="after")
     def _coherent(self) -> "Calendar":
@@ -79,15 +154,31 @@ class Calendar(BaseModel):
             span: MonthSpan = getattr(self, name)
             if span.first > span.last or span.last not in months:
                 problems.append(f"{name}: {span.first}-{span.last} non sta nell'anno (0-{self.months_per_year - 1})")
+        problems += self._daylight_problems(months) + self._moon_problems()
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
+    def _daylight_problems(self, months: range) -> list[str]:
+        """Intervalli di luce fuori dall'anno, alba e tramonto fuori dal giorno, mesi scoperti o doppi."""
+        problems: list[str] = []
         for d in self.daylight:
             if d.first > d.last or d.last not in months:
                 problems.append(f"daylight: {d.first}-{d.last} non sta nell'anno (0-{self.months_per_year - 1})")
             if not d.sun_rise < d.sun_set <= self.hours_per_day:
                 problems.append(f"daylight: {d.first}-{d.last}: serve sun_rise < sun_set <= {self.hours_per_day}")
         problems += [f"daylight: il mese {m} e' in {n} intervalli (ne serve uno)" for m in months if (n := sum(d.contains(m) for d in self.daylight)) != 1]
-        if problems:
-            raise ValueError("; ".join(problems))
-        return self
+        return problems
+
+    def _moon_problems(self) -> list[str]:
+        """Ore della luna fuori dal giorno, giorni di luce o di buio fuori dal ciclo."""
+        moon = self.moon
+        problems = []
+        if any(h >= self.hours_per_day for h in (moon.rise_hour, moon.set_hour, moon.noon_hour)):
+            problems.append("moon: le ore devono stare nel giorno")
+        if any(not 0 < sp.first <= sp.last <= moon.cycle_days for sp in (moon.bright, moon.dark_at_set)):
+            problems.append("moon: bright e dark_at_set devono stare nel ciclo")
+        return problems
 
     @property
     def secs_per_year(self) -> int:

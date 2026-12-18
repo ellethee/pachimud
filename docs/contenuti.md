@@ -395,7 +395,7 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
   `spring`/`summer`/`fall`/`winter`), `daylight` (alba e tramonto per intervalli di mesi, ogni mese in uno solo), `warm_months` (pioggia e non neve),
   `low_pressure_months` e `calm_start_months`. Un anno di 12 mesi si scrive qui; il modello rifiuta un calendario incoerente (mesi senza alba,
   stagioni sconosciute, intervalli fuori dall'anno) e `validate` avvisa (`catalog-missing`) se mancano `weather.months.N`, `weather.month.N` o
-  `weather.weekdays.N` in una lingua. Restano nel codice le ore del sole e della luna (alba/tramonto per mese sono qui, ma luna e mezzogiorno no).
+  `weather.weekdays.N` in una lingua. Anche il meteo e' qui: `moon` (giorni del ciclo, ore in cui sorge e cala, mezzogiorno, nome delle fasi e giorni di luce piena o di buio al calare), `pressure` (limiti, quanto cambia in un'ora, valori verso cui tende, soglie del cambio di cielo) e `night` (le ore di buio all'avvio).
 - `liquids.yaml`: `{id: {drunk, full, thirst, names: {lingua: nome}}}`; un id nuovo si aggiunge, uno esistente si sostituisce.
 - `polymorph.yaml`: lista di `{name, level, vnum}` (il vnum deve essere un mob esistente: `polymorph-form-missing`).
 - `poses.yaml`: lista di `{level, messages: {lingua: {classe: {poser, room}}}}`.

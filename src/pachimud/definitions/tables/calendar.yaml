@@ -31,8 +31,51 @@ daylight:
 # Mesi in cui la pioggia e' pioggia (altrimenti neve).
 warm_months: {first: 4, last: 13}
 
-# Mesi in cui la pressione tende a 985 (altrimenti 1015): cielo piu' instabile.
+# Mesi in cui la pressione tende a `pressure.target_unstable` (altrimenti `target_stable`): cielo piu' instabile.
 low_pressure_months: {first: 9, last: 16}
 
-# Mesi in cui all'avvio la pressione sale al massimo di 1d50 (altrimenti 1d80).
+# Mesi in cui all'avvio la pressione sale poco (`pressure.start_calm_dice`, altrimenti `start_other_dice`).
 calm_start_months: {first: 7, last: 12}
+
+# La luna: un ciclo di `cycle_days` giorni, sorge a `rise_hour` e cala a `set_hour`; a mezzogiorno (`noon_hour`) c'e' la frase del mezzogiorno.
+# `phases`: il nome della fase (nel messaggio `weather.moon_rise`) per i giorni del ciclo prima di `below`; l'ultima prende il resto.
+# `bright`: giorni del ciclo (primo-ultimo) in cui al sorgere la luna da' un grado di luce in piu'; `dark_at_set`: giorni in cui, calando, lascia il buio.
+moon:
+  cycle_days: 32
+  rise_hour: 22
+  set_hour: 3
+  noon_hour: 12
+  phases:
+    - {below: 4, phase: new}
+    - {below: 12, phase: waxing}
+    - {below: 20, phase: full}
+    - {below: 28, phase: waning}
+    - {below: 33, phase: new}
+  bright: {first: 17, last: 21}
+  dark_at_set: {first: 16, last: 24}
+
+# La pressione (960-1040) cambia di al piu' `max_change` all'ora e tende a `target_unstable` (mesi di `low_pressure_months`) o `target_stable`.
+# All'avvio vale `start_base` + 1d`start_calm_dice` o 1d`start_other_dice`. Le soglie decidono il cambio di cielo; `*_maybe` scatta una volta su `maybe_one_in`.
+pressure:
+  min: 960
+  max: 1040
+  max_change: 12
+  start_base: 960
+  start_calm_dice: 50
+  start_other_dice: 80
+  target_unstable: 985
+  target_stable: 1015
+  maybe_one_in: 4
+  clear_to_cloudy: 990
+  clear_to_cloudy_maybe: 1010
+  cloudy_to_rain: 970
+  cloudy_to_rain_maybe: 990
+  cloudy_to_clear: 1030
+  rain_to_storm_maybe: 970
+  rain_to_cloudy: 1030
+  rain_to_cloudy_maybe: 1010
+  storm_to_cloudy: 1010
+  storm_to_cloudy_maybe: 990
+
+# All'avvio il mondo e' al buio fino a quest'ora (compresa) e da `dark_from` in poi.
+night: {dark_until: 4, dark_from: 21}

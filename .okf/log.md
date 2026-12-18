@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: the moon (cycle, hours, phases), the pressure limits/thresholds and the start-up night hours moved into `tables/calendar.yaml` (`moon`, `pressure`, `night`) (modules/weather.md).
 * **Update**: `start_room` has no default value in the config (required); the astral plane entrance moved from a constant to `balance.zone.astral_entrance` (empty in the core, checked by `validate`) (modules/config.md, skill-spells.md).
 * **Update**: the calendar (hours/days/months/week, seasons, daylight by month, warm and low-pressure months, month messages) moved from Python constants to `tables/calendar.yaml` (`weather/calendar.py`); `validate` looks for the `weather.months/month/weekdays` texts (modules/weather.md, definitions.md).
 * **Update**: 51 game numbers (bank, mail, rent, movement, combat, mobs, mounts, objects...) moved from Python constants into groups of `tables/balance.yaml` read through `balance.<group>.<field>`; the alignment thresholds (`good`/`evil`) had four copies; `PURE_CLASSES` became the class ability `pure` (modules/config.md, character.md and others).
