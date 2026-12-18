@@ -21,7 +21,7 @@ from pachimud.skill.handlers import run_handler, run_object_handler
 from pachimud.skill.schema.loader_skill import LoaderSkill
 from random import randint
 from pachimud.character.light import is_dark
-from pachimud.character.body import SECS_PER_YEAR
+from pachimud.weather.calendar import calendar
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -182,7 +182,7 @@ def _fx_rejuvenate(skill: LoaderSkill, effect: dict, caster: Creature, target: C
     if target.is_mob:
         return
     ch: Character = target  # type: ignore[assignment]
-    cut = min(evaluate(effect["years"], level=level) * SECS_PER_YEAR, ch.age_played)
+    cut = min(evaluate(effect["years"], level=level) * calendar.secs_per_year, ch.age_played)
     if cut <= 0:
         _tell(skill, "already", target)
         return

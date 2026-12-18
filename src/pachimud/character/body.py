@@ -5,6 +5,7 @@ import random
 
 from pachimud.character.race.enums import SizeType
 from pachimud.config.balance import balance
+from pachimud.weather.calendar import calendar
 
 BODY_BY_SIZE: dict[SizeType, tuple[int, int]] = {
     SizeType.TINY: (30, 2),
@@ -16,9 +17,6 @@ BODY_BY_SIZE: dict[SizeType, tuple[int, int]] = {
 }
 """Altezza (cm) e peso (kg) medi per taglia."""
 
-SECS_PER_YEAR = 24 * 35 * 17 * 60
-"""Un anno di gioco: 17 mesi da 35 giorni da 24 ore, con l'ora di gioco di un minuto (come ROM)."""
-
 
 def random_body(size: SizeType, rng: random.Random | None = None) -> tuple[int, int]:
     """Altezza (cm) e peso (kg) a caso, attorno alla media della taglia (+-10%)."""
@@ -29,12 +27,12 @@ def random_body(size: SizeType, rng: random.Random | None = None) -> tuple[int, 
 
 def age_years(played_seconds: int) -> int:
     """Eta' in anni: parte da `balance.character.start_age` e cresce con il tempo giocato."""
-    return balance.character.start_age + played_seconds // SECS_PER_YEAR
+    return balance.character.start_age + played_seconds // calendar.secs_per_year
 
 
 def age_months(played_seconds: int) -> int:
     """Eta' in mesi: parte da `balance.character.start_age` e cresce con il tempo giocato."""
-    return (balance.character.start_age * 12) + (played_seconds // (SECS_PER_YEAR // 12))
+    return (balance.character.start_age * 12) + (played_seconds // (calendar.secs_per_year // 12))
 
 
 def tier(value: int, limits: tuple[int, int, int, int]) -> str:

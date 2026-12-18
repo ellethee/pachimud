@@ -390,6 +390,12 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
   uso, quindi un mondo li cambia senza toccare il codice (`bank: {box_price: 500000}` cambia solo il prezzo della cassetta). Una mappa si fonde
   voce per voce (`movement_cost: {MOUNTAIN: 9}` cambia solo la montagna), una lista si sostituisce intera; `validate` controlla i nomi di terreni,
   tipi di oggetto, pezzi e magie.
+- `calendar.yaml`: il calendario (`weather/calendar.py`): `hours_per_day`, `days_per_month`, `months_per_year`, `days_per_week`, `played_secs_per_hour`
+  (solo per l'eta' del personaggio), `month_messages` (i mesi con una frase d'inizio, `weather.month.N`), `seasons` (da quale mese si emette
+  `spring`/`summer`/`fall`/`winter`), `daylight` (alba e tramonto per intervalli di mesi, ogni mese in uno solo), `warm_months` (pioggia e non neve),
+  `low_pressure_months` e `calm_start_months`. Un anno di 12 mesi si scrive qui; il modello rifiuta un calendario incoerente (mesi senza alba,
+  stagioni sconosciute, intervalli fuori dall'anno) e `validate` avvisa (`catalog-missing`) se mancano `weather.months.N`, `weather.month.N` o
+  `weather.weekdays.N` in una lingua. Restano nel codice le ore del sole e della luna (alba/tramonto per mese sono qui, ma luna e mezzogiorno no).
 - `liquids.yaml`: `{id: {drunk, full, thirst, names: {lingua: nome}}}`; un id nuovo si aggiunge, uno esistente si sostituisce.
 - `polymorph.yaml`: lista di `{name, level, vnum}` (il vnum deve essere un mob esistente: `polymorph-form-missing`).
 - `poses.yaml`: lista di `{level, messages: {lingua: {classe: {poser, room}}}}`.

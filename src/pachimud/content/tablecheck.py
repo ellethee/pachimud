@@ -181,8 +181,18 @@ def _balance(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) ->
             report.add(WARNING, "skill-unknown", f"balance.blessing_steps: la magia '{step.spell}' non esiste", *where("blessing_steps"))
 
 
+def _calendar(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
+    """I testi del calendario in ogni lingua: nome di ogni mese, giorno della settimana e frase dei mesi che ne hanno una."""
+    wanted = ([f"weather.months.{m}" for m in range(table.months_per_year)] + [f"weather.weekdays.{d}" for d in range(table.days_per_week)]
+              + [f"weather.month.{m}" for m in table.month_messages])
+    for lang in ctx["languages"]:
+        for key in wanted:
+            if key not in ctx["catalogs"][lang]:
+                report.add(WARNING, "catalog-missing", f"[{lang}] manca la chiave {key} (il calendario)", *where("months_per_year"))
+
+
 CHECKS: dict[str, Check] = {"flags": _flags, "objectives": _objectives, "specs": _specs, "equipment": _equipment, "attacks": _attacks,
-                            "balance": _balance}
+                            "balance": _balance, "calendar": _calendar}
 """I controlli sul catalogo fuso, per nome del catalogo."""
 
 

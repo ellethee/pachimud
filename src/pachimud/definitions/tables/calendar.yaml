@@ -1,0 +1,38 @@
+# Il calendario del mondo (`weather/calendar.py`). Un mondo lo cambia con un suo `definitions/tables/calendar.yaml` che contiene solo le sezioni
+# da cambiare: una lista si sostituisce intera, una mappa si fonde voce per voce. Se cambia i mesi o i giorni della settimana servono anche i
+# testi `weather.months.N`, `weather.month.N` e `weather.weekdays.N` dei cataloghi di traduzione.
+
+hours_per_day: 24
+days_per_month: 35
+months_per_year: 17
+days_per_week: 7
+
+# Secondi di tempo giocato per ora di gioco, solo per l'eta' del personaggio (un anno = ore x giorni x mesi x questo numero).
+played_secs_per_hour: 60
+
+# I mesi (0 = il primo) che hanno una frase quando cominciano: `weather.month.<mese>`.
+month_messages: [0, 1, 2, 3, 4, 8, 12, 13, 14, 15, 16]
+
+# Le stagioni: dal mese indicato si emette l'evento (`spring`, `summer`, `fall`, `winter`).
+seasons:
+  - {month: 4, signal: spring}
+  - {month: 8, signal: summer}
+  - {month: 12, signal: fall}
+  - {month: 16, signal: winter}
+
+# Alba e tramonto (ore) per mese: ogni mese dell'anno in uno e un solo intervallo (estremi compresi).
+daylight:
+  - {first: 0, last: 3, sun_rise: 9, sun_set: 16}
+  - {first: 4, last: 7, sun_rise: 7, sun_set: 18}
+  - {first: 8, last: 11, sun_rise: 5, sun_set: 20}
+  - {first: 12, last: 15, sun_rise: 7, sun_set: 18}
+  - {first: 16, last: 16, sun_rise: 9, sun_set: 16}
+
+# Mesi in cui la pioggia e' pioggia (altrimenti neve).
+warm_months: {first: 4, last: 13}
+
+# Mesi in cui la pressione tende a 985 (altrimenti 1015): cielo piu' instabile.
+low_pressure_months: {first: 9, last: 16}
+
+# Mesi in cui all'avvio la pressione sale al massimo di 1d50 (altrimenti 1d80).
+calm_start_months: {first: 7, last: 12}

@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "Daylight": {
+      "additionalProperties": false,
+      "description": "Alba e tramonto (ore) per i mesi dell'intervallo.",
+      "properties": {
+        "first": {
+          "minimum": 0,
+          "title": "First",
+          "type": "integer"
+        },
+        "last": {
+          "minimum": 0,
+          "title": "Last",
+          "type": "integer"
+        },
+        "sun_rise": {
+          "minimum": 0,
+          "title": "Sun Rise",
+          "type": "integer"
+        },
+        "sun_set": {
+          "minimum": 1,
+          "title": "Sun Set",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first",
+        "last",
+        "sun_rise",
+        "sun_set"
+      ],
+      "title": "Daylight",
+      "type": "object"
+    },
+    "MonthSpan": {
+      "additionalProperties": false,
+      "description": "Un intervallo di mesi, estremi compresi (il primo mese dell'anno e' lo 0).",
+      "properties": {
+        "first": {
+          "minimum": 0,
+          "title": "First",
+          "type": "integer"
+        },
+        "last": {
+          "minimum": 0,
+          "title": "Last",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ],
+      "title": "MonthSpan",
+      "type": "object"
+    },
+    "Season": {
+      "additionalProperties": false,
+      "description": "Un cambio di stagione: dal mese `month` si emette l'evento `signal` (`spring`, `summer`, `fall` o `winter`).",
+      "properties": {
+        "month": {
+          "minimum": 0,
+          "title": "Month",
+          "type": "integer"
+        },
+        "signal": {
+          "title": "Signal",
+          "type": "string"
+        }
+      },
+      "required": [
+        "month",
+        "signal"
+      ],
+      "title": "Season",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/calendar.yaml`.",
+  "properties": {
+    "hours_per_day": {
+      "minimum": 1,
+      "title": "Hours Per Day",
+      "type": "integer"
+    },
+    "days_per_month": {
+      "minimum": 1,
+      "title": "Days Per Month",
+      "type": "integer"
+    },
+    "months_per_year": {
+      "minimum": 1,
+      "title": "Months Per Year",
+      "type": "integer"
+    },
+    "days_per_week": {
+      "minimum": 1,
+      "title": "Days Per Week",
+      "type": "integer"
+    },
+    "played_secs_per_hour": {
+      "minimum": 1,
+      "title": "Played Secs Per Hour",
+      "type": "integer"
+    },
+    "month_messages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Month Messages",
+      "type": "array"
+    },
+    "seasons": {
+      "items": {
+        "$ref": "#/$defs/Season"
+      },
+      "title": "Seasons",
+      "type": "array"
+    },
+    "daylight": {
+      "items": {
+        "$ref": "#/$defs/Daylight"
+      },
+      "minItems": 1,
+      "title": "Daylight",
+      "type": "array"
+    },
+    "warm_months": {
+      "$ref": "#/$defs/MonthSpan"
+    },
+    "low_pressure_months": {
+      "$ref": "#/$defs/MonthSpan"
+    },
+    "calm_start_months": {
+      "$ref": "#/$defs/MonthSpan"
+    }
+  },
+  "required": [
+    "hours_per_day",
+    "days_per_month",
+    "months_per_year",
+    "days_per_week",
+    "played_secs_per_hour",
+    "month_messages",
+    "seasons",
+    "daylight",
+    "warm_months",
+    "low_pressure_months",
+    "calm_start_months"
+  ],
+  "title": "Calendar",
+  "type": "object"
+}

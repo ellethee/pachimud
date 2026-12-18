@@ -35,6 +35,10 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- Il calendario non e' piu' nel codice: ore, giorni, mesi e settimana, i mesi con una frase d'inizio, le stagioni, alba e tramonto per mese, i mesi
+  caldi e quelli di bassa pressione stanno in `tables/calendar.yaml` (un mondo con l'anno di 12 mesi lo scrive li'). Il modello rifiuta un calendario
+  incoerente e `validate` avvisa se mancano i testi `weather.months.N`, `weather.month.N` o `weather.weekdays.N`. `character.body.SECS_PER_YEAR`
+  non c'e' piu': e' `calendar.secs_per_year`.
 - I numeri di gioco che erano costanti nel codice (51: banca, posta, pensione, movimento, combattimento, mob, cavalcature, oggetti, missioni,
   negozi, zone, soglie d'allineamento, eta' iniziale, pratiche...) stanno in `tables/balance.yaml`, a gruppi (`bank`, `mail`, `rent`, `character`...),
   e un mondo li cambia scrivendo solo i campi che vuole. Le classi «pure» (guerriero, barbaro, ranger, paladino: obiettivo DURO E PURO) non sono

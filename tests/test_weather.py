@@ -160,3 +160,75 @@ def test_send_weather_uses_the_room_climate_not_only_the_zone() -> None:
     srv = SimpleNamespace(pcs={"a": player("a", None), "b": player("b", "arctic")})
     PachimudServer.send_weather(cast(Any, srv), [Event("sand", "desert"), Event("snow", "arctic")])
     assert got == {"a": ["sand"], "b": ["snow"]}  # a eredita il deserto, b ha una stanza polare dentro la zona deserta
+
+
+def _world_calendar(tmp_path: Any, text: str) -> Any:
+    """Un mondo con un suo `tables/calendar.yaml`."""
+    (tmp_path / "tables").mkdir(exist_ok=True)
+    (tmp_path / "tables" / "calendar.yaml").write_text(text)
+    return tmp_path
+
+
+_TWELVE_MONTHS = """
+months_per_year: 12
+days_per_month: 30
+days_per_week: 5
+month_messages: [0]
+seasons: [{month: 3, signal: spring}, {month: 9, signal: winter}]
+daylight: [{first: 0, last: 11, sun_rise: 6, sun_set: 18}]
+warm_months: {first: 3, last: 8}
+low_pressure_months: {first: 9, last: 11}
+calm_start_months: {first: 6, last: 10}
+"""
+
+
+def test_un_mondo_con_un_anno_di_dodici_mesi(tmp_path: Any) -> None:
+    """Mesi, giorni, settimana, stagioni e alba/tramonto vengono dal calendario del mondo, non dal codice; poi tornano quelli di serie."""
+    from pachimud.config import tables
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.weather.calendar import calendar
+
+    before = tables.current_roots()
+    try:
+        tables.apply_tables([PACKAGED_DEFINITIONS, _world_calendar(tmp_path, _TWELVE_MONTHS)])
+        now = mud_time_passed(EPOCH + 75 * (24 * 30 * 12 + 24 * 31 + 13), EPOCH)  # 1 anno, 1 mese, 1 giorno, 13 ore
+        assert (now.year, now.month, now.day, now.hours) == (1, 1, 1, 13) and now.weekday == (30 + 1 + 1) % 5
+        w = Weather.start(GameTime(12, 28, 11, 0))
+        assert (w.sun_rise, w.sun_set) == (6, 18)
+        w.update(GameTime(1, 29, 11, 0))  # comincia l'ultimo giorno (indice 29): chiude la settimana da 5
+        assert w.signals == ["week"]
+        w.update(GameTime(0, 0, 0, 1))  # a mezzanotte il mese 11 diventa il mese 0 (non il 12)
+        assert w.month == 0 and w.signals == ["week", "month"]
+        assert calendar.secs_per_year == 24 * 30 * 12 * 60
+    finally:
+        tables.apply_tables(before)
+    assert calendar.months_per_year == 17 and calendar.season_signal(16) == "winter"
+
+
+def test_un_calendario_incoerente_e_rifiutato() -> None:
+    """Un mese senza alba e tramonto, o in due intervalli, o una stagione che non esiste, non entra."""
+    import pytest
+    from pydantic import ValidationError
+
+    from pachimud.weather.calendar import Calendar
+
+    base = {"hours_per_day": 24, "days_per_month": 30, "months_per_year": 4, "days_per_week": 7, "played_secs_per_hour": 60, "month_messages": [],
+            "seasons": [], "daylight": [{"first": 0, "last": 3, "sun_rise": 6, "sun_set": 18}], "warm_months": {"first": 0, "last": 3},
+            "low_pressure_months": {"first": 0, "last": 3}, "calm_start_months": {"first": 0, "last": 3}}
+    assert Calendar.model_validate(base).sun_hours(3) == (6, 18)
+    for change in ({"daylight": [{"first": 0, "last": 2, "sun_rise": 6, "sun_set": 18}]},  # il mese 3 senza luce
+                   {"daylight": [*base["daylight"], {"first": 3, "last": 3, "sun_rise": 6, "sun_set": 18}]},  # il mese 3 due volte
+                   {"seasons": [{"month": 1, "signal": "monsoon"}]}, {"month_messages": [4]}, {"warm_months": {"first": 2, "last": 9}}):
+        with pytest.raises(ValidationError):
+            Calendar.model_validate({**base, **change})
+
+
+def test_validate_cerca_i_testi_del_calendario(tmp_path: Any) -> None:
+    """Un anno con piu' mesi di quelli che i cataloghi nominano da' un avviso per ogni lingua."""
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.content import validate_content
+
+    text = _TWELVE_MONTHS.replace("months_per_year: 12", "months_per_year: 18").replace("last: 11", "last: 17").replace("last: 8", "last: 8")
+    report = validate_content([PACKAGED_DEFINITIONS, _world_calendar(tmp_path, text)])
+    missing = [i.message for i in report.issues if i.code == "catalog-missing" and "calendario" in i.message]
+    assert any("weather.months.17" in m for m in missing) and not any("weather.months.16" in m for m in missing)

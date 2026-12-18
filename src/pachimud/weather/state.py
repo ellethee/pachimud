@@ -5,17 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from random import randint
 
+from .calendar import calendar
 from .clock import GameTime
 
 SKY_CLOUDLESS, SKY_CLOUDY, SKY_RAINING, SKY_LIGHTNING = range(4)
-MONTH_MESSAGES = (0, 1, 2, 3, 4, 8, 12, 13, 14, 15, 16)
-"""I mesi che hanno una frase quando cominciano."""
-GOOD_SEASON = range(4, 14)
-"""Mesi (4-13) in cui la pioggia e' pioggia e non neve."""
-
-
-SEASON_SIGNALS = {4: "spring", 8: "summer", 12: "fall", 16: "winter"}
-"""Primavera, estate, autunno e inverno."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,7 +53,7 @@ class Weather:
         w = cls(moontype=now.day or 1, hour=now.hours, day=now.day, month=now.month)
         w.season(now.month)
         w.light_level = 0 if now.hours <= 4 or now.hours >= 21 else 4
-        w.pressure = 960 + (dice(1, 50) if 7 <= now.month <= 12 else dice(1, 80))
+        w.pressure = 960 + (dice(1, 50) if calendar.calm_start_months.contains(now.month) else dice(1, 80))
         return w
 
     def set_eclipse(self, on: bool) -> None:
@@ -72,33 +65,28 @@ class Weather:
 
     def season(self, month: int) -> None:
         """Cambio di stagione: alba e tramonto dipendono dal mese."""
-        if month <= 3 or month == 16:
-            self.sun_rise, self.sun_set = 9, 16
-        elif month <= 7 or 12 <= month <= 15:
-            self.sun_rise, self.sun_set = 7, 18
-        else:
-            self.sun_rise, self.sun_set = 5, 20
+        self.sun_rise, self.sun_set = calendar.sun_hours(month)
 
     def update(self, now: GameTime) -> list[Event]:
         """Avanza ora per ora fino a `now` (anche piu' ore se il server era fermo o lento): per ogni ora gli eventi di
         sole e luna e il cambio di tempo. Ritorna i messaggi da mandare a chi e' all'aperto."""
         events: list[Event] = []
-        for _ in range(24):
+        for _ in range(calendar.hours_per_day):
             if self.hour == now.hours:
                 break
-            self.hour = (self.hour + 1) % 24
+            self.hour = (self.hour + 1) % calendar.hours_per_day
             if self.hour == 0:
                 self.moontype = self.moontype + 1 if self.moontype < 32 else 1
                 self.day += 1
-                if self.day in (6, 13, 20, 27, 34):
+                if self.day < calendar.days_per_month and (self.day + 1) % calendar.days_per_week == 0:
                     self.signals.append("week")
-                if self.day > 34:
-                    self.day, self.month = 0, (self.month + 1) % 17
-                    if self.month in MONTH_MESSAGES:
+                if self.day >= calendar.days_per_month:
+                    self.day, self.month = 0, (self.month + 1) % calendar.months_per_year
+                    if self.month in calendar.month_messages:
                         events.append(Event(f"weather.month.{self.month}"))
                     self.signals.append("month")
-                    if self.month in SEASON_SIGNALS:
-                        self.signals.append(SEASON_SIGNALS[self.month])
+                    if signal := calendar.season_signal(self.month):
+                        self.signals.append(signal)
                 self.season(self.month)
             events += self._hour_events(self.hour)
             events += self._weather_change()
@@ -137,7 +125,7 @@ class Weather:
     def _weather_change(self) -> list[Event]:
         """La pressione cambia e con lei il cielo."""
         month = self.month
-        diff = (-2 if self.pressure > 985 else 2) if 9 <= month <= 16 else (-2 if self.pressure > 1015 else 2)
+        diff = (-2 if self.pressure > 985 else 2) if calendar.low_pressure_months.contains(month) else (-2 if self.pressure > 1015 else 2)
         self.change = max(-12, min(12, self.change + dice(1, 4) * diff + dice(2, 6) - dice(2, 6)))
         self.pressure = max(960, min(1040, self.pressure + self.change))
         p, change = self.pressure, 0
@@ -175,7 +163,7 @@ class Weather:
             self.sky = SKY_CLOUDLESS
             return [Event("weather.sky.3")]
         self.sky = {2: SKY_RAINING, 4: SKY_LIGHTNING, 5: SKY_CLOUDY}.get(change, SKY_RAINING)
-        season = "warm" if self.month in GOOD_SEASON else "cold"
+        season = "warm" if calendar.warm_months.contains(self.month) else "cold"
         return [Event(f"weather.sky.{change}.{season}.{scope}", scope) for scope in ("desert", "arctic", "other")]
 
 

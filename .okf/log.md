@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: the calendar (hours/days/months/week, seasons, daylight by month, warm and low-pressure months, month messages) moved from Python constants to `tables/calendar.yaml` (`weather/calendar.py`); `validate` looks for the `weather.months/month/weekdays` texts (modules/weather.md, definitions.md).
 * **Update**: 51 game numbers (bank, mail, rent, movement, combat, mobs, mounts, objects...) moved from Python constants into groups of `tables/balance.yaml` read through `balance.<group>.<field>`; the alignment thresholds (`good`/`evil`) had four copies; `PURE_CLASSES` became the class ability `pure` (modules/config.md, character.md and others).
 * **Update**: the level scale (`CREATOR`, `SAINT`, `DEMIGOD`, `IMPLEMENTOR`, `MAX_IMMORT`) is defined once in character/saving.py; `MAX_OBJ_AFFECT` once in object/schema/loader_object.py (modules/character.md).
 * **Update**: socials (and their Italian verbs) moved into `pachimud.packs.classic`; the core keeps a minimal seed, class `warrior` + race `human`, so it starts alone (modules/packs-classic.md, definitions.md, social.md).
