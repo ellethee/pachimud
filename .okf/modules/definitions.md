@@ -20,14 +20,14 @@ poi `definitions_path` delle estensioni, `definition_path`, `extra_definition_pa
 ## Cartelle
 | cartella | contenuto (n. file di serie) | letto da |
 |---|---|---|
-| `classes/` | una per classe, 10 (warrior, mage, cleric, thief, druid, monk, barbarian, sorcerer, paladin, ranger; Necromante e Psionico sono nelle estensioni) | `character/classes` via `config/layers.py::load_layered` |
-| `races/` | 45 razze (anche animali: bat, horse, wolf...) | `character/race` |
+| `classes/` | nel nucleo nessuna: le 10 classi (warrior, mage, cleric, thief, druid, monk, barbarian, sorcerer, paladin, ranger) stanno in `packs/classic/definitions/classes/`; Necromante e Psionico nelle estensioni | `character/classes` via `config/layers.py::load_layered` |
+| `races/` | 29 razze di mostri e animali (`mob_only: true`: bat, horse, wolf...); le 16 giocabili stanno nel pacchetto classic | `character/race` |
 | `skills/` | ~260 file, uno per skill/magia: `messages:` per lingua (`skill:<id>.<key>`), `effects:`, `action:` per skill di combattimento semplici (`docs/abilita-yaml.md`) | `skill/manager.py` |
 | `tables/` | cataloghi: `ability_scores`, `attacks`, `balance`, `equipment`, `flags`, `liquids`, `names`, `objectives`, `polymorph`, `poses`, `progression`, `socials` (+`socials.en`), `specs` | `config/tables.py` (`register`, `apply_tables`), `social/loader.py` |
 | `commands/` | metadati/alias dei comandi per gruppo (`general.yaml`, `fight.yaml`, `wiz.yaml`...), `aliases.it.yaml` (verbi italiani), `shortcuts.yaml`; sovrascrivono il decoratore | `command/definitions.py`, `command/layers.py` |
 | `locales/<it|en>/` | cataloghi di testi: `messages`, `fight`, `login`, `spells`, `affects`, `quest`, `objectives`, `trigger`..., `commands/<gruppo>/*.yaml`, `help/topics/*.yaml` | `i18n/translator.py` |
 | `texts/` | testi liberi per lingua: `credits`, `info`, `news`, `wizlist` (`.it.txt`/`.en.txt`) | comandi `news`, `credits`, `info`, `wizlist`; `validate._check_texts` (`text-missing-language`) |
-| `zones/` | solo `summons/` (prototipi degli incantesimi di evocazione) e `survival/` (oggetti di `find food/water`, `carve`): `zone.yaml`, `mobs.yaml`, `objects.yaml`, `README.md`; `prototypes_only: true`, vnum riservati | `zone/` |
+| `zones/` | nessuna nel nucleo: `summons/` (prototipi degli incantesimi di evocazione) e `survival/` (oggetti di `find food/water`, `carve`) stanno in `packs/classic/definitions/zones/` (`zone.yaml`, `mobs.yaml`, `objects.yaml`, `README.md`; `prototypes_only: true`, vnum riservati) | `zone/` |
 
 ## Regole di strato (`config/layers.py::deep_merge`, `config/tables.py`)
 - Mappe: chiave nuova aggiunge in coda, esistente ridefinisce campo per campo, `-chiave: ~` la toglie. Liste: sostituite; `+lista: [...]` aggiunge, `-lista: [...]` toglie (anche `+aliases` in una voce).

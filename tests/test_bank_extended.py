@@ -18,7 +18,7 @@ from pachimud.character.classes.base_class import BaseClass
 from pachimud.character.enums import Sex
 from pachimud.character.models import PlayerCharacter
 from pachimud.command import bank
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.database.base import Base
 
 
@@ -40,7 +40,7 @@ def srv(monkeypatch: Any) -> Any:
             yield session
 
     room = NS(vnum=1, is_void=False, flags=["BANK"], characters_present=[], objects_present=[], echo=lambda *a, **k: None)
-    classes = NS(classes={p.stem: BaseClass.load_from_yaml(p) for p in (PACKAGED_DEFINITIONS / "classes").glob("*.yaml")})
+    classes = NS(classes={p.stem: BaseClass.load_from_yaml(p) for p in (CLASSIC_DEFINITIONS / "classes").glob("*.yaml")})
     world = NS(get_session=get_session, pcs={}, linkdead={}, room=lambda vnum: room, the_room=room, class_manager=classes)
     monkeypatch.setattr("pachimud.server.instance._instance", world)
     return world

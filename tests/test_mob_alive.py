@@ -57,7 +57,7 @@ def world() -> Any:
     rooms = {n: make_room(n) for n in (1, 2, 3)}
     link(rooms[1], rooms[2], Direction.NORTH)
     link(rooms[2], rooms[3], Direction.NORTH)
-    srv = NS(room=lambda vnum: rooms[vnum], mobs={}, pcs={}, linkdead={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]),
+    srv = NS(room=lambda vnum: rooms[vnum], mobs={}, pcs={}, linkdead={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]),
              race_manager=NS(races=races()))
     return NS(rooms=rooms, srv=srv)
 

@@ -10,6 +10,7 @@ from pachimud.config.layers import deep_merge, load_layered
 from pachimud.extensions import load_extensions
 from pachimud.i18n.translator import Translator
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
 
 def write(path: Path, data: dict) -> None:
@@ -54,10 +55,9 @@ def test_real_content_loads_through_layers(tmp_path: Path) -> None:
 
     from pachimud.character.classes.manager import ClassManager
 
-    defs = PACKAGED_DEFINITIONS
     write(tmp_path / "classes" / "mage.yaml", {"class_id": "mage", "extends": "mage", "name": "Archmage"})
     write(tmp_path / "classes" / "warrior.yaml", {"class_id": "warrior", "disabled": True})
-    manager = ClassManager(NS(cfg=NS(definition_roots=[defs, tmp_path])))
+    manager = ClassManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path])))
     manager.load_classes()
     assert manager.classes["mage"].name == "Archmage" and manager.classes["mage"].index == 0
     assert "warrior" not in manager.classes and len(manager.classes) == 9

@@ -168,8 +168,8 @@ def test_the_packaged_content_alone_has_no_errors() -> None:
 
 
 def _cfg(tmp_path: Path, definitions: Path) -> Path:
-    """Una configurazione che aggiunge `definitions` ai contenuti di serie."""
-    return put(tmp_path, "cfg.yaml", f"definition_path: {definitions}\ndatabase_url: 'postgresql+asyncpg://u:${{PGPASSWORD_MANCANTE}}@localhost/x'\n")
+    """Una configurazione che aggiunge `definitions` al nucleo e al pacchetto classic."""
+    return put(tmp_path, "cfg.yaml", f"extensions: [pachimud.packs.classic]\ndefinition_path: {definitions}\ndatabase_url: 'postgresql+asyncpg://u:${{PGPASSWORD_MANCANTE}}@localhost/x'\n")
 
 
 def test_the_cli_exits_1_on_errors_and_prints_json(broken, tmp_path: Path) -> None:

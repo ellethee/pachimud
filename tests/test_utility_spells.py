@@ -264,7 +264,7 @@ def charmer(world: Any, room: Any, monkeypatch: Any, level: int = 30) -> Charact
     from pachimud.character.ability_tables import load_ability_tables
     from pachimud.skill import followers
 
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     pg = Character(srv=world, name="Mago", class_levels={"mage": level}, level=level, charisma=14, mana_current=100, mana_max=100)
     pg.room = room
     room.echo = lambda *a, **k: None

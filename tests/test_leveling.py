@@ -19,11 +19,8 @@ DEFS = PACKAGED_DEFINITIONS
 def make(race_id: str, *class_ids: str) -> tuple[Character, list[str]]:
     said: list[str] = []
     player = NS(t=lambda key, **kw: key, send_message=said.append, tell=lambda *lines: said.extend(lines))
-    classes = [BaseClass.load_from_yaml(DEFS / "classes" / f"{c}.yaml") for c in class_ids]
-    data = load_yaml(DEFS / "races" / f"{race_id}.yaml", dict)
-    overlay = CLASSIC_DEFINITIONS / "races" / f"{race_id}.yaml"  # le competenze di partenza (`class_skills`) stanno nel pacchetto
-    if overlay.exists():
-        data.update({k: v for k, v in load_yaml(overlay, dict).items() if k != "extends"})
+    classes = [BaseClass.load_from_yaml(CLASSIC_DEFINITIONS / "classes" / f"{c}.yaml") for c in class_ids]
+    data = load_yaml(CLASSIC_DEFINITIONS / "races" / f"{race_id}.yaml", dict)
     race = BaseRace.from_loader(LoaderRace.model_validate(data))
     c = Character.create("Bo", NS(id=1), race, classes, Sex.MALE, player)
     c.srv = NS(ability_tables=load_ability_tables([DEFS]))

@@ -9,10 +9,11 @@ come mappa `argomento: confronto` (`mobexists: {1000: "> 0"}`)."""
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.config.layers import load_layered
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.config import tables
 from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.quest.state import state_of
 from pachimud.object.enums import ObjectType
@@ -56,16 +57,16 @@ WEAPON_IMMUNITY = ("NON_MAGICO", "+1", "+2", "+3", "+4")
 
 
 @lru_cache(maxsize=1)
-def _packaged_classes() -> dict[int, str]:
-    """`index` -> id delle classi di serie (`definitions/classes/`): i numeri di MUDProg (0 mago, 1 chierico ... 10 psionico)."""
-    return {data["index"]: cid for cid, data in load_layered([PACKAGED_DEFINITIONS], "classes", "class_id").items() if data.get("index") is not None}
+def _layered_classes(roots: tuple[Path, ...]) -> dict[int, str]:
+    """`index` -> id delle classi degli strati `roots`: i numeri di MUDProg (0 mago, 1 chierico ... 10 psionico)."""
+    return {data["index"]: cid for cid, data in load_layered(list(roots), "classes", "class_id").items() if data.get("index") is not None}
 
 
 def class_numbers(srv: Any) -> dict[int, str]:
     """I numeri di classe di `hasmonoclass` -> id: l'`index` delle classi caricate dal server (pacchetti ed estensioni: il Necromante, 11),
-    ma un numero delle classi di serie resta loro; senza server (validate, test) solo quelle di serie."""
+    ma un numero delle classi degli strati applicati resta loro; senza server (validate, test) solo quelle."""
     classes = getattr(getattr(srv, "class_manager", None), "classes", {})
-    return {**{c.index: cid for cid, c in classes.items()}, **_packaged_classes()}
+    return {**{c.index: cid for cid, c in classes.items()}, **_layered_classes(tuple(tables.current_roots()))}
 
 
 def object_type_name(value: str) -> str | None:

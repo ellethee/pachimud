@@ -30,11 +30,11 @@ The web editor is a separate repo, `/dati/luca/muds/pachimudeditor`; it uses `..
   enrolled in `REGISTRIES`; `registries.py` loops over them, so a new registry needs no change there.
 - **Commands**: `command/registry.py`, one module per area, args injected by `command/injection.py`. Aliases, levels, waits and
   simple commands are YAML in `definitions/commands/*.yaml`; the YAML overrides the decorator (only the default).
-- **Skills/spells**: YAML in `packs/classic/definitions/skills/` (the stock content pack, `extensions: [pachimud.packs.classic]`; the core names no skill; `messages:` per language, key `skill:<id>.<key>`); Python in `skill/`,
+- **Skills/spells**: YAML in `packs/classic/definitions/skills/` (the stock content pack, `extensions: [pachimud.packs.classic]`, which also holds the 10 classes, 16 playable races and the `summons`/`survival` zones; the core names no class, playable race or skill; `messages:` per language, key `skill:<id>.<key>`); Python in `skill/`,
   simple combat skills are an `action:` in YAML (`docs/abilita-yaml.md`; `tests/skill_action_snapshot.py` pins them).
 - **Data catalogs**: flags, objectives, specs, equipment, attacks, names are YAML in `definitions/tables/`
   (`config/tables.py`, checked by `content/tablecheck.py`); Python keeps only loaders and logic.
-- **World**: `zone/`, `object/`, `mob/`, `weather/`, `shop/`. `definitions/zones/summons` holds only spell prototypes.
+- **World**: `zone/`, `object/`, `mob/`, `weather/`, `shop/`. `packs/classic/definitions/zones/summons` holds only spell prototypes.
 - **i18n**: catalogs in `definitions/locales/<lang>/` (`it`, `en`); world content is translated in the DB, not in YAML.
 
 ## Conventions

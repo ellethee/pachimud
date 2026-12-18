@@ -12,6 +12,7 @@ from pachimud.command.stats import stat_lines
 from pachimud.config import tables
 from pachimud.config.balance import ItemSave, balance
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.content import validate_content
 from pachimud.fight.combat import tables as ability_tables
 from pachimud.zone.room.enums import SectorType
@@ -59,7 +60,7 @@ def test_score_mostra_lo_stesso_bonus_forza_che_applica_il_combattimento() -> No
     """Con Forza 19 il combattimento da +3 al colpire e +7 al danno (`str_tohit`/`str_todam`): `stat` mostra quelli, non una tabella a parte."""
     player = NS(t=lambda key, **kw: f"{key} {kw}")
     ch = Character(name="Pachi", player=player, strength=19)
-    ch.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]))
+    ch.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
     lines = stat_lines(ch, ch)
     assert (ability_tables(ch).tohit(19), ability_tables(ch).todam(19)) == (3, 7)
     assert any("'hit': 3" in line and "'damage': 7" in line for line in lines), lines

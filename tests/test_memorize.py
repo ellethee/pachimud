@@ -23,7 +23,7 @@ def _skill(name: str) -> LoaderSkill:
 def sorcerer(world: Any, room: Any, levels: dict[str, int] | None = None) -> tuple[Character, list[str]]:
     world.skill_manager = NS(skills={"armor": _skill("armor"), "strength": _skill("strength")}, affect_skill=lambda n: None,
                              find=lambda n: None)
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     lines: list[str] = []
     player = NS(t=lambda key, **kw: key, send_message=lines.append, tell=lambda *ls: lines.extend(ls), writelines=lambda *ls: lines.extend(ls),
                 write=lines.append)

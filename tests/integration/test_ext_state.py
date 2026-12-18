@@ -19,7 +19,7 @@ from .test_session import relogin
 def runes_cfg(tmp_path: Path, make_cfg: Callable[..., Path], db_url: str) -> Path:
     """Config con l'estensione delle rune accesa e il database creato."""
     cfg = make_cfg(database_url=db_url, extra_definition_paths=[str(write_zone(tmp_path / "world"))], start_room=770000, pulse_ms=25, mobs={"alive": False},
-                   logging={"level": "WARNING"}, protocols={"mccp": False, "mssp": {"enabled": False}}, extensions=["pachimud.extras.runes"])
+                   logging={"level": "WARNING"}, protocols={"mccp": False, "mssp": {"enabled": False}}, extensions=["pachimud.packs.classic", "pachimud.extras.runes"])
     init_db(cfg)
     return cfg
 

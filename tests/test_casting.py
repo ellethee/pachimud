@@ -254,7 +254,7 @@ def test_charm_person_fa_seguire_e_alla_fine_libera(fake_world: Any, monkeypatch
     from pachimud.character.ability_tables import load_ability_tables
 
     world, room, _ = fake_world
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     pg = mage(world, room, charisma=14)
     room.echo = lambda *a, **k: None
     guard = Mob(srv=world, name="guardia", keywords="guardia", is_mob=True, level=5, flags=["aggressive"])
@@ -280,7 +280,7 @@ def test_charm_rifiuta_oltre_il_carisma_e_in_giro(fake_world: Any, monkeypatch: 
     from pachimud.character.ability_tables import load_ability_tables
 
     world, room, _ = fake_world
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     pg = mage(world, room, charisma=2)  # 1 seguace al massimo
     a = Mob(srv=world, name="a", keywords="a", is_mob=True)
     b = Mob(srv=world, name="b", keywords="b", is_mob=True)
@@ -303,7 +303,7 @@ def test_l_immunita_al_fascino_guarda_razza_prototipo_e_oggetti(fake_world: Any,
     from pachimud.skill import followers
 
     world, room, _ = fake_world
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     pg = mage(world, room, charisma=14)
     pg.message = lambda message: None
     monkeypatch.setattr(effects, "_living_humanoid", lambda who: True)
@@ -327,7 +327,7 @@ def test_charm_veggie_ha_la_sua_durata_e_monster_e_veggie_controllano_prima_di_g
     from pachimud.skill import followers
 
     world, room, _ = fake_world
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     pg = mage(world, room, charisma=14, alignment=500)
     said: list[str] = []
     pg.message = said.append  # type: ignore[method-assign]
@@ -361,7 +361,7 @@ def test_charm_veggie_dice_alla_pianta_che_si_sente_attratta(fake_world: Any, mo
     from pachimud.skill import followers
 
     world, room, _ = fake_world
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     pg = mage(world, room, charisma=14, alignment=500)
     pg.room = room
     room.echo = lambda *a, **k: None

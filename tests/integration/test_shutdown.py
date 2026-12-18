@@ -139,7 +139,7 @@ def make_server(tmp_path: Path, make_cfg: Callable[..., Path], db_url: str) -> I
     def make(**overrides) -> Server:
         cfg = make_cfg(**{"database_url": db_url, "extra_definition_paths": [str(world)], "start_room": 770000, "pulse_ms": 25,
                           "mobs": {"alive": False}, "logging": {"level": "INFO"}, "protocols": {"mccp": False, "mssp": {"enabled": False}},
-                          "extensions": ["pachimud.extras.runes", f"{tmp_path}:shutdown_probe"], **overrides})
+                          "extensions": ["pachimud.packs.classic", "pachimud.extras.runes", f"{tmp_path}:shutdown_probe"], **overrides})
         servers.append(Server(cfg))
         return servers[-1]
 

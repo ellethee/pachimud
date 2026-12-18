@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: classes, 16 playable races, `polymorph` table and the `summons`/`survival` zones moved from the core into `pachimud.packs.classic` (modules/packs-classic.md, modules/definitions.md); the core alone no longer starts (`No classes loaded`).
 * **Update**: new concept modules/packs-classic.md: the 234 stock skills and what names them (skill commands, race `class_skills`, `skill_apply`, `blessing_steps`) moved out of the core into the content pack `pachimud.packs.classic`.
 * **Update**: docs/howto/ has four more pages (mob, oggetto, abilita, comando), built on `pachimud new` and checked with `validate --strict`.
 * **Update**: new concept modules/extra-psionic.md (class Psionico and mental powers moved to an extension); balance.yaml (core numbers) and command `category` field.

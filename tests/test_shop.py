@@ -9,6 +9,7 @@ from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.character import Character
 from pachimud.command.registry import COMMANDS, intercepted
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.mob.mob import Mob
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import ArmorProto, FoodProto, WeaponProto
@@ -39,7 +40,7 @@ def world(hour: int = 12) -> tuple[Any, Any, Any]:
     room.enter = enter
     w = NS(room=lambda v: room, start_room=7, game_time=lambda: NS(hours=hour),
            object_manager=NS(get_new_instance=lambda vnum: bread() if vnum == 50 else sword()))
-    w.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS])
+    w.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
     keeper = Mob(srv=cast(Any, w), is_mob=True, name="Oste", keywords="oste", gold=1000, level=10,
                  shop=ShopProto(produces=[50], profit_buy=1.1, profit_sell=0.5, trades=["WEAPON", "ARMOR"], room=7))
     room.enter(keeper)

@@ -10,8 +10,8 @@ mette in ordine.
 - **Docker** (`docker compose` v2 e `buildx`), oppure **Python 3.12 o piu' recente** con [uv](https://docs.astral.sh/uv/).
 - **PostgreSQL** (la CI e l'immagine usano la 17) per un server vero; SQLite va bene per prove e server piccoli. Per i backup di
   PostgreSQL serve `pg_dump` della stessa major del server o piu' nuovo.
-- **Un mondo.** Il pacchetto `pachimud` e' il motore: contiene classi, razze, abilita', cataloghi e due zone di soli prototipi
-  (`summons`, `survival`), ma nessuna zona giocabile. La zona di prova RavnFjord (stanza iniziale 400001) sta nel repository, in
+- **Un mondo.** Il pacchetto `pachimud` e' il motore: contiene i cataloghi e le razze dei mostri, piu' il pacchetto `pachimud.packs.classic` (classi, razze, abilita' e due zone di soli
+  prototipi, `summons` e `survival`), ma nessuna zona giocabile. La zona di prova RavnFjord (stanza iniziale 400001) sta nel repository, in
   `definitions/zones/`, ed e' gia' nell'immagine Docker. Il tuo mondo lo scrivi tu (`docs/contenuti.md`).
 
 ## 2. Installazione

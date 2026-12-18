@@ -10,6 +10,7 @@ from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.command.ranged import fire_cmd, load_cmd, shoot_cmd, throw_cmd
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.fight import combat, ranged
 from pachimud.mob.mob import Mob
 from pachimud.object.enums import ObjectWearPosition as P
@@ -56,7 +57,7 @@ def scene() -> Any:
     """Un arciere in `a`, un orco robusto in `b` (a nord), un mondo senza server."""
     a, b = street(1), street(2)
     link(a, b, Direction.NORTH)
-    world = NS(room=lambda vnum: {1: a, 2: b}[vnum], mobs={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]))
+    world = NS(room=lambda vnum: {1: a, 2: b}[vnum], mobs={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
     said: list[str] = []
     ch = Character(srv=world, name="Arciere", strength=16, hit_points_current=50, hit_points_max=50,
                    player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **kw: k, "send_message": said.append,

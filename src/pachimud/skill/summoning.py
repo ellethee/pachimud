@@ -36,7 +36,7 @@ def _pick(effect: dict[str, Any], level: int) -> int | None:
 
 
 def referenced_mob_vnums(roots: list[Path] | None = None) -> set[int]:
-    """I vnum dei mob che i dati evocano: `conjures` e l'effetto `summon` delle skill (`mobs`, `mob_range`, `by_level`) e le forme di `polymorph self`. Servono nei prototipi (zona `summons` di serie)."""
+    """I vnum dei mob che i dati evocano: `conjures` e l'effetto `summon` delle skill (`mobs`, `mob_range`, `by_level`) e le forme di `polymorph self`. Servono nei prototipi (zona `summons` del pacchetto classic)."""
     roots = roots or [PACKAGED_DEFINITIONS]
     vnums = {f["vnum"] for f in load_forms(roots)}
     for root in roots:

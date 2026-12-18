@@ -362,6 +362,7 @@ def _check_definitions(report: Report, roots: list[Path], catalogs: dict[str, di
     skills = {k: v for k, v in all_skills.items() if not v.disabled}
     report.index.races, report.index.classes, report.index.skills = set(races), set(classes), set(skills)
     report.index.abbreviations = {c.abbreviation.lower() for c in classes.values() if c.abbreviation}
+    report.index.class_indexes = {c.index for c in classes.values() if c.index is not None}
 
     seen: dict[int, str] = {}
     abbreviations: dict[str, str] = {}

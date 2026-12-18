@@ -1,7 +1,7 @@
 from pachimud.character.character import Character
 from pachimud.command.stats import attribute_cmd, score_cmd, status_cmd
 from pachimud.character.enums import Position
-from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
 
 class _Player:
@@ -185,7 +185,7 @@ def test_all_stock_classes_are_defined_and_coherent() -> None:
 
     from pachimud.character.classes.base_class import BaseClass
 
-    classes = [BaseClass.load_from_yaml(f) for f in sorted((PACKAGED_DEFINITIONS / "classes").glob("*.yaml"))]
+    classes = [BaseClass.load_from_yaml(f) for f in sorted((CLASSIC_DEFINITIONS / "classes").glob("*.yaml"))]
     assert sorted(c.index or 0 for c in classes) == list(range(10))
     for c in classes:
         assert len(c.exp_per_level) == len(c.titles) == 61 and len(c.thac0) == 70, c.class_id

@@ -13,7 +13,6 @@ import yaml
 from pydantic import BaseModel
 from pydantic_core import PydanticUndefined
 
-from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.config.schema.pachimud import PachimudConfig
 
 from .report import Index
@@ -376,8 +375,7 @@ def _class(class_id: str, into: Path, index: Index, name: str | None, replace: b
     """`classes/<id>.yaml`: `extends: warrior` (tabelle di esperienza, thac0, tiri salvezza, punti ferita e titoli ereditati) e solo i
     campi propri: indice, nomi, capacita' (`abilities`) e ordine di lancio."""
     _check_id("class", class_id, index.classes, replace)
-    used = {int(m) for p in (PACKAGED_DEFINITIONS / "classes").glob("*.yaml") for m in re.findall(r"^index:\s*(\d+)", p.read_text(encoding="utf-8"), re.M)}
-    next_index = max(used, default=-1) + 1
+    next_index = max(index.class_indexes, default=-1) + 1
     title = name or class_id.replace("_", " ").title()
     abbreviation = _free_abbreviation(title, index.abbreviations)
     text = f"""# Una classe nuova in poche righe: `extends: warrior` eredita esperienza, thac0, tiri salvezza, punti ferita e titoli dal guerriero;

@@ -30,8 +30,8 @@ rm -rf dist && uv build                          # dist/pachimud-X.Y.Z.tar.gz e 
 ```bash
 w=dist/pachimud-X.Y.Z-py3-none-any.whl
 list=$(unzip -l "$w")
-for p in definitions/classes/ packs/classic/definitions/skills/ definitions/tables/ definitions/commands/ definitions/locales/it/ definitions/locales/en/ \
-         definitions/texts/ definitions/zones/summons/ definitions/zones/survival/ extras/clan/definitions/ migrations/env.py \
+for p in packs/classic/definitions/classes/ packs/classic/definitions/skills/ definitions/tables/ definitions/commands/ definitions/locales/it/ definitions/locales/en/ \
+         definitions/texts/ packs/classic/definitions/zones/summons/ packs/classic/definitions/zones/survival/ extras/clan/definitions/ migrations/env.py \
          migrations/script.py.mako migrations/versions/ config/schema/json-schema/; do
   grep -q "pachimud/$p" <<<"$list" && echo "ok  $p" || echo "MANCA $p"
 done

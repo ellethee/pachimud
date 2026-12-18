@@ -28,11 +28,11 @@ DEFS = PACKAGED_DEFINITIONS
 
 
 def cls(name: str) -> BaseClass:
-    return BaseClass.load_from_yaml(DEFS / "classes" / f"{name}.yaml")
+    return BaseClass.load_from_yaml(CLASSIC_DEFINITIONS / "classes" / f"{name}.yaml")
 
 
 def race(name: str) -> BaseRace:
-    return BaseRace.load_from_yaml(DEFS / "races" / f"{name}.yaml")
+    return BaseRace.load_from_yaml(CLASSIC_DEFINITIONS / "races" / f"{name}.yaml")
 
 
 def test_generate_stats_is_sorted_and_averages_at_least_nine() -> None:

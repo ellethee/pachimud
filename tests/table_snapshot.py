@@ -113,9 +113,9 @@ def _item(wear: list[str] = (), extra: list[str] = (), kind: str = "ARMOR", affe
 def _stock_classes() -> dict[str, Any]:
     """Le classi di serie per id, come le ha il server (le regole delle classi stanno nei loro dati)."""
     from pachimud.character.classes.base_class import BaseClass
-    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.packs.classic import definitions_path
 
-    return {p.stem: BaseClass.load_from_yaml(p) for p in sorted((PACKAGED_DEFINITIONS / "classes").glob("*.yaml"))}
+    return {p.stem: BaseClass.load_from_yaml(p) for p in sorted((definitions_path / "classes").glob("*.yaml"))}
 
 
 def _creature(levels: dict[str, int]) -> Any:

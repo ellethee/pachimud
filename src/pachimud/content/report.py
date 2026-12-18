@@ -51,6 +51,8 @@ class Index:
     skills: set[str] = field(default_factory=set)
     abbreviations: set[str] = field(default_factory=set)
     """Le sigle delle classi (in minuscolo): servono a non crearne una uguale."""
+    class_indexes: set[int] = field(default_factory=set)
+    """Gli `index` delle classi (il bit multiclasse): `pachimud new class` prende il primo libero."""
     zones: dict[int, str] = field(default_factory=dict)
     """Vnum di zona -> `zone_id`."""
     zone_ranges: list[tuple[int, int, str]] = field(default_factory=list)
