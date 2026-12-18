@@ -120,6 +120,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   sta in `tables/psionic.yaml` (il campo di classe `psi_strength_die` non esiste più); `ANTI_PSIONIST`, la classe in `anti_classes` e le combinazioni
   dell'obiettivo SPERIMENTATORE arrivano con l'estensione. Chi aveva personaggi psionici deve accenderla. Cambiano due abbreviazioni (`ad` è `advance`,
   `mi` è `mission`) e nell'aiuto i comandi psionici stanno in fondo al gruppo «Abilità»; nella scelta di classe le combinazioni con `psi` seguono le altre.
+- Guide «Come si fa» per un mob, un oggetto, una magia e un comando (`docs/howto/`), con i passi di `pachimud new` e gli errori più comuni di `validate`.
 - Comandi in YAML: il campo `category` (1-13) dice la categoria dell'elenco `comandi` senza nominare il comando in `command/catalog.py`.
 
 ### Corretto

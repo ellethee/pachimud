@@ -75,6 +75,10 @@ nav:
       - Scelte di progetto: scelte-di-progetto.md
   - Come si fa:
       - Una classe nuova: howto/classe.md
+      - Un mob nuovo: howto/mob.md
+      - Un oggetto nuovo: howto/oggetto.md
+      - Una magia nuova: howto/abilita.md
+      - Un comando nuovo: howto/comando.md
       - Un'estensione: howto/estensione.md
       - Portare un mondo da Diku: howto/diku.md
   - Contenuti:

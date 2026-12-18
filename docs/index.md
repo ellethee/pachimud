@@ -21,6 +21,7 @@ cp .env.example .env && docker compose up -d --build
 - **[Contenuti](contenuti.md)**: scrivere zone, classi e abilità e controllarle con `pachimud validate`.
 - **[Estensioni](estendere.md)**: aggiungere comandi, incantesimi e regole in Python. Quelle già pronte (clan, mercato, mercenari...) sono nel
   [catalogo](catalogo-estensioni.md).
-- **Come si fa**, passo per passo: [una classe nuova](howto/classe.md), [un'estensione](howto/estensione.md),
+- **Come si fa**, passo per passo: [una classe](howto/classe.md), [un mob](howto/mob.md), [un oggetto](howto/oggetto.md),
+  [una magia](howto/abilita.md), [un comando](howto/comando.md), [un'estensione](howto/estensione.md),
   [portare un mondo da Diku](howto/diku.md).
 - **[Rilasci](rilascio.md)** e **[Changelog](changelog.md)**.

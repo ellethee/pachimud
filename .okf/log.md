@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: docs/howto/ has four more pages (mob, oggetto, abilita, comando), built on `pachimud new` and checked with `validate --strict`.
 * **Update**: new concept modules/extra-psionic.md (class Psionico and mental powers moved to an extension); balance.yaml (core numbers) and command `category` field.
 
 ## 2026-12-15
