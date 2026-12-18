@@ -119,7 +119,7 @@ def test_relative_content_paths_follow_the_config_file(tmp_path: Path, monkeypat
     conf = tmp_path / "conf"
     conf.mkdir()
     cfg = conf / "pachimud.yaml"
-    cfg.write_text("definition_path: defs\nextra_definition_paths: [more, /abs/elsewhere]\n")
+    cfg.write_text("start_room: 1\ndefinition_path: defs\nextra_definition_paths: [more, /abs/elsewhere]\n")
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     monkeypatch.chdir(elsewhere)

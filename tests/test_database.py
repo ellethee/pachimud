@@ -44,19 +44,19 @@ def test_database_url_expands_environment_variables(monkeypatch) -> None:
     from pachimud.config.schema.pachimud import PachimudConfig
 
     monkeypatch.setenv("PG_PASSWORD", "s3cret")
-    cfg = PachimudConfig(database_url="postgresql+asyncpg://u:${PG_PASSWORD}@localhost/pachimud")
+    cfg = PachimudConfig(start_room=1, database_url="postgresql+asyncpg://u:${PG_PASSWORD}@localhost/pachimud")
     assert cfg.database_url == "postgresql+asyncpg://u:s3cret@localhost/pachimud"
     monkeypatch.delenv("PG_PASSWORD")
     with pytest.raises(ValueError, match="PG_PASSWORD"):
-        PachimudConfig(database_url="postgresql+asyncpg://u:${PG_PASSWORD}@localhost/pachimud")
+        PachimudConfig(start_room=1, database_url="postgresql+asyncpg://u:${PG_PASSWORD}@localhost/pachimud")
 
 
 def test_asyncpg_url_accepts_libpq_sslmode() -> None:
     from pachimud.config.schema.pachimud import PachimudConfig
 
-    cfg = PachimudConfig(database_url="postgresql+asyncpg://u@/db?host=/var/run/postgresql&sslmode=disable")
+    cfg = PachimudConfig(start_room=1, database_url="postgresql+asyncpg://u@/db?host=/var/run/postgresql&sslmode=disable")
     assert cfg.database_url == "postgresql+asyncpg://u@/db?host=/var/run/postgresql&ssl=disable"
-    assert "sslmode" in PachimudConfig(database_url="postgresql://u@/db?sslmode=disable").database_url  # altri driver: invariato
+    assert "sslmode" in PachimudConfig(start_room=1, database_url="postgresql://u@/db?sslmode=disable").database_url  # altri driver: invariato
 
 
 def _sample_source(tmp_path: Path) -> str:

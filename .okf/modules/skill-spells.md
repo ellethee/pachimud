@@ -23,7 +23,7 @@ Importati tutti insieme da `handlers.load_builtin_handlers()` (la prima volta ch
 | `utility_spells.py` | `chain_lightning`, `know_alignment`, `detect_poison`, `turn_undead`, `calm`; oggetto: `enchant_armor` |
 | `object_spells.py` | `create_food`, `goodberry`, `light`, `continual_light`; oggetto: `create_water`, `enchant_weapon`, `identify`, `locate_object` (`OBJ_WORLD`), `dispel_magic_object` |
 | `conjuring.py` | `conjure_elemental` (pietre come componenti; vnum di mob e pietre in `conjures:` nel YAML della magia), `golem`; oggetto: `animate_dead`; helper `no_summon` |
-| `travel.py` | `teleport`, `word_of_recall`, `summon`, `portal`, `succor`, `astral_walk`; `make_portal`, `make_recall_scroll`, `_find_world` (usata da `casting._target` per `CHAR_WORLD`) |
+| `travel.py` | `teleport`, `word_of_recall`, `summon`, `portal`, `succor`, `astral_walk` (la stanza e' `balance.zone.astral_entrance`, vuota = nessun piano astrale); `make_portal`, `make_recall_scroll`, `_find_world` (usata da `casting._target` per `CHAR_WORLD`) |
 | (estensione `psionic`, `extras/psionic/powers.py`) | (usati con `mind '<potere>'`) `disintegrate`, `telekinesis`, `cell_adjustment`, `chameleon`, `psi_strength`, `psychic_crush`, `ultra_blast` |
 | `drain.py` | `energy_drain` (toglie un livello a un giocatore; a un mob livello di PF/esperienza che va a chi lancia; immunita' = flag `NEGATIVE`) |
 | `polymorph.py` | `polymorph_self`; `form_proto`, `form_name`, `load_forms` (forme in `definitions/tables/polymorph.yaml`) |

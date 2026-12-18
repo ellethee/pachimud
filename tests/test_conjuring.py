@@ -1,10 +1,12 @@
 """conjure elemental, golem, animate dead, servitori, portal, succor, astral walk e il terremoto di zona."""
 
+import pytest
 from fakes import NS
 from typing import Any
 
 from pachimud.character.ability_tables import AbilityTables
 from pachimud.character.character import Character
+from pachimud.config.balance import balance
 from pachimud.command.movement import enter
 from pachimud.mob.mob import Mob
 from pachimud.object.damage import decay_scraps
@@ -123,7 +125,8 @@ def test_succor_da_una_pergamena_di_ritorno(fake_world: Any) -> None:
     assert scroll.vnum == RECALL_SCROLL_VNUM and getattr(scroll.proto, "spells", None) == ["word_of_recall"] and Object.from_json(scroll.to_json(), lambda v: (_ for _ in ()).throw(ValueError(v))).vnum == scroll.vnum
 
 
-def test_astral_walk_porta_il_gruppo_nel_piano_astrale(fake_world: Any) -> None:
+def test_astral_walk_porta_il_gruppo_nel_piano_astrale(fake_world: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """L'ingresso del piano astrale e' `balance.zone.astral_entrance`: senza (il valore di serie) la magia non arriva."""
     world, here, there, pg = _setup(fake_world)
     pg2 = Character(srv=world, name="Compagno", level=5, hit_points_current=10, hit_points_max=10)
     pg2.room = here
@@ -132,6 +135,9 @@ def test_astral_walk_porta_il_gruppo_nel_piano_astrale(fake_world: Any) -> None:
     world.room = lambda vnum: {1: here, 2: there, 2701: astral}.get(vnum, VOID_ROOM)
     pg.grouped = pg2.grouped = True
     pg.followers.append(pg2)
+    run_handler(spell("astral_walk"), pg, pg, 30)
+    assert pg.room is here  # nessun piano astrale configurato
+    monkeypatch.setattr(balance.zone, "astral_entrance", 2701)
     pg2.following = pg
     here.flags = ["NO_ASTRAL"]
     run_handler(spell("astral_walk"), pg, pg, 30)

@@ -156,7 +156,7 @@ def test_a_clean_zone_has_no_new_warnings(tmp_path: Path) -> None:
 def test_the_config_carries_the_validate_section() -> None:
     from pachimud.config.schema.pachimud import PachimudConfig
 
-    cfg = PachimudConfig.model_validate({"database_url": "sqlite:///x.db", "validate": {"ignore": ["exit-one-way"], "style": {"short_max": 30}}})
+    cfg = PachimudConfig.model_validate({"start_room": 1, "database_url": "sqlite:///x.db", "validate": {"ignore": ["exit-one-way"], "style": {"short_max": 30}}})
     assert cfg.content_validate == {"ignore": ["exit-one-way"], "style": {"short_max": 30}}
     assert ValidateOptions.model_validate(cfg.content_validate).style.short_max == 30
-    assert PachimudConfig(database_url="sqlite:///x.db").content_validate == {}
+    assert PachimudConfig(start_room=1, database_url="sqlite:///x.db").content_validate == {}

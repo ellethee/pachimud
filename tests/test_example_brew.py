@@ -52,7 +52,7 @@ def srv(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Any]:
     from pachimud.server.pachimud_server import PachimudServer
 
     cfg = tmp_path / "cfg.yaml"
-    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{ROOT / 'definitions'}'\nextensions: ['pachimud.packs.classic', '{PACK}:brew_esempio']\n")
+    cfg.write_text(f"start_room: 400001\ndatabase_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{ROOT / 'definitions'}'\nextensions: ['pachimud.packs.classic', '{PACK}:brew_esempio']\n")
     monkeypatch.setattr(sys, "path", list(sys.path))
     with isolated():
         yield PachimudServer(cfg)

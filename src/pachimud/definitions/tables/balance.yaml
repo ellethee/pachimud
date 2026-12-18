@@ -192,6 +192,8 @@ quest:
 shop:
   max_bunch: 9
 
-# Il conto alla rovescia di una zona parla ogni `countdown_step` pulse.
+# Il conto alla rovescia di una zona parla ogni `countdown_step` pulse; `astral_entrance` e' la stanza d'ingresso del piano astrale
+# (`astral_walk`): il nucleo non ha zone, quindi vuota (nessun piano astrale) finche' un mondo non scrive il vnum.
 zone:
   countdown_step: 15
+  astral_entrance: null

@@ -35,6 +35,10 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- `start_room` non ha piu' un valore di serie (era 400001, la stanza della zona di prova): e' obbligatoria in `pachimud.yaml`, e senza la
+  configurazione non si carica. L'ingresso del piano astrale non e' piu' la stanza 2701 scritta nel codice: e' `zone.astral_entrance` di
+  `tables/balance.yaml`, vuoto nel nucleo (`astral_walk` dice che non si arriva), e `validate` controlla che la stanza esista. Un mondo con la
+  stanza 2701 deve scrivere `zone: {astral_entrance: 2701}`.
 - Il calendario non e' piu' nel codice: ore, giorni, mesi e settimana, i mesi con una frase d'inizio, le stagioni, alba e tramonto per mese, i mesi
   caldi e quelli di bassa pressione stanno in `tables/calendar.yaml` (un mondo con l'anno di 12 mesi lo scrive li'). Il modello rifiuta un calendario
   incoerente e `validate` avvisa se mancano i testi `weather.months.N`, `weather.month.N` o `weather.weekdays.N`. `character.body.SECS_PER_YEAR`

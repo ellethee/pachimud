@@ -13,7 +13,7 @@ from test_combat import mob
 def test_corpses_of_different_victims_are_not_grouped(fake_world: Any) -> None:
     """I cadaveri hanno lo stesso vnum: si raggruppano solo quelli con lo stesso nome."""
     world, _, _ = fake_world
-    manager = SimpleNamespace(cfg=PachimudConfig())
+    manager = SimpleNamespace(cfg=PachimudConfig(start_room=1))
     room = Room(vnum=1, name="Piazza", zone=Zone(name="Z", vnum=7), manager=manager)
     viewer = mob(world, room)
     room.objects_present.extend(make_corpse_object(name, "x", 5) for name in ("Anna", "un topo", "un topo"))

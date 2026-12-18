@@ -610,6 +610,18 @@
           "minimum": 1,
           "title": "Countdown Step",
           "type": "integer"
+        },
+        "astral_entrance": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Astral Entrance"
         }
       },
       "required": [

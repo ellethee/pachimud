@@ -276,6 +276,8 @@ class ZoneSection(BaseModel):
 
     countdown_step: int = Field(ge=1)
     """Ogni quanti pulse parla il conto alla rovescia."""
+    astral_entrance: int | None = None
+    """La stanza d'ingresso del piano astrale (`astral_walk`); senza, la magia dice che non si arriva. `validate` controlla che esista."""
 
 
 class Balance(BaseModel):

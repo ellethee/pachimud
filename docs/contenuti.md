@@ -386,7 +386,7 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
   (tiro salvezza degli oggetti per tipo e danno), `memorize_times` e `memorize_beyond_divisor`, `blessing_steps` (le magie di `blessing`),
   `golem_armor` (i sei pezzi del golem e il peso della loro CA), e i numeri di gioco a gruppi: `character` (eta' iniziale, pratiche, bisogni, veleno),
   `alignment` (soglie buono/malvagio), `bank`, `mail`, `rent` (pensione e oggetti rari per livello), `movement`, `channels`, `skills`, `combat`,
-  `mobs`, `mounts`, `objects`, `quest`, `shop`, `zone`. Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
+  `mobs`, `mounts`, `objects`, `quest`, `shop`, `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
   uso, quindi un mondo li cambia senza toccare il codice (`bank: {box_price: 500000}` cambia solo il prezzo della cassetta). Una mappa si fonde
   voce per voce (`movement_cost: {MOUNTAIN: 9}` cambia solo la montagna), una lista si sostituisce intera; `validate` controlla i nomi di terreni,
   tipi di oggetto, pezzi e magie.

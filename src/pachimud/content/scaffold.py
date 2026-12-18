@@ -13,7 +13,6 @@ import yaml
 from pydantic import BaseModel
 from pydantic_core import PydanticUndefined
 
-from pachimud.config.schema.pachimud import PachimudConfig
 
 from .report import Index
 from pachimud.character.race.schema.loader_race import LoaderRace
@@ -256,14 +255,14 @@ resets:
 # --- mondo di partenza ------------------------------------------------------------------------------------------------
 
 _WORLD_START = 3001
-"""La `start_room` della configurazione che `new world` scrive quando non ce n'e' una."""
+"""La stanza di partenza che `new world` propone quando la configurazione non c'e' (o non dice la sua `start_room`)."""
 
 
 def _world(zone_id: str, into: Path, index: Index, name: str | None, force: bool, config: Path | None, start_room: int | None) -> Plan:
     """Una zona con tre stanze collegate, la prima alla `start_room` della configurazione; se `config` non esiste scrive anche quella,
     minima e con SQLite. Una configurazione che c'e' gia' non si tocca mai."""
     new_config = config is not None and not config.exists()
-    start = _WORLD_START if new_config else start_room or PachimudConfig.model_fields["start_room"].default
+    start = _WORLD_START if new_config else start_room or _WORLD_START
     if start in index.rooms and not force:
         raise ScaffoldError(f"la stanza di partenza {start} esiste gia' ({index.rooms[start]}): il mondo c'e' gia', per un'altra zona usa `pachimud new zone`")
     bottom = start // 100 * 100

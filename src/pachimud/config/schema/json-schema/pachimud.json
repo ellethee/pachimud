@@ -616,7 +616,6 @@
       "type": "string"
     },
     "start_room": {
-      "default": 400001,
       "title": "Start Room",
       "type": "integer"
     },
@@ -743,6 +742,9 @@
       "type": "object"
     }
   },
+  "required": [
+    "start_room"
+  ],
   "title": "PachimudConfig",
   "type": "object"
 }

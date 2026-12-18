@@ -17,7 +17,7 @@ from pachimud.zone.zone import Zone
 @pytest.fixture
 def square(monkeypatch: pytest.MonkeyPatch) -> Room:
     """Una piazza caricata, con un'uscita a est verso la locanda: stanza di un'altra zona (`max_level` 10), ancora da caricare."""
-    manager = ZoneManager(srv=NS(cfg=PachimudConfig()))
+    manager = ZoneManager(srv=NS(cfg=PachimudConfig(start_room=1)))
     manager.zones = {1: Zone(vnum=1, bottom_vnum=1, top_vnum=99), 2: Zone(vnum=2, bottom_vnum=100, top_vnum=199, max_level=10)}
 
     def load_zone(self: ZoneManager, zone: Zone) -> Zone:

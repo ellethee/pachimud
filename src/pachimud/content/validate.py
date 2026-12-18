@@ -38,6 +38,7 @@ import yaml
 from pydantic import BaseModel, ValidationError
 
 from pachimud.config import tables
+from pachimud.config.balance import balance
 from pachimud.config.layers import load_layered
 from pachimud.config.loader import YamlLoader
 from pachimud.config.paths import PACKAGED_DEFINITIONS
@@ -192,6 +193,9 @@ def _validate(
         tablecheck.check_tables(report, roots, {"languages": sorted(catalogs), "catalogs": catalogs, "races": races, "classes": classes, "skills": skills})
         forms = [f for root in roots for f in _forms(root)]
         zones = worldcheck.check_zones(report, roots, races, classes, skills, forms, inert, start_room, options or ValidateOptions())
+        astral = balance.zone.astral_entrance
+        if astral is not None and astral not in report.index.rooms and not worldcheck.in_prototype_zone(zones, astral):
+            report.add(ERROR, "table-invalid", f"balance.zone.astral_entrance: nessuna stanza con vnum {astral}")
         _check_required(report, roots, skills)
         _check_texts(report, roots)
         commandcheck.check_commands(report, roots, catalogs, set(_social_names(roots)))

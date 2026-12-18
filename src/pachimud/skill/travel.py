@@ -1,7 +1,7 @@
 """Magie di spostamento: teleport, summon e word of recall.
 
 Anche `portal`, `succor` e `astral walk`: il portale e la pergamena sono oggetti creati dal codice (`make_portal`,
-`make_recall_scroll`), il piano astrale e' contenuto (stanza 2701).
+`make_recall_scroll`), il piano astrale e' contenuto (`balance.zone.astral_entrance`).
 
 shortcut: niente piani astrali ; il richiamo porta alla `hometown` del personaggio (la stanza d'ingresso in gioco) o alla `start_room` se manca."""
 
@@ -15,6 +15,7 @@ from pachimud.character.creature import is_mob
 from pachimud.character.enums import Position
 from pachimud.character.preferences import is_on
 from pachimud.character.saving import LOW_IMMORTAL, max_level, saves_spell
+from pachimud.config.balance import balance
 from pachimud.fight.combat import can_fight, everyone, set_fighting, set_wait, violence_pulses
 from pachimud.object.object import make_portal, make_recall_scroll
 from pachimud.zone.room.flag_helpers import room_has_flag
@@ -134,10 +135,6 @@ def summon(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -
     set_wait(caster, violence_pulses(caster))
 
 
-ASTRAL_ENTRANCE = 2701
-"""La stanza d'ingresso del piano astrale: e' contenuto delle zone."""
-
-
 @spell_handler("portal")
 def portal(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -> None:
     """Un portale nebbioso nella stanza porta alla stanza di `victim` per `livello / 5` tick."""
@@ -165,14 +162,15 @@ def succor(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
 @spell_handler("astral_walk")
 def astral_walk(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """Chi lancia e il suo gruppo (se non combattono) passano nel piano astrale."""
-    destination = caster.srv.room(ASTRAL_ENTRANCE)
+    entrance = balance.zone.astral_entrance
+    destination = caster.srv.room(entrance) if entrance is not None else None
     if getattr(caster.srv, "noastral", False):
         _say(skill, caster, "shifting")
-    elif "NO_ASTRAL" in _flags(caster.room) or destination is None or destination.is_void:
+    elif "NO_ASTRAL" in _flags(caster.room) or entrance is None or destination is None or destination.is_void:
         _say(skill, caster, "no_reach")
     else:
         for who in [caster, *_group_mates(caster)]:
             if who.fighting is None and (not who.is_mob or who.grouped and caster.grouped):
                 _echo(skill, who, "fade_out")
-                who.move_to_room(ASTRAL_ENTRANCE)
+                who.move_to_room(entrance)
                 _echo(skill, who, "fade_in")

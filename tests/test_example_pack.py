@@ -54,7 +54,7 @@ def config(tmp_path: Path) -> Path:
     """`pachimud.yaml` di prova: i contenuti del repo e il pacchetto con una riga sola in `extensions` (percorso:modulo): ne' PYTHONPATH
     ne' `extra_definition_paths`, i contenuti li dichiara il pacchetto stesso (`definitions_path`)."""
     cfg = tmp_path / "cfg.yaml"
-    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{ROOT / 'definitions'}'\n"
+    cfg.write_text(f"start_room: 400001\ndatabase_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{ROOT / 'definitions'}'\n"
                    f"extensions: [pachimud.packs.classic, '{PACK}:pacco_esempio']\n")
     return cfg
 

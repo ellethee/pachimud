@@ -499,7 +499,7 @@ def test_l_interruttore_spegne_tutti_i_comportamenti(world: Any, monkeypatch: An
 def test_la_configurazione_ha_i_mob_vivi_accesi_di_default() -> None:
     cfg = MobsConfig()
     assert (cfg.alive, cfg.wander, cfg.home_return, cfg.scavenge, cfg.assist, cfg.better_weapon) == (True,) * 6
-    assert PachimudConfig.model_validate({"database_url": "sqlite+aiosqlite://", "mobs": {"alive": False}}).mobs.alive is False
+    assert PachimudConfig.model_validate({"start_room": 1, "database_url": "sqlite+aiosqlite://", "mobs": {"alive": False}}).mobs.alive is False
 
 
 def test_un_mob_rotto_non_ferma_gli_altri(world: Any, monkeypatch: Any) -> None:

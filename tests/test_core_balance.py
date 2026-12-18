@@ -72,6 +72,28 @@ def test_validate_controlla_i_nomi_del_bilanciamento(tmp_path: Path) -> None:
     assert any("bank_fees" in m for m in messages)
 
 
+def test_la_stanza_astrale_viene_dal_mondo_e_validate_la_cerca(tmp_path: Path) -> None:
+    """Il nucleo non ha un piano astrale (`astral_entrance` vuota); un mondo che ne scrive uno senza stanza ha un errore."""
+    assert balance.zone.astral_entrance is None
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text("zone: {astral_entrance: 987654}\n")
+    report = validate_content([PACKAGED_DEFINITIONS, tmp_path])
+    assert any("astral_entrance" in i.message and "987654" in i.message for i in report.issues if i.level == "error")
+    assert not any("astral_entrance" in i.message for i in validate_content([PACKAGED_DEFINITIONS]).issues)
+
+
+def test_la_configurazione_vuole_la_stanza_iniziale() -> None:
+    """`start_room` non ha un valore di serie: senza, la configurazione non si carica."""
+    import pytest
+    from pydantic import ValidationError
+
+    from pachimud.config.schema.pachimud import PachimudConfig
+
+    with pytest.raises(ValidationError, match="start_room"):
+        PachimudConfig.model_validate({})
+    assert PachimudConfig.model_validate({"start_room": 7}).start_room == 7
+
+
 def test_score_mostra_lo_stesso_bonus_forza_che_applica_il_combattimento() -> None:
     """Con Forza 19 il combattimento da +3 al colpire e +7 al danno (`str_tohit`/`str_todam`): `stat` mostra quelli, non una tabella a parte."""
     player = NS(t=lambda key, **kw: f"{key} {kw}")

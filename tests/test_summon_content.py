@@ -17,7 +17,7 @@ def fresh_server(tmp_path: Path):
 
     cfg = tmp_path / "cfg.yaml"
     (tmp_path / "empty").mkdir()
-    cfg.write_text(f"database_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{tmp_path / 'empty'}'\nextensions: [pachimud.packs.classic]\n")
+    cfg.write_text(f"start_room: 400001\ndatabase_url: 'sqlite+aiosqlite:///{tmp_path / 'x.db'}'\ndefinition_path: '{tmp_path / 'empty'}'\nextensions: [pachimud.packs.classic]\n")
     srv = PachimudServer(cfg)
     srv.zone_manager.load_zones()
     return srv

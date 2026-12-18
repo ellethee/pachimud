@@ -267,7 +267,8 @@ class PachimudConfig(BaseModel):
     `${VARIABILE}` si espande dall'ambiente, cosi' le password non stanno nel file."""
     reports_dir: str = "reports"
     """Cartella dove `bug`, `idea` e `typo` accodano le segnalazioni dei giocatori (`<tipo>.txt`)."""
-    start_room: int = 400001
+    start_room: int
+    """La stanza in cui entrano i personaggi nuovi e in cui rinascono: deve esistere nel tuo mondo (`pachimud validate`). Non ha un valore di serie."""
     room_name_color: str = "C"
     room_description_color: str = "snow"
     pulse_ms: int = Field(default=250, gt=0)  # durata di un pulse (4 al secondo)

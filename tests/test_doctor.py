@@ -23,7 +23,7 @@ WORLD = Path(__file__).parent.parent / "definitions"
 
 def cfg_file(tmp_path: Path, **extra: object) -> Path:
     """Una configurazione minima su un database SQLite del test, con il mondo di prova del repository."""
-    values = {"database_url": f"sqlite+aiosqlite:///{tmp_path / 'g.db'}", "definition_path": str(WORLD), "host": "127.0.0.1", "port": 0, "extensions": ["pachimud.packs.classic"],
+    values = {"start_room": 400001, "database_url": f"sqlite+aiosqlite:///{tmp_path / 'g.db'}", "definition_path": str(WORLD), "host": "127.0.0.1", "port": 0, "extensions": ["pachimud.packs.classic"],
               "logging": {"file": str(tmp_path / "app.log")}, "reports_dir": str(tmp_path / "reports"), **extra}
     path = tmp_path / "pachimud.yaml"
     path.write_text(yaml.safe_dump(values), encoding="utf-8")
