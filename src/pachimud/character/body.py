@@ -15,13 +15,6 @@ BODY_BY_SIZE: dict[SizeType, tuple[int, int]] = {
 }
 """Altezza (cm) e peso (kg) medi per taglia."""
 
-# (tohit, todam) di `str_app` di ROM, per forza 0-25
-STR_BONUS = (
-    (-5, -4), (-5, -4), (-3, -2), (-3, -1), (-2, -1), (-2, -1), (-1, 0), (-1, 0), (0, 0), (0, 0),
-    (0, 0), (0, 0), (0, 0), (0, 0), (0, 1), (1, 1), (1, 2), (2, 3), (2, 3), (3, 5),
-    (3, 6), (4, 7), (4, 8), (5, 9), (6, 10), (7, 11),
-)  # fmt: skip
-
 START_AGE = 17
 SECS_PER_YEAR = 24 * 35 * 17 * 60
 """Un anno di gioco: 17 mesi da 35 giorni da 24 ore, con l'ora di gioco di un minuto (come ROM)."""
@@ -32,11 +25,6 @@ def random_body(size: SizeType, rng: random.Random | None = None) -> tuple[int, 
     rng = rng or random.Random()
     height, weight = BODY_BY_SIZE[size]
     return round(height * rng.uniform(0.9, 1.1)), round(weight * rng.uniform(0.9, 1.1))
-
-
-def hit_damage_bonus(strength: int) -> tuple[int, int]:
-    """Bonus a colpire e al danno dalla forza; una forza fuori scala vale come il limite piu' vicino."""
-    return STR_BONUS[max(0, min(strength, len(STR_BONUS) - 1))]
 
 
 def age_years(played_seconds: int) -> int:

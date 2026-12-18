@@ -1,0 +1,71 @@
+"""I numeri di bilanciamento del nucleo (`definitions/tables/balance.yaml`): valori di serie, un mondo li cambia, `validate` ne controlla i nomi."""
+
+from pathlib import Path
+
+from fakes import NS
+
+from pachimud.character.ability_tables import load_ability_tables
+from pachimud.character.banking import transfer_fee
+from pachimud.character.carry import can_carry_weight
+from pachimud.character.character import Character
+from pachimud.command.stats import stat_lines
+from pachimud.config import tables
+from pachimud.config.balance import ItemSave, balance
+from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.content import validate_content
+from pachimud.fight.combat import tables as ability_tables
+from pachimud.zone.room.enums import SectorType
+
+
+def test_i_valori_di_serie() -> None:
+    """Quello che era scritto in Python vale ancora: carico, commissioni, tiri salvezza degli oggetti, memorizzazione."""
+    assert balance.carry(8) == 100 and balance.carry(99) == balance.carry(25) == 500
+    assert can_carry_weight(8, 10) == 100 * 10 + 10 * 25
+    assert transfer_fee(5_000, same_profile=False) == 0 and transfer_fee(100_000, same_profile=True) == 2_000 and transfer_fee(20_000_000, same_profile=False) == 1_000_000
+    assert balance.item_save("ARMOR").against(5) == 13 and balance.item_save("LIGHT").against(1) == 15
+    assert balance.item_save("BOAT").against(2) == balance.item_save_default  # un tipo che la tabella non elenca
+    assert [balance.memorize_per_spell(n) for n in (1, 4, 50, 51, 60)] == [3, 4, 12, 17, 20]
+    assert set(balance.movement_cost) == set(SectorType.__members__)
+
+
+def test_un_mondo_cambia_solo_le_sezioni_che_scrive(tmp_path: Path) -> None:
+    """Una mappa si fonde voce per voce, una lista si sostituisce intera; poi tornano i valori di serie."""
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text("movement_cost: {MOUNTAIN: 9}\nbank_fees:\n  - {up_to: null, same: 1, other: 1}\n")
+    before = tables.current_roots()
+    try:
+        tables.apply_tables([PACKAGED_DEFINITIONS, tmp_path])
+        assert balance.movement_cost["MOUNTAIN"] == 9 and balance.movement_cost["FOREST"] == 3
+        assert transfer_fee(100_000, same_profile=True) == 1_000
+        assert balance.carry(8) == 100  # le altre sezioni restano
+    finally:
+        tables.apply_tables(before)
+    assert balance.movement_cost["MOUNTAIN"] == 6 and transfer_fee(100_000, same_profile=True) == 2_000
+
+
+def test_validate_controlla_i_nomi_del_bilanciamento(tmp_path: Path) -> None:
+    """Un terreno, un tipo di oggetto o un pezzo di golem che non esistono, e scaglioni che non crescono, sono errori."""
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text(
+        "movement_cost: {LAVA: 3}\nitem_saves:\n  SPADA: {fire: 1, cold: 1, elec: 1, blow: 1, acid: 1}\ngolem_armor: {TESTA: 1}\n"
+        "bank_fees:\n  - {up_to: 100, same: 1, other: 1}\n  - {up_to: 50, same: 1, other: 1}\n  - {up_to: null, same: 1, other: 1}\n")
+    report = validate_content([PACKAGED_DEFINITIONS, tmp_path])
+    messages = [i.message for i in report.issues if i.level == "error"]
+    assert any("'LAVA'" in m for m in messages) and any("'SPADA'" in m for m in messages) and any("'TESTA'" in m for m in messages)
+    assert any("bank_fees" in m for m in messages)
+
+
+def test_score_mostra_lo_stesso_bonus_forza_che_applica_il_combattimento() -> None:
+    """Con Forza 19 il combattimento da +3 al colpire e +7 al danno (`str_tohit`/`str_todam`): `stat` mostra quelli, non una tabella a parte."""
+    player = NS(t=lambda key, **kw: f"{key} {kw}")
+    ch = Character(name="Pachi", player=player, strength=19)
+    ch.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS]))
+    lines = stat_lines(ch, ch)
+    assert (ability_tables(ch).tohit(19), ability_tables(ch).todam(19)) == (3, 7)
+    assert any("'hit': 3" in line and "'damage': 7" in line for line in lines), lines
+
+
+def test_il_tiro_salvezza_di_un_oggetto_ha_cinque_danni() -> None:
+    """`against` legge fuoco, freddo, elettricita', colpo e acido nell'ordine dei tipi di danno 1-5."""
+    save = ItemSave(fire=1, cold=2, elec=3, blow=4, acid=5)
+    assert [save.against(n) for n in range(1, 6)] == [1, 2, 3, 4, 5]

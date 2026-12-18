@@ -354,12 +354,17 @@ dichiarata), `min_level` / `max_level` (1-70, rifiutano `wear`/`wield`/`hold`), 
 **Settore** — `sector_type` di una stanza (nome di `SectorType`, valori numerici fissi): `INSIDE`=0 `CITY` `FIELD` `FOREST` `HILLS` `MOUNTAIN`
 `WATER_SWIM` `WATER_NOSWIM` `FLYING` `UNDERWATER` `DESERT` `TREE` `DARKCITY`=12, `CLOUD`=13 (nuvola: si arriva
 anche senza volare, ma si cade nella stanza dell'uscita `down` con 3d6 danni), `TUNDRA`=14, `FORTRESS`=15, `ICE_WATER`=16 (acqua ghiacciata,
-non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`MOVEMENT_LOSS`): 2 4 2 6 3 5 nell'ordine, senza altre regole di terreno.
+non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement_cost` di `tables/balance.yaml`): 2 4 2 6 3 5 nell'ordine, senza altre regole di terreno.
 
 **Tabelle** — `tables/` (nessun id: uno strato sostituisce il file o la voce con lo stesso nome):
 
 - `ability_scores.yaml`: mappa `nome tabella -> lista di 26 numeri` (indice = punteggio 0-25): `con_hp int_memorize wis_practices int_learn str_tohit
   str_todam dex_defensive dex_reaction dex_miss_att backstab_mult`... Gli strati si fondono per nome di tabella.
+- `balance.yaml`: i numeri di bilanciamento del nucleo (`config/balance.py`): `str_carry` (peso trasportabile per Forza), `movement_cost` (costo di
+  un passo per terreno, per nome di `SectorType`), `bank_fees` (scaglioni della commissione sugli accrediti), `item_saves` e `item_save_default`
+  (tiro salvezza degli oggetti per tipo e danno), `memorize_times` e `memorize_beyond_divisor`, `blessing_steps` (le magie di `blessing`),
+  `golem_armor` (i sei pezzi del golem e il peso della loro CA). Una mappa si fonde voce per voce (`movement_cost: {MOUNTAIN: 9}` cambia solo
+  la montagna), una lista si sostituisce intera; `validate` controlla i nomi di terreni, tipi di oggetto, pezzi e magie.
 - `liquids.yaml`: `{id: {drunk, full, thirst, names: {lingua: nome}}}`; un id nuovo si aggiunge, uno esistente si sostituisce.
 - `polymorph.yaml`: lista di `{name, level, vnum}` (il vnum deve essere un mob esistente: `polymorph-form-missing`).
 - `poses.yaml`: lista di `{level, messages: {lingua: {classe: {poser, room}}}}`.

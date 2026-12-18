@@ -22,7 +22,8 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 | `config/schema/pachimud.py` | modello della configurazione | `PachimudConfig` e sotto-modelli: `LivectlConfig`, `MobsConfig`, `MobSavingThrowsConfig`, `PerformanceConfig`, `TriggersConfig`, `InvasionsConfig`, `MountsConfig`, `SecurityConfig`, `MsspConfig`, `ProtocolsConfig`, `LlmConfig` |
 | `config/loader.py` | lettura del file | `load_pachimud_config`, `read_raw_config`, `ConfigError`, `load_yaml`, `rebase_paths` |
 | `config/layers.py` | strati di definizioni | `deep_merge`, `load_layered` |
-| `config/tables.py` | cataloghi `definitions/tables/*.yaml` | `register`, `apply_tables`, `read`, `parse`, `trial`, `current_roots`, `MODELS` |
+| `config/tables.py` | cataloghi `definitions/tables/*.yaml` | `register`, `settings`, `apply_tables`, `read`, `parse`, `trial`, `current_roots`, `MODELS` |
+| `config/balance.py` | numeri di bilanciamento del nucleo (`tables/balance.yaml`) | `Balance`, `balance` (istanza in vigore: carico, costo di movimento, commissioni, tiri salvezza degli oggetti, memorizzazione, `blessing`, golem) |
 | `config/yaml_loader.py` | lettore YAML sicuro | `YamlLoader` (chiave doppia = errore) |
 | `config/paths.py` | primo strato | `PACKAGED_DEFINITIONS` |
 | `config/json_schema.py` | JSON Schema degli YAML | `SCHEMAS`, `export_json_schemas`, `DEFAULT_OUT_DIR` |
@@ -45,6 +46,7 @@ Due cose distinte in `config/`: (1) la configurazione del processo (`pachimud.ya
 ## Cataloghi `tables/` (`tables.py`)
 - Un modulo che usa un catalogo chiama `register(nome, ModelloPydantic, installa)`: legge subito gli strati correnti, valida e chiama `installa` (aggiorna dict/liste **sul posto**: chi li ha importati vede i valori nuovi).
 - `apply_tables(roots)` (chiamata da `PachimudServer.__init__` e dalle ricariche) rilegge tutto: tutto-o-niente, se un file e' errato restano i valori di prima. `trial(roots, on_error)` applica per un blocco e ripristina (usato da `validate`). Letture in cache per (percorso, mtime).
+- `settings(nome, Modello, cartella)` e' per i numeri di gioco: ritorna un'istanza aggiornata sul posto (estensioni: `extras/<e>/balance.py`; nucleo: `config/balance.py`).
 - I cataloghi si controllano con `content/tablecheck.py`; gli schemi di tutti i `MODELS` finiscono in `table-<nome>.json`.
 
 ## JSON Schema (`json_schema.py`)

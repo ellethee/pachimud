@@ -14,6 +14,7 @@ from pachimud.character.enums import Position
 from pachimud.character.equipment import unequip
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.saving import is_immortal, max_level, saves_spell
+from pachimud.config.balance import balance
 from pachimud.character.soundproof import apply_soundproof
 from pachimud.fight.combat import (
     attackers, check_peaceful, damage, flee, hit_or_miss, learn_from_mistake, set_fighting, set_wait, stop_fighting, tables,
@@ -309,14 +310,6 @@ def heroic_cmd(character: Creature, *_: str) -> None:
         ch.message(ch.t("skill:heroic_rescue.errors.nobody"))
 
 
-_BLESSING_STEPS = (  # (il rating deve superare, magia, effetto che se c'e' gia' la salta)
-    (0, "bless", "BLESS"), (1, "armor", "ARMOR"), (4, "strength", "STRENGTH"), (6, "second_wind", None),
-    (14, "true_sight", "TRUE_SIGHT"), (19, "cure_critic", None), (24, "sanctuary", "SANCTUARY"), (29, "heal", None),
-    (34, "remove_poison", None), (34, "remove_paralysis", None), (39, "heal", None),
-)
-"""Cosa dona `blessing` per rating (manca `sense life`, che non c'e' tra le magie)."""
-
-
 @command("blessing")
 def blessing_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> None:
     """Chiedi la benedizione della tua divinita' per un compagno (paladini, una volta ogni tre giorni)."""
@@ -352,9 +345,9 @@ def _bless(ch: Creature, dude: Creature, level: int) -> None:
     if rating == 0:
         ch.message(ch.t("skill:blessing.errors.nobody"))
         return
-    for above, spell, affect in _BLESSING_STEPS:
-        if rating > above and (affect is None or affect not in dude.affects):
-            _cast_free(ch, spell, dude, level)
+    for step in balance.blessing_steps:
+        if rating > step.above and (step.skip_if is None or step.skip_if not in dude.affects):
+            _cast_free(ch, step.spell, dude, level)
     if rating > 44:
         for attr in ("hunger", "thirst"):
             if getattr(dude, attr, -1) != -1:

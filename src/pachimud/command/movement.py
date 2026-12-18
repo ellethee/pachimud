@@ -3,6 +3,7 @@ from logging import getLogger
 from random import randint
 
 from pachimud.character.creature import Creature
+from pachimud.config.balance import balance
 from pachimud.character.preferences import is_on
 from pachimud.character.saving import is_immortal
 from pachimud.character.riding import dismount, is_humanoid, is_rideable, mount_ego_check, ride_check
@@ -28,10 +29,6 @@ log = getLogger(__name__)
 
 GROUP = "movement"
 GROUP_DESCRIPTION = "Movimento"
-MOVEMENT_LOSS = (1, 2, 2, 3, 4, 6, 8, 10, 2, 20, 4, 1, 2, 2, 4, 2, 6, 3, 5, 2)
-"""Costo di movimento per `SectorType` (dentro, citta', campo, foresta, colline, montagna, nuoto, acqua profonda, aria,
-sommerso, deserto, albero, citta' buia); in coda i settori (nuvola, tundra, fortezza, acqua ghiacciata,
-spiaggia, giungla, strada), costi scelti per analogia (nuvola come l'aria, giungla fra foresta e collina, strada come citta')."""
 MOVE_COST = 1
 """Costo minimo di un passo (volo, barca, creature senza terreno)."""
 
@@ -47,7 +44,7 @@ def movement_cost(character: Creature, to_room: "Room") -> int:
     here, there = character.room.sector_type, to_room.sector_type
     if SectorType.WATER_NOSWIM in (here, there) and any(o.proto.object_type == "BOAT" for o in character.inventory):
         return 1
-    return (MOVEMENT_LOSS[here] + MOVEMENT_LOSS[there]) // 2
+    return (balance.movement_cost[SectorType(here).name] + balance.movement_cost[SectorType(there).name]) // 2
 
 
 def terrain_error(character: Creature, to_room: "Room") -> str | None:

@@ -39,11 +39,10 @@ def test_stats_commands_write_lines() -> None:
 
 
 def test_body_and_bonus_helpers() -> None:
-    from pachimud.character.body import SECS_PER_YEAR, age_years, hit_damage_bonus, random_body, tier
+    from pachimud.character.body import SECS_PER_YEAR, age_years, random_body, tier
     from pachimud.character.race.enums import SizeType
 
     assert age_years(2 * SECS_PER_YEAR) == 19
-    assert hit_damage_bonus(99) == hit_damage_bonus(25) and hit_damage_bonus(8) == (0, 0)
     assert tier(-5, (-3, -1, 1, 3)) == "awful" and tier(0, (-3, -1, 1, 3)) == "average" and tier(9, (-3, -1, 1, 3)) == "great"
     height, weight = random_body(SizeType.MEDIUM)
     assert 150 < height < 200 and 60 < weight < 80

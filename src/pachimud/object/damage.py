@@ -10,7 +10,8 @@ from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from pachimud.character.equipment import unequip
-from pachimud.object.enums import ObjectType, ObjectWearPosition
+from pachimud.config.balance import balance
+from pachimud.object.enums import ObjectWearPosition
 from pachimud.object.object import PORTAL_VNUM, SCRAP_VNUM, Object, make_scrap_pile
 
 if TYPE_CHECKING:
@@ -19,13 +20,6 @@ if TYPE_CHECKING:
 
 FIRE, COLD, BLOW, ACID = 1, 2, 4, 5  # 3 e' ELEC: nessuna trappola lo usa
 """`FIRE`..`ACID`: il tipo di danno agli oggetti (indice 1-5 nelle tabelle)."""
-ITEM_SAVE_THROWS = (
-    (15, 2, 10, 10, 10), (19, 2, 16, 2, 7), (11, 2, 2, 13, 9), (7, 2, 2, 10, 8), (6, 2, 2, 7, 13),
-    (10, 10, 10, 10, 10), (10, 10, 10, 10, 10), (6, 2, 2, 7, 13), (6, 2, 2, 7, 13), (7, 6, 2, 20, 5),
-    (10, 10, 10, 10, 10), (10, 10, 10, 10, 10), (10, 10, 10, 10, 10), (10, 10, 10, 10, 10), (19, 2, 2, 16, 7),
-    (7, 6, 2, 20, 5), (6, 2, 2, 7, 13), (6, 3, 2, 3, 10), (6, 2, 2, 7, 13), (11, 2, 2, 13, 9), (7, 2, 2, 10, 8),
-)  # fmt: skip
-"""Per tipo di oggetto (`ObjectType` - 1) e tipo di danno (`FIRE`..`ACID` - 1)."""
 _ELEMENT = {"fire": FIRE, "cold": COLD, "energy": BLOW, "acid": ACID}
 """Danni elementali delle trappole -> tipo di danno agli oggetti."""
 _BLOW_THRESHOLD = {"blunt": 10, "slash": 30}
@@ -48,7 +42,7 @@ def damage_stuff(victim: "Creature", kind: str, amount: int) -> None:
 
 def item_save(obj: Object, dam_type: int) -> bool:
     """L'oggetto resiste al danno `dam_type`? Fragili mai, immuni sempre, resistenti una volta su due
-    in piu'; poi un d20 con gli affect di tiro salvezza dell'oggetto contro `ITEM_SAVE_THROWS`."""
+    in piu'; poi un d20 con gli affect di tiro salvezza dell'oggetto contro `balance.item_saves`."""
     flags = {f.upper() for f in obj.extra_flags}
     if "BRITTLE" in flags:
         return False
@@ -63,9 +57,7 @@ def item_save(obj: Object, dam_type: int) -> bool:
         num += 1
     if num <= 1 or num >= 20:
         return num >= 20
-    index = ObjectType[obj.proto.object_type].value - 1
-    row = ITEM_SAVE_THROWS[index] if index < len(ITEM_SAVE_THROWS) else (10,) * 5  # tipi oltre la tabella: 10
-    return num >= row[dam_type - 1]
+    return num >= balance.item_save(obj.proto.object_type).against(dam_type)
 
 
 def _wear(obj: Object, dam_type: int) -> int:

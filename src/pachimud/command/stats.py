@@ -1,10 +1,11 @@
-from pachimud.character.body import SECS_PER_YEAR, START_AGE, age_years, hit_damage_bonus, tier
+from pachimud.character.body import SECS_PER_YEAR, START_AGE, age_years, tier
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position, Sex
 from pachimud.character.equipment import age_bonus
 from pachimud.command.args import MaybeCritter
 from pachimud.command.registry import command
+from pachimud.fight.combat import tables
 from pachimud.mob.mob import Mob
 
 GROUP = "stats"
@@ -68,7 +69,7 @@ def _wealth(character: Character) -> str:
 @command("attribute")
 def attribute_cmd(character: Character, *_: str) -> None:
     """Carico trasportato e caratteristiche."""
-    hit, damage = hit_damage_bonus(character.strength)
+    hit, damage = tables(character).tohit(character.strength), tables(character).todam(character.strength)
     spell = max(character.intelligence, character.wisdom)
     lines = [
         character.t("commands.stats.attribute.player.color"),
@@ -159,7 +160,7 @@ def stat_lines(viewer: Creature, k: Creature) -> list[str]:
     pc = k if isinstance(k, Character) else None
     kind = "mob" if mob else "pc"
     levels = " ".join(f"{cid}:{lvl}" for cid, lvl in k.levels.items()) or str(k.level)
-    hit, damage = hit_damage_bonus(k.strength)
+    hit, damage = tables(k).tohit(k.strength), tables(k).todam(k.strength)
     lines = [
         t("commands.stats.stat.color"),
         t(f"commands.stats.stat.sex.{Sex(k.sex).name.lower()}")

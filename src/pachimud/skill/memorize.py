@@ -7,14 +7,11 @@ from typing import TYPE_CHECKING
 
 from pachimud.character.classes.abilities import ability_level, defined_classes, levels_with
 from pachimud.character.enums import Position
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
-
-_BY_LEVEL = ((4, 3), (11, 4), (16, 5), (21, 6), (26, 7), (31, 8), (36, 9), (41, 10), (46, 11), (51, 12))
-"""(livello da stregone minore di, volte per incantesimo)."""
-
 
 def sorcerer_level(ch: Creature) -> int:
     """Il livello piu' alto di `ch` fra le classi col libro degli incantesimi (capacita' `spellbook`: lo stregone)."""
@@ -41,7 +38,7 @@ def max_per_spell(ch: Creature) -> int:
     if ch.intelligence > 17:
         bonus += ch.intelligence - 17
     level = sorcerer_level(ch)
-    return next((n + bonus for limit, n in _BY_LEVEL if level < limit), level // 3)
+    return balance.memorize_per_spell(level) + bonus
 
 
 def total_max(ch: Creature) -> int:

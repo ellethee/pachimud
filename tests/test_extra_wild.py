@@ -240,9 +240,9 @@ def test_un_passo_in_diagonale(world: Any, wild: Any) -> None:  # noqa: F811
 
 
 def test_strada_e_terreno_dei_mob() -> None:
-    from pachimud.command.movement import MOVEMENT_LOSS
+    from pachimud.config.balance import balance
 
-    assert len(MOVEMENT_LOSS) == len(SectorType) and MOVEMENT_LOSS[SectorType.ROAD] == MOVEMENT_LOSS[SectorType.CITY]
+    assert set(balance.movement_cost) == set(SectorType.__members__) and balance.movement_cost["ROAD"] == balance.movement_cost["CITY"]
 
 
 def test_i_mob_casuali_tornano_fino_al_tetto(wild: Any) -> None:

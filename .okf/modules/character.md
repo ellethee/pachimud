@@ -69,7 +69,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 
 ## Punti di estensione
 - `hooks.PROMPT_TOKENS` (`@prompt_token`), `hooks.CHARACTER_STATES` (stato per personaggio), `CHARACTER_DELETERS`, `death_rule`/`death_save`/`pvp_allowed`/`quit_blocker`.
-- YAML: `tables/ability_scores.yaml`, `tables/progression.yaml`, `tables/equipment.yaml`, `tables/liquids.yaml`, `tables/names.yaml` (nomi vietati), classi e razze a strati.
+- YAML: `tables/ability_scores.yaml`, `tables/balance.yaml` (`str_carry`, commissioni della banca), `tables/progression.yaml`, `tables/equipment.yaml`, `tables/liquids.yaml`, `tables/names.yaml` (nomi vietati), classi e razze a strati.
 - Capacita' di classe (`abilities:`) al posto degli id: [/modules/character-classes-races.md](/modules/character-classes-races.md).
 
 ## Test

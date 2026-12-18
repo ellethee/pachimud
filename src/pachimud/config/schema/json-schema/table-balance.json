@@ -1,0 +1,207 @@
+{
+  "$defs": {
+    "BankFee": {
+      "additionalProperties": false,
+      "description": "Uno scaglione della commissione sugli accrediti in banca.",
+      "properties": {
+        "up_to": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Up To"
+        },
+        "same": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Same",
+          "type": "integer"
+        },
+        "other": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Other",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "same",
+        "other"
+      ],
+      "title": "BankFee",
+      "type": "object"
+    },
+    "BlessingStep": {
+      "additionalProperties": false,
+      "description": "Una magia che `blessing` lancia quando il rating supera `above`.",
+      "properties": {
+        "above": {
+          "title": "Above",
+          "type": "integer"
+        },
+        "spell": {
+          "title": "Spell",
+          "type": "string"
+        },
+        "skip_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skip If"
+        }
+      },
+      "required": [
+        "above",
+        "spell"
+      ],
+      "title": "BlessingStep",
+      "type": "object"
+    },
+    "ItemSave": {
+      "additionalProperties": false,
+      "description": "Il tiro salvezza di un tipo di oggetto contro ogni danno: l'oggetto resiste se il d20 (corretto dagli effetti) arriva a questo valore.",
+      "properties": {
+        "fire": {
+          "title": "Fire",
+          "type": "integer"
+        },
+        "cold": {
+          "title": "Cold",
+          "type": "integer"
+        },
+        "elec": {
+          "title": "Elec",
+          "type": "integer"
+        },
+        "blow": {
+          "title": "Blow",
+          "type": "integer"
+        },
+        "acid": {
+          "title": "Acid",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fire",
+        "cold",
+        "elec",
+        "blow",
+        "acid"
+      ],
+      "title": "ItemSave",
+      "type": "object"
+    },
+    "MemorizeStep": {
+      "additionalProperties": false,
+      "description": "Quante volte si memorizza lo stesso incantesimo, sotto un certo livello da stregone.",
+      "properties": {
+        "below": {
+          "title": "Below",
+          "type": "integer"
+        },
+        "times": {
+          "minimum": 1,
+          "title": "Times",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "below",
+        "times"
+      ],
+      "title": "MemorizeStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/balance.yaml`.",
+  "properties": {
+    "str_carry": {
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1,
+      "title": "Str Carry",
+      "type": "array"
+    },
+    "movement_cost": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Movement Cost",
+      "type": "object"
+    },
+    "bank_fees": {
+      "items": {
+        "$ref": "#/$defs/BankFee"
+      },
+      "minItems": 1,
+      "title": "Bank Fees",
+      "type": "array"
+    },
+    "item_save_default": {
+      "title": "Item Save Default",
+      "type": "integer"
+    },
+    "item_saves": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ItemSave"
+      },
+      "title": "Item Saves",
+      "type": "object"
+    },
+    "memorize_times": {
+      "items": {
+        "$ref": "#/$defs/MemorizeStep"
+      },
+      "minItems": 1,
+      "title": "Memorize Times",
+      "type": "array"
+    },
+    "memorize_beyond_divisor": {
+      "minimum": 1,
+      "title": "Memorize Beyond Divisor",
+      "type": "integer"
+    },
+    "blessing_steps": {
+      "items": {
+        "$ref": "#/$defs/BlessingStep"
+      },
+      "title": "Blessing Steps",
+      "type": "array"
+    },
+    "golem_armor": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Golem Armor",
+      "type": "object"
+    }
+  },
+  "required": [
+    "str_carry",
+    "movement_cost",
+    "bank_fees",
+    "item_save_default",
+    "item_saves",
+    "memorize_times",
+    "memorize_beyond_divisor",
+    "blessing_steps",
+    "golem_armor"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

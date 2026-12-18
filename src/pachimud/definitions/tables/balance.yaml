@@ -1,0 +1,101 @@
+# Numeri di bilanciamento del nucleo (`config/balance.py`). Un mondo li cambia con un suo `definitions/tables/balance.yaml` che contiene
+# solo le sezioni da cambiare: una lista si sostituisce intera, una mappa si fonde voce per voce.
+
+# Capacita' di trasporto: colonna `carry` di `str_app` di ROM, indice = Forza 0-25, in decimi di libbra (x10, piu' 25 per livello).
+str_carry: [0, 3, 3, 10, 25, 55, 80, 90, 100, 100, 115, 115, 130, 130, 140, 150, 165, 180, 200, 225, 250, 300, 350, 400, 450, 500]
+
+# Costo di movimento per tipo di terreno: un passo costa la media fra il terreno di partenza e quello di arrivo (volo e barca: 1).
+movement_cost:
+  INSIDE: 1
+  CITY: 2
+  FIELD: 2
+  FOREST: 3
+  HILLS: 4
+  MOUNTAIN: 6
+  WATER_SWIM: 8
+  WATER_NOSWIM: 10
+  FLYING: 2
+  UNDERWATER: 20
+  DESERT: 4
+  TREE: 1
+  DARKCITY: 2
+  CLOUD: 2
+  TUNDRA: 4
+  FORTRESS: 2
+  ICE_WATER: 6
+  BEACH: 3
+  JUNGLE: 5
+  ROAD: 2
+
+# Commissione su un accredito in banca, per scaglione: dal primo con `up_to` >= importo (null = senza limite). `same`: % verso lo stesso
+# account, `other`: % verso un altro. Non e' progressiva: 100.000 monete costano il 2%.
+bank_fees:
+  - {up_to: 5000, same: 0, other: 0}
+  - {up_to: 100000, same: 2, other: 1}
+  - {up_to: 5000000, same: 4, other: 3}
+  - {up_to: 7000000, same: 6, other: 4}
+  - {up_to: 10000000, same: 7, other: 4}
+  - {up_to: null, same: 8, other: 5}
+
+# Tiro salvezza degli oggetti contro un danno (fuoco, freddo, elettricita', colpo, acido): piu' alto salva piu' spesso. I tipi che
+# non sono elencati valgono `item_save_default` per ogni danno.
+item_save_default: 10
+item_saves:
+  LIGHT: {fire: 15, cold: 2, elec: 10, blow: 10, acid: 10}
+  SCROLL: {fire: 19, cold: 2, elec: 16, blow: 2, acid: 7}
+  WAND: {fire: 11, cold: 2, elec: 2, blow: 13, acid: 9}
+  STAFF: {fire: 7, cold: 2, elec: 2, blow: 10, acid: 8}
+  WEAPON: {fire: 6, cold: 2, elec: 2, blow: 7, acid: 13}
+  FIREWEAPON: {fire: 10, cold: 10, elec: 10, blow: 10, acid: 10}
+  MISSILE: {fire: 10, cold: 10, elec: 10, blow: 10, acid: 10}
+  TREASURE: {fire: 6, cold: 2, elec: 2, blow: 7, acid: 13}
+  ARMOR: {fire: 6, cold: 2, elec: 2, blow: 7, acid: 13}
+  POTION: {fire: 7, cold: 6, elec: 2, blow: 20, acid: 5}
+  WORN: {fire: 10, cold: 10, elec: 10, blow: 10, acid: 10}
+  OTHER: {fire: 10, cold: 10, elec: 10, blow: 10, acid: 10}
+  TRASH: {fire: 10, cold: 10, elec: 10, blow: 10, acid: 10}
+  TRAP: {fire: 10, cold: 10, elec: 10, blow: 10, acid: 10}
+  CONTAINER: {fire: 19, cold: 2, elec: 2, blow: 16, acid: 7}
+  NOTE: {fire: 7, cold: 6, elec: 2, blow: 20, acid: 5}
+  DRINKCON: {fire: 6, cold: 2, elec: 2, blow: 7, acid: 13}
+  KEY: {fire: 6, cold: 3, elec: 2, blow: 3, acid: 10}
+  FOOD: {fire: 6, cold: 2, elec: 2, blow: 7, acid: 13}
+  MONEY: {fire: 11, cold: 2, elec: 2, blow: 13, acid: 9}
+  PEN: {fire: 7, cold: 2, elec: 2, blow: 10, acid: 8}
+
+# Quante volte si memorizza lo stesso incantesimo: la prima riga con `below` > livello da stregone; oltre l'ultima, livello // `beyond_divisor`.
+memorize_times:
+  - {below: 4, times: 3}
+  - {below: 11, times: 4}
+  - {below: 16, times: 5}
+  - {below: 21, times: 6}
+  - {below: 26, times: 7}
+  - {below: 31, times: 8}
+  - {below: 36, times: 9}
+  - {below: 41, times: 10}
+  - {below: 46, times: 11}
+  - {below: 51, times: 12}
+memorize_beyond_divisor: 3
+
+# Cosa dona `blessing`: ogni riga con `above` < rating lancia `spell` sul beneficiario, salvo che abbia gia' l'effetto `skip_if`.
+blessing_steps:
+  - {above: 0, spell: bless, skip_if: BLESS}
+  - {above: 1, spell: armor, skip_if: ARMOR}
+  - {above: 4, spell: strength, skip_if: STRENGTH}
+  - {above: 6, spell: second_wind}
+  - {above: 14, spell: true_sight, skip_if: TRUE_SIGHT}
+  - {above: 19, spell: cure_critic}
+  - {above: 24, spell: sanctuary, skip_if: SANCTUARY}
+  - {above: 29, spell: heal}
+  - {above: 34, spell: remove_poison}
+  - {above: 34, spell: remove_paralysis}
+  - {above: 39, spell: heal}
+
+# Pezzi d'armatura del golem (flag di indosso -> moltiplicatore della CA nella somma): servono tutti e sei.
+golem_armor:
+  HEAD: 1
+  FEET: 1
+  BODY: 3
+  LEGS: 2
+  ARMS: 2
+  HANDS: 1

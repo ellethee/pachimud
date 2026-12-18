@@ -21,13 +21,13 @@ def test_movement_cost_media_dei_terreni_volo_e_barca() -> None:
 
 
 def test_movement_cost_nuovi_settori() -> None:
-    """I nuovi settori hanno un costo (nuvola come l'aria) e `MOVEMENT_LOSS` copre ogni `SectorType`."""
-    from pachimud.command.movement import MOVEMENT_LOSS
+    """I nuovi settori hanno un costo (nuvola come l'aria) e `balance.movement_cost` copre ogni `SectorType`."""
+    from pachimud.config.balance import balance
     from pachimud.zone.room.enums import SectorType as S
 
-    assert len(MOVEMENT_LOSS) == len(S)
+    assert set(balance.movement_cost) == set(S.__members__)
     assert [S.CLOUD, S.TUNDRA, S.FORTRESS, S.ICE_WATER, S.BEACH, S.JUNGLE] == [13, 14, 15, 16, 17, 18]
-    assert MOVEMENT_LOSS[S.CLOUD] == MOVEMENT_LOSS[S.FLYING]
+    assert balance.movement_cost["CLOUD"] == balance.movement_cost["FLYING"]
 
 
 def test_cloud_fall() -> None:

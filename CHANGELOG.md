@@ -35,6 +35,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Aggiunto
 
+- `definitions/tables/balance.yaml`: i numeri di bilanciamento che stavano in Python (peso trasportabile per Forza, costo di movimento per
+  terreno, commissioni della banca, tiro salvezza degli oggetti, memorizzazione, benedizioni, armatura del golem). Un mondo cambia solo le
+  sezioni che scrive; `validate` controlla i nomi.
 - `pachimud new world`: un mondo di partenza di tre stanze e, se manca, un `pachimud.yaml` minimo con SQLite. Dopo un'installazione da
   zero bastano `pachimud new world`, `pachimud db init` e `pachimud serve`.
 - Gli oggetti che crea il gioco (cadaveri, monete, resti, il fungo di `create food`, il mirtillo, la palla di luce, il portale, la
@@ -114,6 +117,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- `attribute`/`stat` mostravano il bonus Forza di una tabella ROM a parte, diversa da `str_tohit`/`str_todam` che applica il combattimento (Forza 19:
+  +5 al danno mostrato, +7 applicato). Ora leggono le stesse tabelle.
 - Un oggetto di zona con vnum 0, 10, 11, 12, 20, 30, 32 o 33, salvato in un inventario o in una stanza, tornava come un oggetto creato
   dal gioco (il vnum 11 diventava un fungo magico). Gli oggetti creati dal gioco hanno ora vnum negativi; i salvataggi di prima si
   leggono ancora. Tornando a una versione precedente, gli oggetti creati dal gioco e salvati dopo l'aggiornamento non si ricaricano.

@@ -11,6 +11,7 @@ from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.enums import Sex
 from pachimud.character.equipment import apply_item, flags, unapply_item
 from pachimud.character.saving import max_level
+from pachimud.config.balance import balance
 from pachimud.common.helpers.dice import roll
 from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.skill.handlers import CAST_WORD, object_handler, spell_handler
@@ -21,11 +22,6 @@ if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
     from pachimud.object.object import Object
     from pachimud.skill.schema.loader_skill import LoaderSkill
-
-_GOLEM_PIECES = (("HEAD", P.HEAD, 1), ("FEET", P.FEET, 1), ("BODY", P.BODY, 3), ("LEGS", P.LEGS, 2), ("ARMS", P.ARMS, 2),
-                 ("HANDS", P.HANDS, 1))
-"""I sei pezzi di armatura del golem: flag di indosso, posizione e moltiplicatore della CA nella somma."""
-
 
 def _say(skill: LoaderSkill, who: Creature, key: str, **params: str) -> None:
     who.message(who.t(f"skill:{skill.skill_id}.{key}", **params))
@@ -90,11 +86,11 @@ def _golem_pieces(caster: Creature) -> dict[P, Object] | None:
     for obj in caster.room.objects_present:
         if obj.proto.object_type != "ARMOR":
             continue
-        for flag, pos, _ in _GOLEM_PIECES:
-            if flag in flags(obj) and pos not in found:
+        for flag in balance.golem_armor:
+            if flag in flags(obj) and (pos := P[flag]) not in found:
                 found[pos] = obj
                 break
-    return found if len(found) == len(_GOLEM_PIECES) else None
+    return found if len(found) == len(balance.golem_armor) else None
 
 
 @spell_handler("golem")
@@ -111,7 +107,7 @@ def golem(skill: LoaderSkill, caster: Creature, target: Creature, level: int) ->
     if mob is None:
         _say(skill, caster, "pieces")
         return
-    armor = sum(pieces[pos].armor_class * mult for _, pos, mult in _GOLEM_PIECES)
+    armor = sum(pieces[P[flag]].armor_class * mult for flag, mult in balance.golem_armor.items())
     mob.move_to_room(caster.room.vnum)
     mob.affect_mods["golem"] = {"ac": -armor}
     mob.hit_points_max = mob.hit_points_current = roll(armor // 6, 10) + max_level(caster)
