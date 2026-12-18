@@ -6,9 +6,6 @@ from datetime import UTC, datetime
 
 from pachimud.config.balance import balance
 
-DAILY_TRANSFERS = 5
-"""Accrediti al giorno reale per personaggio. shortcut: se ne potrebbero permettere fino a 15 con bonus (obiettivo BANCARIO, rune) che
-qui non esistono; quando ci saranno, il limite diventa una proprieta' del personaggio."""
 
 def transfer_fee(amount: int, same_profile: bool) -> int:
     """Le monete trattenute su un accredito di `amount` (arrotondate per difetto); `same_profile`: beneficiario dello stesso account."""
@@ -22,4 +19,4 @@ def today() -> str:
 
 def transfers_left(day: str, count: int, now: str | None = None) -> int:
     """Quanti accrediti restano oggi a chi ne ha fatti `count` nel giorno `day`."""
-    return DAILY_TRANSFERS if day != (now or today()) else max(0, DAILY_TRANSFERS - count)
+    return balance.bank.daily_transfers if day != (now or today()) else max(0, balance.bank.daily_transfers - count)

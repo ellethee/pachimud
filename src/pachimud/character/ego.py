@@ -9,13 +9,12 @@ from pachimud.character.creature import is_player
 from pachimud.character.equipment import flags
 from pachimud.character.leveling import number_of_classes
 from pachimud.character.saving import IMPLEMENTOR, max_level
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
 
-MIN_COST_ITEM_EGO = 10000
-"""Costo minimo (`MIN_COST_ITEM_EGO`) sotto il quale un oggetto non ha ego."""
 _NO_EGO_TYPES = {"KEY", "SCROLL", "POTION", "TREASURE", "MONEY"}
 
 
@@ -23,7 +22,7 @@ def ego_clash(ch: Creature, item: Object, bonus: int = 0) -> int:
     """Positivo se l'ego di `ch` regge quello di `item`. Un mob ha ego
     10000 (nessun scontro); chiavi, pergamene, pozioni, tesori e monete non ne hanno."""
     obj_ego = item.cost
-    if item.proto.object_type in _NO_EGO_TYPES or not (obj_ego >= MIN_COST_ITEM_EGO or obj_ego < 0):
+    if item.proto.object_type in _NO_EGO_TYPES or not (obj_ego >= balance.character.ego_min_cost or obj_ego < 0):
         return 1 if item.proto.object_type not in _NO_EGO_TYPES else 0
     obj_ego = (50000 if obj_ego < 0 else obj_ego) // 500
     extra = flags(item, extra=True)

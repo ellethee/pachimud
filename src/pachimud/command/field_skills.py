@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from random import randint
 
+from pachimud.config.balance import balance
 from pachimud.object.object import Object
 from pachimud.character import hides
 from pachimud.character.creature import Creature, has_skills
@@ -31,10 +32,6 @@ GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
 SWIM_TIRED = "SWIM_TIRED"
 """Effetto di `swim` che segna la fatica dopo aver nuotato: -10 di movimento massimo."""
-SWIM_TIRED_TICKS = 13
-CARCASS_MIN_WEIGHT = 70
-"""Sotto questo peso un cadavere non ha piu' carne buona; ogni razione ne toglie 50."""
-RATION_WEIGHT = 50
 CORPSE_PREFIX = "il cadavere di "
 
 
@@ -57,7 +54,7 @@ def swim_cmd(character: Creature, *_: str) -> None:
         return
 
     ch.affects["WATER_BREATH"] = learned // 10 + 1
-    apply_affect(ch, SWIM_TIRED, SWIM_TIRED_TICKS, {"move_max": -10})
+    apply_affect(ch, SWIM_TIRED, balance.movement.swim_tired_ticks, {"move_max": -10})
 
 
 def _garble(text: str, learned: int) -> str:
@@ -105,7 +102,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
         ch.message(ch.t("skill:ration.errors.not_here"))
     elif not corpse.is_corpse:
         ch.message(ch.t("skill:ration.errors.not_corpse"))
-    elif corpse.proto.weight < CARCASS_MIN_WEIGHT if "weight" not in corpse.overrides else corpse.overrides["weight"] < CARCASS_MIN_WEIGHT:
+    elif corpse.proto.weight < balance.skills.carcass_min_weight if "weight" not in corpse.overrides else corpse.overrides["weight"] < balance.skills.carcass_min_weight:
         ch.message(ch.t("skill:ration.errors.no_meat"))
     elif ch.mana_current < 10 and not is_immortal(ch):
         ch.message(ch.t("skill:ration.errors.mana"))
@@ -123,7 +120,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
             keywords=f"ration slice filet food razione {name}", short_description=ch.t("skill:ration.object.short", name=name),
             long_description=ch.t("skill:ration.object.long", name=name),
         )
-        corpse.overrides["weight"] = corpse.overrides.get("weight", corpse.proto.weight) - RATION_WEIGHT
+        corpse.overrides["weight"] = corpse.overrides.get("weight", corpse.proto.weight) - balance.skills.ration_weight
         if randint(1, 6) == 6:
             food.state["poisoned"] = True
         ch.room.objects_present.append(food)

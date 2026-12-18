@@ -8,14 +8,13 @@ from typing import Any
 
 from sqlalchemy import select
 
+from pachimud.config.balance import balance
 from pachimud.object.object import Object
 from pachimud.zone.room.flag_helpers import room_has_flag
 from pachimud.zone.room.models import RoomObjects
 
 log = getLogger(__name__)
 
-MAX_SAVED_OBJECTS = 50
-"""Al massimo cosi' tanti oggetti per stanza ."""
 
 
 class RoomObjectStore:
@@ -43,7 +42,7 @@ class RoomObjectStore:
         for room in rooms:
             if not room_has_flag(room, "SAVE_ROOM"):
                 continue
-            data = [o.to_json() for o in room.objects_present[:MAX_SAVED_OBJECTS]]
+            data = [o.to_json() for o in room.objects_present[:balance.objects.max_saved_per_room]]
             if self.cache.get(room.vnum) != data:
                 self.cache[room.vnum] = data
                 changed.append(room.vnum)

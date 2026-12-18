@@ -7,6 +7,7 @@ from random import randint
 from typing import TYPE_CHECKING
 
 from pachimud.character.saving import is_immortal
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -16,8 +17,6 @@ LANGUAGES = ("common", "elvish", "halfling", "dwarvish", "orcish", "giantish", "
              "necromantic", "draconic", "reptilian", "planar", "ancient", "mixed")
 """Le lingue parlate, comprese Necromantica, Draconica, Rettiloide,
 Extra-planare, Antica, Mista), con le abilita' `lang_<nome>`. `gnomish` e' la Runica."""
-DEFAULT_PERCENT = 95
-"""La lingua della razza si conosce al 95% fin dall'inizio."""
 RANDOM_WORDS = (
     "argle", "bargle", "glop", "glyph", "hussamah", "rodina", "mustafah", "angina", "il", "fribble", "fnort", "frobozz", "zarp",
     "ripple", "yrk", "yid", "yerf", "oork", "grapple", "rosso", "blu", "tu", "me", "ftagn", "hastur", "brob", "gnort", "lram",
@@ -69,6 +68,6 @@ def language_tag(listener: Creature, speaker: Creature) -> str:
 
 
 def starting_language(ch: Character, language: str) -> None:
-    """Parla (e sa al `DEFAULT_PERCENT`) la lingua della razza."""
+    """Parla (e sa al `balance.character.default_language_percent`) la lingua della razza."""
     ch.speaks = language
-    ch.skill_percentages[f"lang_{language}"] = DEFAULT_PERCENT
+    ch.skill_percentages[f"lang_{language}"] = balance.character.default_language_percent

@@ -27,7 +27,6 @@ _BLOW_THRESHOLD = {"blunt": 10, "slash": 30}
 
 `pierce` non c'e' di proposito: il perforante non rovina mai l'equipaggiamento (lo fissa `test_traps.py`).
 """
-_MAX_ARMOR_WEAR = 75
 
 
 def damage_stuff(victim: "Creature", kind: str, amount: int) -> None:
@@ -62,12 +61,12 @@ def item_save(obj: Object, dam_type: int) -> bool:
 
 def _wear(obj: Object, dam_type: int) -> int:
     """Quanti punti perde l'oggetto (armi e armature: tanti quanti tiri falliti di fila, al piu'
-    `_MAX_ARMOR_WEAR`), -1 se un altro oggetto va distrutto, 0 se non succede nulla."""
+    `balance.objects.max_armor_wear`), -1 se un altro oggetto va distrutto, 0 se non succede nulla."""
     if obj.proto.object_type in ("ARMOR", "WEAPON"):
         num = 0
         while not item_save(obj, dam_type):
             num += 1
-            if num > _MAX_ARMOR_WEAR:
+            if num > balance.objects.max_armor_wear:
                 break
         return num
     return 0 if obj.vnum == SCRAP_VNUM or item_save(obj, dam_type) else -1  # i resti non si distruggono
@@ -108,14 +107,12 @@ def _make_scrap(victim: "Creature", obj: Object) -> None:
             if worn is obj:
                 unequip(victim, pos)
     room = victim.room
-    scrap = make_scrap_pile(obj.short_description, SCRAP_TICKS)
+    scrap = make_scrap_pile(obj.short_description, balance.objects.scrap_ticks)
     room.objects_present.append(scrap)
     room.objects_present.extend(obj.contents)
     obj.contents.clear()
 
 
-SCRAP_TICKS = 20
-"""Tick di vita dei resti (`value[0] = 20`)."""
 
 
 def _rot(items: list[Object], spill: list[Object], room: "Room", carrier: "Creature | None" = None, *, floor: bool = False) -> None:

@@ -18,8 +18,8 @@ Funzionalita', regole di gioco e numeri: vedi `/features/mounts.md` e `docs/cava
 ## File chiave
 | file | ruolo | simboli |
 |---|---|---|
-| `mount/schema.py` | campo `stable:` del mob stalliere | `StableProto` (`mounts`, `min_ride=86`, `quest`, `name_cost`, `color_cost`, `gear`, `insurance_percent=20`, `rune_hp/rune_mv=20`, `max_runes=5`), `StableMount` (`mob`, `price`, `rent`), `HarnessItem` (`slot` saddle/barding/bags; `hp`, `mv`, `armor`, `ride`, `carry`), `MAX_OWNED=8` |
-| `mount/personal.py` | logica di stato | `state`, `owned`, `active_record`, `refusal`, `find_mount`, `buy`, `stable_of`, `apply_bonuses`, `food_mods`, `feed`, `summon`, `rent`, `park`, `sacrifice`, `on_death`, `on_second`, `on_hour`, `display_name`; costanti `COLORS`, `RESTORE_SECONDS=1800`, `FLEE_PERCENT=25`, `FOOD="MOUNT_FOOD"`, `PERMANENT`, prefisso locale `P="mounts"` |
+| `mount/schema.py` | campo `stable:` del mob stalliere | `StableProto` (`mounts`, `min_ride=86`, `quest`, `name_cost`, `color_cost`, `gear`, `insurance_percent=20`, `rune_hp/rune_mv=20`, `max_runes=5`), `StableMount` (`mob`, `price`, `rent`), `HarnessItem` (`slot` saddle/barding/bags; `hp`, `mv`, `armor`, `ride`, `carry`), `balance.mounts.max_owned` (8) |
+| `mount/personal.py` | logica di stato | `state`, `owned`, `active_record`, `refusal`, `find_mount`, `buy`, `stable_of`, `apply_bonuses`, `food_mods`, `feed`, `summon`, `rent`, `park`, `sacrifice`, `on_death`, `on_second`, `on_hour`, `display_name`; costanti `COLORS`, `RESTORE_SECONDS=1800`, `balance.mounts.flee_percent` (25), `FOOD="MOUNT_FOOD"`, `balance.mounts.permanent_ticks`, prefisso locale `P="mounts"` |
 | `command/mounts.py` | comando `steed` (alias YAML) e sottocomandi `_list/_call/_dismiss/_name/_equipment/_insurance/_rent/_feed/_color/_stats/_sacrifice/_approve/_reject`; `tie` | |
 | `command/mounts.py::stable_sales` | intercettatore di `list`/`buy` quando in stanza c'e' un mob libero con `stable:` | |
 

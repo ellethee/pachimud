@@ -10,6 +10,7 @@ from sqlalchemy import select
 
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
+from pachimud.config.balance import balance
 from pachimud.quest import missions, state
 from pachimud.quest.registry import get_book
 from pachimud.quest.schema import LoaderQuest
@@ -243,7 +244,7 @@ def _refuse(ch: Character, *_: str) -> None:
 def _stats(ch: Character, *_: str) -> None:
     """`missione statistiche`."""
     m = ch.missions
-    ch.tell(ch.t(f"{P}.mission.stats_header"), ch.t(f"{P}.mission.stats_points", points=missions.points(ch), max=missions.MAX_POINTS),
+    ch.tell(ch.t(f"{P}.mission.stats_header"), ch.t(f"{P}.mission.stats_points", points=missions.points(ch), max=balance.quest.max_points),
             ch.t(f"{P}.mission.stats_done", done=m.get("done", 0), mob=m.get("done_mob", 0), object=m.get("done_object", 0)),
             ch.t(f"{P}.mission.stats_failed", failed=m.get("failed", 0), refused=m.get("refused", 0)))
 

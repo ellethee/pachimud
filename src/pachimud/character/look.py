@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from pachimud.character.enums import Position
+from pachimud.config.balance import balance
 from pachimud.zone.room.enums import SectorType
 from pachimud.skill.polymorph import form_name
 from pachimud.quest.state import is_target
@@ -14,16 +15,13 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
 
-EVIL = -350
-"""Allineamento fino a -350."""
-
 _AFFECT_SKILL = {"POISON": "poison"}
 """Effetti che nei dati non hanno un `name` nell'effetto della magia che li mette."""
 
 
 def is_evil(ch: Creature) -> bool:
     """`IS_EVIL`."""
-    return ch.alignment <= EVIL
+    return ch.alignment <= balance.alignment.evil
 
 
 def _in_deep_water(ch: Creature) -> bool:

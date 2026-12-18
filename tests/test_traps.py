@@ -4,6 +4,7 @@ from typing import Any, cast
 
 import pytest
 from trap_helpers import _as_player, _take_setup, _trap
+from pachimud.config.balance import balance
 
 
 def test_traps_fire_when_taking_the_object_or_from_a_container_and_run_out(make_object, monkeypatch) -> None:
@@ -85,15 +86,14 @@ def test_sleep_affect_expires_and_wakes_a_mob_in_the_ticker(make_object) -> None
     from fakes import NS
 
     from pachimud.character.creature import Creature
-    from pachimud.object.trap import SLEEP_TICKS
     from pachimud.server.tick import Ticker
 
     mob = Creature(name="orco")
     mob.is_sleeping = True
-    mob.affects["SLEEP"] = SLEEP_TICKS
+    mob.affects["SLEEP"] = balance.objects.trap_sleep_ticks
     ticker = Ticker.__new__(Ticker)
     ticker.server = NS(mobs={1: mob}, pcs={}, linkdead={}, zone_manager=NS(rooms={}))
-    for _ in range(SLEEP_TICKS - 1):
+    for _ in range(balance.objects.trap_sleep_ticks - 1):
         asyncio.run(ticker.tick_characters())
     assert mob.is_sleeping and "SLEEP" in mob.affects
     asyncio.run(ticker.tick_characters())
@@ -163,9 +163,9 @@ def test_trap_damage_ruins_and_destroys_equipment(make_object, monkeypatch) -> N
     damage_stuff(c, "fire", 99)  # ogni tiro fallisce: tanti punti persi quanti il massimo, quindi distrutta
     assert not c.equipped and room.objects_present[-1].vnum == SCRAP_VNUM
     assert "trap.scrap_me" in said
-    from pachimud.object.damage import SCRAP_TICKS, decay_scraps
+    from pachimud.object.damage import decay_scraps
 
-    for _ in range(SCRAP_TICKS):
+    for _ in range(balance.objects.scrap_ticks):
         decay_scraps(room)
     assert all(o.vnum != SCRAP_VNUM for o in room.objects_present)  # i resti marciscono
     blade = Object(WeaponProto(vnum=41, keywords="lama", short_description="una lama", long_description="x",
@@ -253,7 +253,7 @@ def test_item_save_flags_and_armor_wear_cap(make_object, monkeypatch) -> None:
 
 
 def test_scraps_rot_after_their_ticks(make_object, monkeypatch) -> None:
-    from pachimud.object.damage import SCRAP_TICKS, SCRAP_VNUM, damage_stuff, decay_all
+    from pachimud.object.damage import SCRAP_VNUM, damage_stuff, decay_all
     from pachimud.object.enums import ObjectWearPosition
     from pachimud.object.object import Object
     from pachimud.object.schema.loader_object import ArmorProto
@@ -265,7 +265,7 @@ def test_scraps_rot_after_their_ticks(make_object, monkeypatch) -> None:
     )
     damage_stuff(c, "fire", 99)
     assert any(o.vnum == SCRAP_VNUM for o in room.objects_present)
-    for _ in range(SCRAP_TICKS):
+    for _ in range(balance.objects.scrap_ticks):
         decay_all([cast(Any, room)], [])
     assert all(o.vnum != SCRAP_VNUM for o in room.objects_present)
 

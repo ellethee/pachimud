@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING, Any
 
 from pachimud import objectives
 from pachimud.character.saving import LOW_IMMORTAL, MAX_IMMORT, MAX_MORT, is_immortal
+from pachimud.config.balance import balance
 from pachimud.object.object import Object, make_goodberry, make_light_ball, make_mushroom
-from pachimud.object.schema.loader_object import MAX_OBJ_AFFECT
 from pachimud.skill.handlers import object_handler, spell_handler
 from pachimud.weather import get_weather
 from pachimud.weather.state import SKY_RAINING
@@ -90,7 +90,7 @@ def enchant_weapon(skill: LoaderSkill, caster: Creature, obj: Object, level: int
     if obj.proto.object_type != "WEAPON" or "MAGIC" in flags:
         return
     affects = dict(obj.affects)
-    if MAX_OBJ_AFFECT - len(affects) < 2 or any(k.removeprefix("APPLY_") in ("HITNDAM", "HITROLL", "DAMROLL") for k in affects):
+    if balance.objects.max_affects - len(affects) < 2 or any(k.removeprefix("APPLY_") in ("HITNDAM", "HITROLL", "DAMROLL") for k in affects):
         return
     hit = 1 + (level > 20) + (level > 40) + (level > MAX_MORT) + (level == MAX_IMMORT)
     dam = 1 + (level > 15) + (level > 30) + (level > MAX_MORT) + (level == MAX_IMMORT)

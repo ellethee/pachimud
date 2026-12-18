@@ -29,8 +29,6 @@ log = getLogger(__name__)
 
 GROUP = "movement"
 GROUP_DESCRIPTION = "Movimento"
-MOVE_COST = 1
-"""Costo minimo di un passo (volo, barca, creature senza terreno)."""
 
 
 def movement_cost(character: Creature, to_room: "Room") -> int:
@@ -113,7 +111,7 @@ def move(character: Creature, direction: str, move_cmd: str | None = None) -> No
         return
     if check_move(character, direction):  # una trappola scattata ferma il passo
         return
-    cost = movement_cost(character, move_to.target_room) if move_to.target_room is not None else MOVE_COST
+    cost = movement_cost(character, move_to.target_room) if move_to.target_room is not None else balance.movement.min_step_cost
     if character.mounted_on is not None:  # in sella paga la cavalcatura
         if character.mounted_on.move_current < cost:
             character.message(character.t("commands.movement.move.errors.mount_exhausted"))

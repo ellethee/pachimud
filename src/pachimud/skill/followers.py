@@ -10,7 +10,8 @@ from pachimud.character.race.kinds import is_kind
 from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import only_ability
 from pachimud.character.saving import is_immortal_mob, max_level, saves_spell
-from pachimud.fight.combat import EVIL, GOOD, flee, set_fighting, stop_fighting, tables
+from pachimud.config.balance import balance
+from pachimud.fight.combat import flee, set_fighting, stop_fighting, tables
 from pachimud.fight.hatred import add_hated
 from pachimud.fight.immunity import resist_flags, weapon_immunity
 from random import randint
@@ -150,9 +151,9 @@ def _enthrall(skill: LoaderSkill, caster: Creature, victim: Creature, kind: str)
         duration = 24 * caster.charisma // victim.intelligence if victim.intelligence else 24 * 18
     else:
         duration = 24 * caster.charisma // 11 if caster.charisma else 24 * 18
-        if victim.alignment >= GOOD and caster.alignment >= GOOD:
+        if victim.alignment >= balance.alignment.good and caster.alignment >= balance.alignment.good:
             duration *= 2
-        if victim.alignment <= EVIL and caster.alignment <= EVIL:
+        if victim.alignment <= balance.alignment.evil and caster.alignment <= balance.alignment.evil:
             duration += duration >> 1
     apply_affect(victim, CHARM, duration, {})
     victim.message(victim.t(f"skill:{skill.skill_id}.target", caster=caster.name))
@@ -188,7 +189,7 @@ def animal_friendship(skill: LoaderSkill, caster: Creature, victim: Creature, le
 
     if caster.is_affected(ANIMAL_FRIENDSHIP):
         say("once_a_day")
-    elif victim.alignment >= GOOD or victim.alignment <= EVIL:
+    elif victim.alignment >= balance.alignment.good or victim.alignment <= balance.alignment.evil:
         say("only_neutral")
     elif not is_kind(victim, "animal"):
         say("only_animals")

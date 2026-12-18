@@ -4,6 +4,7 @@ import re
 from random import randint
 
 from pachimud.common.helpers.local_text import text_for
+from pachimud.config.balance import balance
 from pachimud.object.schema.loader_object import DrinkConProto
 from pachimud.character import equipment as eq
 from pachimud.character.creature import Creature
@@ -21,8 +22,6 @@ from pachimud.common.helpers.target import find_item
 
 GROUP = "actions"
 GROUP_DESCRIPTION = "Azioni"
-MAX_CONDITION = 24
-"""`hunger`/`thirst` vanno da 0 a 24; `-1` non cambia mai."""
 
 
 def _lang(ch: Creature) -> str | None:
@@ -38,7 +37,7 @@ def gain_condition(ch: Creature, attr: str, value: int) -> None:
     """`gain_condition`: sazieta', sete o ubriachezza cambiano di `value` e restano tra 0 e 24 (`-1` non cambia)."""
     current = getattr(ch, attr, -1)
     if current != -1:
-        setattr(ch, attr, max(0, min(MAX_CONDITION, current + value)))
+        setattr(ch, attr, max(0, min(balance.character.max_condition, current + value)))
 
 
 @command("wear")

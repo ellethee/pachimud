@@ -19,7 +19,7 @@ sources:
 | file | ruolo | simboli |
 |---|---|---|
 | `shop/schema.py` | campo `shop:` del mob (Pydantic) | `ShopProto`, `MESSAGE_KEYS`, `span_minutes` |
-| `shop/keeper.py` | logica del negoziante | `shop_of`, `keeper_in_room`, `buy_price`, `sell_price`, `ensure_stock`, `closed_reason`, `is_ok`, `trade_with`, `producing`, `find_item`, `parse_bunch`, `shopping_list/value/buy/sell`, `text/say/tell`, `react_no_money`, `MAX_BUNCH=9` |
+| `shop/keeper.py` | logica del negoziante | `shop_of`, `keeper_in_room`, `buy_price`, `sell_price`, `ensure_stock`, `closed_reason`, `is_ok`, `trade_with`, `producing`, `find_item`, `parse_bunch`, `shopping_list/value/buy/sell`, `text/say/tell`, `react_no_money`, `balance.shop.max_bunch` (9) |
 | `shop/handlers.py` | hook Python per negozi speciali | `@shop_handler(name)`, `unregister_shop_handler`, `resolve_handler(ref)` |
 | `shop/__init__.py` | riesporta `ShopProto`, `resolve_handler`, `shop_handler` e contiene un esempio YAML nella docstring | |
 
@@ -31,7 +31,7 @@ sources:
 - **Prezzi**: `buy_price = num * (cost*profit_buy - reaction)`, `sell_price = cost*profit_sell + reaction`, con `reaction = tables(ch).shop_reaction(charisma)*cost/100` (troncata verso zero come in C). Tabella nel catalogo (`config/tables.py`).
 - **Scorte**: `ensure_stock` aggiunge all'inventario del negoziante un pezzo per ogni `produces` mancante, prima di ogni `buy`/`list`; un acquisto di un `producing` crea un'istanza nuova (`object_manager.get_new_instance`), altrimenti toglie il pezzo dall'inventario. Cio' che i giocatori vendono resta nell'inventario del mob finche' vive, non e' salvato.
 - **Apertura**: `is_ok` = `closed_reason(shop, hour, minute)` (motivi `inventory`, `not_yet`, `break`, `closed`; dice `closed_<motivo>`) e il negoziante deve vedere chi compra (`can_see`, altrimenti `cannot_see`). `_hour` usa `srv.game_time()` e `cfg.time_epoch`/`secs_per_mud_hour` per il minuto; senza orologio vale 12:00.
-- **`buy`**: `[N*]nome` fino a `MAX_BUNCH`; controlli in ordine: handler, scorta, `is_ok`, oggetto trovato (`find_item`, `2.spada`), `cost <= 0` (lo toglie), soldi (immortali pagano 0), barbaro che rifiuta (`barbarian_refuses`), numero e peso trasportabili.
+- **`buy`**: `[N*]nome` fino a `balance.shop.max_bunch`; controlli in ordine: handler, scorta, `is_ok`, oggetto trovato (`find_item`, `2.spada`), `cost <= 0` (lo toglie), soldi (immortali pagano 0), barbaro che rifiuta (`barbarian_refuses`), numero e peso trasportabili.
 - **Handler**: `_handled(keeper, ch, action, words)` chiama l'handler per primo in ogni azione (`buy|sell|list|value`); se ritorna vero il negozio standard non fa nulla. `resolve_handler` accetta un nome registrato o `pacchetto.modulo:funzione`; sconosciuto -> warning e `None`.
 - **Testi**: `text`/`say`/`tell` usano `shop.messages` per lingua del giocatore, altrimenti il catalogo locale `commands.shop.*`.
 

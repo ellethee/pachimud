@@ -38,8 +38,6 @@ from pachimud import objectives
 GROUP = "fight"
 GROUP_DESCRIPTION = "Combattimento"
 
-ONCE_A_WEEK = 168
-ONCE_A_DAY = 24
 
 
 def _same_group(a: Creature, b: Creature) -> bool:
@@ -276,7 +274,7 @@ def quivering_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> 
             if hit_or_miss(ch, victim) and victim.position > Position.DEAD:
                 damage(ch, victim, victim.hit_points_max * 20)
             set_wait(ch, violence_pulses(ch))
-            apply_affect(ch, "quivering_palm", ONCE_A_WEEK, {})
+            apply_affect(ch, "quivering_palm", balance.skills.once_a_week, {})
 
 
 @command("heroic")
@@ -357,7 +355,7 @@ def _bless(ch: Creature, dude: Creature, level: int) -> None:
         dude.message(dude.t("skill:blessing.target.holy"))
     ch.qrm(to_me="skill:blessing.player.done", to_target=(dude, "skill:blessing.target.done"), to_room="skill:blessing.room.done",
            params={"target": dude.name})
-    apply_affect(ch, "blessing", ONCE_A_DAY * 3, {})
+    apply_affect(ch, "blessing", balance.skills.once_a_day * 3, {})
     set_wait(ch, violence_pulses(ch) * 2)
 
 
@@ -387,7 +385,7 @@ def layhands_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
         healing = _class_level(ch, "layhands") * (2 if target.alignment >= 350 else 1)
         target.hit_points_current = target.hit_points_max if healing > wounds else target.hit_points_current + healing
         update_pos(target)
-        apply_affect(ch, "lay_on_hands", ONCE_A_DAY, {})
+        apply_affect(ch, "lay_on_hands", balance.skills.once_a_day, {})
         set_wait(ch, violence_pulses(ch))
 
 

@@ -12,7 +12,7 @@ ABILITIES = (
     "backstab", "bash", "kick", "rescue", "disarm", "doorbash", "feign", "bellow", "berserk", "springleap", "quivering", "heroic",
     "blessing", "layhands", "warcry", "carve", "memorize", "panic_flee",
     "martial_arts", "hide", "thievery", "tan", "first_aid", "ambidextrous", "shuns_magic", "scrolls", "prayer", "arcane", "psionic",
-    "pick_lock", "spellbook", "spell_circle", "golem_body",
+    "pick_lock", "spellbook", "spell_circle", "golem_body", "pure",
 )
 """Le capacita' che il motore controlla (`validate` segnala le altre: `ability-unknown`). Le ultime (F12.1) erano id di classe nel codice."""
 

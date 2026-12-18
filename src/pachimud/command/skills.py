@@ -9,6 +9,7 @@ from pachimud.character.creature import Creature
 from pachimud.character.leveling import guildmaster_in_room, lore_skills_in_room
 from pachimud.character.saving import LOW_IMMORTAL, is_immortal
 from pachimud.command.registry import command
+from pachimud.config.balance import balance
 from pachimud.skill.casting import cast
 
 if TYPE_CHECKING:
@@ -18,8 +19,6 @@ if TYPE_CHECKING:
 GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
 
-LEARNED_BY_PRACTICE = 60
-"""Oltre questa percentuale il maestro non insegna piu': si migliora solo usando l'abilita'."""
 _HOW_GOOD = ((0, "not_learned"), (10, "awful"), (20, "bad"), (40, "poor"), (55, "average"), (70, "fair"), (80, "good"), (85, "very_good"))
 
 
@@ -62,7 +61,7 @@ def _practice_refusal(character: Character, skill: LoaderSkill | None, master: M
         return "master_too_weak"
     if character.practices <= 0:
         return "no_practices"
-    if skill.skill_id in character.known_skill_ids and character.skill_percentages.get(skill.skill_id, 0) >= LEARNED_BY_PRACTICE:
+    if skill.skill_id in character.known_skill_ids and character.skill_percentages.get(skill.skill_id, 0) >= balance.character.learned_by_practice:
         return "nothing_more"
     return None
 
@@ -74,7 +73,7 @@ def _train(character: Character, skill: LoaderSkill) -> None:
     if skill.skill_id not in character.known_skill_ids:
         character.known_skill_ids.append(skill.skill_id)
     percent = character.skill_percentages.get(skill.skill_id, 0)
-    if percent < LEARNED_BY_PRACTICE:
+    if percent < balance.character.learned_by_practice:
         tables = character.srv.ability_tables
         percent = min(skill.max_learn, percent + tables.learn_bonus(character.intelligence))
         character.skill_percentages[skill.skill_id] = percent

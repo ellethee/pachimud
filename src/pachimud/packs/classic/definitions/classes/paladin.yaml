@@ -97,7 +97,7 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
 start_alignment: 1000  # allineamento iniziale
 magic_order: 4  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 4  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
-abilities: [bash, kick, rescue, disarm, heroic, blessing, layhands, warcry, panic_flee, memorize, first_aid]  # capacita' controllate dai comandi (docs/estendere.md)
+abilities: [bash, kick, rescue, disarm, heroic, blessing, layhands, warcry, panic_flee, memorize, first_aid, pure]  # capacita' controllate dai comandi (docs/estendere.md)
 spell_column: 5  # colonna in `allspells`
 letters: p  # lettere di `advance`
 attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30

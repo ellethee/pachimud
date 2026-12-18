@@ -24,7 +24,7 @@ chiamano `combat.damage`; il `Ticker` (`server/tick.py`) guida i round con `perf
 | `fight/immunity.py` | tipi di danno e resistenze | `ELEMENTS`, `ATTACK_ELEMENTS`, `attack_element`, `resist_flags`, `pre_proc_dam`, `weapon_immunity`, `weapon_check`, `to_hit_bonus`, `holds_immune` |
 | `fight/messages.py` | testi di colpo (tabella `definitions/tables/attacks.yaml`) | `attack_name`, `level`, `hit_location`, `send`, `AttacksFile`, `ATTACKS`, `LOCATIONS` |
 | `fight/breath.py` | soffi dei mob | `@breath_weapon`, `breath_resistance`, `breath_warning` (avviso prima del soffio), `breathe`, `use_breath_weapon`, `breath_tick`, `breath_list`, `choose_victims`, `in_group`; soffi `fire frost acid gas lightning geyser` |
-| `fight/ranged.py` | lancio e tiro lungo una linea di stanze | `throw_weapon`, `throw_object`, `range_hit`, `find_linear`, `can_see_linear`, `max_range`, `charge_tick`; `SEE_RANGE=6`, `MAX_THROW=20` |
+| `fight/ranged.py` | lancio e tiro lungo una linea di stanze | `throw_weapon`, `throw_object`, `range_hit`, `find_linear`, `can_see_linear`, `max_range`, `charge_tick`; `balance.combat.see_range` (6), `balance.combat.max_throw` (20) |
 | `fight/hatred.py` | odio dei mob (solo memoria, non salvato) | `add_hated`, `rem_hated`, `hates`, `forget`, `find_a_hatee`, `hatred_tick` |
 | `fight/nodeath.py` | stanza `NO_DEATH` + hook `death_save` | `saved_by_room` |
 | `fight/corpse.py` | cadavere contenitore con l'equipaggiamento | `make_corpse` |

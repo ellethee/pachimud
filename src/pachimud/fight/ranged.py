@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 from pachimud.character.enums import Position
 from pachimud.common.helpers.dice import roll
 from pachimud.common.helpers.target import get_character_target
+from pachimud.config.balance import balance
 from pachimud.fight import combat
 from pachimud.zone.room.enums import Direction
 from pachimud.zone.room.room import can_see
@@ -27,10 +28,6 @@ if TYPE_CHECKING:
 
 DIRECTION_WORDS = ("north", "east", "south", "west", "up", "down")
 """Le direzioni nell'ordine dei numeri (0-5), come `Direction`."""
-SEE_RANGE = 6
-"""`max_range` di `can_see_linear`: quante stanze in linea retta vede chi corre verso chi ha sparato."""
-MAX_THROW = 20
-"""Quante stanze al massimo percorre un oggetto lanciato senza bersaglio (`throw_object`)."""
 
 
 class Linear(NamedTuple):
@@ -81,7 +78,7 @@ def find_linear(ch: Creature, words: tuple[str, ...]) -> Linear | None:
     while True:
         rng += 1
         nxt = clear_path(room, direction)
-        if nxt is None or rng > MAX_THROW:
+        if nxt is None or rng > balance.combat.max_throw:
             return Linear(None, rng, direction)
         room = nxt
         if name and (found := _find_in(room, ch, name)) is not None:
@@ -89,12 +86,12 @@ def find_linear(ch: Creature, words: tuple[str, ...]) -> Linear | None:
 
 
 def can_see_linear(ch: Creature, target: Creature) -> tuple[Direction, int] | None:
-    """`can_see_linear`: la direzione e la distanza (fino a `SEE_RANGE`) a cui `ch` vede `target` in linea retta, o `None`."""
+    """`can_see_linear`: la direzione e la distanza (fino a `balance.combat.see_range`) a cui `ch` vede `target` in linea retta, o `None`."""
     from pachimud.command.explore_skills import clear_path  # in funzione: rompe un ciclo di import
 
     for direction in Direction:
         room, rng = ch.room, 0
-        while rng < SEE_RANGE:
+        while rng < balance.combat.see_range:
             rng += 1
             nxt = clear_path(room, direction)
             if nxt is None:
@@ -169,13 +166,13 @@ def throw_weapon(item: Object, direction: Direction | None, target: Creature, ch
 
 
 def throw_object(item: Object, direction: Direction, start: Room) -> None:
-    """`throw_object`: un oggetto lanciato senza bersaglio vola finche' trova un'uscita libera (al massimo `MAX_THROW` stanze)
+    """`throw_object`: un oggetto lanciato senza bersaglio vola finche' trova un'uscita libera (al massimo `balance.combat.max_throw` stanze)
     e si ferma contro una parete (o atterra se arriva lontano)."""
 
     room, distance = start, 0
     came_from = DIRECTION_WORDS[direction.opposite]
     name = item.short_description
-    while distance < MAX_THROW:
+    while distance < balance.combat.max_throw:
         exit_ = room.exits.get(direction)
         target = exit_.target_room if exit_ else None
         if exit_ is None or target is None or target.is_void or exit_.door_flag != DoorFlag.NONE and not exit_.is_open:
@@ -188,7 +185,7 @@ def throw_object(item: Object, direction: Direction, start: Room) -> None:
             room.objects_present.remove(item)
         room = target
         room.objects_present.append(item)
-    if distance == MAX_THROW:
+    if distance == balance.combat.max_throw:
         _echo(room, "object_lands", obj=name, direction=came_from)
     else:
         _echo(room, "object_wall", obj=name, direction=came_from)

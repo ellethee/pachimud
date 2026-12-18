@@ -23,8 +23,8 @@ sources:
 | `object/object.py` | istanza e oggetti "creati" | `Object` (slots, `eq=False`), `proto_as(TrapProto)` (il prototipo col suo tipo, per i tipi: non controlla a runtime), `from_proto`, `to_json`/`from_json`, `make_money/scrap_pile/corpse_object/mushroom/goodberry/light_ball/portal/recall_scroll/mail_letter`, costanti `*_VNUM` (negative, da `created.VNUMS`) |
 | `object/created.py` | oggetti creati dal gioco: tabella `tables/created_objects.yaml`, vnum negativi, lettura dei salvataggi fino alla 0.1.4 | `VNUMS`, `proto`, `text`, `saved_key`; testi per lingua con `common/helpers/local_text.py` (`LocalText`, `text_for`) |
 | `object/manager.py` | registro | `ObjectManager` (`objects_protos`, `objects` = `WeakValueDictionary`, `get_new_instance`, `load_zone_objects`, `get_next_instance_id`) |
-| `object/trap.py` | trappole | `check_get`, `check_inside`, `check_move`, `trigger`, `remove_trap`, `apply_poison`, `cure_poison`, `SLEEP_TICKS=12` |
-| `object/damage.py` | danni agli oggetti e marcimento | `damage_stuff`, `item_save`, `decay_scraps`, `decay_all`, `ITEM_SAVE_THROWS`, `SCRAP_TICKS=20` |
+| `object/trap.py` | trappole | `check_get`, `check_inside`, `check_move`, `trigger`, `remove_trap`, `apply_poison`, `cure_poison`, `balance.objects.trap_sleep_ticks` (12) |
+| `object/damage.py` | danni agli oggetti e marcimento | `damage_stuff`, `item_save`, `decay_scraps`, `decay_all`, `ITEM_SAVE_THROWS`, `balance.objects.scrap_ticks` (20) |
 | `object/enums.py` | `ObjectType` (numeri stile ITEM_*), `ObjectWearPosition` (slot di indossamento) | |
 
 ## Flussi e invarianti

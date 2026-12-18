@@ -89,3 +89,109 @@ golem_armor:
   LEGS: 2
   ARMS: 2
   HANDS: 1
+
+# I numeri di gioco, a gruppi. Un mondo cambia solo i campi che vuole: le mappe si fondono voce per voce.
+
+# Il personaggio: eta' (anni), pratiche, bisogni (hunger/thirst 0..max_condition), veleno, ego degli oggetti.
+character:
+  start_age: 17
+  max_practices: 100
+  learned_by_practice: 60
+  default_language_percent: 95
+  max_condition: 24
+  pkill_min_level: 11
+  poison_damage: 2
+  poison_strength: 2
+  ego_min_cost: 10000
+
+# Soglie dell'allineamento: da `good` in su buono, da `evil` in giu' malvagio.
+alignment:
+  good: 350
+  evil: -350
+
+# Banca: accrediti al giorno, monete custodite per livello (nessun tetto da `unlimited_from`), cassetta di sicurezza.
+bank:
+  daily_transfers: 5
+  per_level: 40000
+  unlimited_from: 40
+  box_price: 2000000
+  box_slots: 2
+
+# Posta: livello minimo, prezzo del francobollo, lunghezza massima di una lettera.
+mail:
+  min_level: 2
+  stamp_price: 150
+  max_size: 4000
+
+# Pensione: costo minimo al giorno, oggetti custoditi, oggetti rari (costo da `rare_item_cost`) per livello.
+rent:
+  min_cost: 100
+  max_objects: 200
+  rare_item_cost: 20000
+  rare_items:
+    - {up_to: 10, max: 2}
+    - {up_to: 15, max: 5}
+    - {up_to: 20, max: 7}
+    - {up_to: 25, max: 9}
+    - {up_to: 30, max: 13}
+    - {up_to: 35, max: 15}
+    - {up_to: 40, max: 16}
+    - {up_to: 45, max: 17}
+  rare_items_beyond: 18
+
+# Movimento senza terreno, scalate, fatica del nuoto, livello da cui le tracce attraversano le zone.
+movement:
+  min_step_cost: 1
+  climb_cost: 10
+  swim_tired_ticks: 13
+  track_global_level: 31
+
+# Costi dei canali.
+channels:
+  shout_cost: 10
+  sending_mana: 5
+
+# Abilita': durate in tick (24 = un giorno di gioco), valore massimo di `junk`, carne dei cadaveri, `web`.
+skills:
+  once_a_week: 168
+  once_a_day: 24
+  prayer_hours: 24
+  junk_max_value: 1000
+  carcass_min_weight: 70
+  ration_weight: 50
+  web_move_loss: 50
+
+# Esperienza massima per un mob, raggio di vista in linea retta, gittata di un oggetto lanciato.
+combat:
+  exp_cap: 150000
+  see_range: 6
+  max_throw: 20
+
+# Mob: stanze visitate cercando una strada, giri dell'inseguimento senza configurazione del server.
+mobs:
+  home_search_depth: 1000
+  hunt_rounds: 12
+
+# Cavalcature personali: durata del fascino, fuga sotto la percentuale di punti ferita, massimo per personaggio.
+mounts:
+  permanent_ticks: 1000000
+  flee_percent: 25
+  max_owned: 8
+
+# Oggetti: usura massima per colpo, vita dei resti, sonno delle trappole, affects per oggetto, oggetti salvati per stanza.
+objects:
+  max_armor_wear: 75
+  scrap_ticks: 20
+  trap_sleep_ticks: 12
+  max_affects: 5
+  max_saved_per_room: 50
+
+quest:
+  max_points: 20000
+
+shop:
+  max_bunch: 9
+
+# Il conto alla rovescia di una zona parla ogni `countdown_step` pulse.
+zone:
+  countdown_step: 15

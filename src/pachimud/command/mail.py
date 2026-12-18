@@ -1,5 +1,5 @@
 """Posta fra giocatori: `mail <nome>` scrive una lettera, `check` dice se c'e' posta in attesa e `receive` la
-ritira. Servono un impiegato (un mob con `postmaster: true`) nella stanza; spedire costa `STAMP_PRICE` monete."""
+ritira. Servono un impiegato (un mob con `postmaster: true`) nella stanza; spedire costa `balance.mail.stamp_price` monete."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, cast
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.saving import is_immortal, max_level
+from pachimud.config.balance import balance
 from pachimud.messages import mail as mailbox
 from pachimud.object.object import make_mail_letter
 
@@ -19,12 +20,6 @@ if TYPE_CHECKING:
 GROUP = "mail"
 GROUP_DESCRIPTION = "Posta"
 P = f"commands.{GROUP}"
-MIN_MAIL_LEVEL = 2
-"""Livello minimo per spedire posta (`MIN_MAIL_LEVEL`)."""
-STAMP_PRICE = 150
-"""Monete per spedire una lettera (`STAMP_PRICE`)."""
-MAX_MAIL_SIZE = 4000
-"""Lunghezza massima di una lettera, in caratteri (`MAX_MAIL_SIZE`)."""
 
 
 def postmaster_in_room(ch: Creature) -> Mob | None:
@@ -47,20 +42,20 @@ async def mail_cmd(character: Creature, *words: str) -> None:
         if isinstance(ch, Character):
             ch.message(ch.t(f"{P}.errors.not_here"))
         return
-    if max_level(ch) < MIN_MAIL_LEVEL:
-        _says(ch, mailman, "level", level=MIN_MAIL_LEVEL)
+    if max_level(ch) < balance.mail.min_level:
+        _says(ch, mailman, "level", level=balance.mail.min_level)
     elif not words:
         _says(ch, mailman, "who")
-    elif ch.gold < STAMP_PRICE and not is_immortal(ch):
-        _says(ch, mailman, "no_money", price=STAMP_PRICE)
+    elif ch.gold < balance.mail.stamp_price and not is_immortal(ch):
+        _says(ch, mailman, "no_money", price=balance.mail.stamp_price)
     elif (name := await mailbox.real_name(ch.srv, words[0])) is None:
         _says(ch, mailman, "unknown")
     else:
         ch.room.echo(f"{P}.room.writes", exclude=[ch], player=ch.name)
-        _says(ch, mailman, "price", price=STAMP_PRICE)
+        _says(ch, mailman, "price", price=balance.mail.stamp_price)
         if not is_immortal(ch):
-            ch.gold -= STAMP_PRICE  # si paga prima di aprire l'editor e non si rimborsa se si abbandona
-        text = await ch.player.edit_text(ch.t(f"{P}.write.intro"), max_length=MAX_MAIL_SIZE)
+            ch.gold -= balance.mail.stamp_price  # si paga prima di aprire l'editor e non si rimborsa se si abbandona
+        text = await ch.player.edit_text(ch.t(f"{P}.write.intro"), max_length=balance.mail.max_size)
         if text is None:
             return
         await mailbox.send(ch.srv, name, ch.name, text)

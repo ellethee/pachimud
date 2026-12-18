@@ -5,6 +5,7 @@ from typing import Any
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.command import class_skills as cs
+from pachimud.config.balance import balance
 from pachimud.fight.combat import set_fighting, stop_fighting
 from pachimud.mob.mob import Mob
 from pachimud.object.enums import ObjectWearPosition
@@ -93,7 +94,7 @@ def test_disarm_fa_cadere_l_arma_e_il_palmo_vibrante_ha_la_sua_attesa(fake_world
     assert ObjectWearPosition.WIELD not in foe.equipped and sword in room.objects_present
     monk = _pg(world, room, "Monaco", class_levels={"monk": 40}, level=40, skill_percentages={"quivering_palm": 100})
     monk.hit_points_max = 500
-    cs.apply_affect(monk, "quivering_palm", cs.ONCE_A_WEEK, {})
+    cs.apply_affect(monk, "quivering_palm", balance.skills.once_a_week, {})
     other = _orc(world, room)
     set_fighting(monk, other)
     quivering(monk, "orco")

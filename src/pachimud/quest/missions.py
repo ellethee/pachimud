@@ -17,14 +17,13 @@ from pachimud.common.helpers.online import online_characters
 from pachimud import objectives
 from pachimud.character.character import Character
 from pachimud.character.saving import max_level
+from pachimud.config.balance import balance
 from pachimud.mob.extract import extract_mob
 from pachimud.character import ext_state
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
 
-MAX_POINTS = 20_000
-"""Il massimo di punti missione accumulabili (manuale 9.5)."""
 GROUP = "quest"
 P = f"commands.{GROUP}.mission"
 
@@ -218,7 +217,7 @@ def _online(ch: "Character", names: list[str]) -> list["Character"]:
 def _grant(who: "Character", pts: int, gold: int) -> None:
     """Punti (fino al massimo) e monete a un personaggio, con i messaggi."""
     m = _m(who)
-    m["points"] = min(MAX_POINTS, m["points"] + pts)
+    m["points"] = min(balance.quest.max_points, m["points"] + pts)
     who.gold += gold
     who.dirty = True
     who.message(who.t(f"{P}.reward", points=pts, gold=gold))

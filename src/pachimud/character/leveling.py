@@ -3,17 +3,13 @@
 import random
 
 from pachimud.character.character import Character
+from pachimud.character.classes.abilities import classes_of, levels_with
 from pachimud.character.creation import class_title, mana_limit, move_limit
 from pachimud.character.creature import Creature
 from pachimud.character.saving import LOW_IMMORTAL, is_immortal, max_level
 from pachimud import objectives
+from pachimud.config.balance import balance
 from pachimud.objectives import combos
-
-PURE_CLASSES = frozenset({"warrior", "barbarian", "ranger", "paladin"})
-"""Le classi di DURO E PURO (Gu/Ba/Ra/Pa)."""
-
-MAX_PRACTICES = 100
-"""Oltre questa soglia non si accumulano altre sessioni di pratica."""
 
 
 def classes_owned(character: Character) -> list[str]:
@@ -105,7 +101,7 @@ def advance_level(character: Character, class_id: str) -> bool:
             add = min(add, cls.hp_gain.con_bonus_cap)
         add += random.randint(*cls.hp_gain.dice) if level + 1 < cls.hp_gain.until_level else cls.hp_gain.flat_after
     character.hit_points_max += max(1, int(add / n))  # divisione intera del C: verso lo zero
-    if character.practices < MAX_PRACTICES:
+    if character.practices < balance.character.max_practices:
         character.practices += max(1, (max(2, tables.practice_bonus(character.wisdom)) + n - 1) // n)
     character.mana_max = mana_limit(character.levels, character.class_defs, character.intelligence)
     if character.race:
@@ -133,7 +129,7 @@ def gain_level(character: Character, class_id: str) -> bool:
         combo = frozenset(character.levels)
         if combo in combos.PARTICULAR:  # SPERIMENTATORE: combo particolare portata all'adepto
             objectives.once(character, "combos_completed", f"{character.name}:{'+'.join(sorted(combo))}")
-        if max_level(character) >= 50 and combo <= PURE_CLASSES and not character.trigger_vars.get("hasted"):  # DURO E PURO
+        if max_level(character) >= 50 and len(levels_with(character.levels, classes_of(character), "pure")) == len(combo) and not character.trigger_vars.get("hasted"):  # DURO E PURO
             objectives.once(character, "pure_fifties")
     return True
 

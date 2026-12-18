@@ -9,10 +9,11 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, Any
 
+from pachimud.config.balance import balance
 from pachimud.mob.extract import extract_mob
 from pachimud.weather.events import subscribe
 
-from .schema import MAX_OWNED, HarnessItem, StableMount, StableProto
+from .schema import HarnessItem, StableMount, StableProto
 
 if TYPE_CHECKING:
     from pachimud.character.character import Character
@@ -23,10 +24,6 @@ COLORS = ("brown", "black", "white", "grey", "bay")
 """Gli id dei colori di `cavalcatura colore`, salvati nel personaggio; il nome da mostrare e' il testo `mounts.color.<id>`. Alla consegna il manto e' il primo."""
 RESTORE_SECONDS = 30 * 60
 """Dopo tanti secondi reali dal congedo la cavalcatura torna con punti ferita e movimento al massimo (manuale 9.4.9.2)."""
-PERMANENT = 1_000_000
-"""Durata (tick) del fascino di una cavalcatura personale: di fatto non scade."""
-FLEE_PERCENT = 25
-"""Sotto questa percentuale di punti ferita, in combattimento, la cavalcatura fugge alla stalla."""
 FOOD = "MOUNT_FOOD"
 """Il nome dell'effetto temporaneo del cibo (e il tipo dell'oggetto)."""
 
@@ -81,7 +78,7 @@ def buy(ch: Character, stable: StableProto, item: StableMount) -> str:
     dead = next((r for r in records if r["mob"] == item.mob and r["dead"]), None)
     if dead is None and any(r["mob"] == item.mob for r in records):
         return "already"
-    if dead is None and len(records) >= MAX_OWNED:
+    if dead is None and len(records) >= balance.mounts.max_owned:
         return "too_many"
     price = item.price // 2 if dead else item.price
     if ch.gold < price:
@@ -118,7 +115,7 @@ def apply_bonuses(mob: Mob, record: dict[str, Any]) -> None:
     mv = sum(g.mv for g in gear) + record.get("rune_mv", 0)
     if "HARNESS" in mob.affects:
         revert_affect(mob, "HARNESS")
-    apply_affect(mob, "HARNESS", PERMANENT, {"hit_points_max": hp, "move_max": mv, "ac": -sum(g.armor for g in gear)})
+    apply_affect(mob, "HARNESS", balance.mounts.permanent_ticks, {"hit_points_max": hp, "move_max": mv, "ac": -sum(g.armor for g in gear)})
     mob.ride_bonus = sum(g.ride for g in gear)
     mob.carry_bonus = sum(g.carry for g in gear)
 
@@ -154,7 +151,7 @@ def _spawn(ch: Character, vnum: int) -> Mob | None:
     mob.room = ch.room
     mob.home_vnum = ch.room.vnum
     mob.follow(ch)
-    apply_affect(mob, "CHARM", PERMANENT, {})
+    apply_affect(mob, "CHARM", balance.mounts.permanent_ticks, {})
     ch.active_mount = mob
     return mob
 
@@ -262,7 +259,7 @@ def on_second(srv: Any) -> None:
     for ch in _players(srv):
         mob = getattr(ch, "active_mount", None)
         if (mob is not None and mob.fighting is not None and not mob.is_dead
-                and mob.hit_points_current * 100 < mob.hit_points_max * FLEE_PERCENT):
+                and mob.hit_points_current * 100 < mob.hit_points_max * balance.mounts.flee_percent):
             ch.message(ch.t(f"{P}.fled", name=mob.short_description))
             park(ch)
 

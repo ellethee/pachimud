@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from pachimud.character import rent
+from pachimud.config.balance import balance
 from pachimud.object.object import Object, make_money
 from pachimud.object.schema.loader_object import GenericProto
 
@@ -19,7 +20,7 @@ def test_il_conto_e_il_minimo_piu_l_affitto_degli_oggetti(fake_world: Any) -> No
     c, _ = pg(world, room, gold=1000)
     c.inventory.extend([item(1, 10), item(2, 25)])
     offer = rent.evaluate(c)
-    assert offer.ok and offer.cost == rent.MIN_COST + 35 and offer.carried == 2 and offer.limited == 0
+    assert offer.ok and offer.cost == balance.rent.min_cost + 35 and offer.carried == 2 and offer.limited == 0
 
 
 def test_la_locanda_non_tiene_monete_cadaveri_ne_oggetti_a_costo_negativo(fake_world: Any) -> None:
@@ -41,11 +42,11 @@ def test_oggetti_rari_tetto_per_livello_e_contenuti(fake_world: Any, monkeypatch
     bag = Object(GenericProto(vnum=9, object_type="TRASH", cost=20000, **base()))
     bag.contents.append(item(2, 0, cost=25000))
     c.inventory.append(bag)
-    assert rent.count_limited(bag) == 2 and rent.max_limited(5) == 2 and rent.evaluate(c).ok
+    assert rent.count_limited(bag) == 2 and balance.max_rare_items(5) == 2 and rent.evaluate(c).ok
     c.inventory.append(item(3, 0, cost=20000))
     offer = rent.evaluate(c)
     assert not offer.ok and offer.failure == "limited" and offer.cap == 2
-    assert (rent.max_limited(10), rent.max_limited(11), rent.max_limited(45), rent.max_limited(60)) == (2, 5, 17, 18)
+    assert (balance.max_rare_items(10), balance.max_rare_items(11), balance.max_rare_items(45), balance.max_rare_items(60)) == (2, 5, 17, 18)
 
 
 def test_senza_soldi_non_si_paga_salvo_gli_immortali_col_receptionist(fake_world: Any) -> None:

@@ -150,7 +150,7 @@ class PlayerCharacter(Base):
     transfer_day: Mapped[str] = mapped_column(default="", nullable=False)
     """Il giorno reale (UTC, `AAAA-MM-GG`) dell'ultimo accredito bancario fatto (`credit`/`accredito`); vuoto: nessuno."""
     transfer_count: Mapped[int] = mapped_column(default=0, nullable=False)
-    """Quanti accrediti ha fatto in `transfer_day` (al massimo `banking.DAILY_TRANSFERS`)."""
+    """Quanti accrediti ha fatto in `transfer_day` (al massimo `balance.bank.daily_transfers`)."""
     rented_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None, nullable=True)
     """Quando il personaggio ha lasciato il gioco con `rent` (o `forcerent`): al rientro si addebita la custodia dei giorni
     trascorsi (`last_update` del file degli oggetti). `None`: non e' in pensione (un semplice `quit` non costa nulla)."""

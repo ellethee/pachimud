@@ -151,6 +151,7 @@ si eredita; `+abilities: [memorize]` ne aggiunge, `-abilities: [bellow]` ne togl
 | `spellbook` | il libro degli incantesimi: quelli della classe si studiano con `memorize` e si lanciano solo con `recall` (stregone) |
 | `spell_circle` | il livello a cui la classe impara una magia ne dice il cerchio (globi protettivi, tempo di studio: mago) |
 | `golem_body` | la classe che prende il golem evocato (guerriero) |
+| `pure` | classe «pura»: l'obiettivo DURO E PURO scatta a chi arriva al 50 con **solo** classi `pure` (guerriero, barbaro, ranger, paladino) |
 | `scrolls` | `recite` senza conoscere `read magic` (mago, chierico, stregone) |
 | `prayer` | `pray` con +10 (chierico, druido) |
 | `arcane` | chi ha **solo** classi `arcane` (mago, stregone) a volte la scampa quando `charm` fallisce |

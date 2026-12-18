@@ -8,12 +8,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from pachimud.character.enums import Sex
 from pachimud.common.helpers.area import AreaName
 from pachimud.common.helpers.enum_helpers import validate_enum_name
+from pachimud.config.balance import balance
 from pachimud.object.schema.extra_fields import OBJECT_FIELDS
 from pachimud.trigger.schema import Trigger
 from pachimud.zone.room.schema.loader_room import ExtraDescriptionProto
 
-MAX_OBJ_AFFECT = 5
-"""Massimo di `affects` per oggetto."""
 
 ContainerFlag = Literal["CLOSEABLE", "PICKPROOF", "CLOSED", "LOCKED", "NO_WEIGHT"]
 """`NO_WEIGHT`: contenitore magico, il contenuto non pesa."""
@@ -57,7 +56,7 @@ class ObjectBaseProto(BaseModel):
     """I campi delle estensioni (`object_field`), validati e raccolti qui (nel YAML stanno al livello dell'oggetto, es. `market:`)."""
     wear_flags: list[str] = []
     affects: dict[str, int] = {}
-    """`APPLY_*` -> modificatore, al massimo `MAX_OBJ_AFFECT`."""
+    """`APPLY_*` -> modificatore, al massimo `balance.objects.max_affects`."""
     extra_descriptions: list[ExtraDescriptionProto] = []
     """Testi per `look <parola>`."""
     spec: Optional[str] = None
@@ -102,8 +101,8 @@ class ObjectBaseProto(BaseModel):
     @field_validator("affects")
     @classmethod
     def _max_affects(cls, value: dict[str, int]) -> dict[str, int]:
-        if len(value) > MAX_OBJ_AFFECT:
-            raise ValueError(f"al massimo {MAX_OBJ_AFFECT} affects")
+        if len(value) > balance.objects.max_affects:
+            raise ValueError(f"al massimo {balance.objects.max_affects} affects")
         return value
 
 

@@ -9,8 +9,8 @@ from pachimud.character.creature import is_mob
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.saving import MAX_IMMORT, MAX_MORT, max_level, saves_spell
 from pachimud.common.helpers.dice import roll
-from pachimud.fight.combat import EVIL, GOOD, damage, flee, hit_or_miss
-from pachimud.object.schema.loader_object import MAX_OBJ_AFFECT
+from pachimud.config.balance import balance
+from pachimud.fight.combat import damage, flee, hit_or_miss
 from pachimud.skill.effects import _area, _tell
 from pachimud.skill.handlers import object_handler, spell_handler
 
@@ -99,17 +99,17 @@ def enchant_armor(skill: LoaderSkill, caster: Creature, obj: Object, level: int)
     if any(k.removeprefix("APPLY_") in NO_FURTHER for k in affects):
         _tell(skill, "no_further", caster)
         return
-    if MAX_OBJ_AFFECT - len(affects) < 2:
+    if balance.objects.max_affects - len(affects) < 2:
         _tell(skill, "no_slot", caster)
         return
     armor = -(1 + (level > 20) + (level > 40) + (level > MAX_MORT) + (level >= MAX_IMMORT))
     save = -((level > 30) + (level > MAX_MORT) + (level >= MAX_IMMORT))
     obj.overrides["affects"] = {**affects, "ARMOR": armor, "SAVE_ALL": save}
     added = ["MAGIC"]
-    if caster.alignment >= GOOD:
+    if caster.alignment >= balance.alignment.good:
         added += ["ANTI_EVIL", "ANTI_NEUTRAL"]
         color = "blue"
-    elif caster.alignment <= EVIL:
+    elif caster.alignment <= balance.alignment.evil:
         added += ["ANTI_GOOD", "ANTI_NEUTRAL"]
         color = "red"
     else:

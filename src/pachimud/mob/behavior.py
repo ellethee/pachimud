@@ -27,6 +27,7 @@ from pachimud.common.helpers.online import online_characters
 from pachimud.character.enums import Position
 from pachimud.character.riding import is_humanoid
 from pachimud.character.saving import max_level, no_hassle
+from pachimud.config.balance import balance
 from pachimud.config.schema.pachimud import MobsConfig
 from pachimud.fight.breath import in_group
 from pachimud.fight.hatred import same_clan
@@ -56,12 +57,6 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-GOOD = 350
-"""Allineamento da 350 in su."""
-HOME_SEARCH_DEPTH = 1000
-"""Stanze che un mob visita al massimo cercando la strada di casa o della preda."""
-HUNT_ROUNDS = 12
-"""Giri dei mob di un inseguimento quando il server non ha configurazione (2 tick da 60 s, un giro ogni 10)."""
 WATER = {SectorType.WATER_SWIM, SectorType.WATER_NOSWIM, SectorType.UNDERWATER}
 _FIXTURE_FIELDS = ("shop", "is_banker", "postmaster", "receptionist", "teaches_class_ids", "teaches_skill_ids")
 
@@ -163,7 +158,7 @@ def home_return(mob: Mob) -> bool:
     home_vnum = getattr(mob, "home_vnum", None)
     if ("SENTINEL" not in _flags(mob) and not getattr(mob, "going_home", False)) or home_vnum is None or mob.room.vnum == home_vnum or mob.following is not None:
         return False
-    direction = find_path(mob.room, lambda r: r.vnum == home_vnum, HOME_SEARCH_DEPTH)
+    direction = find_path(mob.room, lambda r: r.vnum == home_vnum, balance.mobs.home_search_depth)
     if direction is not None:
         here = mob.room
         move(mob, direction.name.lower())
@@ -220,7 +215,7 @@ def start_hunt(mob: Mob, prey: Creature) -> None:
     pulse_tick, pulse_mobile = getattr(server, "pulse_tick", 0), getattr(server, "pulse_mobile", 0)
     mob.quarry = prey
     mob.hunt_steps = cfg.hunt_distance
-    mob.hunt_rounds = cfg.hunt_ticks * pulse_tick // pulse_mobile if pulse_tick and pulse_mobile else HUNT_ROUNDS
+    mob.hunt_rounds = cfg.hunt_ticks * pulse_tick // pulse_mobile if pulse_tick and pulse_mobile else balance.mobs.hunt_rounds
 
 
 def stop_hunt(mob: Mob) -> None:
@@ -247,7 +242,7 @@ def chase(mob: Mob) -> bool:
         return True
     way = None
     if mob.hunt_rounds >= 0 and mob.hunt_steps > 0 and there.zone_id == mob.room.zone_id and not (mob.move_max and mob.move_current < 1):
-        way = find_path(mob.room, lambda r: r is there, HOME_SEARCH_DEPTH, in_zone=True)
+        way = find_path(mob.room, lambda r: r is there, balance.mobs.home_search_depth, in_zone=True)
     if way is None or not _can_enter(mob, mob.room.exits[way]):
         stop_hunt(mob)
         return False
@@ -311,7 +306,7 @@ def mob_friend(mob: Mob, other: Creature) -> bool:
         return True
     if not same_race(mob, other):
         return False
-    return other.alignment >= GOOD if mob.alignment >= GOOD else other.is_mob
+    return other.alignment >= balance.alignment.good if mob.alignment >= balance.alignment.good else other.is_mob
 
 
 def find_an_attacker(target: Creature, exclude: Creature | None = None) -> Creature | None:

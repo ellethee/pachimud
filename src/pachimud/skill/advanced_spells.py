@@ -14,7 +14,8 @@ from pachimud.character.enums import Position
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.saving import max_level, saves_spell
 from pachimud.common.helpers.dice import roll
-from pachimud.fight.combat import EVIL, damage, set_wait, stop_fighting, violence_pulses
+from pachimud.config.balance import balance
+from pachimud.fight.combat import damage, set_wait, stop_fighting, violence_pulses
 from pachimud.skill.effects import _area, _group_mates, _room, _tell, apply_affect, revert_affect
 from pachimud.skill.handlers import CAST_REST, spell_handler
 from pachimud.weather import Event, get_weather
@@ -27,8 +28,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-WEB_MOVE_LOSS = 50
-"""`web`: -50 punti movimento massimi per `livello` tick."""
 
 
 @spell_handler("appraise")
@@ -94,7 +93,7 @@ def web(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> N
     if saves_spell(target, "para"):
         caster.qrm(to_me=f"skill:{skill.skill_id}.resisted.you", to_target=(target, f"skill:{skill.skill_id}.resisted.victim"))
         return
-    loss = max(0, min(WEB_MOVE_LOSS, target.move_max - 1))  # il movimento massimo non scende sotto 1 (0 = nessun costo di passo)
+    loss = max(0, min(balance.skills.web_move_loss, target.move_max - 1))  # il movimento massimo non scende sotto 1 (0 = nessun costo di passo)
     apply_affect(target, "WEB", level, {"move_max": -loss}, join=True)
     target.move_current = min(target.move_current, target.move_max)
     caster.qrm(to_me=f"skill:{skill.skill_id}.caster", to_target=(target, f"skill:{skill.skill_id}.target"),
@@ -135,7 +134,7 @@ def sunray(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
 @spell_handler("light_dart")
 def light_dart(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """`dardo di luce`: `(livello/2 + 1)d4 + livello/3 + 1` danni ai soli malvagi (meta' col tiro salvezza)."""
-    if target.alignment > EVIL:
+    if target.alignment > balance.alignment.evil:
         _tell(skill, "not_evil", caster, target=target.name)
         return
     dam = roll(level // 2 + 1, 4) + level // 3 + 1

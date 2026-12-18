@@ -35,6 +35,12 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- I numeri di gioco che erano costanti nel codice (51: banca, posta, pensione, movimento, combattimento, mob, cavalcature, oggetti, missioni,
+  negozi, zone, soglie d'allineamento, eta' iniziale, pratiche...) stanno in `tables/balance.yaml`, a gruppi (`bank`, `mail`, `rent`, `character`...),
+  e un mondo li cambia scrivendo solo i campi che vuole. Le classi «pure» (guerriero, barbaro, ranger, paladino: obiettivo DURO E PURO) non sono
+  piu' un elenco nel codice ma la capacita' di classe `pure`; la lista dei livelli di oggetti rari della pensione e' `rent.rare_items`.
+  `command.stats.age_months` era una copia di `character.body.age_months` e non c'e' piu'. Chi importava queste costanti (`START_AGE`,
+  `MAX_OWNED`, `SCRAP_TICKS`...) o `rent.max_limited` le legge da `balance`.
 - Il nucleo non porta piu' nessuna skill: i 234 file di `skills/` (163 magie e 71 abilita') sono nel pacchetto
   `pachimud.packs.classic` (`src/pachimud/packs/classic/definitions/`), da accendere in `extensions` (lo fanno `pachimud.yaml.example`, il
   template Docker e `pachimud new world`). Con lui vanno quello che nomina le skill: i comandi `type: skill` (`kick`, `bash`, `berserk`,

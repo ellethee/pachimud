@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: 51 game numbers (bank, mail, rent, movement, combat, mobs, mounts, objects...) moved from Python constants into groups of `tables/balance.yaml` read through `balance.<group>.<field>`; the alignment thresholds (`good`/`evil`) had four copies; `PURE_CLASSES` became the class ability `pure` (modules/config.md, character.md and others).
 * **Update**: the level scale (`CREATOR`, `SAINT`, `DEMIGOD`, `IMPLEMENTOR`, `MAX_IMMORT`) is defined once in character/saving.py; `MAX_OBJ_AFFECT` once in object/schema/loader_object.py (modules/character.md).
 * **Update**: socials (and their Italian verbs) moved into `pachimud.packs.classic`; the core keeps a minimal seed, class `warrior` + race `human`, so it starts alone (modules/packs-classic.md, definitions.md, social.md).
 * **Update**: classes, 16 playable races, `polymorph` table and the `summons`/`survival` zones moved from the core into `pachimud.packs.classic` (modules/packs-classic.md, modules/definitions.md).

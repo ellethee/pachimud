@@ -1,3 +1,4 @@
+from pachimud.config.balance import balance
 from pachimud.zone.room.flag_helpers import room_has_flag
 from pachimud.zone.room.room import Room
 
@@ -12,12 +13,11 @@ from pachimud.skill.effects import revert_affect
 
 from .saving import is_immortal, is_immortal_mob
 
-POISON_DAMAGE = 2
 
 
 def poison_damage(creature: Creature) -> int:
     """Il danno di un tick di veleno: con `slow poison` un quarto, almeno 1."""
-    return max(1, POISON_DAMAGE // 4) if creature.is_affected("SLOW_POISON") else POISON_DAMAGE
+    return max(1, balance.character.poison_damage // 4) if creature.is_affected("SLOW_POISON") else balance.character.poison_damage
 POSITION_REGEN_PERCENT = {Position.SLEEPING: 200, Position.RESTING: 150, Position.SITTING: 125}
 """Moltiplicatore percentuale della rigenerazione per posizione; le altre posizioni valgono 100."""
 

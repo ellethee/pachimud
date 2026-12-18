@@ -40,8 +40,6 @@ from pachimud.hooks import death_no_hole
 
 log = getLogger(__name__)
 
-POISON_STRENGTH = 2
-"""Forza tolta dal veleno dalle trappole, restituita quando finisce o alla morte."""
 _AFFECT_FLAGS = AffectedByFlags.__members__
 """Nome -> effetto di razza (`is_affected`): `__members__` crea una vista nuova a ogni accesso."""
 
@@ -119,7 +117,7 @@ class Creature(Syncable):
     wait_until: float = 0.0
     """Fino a quando (`time.monotonic`) non puo' ripetere azioni di combattimento."""
     poison_strength: int = 0
-    """Forza tolta dal veleno (dal veleno): ogni puntura ne toglie `POISON_STRENGTH` in piu' e
+    """Forza tolta dal veleno (dal veleno): ogni puntura ne toglie `balance.character.poison_strength` in piu' e
     tutta torna alla fine del veleno o alla morte."""
     inventory: list[Object] = field(default_factory=list)
     equipped: dict[ObjectWearPosition, Object] = field(default_factory=dict)

@@ -15,10 +15,11 @@ def _clean() -> None:
     svc.DIRTY.clear()
 
 
-def _level_up(monkeypatch: pytest.MonkeyPatch, classes: dict[str, int], top: int, hasted: bool = False) -> Any:
+def _level_up(monkeypatch: pytest.MonkeyPatch, defs: dict[str, Any], classes: dict[str, int], top: int, hasted: bool = False) -> Any:
     """Un personaggio con le classi date che sale di livello con `max_level` = `top`."""
     ch, _ = _pg()
     ch.class_levels, ch.experience = dict(classes), 10
+    ch.class_defs = {cid: defs[cid] for cid in classes if cid in defs}  # come `ensure_body`: le capacita' (`pure`) si leggono da qui
     if hasted:
         apply_affect(ch, "HASTE", 5, {})
     for name, value in (("exp_for", lambda *a: 1), ("race_max", lambda *a: 51), ("advance_level", lambda *a: None), ("set_title", lambda *a: None), ("max_level", lambda c: top)):
@@ -38,8 +39,8 @@ def _counters(ch: Any) -> dict[str, int]:
     ({"warrior": 49, "thief": 20}, 50, False, None),  # combo con una classe non ammessa
     ({"ranger": 40}, 41, False, None),  # non ancora al 50
 ])
-def test_duro_e_puro(monkeypatch: pytest.MonkeyPatch, classes: dict[str, int], top: int, hasted: bool, expected: int | None) -> None:
-    assert _counters(_level_up(monkeypatch, classes, top, hasted)).get("pure_fifties") == expected
+def test_duro_e_puro(monkeypatch: pytest.MonkeyPatch, stock_classes: dict[str, Any], classes: dict[str, int], top: int, hasted: bool, expected: int | None) -> None:
+    assert _counters(_level_up(monkeypatch, stock_classes, classes, top, hasted)).get("pure_fifties") == expected
 
 
 def test_haste_is_remembered_on_the_character() -> None:
@@ -55,5 +56,5 @@ def test_haste_is_remembered_on_the_character() -> None:
     ({"warrior": 40, "thief": 20}, None),  # combo comune
     ({"warrior": 40}, None),  # classe singola
 ])
-def test_sperimentatore(monkeypatch: pytest.MonkeyPatch, classes: dict[str, int], expected: int | None) -> None:
-    assert _counters(_level_up(monkeypatch, classes, 41)).get("combos_completed") == expected
+def test_sperimentatore(monkeypatch: pytest.MonkeyPatch, stock_classes: dict[str, Any], classes: dict[str, int], expected: int | None) -> None:
+    assert _counters(_level_up(monkeypatch, stock_classes, classes, 41)).get("combos_completed") == expected

@@ -176,7 +176,7 @@ def _fx_restore(skill: LoaderSkill, effect: dict, caster: Creature, target: Crea
 
 
 def _fx_rejuvenate(skill: LoaderSkill, effect: dict, caster: Creature, target: Creature, level: int, resisted: Resisted) -> None:
-    """Effetto `rejuvenate`: toglie `years` anni all'eta' del personaggio (mai sotto `START_AGE`); i mob non hanno eta'."""
+    """Effetto `rejuvenate`: toglie `years` anni all'eta' del personaggio (mai sotto `balance.character.start_age`); i mob non hanno eta'."""
     from pachimud import objectives
 
     if target.is_mob:

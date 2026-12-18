@@ -44,6 +44,22 @@ def test_un_mondo_cambia_solo_le_sezioni_che_scrive(tmp_path: Path) -> None:
     assert balance.movement_cost["MOUNTAIN"] == 6 and transfer_fee(100_000, same_profile=True) == 2_000
 
 
+def test_un_mondo_cambia_un_numero_di_gioco_senza_toccare_gli_altri(tmp_path: Path) -> None:
+    """I numeri di gioco sono a gruppi: se ne scrive uno solo e il resto del gruppo resta; vale subito, anche dove prima era un default."""
+    from pachimud.character.rent import RentOffer
+
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text("rent: {min_cost: 7}\ncombat: {exp_cap: 99}\n")
+    before = tables.current_roots()
+    try:
+        tables.apply_tables([PACKAGED_DEFINITIONS, tmp_path])
+        assert balance.rent.min_cost == 7 and balance.rent.max_objects == 200 and RentOffer().cost == 7
+        assert balance.combat.exp_cap == 99 and balance.combat.max_throw == 20
+    finally:
+        tables.apply_tables(before)
+    assert RentOffer().cost == 100 and balance.combat.exp_cap == 150000
+
+
 def test_validate_controlla_i_nomi_del_bilanciamento(tmp_path: Path) -> None:
     """Un terreno, un tipo di oggetto o un pezzo di golem che non esistono, e scaglioni che non crescono, sono errori."""
     (tmp_path / "tables").mkdir()

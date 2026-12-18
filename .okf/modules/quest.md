@@ -21,7 +21,7 @@ Regole di gioco e comandi: `/features/quests.md`, `docs/quest.md`. Qui solo dove
 | `quest/schema.py` | schema `quest*.yaml` (cartella di zona) | `LoaderQuestsFile`, `LoaderQuest`, `QuestObjective` (`kill|bring|talk|deliver|visit`), `QuestRewards`, `QuestRequires`, `LoaderMissionGiver`, `MissionReward`, `GeneratedTarget`, `ID_PATTERN` |
 | `quest/registry.py` | registro per server | `QuestBook` (`quests` per id, `givers` per vnum del mob, `legend_ids`), `load_book`, `get_book(srv)`, `invalidate(srv)`; cache in `srv.quest_book` |
 | `quest/state.py` | stato delle quest di un personaggio | `state_of` (`NONE/ACTIVE/READY/DONE`), `start`, `start_error`, `abandon`, `advance`, `complete`, `objective_done`, `is_ready`, `on_kill`, `on_enter`, `is_target`, `is_legend`, `refresh_legend` |
-| `quest/missions.py` | missioni per punti | `ask`, `expire`, `refuse`, `complete`, `buy`, `on_kill`, `spawn_generated`, `despawn_generated`, `giver_here`, `cooldown_left`, `lose_points`, `describe`, `MAX_POINTS=20000` |
+| `quest/missions.py` | missioni per punti | `ask`, `expire`, `refuse`, `complete`, `buy`, `on_kill`, `spawn_generated`, `despawn_generated`, `giver_here`, `cooldown_left`, `lose_points`, `describe`, `balance.quest.max_points` (20000) |
 
 ## Flussi e invarianti
 - **Registro**: `get_book` legge tutti i `quest*.yaml` di tutte le cartelle di zona alla prima richiesta (chiama `load_zones` se serve); file errato = log e salto (lo segnala `validate`); id duplicato: vale l'ultimo. `ZoneManager.reload_zone` chiama `invalidate`.

@@ -9,6 +9,7 @@ from typing import Any, cast
 
 import pytest
 
+from pachimud.config.balance import balance
 from pachimud.database import migrate
 from pachimud.object.manager import ObjectManager
 from pachimud.object.schema.loader_object import GenericProto
@@ -142,7 +143,7 @@ def test_d7_find_linear_su_un_anello_di_stanze_termina() -> None:
         link(rooms[i], rooms[(i + 1) % 3], Direction.NORTH)
     ch = NS(room=rooms[0], name="a", keywords="a")
     found = ranged.find_linear(ch, ("north", "at", "nessuno"))
-    assert found is not None and found.target is None and found.range <= ranged.MAX_THROW + 1
+    assert found is not None and found.target is None and found.range <= balance.combat.max_throw + 1
 
 
 # --- D8 ---------------------------------------------------------------------------------------------------------

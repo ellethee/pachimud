@@ -19,6 +19,7 @@ from pachimud.character.progression import progression_of
 from pachimud.character.preferences import flees_now
 from pachimud.character.riding import fall_off, ride_check
 from pachimud.character.equipment import ARMOR_FACTOR, equip_bonus, unequip
+from pachimud.config.balance import balance
 from pachimud.fight import messages
 from pachimud.fight.nodeath import saved_by_room
 from pachimud.skill.memorize import interrupt_study
@@ -50,10 +51,6 @@ if TYPE_CHECKING:
     from pachimud.skill.schema.loader_skill import LoaderSkill
     from pachimud.zone.room.room import Exit
 
-GOOD, EVIL = 350, -350
-"""Buono e malvagio: allineamento da 350 in su / da -350 in giu'."""
-EXP_CAP = 150000
-"""`ExpCaps(0, ...)`: esperienza massima per un singolo mob (senza gruppo)."""
 _ARMOR_FACTOR = ARMOR_FACTOR
 """Il corpo conta 3 volte il valore dell'armatura, testa e gambe 2, ogni altro punto 1."""
 
@@ -157,7 +154,7 @@ def thac0(ch: Creature, victim: Creature | None = None) -> int:
             (d.thac0[min(ch.levels[cid], len(d.thac0) - 1)] for cid, d in defs.items() if d.thac0 and cid in ch.levels),
             default=20,
         )
-    if victim is not None and victim.is_affected("PROTECT_EVIL") and ch.alignment <= EVIL:
+    if victim is not None and victim.is_affected("PROTECT_EVIL") and ch.alignment <= balance.alignment.evil:
         base += 4
     if ch.is_affected("BERSERK"):  # `berserkthaco`: la furia toglie precisione
         base += 5 if max_level(ch) <= 10 else 3 if max_level(ch) <= 25 else 2
@@ -467,13 +464,13 @@ def damage(ch: Creature, victim: Creature, dam: int, skill: LoaderSkill | None =
     _after_hit(victim, dam)
 
 
-def exp_for_kill(ch: Creature, victim: Creature, exp: int | None = None, cap: int = EXP_CAP) -> int:
+def exp_for_kill(ch: Creature, victim: Creature, exp: int | None = None, cap: int | None = None) -> int:
     """L'esperienza del mob (o `exp`, la quota di gruppo), ridotta se `ch` ha oltre il livello
     15 e il mob e' piu' debole (salvo mob aggressivi), al massimo `cap`."""
     exp = max(victim.experience, 1) if exp is None else exp
     if not has_flag(victim, "AGGRESSIVE") and max(ch.levels.values(), default=ch.level) > 15:
         exp = int(exp * min(1, ave_level(victim) / ave_level(ch)))
-    return min(exp, cap)
+    return min(exp, balance.combat.exp_cap if cap is None else cap)
 
 
 def group_members(ch: Creature) -> list[Creature]:
@@ -568,8 +565,8 @@ def change_alignment(ch: Creature, victim: Creature) -> None:
     differenza di livello (-1000..1000). Le razze malvagie restano a -1000; druidi, paladini e ranger deviando dalla
     loro via perdono un livello. shortcut: un druido oltre +-600 non diventa chierico (solo l'avviso)."""
     diff = max(1, max(victim.levels.values(), default=victim.level) - max(ch.levels.values(), default=ch.level))
-    good_ch, evil_ch = ch.alignment >= GOOD, ch.alignment <= EVIL
-    good_v, evil_v = victim.alignment >= GOOD, victim.alignment <= EVIL
+    good_ch, evil_ch = ch.alignment >= balance.alignment.good, ch.alignment <= balance.alignment.evil
+    good_v, evil_v = victim.alignment >= balance.alignment.good, victim.alignment <= balance.alignment.evil
     if good_ch and good_v:
         change = int(victim.alignment / 200) * diff
     elif (evil_ch and good_v) or (evil_v and good_ch):

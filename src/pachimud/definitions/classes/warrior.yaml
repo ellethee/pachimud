@@ -96,7 +96,7 @@ mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
   level_divisor: 1
 magic_order: 8  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
 cast_order: 9  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
-abilities: [bash, kick, rescue, disarm, bellow, panic_flee, tan, golem_body]  # capacita' controllate dai comandi (docs/estendere.md)
+abilities: [bash, kick, rescue, disarm, bellow, panic_flee, tan, golem_body, pure]  # capacita' controllate dai comandi (docs/estendere.md)
 letters: wf  # lettere di `advance`
 attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30
 poses: warrior  # la colonna di tables/poses.yaml

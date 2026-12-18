@@ -8,10 +8,11 @@ from typing import Any
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 import pachimud.zone.room.models  # noqa: F401
+from pachimud.config.balance import balance
 from pachimud.database.base import Base
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import GenericProto
-from pachimud.zone.room.saved import MAX_SAVED_OBJECTS, RoomObjectStore
+from pachimud.zone.room.saved import RoomObjectStore
 
 PROTO = GenericProto(vnum=7, object_type="OTHER", keywords="sasso", short_description="un sasso", long_description="l")
 
@@ -60,7 +61,7 @@ def test_save_room_keeps_at_most_fifty_objects() -> None:
     srv.zone_manager.rooms[1].objects_present = [Object(PROTO) for _ in range(60)]
     store = RoomObjectStore(srv)
     asyncio.run(store.save())
-    assert len(store.cache[1]) == MAX_SAVED_OBJECTS
+    assert len(store.cache[1]) == balance.objects.max_saved_per_room
 
 
 def test_a_cancelled_save_leaves_the_rooms_to_save() -> None:

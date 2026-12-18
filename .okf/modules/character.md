@@ -62,7 +62,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 - Tiro salvezza: `saves_spell` tira d20 contro la tabella `saving_throws` della prima classe per `magic_order`; i mob partono da `max(20 - livello, 2)`
   (tabella di classe solo con `mob_saving_throws.enable` in config). Livello > `MAX_MORT` = immortale (non subisce danni, salva sempre).
 - Esperienza: `gain_exp` divide per numero di classi (doppio al livello 1), non supera `exp_for(level+2) - 1` (serve la gilda: `gain_level`); `advance_level`
-  calcola PF (`hp_gain` + bonus Cos / classi), pratiche (`MAX_PRACTICES`=100), mana e movimento massimi.
+  calcola PF (`hp_gain` + bonus Cos / classi), pratiche (`balance.character.max_practices`=100), mana e movimento massimi.
 - Pensione: `rent.start` segna `rented_at`/`rent_cost`; `apply_on_login` addebita i giorni, ripristina dopo 12h, toglie gli effetti dopo 24h, vende tutto se non si paga
   (prima oro, poi banca).
 - Limiti su `Character.__setattr__`: `gold`, `bank_gold`, `experience`, `quest_points` restano in `0..MAX_COUNTER` (2**31-1, colonna INTEGER); ogni set imposta `dirty`.

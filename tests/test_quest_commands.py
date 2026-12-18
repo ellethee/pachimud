@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from pachimud.command.registry import COMMANDS
+from pachimud.config.balance import balance
 from pachimud.quest import missions, state
 from pachimud.quest.registry import QuestBook
 from pachimud.quest.schema import LoaderQuestsFile
@@ -163,7 +164,7 @@ def test_list_and_buy_with_mission_points(mw: Any) -> None:
     say(hero, "missione", "compro", "anello")
     assert missions.points(hero) == 24_996 and [o.vnum for o in hero.inventory] == [80]
     missions._grant(hero, 100, 0)
-    assert missions.points(hero) == missions.MAX_POINTS  # tetto di 20.000
+    assert missions.points(hero) == balance.quest.max_points  # tetto di 20.000
 
 
 def test_quest_commands_list_and_info(mw: Any) -> None:

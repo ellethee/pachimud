@@ -10,6 +10,7 @@ from random import randint
 from typing import TYPE_CHECKING, Any
 
 from pachimud.character.saving import is_immortal
+from pachimud.config.balance import balance
 from pachimud.zone.room.enums import DoorFlag, Direction, SectorType
 
 if TYPE_CHECKING:
@@ -18,8 +19,6 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-COUNTDOWN_STEP = 15
-"""Ogni quanti pulse parla il conto alla rovescia."""
 
 
 def _swept(ch: Creature, room: Room) -> bool:
@@ -78,8 +77,8 @@ def _tick_teleport(room: Room) -> None:
         room.teleport_wait = randint(1, cfg.time) if cfg.random_time else cfg.time
     room.teleport_age += 1
     left = room.teleport_wait - room.teleport_age
-    if cfg.countdown and left > 0 and left % COUNTDOWN_STEP == 0 and left // COUNTDOWN_STEP <= cfg.countdown:
-        room.echo("flow.countdown", count=left // COUNTDOWN_STEP)
+    if cfg.countdown and left > 0 and left % balance.zone.countdown_step == 0 and left // balance.zone.countdown_step <= cfg.countdown:
+        room.echo("flow.countdown", count=left // balance.zone.countdown_step)
     if left <= 0:
         room.teleport_age = room.teleport_wait = 0
         teleport(room)

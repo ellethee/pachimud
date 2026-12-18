@@ -5,10 +5,10 @@ shortcut: avvelenarsi di nuovo con il veleno in corso allunga la durata (al mass
 import random
 from typing import TYPE_CHECKING
 
+from pachimud.config.balance import balance
 from pachimud.object.schema.loader_object import TrapProto
 from pachimud.character.character import Character
 from pachimud.character.race.enums import ResistanceFlags
-from pachimud.character.creature import POISON_STRENGTH
 from pachimud.character.equipment import mods_mask
 from pachimud.fight.immunity import pre_proc_dam
 from pachimud.character.saving import is_immortal, is_immortal_mob, no_hassle, saves_spell
@@ -31,8 +31,6 @@ _PHYSICAL = {
 }
 _DIRECTIONS = {"north": "NORTH", "east": "EAST", "south": "SOUTH", "west": "WEST", "up": "UP", "down": "DOWN"}
 _NO_TELEPORT = ("PRIVATE", "TUNNEL", "NO_SUMMON", "NO_MAGIC")
-SLEEP_TICKS = 12
-"""Durata del sonno di una trappola ."""
 
 
 def _armed(trap: Object) -> bool:
@@ -106,7 +104,7 @@ def _apply(victim: "Creature", trap: Object) -> None:
         if victim.is_awake:
             victim.qrm(to_me="trap.sleep_me", to_room="trap.sleep_room")
             victim.is_sleeping = True
-        victim.affects["SLEEP"] = SLEEP_TICKS
+        victim.affects["SLEEP"] = balance.objects.trap_sleep_ticks
     elif kind == "poison":
         victim.qrm(to_me="trap.poison_me", to_room="trap.poison_room")
         race = victim.race_def
@@ -140,15 +138,15 @@ def _teleport(victim: "Creature") -> None:
 
 
 def apply_poison(victim: "Creature", ticks: int) -> None:
-    """Ogni puntura somma la durata, `ticks`, e toglie altri `POISON_STRENGTH` di
+    """Ogni puntura somma la durata, `ticks`, e toglie altri `balance.character.poison_strength` di
     forza, restituita tutta alla fine del veleno (in `regen`). Giocatori: `poison_ticks`, che fa anche danno; mob:
     l'effetto `POISON`."""
     if isinstance(victim, Character):
         victim.poison_ticks += ticks
     else:
         victim.affects["POISON"] = victim.affects.get("POISON", 0) + ticks
-    victim.strength -= POISON_STRENGTH
-    victim.poison_strength += POISON_STRENGTH
+    victim.strength -= balance.character.poison_strength
+    victim.poison_strength += balance.character.poison_strength
 
 
 def cure_poison(victim: "Creature") -> bool:

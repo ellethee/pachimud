@@ -205,7 +205,7 @@ class Character(Creature):
     played_seconds: int = 0
     """Secondi giocati fino all'ultimo salvataggio; per il totale con la sessione in corso vedi `played`."""
     rejuvenated_seconds: int = 0
-    """Tempo giocato "tolto" dal ringiovanimento (effetto `rejuvenate`); mai oltre `played`, cosi' l'eta' non scende sotto `START_AGE`."""
+    """Tempo giocato "tolto" dal ringiovanimento (effetto `rejuvenate`); mai oltre `played`, cosi' l'eta' non scende sotto `balance.character.start_age`."""
     session_start: float = field(default_factory=time.monotonic, repr=False, compare=False)
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     last_played_at: datetime | None = None

@@ -4,13 +4,14 @@ Non e' un sistema di negozi a parte: il piatto del giorno e' uno dei cibi (`FOOD
 stanza, scelto in base al giorno di gioco, e costa quanto lo venderebbe lui (`shop.buy_price`). La taverna serve sempre, h24
 (niente orari di apertura del negozio)."""
 
+from pachimud.config.balance import balance
 from pachimud.object.object import Object
 from pachimud.character.creature import Creature
 from pachimud.common.helpers.target import get_character_target
 from pachimud.shop import keeper as shop
 from pachimud.zone.room.flag_helpers import room_has_flag
 
-from .equipment import MAX_CONDITION, gain_condition
+from .equipment import gain_condition
 from .registry import command
 from pachimud import objectives
 
@@ -57,7 +58,7 @@ def _pay(ch: Creature, keeper: Creature, price: int) -> bool:
 def _feed(who: Creature, *, meal: bool) -> None:
     """Il piatto del giorno sazia del tutto (fame e sete a zero, cioe' al massimo di sazieta'); da bere toglie solo la sete."""
     for attr in ("thirst", *(("hunger",) if meal else ())):
-        gain_condition(who, attr, MAX_CONDITION)
+        gain_condition(who, attr, balance.character.max_condition)
 
 
 @command("menu")

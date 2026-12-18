@@ -4,8 +4,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-MAX_OWNED = 8
-"""Le cavalcature personali al massimo per personaggio (manuale 9.4.4)."""
 
 
 class StableMount(BaseModel):

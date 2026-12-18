@@ -19,9 +19,9 @@ sources:
 
 | file (GROUP) | ruolo | simboli |
 |---|---|---|
-| `channels.py` (channels) | canali | `shout` (costa `SHOUT_COST`=10), `gossip` (zona), `auction`, `commune` (immortali), `whisper`, `ask`, `noshout`, `sending`; `refuse_listener` (dorme, `notell`, link dead, sordo). Interruttori `nogossip`/`noauction`/... sono `type: toggle` in `commands/channels.yaml` |
+| `channels.py` (channels) | canali | `shout` (costa `balance.channels.shout_cost`=10), `gossip` (zona), `auction`, `commune` (immortali), `whisper`, `ask`, `noshout`, `sending`; `refuse_listener` (dorme, `notell`, link dead, sordo). Interruttori `nogossip`/`noauction`/... sono `type: toggle` in `commands/channels.yaml` |
 | `socials.py` (socials) | dire e rispondere | `tell`, `reply`, `say` (nella lingua parlata: storpia se la si conosce poco), `emote`, `speak`, `echo`, `room_message`, `find_tell_target`, `npc_answer` (dialoghi `npc.dialogue`) |
-| `mail.py` (mail, async) | posta | `mail`, `check`, `receive`; serve mob `postmaster: true`; `STAMP_PRICE`=150, `MIN_MAIL_LEVEL`=2, `MAX_MAIL_SIZE`=4000; store in `pachimud.messages.mail` |
+| `mail.py` (mail, async) | posta | `mail`, `check`, `receive`; serve mob `postmaster: true`; `balance.mail.stamp_price`=150, `balance.mail.min_level`=2, `balance.mail.max_size`=4000; store in `pachimud.messages.mail` |
 | `boards.py` (boards) | bacheche | `write` (async), interceptor `board_commands` (davanti a una bacheca `look`/`read`/`remove` sono suoi); `MAX_NOTE_LENGTH`=1024; store `messages.boards.store` |
 | `players.py` (players) | giocatori | `who`, `whozone`, `where`, `title`, `save` (async), `whois` (async), `alias` + `expand_alias` (alias `0`-`9`), `prompt`, `is_legend` |
 | `stats.py` (stats) | schede | `attribute`, `score`, `status`, `stat` (livelli alti), `stat_lines`, `age_months` |

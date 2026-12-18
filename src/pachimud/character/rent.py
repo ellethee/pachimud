@@ -15,6 +15,7 @@ from pachimud.character.ego import ego_clash
 from pachimud.character.equipment import unequip
 from pachimud.character.classes.abilities import classes_of
 from pachimud.character.saving import is_immortal, max_level
+from pachimud.config.balance import balance
 from pachimud.object.object import CORPSE_VNUM, MONEY_VNUM, SCRAP_VNUM, Object
 from pachimud.object.trap import cure_poison
 from pachimud.skill.effects import revert_affect
@@ -24,13 +25,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
 SECS_PER_DAY = 24 * 3600
-MIN_COST = 100
-"""Costo minimo al giorno (`cost->total_cost = 100`)."""
-MAX_OBJ_SAVE = 200
-"""Massimo di oggetti che si possono custodire (`MAX_OBJ_SAVE`)."""
-LIM_ITEM_COST_MIN = 20000
-"""Un oggetto che costa almeno questo e' "raro" (`LIM_ITEM_COST_MIN`): ce ne sono al massimo `max_limited(livello)` a testa."""
-MAX_LIM_ITEMS = 18
 EGO_FLOOR = -10
 """Sotto questo scontro di ego la locanda non tiene l'oggetto."""
 RESTORE_AFTER = 12 * 3600
@@ -41,22 +35,14 @@ SYNTHETIC_VNUMS = frozenset({MONEY_VNUM, SCRAP_VNUM, CORPSE_VNUM})
 """Oggetti senza prototipo: monete, resti e cadaveri non si custodiscono."""
 
 
-def max_limited(level: int) -> int:
-    """Quanti oggetti rari si possono custodire a questo livello."""
-    for top, cap in ((10, 2), (15, 5), (20, 7), (25, 9), (30, 13), (35, 15), (40, 16), (45, 17)):
-        if level <= top:
-            return cap
-    return MAX_LIM_ITEMS
-
-
 def cost_per_day(item: Object) -> int:
     """`cost_per_day` dell'oggetto (`rent` del prototipo, o quello dell'istanza)."""
     return int(item.overrides.get("rent", getattr(item.proto, "rent", 0)))
 
 
 def count_limited(item: Object) -> int:
-    """Gli oggetti rari (costo da `LIM_ITEM_COST_MIN`) di `item` e di quanto contiene."""
-    return (1 if item.cost >= LIM_ITEM_COST_MIN else 0) + sum(count_limited(c) for c in item.contents)
+    """Gli oggetti rari (costo da `balance.rent.rare_item_cost`) di `item` e di quanto contiene."""
+    return (1 if item.cost >= balance.rent.rare_item_cost else 0) + sum(count_limited(c) for c in item.contents)
 
 
 @dataclass
@@ -64,7 +50,7 @@ class RentOffer:
     """Il conto di una pensione."""
 
     ok: bool = True
-    cost: int = MIN_COST
+    cost: int = field(default_factory=lambda: balance.rent.min_cost)
     """Monete al giorno."""
     carried: int = 0
     """Oggetti da custodire (contenuti compresi)."""
@@ -86,7 +72,7 @@ def _add(ch: Creature, item: Object, offer: RentOffer) -> None:
     if item.vnum not in SYNTHETIC_VNUMS and ego_clash(ch, item) >= EGO_FLOOR and cost_per_day(item) >= 0:
         offer.cost += cost_per_day(item)
         offer.carried += 1
-        offer.lines.append((item, cost_per_day(item), item.cost >= LIM_ITEM_COST_MIN))
+        offer.lines.append((item, cost_per_day(item), item.cost >= balance.rent.rare_item_cost))
         for inner in item.contents:
             _add(ch, inner, offer)
     else:
@@ -117,10 +103,10 @@ def evaluate(ch: Creature, receptionist: bool = True) -> RentOffer:
     offer.cost += safe_box_cost(ch)
     if offer.carried == 0:
         offer.ok, offer.failure = False, "nothing"
-    elif offer.limited > max_limited(max_level(ch)):
-        offer.ok, offer.failure, offer.cap = False, "limited", max_limited(max_level(ch))
-    elif offer.carried > MAX_OBJ_SAVE:
-        offer.ok, offer.failure, offer.cap = False, "too_many", MAX_OBJ_SAVE
+    elif offer.limited > balance.max_rare_items(max_level(ch)):
+        offer.ok, offer.failure, offer.cap = False, "limited", balance.max_rare_items(max_level(ch))
+    elif offer.carried > balance.rent.max_objects:
+        offer.ok, offer.failure, offer.cap = False, "too_many", balance.rent.max_objects
     elif not is_immortal(ch) and (cap := min((c.rent_max_items for c in classes_of(ch).values() if c.rent_max_items is not None), default=None)) is not None \
             and offer.carried > cap:  # `rent_max_items` della classe: i voti del monaco
         offer.ok, offer.failure, offer.cap = False, "monk", cap

@@ -24,7 +24,7 @@ sources:
 | `zone/room/room.py` | stanza viva | `Room` (`load_from_proto`, `show`, `show_exits`, `echo`, `enter`, `leave`), `Exit`, `can_see`, `seen_as`, `is_outside`, `VOID_ROOM`, `VOID_ROOM_ID=-1` |
 | `zone/room/schema/loader_room.py` | schema delle stanze | `RoomProto`, `RoomExitProto`, `RoomCurrent`, `RoomTeleport`, `LoaderRoomsFile` |
 | `zone/room/enums.py`, `flag_helpers.py` | `SectorType`, `Direction` (`opposite`), `DoorFlag`; `room_has_flag`, `canonical_flag` | |
-| `zone/room/saved.py`, `models.py` | stanze `SAVE_ROOM` | `RoomObjectStore` (`load/snapshot/restore/save`, `MAX_SAVED_OBJECTS=50`), `RoomObjects` |
+| `zone/room/saved.py`, `models.py` | stanze `SAVE_ROOM` | `RoomObjectStore` (`load/snapshot/restore/save`, `balance.objects.max_saved_per_room` (50)), `RoomObjects` |
 | `zone/flow.py` | correnti d'acqua e teletrasporti | `flow_tick`, `push_current`, `teleport` |
 | `zone/lazy_rooms.py` | dict di stanze con fornitori | `LazyRooms` (`providers`, `ext`) |
 | `zone/pathfinding.py` | BFS fra stanze | `find_path` (usato da `command/track.py`) |
@@ -41,7 +41,7 @@ sources:
 - **Invecchiamento**: `Ticker.update_zones` (pulse `cfg.pulse_zone`) -> `update_steps` (generatore: cede dopo ogni reset). Eta' iniziali sfalsate (`vnum % lifespan_minutes`); tetto `performance.max_zone_resets_per_minute` (default 10, 0 = nessuno); `EMPTY` aspetta se c'e' un giocatore (non mob) nella zona.
 - **`reload_zone`** (ricarica a caldo): rilegge YAML, ripristina lo stato precedente se un file e' invalido, ricopia i giocatori nelle nuove stanze, `refresh_triggers`, poi invalida cache di `quests`, `programs`, `transports` ed emette `zone_reload` (`weather.events.emit`).
 - `Room.zone_id` e' il vnum della zona (impostato in `load_zone_rooms`: serve a `STAY_ZONE`, `scan`, `track`).
-- **Flow**: `Ticker.flow` ogni pulse chiama `flow_tick`: stanze con `current` (spinta ogni `speed` pulse nella `direction`, salta chi vola/combatte/e' in sella/immortale; muove anche gli oggetti) o `teleport` (`time`, `random_time`, `countdown` ogni `COUNTDOWN_STEP=15` pulse, `no_mob`, `no_objects`, `look`). Una stanza che lancia un'eccezione non ferma le altre.
+- **Flow**: `Ticker.flow` ogni pulse chiama `flow_tick`: stanze con `current` (spinta ogni `speed` pulse nella `direction`, salta chi vola/combatte/e' in sella/immortale; muove anche gli oggetti) o `teleport` (`time`, `random_time`, `countdown` ogni `balance.zone.countdown_step` (15) pulse, `no_mob`, `no_objects`, `look`). Una stanza che lancia un'eccezione non ferma le altre.
 - **SAVE_ROOM**: `RoomObjectStore` (`srv.room_store`, caricato in `pachimud_server` prima delle zone, salvato nel salvataggio periodico) tiene `cache[vnum]` = `Object.to_json` (max 50); `restore` prima del reset.
 - `Room.show` chiama le funzioni `ROOM_VIEWS` (le estensioni, es. la mappa wild, aggiungono righe dopo il nome); `Room.ext["wild"]` e `LazyRooms.providers` sono i ganci della wild.
 - Flag stanza: `IMPLIES` di `tables/flags.yaml` aggiunge i flag impliciti in `load_from_proto`.

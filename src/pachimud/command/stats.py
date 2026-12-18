@@ -1,28 +1,22 @@
-from pachimud.character.body import SECS_PER_YEAR, START_AGE, age_years, tier
+from pachimud.character.body import age_months, age_years, tier
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position, Sex
 from pachimud.character.equipment import age_bonus
 from pachimud.command.args import MaybeCritter
 from pachimud.command.registry import command
+from pachimud.config.balance import balance
 from pachimud.fight.combat import tables
 from pachimud.mob.mob import Mob
 
 GROUP = "stats"
 GROUP_DESCRIPTION = "Statistiche"
 
-EVIL, GOOD = -350, 350
-"""Soglie dell'allineamento: sotto `EVIL` malvagio, sopra `GOOD` buono, in mezzo bilanciato."""
-
-
-def age_months(played_seconds: int) -> int:
-    """Eta' in mesi: parte da `START_AGE` e cresce con il tempo giocato."""
-    return (START_AGE * 12) + (played_seconds // (SECS_PER_YEAR // 12))
 
 
 def _alignment(character: Character) -> str:
     """Descrizione testuale dell'allineamento."""
-    kind = "evil" if character.alignment <= EVIL else "good" if character.alignment >= GOOD else "neutral"
+    kind = "evil" if character.alignment <= balance.alignment.evil else "good" if character.alignment >= balance.alignment.good else "neutral"
     return character.t(f"commands.stats.alignment.{kind}")
 
 

@@ -8,6 +8,7 @@ from pachimud.character.preferences import pref_flags
 from pachimud.character.saving import CREATOR, is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.common.helpers.target import get_character_target
+from pachimud.config.balance import balance
 from pachimud.zone.room.room import seen_as
 
 from .registry import command
@@ -19,8 +20,6 @@ from .socials import find_tell_target
 GROUP = "channels"
 GROUP_DESCRIPTION = "Canali"
 
-SHOUT_COST = 10
-"""Mana e movimento che costa un `shout` ai mortali."""
 
 
 def _listeners(ch: Creature) -> list[Creature]:
@@ -65,7 +64,7 @@ def shout(character: Creature, *message: str) -> None:
         return
     if _refused(character):
         return
-    if not is_immortal(character) and (character.move_current < SHOUT_COST or character.mana_current < SHOUT_COST):
+    if not is_immortal(character) and (character.move_current < balance.channels.shout_cost or character.mana_current < balance.channels.shout_cost):
         character.message(character.t("commands.channels.shout.errors.tired"))
         return
     if not message:
@@ -74,8 +73,8 @@ def shout(character: Creature, *message: str) -> None:
     text = " ".join(message)
     character.room.echo("commands.channels.shout.room.raise", exclude=[character], actor=character, sender=character.name)
     if not is_immortal(character):
-        character.move_current -= SHOUT_COST
-        character.mana_current -= SHOUT_COST
+        character.move_current -= balance.channels.shout_cost
+        character.mana_current -= balance.channels.shout_cost
     others = [o for o in _listeners(character) if "noshout" not in pref_flags(o) and "deaf" not in pref_flags(o) and not check_soundproof(o)]
     _send(character, "shout", text, others)
 
@@ -238,8 +237,6 @@ def noshout(character: Creature, name: str | None = None, *_: str) -> None:
         character.message(character.t("commands.channels.noshout.player.set"))
 
 
-SENDING_MANA = 5
-"""Mana di un `sending` riuscito (3 se il messaggio non parte)."""
 
 
 @command("sending")
@@ -256,7 +253,7 @@ def sending(character: Creature, name: str | None = None, *message: str) -> None
         ch.message(ch.t("skill:sending.errors.feeble"))
     elif not _learned(ch, skill):
         ch.message(ch.t("skill:sending.errors.unskilled"))
-    elif ch.mana_current < SENDING_MANA and not is_immortal(ch):
+    elif ch.mana_current < balance.channels.sending_mana and not is_immortal(ch):
         ch.message(ch.t("skill:sending.errors.mana"))
     elif _learned(ch, skill) < randint(1, 101):
         ch.message(ch.t("skill:sending.errors.fail"))
@@ -265,7 +262,7 @@ def sending(character: Creature, name: str | None = None, *message: str) -> None
         learn_from_mistake(ch, skill, 95)
     else:
         if not is_immortal(ch):
-            ch.mana_current -= SENDING_MANA
+            ch.mana_current -= balance.channels.sending_mana
         victim = find_tell_target(ch, name.lower())
         if victim is None or (victim.is_mob and getattr(victim, "player", None) is None):
             ch.message(ch.t("skill:sending.errors.not_found"))

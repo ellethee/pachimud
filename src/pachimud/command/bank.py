@@ -14,6 +14,7 @@ from pachimud.character.classes.abilities import classes_of
 from pachimud.character.creature import Creature
 from pachimud.character import banking
 
+from pachimud.config.balance import balance as tuning
 from pachimud.shop import keeper
 
 from .registry import async_command, command
@@ -28,14 +29,6 @@ from pachimud.trigger import engine
 
 GROUP = "bank"
 GROUP_DESCRIPTION = "Banca"
-PER_LEVEL = 40000
-"""Monete per livello che la banca custodisce (`GetMaxLevel(ch)*40000`)."""
-UNLIMITED_FROM = 40
-"""Dal livello 40 non c'e' piu' un tetto."""
-BOX_PRICE = 2_000_000
-"""Costo della cassetta di sicurezza."""
-BOX_SLOTS = 2
-"""Oggetti che custodisce la cassetta base. shortcut: le estensioni (rune, obiettivi) non esistono ancora."""
 P = f"commands.{GROUP}"
 log = logging.getLogger(__name__)
 
@@ -51,7 +44,7 @@ def _in_bank(ch: Creature) -> bool:
 def bank_cap(levels: dict[str, int], default_level: int = 1) -> int | None:
     """Il tetto in banca di chi ha questi livelli per classe, o `None` se non ne ha (livello 40 in su)."""
     top = max(levels.values(), default=default_level)
-    return None if top >= UNLIMITED_FROM else top * PER_LEVEL
+    return None if top >= tuning.bank.unlimited_from else top * tuning.bank.per_level
 
 
 def cannot_hold_wealth(levels: dict[str, int], classes: Mapping[str, Any]) -> bool:
@@ -103,8 +96,8 @@ async def _box_move(ch: Character, word: str, *, putting: bool) -> None:
     source = ch.inventory if putting else box
     if box is None:
         ch.message(ch.t(f"{P}.errors.no_safebox"))
-    elif putting and len(box) >= BOX_SLOTS:
-        ch.message(ch.t(f"{P}.errors.box_full", slots=BOX_SLOTS))
+    elif putting and len(box) >= tuning.bank.box_slots:
+        ch.message(ch.t(f"{P}.errors.box_full", slots=tuning.bank.box_slots))
     elif (item := keeper.find_item(source or [], word, ch)) is None:
         ch.message(ch.t(f"{P}.errors.no_item"))
     elif putting and item.no_drop:
@@ -134,7 +127,7 @@ async def deposit(character: Character, *words: str) -> None:
     elif money <= 0:
         ch.message(ch.t(f"{P}.errors.go_away"))
     elif cap is not None and money + ch.bank_gold > cap:
-        ch.message(ch.t(f"{P}.errors.regulations", cap=PER_LEVEL))
+        ch.message(ch.t(f"{P}.errors.regulations", cap=tuning.bank.per_level))
     elif money + ch.bank_gold > MAX_COUNTER:  # oltre la colonna a 32 bit il di piu' sparirebbe
         ch.message(ch.t(f"{P}.errors.bank_full"))
     else:
@@ -278,7 +271,7 @@ async def credit(character: Character, *words: str) -> None:
     elif amount > ch.bank_gold:
         ch.message(ch.t(f"{P}.errors.not_enough_bank"))
     elif banking.transfers_left(ch.transfer_day, ch.transfer_count) <= 0:
-        ch.message(ch.t(f"{P}.credit.daily_limit", limit=banking.DAILY_TRANSFERS))
+        ch.message(ch.t(f"{P}.credit.daily_limit", limit=tuning.bank.daily_transfers))
     else:
         outcome = await _deliver(ch, words[1], amount)
         if isinstance(outcome, str):
@@ -306,20 +299,20 @@ async def safebox(character: Character, *words: str) -> None:
     if words and words[0].lower() in ("acquista", "buy"):
         if ch.safe_box is not None:
             ch.message(ch.t(f"{P}.errors.box_owned"))
-        elif ch.gold < BOX_PRICE:
-            ch.message(ch.t(f"{P}.errors.box_no_money", price=BOX_PRICE))
+        elif ch.gold < tuning.bank.box_price:
+            ch.message(ch.t(f"{P}.errors.box_no_money", price=tuning.bank.box_price))
         else:
-            ch.gold -= BOX_PRICE
+            ch.gold -= tuning.bank.box_price
             ch.safe_box = []
             if max(ch.levels.values(), default=ch.level) >= 21:  # SVIZZERO: cassetta di sicurezza con livello >= 21
 
                 objectives.add(ch, "safeboxes")
-            ch.message(ch.t(f"{P}.safebox.bought", price=BOX_PRICE, slots=BOX_SLOTS))
+            ch.message(ch.t(f"{P}.safebox.bought", price=tuning.bank.box_price, slots=tuning.bank.box_slots))
     elif ch.safe_box is None:
-        ch.message(ch.t(f"{P}.safebox.none", price=BOX_PRICE))
+        ch.message(ch.t(f"{P}.safebox.none", price=tuning.bank.box_price))
     else:
         items = [f"  {text_for(ch, o.short_description)}" for o in ch.safe_box] or [ch.t(f"{P}.safebox.empty")]
-        ch.tell(ch.t(f"{P}.safebox.header", used=len(ch.safe_box), slots=BOX_SLOTS), *items)
+        ch.tell(ch.t(f"{P}.safebox.header", used=len(ch.safe_box), slots=tuning.bank.box_slots), *items)
     await _save(ch)
 
 
@@ -333,14 +326,14 @@ async def statement(character: Character, *_: str) -> None:
         return
     _refund_excess(ch)
     cap = _limit(ch)
-    used = banking.DAILY_TRANSFERS - banking.transfers_left(ch.transfer_day, ch.transfer_count)
+    used = tuning.bank.daily_transfers - banking.transfers_left(ch.transfer_day, ch.transfer_count)
     lines = [ch.t(f"{P}.statement.header"), ch.t(f"{P}.balance.show", balance=ch.bank_gold),
              ch.t(f"{P}.statement.cap", cap=cap) if cap is not None else ch.t(f"{P}.statement.no_cap"),
-             ch.t(f"{P}.statement.transfers", used=used, limit=banking.DAILY_TRANSFERS)]
+             ch.t(f"{P}.statement.transfers", used=used, limit=tuning.bank.daily_transfers)]
     if ch.safe_box is None:
-        lines.append(ch.t(f"{P}.safebox.none", price=BOX_PRICE))
+        lines.append(ch.t(f"{P}.safebox.none", price=tuning.bank.box_price))
     else:
-        lines += [ch.t(f"{P}.safebox.header", used=len(ch.safe_box), slots=BOX_SLOTS),
+        lines += [ch.t(f"{P}.safebox.header", used=len(ch.safe_box), slots=tuning.bank.box_slots),
                   *([f"  {text_for(ch, o.short_description)}" for o in ch.safe_box] or [ch.t(f"{P}.safebox.empty")])]
     ch.tell(*lines)
     await _save(ch)

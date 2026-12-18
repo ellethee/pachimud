@@ -9,6 +9,7 @@ from pachimud.character.light import is_dark
 from pachimud.character.race.kinds import is_kind
 from pachimud.character.classes.abilities import classes_of
 from pachimud.character.saving import is_immortal, max_level
+from pachimud.config.balance import balance
 from pachimud.fight.combat import everyone, set_wait, violence_pulses
 from pachimud.zone.pathfinding import find_path
 
@@ -21,8 +22,6 @@ if TYPE_CHECKING:
 GROUP = "explore"
 GROUP_DESCRIPTION = "Esplorazione"
 
-MIN_GLOB_TRACK_LEV = 31
-"""Sotto questo livello si segue una traccia solo nella propria zona (`MIN_GLOB_TRACK_LEV`)."""
 MAX_ROOMS = 5000
 
 
@@ -72,7 +71,7 @@ def track_cmd(character: Creature, *words: str) -> None:
             found.append(hit)
         return hit is not None
 
-    way = find_path(ch.room, has_prey, dist, in_zone=max_level(ch) < MIN_GLOB_TRACK_LEV, thru_doors=True)
+    way = find_path(ch.room, has_prey, dist, in_zone=max_level(ch) < balance.movement.track_global_level, thru_doors=True)
     set_wait(ch, violence_pulses(ch))
     if way is None:
         ch.message(ch.t("commands.explore.track.errors.no_traces"))
@@ -89,7 +88,7 @@ def follow_trace(ch: Creature) -> None:
     prey = ch.hunting
     if prey is None:
         return
-    way = find_path(ch.room, lambda r: r is prey.room, ch.hunt_dist, in_zone=max_level(ch) < MIN_GLOB_TRACK_LEV)
+    way = find_path(ch.room, lambda r: r is prey.room, ch.hunt_dist, in_zone=max_level(ch) < balance.movement.track_global_level)
     if ch.room is prey.room:
         ch.message(ch.t("commands.explore.track.player.found"))
     elif way is None:

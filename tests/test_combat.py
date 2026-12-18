@@ -1,6 +1,7 @@
 from fakes import NS
 from typing import Any, cast
 
+from pachimud.config.balance import balance
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
@@ -101,7 +102,7 @@ def test_esperienza_e_allineamento() -> None:
     killer = Mob(level=20, alignment=0, class_levels={"warrior": 20})
     weak = Mob(level=10, experience=1000, alignment=-1000)
     assert exp_for_kill(killer, weak) == 500  # livello medio 10/20
-    assert exp_for_kill(Mob(level=5), Mob(experience=10**9)) == combat.EXP_CAP
+    assert exp_for_kill(Mob(level=5), Mob(experience=10**9)) == balance.combat.exp_cap
     change_alignment(killer, weak)
     assert killer.alignment == 4  # ((-1000/200)+1) = -4: uccidere un malvagio avvicina al bene
 

@@ -59,6 +59,225 @@ class BlessingStep(BaseModel):
     """L'effetto che, se il beneficiario ce l'ha gia', fa saltare la magia."""
 
 
+class CharacterSection(BaseModel):
+    """Numeri del personaggio: eta', pratiche, bisogni, veleno."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    start_age: int = Field(ge=1)
+    """Eta' in anni alla creazione: cresce con il tempo giocato."""
+    max_practices: int = Field(ge=1)
+    """Oltre questa soglia non si accumulano altre sessioni di pratica."""
+    learned_by_practice: int = Field(ge=1, le=100)
+    """Oltre questa percentuale il maestro non insegna piu': si migliora solo usando l'abilita'."""
+    default_language_percent: int = Field(ge=1, le=100)
+    """La lingua della razza si conosce a questa percentuale fin dall'inizio."""
+    max_condition: int = Field(ge=1)
+    """`hunger`/`thirst` vanno da 0 a questo valore (`-1` non cambia mai)."""
+    pkill_min_level: int = Field(ge=1)
+    """Livello minimo per `set pkill`."""
+    poison_damage: int = Field(ge=1)
+    """Punti ferita che toglie il veleno a ogni tick (un quarto, minimo 1, se e' un veleno lento)."""
+    poison_strength: int = Field(ge=1)
+    """Forza tolta dal veleno delle trappole a ogni puntura, restituita quando finisce o alla morte."""
+    ego_min_cost: int = Field(ge=0)
+    """Costo minimo sotto il quale un oggetto non ha ego."""
+
+
+class AlignmentSection(BaseModel):
+    """Le soglie dell'allineamento: da `good` in su e' buono, da `evil` in giu' malvagio, in mezzo bilanciato."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    good: int
+    evil: int
+
+
+class BankSection(BaseModel):
+    """La banca: accrediti, tetto per livello, cassetta di sicurezza."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    daily_transfers: int = Field(ge=1)
+    """Accrediti al giorno reale per personaggio. shortcut: se ne potrebbero permettere fino a 15 con bonus (obiettivo BANCARIO, rune) che
+    qui non esistono; quando ci saranno, il limite diventa una proprieta' del personaggio."""
+    per_level: int = Field(ge=1)
+    """Monete per livello che la banca custodisce."""
+    unlimited_from: int = Field(ge=1)
+    """Da questo livello non c'e' piu' un tetto."""
+    box_price: int = Field(ge=0)
+    """Costo della cassetta di sicurezza."""
+    box_slots: int = Field(ge=1)
+    """Oggetti che custodisce la cassetta base."""
+
+
+class MailSection(BaseModel):
+    """La posta."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min_level: int = Field(ge=1)
+    """Livello minimo per spedire posta."""
+    stamp_price: int = Field(ge=0)
+    """Monete per spedire una lettera."""
+    max_size: int = Field(ge=1)
+    """Lunghezza massima di una lettera, in caratteri."""
+
+
+class RareItemCap(BaseModel):
+    """Quanti oggetti rari si custodiscono fino a un livello."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    up_to: int
+    """Il livello massimo di questo scaglione."""
+    max: int = Field(ge=0)
+
+
+class RentSection(BaseModel):
+    """La pensione (rent): costo e oggetti che si custodiscono."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min_cost: int = Field(ge=0)
+    """Costo minimo al giorno."""
+    max_objects: int = Field(ge=1)
+    """Massimo di oggetti che si possono custodire."""
+    rare_item_cost: int = Field(ge=1)
+    """Un oggetto che costa almeno questo e' "raro": se ne custodiscono al massimo quanti dice `rare_items`."""
+    rare_items: list[RareItemCap] = Field(min_length=1)
+    """Oggetti rari custoditi per livello: la prima riga con `up_to` >= livello; oltre l'ultima vale `rare_items_beyond`."""
+    rare_items_beyond: int = Field(ge=0)
+
+
+class MovementSection(BaseModel):
+    """Movimento, scalate, nuoto e tracce."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min_step_cost: int = Field(ge=0)
+    """Costo di un passo senza terreno (volo, barca, creature senza terreno)."""
+    climb_cost: int = Field(ge=0)
+    """Movimento che costa tentare di scalare (e altrettanto se riesce)."""
+    swim_tired_ticks: int = Field(ge=1)
+    """Durata della fatica dopo aver nuotato."""
+    track_global_level: int = Field(ge=1)
+    """Sotto questo livello si segue una traccia solo nella propria zona."""
+
+
+class ChannelsSection(BaseModel):
+    """Costi dei canali."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    shout_cost: int = Field(ge=0)
+    """Mana e movimento che costa un `shout` ai mortali."""
+    sending_mana: int = Field(ge=0)
+    """Mana di un `sending` riuscito."""
+
+
+class SkillsSection(BaseModel):
+    """Durate e soglie delle abilita' di campo e di classe."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    once_a_week: int = Field(ge=1)
+    """Tick di una volta alla settimana (palmo tremante)."""
+    once_a_day: int = Field(ge=1)
+    """Tick di una volta al giorno."""
+    prayer_hours: int = Field(ge=1)
+    """Durata, in tick, dell'effetto `PRAYER`."""
+    junk_max_value: int = Field(ge=0)
+    """Valore massimo che un solo oggetto da' con `junk`."""
+    carcass_min_weight: int = Field(ge=0)
+    """Sotto questo peso un cadavere non ha piu' carne buona."""
+    ration_weight: int = Field(ge=0)
+    """Peso che toglie al cadavere ogni razione."""
+    web_move_loss: int = Field(ge=0)
+    """`web`: movimento massimo tolto per `livello` tick."""
+
+
+class CombatSection(BaseModel):
+    """Esperienza e tiro a distanza."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    exp_cap: int = Field(ge=1)
+    """Esperienza massima per un singolo mob (senza gruppo)."""
+    see_range: int = Field(ge=1)
+    """Quante stanze in linea retta vede chi corre verso chi ha sparato."""
+    max_throw: int = Field(ge=1)
+    """Quante stanze al massimo percorre un oggetto lanciato senza bersaglio."""
+
+
+class MobsSection(BaseModel):
+    """Comportamento dei mob."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    home_search_depth: int = Field(ge=1)
+    """Stanze che un mob visita al massimo cercando la strada di casa o della preda."""
+    hunt_rounds: int = Field(ge=1)
+    """Giri dei mob di un inseguimento quando il server non ha configurazione."""
+
+
+class MountsSection(BaseModel):
+    """Le cavalcature personali."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    permanent_ticks: int = Field(ge=1)
+    """Durata (tick) del fascino di una cavalcatura personale: di fatto non scade."""
+    flee_percent: int = Field(ge=0, le=100)
+    """Sotto questa percentuale di punti ferita, in combattimento, la cavalcatura fugge alla stalla."""
+    max_owned: int = Field(ge=1)
+    """Le cavalcature personali al massimo per personaggio."""
+
+
+class ObjectsSection(BaseModel):
+    """Oggetti: usura, resti, trappole, affects."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    max_armor_wear: int = Field(ge=1)
+    """Punti che un'arma o un'armatura perde al massimo in un solo colpo."""
+    scrap_ticks: int = Field(ge=1)
+    """Tick di vita dei resti."""
+    trap_sleep_ticks: int = Field(ge=1)
+    """Durata del sonno di una trappola."""
+    max_affects: int = Field(ge=1)
+    """Quanti `affects` ha al massimo un oggetto."""
+    max_saved_per_room: int = Field(ge=1)
+    """Al massimo cosi' tanti oggetti salvati per stanza."""
+
+
+class QuestSection(BaseModel):
+    """Le missioni."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    max_points: int = Field(ge=1)
+    """Il massimo di punti missione accumulabili."""
+
+
+class ShopSection(BaseModel):
+    """I negozi."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    max_bunch: int = Field(ge=1)
+    """Quanti oggetti si comprano insieme con `buy 5*spada`."""
+
+
+class ZoneSection(BaseModel):
+    """Le zone."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    countdown_step: int = Field(ge=1)
+    """Ogni quanti pulse parla il conto alla rovescia."""
+
+
 class Balance(BaseModel):
     """Il contenuto di `tables/balance.yaml`."""
 
@@ -80,6 +299,21 @@ class Balance(BaseModel):
     blessing_steps: list[BlessingStep]
     golem_armor: dict[str, int]
     """I pezzi d'armatura del golem (nome di `ObjectWearPosition`) col moltiplicatore della loro CA."""
+    character: CharacterSection
+    alignment: AlignmentSection
+    bank: BankSection
+    mail: MailSection
+    rent: RentSection
+    movement: MovementSection
+    channels: ChannelsSection
+    skills: SkillsSection
+    combat: CombatSection
+    mobs: MobsSection
+    mounts: MountsSection
+    objects: ObjectsSection
+    quest: QuestSection
+    shop: ShopSection
+    zone: ZoneSection
 
     def carry(self, strength: int) -> int:
         """Il peso trasportabile (x10) dalla Forza."""
@@ -89,6 +323,10 @@ class Balance(BaseModel):
         """Il tiro salvezza di un tipo di oggetto (`item_save_default` ovunque se non e' elencato)."""
         return self.item_saves.get(object_type) or ItemSave(fire=self.item_save_default, cold=self.item_save_default, elec=self.item_save_default,
                                                             blow=self.item_save_default, acid=self.item_save_default)
+
+    def max_rare_items(self, level: int) -> int:
+        """Quanti oggetti rari si possono custodire a questo livello."""
+        return next((r.max for r in self.rent.rare_items if level <= r.up_to), self.rent.rare_items_beyond)
 
     def memorize_per_spell(self, level: int) -> int:
         """Quante volte si memorizza lo stesso incantesimo a questo livello da stregone (prima del bonus)."""

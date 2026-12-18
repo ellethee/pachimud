@@ -19,6 +19,7 @@ from pachimud.character.classes.abilities import has_ability
 from pachimud.character.preferences import pref_flags
 from pachimud.character.saving import MAX_MORT, is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
+from pachimud.config.balance import balance
 from pachimud.fight.combat import group_members, set_wait, stop_fighting, violence_pulses
 from pachimud.skill.effects import apply_affect
 from pachimud.zone.room.enums import DoorFlag
@@ -41,10 +42,6 @@ from pachimud.server.tick import BUDGET_MS
 GROUP = "misc"
 GROUP_DESCRIPTION = "Comandi vari"
 
-JUNK_MAX_VALUE = 1000
-"""Valore massimo che un solo oggetto dà con `junk`."""
-PRAYER_HOURS = 24
-"""Durata, in tick, dell'effetto `PRAYER`: una preghiera al giorno."""
 STARTED_AT = time.time()
 """Istante di avvio del processo."""
 
@@ -244,7 +241,7 @@ def junk(character: Character, *words: str) -> None:
         if eq.clan_refuses(character, item):
             character.message(character.t("commands.misc.junk.clan"))
             return
-        value += min(JUNK_MAX_VALUE, max(item.cost // 4, 1))
+        value += min(balance.skills.junk_max_value, max(item.cost // 4, 1))
         character.inventory.remove(item)
         count += 1
         count_limit -= 1 if count_limit > 0 else 0
@@ -403,7 +400,7 @@ def pray(character: Character, *words: str) -> None:
             god = getattr(player, "character", None)
             if god is not None and god is not character and max_level(god) > MAX_MORT and "noshout" not in pref_flags(god):
                 god.message(god.t("commands.misc.pray.god", player=character.name, message=text))
-    apply_affect(character, "PRAYER", PRAYER_HOURS, {})
+    apply_affect(character, "PRAYER", balance.skills.prayer_hours, {})
 
 
 @command("telepathy")
@@ -533,7 +530,7 @@ def set_cmd(character: Character, *words: str) -> None:
     elif len(words) == 1:
         character.message(t("commands.misc.set.to_what"))
     elif words[0].lower() == "pkill":
-        key = "pkill_gods" if max_level(character) >= RACE_WAR_MIN_LEVEL and words[1].lower() in ("enable", "on") else "pkill_read"
+        key = "pkill_gods" if max_level(character) >= balance.character.pkill_min_level and words[1].lower() in ("enable", "on") else "pkill_read"
         character.message(t(f"commands.misc.set.{key}"))
     elif words[0].lower() == "group" and words[1].lower() == "name":
         COMMANDS["gname"](character, *words[2:])
@@ -541,8 +538,6 @@ def set_cmd(character: Character, *words: str) -> None:
         character.message(t("commands.misc.set.unknown"))
 
 
-RACE_WAR_MIN_LEVEL = 11
-"""Livello minimo per `set pkill`."""
 
 
 @command("guard")

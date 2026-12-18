@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING
 
+from pachimud.config.balance import balance
 from pachimud.object.schema.loader_object import ArmorProto, WandProto
 from pachimud.character.equipment import barbarian_refuses
 from pachimud.character.light import can_see_obj
@@ -22,8 +23,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
 
-MAX_BUNCH = 9
-"""Quanti oggetti si comprano insieme con `buy 5*spada`."""
 
 
 def shop_of(mob: Creature) -> ShopProto | None:
@@ -184,7 +183,7 @@ def parse_bunch(word: str) -> tuple[int, str]:
     """`getabunch`: `5*spada` -> `(5, "spada")` (al massimo 9); senza numero `(1, word)`."""
     count, star, name = word.partition("*")
     if star and is_uint(count) and name and int(count) >= 1:
-        return min(int(count), MAX_BUNCH), name
+        return min(int(count), balance.shop.max_bunch), name
     return 1, word
 
 

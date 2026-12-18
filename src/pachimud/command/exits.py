@@ -8,6 +8,7 @@ from typing import Any
 
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
+from pachimud.config.balance import balance
 from pachimud.fight.combat import learn_from_mistake, set_wait, violence_pulses
 from pachimud.object.enums import ObjectWearPosition
 from pachimud.zone.room.enums import Direction, SectorType
@@ -23,8 +24,6 @@ GROUP_DESCRIPTION = "Uscite speciali"
 COMMON = f"commands.{GROUP}.common"
 TOOLS = {"dig": "DIG", "cut": "SCYTHE"}
 """Gli attrezzi che servono a `dig` e a `cut`, in mano o impugnati."""
-CLIMB_COST = 10
-"""Movimento che costa tentare di scalare (e altrettanto se riesce)."""
 
 
 def _has_tool(ch: Creature, flag: str) -> bool:
@@ -159,7 +158,7 @@ def _slip(ch: Creature, direction: Direction, target_vnum: int) -> None:
 def climb_cmd(character: Creature, word: str | None = None, *_: str) -> None:
     """Scala un'uscita ripida (`EX_CLIMB`) nella direzione indicata, con l'abilita' `climb`."""
     ch = character
-    if ch.move_max and ch.move_current < CLIMB_COST:
+    if ch.move_max and ch.move_current < balance.movement.climb_cost:
         ch.message(ch.t("skill:climb.errors.tired"))
     elif ch.mounted_on:
         ch.message(ch.t("skill:climb.errors.mounted"))
@@ -176,7 +175,7 @@ def climb_cmd(character: Creature, word: str | None = None, *_: str) -> None:
         ch.message(ch.t("skill:climb.player.try", direction=ch.t(f"directions.{name}")))
         ch.room.echo("skill:climb.room.try", exclude=[ch], actor=ch, player=ch.name, direction=name)
         if ch.move_max:
-            ch.move_current -= CLIMB_COST
+            ch.move_current -= balance.movement.climb_cost
         learned = _learned(ch, "climb")
         if not learned:
             ch.message(ch.t("skill:climb.errors.nuances"))
@@ -188,4 +187,4 @@ def climb_cmd(character: Creature, word: str | None = None, *_: str) -> None:
             ch.move_to_room(door.target_vnum, name)
             set_wait(ch, violence_pulses(ch) * 3)
             if ch.move_max:
-                ch.move_current = max(0, ch.move_current - CLIMB_COST)
+                ch.move_current = max(0, ch.move_current - balance.movement.climb_cost)

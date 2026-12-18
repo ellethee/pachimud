@@ -1,5 +1,25 @@
 {
   "$defs": {
+    "AlignmentSection": {
+      "additionalProperties": false,
+      "description": "Le soglie dell'allineamento: da `good` in su e' buono, da `evil` in giu' malvagio, in mezzo bilanciato.",
+      "properties": {
+        "good": {
+          "title": "Good",
+          "type": "integer"
+        },
+        "evil": {
+          "title": "Evil",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "good",
+        "evil"
+      ],
+      "title": "AlignmentSection",
+      "type": "object"
+    },
     "BankFee": {
       "additionalProperties": false,
       "description": "Uno scaglione della commissione sugli accrediti in banca.",
@@ -37,6 +57,46 @@
       "title": "BankFee",
       "type": "object"
     },
+    "BankSection": {
+      "additionalProperties": false,
+      "description": "La banca: accrediti, tetto per livello, cassetta di sicurezza.",
+      "properties": {
+        "daily_transfers": {
+          "minimum": 1,
+          "title": "Daily Transfers",
+          "type": "integer"
+        },
+        "per_level": {
+          "minimum": 1,
+          "title": "Per Level",
+          "type": "integer"
+        },
+        "unlimited_from": {
+          "minimum": 1,
+          "title": "Unlimited From",
+          "type": "integer"
+        },
+        "box_price": {
+          "minimum": 0,
+          "title": "Box Price",
+          "type": "integer"
+        },
+        "box_slots": {
+          "minimum": 1,
+          "title": "Box Slots",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "daily_transfers",
+        "per_level",
+        "unlimited_from",
+        "box_price",
+        "box_slots"
+      ],
+      "title": "BankSection",
+      "type": "object"
+    },
     "BlessingStep": {
       "additionalProperties": false,
       "description": "Una magia che `blessing` lancia quando il rating supera `above`.",
@@ -67,6 +127,122 @@
         "spell"
       ],
       "title": "BlessingStep",
+      "type": "object"
+    },
+    "ChannelsSection": {
+      "additionalProperties": false,
+      "description": "Costi dei canali.",
+      "properties": {
+        "shout_cost": {
+          "minimum": 0,
+          "title": "Shout Cost",
+          "type": "integer"
+        },
+        "sending_mana": {
+          "minimum": 0,
+          "title": "Sending Mana",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shout_cost",
+        "sending_mana"
+      ],
+      "title": "ChannelsSection",
+      "type": "object"
+    },
+    "CharacterSection": {
+      "additionalProperties": false,
+      "description": "Numeri del personaggio: eta', pratiche, bisogni, veleno.",
+      "properties": {
+        "start_age": {
+          "minimum": 1,
+          "title": "Start Age",
+          "type": "integer"
+        },
+        "max_practices": {
+          "minimum": 1,
+          "title": "Max Practices",
+          "type": "integer"
+        },
+        "learned_by_practice": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Learned By Practice",
+          "type": "integer"
+        },
+        "default_language_percent": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Default Language Percent",
+          "type": "integer"
+        },
+        "max_condition": {
+          "minimum": 1,
+          "title": "Max Condition",
+          "type": "integer"
+        },
+        "pkill_min_level": {
+          "minimum": 1,
+          "title": "Pkill Min Level",
+          "type": "integer"
+        },
+        "poison_damage": {
+          "minimum": 1,
+          "title": "Poison Damage",
+          "type": "integer"
+        },
+        "poison_strength": {
+          "minimum": 1,
+          "title": "Poison Strength",
+          "type": "integer"
+        },
+        "ego_min_cost": {
+          "minimum": 0,
+          "title": "Ego Min Cost",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_age",
+        "max_practices",
+        "learned_by_practice",
+        "default_language_percent",
+        "max_condition",
+        "pkill_min_level",
+        "poison_damage",
+        "poison_strength",
+        "ego_min_cost"
+      ],
+      "title": "CharacterSection",
+      "type": "object"
+    },
+    "CombatSection": {
+      "additionalProperties": false,
+      "description": "Esperienza e tiro a distanza.",
+      "properties": {
+        "exp_cap": {
+          "minimum": 1,
+          "title": "Exp Cap",
+          "type": "integer"
+        },
+        "see_range": {
+          "minimum": 1,
+          "title": "See Range",
+          "type": "integer"
+        },
+        "max_throw": {
+          "minimum": 1,
+          "title": "Max Throw",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "exp_cap",
+        "see_range",
+        "max_throw"
+      ],
+      "title": "CombatSection",
       "type": "object"
     },
     "ItemSave": {
@@ -104,6 +280,34 @@
       "title": "ItemSave",
       "type": "object"
     },
+    "MailSection": {
+      "additionalProperties": false,
+      "description": "La posta.",
+      "properties": {
+        "min_level": {
+          "minimum": 1,
+          "title": "Min Level",
+          "type": "integer"
+        },
+        "stamp_price": {
+          "minimum": 0,
+          "title": "Stamp Price",
+          "type": "integer"
+        },
+        "max_size": {
+          "minimum": 1,
+          "title": "Max Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_level",
+        "stamp_price",
+        "max_size"
+      ],
+      "title": "MailSection",
+      "type": "object"
+    },
     "MemorizeStep": {
       "additionalProperties": false,
       "description": "Quante volte si memorizza lo stesso incantesimo, sotto un certo livello da stregone.",
@@ -123,6 +327,295 @@
         "times"
       ],
       "title": "MemorizeStep",
+      "type": "object"
+    },
+    "MobsSection": {
+      "additionalProperties": false,
+      "description": "Comportamento dei mob.",
+      "properties": {
+        "home_search_depth": {
+          "minimum": 1,
+          "title": "Home Search Depth",
+          "type": "integer"
+        },
+        "hunt_rounds": {
+          "minimum": 1,
+          "title": "Hunt Rounds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "home_search_depth",
+        "hunt_rounds"
+      ],
+      "title": "MobsSection",
+      "type": "object"
+    },
+    "MountsSection": {
+      "additionalProperties": false,
+      "description": "Le cavalcature personali.",
+      "properties": {
+        "permanent_ticks": {
+          "minimum": 1,
+          "title": "Permanent Ticks",
+          "type": "integer"
+        },
+        "flee_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Flee Percent",
+          "type": "integer"
+        },
+        "max_owned": {
+          "minimum": 1,
+          "title": "Max Owned",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "permanent_ticks",
+        "flee_percent",
+        "max_owned"
+      ],
+      "title": "MountsSection",
+      "type": "object"
+    },
+    "MovementSection": {
+      "additionalProperties": false,
+      "description": "Movimento, scalate, nuoto e tracce.",
+      "properties": {
+        "min_step_cost": {
+          "minimum": 0,
+          "title": "Min Step Cost",
+          "type": "integer"
+        },
+        "climb_cost": {
+          "minimum": 0,
+          "title": "Climb Cost",
+          "type": "integer"
+        },
+        "swim_tired_ticks": {
+          "minimum": 1,
+          "title": "Swim Tired Ticks",
+          "type": "integer"
+        },
+        "track_global_level": {
+          "minimum": 1,
+          "title": "Track Global Level",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_step_cost",
+        "climb_cost",
+        "swim_tired_ticks",
+        "track_global_level"
+      ],
+      "title": "MovementSection",
+      "type": "object"
+    },
+    "ObjectsSection": {
+      "additionalProperties": false,
+      "description": "Oggetti: usura, resti, trappole, affects.",
+      "properties": {
+        "max_armor_wear": {
+          "minimum": 1,
+          "title": "Max Armor Wear",
+          "type": "integer"
+        },
+        "scrap_ticks": {
+          "minimum": 1,
+          "title": "Scrap Ticks",
+          "type": "integer"
+        },
+        "trap_sleep_ticks": {
+          "minimum": 1,
+          "title": "Trap Sleep Ticks",
+          "type": "integer"
+        },
+        "max_affects": {
+          "minimum": 1,
+          "title": "Max Affects",
+          "type": "integer"
+        },
+        "max_saved_per_room": {
+          "minimum": 1,
+          "title": "Max Saved Per Room",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_armor_wear",
+        "scrap_ticks",
+        "trap_sleep_ticks",
+        "max_affects",
+        "max_saved_per_room"
+      ],
+      "title": "ObjectsSection",
+      "type": "object"
+    },
+    "QuestSection": {
+      "additionalProperties": false,
+      "description": "Le missioni.",
+      "properties": {
+        "max_points": {
+          "minimum": 1,
+          "title": "Max Points",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_points"
+      ],
+      "title": "QuestSection",
+      "type": "object"
+    },
+    "RareItemCap": {
+      "additionalProperties": false,
+      "description": "Quanti oggetti rari si custodiscono fino a un livello.",
+      "properties": {
+        "up_to": {
+          "title": "Up To",
+          "type": "integer"
+        },
+        "max": {
+          "minimum": 0,
+          "title": "Max",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "up_to",
+        "max"
+      ],
+      "title": "RareItemCap",
+      "type": "object"
+    },
+    "RentSection": {
+      "additionalProperties": false,
+      "description": "La pensione (rent): costo e oggetti che si custodiscono.",
+      "properties": {
+        "min_cost": {
+          "minimum": 0,
+          "title": "Min Cost",
+          "type": "integer"
+        },
+        "max_objects": {
+          "minimum": 1,
+          "title": "Max Objects",
+          "type": "integer"
+        },
+        "rare_item_cost": {
+          "minimum": 1,
+          "title": "Rare Item Cost",
+          "type": "integer"
+        },
+        "rare_items": {
+          "items": {
+            "$ref": "#/$defs/RareItemCap"
+          },
+          "minItems": 1,
+          "title": "Rare Items",
+          "type": "array"
+        },
+        "rare_items_beyond": {
+          "minimum": 0,
+          "title": "Rare Items Beyond",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_cost",
+        "max_objects",
+        "rare_item_cost",
+        "rare_items",
+        "rare_items_beyond"
+      ],
+      "title": "RentSection",
+      "type": "object"
+    },
+    "ShopSection": {
+      "additionalProperties": false,
+      "description": "I negozi.",
+      "properties": {
+        "max_bunch": {
+          "minimum": 1,
+          "title": "Max Bunch",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_bunch"
+      ],
+      "title": "ShopSection",
+      "type": "object"
+    },
+    "SkillsSection": {
+      "additionalProperties": false,
+      "description": "Durate e soglie delle abilita' di campo e di classe.",
+      "properties": {
+        "once_a_week": {
+          "minimum": 1,
+          "title": "Once A Week",
+          "type": "integer"
+        },
+        "once_a_day": {
+          "minimum": 1,
+          "title": "Once A Day",
+          "type": "integer"
+        },
+        "prayer_hours": {
+          "minimum": 1,
+          "title": "Prayer Hours",
+          "type": "integer"
+        },
+        "junk_max_value": {
+          "minimum": 0,
+          "title": "Junk Max Value",
+          "type": "integer"
+        },
+        "carcass_min_weight": {
+          "minimum": 0,
+          "title": "Carcass Min Weight",
+          "type": "integer"
+        },
+        "ration_weight": {
+          "minimum": 0,
+          "title": "Ration Weight",
+          "type": "integer"
+        },
+        "web_move_loss": {
+          "minimum": 0,
+          "title": "Web Move Loss",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "once_a_week",
+        "once_a_day",
+        "prayer_hours",
+        "junk_max_value",
+        "carcass_min_weight",
+        "ration_weight",
+        "web_move_loss"
+      ],
+      "title": "SkillsSection",
+      "type": "object"
+    },
+    "ZoneSection": {
+      "additionalProperties": false,
+      "description": "Le zone.",
+      "properties": {
+        "countdown_step": {
+          "minimum": 1,
+          "title": "Countdown Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "countdown_step"
+      ],
+      "title": "ZoneSection",
       "type": "object"
     }
   },
@@ -189,6 +682,51 @@
       },
       "title": "Golem Armor",
       "type": "object"
+    },
+    "character": {
+      "$ref": "#/$defs/CharacterSection"
+    },
+    "alignment": {
+      "$ref": "#/$defs/AlignmentSection"
+    },
+    "bank": {
+      "$ref": "#/$defs/BankSection"
+    },
+    "mail": {
+      "$ref": "#/$defs/MailSection"
+    },
+    "rent": {
+      "$ref": "#/$defs/RentSection"
+    },
+    "movement": {
+      "$ref": "#/$defs/MovementSection"
+    },
+    "channels": {
+      "$ref": "#/$defs/ChannelsSection"
+    },
+    "skills": {
+      "$ref": "#/$defs/SkillsSection"
+    },
+    "combat": {
+      "$ref": "#/$defs/CombatSection"
+    },
+    "mobs": {
+      "$ref": "#/$defs/MobsSection"
+    },
+    "mounts": {
+      "$ref": "#/$defs/MountsSection"
+    },
+    "objects": {
+      "$ref": "#/$defs/ObjectsSection"
+    },
+    "quest": {
+      "$ref": "#/$defs/QuestSection"
+    },
+    "shop": {
+      "$ref": "#/$defs/ShopSection"
+    },
+    "zone": {
+      "$ref": "#/$defs/ZoneSection"
     }
   },
   "required": [
@@ -200,7 +738,22 @@
     "memorize_times",
     "memorize_beyond_divisor",
     "blessing_steps",
-    "golem_armor"
+    "golem_armor",
+    "character",
+    "alignment",
+    "bank",
+    "mail",
+    "rent",
+    "movement",
+    "channels",
+    "skills",
+    "combat",
+    "mobs",
+    "mounts",
+    "objects",
+    "quest",
+    "shop",
+    "zone"
   ],
   "title": "Balance",
   "type": "object"

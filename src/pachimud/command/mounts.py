@@ -8,6 +8,7 @@ from typing import Any
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature, is_mob
 from pachimud.character.saving import is_immortal
+from pachimud.config.balance import balance
 from pachimud.config.schema.pachimud import MountsConfig
 from pachimud.mount import personal
 from pachimud.mount.schema import StableProto
@@ -64,7 +65,7 @@ def _sell(who: Character, stable: StableProto, name: str, args: list[str]) -> No
         return
     outcome = personal.buy(who, stable, item)
     proto = protos.get(item.mob)
-    who.message(who.t(f"{key}.{outcome}", name=proto.short_description if proto else item.mob, price=item.price, max=personal.MAX_OWNED))
+    who.message(who.t(f"{key}.{outcome}", name=proto.short_description if proto else item.mob, price=item.price, max=balance.mounts.max_owned))
 
 
 def _keeper(ch: Creature) -> Any:
@@ -113,7 +114,7 @@ def _list(ch: Character, *_: str) -> None:
         ch.message(ch.t(f"{P}.steed.none"))
         return
     active = personal.state(ch)["active"]
-    lines = [ch.t(f"{P}.steed.list.header", count=len(records), max=personal.MAX_OWNED)]
+    lines = [ch.t(f"{P}.steed.list.header", count=len(records), max=balance.mounts.max_owned)]
     for i, rec in enumerate(records):
         state = "dead" if rec["dead"] else "active" if i == active else "box"
         lines.append(ch.t(f"{P}.steed.list.line", name=personal.display_name(ch, rec), state=ch.t(f"{P}.steed.state.{state}")))
