@@ -35,12 +35,16 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- Il profilo del client grafico italiano (`server/gmcp/italian.py`) sta in `tables/gmcp.yaml`: le scale di allineamento, CA, bonus, stato e ora,
+  l'usura, i nomi di lingue, posizioni, tipi di oggetto e resistenze, le lettere dei buff e le parole `si`/`no`. `validate` controlla l'ordine
+  delle soglie e i nomi di posizioni, resistenze e tipi. Nel codice restano solo i nomi dei campi e i numeri del protocollo. Le armature al
+  femminile ora si scrivono con `{o}` nel file (prima una regex cambiava `difeso`, `protetto`, `corazzato`; `indifeso` resta com'era).
 - Una razza accetta `disabled: true` come una classe: uno strato la toglie (`races/human.yaml` con `race_id` e `disabled`). I nomi di serie non sono piu' nel
   codice: la razza di chi ne ha una sconosciuta o nessuna e' `balance.character.fallback_race` (`validate` avvisa se non esiste; se manca vale la prima in
   ordine alfabetico) e quello che propongono i generatori (`mage`, `human`, stanza 3001) e' in `balance.scaffold`.
 - Le soglie di presentazione stanno in una tabella nuova, `tables/presentation.yaml` (`consider`, `how_good`, `health`, `prompt`,
   `command_categories`, `report`): prima erano tuple in `consider.py`, `skills.py`, `explore.py`, `prompt.py`, `catalog.py` e `summary.py`.
-  `validate` controlla l'ordine delle soglie, le categorie dei comandi e i testi di ogni gradino in ogni lingua. Il profilo GMCP italiano resta in Python.
+  `validate` controlla l'ordine delle soglie, le categorie dei comandi e i testi di ogni gradino in ogni lingua. Il profilo GMCP italiano e' in `tables/gmcp.yaml`.
 - I limiti di lunghezza e quantita' che erano costanti nei moduli stanno in `balance.limits` (tentativi, password e descrizione al collegamento, note e
   segnalazioni, titolo, alias, `who`, `help`, pagine, `track`, `show`, dialoghi con gli NPC, variabili e profondita' dei trigger); quelli del canale
   di controllo sono in `livectl` di `pachimud.yaml` (`hello_timeout`, `idle_timeout`, `rate_per_second`, `min_token`) e `security.max_tracked`

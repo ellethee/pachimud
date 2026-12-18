@@ -57,7 +57,8 @@ Un ticker (`Ticker.gmcp`, ogni secondo, `server/tick.py`) confronta lo stato di 
 | `Invasion.Info` | `zona_invasa, minuti_inizio, prox_invasione, imminente, ora_inizio_tra, ora_inizio_e` | invasione in corso o in preavviso (`docs/invasioni.md`); si rimanda anche su `Invasion.Info.Get`; fuori da un'invasione `nessuna`, 0, `nessuna`, 0, 0, `""`; significato dei campi dedotto dai nomi |
 | `Char.Sri` | array `{nome, tipo}` | resistenze e immunita' di razza ed effetti (`resistenza` / `immunita'`); `BLOCCO` = haste e slow non hanno effetto (monaco dall'11); mancano SONNO, GAS, ELEMENTI, SILENZIO, VORPAL, che nel gioco non li concede niente |
 
-Le soglie delle fasce di `armatura` e di `b_colpire`/`b_danno` sono approssimate.
+Le parole e le soglie delle fasce (`allineamento`, `armatura`, `b_colpire`/`b_danno`, `stato`, usura, nomi di posizioni, tipi e resistenze) stanno in
+`definitions/tables/gmcp.yaml` e un mondo le cambia (docs/contenuti.md); quelle di `armatura` e di `b_colpire`/`b_danno` sono approssimate.
 
 ### Non fatto
 

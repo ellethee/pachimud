@@ -22,6 +22,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.spec.catalog import catalog_dict as spec_catalog
 from pachimud.trigger.schema import ProgramsFile
 from pachimud.command.definitions import CommandsFile
+from pachimud.config import gmcp as _gmcp  # noqa: F401  # registra il catalogo gmcp
 from pachimud.config.tables import MODELS as TABLES
 
 SCHEMAS: dict[str, type[BaseModel]] = {

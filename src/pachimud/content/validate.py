@@ -39,6 +39,7 @@ from pydantic import BaseModel, ValidationError
 
 from pachimud.config import tables
 from pachimud.config.balance import balance
+from pachimud.config import gmcp as _gmcp  # noqa: F401  # registra il catalogo gmcp (lo legge il server, `validate` lo controlla)
 from pachimud.config.layers import load_layered
 from pachimud.config.loader import YamlLoader
 from pachimud.config.paths import PACKAGED_DEFINITIONS

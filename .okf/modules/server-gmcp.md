@@ -26,7 +26,7 @@ Parte tecnica del GMCP (telnet). Il comportamento del client italiano (pacchetti
 | `server/gmcp/core_routes.py` | `Core.Hello`, `Core.Supports.Set/Add/Remove` | `handle_core_*`, `_detect_italian` |
 | `server/gmcp/supports.py` | cosa si puo' inviare | `package_supported`, `SUPPORT_PACKAGES` |
 | `server/gmcp/payloads.py` | payload base | `room_info`, `char_vitals`, `char_status`, `SHORT_DIRECTIONS` |
-| `server/gmcp/italian.py` | pacchetti del client italiano | `sync(player)`, `char_base`, `char_inv`, `char_stats`, `room_chars`, `room_objs`, `shop_objs`, `eq_at/eq_event`, `affect_events`, `char_groups`, `char_dpm`, `record_damage`, `layout_payload`, `emit`, `look_event`, `world_time`, `world_weather`, `char_sri` |
+| `server/gmcp/italian.py` | pacchetti del client italiano (parole e soglie in `config/gmcp.py`, `tables/gmcp.yaml`) | `sync(player)`, `char_base`, `char_inv`, `char_stats`, `room_chars`, `room_objs`, `shop_objs`, `eq_at/eq_event`, `affect_events`, `char_groups`, `char_dpm`, `record_damage`, `layout_payload`, `emit`, `look_event`, `world_time`, `world_weather`, `char_sri` |
 | `server/gmcp/italian_routes.py` | richieste `*.Get` e `Config.Layout.Set` | `EqSlot`, `LayoutSet`, `_resend` |
 
 ## Flussi e invarianti
