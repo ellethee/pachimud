@@ -353,17 +353,22 @@ def _check_race(report: Report, rid: str, race: Any, file: Path, classes: dict[s
             report.add(ERROR, "skill-unknown", f"razza '{rid}': class_skills nomina la skill '{sid}', che non esiste", file)
 
 
+def _enabled(items: dict[str, Any]) -> dict[str, Any]:
+    """Le definizioni che non hanno `disabled: true`."""
+    return {k: v for k, v in items.items() if not v.disabled}
+
+
 def _check_definitions(report: Report, roots: list[Path], catalogs: dict[str, dict[str, str]]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Razze, classi e skill a strati: schema, riferimenti fra loro, handler ed effetti, traduzioni dei testi."""
     languages = sorted(catalogs)
 
 
     overlays = load_class_overlays(roots)
-    races, race_files = _layered(report, roots, "races", "race_id", LoaderRace, overlay=lambda k, d: apply_race_overlay(k, d, overlays))
+    all_races, race_files = _layered(report, roots, "races", "race_id", LoaderRace, overlay=lambda k, d: apply_race_overlay(k, d, overlays))
+    races = _enabled(all_races)
     all_classes, class_files = _layered(report, roots, "classes", "class_id", LoaderClass)
     all_skills, skill_files = _layered(report, roots, "skills", "skill_id", LoaderSkill, skip_dotted=True, overlay=lambda k, d: apply_skill_overlay(k, d, overlays))
-    classes = {k: v for k, v in all_classes.items() if not v.disabled}
-    skills = {k: v for k, v in all_skills.items() if not v.disabled}
+    classes, skills = _enabled(all_classes), _enabled(all_skills)
     report.index.races, report.index.classes, report.index.skills = set(races), set(classes), set(skills)
     report.index.abbreviations = {c.abbreviation.lower() for c in classes.values() if c.abbreviation}
     report.index.class_indexes = {c.index for c in classes.values() if c.index is not None}

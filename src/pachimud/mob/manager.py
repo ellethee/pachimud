@@ -44,9 +44,7 @@ class MobManager(BaseManager):
         if (
             instance.race_id not in self.srv.race_manager.races
         ):  # razza non piu' esistente (es. rimossa): si riparte da una valida
-            fallback = (
-                "human" if "human" in self.srv.race_manager.races else next(iter(self.srv.race_manager.races))
-            )
+            fallback = self.srv.race_manager.fallback_id()
             if instance.race_id is not None:  # senza `race_id` e' un mob comune, non un errore
                 log.warning("%s ha la razza sconosciuta %r: ora %s.", instance.name, instance.race_id, fallback)
             instance.race_id = fallback

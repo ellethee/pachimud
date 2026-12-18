@@ -373,7 +373,7 @@ class PachimudServer:
         try:
             character = player.character
             if character.race_id not in self.race_manager.races:  # razza non piu' esistente (es. rimossa): si riparte da una valida
-                fallback = "human" if "human" in self.race_manager.races else next(iter(self.race_manager.races))
+                fallback = self.race_manager.fallback_id()
                 log.warning("%s ha la razza sconosciuta %r: ora %s.", character.name, character.race_id, fallback)
                 character.race_id = fallback
             character.ensure_body(

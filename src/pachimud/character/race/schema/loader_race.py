@@ -29,6 +29,8 @@ class LoaderRace(BaseModel):
     name: str
     description: str
     mob_only: Optional[bool] = False
+    disabled: bool = False
+    """Con `disabled: true` in uno strato la razza non c'e' piu' (come per le classi)."""
     immunity: Optional[list[str]] = []
     resistance: Optional[list[str]] = []
     vulnerability: Optional[list[str]] = []

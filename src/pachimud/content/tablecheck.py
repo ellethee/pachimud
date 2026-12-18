@@ -159,7 +159,7 @@ def _attacks(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) ->
 
 
 def _balance(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
-    """Nomi che esistono (terreni, tipi di oggetto, pezzi d'armatura, taglie, posizioni, magie, lingue), valori ordinati, scaglioni crescenti."""
+    """Nomi che esistono (terreni, tipi di oggetto, pezzi d'armatura, taglie, posizioni, magie, lingue, razza di ripiego), valori ordinati, scaglioni crescenti."""
     _balance_names(report, table, where)
     for section, values in ((("character", "categories"), [c.below for c in table.character.categories]), (("alignment", "steps"), [-v for v in table.alignment.steps]),
                             (("admin", "countdown_marks"), [-v for v in table.admin.countdown_marks]), (("memorize_times",), [s.below for s in table.memorize_times])):
@@ -172,6 +172,9 @@ def _balance(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) ->
     for step in table.blessing_steps:
         if step.spell not in ctx["skills"]:
             report.add(WARNING, "skill-unknown", f"balance.blessing_steps: la magia '{step.spell}' non esiste", *where("blessing_steps"))
+    if ctx["races"] and table.character.fallback_race not in ctx["races"]:
+        report.add(WARNING, "table-invalid", f"balance.character.fallback_race: la razza '{table.character.fallback_race}' non esiste (vale la prima in ordine alfabetico)",
+                   *where("character"))
     for language in table.character.languages:
         if f"lang_{language}" not in ctx["skills"]:
             report.add(WARNING, "skill-unknown", f"balance.character.languages: manca l'abilita' lang_{language}", *where("character"))

@@ -128,3 +128,31 @@ def test_relative_content_paths_follow_the_config_file(tmp_path: Path, monkeypat
     assert loaded.extra_definition_paths == [str(conf / "more"), "/abs/elsewhere"]
     roots, _ = roots_from_config(cfg)
     assert conf / "defs" in roots and conf / "more" in roots
+
+
+def test_una_razza_disabled_toglie_quella_gia_definita(tmp_path: Path) -> None:
+    """`disabled: true` in uno strato toglie la razza come per le classi; la razza di ripiego diventa la prima in ordine alfabetico."""
+    from fakes import NS
+
+    from pachimud.character.race.manager import RaceManager
+
+    roots = [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path]
+    write(tmp_path / "races" / "human.yaml", {"race_id": "human", "disabled": True})
+    manager = RaceManager(NS(cfg=NS(definition_roots=roots, start_room=1)))
+    manager.load_races()
+    assert "human" not in manager.races and "elf" in manager.races
+    assert manager.fallback_id() == min(manager.races)
+
+
+def test_la_razza_di_ripiego_e_quella_di_balance() -> None:
+    """Con la razza `human` il ripiego e' lei; una razza di ripiego che non c'e' lascia la prima in ordine alfabetico."""
+    from fakes import NS
+
+    from pachimud.character.race.manager import RaceManager
+    from pachimud.config.balance import balance
+
+    manager = RaceManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], start_room=1)))
+    manager.load_races()
+    assert balance.character.fallback_race == "human" and manager.fallback_id() == "human"
+    manager.races.pop("human")
+    assert manager.fallback_id() == min(manager.races)

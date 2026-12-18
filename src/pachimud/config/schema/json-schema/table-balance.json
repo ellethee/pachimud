@@ -317,6 +317,10 @@
           "minItems": 1,
           "title": "Gibberish",
           "type": "array"
+        },
+        "fallback_race": {
+          "title": "Fallback Race",
+          "type": "string"
         }
       },
       "required": [
@@ -335,7 +339,8 @@
         "category_beyond",
         "regen_percent",
         "languages",
-        "gibberish"
+        "gibberish",
+        "fallback_race"
       ],
       "title": "CharacterSection",
       "type": "object"
@@ -838,6 +843,32 @@
       "title": "RentSection",
       "type": "object"
     },
+    "ScaffoldSection": {
+      "additionalProperties": false,
+      "description": "Cosa propongono i generatori di `pachimud new`.",
+      "properties": {
+        "class_id": {
+          "title": "Class Id",
+          "type": "string"
+        },
+        "race_id": {
+          "title": "Race Id",
+          "type": "string"
+        },
+        "world_start": {
+          "minimum": 1,
+          "title": "World Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "class_id",
+        "race_id",
+        "world_start"
+      ],
+      "title": "ScaffoldSection",
+      "type": "object"
+    },
     "ShopSection": {
       "additionalProperties": false,
       "description": "I negozi.",
@@ -1065,6 +1096,9 @@
     },
     "limits": {
       "$ref": "#/$defs/LimitsSection"
+    },
+    "scaffold": {
+      "$ref": "#/$defs/ScaffoldSection"
     }
   },
   "required": [
@@ -1093,7 +1127,8 @@
     "shop",
     "zone",
     "admin",
-    "limits"
+    "limits",
+    "scaffold"
   ],
   "title": "Balance",
   "type": "object"

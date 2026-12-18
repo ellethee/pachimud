@@ -14,6 +14,8 @@ from pydantic import BaseModel
 from pydantic_core import PydanticUndefined
 
 
+from pachimud.config.balance import balance
+
 from .report import Index
 from pachimud.character.race.schema.loader_race import LoaderRace
 from pachimud.command.definitions import KINDS as COMMAND_KINDS
@@ -254,15 +256,13 @@ resets:
 
 # --- mondo di partenza ------------------------------------------------------------------------------------------------
 
-_WORLD_START = 3001
-"""La stanza di partenza che `new world` propone quando la configurazione non c'e' (o non dice la sua `start_room`)."""
-
 
 def _world(zone_id: str, into: Path, index: Index, name: str | None, force: bool, config: Path | None, start_room: int | None) -> Plan:
     """Una zona con tre stanze collegate, la prima alla `start_room` della configurazione; se `config` non esiste scrive anche quella,
     minima e con SQLite. Una configurazione che c'e' gia' non si tocca mai."""
     new_config = config is not None and not config.exists()
-    start = _WORLD_START if new_config else start_room or _WORLD_START
+    world_start = balance.scaffold.world_start
+    start = world_start if new_config else start_room or world_start
     if start in index.rooms and not force:
         raise ScaffoldError(f"la stanza di partenza {start} esiste gia' ({index.rooms[start]}): il mondo c'e' gia', per un'altra zona usa `pachimud new zone`")
     bottom = start // 100 * 100
@@ -412,7 +412,8 @@ def _skill(skill_id: str, into: Path, index: Index, name: str | None, replace: b
     """`skills/<id>.yaml`: un incantesimo di danno con i testi italiani e inglesi da riempire (`messages:`)."""
     _check_id("skill", skill_id, index.skills, replace)
     title = name or skill_id.replace("_", " ")
-    cls = "mage" if "mage" in index.classes else next(iter(sorted(index.classes)), "mage")
+    wanted = balance.scaffold.class_id
+    cls = wanted if wanted in index.classes else next(iter(sorted(index.classes)), wanted)
     texts = {
         "hit.you": ("Colpisci {target}.", "You hit {target}."),
         "hit.victim": ("{player} ti colpisce.", "{player} hits you."),
@@ -479,7 +480,8 @@ wear_flags:
 """
         return body + (extra + "\n" if extra else "")
     if kind == "mob":
-        race = "human" if "human" in index.races else next(iter(sorted(index.races)), "human")
+        wanted = balance.scaffold.race_id
+        race = wanted if wanted in index.races else next(iter(sorted(index.races)), wanted)
         return f"""vnum: {vnum}
 keywords: {_q(title.lower())}
 short_description: {_q(title)}

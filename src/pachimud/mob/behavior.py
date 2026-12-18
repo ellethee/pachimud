@@ -296,8 +296,9 @@ def scavenge(mob: Mob) -> bool:
 
 
 def same_race(a: Creature, b: Creature) -> bool:
-    """La stessa creatura, dello stesso gruppo o della stessa razza (senza razza vale come umano)."""
-    return a is b or in_group(a, b) or (a.race_id or "human").lower() == (b.race_id or "human").lower()
+    """La stessa creatura, dello stesso gruppo o della stessa razza (senza razza vale la razza di ripiego, `character.fallback_race`)."""
+    default = balance.character.fallback_race
+    return a is b or in_group(a, b) or (a.race_id or default).lower() == (b.race_id or default).lower()
 
 
 def mob_friend(mob: Mob, other: Creature) -> bool:

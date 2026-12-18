@@ -94,6 +94,7 @@ golem_armor:
 
 # Il personaggio: eta' (anni), pratiche, bisogni (hunger/thirst 0..max_condition), veleno, ego degli oggetti.
 character:
+  fallback_race: human
   start_age: 17
   max_practices: 100
   learned_by_practice: 60
@@ -255,3 +256,9 @@ limits:
   trigger_value_max: 200
   trigger_objective_step_max: 1000
   trigger_if_depth_max: 25
+
+# I generatori di `pachimud new`.
+scaffold:
+  class_id: mage
+  race_id: human
+  world_start: 3001

@@ -113,6 +113,8 @@ class CharacterSection(BaseModel):
     """Le lingue parlate (ognuna con l'abilita' `lang_<nome>`): vuote nel nucleo, le porta il pacchetto dei contenuti."""
     gibberish: list[str] = Field(min_length=1)
     """Le parole che prendono il posto di quelle che non si riesce a pronunciare."""
+    fallback_race: str
+    """La razza di chi (personaggio o mob) ne ha una che non esiste piu' e di chi non ne ha (per `same_race`); se non esiste, vale la prima razza in ordine alfabetico. `validate` avvisa se manca."""
 
 
 class AlignmentSection(BaseModel):
@@ -384,6 +386,19 @@ class LimitsSection(BaseModel):
     """Quanti `if` possono stare uno dentro l'altro in un trigger."""
 
 
+class ScaffoldSection(BaseModel):
+    """Cosa propongono i generatori di `pachimud new`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    class_id: str
+    """La classe dei nuovi incantesimi (se non esiste, la prima in ordine alfabetico)."""
+    race_id: str
+    """La razza dei nuovi mob (se non esiste, la prima in ordine alfabetico)."""
+    world_start: int = Field(ge=1)
+    """La stanza di partenza che `new world` propone quando la configurazione non c'e' (o non dice la sua `start_room`)."""
+
+
 class Balance(BaseModel):
     """Il contenuto di `tables/balance.yaml`."""
 
@@ -422,6 +437,7 @@ class Balance(BaseModel):
     zone: ZoneSection
     admin: AdminSection
     limits: LimitsSection
+    scaffold: ScaffoldSection
 
     def carry(self, strength: int) -> int:
         """Il peso trasportabile (x10) dalla Forza."""

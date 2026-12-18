@@ -38,7 +38,7 @@ Ogni cartella ha la stessa struttura:
 
 | Cartella | Cosa contiene | Chiave |
 |---|---|---|
-| `races/*.yaml` | razze | `race_id` |
+| `races/*.yaml` | razze (`disabled: true` toglie quella gia' definita) | `race_id` |
 | `classes/*.yaml` | classi (`disabled: true` toglie quella gia' definita); capacita' (`abilities:`) e regole della classe (`attacks`, `faith`, `poses`, `outdoors_only`... in `docs/estendere.md`) | `class_id` |
 | `skills/*.yaml` | incantesimi e abilita' (`messages:` per lingua) | `skill_id` |
 | `skills/<id>.<lingua>.yaml` | sole traduzioni di una skill | — |
@@ -384,9 +384,9 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
 - `balance.yaml`: i numeri di bilanciamento del nucleo (`config/balance.py`): `str_carry` (peso trasportabile per Forza), `movement_cost` (costo di
   un passo per terreno, per nome di `SectorType`), `bank_fees` (scaglioni della commissione sugli accrediti), `item_saves` e `item_save_default`
   (tiro salvezza degli oggetti per tipo e danno), `memorize_times` e `memorize_beyond_divisor`, `blessing_steps` (le magie di `blessing`),
-  `golem_armor` (i sei pezzi del golem e il peso della loro CA), e i numeri di gioco a gruppi: `character` (eta' iniziale, pratiche, bisogni, veleno, `body_by_size` e `body_spread` per altezza e peso, `categories` di `who`, `regen_percent` per posizione, `languages` e `gibberish`: le lingue le porta il pacchetto classic),
+  `golem_armor` (i sei pezzi del golem e il peso della loro CA), e i numeri di gioco a gruppi: `character` (eta' iniziale, pratiche, bisogni, veleno, `body_by_size` e `body_spread` per altezza e peso, `categories` di `who`, `fallback_race` (la razza di chi ne ha una che non c'e' piu': `validate` avvisa se manca), `regen_percent` per posizione, `languages` e `gibberish`: le lingue le porta il pacchetto classic),
   `alignment` (soglie buono/malvagio e `steps` di `know alignment`), `bank`, `mail`, `rent` (pensione, oggetti rari per livello, ego, ritorni), `movement`, `channels`, `skills`, `combat` (anche `stab_weapon_types`),
-  `mobs`, `mounts` (anche `colors`), `objects` (anche `blow_thresholds`), `quest`, `shop` (anche i comandi rifiutati), `admin` (`countdown_marks` di `shutdown`), `limits` (lunghezze e quantita': tentativi e password del collegamento, note, titolo, alias, pagine, `help`, `track`, dialoghi con gli NPC e variabili dei trigger), `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
+  `mobs`, `mounts` (anche `colors`), `objects` (anche `blow_thresholds`), `quest`, `shop` (anche i comandi rifiutati), `admin` (`countdown_marks` di `shutdown`), `scaffold` (classe, razza e stanza di partenza che propongono `new skill`, `new mob` e `new world`), `limits` (lunghezze e quantita': tentativi e password del collegamento, note, titolo, alias, pagine, `help`, `track`, dialoghi con gli NPC e variabili dei trigger), `zone` (il conto alla rovescia e `astral_entrance`, la stanza d'ingresso del piano astrale di `astral_walk`: vuota nel nucleo, e se la scrivi `validate` controlla che la stanza esista). Nel codice Python non resta nessun numero di gioco: ogni valore si legge da qui a ogni
   uso, quindi un mondo li cambia senza toccare il codice (`bank: {box_price: 500000}` cambia solo il prezzo della cassetta). Una mappa si fonde
   voce per voce (`movement_cost: {MOUNTAIN: 9}` cambia solo la montagna), una lista si sostituisce intera; `validate` controlla i nomi di terreni,
   tipi di oggetto, pezzi e magie.

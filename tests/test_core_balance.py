@@ -160,3 +160,15 @@ def test_i_limiti_di_serie() -> None:
     assert (limits.trigger_vars_max, limits.trigger_value_max, limits.trigger_if_depth_max, limits.trigger_objective_step_max) == (50, 200, 25, 1000)
     live = LivectlConfig()
     assert (live.hello_timeout, live.idle_timeout, live.rate_per_second, live.min_token) == (5.0, 300.0, 20, 32)
+
+
+def test_validate_avvisa_se_la_razza_di_ripiego_non_esiste(tmp_path: Path) -> None:
+    """Un mondo che toglie la razza `human` senza cambiare `character.fallback_race` riceve un avviso, non un errore."""
+    (tmp_path / "races").mkdir()
+    (tmp_path / "races" / "human.yaml").write_text("race_id: human\ndisabled: true\n")
+    report = validate_content([PACKAGED_DEFINITIONS, tmp_path])
+    assert any("fallback_race" in i.message and i.level == "warning" for i in report.issues)
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text("character: {fallback_race: elf}\n")
+    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path])
+    assert not any("fallback_race" in i.message for i in report.issues)

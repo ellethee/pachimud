@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-18
+* **Update**: races accept `disabled: true` like classes; the series names left in code (`human` fallback race, `mage`/`human`/3001 of the generators) moved to `balance.character.fallback_race` and `balance.scaffold` (modules/character-classes-races.md).
 * **Update**: presentation thresholds (`consider`, `practice`, `look` health, prompt, command categories, report bands) moved from Python tuples into `tables/presentation.yaml` (`config/presentation.py`); text/number limits (login tries, notes, `help`, pages, trigger and NPC-dialogue limits) into `balance.limits`; `livectl` timeouts/rate/token length into `pachimud.yaml` (modules/config.md, command-core.md).
 * **Update**: game tables moved from Python to `tables/balance.yaml` (body by size, `who` categories, regeneration by position, alignment steps, rent returns, mount colors, object blow thresholds, shop refused commands, stab weapon types, shutdown countdown, gibberish words); the language list is empty in the core and carried by `pachimud.packs.classic` (modules/config.md, character.md).
 * **Update**: the moon (cycle, hours, phases), the pressure limits/thresholds and the start-up night hours moved into `tables/calendar.yaml` (`moon`, `pressure`, `night`) (modules/weather.md).
