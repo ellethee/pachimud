@@ -17,18 +17,20 @@ Le cartelle di contenuti si applicano in quest'ordine, e l'ultima vince:
 
 ### Il nucleo e i contenuti di serie
 
-Il nucleo porta il motore, i comandi, i cataloghi di meccanica (flag, equipaggiamento, attacchi...), i testi di sistema e le razze degli
-animali e dei mostri (`mob_only: true`). Le **classi** (10), le **razze giocabili** (16), le **skill e le magie di serie** (234 file
-`skills/*.yaml`), i comandi che le eseguono, le zone di soli prototipi `summons` e `survival` e i dati che le nominano stanno nel pacchetto
+Il nucleo porta il motore, i comandi, i cataloghi di meccanica (flag, equipaggiamento, attacchi...), i testi di sistema, le razze degli
+animali e dei mostri (`mob_only: true`) e un **seme minimo** per avviarsi: la classe `warrior` e la razza `human` (solo guerrieri). Le altre
+9 **classi**, le altre 15 **razze giocabili**, i **social**, le **skill e le magie di serie** (234 file `skills/*.yaml`), i comandi che le
+eseguono, le zone di soli prototipi `summons` e `survival` e i dati che le nominano stanno nel pacchetto
 `pachimud.packs.classic` (`src/pachimud/packs/classic/definitions/`), che si accende come un'estensione:
 
 ```yaml
 extensions: [pachimud.packs.classic]    # pachimud.yaml.example e `pachimud new world` lo scrivono gia'
 ```
 
-Senza, il server non parte (`No classes loaded`: nel nucleo da solo non c'e' nessuna classe giocabile): per scegliere tu cosa c'e',
-spegni il pacchetto e scrivi classi, razze e skill in `definition_path`. Il nucleo non nomina nessuna classe, razza giocabile o skill
-(`validate` sul nucleo da solo non da' ne' errori ne' avvisi): i `skill_apply` e gli `anti_classes` degli oggetti, i `blessing_steps` di
+Senza, il server parte con il solo guerriero umano, nessuna skill e nessun social (serve comunque un mondo: `pachimud new world`): per
+scegliere tu cosa c'e', spegni il pacchetto e scrivi classi, razze e skill in `definition_path`; `warrior` e `human` si sostituiscono o si
+estendono come ogni altro elemento. Il nucleo non nomina nessuna skill ne' altre classi (`validate` sul nucleo da solo non da' ne'
+errori ne' avvisi): le altre classi e razze, i `skill_apply` e gli `anti_classes` degli oggetti, i `blessing_steps` di
 `balance.yaml`, le forme di `polymorph self` e i comandi `type: skill` (`kick`, `bash`, `berserk`, `springleap`) stanno nel pacchetto e
 fondono i campi sopra a quelli del nucleo (`extends`, tabelle).
 

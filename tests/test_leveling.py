@@ -1,6 +1,6 @@
 """Esperienza e livelli."""
 
-from fakes import NS
+from fakes import NS, stock_class_files, stock_race_data
 
 from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.character import Character
@@ -9,9 +9,7 @@ from pachimud.character.enums import Sex
 from pachimud.character.leveling import advance_level, gain_exp, gain_level, race_max
 from pachimud.character.race.base_race import BaseRace
 from pachimud.character.race.schema.loader_race import LoaderRace
-from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
 DEFS = PACKAGED_DEFINITIONS
 
@@ -19,8 +17,8 @@ DEFS = PACKAGED_DEFINITIONS
 def make(race_id: str, *class_ids: str) -> tuple[Character, list[str]]:
     said: list[str] = []
     player = NS(t=lambda key, **kw: key, send_message=said.append, tell=lambda *lines: said.extend(lines))
-    classes = [BaseClass.load_from_yaml(CLASSIC_DEFINITIONS / "classes" / f"{c}.yaml") for c in class_ids]
-    data = load_yaml(CLASSIC_DEFINITIONS / "races" / f"{race_id}.yaml", dict)
+    classes = [BaseClass.load_from_yaml(stock_class_files()[c]) for c in class_ids]
+    data = stock_race_data(race_id)
     race = BaseRace.from_loader(LoaderRace.model_validate(data))
     c = Character.create("Bo", NS(id=1), race, classes, Sex.MALE, player)
     c.srv = NS(ability_tables=load_ability_tables([DEFS]))

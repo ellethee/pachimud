@@ -2,3 +2,77 @@
 commands:
   bash: {lang_aliases: {it: [carico]}}
   kick: {lang_aliases: {it: [calcio]}}
+  # Social
+  kiss: {lang_aliases: {it: [bacio]}}
+  hkiss: {lang_aliases: {it: [baciamano]}}
+  smile: {lang_aliases: {it: [sorrido]}}
+  dance: {lang_aliases: {it: [danzo, ballo]}}
+  giggle: {lang_aliases: {it: [ridacchio]}}
+  shake: {lang_aliases: {it: [scuoto]}}
+  puke: {lang_aliases: {it: [vomito]}}
+  growl: {lang_aliases: {it: [ringhio]}}
+  scream: {lang_aliases: {it: [strillo]}}
+  comfort: {lang_aliases: {it: [conforto, consolo]}}
+  nod: {lang_aliases: {it: [annuisco]}}
+  sigh: {lang_aliases: {it: [sospiro]}}
+  sulk: {lang_aliases: {it: [broncio]}}
+  hug: {lang_aliases: {it: [abbraccio]}}
+  cuddle: {lang_aliases: {it: [coccolo]}}
+  cry: {lang_aliases: {it: [piango]}}
+  accuse: {lang_aliases: {it: [accuso]}}
+  grin: {lang_aliases: {it: [ghigno]}}
+  smirk: {lang_aliases: {it: [sogghigno]}}
+  bow: {lang_aliases: {it: [inchino]}}
+  applaud: {lang_aliases: {it: [applaudo]}}
+  blush: {lang_aliases: {it: [arrossisco]}}
+  burp: {lang_aliases: {it: [rutto]}}
+  cough: {lang_aliases: {it: [tossisco]}}
+  curtsey: {lang_aliases: {it: [riverisco]}}
+  frown: {lang_aliases: {it: [aggrotto]}}
+  stare: {lang_aliases: {it: [fisso]}}
+  groan: {lang_aliases: {it: [lamento]}}
+  lick: {lang_aliases: {it: [lecco]}}
+  love: {lang_aliases: {it: [amo]}}
+  nibble: {lang_aliases: {it: [mordicchio]}}
+  purr: {lang_aliases: {it: [fusa]}}
+  ruffle: {lang_aliases: {it: [arruffo]}}
+  shiver: {lang_aliases: {it: [brivido, rabbrividisco]}}
+  shrug: {lang_aliases: {it: [spallucce]}}
+  sing: {lang_aliases: {it: [canto]}}
+  slap: {lang_aliases: {it: [schiaffeggio]}}
+  sneeze: {lang_aliases: {it: [starnuto]}}
+  snore: {lang_aliases: {it: [russo]}}
+  spit: {lang_aliases: {it: [sputo]}}
+  squeeze: {lang_aliases: {it: [stringo]}}
+  strut: {lang_aliases: {it: [incedo]}}
+  thank: {lang_aliases: {it: [ringrazio]}}
+  wave: {lang_aliases: {it: [saluto]}}
+  whistle: {lang_aliases: {it: [fischio]}}
+  wiggle: {lang_aliases: {it: [sculetto]}}
+  wink: {lang_aliases: {it: [occhiolino, ammicco]}}
+  yawn: {lang_aliases: {it: [sbadiglio]}}
+  french: {lang_aliases: {it: [francese]}}
+  comb: {lang_aliases: {it: [pettino]}}
+  massage: {lang_aliases: {it: [massaggio]}}
+  tickle: {lang_aliases: {it: [solletico]}}
+  pat: {lang_aliases: {it: [pacca]}}
+  curse: {lang_aliases: {it: [impreco]}}
+  beg: {lang_aliases: {it: [mendico]}}
+  fume: {lang_aliases: {it: [ribollisco]}}
+  hop: {lang_aliases: {it: [zompo]}}
+  nudge: {lang_aliases: {it: [gomito]}}
+  ponder: {lang_aliases: {it: [pondero]}}
+  punch: {lang_aliases: {it: [pugno]}}
+  spank: {lang_aliases: {it: [sculaccio]}}
+  tackle: {lang_aliases: {it: [placca]}}
+  whine: {lang_aliases: {it: [piagnucolo]}}
+  worship: {lang_aliases: {it: [adoro, venero]}}
+  bonk: {lang_aliases: {it: [botta]}}
+  bite: {lang_aliases: {it: [mordo]}}
+  howl: {lang_aliases: {it: [ululo]}}
+  kneel: {lang_aliases: {it: [inginocchio]}}
+  flex: {lang_aliases: {it: [muscoli]}}
+  caress: {lang_aliases: {it: [accarezzo]}}
+  cheer: {lang_aliases: {it: [tifo]}}
+  jump: {lang_aliases: {it: [salto]}}
+  gasp: {lang_aliases: {it: [stupisco]}}

@@ -155,10 +155,10 @@ def _real_classes_for_stub_characters(monkeypatch: pytest.MonkeyPatch):
     delle classi (`abilities`, `cast_order`) si leggono da li', quindi si collegano le classi di serie come farebbe il server."""
     from pachimud.character.character import Character
     from pachimud.character.classes.base_class import BaseClass
-    from pachimud.packs.classic import definitions_path
+    from fakes import stock_class_files
 
     if not _PACKAGED_CLASSES:
-        _PACKAGED_CLASSES.update({p.stem: BaseClass.load_from_yaml(p) for p in (definitions_path / "classes").glob("*.yaml")})
+        _PACKAGED_CLASSES.update({cid: BaseClass.load_from_yaml(p) for cid, p in stock_class_files().items()})
     original = Character.__init__
 
     def init(self, *args, **kwargs) -> None:  # noqa: ANN002, ANN003

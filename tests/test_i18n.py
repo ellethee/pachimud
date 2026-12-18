@@ -7,6 +7,7 @@ import pytest
 
 from pachimud.i18n import Translator
 from pachimud.config.paths import PACKAGED_DEFINITIONS
+from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
 ROOT = Path(__file__).parent.parent
 LOCALES = PACKAGED_DEFINITIONS / "locales"
@@ -105,7 +106,7 @@ def test_ogni_comando_ha_l_help_in_tutte_le_lingue() -> None:
 
     tr = Translator.load([PACKAGED_DEFINITIONS / "locales"], "en")
     discover_commands()
-    register_socials(load_socials([PACKAGED_DEFINITIONS]))
+    register_socials(load_socials([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
     missing = [
         f"{lang}:{c.group}.{c.name}.{part}"
         for c in set(COMMANDS.values()) for lang in tr.languages for part in ("usage", "description")

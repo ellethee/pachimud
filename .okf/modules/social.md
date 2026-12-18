@@ -13,7 +13,7 @@ sources:
 ---
 # Social
 
-**Scopo.** I social (`smile`, `bow`...) sono dati: `definitions/tables/socials.yaml` (testi base) e `socials.<lingua>.yaml` (traduzioni, es. `socials.en.yaml`).
+**Scopo.** I social (`smile`, `bow`...) sono dati: `tables/socials.yaml` (testi base) e `socials.<lingua>.yaml` (traduzioni, es. `socials.en.yaml`); quelli di serie stanno nel pacchetto `pachimud.packs.classic` (`packs/classic/definitions/tables/`), il nucleo non ne ha.
 Ognuno diventa un comando del gruppo `social_actions` che mostra testi diversi a chi agisce, al bersaglio e alla stanza.
 
 ## File chiave

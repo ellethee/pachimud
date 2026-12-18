@@ -40,9 +40,10 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   template Docker e `pachimud new world`). Con lui vanno quello che nomina le skill: i comandi `type: skill` (`kick`, `bash`, `berserk`,
   `springleap`) e i loro alias italiani, le `class_skills` di 15 razze, `equipment.skill_apply` e `balance.blessing_steps`. `validate` sul
   nucleo da solo non da' errori. Chi ha un `pachimud.yaml` con `extensions:` senza il pacchetto resta senza skill: va aggiunto.
-- Nel pacchetto `pachimud.packs.classic` vanno anche le 10 classi, le 16 razze giocabili, le zone di prototipi `summons` e `survival`,
-  `tables/polymorph.yaml` (nel nucleo la lista e' vuota) e `equipment.anti_classes`. Nel nucleo restano le 29 razze dei mostri. Senza il
-  pacchetto (o classi proprie) il server non parte: `No classes loaded`. `hasmonoclass` riconosce i numeri e gli id delle classi di tutti
+- Nel pacchetto `pachimud.packs.classic` vanno anche 9 classi, 15 razze giocabili, i social (112, con gli alias italiani), le zone di
+  prototipi `summons` e `survival`, `tables/polymorph.yaml` (nel nucleo la lista e' vuota) e `equipment.anti_classes`. Nel nucleo restano le
+  29 razze dei mostri e un seme minimo per avviarsi: la classe `warrior` e la razza `human` (solo guerrieri; il pacchetto le estende con le
+  altre classi e le competenze del ladro). Il nucleo da solo parte con un mondo (`pachimud new world`) ma senza social ne' skill. `hasmonoclass` riconosce i numeri e gli id delle classi di tutti
   gli strati applicati, non solo quelle di serie.
 
 ### Aggiunto

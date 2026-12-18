@@ -162,6 +162,14 @@ def test_yaml_line_follows_keys_and_indexes(tmp_path: Path) -> None:
     assert yaml_line(path, ("rooms", 0, "nope")) == 2 and yaml_line(tmp_path / "manca.yaml", ("x",)) is None
 
 
+def test_the_core_alone_is_valid_and_has_only_the_seed() -> None:
+    """Il nucleo senza pacchetti: nessun errore, e di giocabile solo il seme (`warrior` + `human`), nessuna skill e nessun social."""
+    report = validate_content([PACKAGED_DEFINITIONS], "en", [])
+    assert not report.errors and not report.warnings
+    assert report.index.classes == {"warrior"} and not report.index.skills
+    assert "human" in report.index.races and not [c for c in report.index.commands if c in ("smile", "bash")]
+
+
 def test_the_packaged_content_alone_has_no_errors() -> None:
     report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], "en", [])
     assert not report.errors and not report.warnings

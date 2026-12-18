@@ -1,6 +1,6 @@
 """Creazione del personaggio: punteggi, punti ferita, mana, movimento, razze e classi."""
 
-from fakes import NS
+from fakes import NS, stock_class_files, stock_race_data
 
 import pytest
 
@@ -20,6 +20,7 @@ from pachimud.character.creation import (
 )
 from pachimud.character.enums import Sex
 from pachimud.character.race.base_race import BaseRace
+from pachimud.character.race.schema.loader_race import LoaderRace
 from pachimud.common.helpers.stats_helper import generate_stats
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
@@ -28,11 +29,11 @@ DEFS = PACKAGED_DEFINITIONS
 
 
 def cls(name: str) -> BaseClass:
-    return BaseClass.load_from_yaml(CLASSIC_DEFINITIONS / "classes" / f"{name}.yaml")
+    return BaseClass.load_from_yaml(stock_class_files()[name])
 
 
 def race(name: str) -> BaseRace:
-    return BaseRace.load_from_yaml(CLASSIC_DEFINITIONS / "races" / f"{name}.yaml")
+    return BaseRace.from_loader(LoaderRace.model_validate(stock_race_data(name)))
 
 
 def test_generate_stats_is_sorted_and_averages_at_least_nine() -> None:

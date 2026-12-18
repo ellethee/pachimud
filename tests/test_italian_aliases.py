@@ -39,7 +39,7 @@ def _registry() -> None:
     """Comandi e social registrati (gli alias italiani dei social arrivano con `register_socials`)."""
     discover_commands()
     apply_command_definitions([PACKAGED, CLASSIC_DEFINITIONS])  # i verbi dei comandi di skill (`calcio`, `carico`) stanno nel pacchetto
-    register_socials(load_socials([PACKAGED_DEFINITIONS]))
+    register_socials(load_socials([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
 
 
 def test_alias_italiani_rappresentativi() -> None:

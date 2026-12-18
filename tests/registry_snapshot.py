@@ -228,7 +228,7 @@ def snapshot(extensions: list[str]) -> dict[str, Any]:
     load_extensions(extensions)
     paths = [getattr(importlib.import_module(e), "definitions_path", None) for e in extensions]
     apply_command_definitions([PACKAGED, *(Path(x) for x in paths if x is not None)])  # comandi e alias YAML delle estensioni, come il server
-    register_socials(load_socials([PACKAGED_DEFINITIONS]))
+    register_socials(load_socials([PACKAGED_DEFINITIONS, *(Path(x) for x in paths if x is not None)]))
     return {"state": state(), "steps": steps()}
 
 

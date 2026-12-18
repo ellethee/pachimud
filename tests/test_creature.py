@@ -1,5 +1,6 @@
 """`Creature` e' la base comune di `Character` e `Mob`, che non si ereditano piu' a vicenda."""
 
+from fakes import stock_class_files
 from typing import Any
 
 from pachimud.character.character import Character
@@ -7,7 +8,6 @@ from pachimud.character.creature import Creature
 from pachimud.character.enums import Position, Sex
 from pachimud.mob.mob import Mob
 from pachimud.mob.schema.loader_mob import LoaderMob
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
 
 def test_hierarchy() -> None:
@@ -86,7 +86,7 @@ def test_exp_to_next_level_from_class_tables() -> None:
     from pachimud.character.classes.base_class import BaseClass
 
     for name in ("mage", "cleric", "warrior", "thief"):
-        cls = BaseClass.load_from_yaml(CLASSIC_DEFINITIONS / "classes" / f"{name}.yaml")
+        cls = BaseClass.load_from_yaml(stock_class_files()[name])
         assert len(cls.exp_per_level) == 61 and cls.exp_per_level[0] == 0
         assert cls.exp_to_next_level(1, 0) == cls.exp_per_level[2]
         assert cls.exp_to_next_level(1, 10**9) == 0 and cls.exp_to_next_level(60, 0) == 0

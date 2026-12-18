@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -15,17 +16,40 @@ class NS(SimpleNamespace, Any):
     """
 
 
+def stock_class_files() -> dict[str, Path]:
+    """Le classi di serie (nucleo e pacchetto classic) per id: id -> file."""
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.packs.classic import definitions_path
+
+    return {p.stem: p for root in (PACKAGED_DEFINITIONS, definitions_path) for p in sorted((root / "classes").glob("*.yaml"))}
+
+
+def stock_race_data(race_id: str) -> dict[str, Any]:
+    """I dati di una razza di serie: il file del nucleo con sopra quello del pacchetto classic (come `extends`, un campo scritto sostituisce)."""
+    from pachimud.config.loader import load_yaml
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.packs.classic import definitions_path
+
+    data: dict[str, Any] = {}
+    for root in (PACKAGED_DEFINITIONS, definitions_path):
+        if (path := root / "races" / f"{race_id}.yaml").is_file():
+            data.update({k: v for k, v in load_yaml(path, dict).items() if k != "extends"})
+    return data
+
+
 _RACES: dict[str, Any] = {}
 
 
 def races() -> dict[str, Any]:
     """Le razze per i mondi finti: quelle di serie, piu' alcune che di serie non esistono e servono ai test sulle loro proprieta'."""
     from pachimud.character.race.base_race import BaseRace
+    from pachimud.character.race.schema.loader_race import LoaderRace
     from pachimud.config.paths import PACKAGED_DEFINITIONS
     from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
     if not _RACES:
-        _RACES.update({p.stem: BaseRace.load_from_yaml(p) for root in (PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS) for p in (root / "races").glob("*.yaml")})
+        ids = {p.stem for root in (PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS) for p in (root / "races").glob("*.yaml")}
+        _RACES.update({rid: BaseRace.from_loader(LoaderRace.model_validate(stock_race_data(rid))) for rid in sorted(ids)})
         extra = {"demon": ("demon",), "devil": ("demon",), "veggie": ("veggie",), "tree": ("veggie",)}
         _RACES.update({k: BaseRace(race_id=k, kinds=v) for k, v in extra.items()})
         _RACES["fish"] = BaseRace(race_id="fish", kinds=("animal",), aquatic=True)
