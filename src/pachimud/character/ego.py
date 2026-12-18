@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from pachimud.character.creature import is_player
 from pachimud.character.equipment import flags
 from pachimud.character.leveling import number_of_classes
-from pachimud.character.saving import max_level
+from pachimud.character.saving import IMPLEMENTOR, max_level
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -16,7 +16,6 @@ if TYPE_CHECKING:
 
 MIN_COST_ITEM_EGO = 10000
 """Costo minimo (`MIN_COST_ITEM_EGO`) sotto il quale un oggetto non ha ego."""
-IMPLEMENTOR = 59
 _NO_EGO_TYPES = {"KEY", "SCROLL", "POTION", "TREASURE", "MONEY"}
 
 

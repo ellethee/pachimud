@@ -14,6 +14,11 @@ MAX_MORT = 50
 """Livello massimo dei mortali: oltre si e' immortali e si salva sempre."""
 LOW_IMMORTAL = MAX_MORT + 1
 """Il livello piu' basso di un immortale."""
+CREATOR = 52
+SAINT = 53
+DEMIGOD = 54
+IMPLEMENTOR = 59
+"""I gradi degli immortali: il livello da cui un comando o una regola vale (`where` dal `SAINT`, `purge` dal `DEMIGOD`...)."""
 MAX_IMMORT = 60
 """Livello piu' alto del gioco (`MAX_IMMORT`, l'ultima riga delle tabelle d'esperienza)."""
 

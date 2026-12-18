@@ -7,7 +7,7 @@ from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.prompt import PRESETS
-from pachimud.character.saving import MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import MAX_MORT, SAINT, is_immortal, max_level
 from pachimud.object.object import Object
 from pachimud.zone.room.flag_helpers import room_has_flag
 from pachimud.zone.room.room import can_see, seen_as
@@ -26,8 +26,6 @@ GROUP_DESCRIPTION = "Giocatori"
 
 TITLE_MAX = 150
 """Lunghezza massima del titolo (oltre i 200 si taglia a 150)."""
-SAINT = 53
-"""Livello minimo per cercare gli oggetti con `where`."""
 ALIAS_MAX = 80
 """Lunghezza massima di un alias."""
 WHO_COLUMN = 26

@@ -10,7 +10,7 @@ from pachimud.character.equipment import unequip
 from pachimud.character.creature import Creature
 from pachimud.character.carry import can_carry_number, can_carry_weight
 from pachimud.character.enums import Position
-from pachimud.character.saving import is_immortal, max_level
+from pachimud.character.saving import IMPLEMENTOR, MAX_MORT, is_immortal, max_level
 from pachimud.common.helpers.target import find_item, get_character_target
 from pachimud.fight.combat import (
     ave_level, awake, check_peaceful, has_flag, hit, learn_from_mistake, set_wait, tables, violence_pulses,
@@ -27,8 +27,6 @@ if TYPE_CHECKING:
 
 GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
-IMPLEMENTOR = 59
-"""Livello oltre cui `steal` riesce sempre."""
 
 
 def _has_flag(item: "Object", flag: str) -> bool:
@@ -127,7 +125,7 @@ def _steal_percent(ch: Creature, victim: Creature) -> int:
     if victim.position < Position.SLEEPING or max_level(ch) >= IMPLEMENTOR:
         percent = -1
     percent += ave_level(victim)
-    if max_level(victim) > 50 and max_level(ch) < IMPLEMENTOR:
+    if max_level(victim) > MAX_MORT and max_level(ch) < IMPLEMENTOR:
         percent = 101
     return percent
 

@@ -7,7 +7,7 @@ from pachimud.character.character import Character
 from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.creature import Creature
 from pachimud.character.leveling import guildmaster_in_room, lore_skills_in_room
-from pachimud.character.saving import is_immortal
+from pachimud.character.saving import LOW_IMMORTAL, is_immortal
 from pachimud.command.registry import command
 from pachimud.skill.casting import cast
 
@@ -130,8 +130,6 @@ def cast_cmd(character: Creature, *words: str) -> None:
     cast(character, words)
 
 
-NOT_AVAILABLE = 51
-"""`LOW_IMMORTAL`: il livello scritto per una classe che la magia non ha."""
 
 
 @command("allspells")
@@ -144,7 +142,7 @@ def spells_cmd(character: Creature, *_: str) -> None:
     lines = ["[#  ] %-30s  MANA, %s" % ("SPELL/SKILL", ", ".join(name for _, _, name in columns))]
     spells = sorted((s for s in manager.skills.values() if s.kind == "spell"), key=lambda s: s.name)
     for number, spell in enumerate(spells, 1):
-        levels = " ".join("%3d" % spell.levels.get(cid, NOT_AVAILABLE) for _, cid, _ in columns)
+        levels = " ".join("%3d" % spell.levels.get(cid, LOW_IMMORTAL) for _, cid, _ in columns)
         lines.append("[%3d] %-30s  <%3d> %s" % (number, spell.title(getattr(character.player, "language", None)), spell.mana, levels))
     character.message("\n".join(lines))
 

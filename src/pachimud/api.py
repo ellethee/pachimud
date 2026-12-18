@@ -18,7 +18,8 @@ from __future__ import annotations
 from logging import getLogger
 
 from pachimud.character.saving import saves_spell
-from pachimud.command.wiz import IMPLEMENTOR, _find_char as find_character
+from pachimud.character.saving import IMPLEMENTOR
+from pachimud.command.wiz import _find_char as find_character
 from pachimud.command.registry import (async_command, command, command_interceptor, requires_level, unregister_command,
                                         unregister_command_interceptor)
 from pachimud.fight.breath import breath_resistance, breath_warning, breath_weapon, unregister_breath_weapon

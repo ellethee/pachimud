@@ -299,7 +299,7 @@ async def test_backup_taken_while_playing_restores_and_the_game_starts(make_serv
 
 
 async def _god(port: int, level: int = 58) -> Client:
-    """Un immortale nuovo, Odin, al livello `level` (58: `SILLYLORD`, il minimo per `shutdown`)."""
+    """Un immortale nuovo, Odin, al livello `level` (58, il minimo per `shutdown`)."""
     c = await _play(port, "odin", "Odin", 1, 0)
     c.send(f"probelevel {level}")
     await c.expect(f"probelevel ok {level}")
@@ -307,7 +307,7 @@ async def _god(port: int, level: int = 58) -> Client:
 
 
 async def test_shutdown_needs_the_level_and_the_full_name(make_server: Callable[..., Server]) -> None:
-    """Un mortale e un immortale sotto `SILLYLORD` non possono; un'abbreviazione trova `shutdow` (con il suo avviso); argomenti
+    """Un mortale e un immortale sotto il livello 58 non possono; un'abbreviazione trova `shutdow` (con il suo avviso); argomenti
     sbagliati non spengono nulla."""
     server = await make_server().start()
     c = await _play(server.port, "ann", "Ann", 10, 0)

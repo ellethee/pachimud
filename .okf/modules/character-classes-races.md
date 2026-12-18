@@ -38,7 +38,7 @@ si comporta come quelle di serie. Estendere: `docs/contenuti.md`, `docs/estender
   `ClassManager`/`RaceManager` estendono `server/base_manager.py::BaseManager`.
 - **Overlay**: una classe puo' dichiarare `races: {race_id|"*": livello_max}`, `race_choices` (combinazioni di classi ammesse) e `skills: {skill_id: livello}`; `apply_*_overlay`
   li iniettano nei dati grezzi di razza e skill *senza mai sostituire* cio' che il file della razza/skill dice gia' per quella classe. Una razza senza `class_max_level` (nessun limite) o senza `class_choices` non si tocca.
-- **Limite livello**: `BaseRace.class_limit(class_id)` = voce della classe, poi `"*"`, poi 0 (non ammessa); senza tabella 51 (`leveling.UNLIMITED`).
+- **Limite livello**: `BaseRace.class_limit(class_id)` = voce della classe, poi `"*"`, poi 0 (non ammessa); senza tabella `LOW_IMMORTAL` (51).
 - **Capacita' sconosciute**: `uv run pachimud validate` segnala `ability-unknown` per ogni voce di `abilities:` fuori da `ABILITIES`.
 - `Creature.ensure_body` collega `race`, `player_class` e `class_defs`; `is_affected` considera `BaseClass.affects` (con `affects_min_alignment`) e `BaseRace.affected_by`.
 - Creazione personaggio (`character/creation.py`): `class_allowed`, `class_options`, `assign_stats` (priorita' da `attrs_priority`), `start_hit_points`, `mana_limit`, `move_limit`, `starting_skills`, `class_title`.

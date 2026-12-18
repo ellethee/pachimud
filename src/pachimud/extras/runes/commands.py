@@ -15,7 +15,8 @@ from pachimud.character.character import Character, cap_counter
 from pachimud.character.creature import Creature
 from pachimud.character.saving import is_immortal
 from pachimud.common.helpers.target import find_item
-from pachimud.command.wiz import IMPLEMENTOR, _find_char
+from pachimud.character.saving import IMPLEMENTOR
+from pachimud.command.wiz import _find_char
 from pachimud.common.helpers.numbers import is_int
 from pachimud.mount import personal
 from pachimud.extras.runes.service import all_objects, rune_object, runed_objects

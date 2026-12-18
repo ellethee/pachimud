@@ -6,8 +6,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pachimud import objectives
-from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal
+from pachimud.character.saving import LOW_IMMORTAL, MAX_IMMORT, MAX_MORT, is_immortal
 from pachimud.object.object import Object, make_goodberry, make_light_ball, make_mushroom
+from pachimud.object.schema.loader_object import MAX_OBJ_AFFECT
 from pachimud.skill.handlers import object_handler, spell_handler
 from pachimud.weather import get_weather
 from pachimud.weather.state import SKY_RAINING
@@ -19,8 +20,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-MAX_OBJ_AFFECT = 5
-BIG_GUY = 60
 LIQUID_SLIME = "slime"
 
 
@@ -93,8 +92,8 @@ def enchant_weapon(skill: LoaderSkill, caster: Creature, obj: Object, level: int
     affects = dict(obj.affects)
     if MAX_OBJ_AFFECT - len(affects) < 2 or any(k.removeprefix("APPLY_") in ("HITNDAM", "HITROLL", "DAMROLL") for k in affects):
         return
-    hit = 1 + (level > 20) + (level > 40) + (level > MAX_MORT) + (level == BIG_GUY)
-    dam = 1 + (level > 15) + (level > 30) + (level > MAX_MORT) + (level == BIG_GUY)
+    hit = 1 + (level > 20) + (level > 40) + (level > MAX_MORT) + (level == MAX_IMMORT)
+    dam = 1 + (level > 15) + (level > 30) + (level > MAX_MORT) + (level == MAX_IMMORT)
     obj.overrides["affects"] = {**affects, "HITROLL": hit, "DAMROLL": dam}
     added = ["MAGIC"]
     if caster.alignment >= 350:

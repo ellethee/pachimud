@@ -10,7 +10,7 @@ from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.preferences import pref_flags
-from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import DEMIGOD, IMPLEMENTOR, LOW_IMMORTAL, MAX_MORT, is_immortal, max_level
 from pachimud.common.helpers.tasks import spawn
 from pachimud.fight.combat import stop_all_fighting_with, update_pos
 from pachimud.mob.mob import Mob
@@ -27,12 +27,6 @@ log = getLogger(__name__)
 GROUP = "wiz"
 GROUP_DESCRIPTION = "Immortali"
 
-CREATOR = 52
-SAINT = 53
-DEMIGOD = 54
-SILLYLORD = 58
-IMPLEMENTOR = 59
-"""I livelli degli immortali."""
 
 
 def _keywords(c: Creature) -> list[str]:

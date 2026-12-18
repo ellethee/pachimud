@@ -111,7 +111,7 @@ Il tempo massimo va tenuto sotto quello del gestore del processo, che dopo manda
 
 ### Il comando `shutdown` (dal gioco)
 
-Per chi ha almeno il livello **58** (`SILLYLORD`; il livello sta in
+Per chi ha almeno il livello **58** (il livello sta in
 `definitions/commands/wiz.yaml` e si cambia da li' o da uno strato di contenuti):
 
 | Sintassi | Effetto |

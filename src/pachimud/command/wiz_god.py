@@ -12,13 +12,13 @@ from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.control import take_control
 from pachimud.character.creature import Creature
 from pachimud.character.leveling import advance_level, exp_for, set_title
-from pachimud.character.saving import max_level
+from pachimud.character.saving import IMPLEMENTOR, max_level
 from pachimud.mob.mob import Mob
 from pachimud.object.object import Object
 from pachimud.zone.room.room import can_see
 
 from .registry import async_command, command
-from .wiz import IMPLEMENTOR, _find_char, _keywords
+from .wiz import _find_char, _keywords
 from pachimud.common.helpers.numbers import is_uint
 from pachimud.common.helpers.target import find_item
 

@@ -5,7 +5,7 @@ from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.character.preferences import pref_flags
-from pachimud.character.saving import MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import CREATOR, is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.common.helpers.target import get_character_target
 from pachimud.zone.room.room import seen_as
@@ -208,8 +208,6 @@ def _toggle(character: Creature, flag: str, words: tuple[str, ...] = ()) -> None
         character.message(character.t(f"commands.channels.{flag}.player.mute"))
 
 
-CREATOR = MAX_MORT + 2
-"""Livello da cui un dio puo' togliere la parola a un giocatore."""
 
 
 @command("noshout")
