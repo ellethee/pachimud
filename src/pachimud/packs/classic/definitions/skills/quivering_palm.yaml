@@ -24,3 +24,5 @@ messages:
   player.fail:
     it: La vibrazione si spegne inefficace.
     en: The vibration dies out ineffectually.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  damage_factor: 20

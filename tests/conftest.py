@@ -127,7 +127,7 @@ def make_object() -> Callable[..., Object]:
 def fake_world():
     """`(mondo, stanza 1, stanza 2)` senza server: stanze minime che registrano chi entra e chi esce."""
     from fakes import NS as SimpleNamespace
-    from fakes import races
+    from fakes import races, stock_skills
 
     def make(vnum: int):
         room = SimpleNamespace(vnum=vnum, is_void=False, characters_present=[], objects_present=[], echo=lambda *a, **k: None)
@@ -142,7 +142,8 @@ def fake_world():
         return room
 
     rooms = {1: make(1), 2: make(2)}
-    world = SimpleNamespace(room=lambda vnum: rooms.get(vnum, VOID_ROOM), start_room=2, race_manager=SimpleNamespace(races=races()))
+    world = SimpleNamespace(room=lambda vnum: rooms.get(vnum, VOID_ROOM), start_room=2, race_manager=SimpleNamespace(races=races()),
+                             skill_manager=SimpleNamespace(skills=stock_skills()))
     return world, rooms[1], rooms[2]
 
 

@@ -31,7 +31,7 @@ from pachimud.object.trap import remove_trap
 
 from .actions_doors_containers import find_door_target
 from .args import MaybeCritter
-from .fight_skills import _can, _learned
+from .fight_skills import _can, _learned, skill_param
 from .registry import command
 from pachimud import objectives
 
@@ -131,7 +131,7 @@ def _slam(ch: Creature, door: Exit) -> None:
     label = ch.t("skill:doorbash.door.wall") if secret else name or ch.t("skill:doorbash.door.barrier")
     ch.tell(ch.t("skill:doorbash.player.wall", door=label), ch.t("skill:doorbash.player.ouch"))
     ch.room.echo("skill:doorbash.room.wall", exclude=[ch], actor=ch, player=ch.name, door=label)
-    ch.hit_points_current = max(0, ch.hit_points_current - randint(1, 10) * 2)
+    ch.hit_points_current = max(0, ch.hit_points_current - randint(1, skill_param(ch, "doorbash", "hurt_dice")) * skill_param(ch, "doorbash", "hurt_multiplier"))
     ch.position = Position.STUNNED
 
 
@@ -141,7 +141,7 @@ def doorbash_cmd(character: Creature, word: str | None = None, direction: str | 
     ch = character
     if not _can(ch, "doorbash"):
         return
-    if ch.move_max and ch.move_current < 10:
+    if ch.move_max and ch.move_current < skill_param(ch, "doorbash", "move_cost"):
         ch.message(ch.t("skill:doorbash.errors.tired"))
         return
     if ch.mounted_on:
@@ -160,7 +160,7 @@ def doorbash_cmd(character: Creature, word: str | None = None, direction: str | 
     ch.room.echo("skill:doorbash.room.charge", exclude=[ch], actor=ch, player=ch.name, direction=where)
     pulses = violence_pulses(ch)
     if ch.move_max:
-        ch.move_current -= 10
+        ch.move_current -= skill_param(ch, "doorbash", "move_cost")
     if not door.is_closed and door.target_vnum:  # niente da sfondare: si carica nella stanza accanto
         ch.move_to_room(door.target_vnum, door.direction.name.lower())
         set_wait(ch, pulses * 3)
@@ -221,7 +221,7 @@ def bellow_cmd(character: Creature, *_: str) -> None:
     ch = character
     if not _can(ch, "bellow") or check_peaceful(ch) or apply_soundproof(ch):
         return
-    if ch.mana_current < 15:
+    if ch.mana_current < skill_param(ch, "bellow", "mana"):
         ch.message(ch.t("skill:bellow.errors.mana"))
         return
     pulses = violence_pulses(ch)
@@ -230,14 +230,14 @@ def bellow_cmd(character: Creature, *_: str) -> None:
         learn_from_mistake(ch, "bellow")
         set_wait(ch, pulses * 3)
         return
-    ch.mana_current -= 15
+    ch.mana_current -= skill_param(ch, "bellow", "mana")
     ch.qrm(to_me="skill:bellow.player.done", to_room="skill:bellow.room.done")
     for victim in [c for c in ch.room.characters_present if c is not ch and not is_immortal(c) and not _same_group(ch, c)]:
-        if max_level(victim) - 3 > max_level(ch):  # piu' forte di lui: nulla, ma si arrabbia
+        if max_level(victim) - skill_param(ch, "bellow", "level_margin") > max_level(ch):  # piu' forte di lui: nulla, ma si arrabbia
             set_fighting(victim, ch)
         elif saves_spell(victim, "para"):
             set_fighting(victim, ch)
-        elif max_level(ch) + randint(1, 40) > 70:
+        elif max_level(ch) + randint(1, skill_param(ch, "bellow", "stun_dice")) > skill_param(ch, "bellow", "stun_over"):
             ch.qrm(to_me="skill:bellow.player.stun", to_room="skill:bellow.room.stun", params={"target": victim.name})
             victim.position = Position.STUNNED
         else:
@@ -272,7 +272,7 @@ def quivering_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> 
                 damage(ch, victim, 0)
                 return
             if hit_or_miss(ch, victim) and victim.position > Position.DEAD:
-                damage(ch, victim, victim.hit_points_max * 20)
+                damage(ch, victim, victim.hit_points_max * skill_param(ch, "quivering_palm", "damage_factor"))
             set_wait(ch, violence_pulses(ch))
             apply_affect(ch, "quivering_palm", balance.skills.once_a_week, {})
 
@@ -302,7 +302,8 @@ def heroic_cmd(character: Creature, *_: str) -> None:
                 stop_fighting(dude)
                 stop_fighting(enemy)
                 set_fighting(enemy, ch)
-                ch.alignment += 10 * ((dude.alignment >= 350) + (dude.alignment >= 950))
+                gain = skill_param(ch, "heroic_rescue", "alignment_gain")
+                ch.alignment += gain * ((dude.alignment >= balance.alignment.good) + (dude.alignment >= skill_param(ch, "heroic_rescue", "great_alignment")))
                 set_wait(dude, violence_pulses(ch) * 2)
                 return
         ch.message(ch.t("skill:heroic_rescue.errors.nobody"))
@@ -331,10 +332,10 @@ def blessing_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
 
 
 def _bless(ch: Creature, dude: Creature, level: int) -> None:
-    factor = (dude is ch) + (dude.alignment > 350) + (dude.alignment == 1000)
+    factor = (dude is ch) + (dude.alignment > balance.alignment.good) + (dude.alignment == 1000)
     rating = level * ch.alignment // 1000 + factor
     leader = ch.following or ch
-    rating += min(3, sum(1 for t in ch.room.characters_present if t is not ch and circle_follow(leader, t)))
+    rating += min(skill_param(ch, "blessing", "group_bonus_max"), sum(1 for t in ch.room.characters_present if t is not ch and circle_follow(leader, t)))
     if rating < 0:
         ch.message(ch.t("skill:blessing.player.despised"))
         _cast_free(ch, "blindness", ch, level)
@@ -346,11 +347,11 @@ def _bless(ch: Creature, dude: Creature, level: int) -> None:
     for step in balance.blessing_steps:
         if rating > step.above and (step.skip_if is None or step.skip_if not in dude.affects):
             _cast_free(ch, step.spell, dude, level)
-    if rating > 44:
+    if rating > skill_param(ch, "blessing", "feed_above"):
         for attr in ("hunger", "thirst"):
             if getattr(dude, attr, -1) != -1:
-                setattr(dude, attr, 24)
-    if rating > 54:
+                setattr(dude, attr, balance.character.max_condition)
+    if rating > skill_param(ch, "blessing", "heal_above"):
         _cast_free(ch, "heal", dude, level)
         dude.message(dude.t("skill:blessing.target.holy"))
     ch.qrm(to_me="skill:blessing.player.done", to_target=(dude, "skill:blessing.target.done"), to_room="skill:blessing.room.done",
@@ -382,7 +383,7 @@ def layhands_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
             target.message(target.t("skill:lay_on_hands.target.evil"))
             target.room.echo("skill:lay_on_hands.room.evil", exclude=[target], actor=target, target=target.name)
             return
-        healing = _class_level(ch, "layhands") * (2 if target.alignment >= 350 else 1)
+        healing = _class_level(ch, "layhands") * (skill_param(ch, "lay_on_hands", "good_multiplier") if target.alignment >= balance.alignment.good else 1)
         target.hit_points_current = target.hit_points_max if healing > wounds else target.hit_points_current + healing
         update_pos(target)
         apply_affect(ch, "lay_on_hands", balance.skills.once_a_day, {})
@@ -396,7 +397,7 @@ def warcry_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> Non
     if not ch.is_mob and not has_ability(ch, "warcry"):
         ch.message(ch.t("skill:holy_warcry.errors.class"))
         return
-    if ch.alignment < 350:
+    if ch.alignment < balance.alignment.good:
         ch.message(ch.t("skill:holy_warcry.errors.ashamed"))
         return
     if check_peaceful(ch, "skill:holy_warcry.errors.peaceful"):

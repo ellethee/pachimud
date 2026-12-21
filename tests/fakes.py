@@ -35,6 +35,16 @@ def stock_class_files() -> dict[str, Path]:
     return {p.stem: p for root in (PACKAGED_DEFINITIONS, definitions_path) for p in sorted((root / "classes").glob("*.yaml"))}
 
 
+@lru_cache(maxsize=1)
+def stock_skills() -> dict[str, Any]:
+    """Le abilita' del pacchetto classic per id (LoaderSkill), lette una volta: i comandi ne leggono i `params`."""
+    from pachimud.config.loader import load_yaml
+    from pachimud.packs.classic import definitions_path
+    from pachimud.skill.schema.loader_skill import LoaderSkill
+
+    return {p.stem: LoaderSkill.model_validate(load_yaml(p, dict)) for p in sorted((definitions_path / "skills").glob("*.yaml"))}
+
+
 def stock_race_data(race_id: str) -> dict[str, Any]:
     """I dati di una razza di serie: il file del nucleo con sopra quello del pacchetto classic (come `extends`, un campo scritto sostituisce)."""
     from pachimud.config.loader import load_yaml

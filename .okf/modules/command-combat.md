@@ -21,7 +21,7 @@ sources:
 |---|---|---|
 | `fight.py` (fight) | base del combattimento e gruppi | `attack`, `flee_cmd`, `wimpy_cmd`, `group_cmd`, `gname_cmd` |
 | `fight_skills.py` (fight) | abilita' base | `backstab` (solo ladri, fuori combattimento), `rescue`, `assist` (l'attesa colpisce l'aiutato), `too_big` |
-| `class_skills.py` (fight) | abilita' attive di classe | `disarm`, `doorbash`, `feign`, `bellow`, `quivering`; paladini: `heroic`, `blessing`, `layhands`, `warcry` |
+| `class_skills.py` (fight) | abilita' attive di classe | `disarm`, `doorbash`, `feign`, `bellow`, `quivering`; paladini: `heroic`, `blessing`, `layhands`, `warcry`; i numeri di bilanciamento sono nel `params:` del YAML dell'abilita' (`skill_param` in `fight_skills.py`) |
 | (estensione `psionic`, `extras/psionic/commands.py`) | poteri psionici (testi in YAML della skill, chiave `skill:<id>.<chiave>`; vedi `/modules/extra-psionic.md`) | `doorway portal summon canibalize flame aura great blast hypnotize scry psinvis adrenalize meditate shield esp` |
 | `thief_skills.py` (skills) | ladri | `sneak hide steal` |
 | `field_skills.py` (skills) | abilita' di campo | `swim sign carve tan disguise` |

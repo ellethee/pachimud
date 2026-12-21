@@ -51,3 +51,7 @@ messages:
   door.barrier:
     it: la barriera
     en: barrier
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  move_cost: 10
+  hurt_dice: 10
+  hurt_multiplier: 2

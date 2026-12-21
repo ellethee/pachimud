@@ -36,6 +36,14 @@ def too_big(ch: Creature, victim: Creature) -> bool:
     return victim.is_mob and has_flag(victim, "HUGE") and not is_kind(ch, "giant")
 
 
+def skill_param(ch: Creature, skill_id: str, key: str) -> int:
+    """Il numero `key` del blocco `params:` del YAML dell'abilita' `skill_id`; manca il file o la voce: `KeyError` con il nome."""
+    skill = ch.srv.skill_manager.skills.get(skill_id)
+    if skill is None or key not in skill.params:
+        raise KeyError(f"{skill_id}: manca params.{key} nel file dell'abilita'")
+    return skill.params[key]
+
+
 def _learned(ch: Creature, skill_id: str) -> int:
     """La percentuale dell'abilita' (un immortale la ha sempre al massimo)."""
     return 100 if is_immortal(ch) else getattr(ch, "skill_percentages", {}).get(skill_id, 0)

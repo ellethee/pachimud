@@ -33,3 +33,5 @@ messages:
   room.evil:
     it: '{target} e'' troppo malvagio per trarre beneficio da questo trattamento.'
     en: '{target} is too evil to benefit from this treatment.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  good_multiplier: 2

@@ -35,6 +35,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- I numeri delle abilità di classe di `command/class_skills.py` (mana, margini e dadi del ruggito, costo e danno di `doorbash`, fattore del palmo vibrante, guadagno di allineamento di `heroic`, soglie della benedizione, moltiplicatore di `layhands`) sono nel blocco `params:` del YAML di ogni abilità (`skills/<id>.yaml`) e il comando li legge con `skill_param`; le soglie di allineamento (350) usano `balance.alignment.good`. Chi sostituisce queste abilità deve riscrivere anche i `params`.
 - In `command/` il tetto con cui si impara dagli errori non è più scritto nelle abilità (90 o 95): vale quello di `combat.learn_caps` secondo il numero di classi, anche nelle soglie in linea di `swim`, `disguise`, `spy`, `feign_death` e `steal`. Nuova funzione `learn_cap(ch)` in `fight/combat.py`.
 - In `character/`: monete, esperienza e massimali di partenza (`character.start_*`), il sedicesimo di esperienza sotto cui si perde un livello
   (`character.level_loss_divisor`), fame e sete iniziali (`max_condition`) e le soglie di allineamento di ego e oggetti `ANTI_*` (`alignment.good`/`evil`,

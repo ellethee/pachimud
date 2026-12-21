@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: the numbers of the class skills in `command/class_skills.py` (bellow, doorbash, quivering palm, heroic rescue, blessing, lay on hands) moved to the `params:` block of each skill YAML, read with `skill_param`; the 350 threshold uses `balance.alignment.good` (modules/command-combat.md).
 * **Update**: in `command/` the learning cap of `learn_from_mistake` and the inline `< 95`/`< 90` thresholds come from `learn_cap(ch)` (`balance.combat.learn_caps`), not from numbers written in each skill (modules/fight.md).
 * **Update**: `character/` reads start gold/experience/maximums, the level-loss divisor, initial hunger/thirst, `ANTI_*` and ego alignment thresholds and the adept/max-mortal levels from `balance` (modules/config.md, character.md).
 * **Update**: `skill/` reads the charm duration (`balance.skills.follow_*`, one `charm_duration` in `skill/followers.py`), the study steps (`skills.study_levels`), alignment and rank thresholds from `balance`; `learn_from_mistake` takes an optional `cap` (modules/config.md, skill.md).

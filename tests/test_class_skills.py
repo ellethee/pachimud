@@ -99,3 +99,16 @@ def test_disarm_fa_cadere_l_arma_e_il_palmo_vibrante_ha_la_sua_attesa(fake_world
     set_fighting(monk, other)
     quivering(monk, "orco")
     assert other.hit_points_current == 40  # nessun colpo: la settimana non e' passata
+
+
+def test_i_numeri_letti_dai_comandi_stanno_nei_params_delle_abilita() -> None:
+    """Ogni `skill_param(ch, "<abilita'>", "<voce>")` dei comandi ha la sua voce nel `params:` del YAML della abilita'."""
+    import re
+    from pathlib import Path
+
+    from fakes import stock_skills
+
+    skills = stock_skills()
+    source = Path(cs.__file__).read_text(encoding="utf-8")
+    used = set(re.findall(r'skill_param\(ch, "(\w+)", "(\w+)"\)', source))
+    assert used and all(key in skills[skill].params for skill, key in used), sorted(used)

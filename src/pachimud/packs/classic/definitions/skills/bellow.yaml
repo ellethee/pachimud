@@ -37,3 +37,8 @@ messages:
   room.fail:
     it: '{player} emette uno squittio di ruggito, poi arrossisce.'
     en: '{player} lets out a squalk of a bellow then blushes.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 15
+  level_margin: 3
+  stun_dice: 40
+  stun_over: 70

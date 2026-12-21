@@ -36,3 +36,7 @@ messages:
   target.done:
     it: La divinita' di {player} ti benedice!
     en: '{player}''s deity blesses you!'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  feed_above: 44
+  heal_above: 54
+  group_bonus_max: 3
