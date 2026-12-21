@@ -4,7 +4,7 @@ import asyncio
 import importlib
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
-from fakes import NS, command_yaml
+from fakes import NS, command_yaml, words_i18n
 from typing import Any, cast
 
 import pytest
@@ -49,7 +49,7 @@ class World:
         self.factory = async_sessionmaker(engine, expire_on_commit=False)
         self.pcs: dict[Any, Any] = {}
         self.said: dict[str, list[str]] = {}
-        self.i18n = NS(t=lambda k, **a: k)
+        self.i18n = NS(t=lambda k, **a: k, pick=words_i18n().pick)
         self.cfg = NS(server_name="Test")
 
         async def setup() -> None:

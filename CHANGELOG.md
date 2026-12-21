@@ -35,6 +35,11 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- I sotto-comandi e i sinonimi dei comandi (`steed`, `mission`, `redit`, `treat`, `invasions`, `clanlevel`/`clantitle`, `set` si/no, `look` di una
+  bacheca) stanno nei cataloghi `locales/<lingua>/words.yaml` (`words.<area>.<id>`, sinonimi separati da spazio), non piu' in tuple Python: il parser
+  li accetta in tutte le lingue caricate (`Translator.words`/`pick`). `mission` capisce anche i nomi inglesi (`ask`, `complete`, `time`, `refuse`,
+  `stats`, `list`, `buy`). Chi aggiunge una lingua traduce anche `words.yaml`. Non esistono piu' `SUBCOMMANDS`, `MISSION_WORDS`, `BOARD_WORDS`,
+  `FILLER`, `MEAL_WORDS`, `DRINK_WORDS`, `YES`, `NO` (**incompatibile** per le estensioni che li importavano).
 - La scala dei livelli sta in `balance.levels` (`tables/balance.yaml`: `max_mortal`, `creator`, `saint`, `demigod`, `implementor`, `max_immortal`): le
   costanti `MAX_MORT`, `LOW_IMMORTAL`, `CREATOR`, `SAINT`, `DEMIGOD`, `IMPLEMENTOR`, `MAX_IMMORT` di `character/saving.py` e `pachimud.api.IMPLEMENTOR`
   non ci sono piu' (**incompatibile** per le estensioni che le importavano: leggere `balance.levels.<nome>` a ogni uso, mai in un default all'import).

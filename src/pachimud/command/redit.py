@@ -24,7 +24,8 @@ if TYPE_CHECKING:
 GROUP = "admin"
 GROUP_DESCRIPTION = "Amministrazione"
 P = f"commands.{GROUP}.redit"
-SUBS = ("nome", "name", "desc", "desc+", "settore", "sector", "flag", "uscita", "exit", "scava", "dig", "extra", "crea", "create")
+SUBS = ("name", "desc", "desc_add", "sector", "flag", "exit", "dig", "extra", "create")
+"""Gli id dei sotto-comandi; le parole, per lingua, sono in `words.redit.<id>`."""
 
 
 def _direction(word: str) -> Direction:
@@ -88,15 +89,15 @@ def _apply(here: Room, sub: str, rest: str) -> list[Zone]:
     """Esegue una modifica alla stanza `here`; ritorna le zone da ricaricare."""
     zone: Zone = here.zone  # type: ignore[assignment]
     vnum = here.vnum
-    if sub in ("nome", "name"):
+    if sub == "name":
         editor.edit_room(zone, vnum, lambda r: r.__setitem__("name", rest))
-    elif sub in ("desc", "desc+"):
+    elif sub in ("desc", "desc_add"):
         def describe(r: CommentedMap) -> None:
             """Imposta la descrizione della stanza; con `desc+` aggiunge `rest` a quella esistente."""
-            text = f"{r.get('description', '')}\n\n{rest}" if sub == "desc+" else rest
+            text = f"{r.get('description', '')}\n\n{rest}" if sub == "desc_add" else rest
             r["description"] = LiteralScalarString(text.replace("\\n", "\n"))
         editor.edit_room(zone, vnum, describe)
-    elif sub in ("settore", "sector"):
+    elif sub == "sector":
         if rest.upper() not in SectorType.__members__:
             raise EditError("bad_sector", sector=rest, choices=", ".join(SectorType.__members__))
         editor.edit_room(zone, vnum, lambda r: r.__setitem__("sector_type", rest.upper()))
@@ -117,7 +118,7 @@ def _apply(here: Room, sub: str, rest: str) -> list[Zone]:
             else:
                 r.pop("flags", None)
         editor.edit_room(zone, vnum, toggle)
-    elif sub in ("uscita", "exit"):
+    elif sub == "exit":
         words = rest.split()
         if len(words) != 2:
             raise EditError("usage")
@@ -164,18 +165,19 @@ def redit(character: Creature, *words: str) -> None:
     usage: redit nome|desc|desc+|settore|flag|uscita|scava|extra|crea ...
     """
     t = character.t
-    if not words or words[0].lower() not in SUBS or character.room.zone is None:
+    sub = character.srv.i18n.pick("redit", SUBS, words[0]) if words else None
+    if sub is None or character.room.zone is None:
         character.message(t(f"{P}.usage"))
         return
-    sub, rest = words[0].lower(), " ".join(words[1:]).strip()
-    if sub != "scava" and sub != "dig" and sub not in ("crea", "create") and not rest and sub != "flag":
+    rest = " ".join(words[1:]).strip()
+    if sub not in ("dig", "create", "flag") and not rest:
         character.message(t(f"{P}.usage"))
         return
     here = character.room
     try:
-        if sub in ("scava", "dig"):
+        if sub == "dig":
             zones = _dig(here, rest)
-        elif sub in ("crea", "create"):
+        elif sub == "create":
             zones = _create(here, rest)
         else:
             zones = _apply(here, sub, rest)
@@ -187,4 +189,4 @@ def redit(character: Creature, *words: str) -> None:
     except ValueError:
         character.message(t(f"{P}.usage"))
         return
-    character.message(t(f"{P}.done", sub=sub))
+    character.message(t(f"{P}.done", sub=words[0].lower()))

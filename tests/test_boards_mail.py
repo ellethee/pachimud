@@ -2,7 +2,7 @@
 
 import asyncio
 from contextlib import asynccontextmanager
-from fakes import NS
+from fakes import NS, words_i18n
 from typing import Any, cast
 
 import pytest
@@ -43,7 +43,7 @@ def srv():
             yield session
 
     rooms: dict[int, Any] = {}
-    return NS(get_session=get_session, cfg=NS(server_name="Test"), rooms=rooms, room=lambda vnum: rooms[vnum])
+    return NS(get_session=get_session, i18n=words_i18n(), cfg=NS(server_name="Test"), rooms=rooms, room=lambda vnum: rooms[vnum])
 
 
 async def _create(engine: Any) -> None:

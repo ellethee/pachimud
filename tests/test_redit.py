@@ -1,7 +1,7 @@
 """Editor delle stanze da gioco (`redit`): modifiche ai `rooms*.yaml` con commenti conservati, controllo dello schema, scavo, stanze nuove e ricarica."""
 
 from pathlib import Path
-from fakes import NS
+from fakes import NS, words_i18n
 from typing import Any
 
 import pytest
@@ -42,7 +42,7 @@ def world(tmp_path: Path) -> Any:
         manager.rooms[vnum] = room
         zone.rooms[vnum] = room
     said: list[str] = []
-    ch = NS(room=manager.rooms[10], t=lambda k, **kw: k, message=said.append, levels={"warrior": 60}, level=60, position=8)
+    ch = NS(room=manager.rooms[10], srv=NS(i18n=words_i18n()), t=lambda k, **kw: k, message=said.append, levels={"warrior": 60}, level=60, position=8)
     return NS(zone=zone, ch=ch, said=said, reloaded=reloaded, file=tmp_path / "rooms.yaml", manager=manager)
 
 
@@ -111,7 +111,7 @@ def test_create_checks_zone_range_and_duplicates(world: Any) -> None:
     assert run(w, "crea", "13", "Altra") == "commands.admin.redit.errors.exists"
     assert run(w, "crea", "99", "Lontana") == "commands.admin.redit.errors.out_of_zone"
     assert editor.free_vnum(w.zone) == 12
-    assert "crea" in redit_module.SUBS
+    assert "create" in redit_module.SUBS
 
 
 def test_wildlink_sets_the_entrance_of_a_cell(world: Any, tmp_path: Path) -> None:

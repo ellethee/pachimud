@@ -1,0 +1,5 @@
+# Parole per il tipo di livello del clan (vedi `definitions/locales/it/words.yaml` del nucleo).
+words:
+  clan:
+    social: "social"
+    military: "military"

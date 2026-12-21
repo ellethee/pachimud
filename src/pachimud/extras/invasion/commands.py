@@ -12,8 +12,8 @@ from pachimud.spec.registry import spec_of
 GROUP = "invasion"
 GROUP_DESCRIPTION = "Invasioni di zona"
 P = f"commands.{GROUP}.invasions"
-SUBCOMMANDS = {"info": "info", "statistiche": "stats", "stats": "stats", "statistics": "stats", "lista": "list", "list": "list", "compro": "buy", "buy": "buy"}
-"""Sottocomando (italiano o inglese) -> nome canonico."""
+SUBCOMMANDS = ("info", "stats", "list", "buy")
+"""Gli id dei sotto-comandi; le parole, per lingua, sono in `words.invasion.<id>`."""
 
 
 def _smith(ch: Creature) -> bool:
@@ -86,7 +86,7 @@ def invasions(character: Creature, *words: str) -> None:
     """Le invasioni di zona: `info` (i rapporti degli esploratori), `statistiche`, e dal mastro fabbro `lista` dei premi e `compro` con gli scalpi.
     usage: invasions info|stats|list|buy [premio]
     """
-    sub = SUBCOMMANDS.get(words[0].lower()) if words else None
+    sub = character.srv.i18n.pick("invasion", SUBCOMMANDS, words[0]) if words else None
     if sub is None:
         character.message(character.t(f"{P}.usage"))
     elif sub == "info":

@@ -24,10 +24,10 @@ if TYPE_CHECKING:
 GROUP = "boards"
 GROUP_DESCRIPTION = "Bacheche e note"
 P = f"commands.{GROUP}"
-BOARD_WORDS = ("bacheca", "bollettino", "lavagna", "board", "bulletin")
-"""Le parole con cui si guarda una bacheca (`look board`, come in `board_show_board`)."""
-FILLER = ("on", "with", "su", "con")
-"""Parole che `write` salta fra carta e penna."""
+BOARD_WORDS = "words.board.name"
+"""Chiave delle parole con cui si guarda una bacheca (`look board`, come in `board_show_board`)."""
+FILLER = "words.board.filler"
+"""Chiave delle parole che `write` salta fra carta e penna."""
 
 
 def board_in_room(ch: Creature) -> Object | None:
@@ -47,7 +47,8 @@ async def write_cmd(character: Creature, *words: str) -> None:
     ch = character
     if not isinstance(ch, Character) or ch.player is None:
         return
-    args = [w for w in words if w.lower() not in FILLER]
+    filler = ch.srv.i18n.words(FILLER)
+    args = [w for w in words if w.lower() not in filler]
     paper = find_item(ch.inventory, args[0]) if args else None
     pen = find_item(ch.inventory, args[1]) if len(args) > 1 else None
     is_note = paper is not None and pen is not None and paper.proto.object_type == "NOTE" and pen.proto.object_type == "PEN"
@@ -162,7 +163,7 @@ def board_commands(character: Creature, func: CommandWithInfos, args: list[str])
         return False
     word = args[0].lower()
     if func.name == "look":
-        if word not in BOARD_WORDS:
+        if word not in character.srv.i18n.words(BOARD_WORDS):
             return False
         _show(character, board)
         return True

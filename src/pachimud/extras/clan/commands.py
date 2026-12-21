@@ -20,8 +20,14 @@ from pachimud.common.helpers.numbers import is_int, is_uint
 GROUP = "clan"
 GROUP_DESCRIPTION = "Clan"
 P = f"commands.{GROUP}"
-KINDS = {"sociale": rules.SOCIAL, "social": rules.SOCIAL, "militare": rules.MILITARY, "military": rules.MILITARY}
-"""Parole per il tipo di livello (italiano e inglese)."""
+KINDS = {"social": rules.SOCIAL, "military": rules.MILITARY}
+"""Gli id dei tipi di livello -> tipo; le parole, per lingua, sono in `words.clan.<id>`."""
+
+
+def _kind(ch: Creature, word: str) -> str | None:
+    """Il tipo di livello (`rules.SOCIAL`/`rules.MILITARY`) che `word` indica, in una lingua qualsiasi."""
+    found = _srv(ch).i18n.pick("clan", KINDS, word)
+    return KINDS[found] if found else None
 
 
 def _srv(ch: Creature) -> Any:
@@ -167,10 +173,10 @@ async def clanlevel(character: Creature, *words: str) -> None:
     """
     if (ctx := await _ctx(character, 1)) is None:
         return
-    if len(words) < 3 or not is_uint(words[1]) or words[2].lower() not in KINDS:
+    if len(words) < 3 or not is_uint(words[1]) or (kind := _kind(character, words[2])) is None:
         character.message(character.t(f"{P}.level.usage"))
         return
-    kind, level = KINDS[words[2].lower()], int(words[1])
+    level = int(words[1])
     if _fail(character, await service.set_level(_srv(character), ctx[1], words[0], level, kind), "level.done", name=words[0], level=level):
         await service.diary_add(_srv(character), ctx[1].id, _note(character, kind, name=words[0].capitalize(), level=level))
 
@@ -182,10 +188,10 @@ async def clantitle(character: Creature, *words: str) -> None:
     """
     if (ctx := await _ctx(character, 1)) is None:
         return
-    if len(words) < 3 or not is_uint(words[0]) or words[1].lower() not in KINDS or not 1 <= int(words[0]) <= rules.ASPIRANT:
+    if len(words) < 3 or not is_uint(words[0]) or (kind := _kind(character, words[1])) is None or not 1 <= int(words[0]) <= rules.ASPIRANT:
         character.message(character.t(f"{P}.title.usage"))
         return
-    kind, level, text = KINDS[words[1].lower()], int(words[0]), " ".join(words[2:])
+    level, text = int(words[0]), " ".join(words[2:])
     await service.set_title(_srv(character), ctx[1], kind, level, text)
     await service.diary_add(_srv(character), ctx[1].id, _note(character, "title", kind=kind, level=level, title=text))
     character.message(character.t(f"{P}.title.done", level=level, title=text))

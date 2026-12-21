@@ -465,6 +465,10 @@ cartella della lingua e' un codice breve (`it`, `en`...). Segnaposto `{nome}` co
 `locale-placeholder`); `race.<id>.name|description` e `class.<id>.name|description` sono i nomi mostrati ai giocatori. I testi lunghi stanno in
 `texts/<nome>.<lingua>.txt`.
 
+**Parole dei comandi** — `locales/<lingua>/words.yaml` (anche nelle estensioni): `words.<area>.<id>: "sinonimo altro"` elenca le parole che il
+giocatore scrive per un sotto-comando o un sinonimo (`words.steed.list: "lista"`, `words.board.name`, `words.setting.yes`...). Il parser unisce le
+parole di tutte le lingue caricate, qualunque sia quella di chi scrive; l'id e' lo stesso in ogni lingua. Una lingua nuova traduce anche questo file.
+
 **Zona** — `max_level` e' il livello massimo di accesso degli avventurieri (default 50): chi ha un livello
 maggiore non vi entra a piedi da un'altra zona (immortali esclusi). `min_level` non esiste piu'.
 

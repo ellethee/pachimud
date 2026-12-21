@@ -18,8 +18,6 @@ FLAGS: dict[str, tuple[str, bool]] = {
 (`autouscite`, `autodivisione`) salvano la preferenza al contrario, cosi' i personaggi gia' esistenti restano acceso."""
 FLEE_PREFIX = "flee="
 """Prefisso della preferenza `fuga`: `flee=<percentuale>` (assente: nessuna fuga automatica)."""
-YES = ("si", "s", "yes", "y", "on", "enable")
-NO = ("no", "n", "off", "disable")
 
 
 def pref_flags(ch: Any) -> list[str]:

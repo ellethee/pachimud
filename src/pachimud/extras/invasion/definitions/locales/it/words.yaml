@@ -1,0 +1,7 @@
+# Parole dei sotto-comandi di `invasions` (vedi `definitions/locales/it/words.yaml` del nucleo).
+words:
+  invasion:
+    info: "info"
+    stats: "statistiche"
+    list: "lista"
+    buy: "compro"

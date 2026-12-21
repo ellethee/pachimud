@@ -18,9 +18,8 @@ from pachimud import objectives
 GROUP = "tavern"
 GROUP_DESCRIPTION = "Taverne"
 P = f"commands.{GROUP}"
-MEAL_WORDS = ("pasto", "meal")
-DRINK_WORDS = ("bere", "drink")
-"""Le parole di `offro`: cosa si offre (in italiano e in inglese)."""
+DISHES = ("meal", "drink")
+"""Gli id di cosa si offre con `offro`; le parole, per lingua, sono in `words.treat.<id>`."""
 
 
 def _dish(ch: Creature) -> tuple[Creature, Object, int] | None:
@@ -93,8 +92,8 @@ def treat(character: Creature, *words: str) -> None:
     usage: treat <pasto|bere> <nome>
     """
     ch = character
-    what = words[0].lower() if words else ""
-    if what not in (*MEAL_WORDS, *DRINK_WORDS) or len(words) < 2:
+    what = ch.srv.i18n.pick("treat", DISHES, words[0]) if words else None
+    if what is None or len(words) < 2:
         ch.message(ch.t(f"{P}.treat.usage"))
         return
     if (found := _dish(ch)) is None:
@@ -104,7 +103,7 @@ def treat(character: Creature, *words: str) -> None:
     if target is None or target is ch or target is keeper:
         ch.message(ch.t(f"{P}.treat.no_target"))
     elif _pay(ch, keeper, price):
-        is_meal = what in MEAL_WORDS
+        is_meal = what == "meal"
         _feed(target, meal=is_meal)
         kind = "meal" if is_meal else "drink"
         ch.qrm(to_me=f"{P}.treat.{kind}.player", to_target=(target, f"{P}.treat.{kind}.target"), to_room=f"{P}.treat.{kind}.room",

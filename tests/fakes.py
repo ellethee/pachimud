@@ -3,9 +3,20 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+
+
+@lru_cache(maxsize=1)
+def words_i18n() -> Any:
+    """Un traduttore vero (nucleo, `invasion`, `clan`) per i comandi che leggono i sinonimi `words.*` dai cataloghi."""
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.i18n import Translator
+
+    extras = PACKAGED_DEFINITIONS.parent / "extras"
+    return Translator.load([PACKAGED_DEFINITIONS / "locales", extras / "invasion/definitions/locales", extras / "clan/definitions/locales"], "it")
 
 
 class NS(SimpleNamespace, Any):

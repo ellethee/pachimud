@@ -2,7 +2,7 @@
 
 import asyncio
 from pathlib import Path
-from fakes import NS
+from fakes import NS, words_i18n
 from typing import Any
 
 import pytest
@@ -34,6 +34,7 @@ def world(fake_world: Any, tmp_path: Path) -> tuple[Any, Any]:
     w, room, _ = fake_world
     w.pcs, w.mobs = {}, {}
     w.cfg = NS(default_language="en", definition_roots=[PACKAGED_DEFINITIONS], reports_dir=str(tmp_path))
+    w.i18n = words_i18n()
     room.flags = []
     return w, room
 

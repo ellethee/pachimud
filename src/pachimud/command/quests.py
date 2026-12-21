@@ -26,7 +26,8 @@ from pachimud.fight.combat import group_members
 GROUP = "quest"
 GROUP_DESCRIPTION = "Quest e missioni"
 P = f"commands.{GROUP}"
-MISSION_WORDS = ("chiedo", "completa", "tempo", "info", "rifiuto", "statistiche", "lista", "compro")
+MISSION_WORDS = ("ask", "complete", "time", "info", "refuse", "stats", "list", "buy")
+"""Gli id dei sotto-comandi di `missione`; le parole, per lingua, sono in `words.mission.<id>`."""
 """I sotto-comandi di `missione` (l'ordine e' quello del manuale); basta l'inizio, se non e' ambiguo."""
 
 
@@ -167,13 +168,12 @@ def mission(character: Creature, *words: str) -> None:
     ch = _pc(character)
     if ch is None:
         return
-    word = words[0].lower() if words else ""
-    matches = [w for w in MISSION_WORDS if w == word] or [w for w in MISSION_WORDS if word and w.startswith(word)]
-    if len(matches) != 1:
+    sub = ch.srv.i18n.pick("mission", MISSION_WORDS, words[0], prefix=True) if words else None
+    if sub is None:
         ch.message(ch.t(f"{P}.mission.usage"))
         return
     missions.expire(ch)
-    _MISSION[matches[0]](ch, *words[1:])
+    _MISSION[sub](ch, *words[1:])
 
 
 def _here(ch: Character, key: str = "no_giver") -> tuple[Any, Any] | None:
@@ -271,7 +271,7 @@ def _buy(ch: Character, *words: str) -> None:
         ch.message(ch.t(f"{P}.mission.buy_{result}"))
 
 
-_MISSION = {"chiedo": _ask, "completa": _complete, "tempo": _time, "info": _info, "rifiuto": _refuse, "statistiche": _stats, "lista": _list, "compro": _buy}
+_MISSION = {"ask": _ask, "complete": _complete, "time": _time, "info": _info, "refuse": _refuse, "stats": _stats, "list": _list, "buy": _buy}
 
 
 @async_command("legends")

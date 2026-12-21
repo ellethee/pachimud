@@ -1,6 +1,7 @@
 """Traduzione dei messaggi di sistema: cataloghi YAML `<cartella>/<lingua>/**/*.yaml` con chiavi annidate."""
 
 import re
+from collections.abc import Iterable
 from functools import lru_cache
 from logging import getLogger
 from pathlib import Path
@@ -114,6 +115,22 @@ class Translator:
     def has(self, key: str) -> bool:
         """True se `key` esiste nel catalogo della lingua predefinita."""
         return key in self.catalogs.get(self.default, {})
+
+    def words(self, key: str) -> frozenset[str]:
+        """Le parole di `key` (un elenco separato da spazi in minuscolo) unite fra tutte le lingue: chi scrive un comando puo'
+        usare i sinonimi di qualunque lingua, qualunque sia la sua."""
+        return frozenset(w for catalog in self.catalogs.values() if (text := catalog.get(key)) for w in text.lower().split())
+
+    def pick(self, area: str, ids: Iterable[str], word: str, *, prefix: bool = False) -> str | None:
+        """L'id fra `ids` che `word` indica, leggendo le parole di `words.<area>.<id>`; `None` se nessuno. Prima vale la parola
+        intera; con `prefix` basta anche l'inizio, purche' indichi un id solo."""
+        word = word.lower()
+        table = {i: self.words(f"words.{area}.{i}") for i in ids}
+        exact = [i for i, found in table.items() if word in found]
+        if exact or not prefix or not word:
+            return exact[0] if len(exact) == 1 else None
+        starts = [i for i, found in table.items() if any(w.startswith(word) for w in found)]
+        return starts[0] if len(starts) == 1 else None
 
     def viewer_specific(self, key: str, lang: str | None = None) -> bool:
         """True se il testo di `key` in `lang` dipende da chi lo legge oltre che dalla lingua (usa `{sexend}`, `{me}`, `{my_*}`), o

@@ -23,10 +23,8 @@ from pachimud.common.helpers.target import find_item
 GROUP = "mounts"
 GROUP_DESCRIPTION = "Cavalcature"
 P = f"commands.{GROUP}"
-SUBCOMMANDS = (("lista", "list"), ("chiamo", "call"), ("congedo", "dismiss"), ("nome", "name"), ("colore", "color"),
-               ("statistiche", "stats"), ("equipaggiamento", "equipment"), ("assicurazione", "insurance"), ("sacrificio", "sacrifice"),
-               ("affitto", "rent"), ("nutri", "feed"), ("approva", "approve"), ("rifiuta", "reject"))
-"""I sotto-comandi (nome italiano, nome inglese); basta l'inizio, se non e' ambiguo."""
+SUBCOMMANDS = ("list", "call", "dismiss", "name", "color", "stats", "equipment", "insurance", "sacrifice", "rent", "feed", "approve", "reject")
+"""Gli id dei sotto-comandi; le parole che li indicano, per lingua, sono in `words.steed.<id>`; basta l'inizio, se non e' ambiguo."""
 
 
 @command_interceptor
@@ -73,10 +71,9 @@ def _keeper(ch: Creature) -> Any:
     return next((m for m in ch.room.characters_present if getattr(m, "stable", None)), None)
 
 
-def _sub(word: str) -> str | None:
-    """Il sotto-comando (nome italiano) che `word` indica, se uno solo."""
-    found = {it for it, en in SUBCOMMANDS if it.startswith(word.lower()) or en.startswith(word.lower())}
-    return found.pop() if len(found) == 1 else None
+def _sub(ch: Character, word: str) -> str | None:
+    """L'id del sotto-comando che `word` indica, se uno solo."""
+    return ch.srv.i18n.pick("steed", SUBCOMMANDS, word, prefix=True)
 
 
 def _select(ch: Character, word: str) -> int | None:
@@ -97,14 +94,14 @@ def steed(character: Creature, *words: str) -> None:
     ch = character
     if not isinstance(ch, Character) or ch.player is None:
         return
-    sub = _sub(words[0]) if words else None
+    sub = _sub(ch, words[0]) if words else None
     if sub is None:
         ch.message(ch.t(f"{P}.steed.usage"))
         return
     rest = words[1:]
-    {"lista": _list, "chiamo": _call, "congedo": _dismiss, "nome": _name, "colore": _color, "statistiche": _stats,
-     "equipaggiamento": _equipment, "assicurazione": _insurance, "sacrificio": _sacrifice, "affitto": _rent, "nutri": _feed,
-     "approva": _approve, "rifiuta": _reject}[sub](ch, *rest)
+    {"list": _list, "call": _call, "dismiss": _dismiss, "name": _name, "color": _color, "stats": _stats,
+     "equipment": _equipment, "insurance": _insurance, "sacrifice": _sacrifice, "rent": _rent, "feed": _feed,
+     "approve": _approve, "reject": _reject}[sub](ch, *rest)
 
 
 def _list(ch: Character, *_: str) -> None:

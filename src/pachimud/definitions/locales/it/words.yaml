@@ -1,0 +1,45 @@
+# Le parole che il giocatore scrive come sotto-comandi e sinonimi, per area (`words.<area>.<id>`: sinonimi separati da spazio).
+# Il parser le accetta in tutte le lingue caricate, qualunque sia la lingua di chi scrive; l'id e' lo stesso in ogni lingua.
+words:
+  steed:
+    list: "lista"
+    call: "chiamo"
+    dismiss: "congedo"
+    name: "nome"
+    color: "colore"
+    stats: "statistiche"
+    equipment: "equipaggiamento"
+    insurance: "assicurazione"
+    sacrifice: "sacrificio"
+    rent: "affitto"
+    feed: "nutri"
+    approve: "approva"
+    reject: "rifiuta"
+  mission:
+    ask: "chiedo"
+    complete: "completa"
+    time: "tempo"
+    info: "info"
+    refuse: "rifiuto"
+    stats: "statistiche"
+    list: "lista"
+    buy: "compro"
+  board:
+    name: "bacheca bollettino lavagna"
+    filler: "su con"
+  treat:
+    meal: "pasto"
+    drink: "bere"
+  redit:
+    name: "nome"
+    desc: "desc"
+    desc_add: "desc+"
+    sector: "settore"
+    flag: "flag"
+    exit: "uscita"
+    dig: "scava"
+    extra: "extra"
+    create: "crea"
+  setting:
+    "yes": "si s on"
+    "no": "no n off"

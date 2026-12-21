@@ -1,7 +1,7 @@
 """I mob che vivono: vagano, tornano a casa, raccolgono, aiutano, cercano un'arma migliore;
 flag `HUGE`, `ANNOYING`, `META_AGG`, `DEADLY`, `GUARDIAN`; interruttore `mobs:` della configurazione."""
 
-from fakes import NS, races
+from fakes import NS, races, words_i18n
 from typing import Any, cast
 
 import pytest
@@ -58,7 +58,7 @@ def world() -> Any:
     link(rooms[1], rooms[2], Direction.NORTH)
     link(rooms[2], rooms[3], Direction.NORTH)
     srv = NS(room=lambda vnum: rooms[vnum], mobs={}, pcs={}, linkdead={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]),
-             race_manager=NS(races=races()))
+             race_manager=NS(races=races()), i18n=words_i18n())
     return NS(rooms=rooms, srv=srv)
 
 

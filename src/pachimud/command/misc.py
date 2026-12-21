@@ -503,9 +503,9 @@ def _set_setting(character: Character, name: str, args: tuple[str, ...]) -> None
             character.message(t("commands.misc.set.flee_set", percent=int(value)) if int(value) else t("commands.misc.set.flee_off"))
     elif not value:
         character.message(t("commands.misc.set.value", name=name, value=t(f"commands.misc.set.{'yes' if settings.is_on(character, name) else 'no'}")))
-    elif value in settings.YES or value in settings.NO:
-        settings.set_on(character, name, value in settings.YES)
-        character.message(t("commands.misc.set.value", name=name, value=t(f"commands.misc.set.{'yes' if value in settings.YES else 'no'}")))
+    elif (answer := character.srv.i18n.pick("setting", ("yes", "no"), value)) is not None:
+        settings.set_on(character, name, answer == "yes")
+        character.message(t("commands.misc.set.value", name=name, value=t(f"commands.misc.set.{answer}")))
     else:
         character.message(t("commands.misc.set.to_what"))
 

@@ -131,3 +131,15 @@ def test_preposizioni_articolate(template: str, value: str, expected: str) -> No
     """In italiano preposizione + articolo del nome si fondono; in inglese il testo non si tocca."""
     assert Translator.fill(template, "k", "it", x=value) == expected
     assert Translator.fill(template, "k", "en", x=value) == template.replace("{x}", value)
+
+
+def test_words_unisce_le_lingue_e_pick_sceglie_per_parola_o_per_inizio() -> None:
+    """`words.<area>.<id>`: le parole di tutte le lingue valgono per tutti; `pick` vuole la parola intera, o l'inizio se unico."""
+    tr = Translator({"it": {"words.a.list": "lista", "words.a.call": "chiamo", "words.a.cast": "lancio"},
+                     "en": {"words.a.list": "list", "words.a.call": "call", "words.a.cast": "cast"}}, "it")
+    assert tr.words("words.a.list") == {"lista", "list"} and tr.words("words.a.nessuna") == frozenset()
+    ids = ("list", "call", "cast")
+    assert tr.pick("a", ids, "LIST") == "list" and tr.pick("a", ids, "chiamo") == "call"
+    assert tr.pick("a", ids, "li") is None and tr.pick("a", ids, "li", prefix=True) == "list"  # senza `prefix` serve la parola intera
+    assert tr.pick("a", ids, "c", prefix=True) is None  # `call` e `cast`: ambiguo
+    assert tr.pick("a", ids, "", prefix=True) is None
