@@ -38,7 +38,7 @@ def _get(player: Any, data: schemas.GMCPBaseModel) -> None:
     _resend(player)
 
 
-for _name in ("Char.Status.Get", "Char.Affects.Get", "Char.Eq.GetAll", "World.Time.Get", "World.Weather.Get", "Char.Sri.Get", "Char.Stats.Get", "Room.Chars.Get", "Room.Objs.Get", "Config.Layout.Get"):
+for _name in ("Char.Affects.Get", "Char.Eq.GetAll", "World.Time.Get", "World.Weather.Get", "Char.Sri.Get", "Char.Stats.Get", "Room.Chars.Get", "Room.Objs.Get", "Config.Layout.Get"):
     gmcp_router.route(_name, schemas.GMCPBaseModel)(_get)
 
 

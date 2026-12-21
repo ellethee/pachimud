@@ -341,6 +341,11 @@ class Player:
         else:
             self.send_gmcp("Char.Status", self.status_payload())
 
+    def goodbye(self, reason: str) -> None:
+        """GMCP `Core.Goodbye` prima di chiudere la connessione: una frase nella lingua del giocatore (come lo standard IRE).
+        `reason` sceglie il testo: `quit`, `kicked`, `shutdown` o `reboot` (`server.goodbye.<reason>`)."""
+        self.send_gmcp("Core.Goodbye", self.t(f"server.goodbye.{reason}"))
+
     def send_char_death(self) -> None:
         """GMCP `Char.Death` (solo il client italiano): il personaggio e' morto e lascia il cadavere."""
 

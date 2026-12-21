@@ -54,15 +54,71 @@ def test_outgoing_payloads(make_object) -> None:
     from pachimud.zone.zone import Zone
 
     room = Room(
-        vnum=400001, name="Piazza", sector_type=SectorType.CITY, zone=Zone(name="Ravnfjord"),
+        vnum=400001, name="Piazza", sector_type=SectorType.CITY, zone=Zone(name="Ravnfjord"), flags=["INDOORS"],
         exits={Direction.NORTH: Exit(target_vnum=400002), Direction.UP: Exit(target_vnum=None)},
     )
     assert room_info(room).model_dump() == {
-        "vnum": 400001, "name": "Piazza", "zone": "Ravnfjord", "terrain": "city", "exits": {"n": 400002},
+        "num": 400001, "name": "Piazza", "area": "Ravnfjord", "environment": "city", "details": ["indoors"],
+        "exits": {"n": 400002}, "doors": {},
     }
     c = Character(name="Luca", level=3, gold=7, experience=50, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)
     assert char_vitals(c).model_dump(exclude_none=True) == {"hp": 9, "maxhp": 20, "mp": 4, "maxmp": 8, "mvs": 0, "maxmvs": 0}
-    assert char_status(c).model_dump() == {"name": "Luca", "level": 3, "gold": 7, "xp": 50, "next_xp": 0}
+    status = char_status(c).model_dump()
+    assert {k: status[k] for k in ("name", "level", "gold", "xp", "next_xp", "position")} == {
+        "name": "Luca", "level": 3, "gold": 7, "xp": 50, "next_xp": 0, "position": c.position.name.lower()}
+    assert set(status) == {"name", "level", "max_level", "gold", "xp", "next_xp", "position", "alignment", "armor_class", "hitroll",
+                           "damroll", "hunger", "thirst", "drunk"}
+
+
+def test_room_info_porte_e_passaggi_segreti() -> None:
+    """Le porte si dicono (aperta, chiusa, a chiave); una porta segreta chiusa non compare, come nel testo della stanza."""
+    from pachimud.server.gmcp.payloads import room_info
+    from pachimud.zone.room.enums import Direction, DoorFlag, SectorType
+    from pachimud.zone.room.room import Exit, Room
+    from pachimud.zone.zone import Zone
+
+    def door(target: int, **kw: Any) -> Exit:
+        return Exit(target_vnum=target, door_flag=DoorFlag.CLOSABLE, **kw)
+
+    room = Room(vnum=1, name="Sala", sector_type=SectorType.INSIDE, zone=Zone(name="Z"), exits={
+        Direction.NORTH: door(2, is_open=True), Direction.EAST: door(3), Direction.SOUTH: door(4, is_locked=True),
+        Direction.WEST: door(5, keywords="secret muro"), Direction.DOWN: Exit(target_vnum=6)})
+    info = room_info(room).model_dump()
+    assert info["exits"] == {"n": 2, "e": 3, "s": 4, "d": 6}  # niente "w": il passaggio segreto chiuso non si vede
+    assert info["doors"] == {"n": "open", "e": "closed", "s": "locked"}
+    room.exits[Direction.WEST].is_open = True  # aperto, si vede
+    assert room_info(room).model_dump()["exits"]["w"] == 5
+
+
+def test_get_rimanda_lo_stato_senza_far_riconoscere_il_client_italiano() -> None:
+    sent: list[tuple[str, object]] = []
+    p = SimpleNamespace(character=object(), gmcp_italian=False, gmcp_supports=set(),
+                        vitals_payload=lambda: {"hp": 1}, status_payload=lambda: {"level": 2}, room_payload=lambda: {"num": 3},
+                        send_gmcp=lambda package, data, force=False: sent.append((package, data)))
+    for package in ("Char.Vitals.Get", "Char.Status.Get", "Room.Info.Get"):
+        assert _dispatch(p, package, {})
+    assert sent == [("Char.Vitals", {"hp": 1}), ("Char.Status", {"level": 2}), ("Room.Info", {"num": 3})]
+    assert p.gmcp_italian is False
+    sent.clear()
+    p.character = None  # prima del login: niente
+    assert _dispatch(p, "Char.Status.Get", {}) and sent == []
+
+
+def test_goodbye_dice_perche_si_chiude() -> None:
+    from pachimud.server.player import Player
+
+    sent: list[tuple[str, object]] = []
+    p = SimpleNamespace(send_gmcp=lambda package, data=None, force=False: sent.append((package, data)), t=lambda key: f"<{key}>")
+    Player.goodbye(p, "quit")  # un giocatore finto: basta `send_gmcp` e `t`
+    assert sent == [("Core.Goodbye", "<server.goodbye.quit>")]
+
+
+def test_ping_si_risponde_e_il_keepalive_si_accetta() -> None:
+    sent: list[tuple[str, object]] = []
+    p = SimpleNamespace(send_gmcp=lambda package, data=None, force=False: sent.append((package, data)))
+    assert _dispatch(p, "Core.Ping", None) and _dispatch(p, "Core.Ping", 42)  # con o senza il numero del ritardo medio
+    assert _dispatch(p, "Core.KeepAlive", None)
+    assert sent == [("Core.Ping", None), ("Core.Ping", None)]
 
 
 # --- GMCP del client grafico in italiano ------------------------------------------------------------------------------------

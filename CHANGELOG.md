@@ -35,6 +35,11 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- **GMCP, incompatibile**: `Room.Info` usa i nomi dei MUD IRE (`num`, `area`, `environment`, `details`, `exits`, nuovo `doors`) al posto di `vnum`, `zone`,
+  `terrain`; le porte segrete chiuse non compaiono piu' in `exits` (come nel testo della stanza). `Char.Status` aggiunge `max_level`, `position`,
+  `alignment`, `armor_class`, `hitroll`, `damroll`, `hunger`, `thirst`, `drunk`. Nuovo `Core.Goodbye` (una frase nella lingua del giocatore, come lo standard IRE) prima di chiudere la connessione; `Core.Ping` risponde e `Core.KeepAlive` si accetta; il router accetta un corpo scalare (arriva come `{"value": ...}`).
+  `Char.Vitals.Get`, `Char.Status.Get` e `Room.Info.Get` rimandano lo stato senza far riconoscere il client italiano. Il client web
+  (`pachimudweb`) legge ancora i nomi vecchi.
 - `pachimud serve` si ferma con una riga e l'uscita 1 se il database non c'e' (un file SQLite non viene piu' creato vuoto dall'avvio), e' vuoto (`pachimud db init`) o ha uno schema di un'altra versione (`pachimud db upgrade`), invece di partire con una pagina di errori SQL; lo stesso se la zona di `start_room` non si carica (prima un traceback); il messaggio di configurazione mancante rimanda a `pachimud new world`, non a `pachimud.yaml.example` (che il pacchetto non porta).
 - I residui del passo 4 passano nei file: le parole di `Clan.War.stato` e `Clan.Joust.fase` (`gmcp_states` in `tables/clanwar.yaml`, `gmcp_stages` in `tables/joust.yaml`), le parole con cui si sale su un mezzo (`words.transport.<tipo>` in `words.yaml`, non piu' `KEYWORDS`), il prompt di sistema del dialogo degli NPC e il nome della lingua (`dialogue.system_prompt`, `dialogue.language_name` in `locales/<lingua>/dialogue.yaml`). Tolti `CORPSE_PREFIX` e il ripiego sui cadaveri salvati fino alla 0.1.4 (`ration`, `mpmovecorpse`: il nome sta sempre in `state["of"]`). Restano in Python i vocabolari dei trigger (parole del linguaggio degli script, lette senza una lingua). Un mondo con `tables/clanwar.yaml` o `tables/joust.yaml` completo deve avere le nuove voci.
 - In `command/` il margine di livelli dei maestri (`balance.skills.teacher_margin`), la lunghezza del nome di una cavalcatura (`limits.mount_name_max`), la scala dei rari del receptionist (`presentation.reception.rare`) e il numero 24 delle condizioni (`character.max_condition`, in `quaff` e `restore`) passano ai file di bilanciamento; i numeri di `steal` (monete rubate, perdita di allineamento), `ration` (mana), `disguise` e `first_aid` (durate) sono nel `params:` del YAML di ogni abilità. `validate` controlla anche la nuova scala.
@@ -123,6 +128,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Aggiunto
 
+- `tools/mudlet/pachimudlet/`: pacchetto di Mudlet per i giochi basati su PachiMud (barra con punti ferita, mana e movimento, righe di
+  personaggio e stanza, mappa automatica da `Room.Info`). Usa solo `Char.Vitals`, `Char.Status` e `Room.Info`; `build.py` genera il
+  `.mpackage` dai sorgenti Lua. Non e' nel wheel e non e' ancora provato dentro Mudlet.
 - `definitions/tables/balance.yaml`: i numeri di bilanciamento che stavano in Python (peso trasportabile per Forza, costo di movimento per
   terreno, commissioni della banca, tiro salvezza degli oggetti, memorizzazione, benedizioni, armatura del golem). Un mondo cambia solo le
   sezioni che scrive; `validate` controlla i nomi.

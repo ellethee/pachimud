@@ -15,6 +15,17 @@ async def handle_core_hello(player: Any, data: schemas.CoreHello):
     log.info("Client GMCP: %s", player.gmcp_client)
 
 
+@gmcp_router.route("Core.Ping", schemas.GMCPBaseModel)
+def handle_core_ping(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client misura il ritardo: si risponde con `Core.Ping` senza corpo."""
+    player.send_gmcp("Core.Ping")
+
+
+@gmcp_router.route("Core.KeepAlive", schemas.GMCPBaseModel)
+def handle_core_keepalive(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client dice di essere vivo: niente da fare, i byte ricevuti azzerano da soli il timeout di inattivita' di telnetlib3."""
+
+
 def _package_names(data: schemas.CoreSupports) -> set[str]:
     """Nomi dei pacchetti senza versione e in minuscolo: `["Char 1", "Room.Info 1"]` -> `{"char", "room.info"}`."""
     return {entry.split()[0].lower() for entry in data.root if entry.strip()}

@@ -107,6 +107,7 @@ def test_offer_e_rent_con_il_receptionist(fake_world: Any, monkeypatch: Any) -> 
     c.player.tell = lambda *lines: said.extend(lines)
     closed: list[bool] = []
     c.player.writer = NS(close=lambda: closed.append(True))
+    c.player.goodbye = lambda reason: None
     c.inventory.append(item(short="una cosa"))
     offer_cmd(c)
     assert said == ["commands.reception.errors.not_here"] and c.rented_at is None  # niente receptionist

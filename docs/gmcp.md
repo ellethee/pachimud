@@ -8,9 +8,23 @@ Si inviano solo se il client li ha chiesti con `Core.Supports.*` (chi chiede `Ch
 
 | Pacchetto | Campi | Quando |
 |---|---|---|
-| `Room.Info` | `vnum, name, zone, terrain, exits` | a ogni `show_room` (ingresso, movimento, `look`) |
+| `Room.Info` | `num, name, area, environment, details, exits, doors` | a ogni `show_room` (ingresso, movimento, `look`) |
 | `Char.Vitals` | `hp, maxhp, mp, maxmp, mvs, maxmvs` | ogni tick e all'ingresso |
-| `Char.Status` | `name, level, gold, xp, next_xp` | all'ingresso |
+| `Char.Status` | `name, level, max_level, gold, xp, next_xp, position, alignment, armor_class, hitroll, damroll, hunger, thirst, drunk` | all'ingresso |
+| `Core.Goodbye` | una frase nella lingua del giocatore (stringa, come nello standard IRE) | subito prima di chiudere la connessione, per `quit`, `rent`, disconnessione, `purge` e arresto (sempre, `Core.*`) |
+| `Core.Ping` | senza corpo | risposta a un `Core.Ping` del client (che puo' mandare un numero: il ritardo medio) |
+| `Core.KeepAlive` | dal client | si accetta; i byte ricevuti azzerano gia' il timeout di inattivita' |
+
+I nomi di `Room.Info` sono quelli dei MUD IRE (`num`, `area`, `environment`, `details`), che il mapper di Mudlet capisce. `exits` ha le lettere
+`n e s w u d` e il numero della stanza di arrivo; le porte segrete chiuse non compaiono (come nel testo della stanza). `doors` dice `open`,
+`closed` o `locked` solo per le uscite che hanno una porta. `details` sono i flag della stanza in minuscolo (`indoors`, `dark`...). In
+`Char.Status`: `position` e' la postura in minuscolo (`standing`, `sitting`, `resting`, `sleeping`, `fighting`, `mounted`...); `armor_class`
+scende con le armature (100 = nudo); `hunger`, `thirst` e `drunk` sono i valori grezzi (-1 = la condizione non cambia mai).
+
+Ogni pacchetto di stato risponde a `<Pacchetto>.Get` (`Char.Vitals.Get`, `Char.Status.Get`, `Room.Info.Get`): rimanda lo stato anche se il
+client non l'ha chiesto con `Core.Supports`, e non fa riconoscere il client italiano.
+
+Per Mudlet c'e' un pacchetto pronto che usa solo questi tre pacchetti: `tools/mudlet/pachimudlet/` (README nella cartella).
 
 ## Client grafico italiano (nomi italiani)
 
@@ -19,7 +33,7 @@ Il client si riconosce (`Player.gmcp_italian`) quando:
 - chiede con `Core.Supports.Set/Add` un pacchetto che solo lui usa (`Char.Base`, `Char.Affects`, `Char.Eq`, `Char.Inv`, `Char.Groups`,
   `Char.Dpm`, `Char.Death`, `Char.Sri`, `Char.Stats`, `Char.Look`, `Room.Chars`, `Room.Objs`, `Shop.Objs`, `MP`, `Config.Layout`,
   `Clan.War`, `Clan.Joust`, `World.Time`, `World.Weather`);
-- manda una richiesta `Char.Status.Get`, `Char.Affects.Get`, `Char.Eq.GetAll`, `Char.Eq.Get {posizione}`, `World.Time.Get`,
+- manda una richiesta `Char.Affects.Get`, `Char.Eq.GetAll`, `Char.Eq.Get {posizione}`, `World.Time.Get`,
   `World.Weather.Get`, `Invasion.Info.Get`, `Char.Sri.Get`, `Char.Stats.Get`, `Room.Chars.Get`, `Room.Objs.Get` o `Config.Layout.Get`
   (rimandano lo stato corrente) oppure `Config.Layout.Set`.
 
@@ -37,7 +51,7 @@ Un ticker (`Ticker.gmcp`, ogni secondo, `server/tick.py`) confronta lo stato di 
 | `Char.Base` | `nome, razza, classe` | |
 | `World.Time` | `ora, giorno, mese, anno` | `ora` e' una parola (notte, alba, mattina, pomeriggio, sera); giorno e mese da 1 (mese fino a 17) |
 | `World.Weather` | `meteo` | 0 limpido, 1 nuvole, 2 pioggia, 3 fulmini |
-| `Room.Info` | in piu' `znum` | numero (vnum) della zona |
+| `Room.Info` | in piu' `znum` | numero (vnum) della zona (oltre ai campi generici, vedi sopra) |
 | `Char.Affects` | `id, azione, nome` | evento singolo: 1 attivo, 2 in scadenza (ultimo tick, una volta), 3 scaduto o tolto; `nome` minuscolo, senza accenti (nome italiano della magia); `id` e' un numero stabile ricavato dall'effetto (PachiMud non ha id numerici). Non viene rimandato a ogni tick |
 | `Char.Eq` | `azione, posizione, oggetto, danneggiamento, usura, riforgiato, runato, trattato, tipo` | `azione` 1 indossato, 2 tolto; `posizione` = nome dello slot. `usura` (`perfetto`, `leggera`, `media`, `grave`) e `danneggiamento` (`eccellenti`, `buoni`, `scarsi`, `rotti`) vengono dalla perdita dell'oggetto (un'arma ha perso facce del dado, un'armatura punti di CA: meno di un terzo, meno di due terzi, oltre); `riforgiato`, `runato`, `trattato` sono `si`/`no` dai flag dell'oggetto. Si rimanda un `Char.Eq` anche quando cambia uno di questi dettagli di un oggetto gia' indossato |
 | `Char.Inv` | array `{oggetto, tipo, posizione}` | un oggetto per riga (il client conta i doppioni); `posizione` e' dove si indossa (1 dito, 3 collo, 5 corpo, 6 testa, 7 gambe, 8 piedi, 9 mani, 10 braccia, 11 scudo, 12 avvolto, 13 vita, 14 polso, 18 schiena, 19 orecchio, 21 occhi), -1 se non si indossa: il client ne sceglie l'icona |

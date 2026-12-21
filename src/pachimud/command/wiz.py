@@ -217,6 +217,7 @@ def _extract(creature: Creature) -> None:
         creature.room.characters_present.remove(creature)
     player = getattr(creature, "player", None)
     if player is not None and not isinstance(creature, Mob):
+        player.goodbye("kicked")
         player.close()
 
 
@@ -369,6 +370,7 @@ def disconnect(character: Creature, *words: str) -> None:
     elif max_level(victim) >= max_level(ch):
         ch.message(ch.t("commands.wiz.disconnect.cannot"))
     elif victim.player is not None:
+        victim.player.goodbye("kicked")
         victim.player.close()
         ch.message(ch.t("commands.wiz.ok"))
 

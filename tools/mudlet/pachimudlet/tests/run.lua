@@ -1,0 +1,131 @@
+-- Prove di PachiMudLet con un Mudlet finto: `lua5.1 tests/run.lua` dalla cartella del pacchetto.
+-- Finto = la mappa in memoria, Geyser che registra cio' che gli si scrive, gmcp riempito a mano.
+
+local failures = 0
+local function check(name, got, want)
+  if got ~= want then
+    failures = failures + 1
+    print(string.format("FAIL %s: got %s, want %s", name, tostring(got), tostring(want)))
+  end
+end
+
+-- ---- Mudlet finto -------------------------------------------------------------------------------
+local rooms, areas, exits, coords, handlers, cechoed, border = {}, {}, {}, {}, {}, {}, { top = 0 }
+local next_area = 0
+gmcp = {}
+function roomExists(id) return rooms[id] ~= nil end
+function addRoom(id) rooms[id] = { name = "", user = {} }; return true end
+function setRoomName(id, name) rooms[id].name = name end
+function setRoomArea(id, area) rooms[id].area = area end
+function setRoomUserData(id, key, value) rooms[id].user[key] = value end
+function setRoomCoordinates(id, x, y, z) coords[id] = { x, y, z } end
+function getRoomCoordinates(id) return coords[id][1], coords[id][2], coords[id][3] end
+function setExit(from, to, dir)
+  assert(rooms[from] and rooms[to], "setExit verso una stanza che non esiste")
+  exits[from .. ">" .. to] = dir
+end
+function getAreaTable() return areas end
+function addAreaName(name) next_area = next_area + 1; areas[name] = next_area; return next_area end
+function updateMap() end
+function centerview(id) rooms.centered = id end
+function setBorderTop(px) border.top = px end
+function cecho(text) cechoed[#cechoed + 1] = text end
+function registerNamedEventHandler(user, name, event, fn) handlers[user .. "/" .. name] = { event, fn } end
+function deregisterNamedHandler(user, name) handlers[user .. "/" .. name] = nil end
+
+local function widget(extra)
+  local w = { text = nil, hidden = false }
+  function w:setStyleSheet() end
+  function w:echo(text) self.text = text end
+  function w:hide() self.hidden = true end
+  function w:setValue(cur, max, text) self.cur, self.max, self.text = cur, max, text end
+  if extra then extra(w) end
+  return w
+end
+Geyser = {
+  Container = { new = function(_, cfg) return widget() end },
+  Label = { new = function(_, cfg) return widget() end },
+  Gauge = { new = function(_, cfg) return widget(function(w) w.front = widget(); w.back = widget() end) end },
+}
+
+local function load(name) dofile("lua/" .. name) end
+
+-- ---- logica pura ---------------------------------------------------------------------------------
+load("10-logic.lua")
+local logic = pachimudlet.logic
+check("gauge_text", logic.gauge_text("HP", 12, 30), "HP 12/30")
+check("gauge_text stringhe", logic.gauge_text("MP", "5", "9"), "MP 5/9")
+check("exit_letters ordine", table.concat(logic.exit_letters({ d = 1, n = 2, w = 3 }), ""), "nwd")
+check("exit_letters vuote", #logic.exit_letters(nil), 0)
+check("status", logic.status_line({ name = "Ada", level = 5, gold = 120, xp = 900, next_xp = 100 }),
+  "Ada  Lv 5  120 gold  XP 900 (next 100)")
+check("status senza next", logic.status_line({ name = "Ada", level = 5, gold = 0, xp = 0, next_xp = 0 }),
+  "Ada  Lv 5  0 gold  XP 0")
+check("room", logic.room_line({ name = "Piazza", num = 3001, area = "Inizio", exits = { s = 3002, n = 3003 } }),
+  "Piazza [3001]  |  Inizio  |  exits: n s")
+check("room senza uscite", logic.room_line({ name = "Cella", num = 1, area = "", exits = {} }),
+  "Cella [1]  |  exits: none")
+check("direction_to", logic.direction_to({ n = 7, s = 9 }, 9), "s")
+check("direction_to assente", logic.direction_to({ n = 7 }, 9), nil)
+check("area_name vuota", logic.area_name({ area = "" }), "PachiMud")
+local x, y, z = logic.neighbour(2, 2, 2, "w")
+check("neighbour", x .. "," .. y .. "," .. z, "1,2,2")
+
+-- ---- mappa ---------------------------------------------------------------------------------------
+load("20-mapper.lua")
+local function enter(info) gmcp.Room = { Info = info }; pachimudlet.map.on_room() end
+
+enter({ num = 1, name = "Piazza", area = "Inizio", environment = "city", exits = { n = 2 } })
+check("stanza 1 creata", rooms[1].name, "Piazza")
+check("stanza 1 coordinate", table.concat(coords[1], ","), "0,0,0")
+check("uscita verso stanza che non c'e' ancora", exits["1>2"], nil)
+
+enter({ num = 2, name = "Strada", area = "Inizio", environment = "field", exits = { s = 1, e = 3 } })
+check("stanza 2 a nord della 1", table.concat(coords[2], ","), "0,1,0")
+check("uscita 1>2 completata", exits["1>2"], 1)
+check("uscita 2>1", exits["2>1"], 6)
+check("stessa area", rooms[2].area, rooms[1].area)
+check("terreno", rooms[2].user.environment, "field")
+check("centrata", rooms.centered, 2)
+
+enter({ num = 3, name = "Bosco", area = "Foresta", environment = "forest", exits = { w = 2 } })
+check("altra zona: area nuova", rooms[3].area ~= rooms[1].area, true)
+check("altra zona: parte da zero", table.concat(coords[3], ","), "0,0,0")
+check("uscita 2>3 completata", exits["2>3"], 4)
+
+enter({ num = 1, name = "Piazza", area = "Inizio", environment = "city", exits = { n = 2 } })
+check("rivisitata: coordinate invariate", table.concat(coords[1], ","), "0,0,0")
+enter({ num = 9, name = "Torre", area = "Inizio", environment = "city", exits = {} })
+check("senza uscita nota parte da zero", table.concat(coords[9], ","), "0,0,0")
+
+-- ---- barra ---------------------------------------------------------------------------------------
+gmcp.Char = {
+  Vitals = { hp = 10, maxhp = 20, mp = 3, maxmp = 0, mvs = 7, maxmvs = 7 },
+  Status = { name = "Ada", level = 2, gold = 5, xp = 10, next_xp = 90 },
+}
+load("30-ui.lua")
+local ui = pachimudlet.ui
+check("bordo in alto", border.top, ui.HEIGHT)
+check("hp", ui.hp.text, "HP 10/20")
+check("hp valore", ui.hp.cur, 10)
+check("mp con massimo 0 non divide per zero", ui.mp.max, 1)
+check("stato", ui.status.text, "Ada  Lv 2  5 gold  XP 10 (next 90)")
+check("stanza", ui.room.text, "Torre [9]  |  Inizio  |  exits: none")
+check("gestore dei vitali", handlers["PachiMudLet/vitals"][1], "gmcp.Char.Vitals")
+check("gestore della mappa", handlers["PachiMudLet/map"][1], "gmcp.Room.Info")
+
+gmcp.Char.Vitals = { hp = 1, maxhp = 20, mp = 3, maxmp = 3, mvs = 0, maxmvs = 7 }
+ui.on_vitals()
+check("hp aggiornati", ui.hp.text, "HP 1/20")
+
+ui.on_uninstall("sysUninstallPackage", "AltroPacchetto")
+check("altro pacchetto: la barra resta", border.top, ui.HEIGHT)
+ui.on_uninstall("sysUninstallPackage", "PachiMudLet")
+check("disinstallato: bordo restituito", border.top, 0)
+check("disinstallato: gestori tolti", next(handlers), nil)
+
+if failures > 0 then
+  print(failures .. " prove fallite")
+  os.exit(1)
+end
+print("tutte le prove passano")

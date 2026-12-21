@@ -135,6 +135,11 @@ groups:
 server:
   shutdown: "The game is shutting down: your character is being saved. Come back soon!"
   reboot: "The game is rebooting: your character is being saved. See you in a moment!"
+  goodbye:
+    quit: "See you soon!"
+    kicked: "You have been disconnected from the game."
+    shutdown: "The game is shutting down. Come back soon!"
+    reboot: "The game is rebooting. See you in a moment!"
   save_alert:
     characters_failed: "{R}Sysmess:{x} periodic save failed for the characters: {names}. The game retries every round."
     characters_restored: "{G}Sysmess:{x} saved again: the characters {names}."

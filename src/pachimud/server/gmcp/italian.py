@@ -1,7 +1,7 @@
 """GMCP del client grafico italiano (nomi e campi in italiano), in piu' dei pacchetti di PachiMud.
 
 Il client si riconosce da `Core.Supports.*` con un pacchetto solo suo (`Char.Affects`, `World.Time`...), da `Core.Hello` o da
-un `*.Get` (`Char.Status.Get`...): da allora `Player.gmcp_italian` e' vero e questo modulo manda i pacchetti, anche senza
+un `*.Get` (`Char.Affects.Get`...): da allora `Player.gmcp_italian` e' vero e questo modulo manda i pacchetti, anche senza
 `Core.Supports`. `Char.Vitals`, `Char.Status` e `Room.Info` mantengono i campi di PachiMud e ne aggiungono altri (un solo
 pacchetto, nessun duplicato). Vedi `docs/gmcp.md`."""
 
@@ -15,12 +15,13 @@ from typing import TYPE_CHECKING, Any
 
 from pachimud.common.helpers.local_text import localized
 from pachimud.config.gmcp import profile
+from pachimud.server.gmcp.payloads import damage_bonus, hit_bonus
 from pachimud.character.enums import Sex
-from pachimud.character.equipment import equip_bonus, flags as wear_flags, mods_mask
+from pachimud.character.equipment import flags as wear_flags, mods_mask
 from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.saving import max_level
 from pachimud.hooks import GMCP_PACKAGES, VITALS_FIELDS
-from pachimud.fight.combat import armor_class, group_members, has_flag, tables
+from pachimud.fight.combat import armor_class, group_members, has_flag
 from pachimud.fight.immunity import holds_immune
 from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.character.light import can_see_obj
@@ -60,16 +61,6 @@ def alignment_text(ch: Creature) -> str:
 def armor_text(ch: Creature) -> str:
     """`armatura`: una delle 14 fasce, dalla CA (`armor_class`)."""
     return _gender(profile.armor.pick(armor_class(ch), ge), ch.sex)
-
-
-def hit_bonus(ch: Creature) -> int:
-    """Il bonus al colpire: dalla forza, dagli effetti e dagli oggetti."""
-    return (tables(ch).tohit(ch.strength) if ch.strength else 0) + sum(m.get("hitroll", 0) for m in ch.affect_mods.values()) + equip_bonus(ch, "HITROLL", "HITNDAM")
-
-
-def damage_bonus(ch: Creature) -> int:
-    """Il bonus al danno: dalla forza, dagli effetti e dagli oggetti."""
-    return (tables(ch).todam(ch.strength) if ch.strength else 0) + sum(m.get("damroll", 0) for m in ch.affect_mods.values()) + equip_bonus(ch, "DAMROLL", "HITNDAM")
 
 
 def bonus_text(value: int) -> str:

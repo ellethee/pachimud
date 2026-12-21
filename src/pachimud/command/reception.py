@@ -126,6 +126,7 @@ def rent_cmd(character: Creature, *_: str) -> None:
     ch.room.echo(f"{P}.renting.room", exclude=[ch], receptionist=recep.short_description, player=ch.name)
     rent_mod.start(ch, offer)
     ch.player.quitting = True
+    ch.player.goodbye("quit")
     ch.player.writer.close()
 
 
@@ -136,6 +137,7 @@ async def _retire(victim: Character) -> str:
         rent_mod.start(victim, offer)
     if victim.player is not None:
         victim.player.quitting = True
+        victim.player.goodbye("kicked")
         victim.player.writer.close()
     else:  # link dead
         await cast(Any, victim.srv).retire_linkdead(victim.name)

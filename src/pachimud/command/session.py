@@ -30,6 +30,7 @@ def quit_cmd(character: Creature, *_: str) -> None:
     character.message(character.t("commands.session.quit.player.start"))
     character.room.echo("commands.session.quit.room.start", exclude=[character], actor=character, player=character.name)
     player.quitting = True
+    player.goodbye("quit")
     player.writer.close()
 
 

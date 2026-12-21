@@ -308,6 +308,7 @@ class PachimudServer:
             try:
                 player.character.last_played_at = datetime.now(UTC)
                 player.tell(player.t("server.reboot" if self.reboot else "server.shutdown"))
+                player.goodbye("reboot" if self.reboot else "shutdown")
             except Exception:  # una connessione gia' rotta non ferma l'arresto
                 log.debug("Avviso di arresto non consegnato", exc_info=True)
         tcp.close()  # niente nuove connessioni; quelle aperte si chiudono dopo aver spedito l'avviso

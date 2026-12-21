@@ -38,19 +38,32 @@ class CharVitals(GMCPBaseModel):
 class CharStatus(GMCPBaseModel):
     name: str = Field(..., description="Nome del personaggio")
     level: int = Field(..., description="Livello attuale")
+    max_level: int = Field(default=0, description="Livello piu' alto raggiunto in una classe (con piu' classi)")
     gold: int = Field(default=0, description="Monete d'oro possedute")
     xp: int = Field(default=0, description="Esperienza attuale")
     next_xp: int = Field(default=0, description="Esperienza necessaria per il livello successivo")
-
-
+    position: str = Field(default="standing", description="Postura in minuscolo: standing, sitting, resting, sleeping, fighting, mounted...")
+    alignment: int = Field(default=0, description="Allineamento, da -1000 (malvagio) a 1000 (buono)")
+    armor_class: int = Field(default=100, description="Classe d'armatura: piu' e' bassa, piu' si e' protetti (100 = nudo)")
+    hitroll: int = Field(default=0, description="Bonus al colpire (forza, effetti, oggetti)")
+    damroll: int = Field(default=0, description="Bonus al danno (forza, effetti, oggetti)")
+    hunger: int = Field(default=0, description="Fame: scende di un punto a ogni tick; -1 se non cambia mai")
+    thirst: int = Field(default=0, description="Sete: come la fame")
+    drunk: int = Field(default=0, description="Ubriachezza: 0 sobrio; -1 se non cambia mai")
 
 
 class RoomInfo(GMCPBaseModel):
-    vnum: int = Field(..., description="ID numerico virtuale e univoco della stanza")
+    """`Room.Info` con i nomi dei MUD IRE (`num`, `area`, `environment`, `details`), che il mapper di Mudlet legge."""
+
+    num: int = Field(..., description="Numero virtuale (vnum) univoco della stanza")
     name: str = Field(..., description="Nome testuale della stanza")
-    zone: str = Field(..., description="Area o regione geografica del MUD")
-    terrain: str = Field(..., description="Tipo di terreno, es: city, forest, inside")
+    area: str = Field(..., description="Zona (area geografica) della stanza")
+    environment: str = Field(..., description="Terreno, es: city, forest, inside")
+    details: List[str] = Field(default_factory=list, description="Flag della stanza in minuscolo (indoors, dark, nomagic...)")
     exits: Dict[str, int] = Field(
         default_factory=dict,
-        description="Dizionario delle uscite disponibili. Chiave: direzione ('n', 's'), Valore: VNUM di destinazione",
+        description="Uscite visibili. Chiave: direzione ('n', 'e', 's', 'w', 'u', 'd'), valore: numero della stanza di destinazione",
+    )
+    doors: Dict[str, str] = Field(
+        default_factory=dict, description="Stato delle porte, solo per le uscite che ne hanno una: open, closed o locked",
     )

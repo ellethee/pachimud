@@ -26,7 +26,7 @@ class GMCPRouter:
         """Valida con Pydantic il pacchetto GMCP gia' decodificato da telnetlib3 e chiama
         l'handler registrato. `data` puo' essere `None` (pacchetto senza payload, trattato come
         `{}`), un oggetto o una lista (es. `Core.Supports.Set`, un array di stringhe: serve un
-        `RootModel`). Qualunque altro tipo viene scartato con un log."""
+        `RootModel`). Un numero, una stringa o un booleano (`Core.Ping` manda un numero) arriva come `{"value": ...}`."""
         cmd = package.lower()
         route = self._routes.get(cmd)
         if route is None:
@@ -34,9 +34,8 @@ class GMCPRouter:
             return False
 
         model_cls, handler = route
-        if not isinstance(data, (dict, list)) and data is not None:
-            log.warning("Payload GMCP non valido per %s (atteso un oggetto o una lista): %r", cmd, data)
-            return False
+        if isinstance(data, (int, float, str, bool)):
+            data = {"value": data}
 
         try:
             validated_data = model_cls.model_validate({} if data is None else data)

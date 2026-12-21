@@ -135,6 +135,11 @@ groups:
 server:
   shutdown: "Il gioco si sta spegnendo: il tuo personaggio viene salvato. A presto!"
   reboot: "Il gioco si sta riavviando: il tuo personaggio viene salvato. Ci rivediamo tra poco!"
+  goodbye:
+    quit: "A presto!"
+    kicked: "Sei stato scollegato dal gioco."
+    shutdown: "Il gioco si sta spegnendo. A presto!"
+    reboot: "Il gioco si sta riavviando. Ci rivediamo tra poco!"
   save_alert:
     characters_failed: "{R}Sysmess:{x} salvataggio periodico fallito per i personaggi: {names}. Il gioco ritenta a ogni giro."
     characters_restored: "{G}Sysmess:{x} di nuovo salvati i personaggi: {names}."
