@@ -12,7 +12,7 @@ from pachimud.fight.combat import learn_cap, learn_from_mistake, set_wait, viole
 from pachimud.zone.room.enums import Direction, DoorFlag
 from pachimud.zone.room.room import Room, can_see, is_outside
 
-from .fight_skills import _learned
+from .fight_skills import _learned, skill_param
 from .registry import command
 
 if TYPE_CHECKING:
@@ -100,9 +100,9 @@ def first_aid_cmd(character: Creature, *_: str) -> None:
     learned = _learned(ch, "first_aid")
     if randint(1, 101) < learned:
         ch.hit_points_current = min(ch.hit_points_max, ch.hit_points_current + roll(1, 4) + level)
-        ch.affects["FIRST_AID"] = 24
+        ch.affects["FIRST_AID"] = skill_param(ch, "first_aid", "duration")
     else:
-        ch.affects["FIRST_AID"] = 6
+        ch.affects["FIRST_AID"] = skill_param(ch, "first_aid", "fail_duration")
         learn_from_mistake(ch, "first_aid", silent=True)
 
 

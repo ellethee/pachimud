@@ -29,9 +29,9 @@ def how_good(percent: int) -> str:
 
 def _teachable(character: Character, master: Mob, skill: LoaderSkill) -> bool:
     """Il maestro insegna la voce a questo personaggio: una sua classe la ha a un livello gia' raggiunto e il maestro
-    ha almeno 10 livelli piu' del minimo."""
+    ha almeno `balance.skills.teacher_margin` livelli piu' del minimo."""
     return any(
-        cid in (master.teaches_class_ids or []) and character.levels.get(cid, 0) >= minimum and master.level - 10 >= minimum
+        cid in (master.teaches_class_ids or []) and character.levels.get(cid, 0) >= minimum and master.level - balance.skills.teacher_margin >= minimum
         for cid, minimum in skill.levels.items()
     )
 

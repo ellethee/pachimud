@@ -267,7 +267,7 @@ def restore(character: Creature, *words: str) -> None:
         return
     victim.hit_points_current, victim.mana_current, victim.move_current = victim.hit_points_max, victim.mana_max, victim.move_max
     if isinstance(victim, Character):
-        victim.hunger = victim.thirst = -1 if is_immortal(victim) else 24
+        victim.hunger = victim.thirst = -1 if is_immortal(victim) else balance.character.max_condition
         if is_immortal(victim):
             victim.drunk = -1
     update_pos(victim)
@@ -422,7 +422,7 @@ def invisible(character: Character, *words: str) -> None:
     ch = character
     if words and is_int(words[0]):
         level = max(0, int(words[0]))
-        if level > max_level(ch) and level > 59:
+        if level > max_level(ch) and level > balance.levels.implementor:
             level = max_level(ch)
         ch.invis_level = level
         ch.message(ch.t("commands.wiz.invisible.level", level=level))

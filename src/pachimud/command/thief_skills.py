@@ -18,7 +18,7 @@ from pachimud.fight.combat import (
 
 from pachimud.zone.room.room import is_outside
 
-from .fight_skills import _learned
+from .fight_skills import _learned, skill_param
 from .registry import command
 from pachimud import objectives
 from pachimud.config.balance import balance
@@ -142,7 +142,7 @@ def _steal_coins(ch: Creature, victim: Creature, percent: int) -> tuple[bool, bo
         if skills is not None and 0 < learned < learn_cap(ch):  # impara sempre, senza probabilita'
             skills["steal"] = learned + 1
         return True, False
-    gold = min(randint(1000, 2000), victim.gold * randint(1, 10) // 100)
+    gold = min(randint(skill_param(ch, "steal", "gold_min"), skill_param(ch, "steal", "gold_max")), victim.gold * randint(1, skill_param(ch, "steal", "gold_percent")) // 100)
     if gold <= 0:
         ch.message(ch.t("skill:steal.player.no_gold"))
         return False, False
@@ -221,6 +221,6 @@ def steal_cmd(character: Creature, *args: str) -> None:
     else:
         caught, stolen = _steal_item(ch, victim, what, percent)
     if stolen and not victim.is_mob and not ch.is_mob and not is_immortal(ch):
-        ch.alignment = max(-1000, ch.alignment - 20)
+        ch.alignment = max(-1000, ch.alignment - skill_param(ch, "steal", "alignment_loss"))
     if caught and victim.is_mob and awake(victim) and not has_flag(victim, "NICE_THIEF") and not ch.hidden:
         hit(victim, ch)

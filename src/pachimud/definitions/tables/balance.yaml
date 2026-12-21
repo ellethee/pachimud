@@ -202,6 +202,7 @@ skills:
   carcass_min_weight: 70
   ration_weight: 50
   web_move_loss: 50
+  teacher_margin: 10  # un maestro (gilda, `practice`) ha almeno questi livelli piu' dell'allievo
   # Durata del fascino: `follow_ticks * carisma / follow_charisma` (o `follow_ticks * follow_fallback` senza carisma).
   follow_ticks: 24
   follow_charisma: 11
@@ -305,6 +306,7 @@ limits:
   account_name_max: 15
   character_name_min: 3
   character_name_max: 15
+  mount_name_max: 20
   description_max: 480
   board_note_max: 1024
   report_line_max: 500

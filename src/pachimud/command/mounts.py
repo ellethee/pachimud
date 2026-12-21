@@ -195,7 +195,7 @@ def _name(ch: Character, *words: str) -> None:
     if (record := _active(ch)) is None or (keeper := _need_keeper(ch)) is None:
         return
     name = " ".join(words).strip()
-    if not name or not name.replace(" ", "").isalpha() or len(name) > 20:
+    if not name or not name.replace(" ", "").isalpha() or len(name) > balance.limits.mount_name_max:
         ch.message(ch.t(f"{P}.steed.name.usage"))
     elif record.get("pending_name"):
         ch.message(ch.t(f"{P}.steed.name.waiting", name=record["pending_name"][0]))

@@ -14,3 +14,6 @@ messages:
   errors.wait:
     it: Devi aspettare ancora un po' prima di poter medicare ancora le tue ferite.
     en: You must wait a while before you can dress your wounds again.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  duration: 24
+  fail_duration: 6

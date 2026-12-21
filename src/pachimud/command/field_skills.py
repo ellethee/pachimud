@@ -23,7 +23,7 @@ from pachimud.fight.hatred import rem_hated
 from pachimud.zone.room.room import seen_as
 
 from .explore_skills import new_created
-from .fight_skills import _can, _learned
+from .fight_skills import _can, _learned, skill_param
 from .registry import command
 from pachimud.skill.effects import apply_affect
 from pachimud import objectives
@@ -104,7 +104,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
         ch.message(ch.t("skill:ration.errors.not_corpse"))
     elif corpse.proto.weight < balance.skills.carcass_min_weight if "weight" not in corpse.overrides else corpse.overrides["weight"] < balance.skills.carcass_min_weight:
         ch.message(ch.t("skill:ration.errors.no_meat"))
-    elif ch.mana_current < 10 and not is_immortal(ch):
+    elif ch.mana_current < skill_param(ch, "ration", "mana") and not is_immortal(ch):
         ch.message(ch.t("skill:ration.errors.mana"))
     elif randint(1, 101) > _learned(ch, "ration"):
         ch.message(ch.t("skill:ration.player.fail"))
@@ -220,4 +220,4 @@ def disguise_cmd(character: Creature, *_: str) -> None:
                 rem_hated(mob, ch)  # l'odio si dimentica davvero
     elif has_skills(ch) and 0 < learned < learn_cap(ch) and randint(1, 101) > learned:
         ch.skill_percentages["disguise"] = learned + 1
-    ch.affects[DISGUISE] = 24
+    ch.affects[DISGUISE] = skill_param(ch, "disguise", "duration")

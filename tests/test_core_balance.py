@@ -292,3 +292,19 @@ def test_soffio_rarita_e_bacheche_leggono_i_numeri_dal_bilanciamento() -> None:
     assert GenericProto(object_type="TRASH", rent=balance.objects.rare_rent, **item).rarity == "rare"
     assert GenericProto(object_type="TRASH", rent=balance.objects.legendary_rent, **item).rarity == "legendary"
     assert BoardProto(object_type="BOARD", **item).min_remove_level == balance.levels.low_immortal
+
+
+def test_maestri_nomi_di_cavalcatura_e_parole_del_receptionist_vengono_dai_file() -> None:
+    """Il margine dei maestri, la lunghezza del nome di una cavalcatura e la scala dei rari sono in `balance` e `presentation`."""
+    from operator import le
+
+    from fakes import stock_skills
+
+    from pachimud.config.presentation import presentation
+
+    assert (balance.skills.teacher_margin, balance.limits.mount_name_max) == (10, 20)
+    rare = presentation.reception.rare
+    assert [rare.pick(n, le) for n in (1, 5, 6, 12, 13, 17, 18)] == ["rare_few", "rare_few", "rare_some", "rare_some", "rare_many", "rare_many", "rare_wow"]
+    skills = stock_skills()
+    assert (skills["steal"].param("gold_max"), skills["ration"].param("mana"), skills["disguise"].param("duration")) == (2000, 10, 24)
+    assert (skills["first_aid"].param("duration"), skills["first_aid"].param("fail_duration")) == (24, 6)

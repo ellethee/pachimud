@@ -13,3 +13,5 @@ messages:
   errors.once:
     it: Puoi farlo solo una volta al giorno.
     en: You can only do this once per day.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  duration: 24

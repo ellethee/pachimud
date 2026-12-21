@@ -36,3 +36,5 @@ messages:
   object.long:
     it: "Una razione di {name} giace a terra."
     en: "A ration of {name} is lying on the ground."
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 10

@@ -21,6 +21,7 @@ from pachimud.skill.effects import run_effects, run_object_effects
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
 from pachimud.common.helpers.target import find_item
+from pachimud.config.balance import balance
 
 from .equipment import condition, gain_condition
 from .registry import command
@@ -79,7 +80,7 @@ def quaff_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t("commands.actions.quaff.errors.no_item"))
         return
     if not is_immortal(ch):
-        if condition(ch, "hunger") > 23:
+        if condition(ch, "hunger") >= balance.character.max_condition:
             ch.message(ch.t("commands.actions.quaff.errors.full"))
             return
         gain_condition(ch, "hunger", 1)

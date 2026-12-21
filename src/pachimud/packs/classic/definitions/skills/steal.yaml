@@ -66,3 +66,8 @@ messages:
   errors.too_heavy:
     it: Non puoi portare così tanto.
     en: You cannot carry that much.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  gold_min: 1000
+  gold_max: 2000
+  gold_percent: 10
+  alignment_loss: 20

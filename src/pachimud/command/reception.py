@@ -16,7 +16,10 @@ from pachimud.zone.room.room import can_see
 
 from .registry import async_command, command
 from pachimud.hooks import quit_block
+from operator import le
+
 from pachimud.config.balance import balance
+from pachimud.config.presentation import presentation
 
 if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
@@ -71,7 +74,7 @@ def _quote(ch: Creature, recep: Mob, offer: rent_mod.RentOffer, show: bool) -> N
                  for item, cost, rare in offer.lines]
     lines.append(ch.t(f"{P}.says", receptionist=recep.short_description,
                       text=ch.t(f"{P}.speech.cost", cost=offer.cost)))
-    tier = "rare_few" if offer.limited <= 5 else "rare_some" if offer.limited <= 12 else "rare_many" if offer.limited < 18 else "rare_wow"
+    tier = presentation.reception.rare.pick(offer.limited, le)
     lines.append(ch.t(f"{P}.says", receptionist=recep.short_description,
                       text=ch.t(f"{P}.speech.{tier}", count=offer.limited)))
     if offer.failure == "poor":

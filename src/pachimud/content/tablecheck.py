@@ -228,7 +228,8 @@ def _ladders(table: Any) -> list[tuple[str, str, Any, bool, tuple[str, ...]]]:
             ("health.look", "health", table.health.look, False, (e + "look.status.{}",)),
             ("health.prompt", "health", table.health.prompt, False, ()),
             ("build.height", "build", table.build.height, False, (e + "look.heights.{}",)),
-            ("build.weight", "build", table.build.weight, False, (e + "look.weights.{}",))]
+            ("build.weight", "build", table.build.weight, False, (e + "look.weights.{}",)),
+            ("reception.rare", "reception", table.reception.rare, True, ("commands.reception.speech.{}",))]
 
 
 def _presentation(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:

@@ -1,6 +1,6 @@
 """L'odio dei mob, `disguise` e `tan`."""
 
-from fakes import NS
+from fakes import NS, stock_skills
 from typing import Any
 
 from test_ranged import scene  # noqa: F401 - fixture: un arciere e un orco
@@ -101,6 +101,7 @@ def test_disguise_una_volta_al_giorno_e_fa_dimenticare_chi_sei(scene: Any, monke
     orc.room = ch.room
     ch.room.characters_present.extend([ch, orc])
     world.mob_manager = NS(mobs={1: orc})
+    world.skill_manager = NS(skills=stock_skills())
     ch.skill_percentages = {"disguise": 100}
     hatred.add_hated(orc, ch)
     orc.hunting = ch
@@ -115,6 +116,7 @@ def test_disguise_senza_abilita_da_messaggio_ed_effetto(scene: Any, monkeypatch:
     """`disguise` esclude solo i mob: senza l'abilita' il tiro fallisce sempre, niente
     allenamento, ma il messaggio e l'effetto di 24 ore ci sono."""
     ch = scene.ch
+    scene.world.skill_manager = NS(skills=stock_skills())
     ch.skill_percentages = {}
     monkeypatch.setattr(field_skills, "randint", lambda lo, hi: 1)
     disguise_cmd(ch)

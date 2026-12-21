@@ -70,6 +70,15 @@ class HealthSection(BaseModel):
     """`%C` e `%c` del prompt: come `look`, con le parole che il prompt mostra cosi' come sono scritte."""
 
 
+class ReceptionSection(BaseModel):
+    """Le parole del receptionist (`offer`)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    rare: Ladder
+    """Quanti oggetti rari porti: il giudizio sul numero (chiave `commands.reception.speech.<nome>`), `<=`, crescente."""
+
+
 class BuildSection(BaseModel):
     """Altezza e corporatura a parole (`look` su qualcuno)."""
 
@@ -135,6 +144,7 @@ class Presentation(BaseModel):
     """`practice` e `skills`: il giudizio sulla percentuale (chiave `commands.skills.how_good.<nome>`), `<=`, crescente."""
     health: HealthSection
     build: BuildSection
+    reception: ReceptionSection
     prompt: PromptSection
     command_categories: CommandCategories
     report: ReportSection

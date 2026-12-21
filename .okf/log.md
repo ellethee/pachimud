@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: leftover numbers of `command/` moved out: `balance.skills.teacher_margin`, `limits.mount_name_max`, `presentation.reception.rare` (checked by `validate`), `max_condition` for `quaff`/`restore`, and the `params:` of `steal`, `ration`, `disguise`, `first_aid` (modules/config.md, command-world.md).
 * **Update**: per-spell numbers of `skill/builtin_handlers.py`, `drain.py`, `followers.py`, `conjuring.py`, `object_spells.py`, `advanced_spells.py` moved to the `params:` of each spell YAML, read with the new `LoaderSkill.param` (modules/skill.md).
 * **Update**: mob `breath_cost` is optional (default `balance.combat.breath_cost`), object rarity thresholds are `balance.objects.rare_rent`/`legendary_rent`, the default board `min_remove_level` is `balance.levels.low_immortal`; `server/` numbers reviewed and kept (protocol, colour tables, named operational limits) (modules/fight.md, object.md).
 * **Update**: the numbers of the psionic powers (mana, failure mana, waits, durations, margins) moved from `extras/psionic/commands.py` and `powers.py` to the `params:` block of each skill YAML, read with `skill_param`; `blast` keeps its potency/damage formula in code; the SIGNORE DELLA GUERRA thresholds are in `tables/clanwar.yaml` and `black_feast` uses `balance.character.max_condition` (modules/extra-psionic.md, extra-clanwar.md).

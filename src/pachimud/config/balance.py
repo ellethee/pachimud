@@ -266,6 +266,8 @@ class SkillsSection(BaseModel):
     """Sotto questo peso un cadavere non ha piu' carne buona."""
     ration_weight: int = Field(ge=0)
     """Peso che toglie al cadavere ogni razione."""
+    teacher_margin: int = Field(ge=0)
+    """Livelli in piu' che deve avere un maestro: la gilda (`gain`) e le abilita' che insegna (`practice`)."""
     web_move_loss: int = Field(ge=0)
     """`web`: movimento massimo tolto per `livello` tick."""
     follow_ticks: int = Field(ge=1)
@@ -484,6 +486,8 @@ class LimitsSection(BaseModel):
     character_name_min: int = Field(ge=1)
     """Lunghezza minima del nome di un personaggio (solo lettere)."""
     character_name_max: int = Field(ge=1, le=30)
+    mount_name_max: int = Field(ge=1, le=30)
+    """Lunghezza massima del nome che si da' a una cavalcatura."""
     description_max: int = Field(ge=1)
     """Caratteri della descrizione del personaggio scritta alla creazione."""
     board_note_max: int = Field(ge=1)

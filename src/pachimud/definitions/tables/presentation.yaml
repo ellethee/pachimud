@@ -86,6 +86,15 @@ build:
       - {limit: 1.6, name: thin}
     beyond: frail
 
+# quanti oggetti rari porti, detto dal receptionist: numero <= limit
+reception:
+  rare:
+    steps:
+      - {limit: 5, name: rare_few}
+      - {limit: 12, name: rare_some}
+      - {limit: 17, name: rare_many}
+    beyond: rare_wow
+
 health:
   # percentuale di vita >= limit
   look:
