@@ -55,22 +55,23 @@ def _wmsg(skill: LoaderSkill, key: str, caster: Creature, victim: Creature) -> N
 
 @spell_handler("harm")
 def harm(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Porta il bersaglio a 1d4 punti ferita (al massimo 100 di danno), se colpisce; uccide chi ne ha gia' meno."""
+    """Porta il bersaglio a 1d4 punti ferita (al massimo `max_damage` di danno), se colpisce; uccide chi ne ha gia' meno."""
+    top = skill.param("max_damage")
     dam = target.hit_points_current - roll(1, 4)
     if dam < 0:
-        dam = 100  # "kill the suffering bastard"
+        dam = top  # "kill the suffering bastard"
     elif not hit_or_miss(caster, target):
         dam = 0
     if not caster.is_mob and not target.is_mob and not is_immortal(caster):
         caster.alignment -= 4
-    damage(caster, target, min(dam, 100), skill)
+    damage(caster, target, min(dam, top), skill)
 
 
 @spell_handler("pword_kill")
 def pword_kill(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Uccide chi ha al massimo `80 + livello * 1.5` punti ferita massimi (sempre, sopra il grado `saint`)."""
-    if target.hit_points_max <= 80 + level + level // 2 or _top_level(caster) > balance.levels.saint:
-        damage(caster, target, target.hit_points_max * 12, skill)
+    """Uccide chi ha al massimo `hp_base + livello * 1.5` punti ferita massimi (sempre, sopra il grado `saint`)."""
+    if target.hit_points_max <= skill.param("hp_base") + level + level // 2 or _top_level(caster) > balance.levels.saint:
+        damage(caster, target, target.hit_points_max * skill.param("kill_factor"), skill)
     else:
         _tell(skill, "too_powerful", caster)
 
@@ -89,19 +90,19 @@ def call_lightning(skill: LoaderSkill, caster: Creature, target: Creature, level
 
 @spell_handler("earthquake")
 def earthquake(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Chi non e' del gruppo cade e si fa male (`1d4 + livello + 1`); sotto il livello 5 viene inghiottito."""
+    """Chi non e' del gruppo cade e si fa male (`1d4 + livello + 1`); fino al livello `hole_level` viene inghiottito."""
     dam = roll(1, 4) + level + 1
     for mate in _group_mates(caster):
         _tell(skill, "avoid", mate)
     for victim in _area(caster):
         if victim.is_dead:
             continue
-        if _top_level(victim) > 4:
+        if _top_level(victim) > skill.param("hole_level"):
             _tell(skill, "fall", victim)
             damage(caster, victim, dam, skill)
         else:
             caster.qrm(to_target=(victim, f"skill:{skill.skill_id}.hole.victim"), to_room=f"skill:{skill.skill_id}.hole.room")
-            damage(caster, victim, victim.hit_points_max * 12, skill)
+            damage(caster, victim, victim.hit_points_max * skill.param("kill_factor"), skill)
     for other in everyone(caster.srv):  # chi e' nella stessa zona, ma non qui, sente la terra tremare
         if other.room is not caster.room and not other.room.is_void and other.room.zone_id == caster.room.zone_id:
             _tell(skill, "zone", other)
@@ -147,19 +148,19 @@ def feeblemind(skill: LoaderSkill, caster: Creature, target: Creature, level: in
 
 @spell_handler("slow_poison")
 def slow_poison(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Se il bersaglio e' avvelenato, per 24 tick il veleno gli fa un quarto del danno."""
+    """Se il bersaglio e' avvelenato, per `duration` tick il veleno gli fa un quarto del danno."""
 
     if "POISON" in target.affects or getattr(target, "poison_ticks", 0) > 0:
-        apply_affect(target, "SLOW_POISON", 24, {})
+        apply_affect(target, "SLOW_POISON", skill.param("duration"), {})
         _tell(skill, "target", target)
         _room(skill, "room", caster, target)
 
 
 @spell_handler("fear")
 def fear(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Se chi lancia ha al piu' 2 livelli meno del bersaglio e il tiro salvezza fallisce, il bersaglio fugge."""
+    """Se chi lancia ha al piu' `level_margin` livelli meno del bersaglio e il tiro salvezza fallisce, il bersaglio fugge."""
 
-    if _top_level(caster) >= _top_level(target) - 2:
+    if _top_level(caster) >= _top_level(target) - skill.param("level_margin"):
         if saves_spell(target, "spell"):
             _tell(skill, "resisted", target)
         else:
@@ -168,17 +169,17 @@ def fear(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> 
 
 @spell_handler("scare")
 def scare(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """`scare`: un bersaglio fino al livello 5 fugge."""
+    """`scare`: un bersaglio fino al livello `max_level` fugge."""
 
-    if _top_level(target) <= 5:
+    if _top_level(target) <= skill.param("max_level"):
         flee(target)
 
 
 @spell_handler("pword_blind")
 def pword_blind(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Acceca chi ha al massimo 100 punti ferita (sempre, sopra il grado `saint`); la cecita' dura finche'
+    """Acceca chi ha al massimo `max_hp` punti ferita (sempre, sopra il grado `saint`); la cecita' dura finche'
     non la cura `cure blind` (il bit c'e' senza un effetto temporaneo)."""
-    if target.hit_points_max <= 100 or _top_level(caster) > balance.levels.saint:
+    if target.hit_points_max <= skill.param("max_hp") or _top_level(caster) > balance.levels.saint:
         target.affects["BLIND"] = 10**6
         _tell(skill, "target", target)
     else:
@@ -259,11 +260,11 @@ def anti_magic_shell(skill: LoaderSkill, caster: Creature, target: Creature, lev
 
 @spell_handler("protection_from_evil_group")
 def protection_from_evil_group(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """`protection from evil` (24 tick) a chi lancia e al suo gruppo presente."""
+    """`protection from evil` (`duration` tick) a chi lancia e al suo gruppo presente."""
 
     for who in (caster, *_group_mates(caster)):
         if "PROTECT_EVIL" not in who.affects:
-            apply_affect(who, "PROTECT_EVIL", 24, {})
+            apply_affect(who, "PROTECT_EVIL", skill.param("duration"), {})
             _tell(skill, "target", who)
 
 

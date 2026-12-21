@@ -49,3 +49,6 @@ messages:
   target:
     it: '{caster} non è proprio una brava persona?'
     en: Isn't {caster} just such a nice fellow?
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  level_margin: 3
+  arcane_save: 50

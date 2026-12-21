@@ -41,3 +41,5 @@ messages:
   together.room:
     it: Le armature volano insieme a formare una figura umanoide!
     en: The armor flys together to form a humanoid figure!
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  extra_attack_level: 10

@@ -52,7 +52,7 @@ def _lose_level(victim: Creature, gainer: Creature) -> None:
 
 @spell_handler("energy_drain")
 def energy_drain(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Se il tiro salvezza fallisce chi lancia perde 200 di allineamento; un bersaglio di livello 1
+    """Se il tiro salvezza fallisce chi lancia perde `alignment_loss` di allineamento; un bersaglio di livello 1
     muore, un immortale se la ride, un altro perde energia (salvo l'immunita': allora l'incantesimo si ritorce contro chi lancia
     se non e' immune a sua volta)."""
 
@@ -60,9 +60,9 @@ def energy_drain(skill: LoaderSkill, caster: Creature, target: Creature, level: 
         damage(caster, target, 0, skill)  # manca
         return
     if not is_immortal(caster):
-        caster.alignment = max(-1000, caster.alignment - 200)
+        caster.alignment = max(-1000, caster.alignment - skill.param("alignment_loss"))
     if max_level(target) <= 1:
-        damage(caster, target, 100, skill)
+        damage(caster, target, skill.param("kill_damage"), skill)
     elif is_immortal(target):
         target.message(target.t(f"skill:{skill.skill_id}.puny"))
     elif not _flags(target, "m") or (_flags(target, "r") and not saves_spell(target, "spell")):

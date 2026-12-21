@@ -46,3 +46,6 @@ messages:
   not_veggie:
     it: Puoi farlo solo sulle piante!
     en: You can only do that on plants!
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  level_margin: 10
+  arcane_save: 50

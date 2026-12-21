@@ -48,3 +48,6 @@ messages:
   not_monster:
     it: Non puoi incantare una creatura vegetale!
     en: You can't charm a plant-creature!
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  level_margin: 3
+  arcane_save: 50

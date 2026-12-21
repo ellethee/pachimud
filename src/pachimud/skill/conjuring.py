@@ -49,7 +49,7 @@ def _new_mob(skill: LoaderSkill, caster: Creature, key: str = "default") -> Mob 
 @spell_handler("conjure_elemental")
 def conjure_elemental(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
     """`cast 'conjure elemental' fire|water|air|earth` con la pietra
-    giusta in mano; la pietra esplode e l'elementale esce dal fumo e segue chi lancia (affascinato per 20 tick)."""
+    giusta in mano; la pietra esplode e l'elementale esce dal fumo e segue chi lancia (affascinato per `duration` tick)."""
     if no_summon(skill, caster):
         return
     word = CAST_WORD.get().lower()
@@ -77,7 +77,7 @@ def conjure_elemental(skill: LoaderSkill, caster: Creature, target: Creature, le
     caster.inventory.remove(sac)
     elemental.move_to_room(caster.room.vnum)
     caster.room.echo(f"skill:{skill.skill_id}.emerges", exclude=[caster, elemental], actor=elemental, player=elemental.name)
-    adopt(skill.skill_id, caster, elemental, 20)
+    adopt(skill.skill_id, caster, elemental, skill.param("duration"))
 
 
 def _golem_pieces(caster: Creature) -> dict[P, Object] | None:
@@ -114,7 +114,7 @@ def golem(skill: LoaderSkill, caster: Creature, target: Creature, level: int) ->
     mob.level = armor // 6
     mob.class_id = next((cid for cid, cls in defined_classes(caster).items() if "golem_body" in cls.abilities), "")
     mob.experience = 0
-    if mob.level > 10:
+    if mob.level > skill.param("extra_attack_level"):
         mob.attacks += 0.5
     for pos, piece in pieces.items():
         apply_item(mob, pos, piece)  # gli effetti dei pezzi restano al golem per sempre

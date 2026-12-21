@@ -46,3 +46,5 @@ messages:
   hit.room:
     it: '{player} sfiora {target}, che barcolla.'
     en: '{player} brushes {target}, who reels.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  max_damage: 100

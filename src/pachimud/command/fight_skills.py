@@ -39,9 +39,9 @@ def too_big(ch: Creature, victim: Creature) -> bool:
 def skill_param(ch: Creature, skill_id: str, key: str) -> int:
     """Il numero `key` del blocco `params:` del YAML dell'abilita' `skill_id`; manca il file o la voce: `KeyError` con il nome."""
     skill = ch.srv.skill_manager.skills.get(skill_id)
-    if skill is None or key not in skill.params:
-        raise KeyError(f"{skill_id}: manca params.{key} nel file dell'abilita'")
-    return skill.params[key]
+    if skill is None:
+        raise KeyError(f"{skill_id}: manca l'abilita'")
+    return skill.param(key)
 
 
 def _learned(ch: Creature, skill_id: str) -> int:

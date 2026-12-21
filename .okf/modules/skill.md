@@ -39,6 +39,7 @@ per cio' che i dati non descrivono. Le magie con handler specifici sono in [/mod
   `SELF_NONO`, `IGNORE`, `CHAR_WORLD`, `OBJ_INV`, `OBJ_ROOM`, `OBJ_EQUIP`, `OBJ_WORLD`), `violent`, `element` (`fire`,`elec`,`cold`,`energy`,`acid`,`poison`,`blunt`,`pierce`,`slash`,`drain`),
   `saving`, `item_types` (`potion|scroll|wand|staff|ointment`; `[]`=nessuno), `effects`, `handler`, `object_handler`, `affects` (nomi degli effetti messi dall'handler, per messaggi di fine e `look`), `max_learn` (95).
 - Abilita': `action:` (sotto) oppure comando Python.
+- `params: {chiave: intero}`: i numeri propri della magia o abilita' (durate, soglie, margini, danni massimi); l'handler li legge con `LoaderSkill.param(chiave)` e i comandi con `skill_param` (`command/fight_skills.py`); chiave mancante = `KeyError` col nome, nessun valore di serie in Python. Restano in codice formule e dadi (`roll(level + 2, 8)`).
 - `messages`: chiave -> testo o `{lingua: testo}`; si usano come `skill:<id>.<chiave>`. Convenzioni: `cast.you/room`, `hit|miss|kill.you/victim/room`, `player.<k>/target.<k>/room.<k>`, `name`, `wear_off`.
   Traduzioni extra in `skills/<id>.<lingua>.yaml` (solo `messages`; skill o chiave ignota = avviso).
 - Livelli per classe possono arrivare anche dalla classe (`skills:` della classe, `character/classes/overlay.py::apply_skill_overlay`, solo `setdefault`).

@@ -39,3 +39,6 @@ messages:
   hole.room:
     it: '{target} viene inghiottito da un enorme buco nel terreno!'
     en: '{target} is sucked into a huge hole in the ground!'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  hole_level: 4
+  kill_factor: 12

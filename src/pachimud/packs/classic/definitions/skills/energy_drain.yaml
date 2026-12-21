@@ -60,3 +60,6 @@ messages:
   utterly:
     it: 'Il tuo incantesimo fallisce completamente.'
     en: 'Your spell fails utterly.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  alignment_loss: 200
+  kill_damage: 100

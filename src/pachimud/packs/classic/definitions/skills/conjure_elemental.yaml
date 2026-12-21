@@ -62,3 +62,5 @@ messages:
   refuses.room:
     it: '{target} dice ''Non ho nessuna intenzione di stare con quella folla, ma grazie del passaggio''.'
     en: '{target} says ''No way I''m hanging with that crowd, but thanks for the lift''.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  duration: 20

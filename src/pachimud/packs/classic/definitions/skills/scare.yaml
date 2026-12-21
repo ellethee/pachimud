@@ -19,3 +19,5 @@ messages:
   name:
     it: Spavento
     en: scare
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  max_level: 5

@@ -23,3 +23,5 @@ messages:
   target:
     it: Hai una sensazione di rettitudine!
     en: You have a righteous feeling!
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  duration: 24

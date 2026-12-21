@@ -50,3 +50,6 @@ messages:
   too_powerful:
     it: Sono troppo potenti per essere distrutti in questo modo.
     en: They are too powerful to destroy this way.
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  hp_base: 80
+  kill_factor: 12

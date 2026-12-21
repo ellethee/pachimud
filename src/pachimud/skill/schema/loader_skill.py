@@ -239,6 +239,12 @@ class LoaderSkill(BaseModel):
             raise ValueError("'dispellable' vuole almeno un effetto, in 'affects:' o fra gli 'effects' di tipo affect")
         return self
 
+    def param(self, key: str) -> int:
+        """Il numero `key` del blocco `params:`; se manca, `KeyError` col nome dell'abilita' (l'handler non ha un valore di serie)."""
+        if key not in self.params:
+            raise KeyError(f"{self.skill_id}: manca params.{key} nel file dell'abilita'")
+        return self.params[key]
+
     def affect_names(self) -> list[str]:
         """Gli effetti che la magia mette: quelli dichiarati in `affects` e quelli dei suoi `effects` di tipo `affect`."""
         named = [str(e["name"]) for e in self.effects if e.get("type") == "affect" and e.get("name")]

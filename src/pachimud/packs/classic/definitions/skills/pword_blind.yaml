@@ -25,3 +25,5 @@ messages:
   too_powerful:
     it: È troppo potente per essere accecato in questo modo.
     en: They are too powerful to blind this way.
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  max_hp: 100

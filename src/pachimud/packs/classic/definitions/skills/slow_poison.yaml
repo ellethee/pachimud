@@ -26,3 +26,5 @@ messages:
   room:
     it: '{target} sembra migliorare.'
     en: '{target} seems to improve.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  duration: 24

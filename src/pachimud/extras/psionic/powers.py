@@ -103,7 +103,7 @@ def cell_adjustment(skill: LoaderSkill, caster: Creature, victim: Creature, leve
         return
     _tell(skill, "start", caster)
     caster.room.echo(f"skill:{skill.skill_id}.trance", exclude=[caster], player=caster.name)
-    heal = skill.params["heal"]
+    heal = skill.param("heal")
     if caster.hit_points_current + heal > caster.hit_points_max:
         caster.hit_points_current = caster.hit_points_max
         _tell(skill, "full", caster)
@@ -113,7 +113,7 @@ def cell_adjustment(skill: LoaderSkill, caster: Creature, victim: Creature, leve
     if max_level(caster) < core_balance.levels.low_immortal:
         _tell(skill, "exhausted", caster)
         caster.room.echo(f"skill:{skill.skill_id}.exhausted.room", exclude=[caster], player=caster.name)
-        set_wait(caster, violence_pulses(caster) * skill.params["exhausted_wait"])
+        set_wait(caster, violence_pulses(caster) * skill.param("exhausted_wait"))
         caster.position = Position.STUNNED
 
 

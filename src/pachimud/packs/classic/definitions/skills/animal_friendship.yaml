@@ -46,3 +46,6 @@ messages:
   ignores:
     it: '{target} sembra ignorare i tuoi tentativi ammaliatori.'
     en: '{target} seems to ignore your charming attempts.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  cooldown: 24
+  duration: 36

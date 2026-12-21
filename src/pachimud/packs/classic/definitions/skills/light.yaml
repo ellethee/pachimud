@@ -27,3 +27,5 @@ messages:
   room:
     it: '{player} unisce gli indici ed improvvisamente appare {object}.'
     en: '{player} joins their index fingers and {object} suddenly appears.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  base_hours: 24

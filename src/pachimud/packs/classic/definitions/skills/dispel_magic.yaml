@@ -28,3 +28,5 @@ messages:
   nothing:
     it: Non ha nulla di magico.
     en: It has nothing magical about it.
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  strip_level: 45

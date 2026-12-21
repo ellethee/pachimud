@@ -50,8 +50,8 @@ def goodberry(skill: LoaderSkill, caster: Creature, target: Creature, level: int
 
 @spell_handler("light")
 def light(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Una palla di luce di `24 + level` ore tra le mani."""
-    obj = make_light_ball(24 + level)
+    """Una palla di luce di `base_hours + level` ore tra le mani."""
+    obj = make_light_ball(skill.param("base_hours") + level)
     caster.inventory.append(obj)
     _appears(skill, caster, obj)
 
@@ -191,14 +191,14 @@ def locate_object(skill: LoaderSkill, caster: Creature, word: str, level: int) -
 
 @object_handler("dispel_magic_object")
 def dispel_magic_object(skill: LoaderSkill, caster: Creature, obj: Object, level: int) -> None:
-    """`dispel magic` su un oggetto magico o benedetto: perde `INVISIBLE` e `BLESS`; dal livello 45 anche `MAGIC` e tutti
+    """`dispel magic` su un oggetto magico o benedetto: perde `INVISIBLE` e `BLESS`; dal livello `strip_level` anche `MAGIC` e tutti
     i suoi `affects`; da quello degli immortali anche `GLOW`, `HUM` e gli `ANTI_*` di allineamento. Altrimenti non ha nulla di magico."""
     flags = {f.upper() for f in obj.extra_flags}
     if not flags & {"MAGIC", "BLESS"}:
         caster.message(caster.t(f"skill:{skill.skill_id}.nothing", object=obj.short_description))
         return
     gone = {"INVISIBLE", "BLESS"}
-    if level >= 45:
+    if level >= skill.param("strip_level"):
         gone.add("MAGIC")
         obj.overrides["affects"] = {}
     if level >= balance.levels.low_immortal:

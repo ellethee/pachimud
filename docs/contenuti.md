@@ -116,7 +116,7 @@ withers_in_sun: false   # `sunray` le fa il danno pieno, anche col tiro salvezza
 
 ### I numeri di un handler
 
-Una magia con un `handler:` puo' dargli dei numeri (costi, dadi, soglie) in `params:`; l'handler li legge da `skill.params`. Cosi' due magie che
+Una magia con un `handler:` puo' dargli dei numeri (costi, dadi, soglie) in `params:`; l'handler li legge con `skill.param("chiave")` (se la chiave manca, `KeyError` col nome della magia: l'handler non ha valori di serie). Cosi' due magie che
 cambiano solo per i numeri usano lo stesso codice (`absorb souls` e `absorb souls major` del negromante):
 
 ```yaml

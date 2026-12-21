@@ -85,7 +85,7 @@ def _fail(skill: LoaderSkill, caster: Creature, victim: Creature) -> None:
     """Chi ha solo classi con la capacita' `arcane` (mago, stregone) a volte la scampa; altrimenti la vittima resiste e,
     se e' un mob, odia chi ha lanciato e lo attacca (se dorme, una volta su due)."""
 
-    if only_ability(caster, "arcane") and randint(1, 100) > 50:
+    if only_ability(caster, "arcane") and randint(1, 100) > skill.param("arcane_save"):
         return
     victim.message(victim.t(f"skill:{skill.skill_id}.resisted", caster=caster.name))
     if victim.is_mob:
@@ -106,7 +106,7 @@ def _wrong_kind(kind: str, victim: Creature) -> str | None:
 
 def charm(skill: LoaderSkill, caster: Creature, victim: Creature, level: int, kind: str = "person") -> None:
     """Fascino su persone, mostri o vegetali, secondo `kind`: il bersaglio segue chi lancia
-    per `follow_time` tick, se non ha troppi seguaci e non resiste (le piante si incantano fino a 10 livelli sopra, gli altri 3); chi e'
+    per `follow_time` tick, se non ha troppi seguaci e non resiste (`level_margin` livelli sopra chi lancia: 10 per le piante, 3 per gli altri); chi e'
     immune al fascino o alle armi (`weapon_immunity`) resiste sempre."""
 
     def say(key: str, **params: str) -> None:
@@ -123,7 +123,7 @@ def charm(skill: LoaderSkill, caster: Creature, victim: Creature, level: int, ki
         say("circle")
     elif (wrong := _wrong_kind(kind, victim)) is not None:
         say(wrong)
-    elif max_level(victim) > max_level(caster) + (10 if kind == "veggie" else 3):
+    elif max_level(victim) > max_level(caster) + skill.param("level_margin"):
         _fail(skill, caster, victim)
     elif too_many_followers(caster):
         say("too_many")
@@ -187,12 +187,12 @@ def _susceptible(victim: Creature) -> bool:
 
 
 ANIMAL_FRIENDSHIP = "ANIMAL_FRIENDSHIP"
-"""L'effetto che `animal friendship` mette a chi lancia (una volta ogni 24 tick) e all'animale (36 tick, `CHARM`)."""
+"""L'effetto che `animal friendship` mette a chi lancia (una volta ogni `cooldown` tick) e all'animale (`duration` tick, `CHARM`)."""
 
 
 def animal_friendship(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -> None:
-    """Un animale neutrale, con al massimo `4 * livello` punti ferita, segue chi lancia per 36 tick
-    (una volta ogni 24); perde `AGGRESSIVE` e diventa fermo."""
+    """Un animale neutrale, con al massimo `4 * livello` punti ferita, segue chi lancia per `duration` tick
+    (una volta ogni `cooldown`); perde `AGGRESSIVE` e diventa fermo."""
 
     def say(key: str, **params: str) -> None:
         caster.message(caster.t(f"skill:{skill.skill_id}.{key}", target=victim.name, **params))
@@ -214,7 +214,7 @@ def animal_friendship(skill: LoaderSkill, caster: Creature, victim: Creature, le
         if victim.following is not None:
             stop_follower(victim)
         victim.follow(caster)
-        apply_affect(caster, ANIMAL_FRIENDSHIP, 24, {})
-        apply_affect(victim, CHARM, 36, {})
+        apply_affect(caster, ANIMAL_FRIENDSHIP, skill.param("cooldown"), {})
+        apply_affect(victim, CHARM, skill.param("duration"), {})
         if is_mob(victim):
             victim.flags[:] = [f for f in victim.flags if f.upper() != "AGGRESSIVE"] + ["sentinel"]

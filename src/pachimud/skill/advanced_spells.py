@@ -143,8 +143,8 @@ def light_dart(skill: LoaderSkill, caster: Creature, target: Creature, level: in
 
 @spell_handler("green_slime")
 def green_slime(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """`melma verde`: `pf_attuali/10` danni, da 10 a 1.000, dimezzati col tiro salvezza contro incantesimi."""
-    dam = min(1000, max(10, target.hit_points_current // 10))
+    """`melma verde`: `pf_attuali/hp_divisor` danni, da `min_damage` a `max_damage`, dimezzati col tiro salvezza contro incantesimi."""
+    dam = min(skill.param("max_damage"), max(skill.param("min_damage"), target.hit_points_current // skill.param("hp_divisor")))
     damage(caster, target, dam >> 1 if saves_spell(target, "spell") else dam, skill)
 
 

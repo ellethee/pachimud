@@ -19,3 +19,7 @@ messages:
   name:
     it: Melma verde
     en: green slime
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  min_damage: 10
+  max_damage: 1000
+  hp_divisor: 10

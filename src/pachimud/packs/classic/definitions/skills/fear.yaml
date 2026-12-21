@@ -23,3 +23,5 @@ messages:
   resisted:
     it: Ti senti spaventato, ma l'effetto svanisce.
     en: You feel afraid, but the effect fades.
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  level_margin: 2

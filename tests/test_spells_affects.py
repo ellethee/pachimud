@@ -154,3 +154,41 @@ def test_pword_blind_e_fly_group(fake_world: Any) -> None:
     assert not c.is_affected("BLIND")
     run_effects(spell("fly_group"), a, a, 20)
     assert a.affects["FLYING"] == 23
+
+
+def test_i_numeri_delle_magie_stanno_nei_params_del_yaml(fake_world: Any, monkeypatch: Any) -> None:
+    """Soglie, margini e durate di `scare`, `pword_blind` e `slow_poison` non sono nel codice: cambiando il `params:` cambia la magia."""
+    from pachimud.skill import builtin_handlers
+
+    world, room, _ = fake_world
+    a, b = two(world, room)
+    fled: list[Any] = []
+    monkeypatch.setattr(builtin_handlers, "flee", lambda who: fled.append(who) or True)
+    scare = spell("scare")
+    b.set_class_level("mage", 6)
+    run_effects(scare, a, b, 20)
+    assert fled == []
+    scare.params["max_level"] = 6
+    run_effects(scare, a, b, 20)
+    assert fled == [b]
+    b.hit_points_max = 100
+    blind = spell("pword_blind")
+    blind.params["max_hp"] = 99
+    run_effects(blind, a, b, 20)
+    assert not b.is_affected("BLIND")
+
+
+def test_ogni_magia_con_numeri_li_dichiara_nei_params() -> None:
+    """Le chiavi che gli handler leggono con `LoaderSkill.param` esistono nei YAML di serie: senza, la magia solleverebbe `KeyError`."""
+    from fakes import stock_skills
+
+    attese = {"harm": {"max_damage"}, "pword_kill": {"hp_base", "kill_factor"}, "earthquake": {"hole_level", "kill_factor"}, "slow_poison": {"duration"},
+              "fear": {"level_margin"}, "scare": {"max_level"}, "pword_blind": {"max_hp"}, "protection_from_evil_group": {"duration"},
+              "energy_drain": {"alignment_loss", "kill_damage"}, "animal_friendship": {"cooldown", "duration"},
+              "charm_person": {"level_margin", "arcane_save"}, "charm_monster": {"level_margin", "arcane_save"}, "charm_veggie": {"level_margin", "arcane_save"},
+              "conjure_elemental": {"duration"}, "golem": {"extra_attack_level"}, "light": {"base_hours"}, "dispel_magic": {"strip_level"},
+              "green_slime": {"min_damage", "max_damage", "hp_divisor"}}
+    skills = stock_skills()
+    for sid, keys in attese.items():
+        assert keys <= set(skills[sid].params), sid
+    assert skills["charm_veggie"].param("level_margin") > skills["charm_person"].param("level_margin")
