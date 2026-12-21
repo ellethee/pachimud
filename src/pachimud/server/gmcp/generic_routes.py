@@ -2,7 +2,7 @@
 
 from typing import Any, Callable
 
-from . import items, schemas
+from . import effects, items, schemas, skills
 from .dispatcher import gmcp_router
 from .state import STATE_PACKAGES
 
@@ -55,3 +55,17 @@ def handle_equipment_get(player: Any, data: schemas.GMCPBaseModel) -> None:
     """Il client chiede cio' che indossa: `Char.Equipment.List`."""
     if _logged_in(player):
         items.send_equipment(player, force=True)
+
+
+@gmcp_router.route("Char.Effects.Get", schemas.GMCPBaseModel)
+def handle_effects_get(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede gli effetti attivi: `Char.Effects.List`."""
+    if _logged_in(player):
+        effects.send_effects(player, force=True)
+
+
+@gmcp_router.route("Char.Skills.Get", schemas.SkillsGet)
+def handle_skills_get(player: Any, data: schemas.SkillsGet) -> None:
+    """Il client chiede i gruppi, l'elenco o la scheda delle sue abilita' (`skills.reply`)."""
+    if _logged_in(player):
+        skills.reply(player, data.group, data.name)

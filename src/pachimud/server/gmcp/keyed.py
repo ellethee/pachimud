@@ -5,7 +5,7 @@ Al primo invio, e a ogni richiesta del client, parte `<Pacchetto>.List` con tutt
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Callable
 
 if TYPE_CHECKING:
     from pachimud.server.player import Player
@@ -40,3 +40,18 @@ def send_list(
     for name, changed in zip(("Add", "Update", "Remove"), diff(old, rows)):
         for row in changed:
             player.send_gmcp(f"{package}.{name}", {**head, row_field: row} if row_field else row)
+
+
+LISTS: dict[str, Callable[[Player], None]] = {}
+"""Le liste del giro periodico: il pacchetto (il client deve aver chiesto la sua `.List`) -> come si manda. Ognuna si iscrive da se'."""
+
+
+def sync_lists(player: Player) -> None:
+    """Il giro periodico delle liste: a chi le ha chiesto manda le differenze; a chi non le vuole piu' toglie quanto ricordava (se le richiede,
+    riparte la lista intera)."""
+    for package, send in LISTS.items():
+        if player.wants(f"{package}.List"):
+            send(player)
+        else:
+            for key in [k for k in player.gmcp_sent if k.startswith(package)]:
+                del player.gmcp_sent[key]

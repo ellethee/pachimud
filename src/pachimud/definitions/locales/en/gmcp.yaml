@@ -31,3 +31,6 @@ gmcp:
     eyes: "Eyes"
     face: "Face"
     loaded: "Loaded ammunition"
+  skill_group:
+    spell: "Spells"
+    skill: "Skills"

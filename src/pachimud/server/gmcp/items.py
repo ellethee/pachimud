@@ -10,7 +10,7 @@ giocatore vede (`invisible`, `evil`, `magic`, `reforged`, `glow`, `hum`)."""
 from __future__ import annotations
 
 from itertools import count
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 from weakref import WeakKeyDictionary
 
 from pachimud.character import equipment
@@ -19,7 +19,7 @@ from pachimud.character.look import object_mark_ids
 from pachimud.common.helpers.local_text import text_for
 from pachimud.object.enums import ObjectWearPosition as P
 
-from .keyed import Rows, send_list
+from .keyed import LISTS, Rows, send_list
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -151,19 +151,7 @@ def send_items(player: Player) -> None:
     send_room(player)
 
 
-SYNCED: dict[str, Callable[[Player], None]] = {"Char.Items": send_items, "Char.Equipment": send_equipment}
-"""Le liste del giro periodico: il pacchetto (il client deve aver chiesto la sua `.List`) -> come si manda."""
-
-
-def sync(player: Player) -> None:
-    """Il giro periodico delle liste: a chi le ha chiesto manda le differenze; a chi non le vuole piu' toglie quanto ricordava (se le richiede,
-    riparte la lista intera)."""
-    for package, send in SYNCED.items():
-        if player.wants(f"{package}.List"):
-            send(player)
-        else:
-            for key in [k for k in player.gmcp_sent if k.startswith(package)]:
-                del player.gmcp_sent[key]
+LISTS["Char.Items"], LISTS["Char.Equipment"] = send_items, send_equipment
 
 
 def shop_list(keeper: Creature, viewer: Creature, goods: list[tuple[Object, int]]) -> dict[str, Any]:

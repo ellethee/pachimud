@@ -22,7 +22,7 @@ per cio' che i dati non descrivono. Le magie con handler specifici sono in [/mod
 | file | ruolo | simboli |
 |---|---|---|
 | `skill/schema/loader_skill.py` | modello Pydantic del YAML | `LoaderSkill` (`title`, `names`, `message`), `SkillAction`, `ActionStep`, `ActionCheck`, `STEP_FIELDS` |
-| `skill/manager.py` | carica a strati, traduzioni, ricerca per nome | `SkillManager.load_skills/load_translations/find/affect_skill` |
+| `skill/manager.py` | carica a strati, traduzioni, ricerca per nome | `SkillManager.load_skills/load_translations/find/known/affect_skill` |
 | `skill/casting.py` | comando `cast`/`recall`/`mind` | `cast`, `_may_cast`, `_cast_target`, `_concentrate`, `mana_cost`, `cast_level`, `spell_level`, `spell_fail_max`, `find_spell`, `must_recall`, `say_spell`, `cast_for_trigger` (MPCAST), `_start_fight_after_cast` |
 | `skill/effects.py` | esecutore degli `effects:` | `run_effects`, `_EFFECTS`, `_OBJECT_EFFECTS`, `run_object_effects`, `apply_affect`, `revert_affect`, `heat_blind`, `_blocks_effect` |
 | `skill/handlers.py` | hook Python delle magie | `@spell_handler`, `@object_handler`, `run_handler`, `run_object_handler`, `resolve_handler`, `load_builtin_handlers`, `CAST_WORD`, `CAST_REST` |

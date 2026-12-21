@@ -128,3 +128,10 @@ class ItemsContents(GMCPBaseModel):
     """`Char.Items.Contents <id>`: il client manda il numero di un contenitore (come numero o come stringa); arriva come `value`."""
 
     value: int = Field(..., description="Il `id` del contenitore")
+
+
+class SkillsGet(GMCPBaseModel):
+    """`Char.Skills.Get`: senza campi i gruppi, con `group` l'elenco, con `group` e `name` la scheda di una voce."""
+
+    group: str | None = Field(default=None, description="Il gruppo (`spell` o `skill`)")
+    name: str | None = Field(default=None, description="Il nome o l'id della voce")

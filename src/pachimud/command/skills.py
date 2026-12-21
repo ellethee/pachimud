@@ -109,8 +109,7 @@ def skills_cmd(character: Character, *_: str) -> None:
     if not character.player:
         return
     manager = character.srv.skill_manager
-    known = [manager.skills[s] for s in character.known_skill_ids if s in manager.skills]
-    known += [manager.skills[s] for s in character.skill_percentages if s in manager.skills and s not in character.known_skill_ids]
+    known = manager.known(character)
     if not known:
         character.message(character.t("commands.skills.skills.errors.none"))
         return

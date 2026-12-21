@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from logging import getLogger
+from typing import TYPE_CHECKING
 
 import yaml
 
@@ -9,6 +10,9 @@ from pachimud.character.classes.overlay import apply_skill_overlay, load_class_o
 from pachimud.config.layers import load_layered
 from pachimud.server.base_manager import BaseManager
 from pachimud.skill.schema.loader_skill import LoaderSkill
+
+if TYPE_CHECKING:
+    from pachimud.character.character import Character
 
 log = getLogger(__name__)
 
@@ -67,3 +71,8 @@ class SkillManager(BaseManager):
     def affect_skill(self, name: str) -> LoaderSkill | None:
         """La magia che mette l'effetto `name` (per i messaggi di fine)."""
         return next((s for s in self.skills.values() if name in s.affects or any(e.get("name") == name for e in s.effects)), None)
+
+    def known(self, character: "Character") -> list[LoaderSkill]:
+        """Le voci che `character` conosce (imparate o con una percentuale), come le elenca `skills`; l'ordine e' quello in cui le ha."""
+        known = [self.skills[s] for s in character.known_skill_ids if s in self.skills]
+        return known + [self.skills[s] for s in character.skill_percentages if s in self.skills and s not in character.known_skill_ids]
