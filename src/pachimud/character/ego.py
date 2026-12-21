@@ -23,7 +23,7 @@ def ego_clash(ch: Creature, item: Object, bonus: int = 0) -> int:
         return 1 if item.proto.object_type not in balance.character.no_ego_types else 0
     obj_ego = (50000 if obj_ego < 0 else obj_ego) // 500
     extra = flags(item, extra=True)
-    if ("ANTI_GOOD" in extra or "ANTI_EVIL" in extra) and -350 < ch.alignment < 350:  # solo i neutrali
+    if ("ANTI_GOOD" in extra or "ANTI_EVIL" in extra) and balance.alignment.evil < ch.alignment < balance.alignment.good:  # solo i neutrali
         obj_ego += obj_ego // 4
     if not is_player(ch):
         p_ego = 10000

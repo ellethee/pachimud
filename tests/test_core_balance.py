@@ -242,3 +242,12 @@ def test_durata_del_fascino_e_dello_studio_vengono_dal_bilanciamento() -> None:
     assert charm_duration(NS(charisma=12), 6) == 48 and charm_duration(NS(charisma=12), 0) == 24 * 18
     assert balance.skills.study_levels == [40, 45]
     assert [sum(level > step for step in balance.skills.study_levels) for level in (40, 41, 45, 46)] == [0, 1, 1, 2]
+
+
+def test_i_valori_di_partenza_del_personaggio_vengono_dal_bilanciamento() -> None:
+    """Monete, esperienza, massimali di ripiego, perdita di livello e fame/sete iniziali stanno in `balance.character`."""
+    rules = balance.character
+    assert (rules.start_gold, rules.start_experience, rules.level_loss_divisor) == (150, 1, 16)
+    assert (rules.start_hit_points, rules.start_mana, rules.start_move) == (20, 100, 100)
+    ch = Character(name="x", account_id=1)
+    assert ch.hunger == ch.thirst == rules.max_condition

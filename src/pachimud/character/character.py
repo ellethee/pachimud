@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from logging import getLogger
 from typing import TYPE_CHECKING, Any, ClassVar, Self
 
+from pachimud.config.balance import balance
 from pachimud.account.models import Account
 from pachimud.character.classes.base_class import BaseClass
 from pachimud.character.creation import (
@@ -114,11 +115,11 @@ class Character(Creature):
     preferences: list[str] = field(default_factory=list)
     """Nomi delle preferenze (`PRF_*`) accese, una stringa per ciascuna. I canali spenti si
     salvano col nome `no*` (`notell`, `noshout`, ...)."""
-    hunger: int = 24
-    thirst: int = 24
+    hunger: int = field(default_factory=lambda: balance.character.max_condition)
+    thirst: int = field(default_factory=lambda: balance.character.max_condition)
     full: int = 100
     drunk: int = 0
-    """Condizioni `HUNGER/THIRST/DRUNK`: `hunger`/`thirst` partono a 24 e scendono di un punto
+    """Condizioni `HUNGER/THIRST/DRUNK`: `hunger`/`thirst` partono a `balance.character.max_condition` e scendono di un punto
     a ogni tick di rigenerazione, `drunk` parte sobrio a 0. `-1` = la condizione non cambia mai."""
     speaks: str = "common"
     """Lingua parlata: quella della razza alla creazione."""
@@ -380,7 +381,7 @@ class Character(Creature):
 
         starting_language(character, race.default_language)
         character.skill_percentages.update(starting_skills(race, player_classes))
-        character.gold, character.experience = 150, 1  # in partenza: 150 monete e 1 punto esperienza
+        character.gold, character.experience = balance.character.start_gold, balance.character.start_experience
         # `advance_level` per ogni classe, prima di tirare i punteggi (saggezza ancora a 0: bonus 0, quindi 2 sessioni
         # in tutto per una classe; senza, un personaggio nuovo non potrebbe praticare nulla fino al livello 2).
         n = len(classes)

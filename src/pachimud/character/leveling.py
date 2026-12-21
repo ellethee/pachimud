@@ -121,7 +121,7 @@ def gain_level(character: Character, class_id: str) -> bool:
     character.message(character.t("leveling.raise_level"))
     advance_level(character, class_id)
     set_title(character)
-    if max_level(character) >= 41:  # GENERALE D'ARMATA: un personaggio del profilo arriva alla categoria Adepto (41-50)
+    if max_level(character) >= balance.levels.adept:  # GENERALE D'ARMATA: un personaggio del profilo arriva alla categoria Adepto
 
         objectives.once(character, "adept_characters")
         if not character.trigger_vars.get("deaths"):  # SOPRAVVISSUTO: mai morto prima di arrivarci
@@ -129,7 +129,7 @@ def gain_level(character: Character, class_id: str) -> bool:
         combo = frozenset(character.levels)
         if combo in combos.PARTICULAR:  # SPERIMENTATORE: combo particolare portata all'adepto
             objectives.once(character, "combos_completed", f"{character.name}:{'+'.join(sorted(combo))}")
-        if max_level(character) >= 50 and len(levels_with(character.levels, classes_of(character), "pure")) == len(combo) and not character.trigger_vars.get("hasted"):  # DURO E PURO
+        if max_level(character) >= balance.levels.max_mortal and len(levels_with(character.levels, classes_of(character), "pure")) == len(combo) and not character.trigger_vars.get("hasted"):  # DURO E PURO
             objectives.once(character, "pure_fifties")
     return True
 
@@ -162,11 +162,11 @@ def lose_level(character: Character, class_id: str) -> None:
 
 
 def death_level_loss(character: Character) -> None:
-    """Chi ha meno di un sedicesimo dell'esperienza del livello che ha perde un livello in
+    """Chi ha meno di `1 / balance.character.level_loss_divisor` dell'esperienza del livello che ha perde un livello in
     quella classe; chi ci va vicino con la prossima morte e' avvisato (da chiamare prima e dopo la perdita di esperienza)."""
     for cid in classes_owned(character):
         level = character.levels[cid]
-        floor = (exp_for(character, cid, level) or 0) // 16
+        floor = (exp_for(character, cid, level) or 0) // balance.character.level_loss_divisor
         if level > 1 and character.experience < floor:
             lose_level(character, cid)
             character.message(character.t("leveling.level_lost"))
@@ -176,7 +176,7 @@ def death_warning(character: Character) -> None:
     """Avvisa se la prossima morte costera' un livello, e quanta esperienza serve per evitarlo."""
     for cid in classes_owned(character):
         level = character.levels[cid]
-        floor = (exp_for(character, cid, level) or 0) // 16
+        floor = (exp_for(character, cid, level) or 0) // balance.character.level_loss_divisor
         if level > 1 and character.experience < floor:
             character.message(character.t("leveling.death_warning", exp=floor - character.experience))
 

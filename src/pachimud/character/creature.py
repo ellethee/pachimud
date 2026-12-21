@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, TypeGuard, cast
 
+from pachimud.config.balance import balance
 from pachimud.character.body import random_body
 from pachimud.character.classes.base_class import BaseClass
 from pachimud.database.syncable_class import Syncable
@@ -155,11 +156,11 @@ class Creature(Syncable):
 
             starting_language(self, race.default_language)  # un personaggio creato prima delle lingue
         if not self.hit_points_max:
-            self.hit_points_max = self.hit_points_current = 20
+            self.hit_points_max = self.hit_points_current = balance.character.start_hit_points
         if not self.mana_max:
-            self.mana_max = self.mana_current = 100
+            self.mana_max = self.mana_current = balance.character.start_mana
         if not self.move_max:
-            self.move_max = self.move_current = 100
+            self.move_max = self.move_current = balance.character.start_move
 
     @property
     def race_def(self) -> "BaseRace | None":

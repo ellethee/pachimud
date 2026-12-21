@@ -35,6 +35,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- In `character/`: monete, esperienza e massimali di partenza (`character.start_*`), il sedicesimo di esperienza sotto cui si perde un livello
+  (`character.level_loss_divisor`), fame e sete iniziali (`max_condition`) e le soglie di allineamento di ego e oggetti `ANTI_*` (`alignment.good`/`evil`,
+  prima 350/-350) vengono da `tables/balance.yaml`; gli obiettivi di livello usano `levels.adept` e `levels.max_mortal`.
 - In `skill/`: la durata del fascino (`skills.follow_ticks`, `follow_charisma`, `follow_fallback`, in un'unica funzione `followers.charm_duration`
   prima ripetuta in due punti), i livelli di studio (`skills.study_levels`) e le soglie di allineamento (`alignment.good`/`evil`) e di grado
   (`levels.max_mortal`, `levels.saint`) che erano 350, -350, 51 e 53. `learn_from_mistake(ch, skill_id)` ora ha `cap` facoltativo: senza, vale solo il

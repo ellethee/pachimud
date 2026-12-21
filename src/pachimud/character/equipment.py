@@ -13,6 +13,7 @@ from pachimud.character.ability_tables import AbilityTables
 from pachimud.character.classes.abilities import classes_of, has_ability
 from pachimud.character.enums import Sex
 from pachimud.character.saving import is_immortal, max_level
+from pachimud.config.balance import balance
 from pachimud.config import tables
 from pachimud.content.flags import ALIASES as FLAG_ALIASES
 from pachimud.object.enums import ObjectWearPosition as P
@@ -178,8 +179,8 @@ def restriction(ch: Creature, item: Object) -> str | None:
 def aligned(ch: Creature, item: Object) -> bool:
     """L'oggetto non e' contro l'allineamento di `ch` (gli immortali passano sempre)."""
     extra = flags(item, extra=True)
-    clash = ("ANTI_GOOD" in extra and ch.alignment >= 350) or ("ANTI_EVIL" in extra and ch.alignment <= -350) or (
-        "ANTI_NEUTRAL" in extra and -350 < ch.alignment < 350)
+    clash = ("ANTI_GOOD" in extra and ch.alignment >= balance.alignment.good) or ("ANTI_EVIL" in extra and ch.alignment <= balance.alignment.evil) or (
+        "ANTI_NEUTRAL" in extra and balance.alignment.evil < ch.alignment < balance.alignment.good)
     return is_immortal(ch) or not clash
 
 

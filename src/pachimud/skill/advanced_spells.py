@@ -172,7 +172,7 @@ def heroes_feast(skill: LoaderSkill, caster: Creature, target: Creature, level: 
         if who.position <= Position.SLEEPING:
             continue
         if isinstance(who, Character):
-            who.hunger = who.thirst = 24
+            who.hunger = who.thirst = balance.character.max_condition
         who.move_current = who.move_max
         _tell(skill, "feast", who)
 

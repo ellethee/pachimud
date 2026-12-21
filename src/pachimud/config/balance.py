@@ -90,6 +90,18 @@ class CharacterSection(BaseModel):
     """Oltre questa percentuale il maestro non insegna piu': si migliora solo usando l'abilita'."""
     default_language_percent: int = Field(ge=1, le=100)
     """La lingua della razza si conosce a questa percentuale fin dall'inizio."""
+    start_gold: int = Field(ge=0)
+    """Le monete di un personaggio appena creato."""
+    start_experience: int = Field(ge=0)
+    """I punti esperienza di un personaggio appena creato."""
+    start_hit_points: int = Field(ge=1)
+    """I punti ferita di chi li ha a zero (personaggio salvato senza massimali)."""
+    start_mana: int = Field(ge=1)
+    """Il mana di chi lo ha a zero."""
+    start_move: int = Field(ge=1)
+    """Il movimento di chi lo ha a zero."""
+    level_loss_divisor: int = Field(ge=1)
+    """Chi ha meno di `1 / level_loss_divisor` dell'esperienza del suo livello in una classe perde quel livello."""
     max_condition: int = Field(ge=1)
     """`hunger`/`thirst` vanno da 0 a questo valore (`-1` non cambia mai)."""
     pkill_min_level: int = Field(ge=1)

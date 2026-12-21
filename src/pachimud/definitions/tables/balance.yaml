@@ -99,6 +99,12 @@ character:
   max_practices: 100
   learned_by_practice: 60
   default_language_percent: 95
+  start_gold: 150
+  start_experience: 1
+  start_hit_points: 20
+  start_mana: 100
+  start_move: 100
+  level_loss_divisor: 16
   max_condition: 24
   pkill_min_level: 11
   poison_damage: 2

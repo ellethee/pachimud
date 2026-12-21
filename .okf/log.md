@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: `character/` reads start gold/experience/maximums, the level-loss divisor, initial hunger/thirst, `ANTI_*` and ego alignment thresholds and the adept/max-mortal levels from `balance` (modules/config.md, character.md).
 * **Update**: `skill/` reads the charm duration (`balance.skills.follow_*`, one `charm_duration` in `skill/followers.py`), the study steps (`skills.study_levels`), alignment and rank thresholds from `balance`; `learn_from_mistake` takes an optional `cap` (modules/config.md, skill.md).
 * **Update**: the numeric rules of `fight/` (position hit-point thresholds, `learn_from_mistake` caps, group exp bonus/window/level gap, berserk, exp penalty level, fixed breath minimum/cost, corpse ticks) and the adept level 41 (eight places) moved to `balance.combat`/`balance.objects`/`balance.levels.adept` and `tables/progression.yaml` (modules/config.md, character.md).
 * **Update**: the fixed combat maps (`ELEMENTS`/`ATTACK_ELEMENTS` of `fight/immunity.py`, breath protections and object damage, `PEACEFUL_DAMAGE`, trap damage kinds, `_NO_EGO_TYPES`) moved to `balance.combat` and `balance.character.no_ego_types`; `validate` checks the names (modules/config.md).
