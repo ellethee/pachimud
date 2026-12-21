@@ -19,7 +19,7 @@ sources:
 ## Comandi
 | comando | cosa fa | implementazione |
 |---|---|---|
-| `serve [CFG_PATH]` (default `pachimud.yaml`) | avvia il server; esce 0 / 1 / 75; prima di caricare il mondo controlla il database (`doctor.schema_problem`): file SQLite che non c'e' (non lo crea), vuoto o con uno schema di un'altra versione fermano l'avvio con una riga e l'uscita 1 | `run_server`, `serve` |
+| `serve [CFG_PATH]` (default `pachimud.yaml`) | avvia il server; esce 0 / 1 / 75; prima di caricare il mondo controlla il database (`doctor.schema_problem`): file SQLite che non c'e' (non lo crea), vuoto o con uno schema di un'altra versione fermano l'avvio con una riga e l'uscita 1, come una `start_room` la cui zona non si carica (`ConfigError`) | `run_server`, `serve` |
 | `db init` | crea le tabelle su DB vuoto e lo segna `head` | `database/migrate.py::init` |
 | `db upgrade` | alembic `upgrade head` + tabelle `ext_*` mancanti | `migrate.upgrade` |
 | `db copy SOURCE [--replace]` | copia account/personaggi da SQLite/URL al DB di cfg | `database/transfer.py::copy` |

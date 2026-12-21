@@ -154,3 +154,13 @@ def test_serve_su_un_database_vuoto_si_ferma_con_una_riga(tmp_path: Path) -> Non
     code = "import sys; sys.argv = ['pachimud', 'serve', '--cfg-path', sys.argv[1]]; from pachimud import cli; cli()"
     done = subprocess.run([sys.executable, "-c", code, str(path)], capture_output=True, text=True, timeout=120, check=False)
     assert done.returncode == 1 and "db init" in done.stderr and "Traceback" not in done.stderr
+
+
+def test_serve_senza_la_stanza_iniziale_si_ferma_con_una_riga(tmp_path: Path) -> None:
+    """Il mondo non ha `start_room`: una riga che rimanda a `pachimud new world`, non il traceback dell'avvio."""
+    path = cfg_file(tmp_path, start_room=999999)
+    migrate.init(load_pachimud_config(path).database_url)
+    code = "import sys; sys.argv = ['pachimud', 'serve', '--cfg-path', sys.argv[1]]; from pachimud import cli; cli()"
+    done = subprocess.run([sys.executable, "-c", code, str(path)], capture_output=True, text=True, timeout=120, check=False)
+    assert done.returncode == 1 and "new world" in done.stderr and "Traceback" not in done.stderr
+

@@ -93,7 +93,8 @@ async def run_server(cfg_path: str) -> int:
     await pymud_server.room_store.load()  # prima delle zone: le stanze `SAVE_ROOM` ritrovano i loro oggetti
     await emit_async("startup", pymud_server)  # estensioni: lavori una tantum all'avvio (anche asincroni: un errore e' loggato e non ferma l'avvio)
     if pymud_server.zone_manager.load_zone_by_room(pymud_server.cfg.start_room) is None:
-        raise RuntimeError(f"La zona della stanza iniziale {pymud_server.cfg.start_room} non si e' caricata: vedi il log sopra. Se non hai ancora un mondo, `pachimud new world` ne crea uno di tre stanze.")
+        await pymud_server.engine.dispose()
+        raise ConfigError(f"la zona della stanza iniziale {pymud_server.cfg.start_room} non si e' caricata: vedi il log sopra. Se non hai ancora un mondo, `pachimud new world` ne crea uno di tre stanze.")
     if pymud_server.cfg.performance.gc_freeze:
         gc.collect()  # prima dei clienti: la raccolta grande si paga ora, non a metà di una partita
         gc.freeze()  # definizioni e mondo iniziale non si scandiscono piu' a ogni raccolta (docs/prestazioni.md)
