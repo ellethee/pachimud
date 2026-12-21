@@ -36,7 +36,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 | `preferences.py` | impostazioni `imposto` nella lista `preferences` | `FLAGS`, `is_on`, `set_on`, `flee_percent`, `flees_now` |
 | `prompt.py` | prompt a maschera (`%h`...) | `expand`, `mask_for`, `PRESETS`, `DEFAULT`; token estendibili da `hooks.PROMPT_TOKENS` |
 | `speech.py` | lingue `lang_<nome>` come skill | `understands`, `spoken`, `language_tag`, `starting_language` |
-| `look.py`, `compose.py` | come si vede una creatura; messaggi a folla composti una volta per lingua | `room_lines`, `affect_lines`, `Composed.text` |
+| `look.py`, `compose.py` | come si vede una creatura; messaggi a folla composti una volta per lingua | `room_lines`, `affect_lines`, `object_mark_ids` (i marcatori di un oggetto, usati anche dal GMCP), `Composed.text` |
 | `light.py`, `soundproof.py`, `entry_rules.py`, `riding.py`, `control.py` | luce/buio, silenzio, flag di stanza all'ingresso, cavalcare, `switch` degli immortali | `is_dark`, `check_soundproof`, `apply_entry_rules`, `ride_check`, `take_control`/`release_control` |
 | `body.py`, `carry.py`, `category.py`, `ego.py`, `hides.py`, `banking.py`, `liquids.py` | altezza/peso/eta', capacita' di trasporto, categoria di `who`, scontro d'ego, pelli di `tan`, costi bancari, liquidi (`tables/liquids.yaml`) | |
 | `world.py` | solo tipo `World` (= `PachimudServer`) per `Creature.srv` | |

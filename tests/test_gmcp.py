@@ -3,6 +3,7 @@
 import asyncio
 from typing import Any
 from fakes import NS as SimpleNamespace
+from gmcp_helpers import make_player as _player
 
 
 from pachimud.server.gmcp import gmcp_router
@@ -120,48 +121,15 @@ def test_ping_si_risponde_e_il_keepalive_si_accetta() -> None:
     assert sent == [("Core.Ping", None), ("Core.Ping", None)]
 
 
-class _Writer:
-    """Un writer che ricorda i pacchetti GMCP inviati."""
-
-    def __init__(self) -> None:
-        self.sent: list[tuple[str, object]] = []
-
-    def send_gmcp(self, package: str, data: object) -> None:
-        self.sent.append((package, data))
-
-
-def _player():
-    """Un Player senza connessione, con un personaggio in una stanza e il writer di prova."""
-    from pachimud.character.character import Character
-    from pachimud.server.player import Player
-    from pachimud.zone.room.enums import SectorType
-    from pachimud.zone.room.room import Room
-    from pachimud.zone.zone import Zone
-
-    room = Room(vnum=1, name="Piazza", sector_type=SectorType.CITY, zone=Zone(name="Z", vnum=7))
-    player = Player.__new__(Player)
-    player.gmcp_supports, player.gmcp_sent = set(), {}
-    player.writer = _Writer()  # type: ignore[assignment]
-    player.puppet = None
-    player.reader = SimpleNamespace(feed_eof=lambda: None)
-    player.server = SimpleNamespace(pcs={}, room=lambda vnum: room)
-    character = Character(name="Luca", level=13, gold=1500, experience=164448, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)
-    character.srv = player.server
-    character.player = player
-    character.room = room
-    player.character = character
-    return player, character, room
-
-
 def test_sync_manda_solo_cio_che_il_client_ha_chiesto_e_solo_se_cambia() -> None:
     from pachimud.server.gmcp.sync import sync
 
     player, ch, _ = _player()
     sync(player)
-    assert player.writer.sent == []  # il client non ha chiesto niente  # type: ignore[attr-defined]
+    assert player.writer.sent == []  # il client non ha chiesto niente
     player.gmcp_supports = {"char"}  # `Char` porta con se' `Char.Vitals` e `Char.Status`, non `Room.Info`
     sync(player)
-    sent: list = player.writer.sent  # type: ignore[attr-defined]
+    sent: list = player.writer.sent
     assert [n for n, _ in sent] == ["Char.Name", "Char.Info", "Char.Vitals", "Char.Status"]  # i `auto` di `Char`
     assert dict(sent)["Char.Name"] == {"name": "Luca", "fullname": "Luca"} and dict(sent)["Char.Info"]["sex"] == "neutral"
     sent.clear()
@@ -188,7 +156,7 @@ def test_sync_include_i_pacchetti_delle_estensioni_e_i_campi_in_piu_dei_vitali()
         sync(player)
     finally:
         del hooks.GMCP_PACKAGES["Regfake.Info"], hooks.VITALS_FIELDS["prova"]
-    data = dict(player.writer.sent)  # type: ignore[attr-defined]
+    data = dict(player.writer.sent)
     assert data["Regfake.Info"] == {"ok": 1} and data["Char.Vitals"]["extra"] == 5
 
 
@@ -203,10 +171,10 @@ def test_progresso_verso_il_livello_e_morte() -> None:
     ch.level = 3
     assert char_vitals(ch).nl == 0  # al massimo
     player.send_char_died()
-    assert player.writer.sent == []  # il client non ha chiesto `Char`  # type: ignore[attr-defined]
+    assert player.writer.sent == []  # il client non ha chiesto `Char`
     player.gmcp_supports = {"char"}
     player.send_char_died()
-    assert player.writer.sent == [("Char.Died", {"corpse": True})]  # type: ignore[attr-defined]
+    assert player.writer.sent == [("Char.Died", {"corpse": True})]
 
 
 def test_i_pacchetti_su_richiesta_vanno_nominati_non_basta_il_genitore() -> None:
@@ -232,7 +200,7 @@ def test_attributi_resistenze_e_ora_di_gioco() -> None:
     assert char_attributes(ch).model_dump(by_alias=True)["str"] == 17
     assert char_resistances(ch).model_dump() == {"resist": [], "immune": []}
     sync(player)
-    data = dict(player.writer.sent)  # type: ignore[attr-defined]
+    data = dict(player.writer.sent)
     assert sorted(data) == ["Char.Attributes", "Char.Resistances", "World.Clock", "World.Sky"]
     assert data["World.Clock"] == {"hour": 14, "day": 15, "month": 17, "mon": "<weather.months.16>", "year": 1233, "phase": "afternoon"}
     assert data["World.Sky"] == {"sky": "rain"} and data["Char.Attributes"]["str"] == 17
@@ -249,7 +217,7 @@ def test_room_wrongdir_quando_non_c_e_l_uscita() -> None:
     player.server.i18n = SimpleNamespace(t=lambda key, lang, **a: key)
     player.write = lambda *a, **k: None
     move(ch, "north")
-    assert player.writer.sent == [("Room.WrongDir", "n")]  # type: ignore[attr-defined]
+    assert player.writer.sent == [("Room.WrongDir", "n")]
 
 
 def test_elenco_dei_canali_e_testo_senza_colori() -> None:

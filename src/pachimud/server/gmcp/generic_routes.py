@@ -2,7 +2,7 @@
 
 from typing import Any, Callable
 
-from . import schemas
+from . import items, schemas
 from .dispatcher import gmcp_router
 from .state import STATE_PACKAGES
 
@@ -22,3 +22,36 @@ def reply_to_get(package: str, payload: Callable[[Any], Any]) -> None:
 
 for _name, _payload in STATE_PACKAGES.items():
     reply_to_get(_name, _payload)
+
+
+def _logged_in(player: Any) -> bool:
+    """Il giocatore ha un personaggio (prima del login le richieste non rispondono)."""
+    return getattr(player, "character", None) is not None
+
+
+@gmcp_router.route("Char.Items.Inv", schemas.GMCPBaseModel)
+def handle_items_inv(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede l'inventario: `Char.Items.List` con `location: "inv"`."""
+    if _logged_in(player):
+        items.send_inventory(player, force=True)
+
+
+@gmcp_router.route("Char.Items.Room", schemas.GMCPBaseModel)
+def handle_items_room(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede gli oggetti a terra: `Char.Items.List` con `location: "room"`."""
+    if _logged_in(player):
+        items.send_room(player, force=True)
+
+
+@gmcp_router.route("Char.Items.Contents", schemas.ItemsContents)
+def handle_items_contents(player: Any, data: schemas.ItemsContents) -> None:
+    """Il client chiede il contenuto di un contenitore: `Char.Items.List` con `location: "rep<id>"`."""
+    if _logged_in(player):
+        items.send_contents(player, data.value)
+
+
+@gmcp_router.route("Char.Equipment.Get", schemas.GMCPBaseModel)
+def handle_equipment_get(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede cio' che indossa: `Char.Equipment.List`."""
+    if _logged_in(player):
+        items.send_equipment(player, force=True)

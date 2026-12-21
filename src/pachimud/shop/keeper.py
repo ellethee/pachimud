@@ -17,6 +17,7 @@ from pachimud.common.helpers.numbers import is_uint
 from pachimud.i18n.translator import Translator
 from pachimud.command.registry import COMMANDS
 from pachimud.zone.room.room import can_see
+from pachimud.server.gmcp import items as gmcp_items
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -206,19 +207,21 @@ def shopping_list(keeper: Creature, ch: Creature, words: list[str]) -> None:
     lines = [ch.t("commands.shop.list.header")]
 
     liquids = getattr(ch.srv, "liquids", None) or {}
-    found = False
+    goods: list[tuple[Object, int]] = []
     for item in keeper.inventory:
         if not can_see_obj(ch, item) or item.cost <= 0:
             continue
-        found = True
+        goods.append((item, buy_price(shop, ch, item.cost)))
         name = item.short_description
         if item.is_drinkcon and item.units and (liquid := liquids.get(item.liquid)) is not None:
             name = ch.t("commands.shop.list.of_liquid", item=name, liquid=liquid.name(_lang(ch)))
-        line = ch.t("commands.shop.list.line", item=name, price=buy_price(shop, ch, item.cost))
+        line = ch.t("commands.shop.list.line", item=name, price=goods[-1][1])
         lines.append(line[:1].upper() + line[1:])
-    if not found:
+    if not goods:
         lines.append(ch.t("commands.shop.list.nothing"))
     ch.tell(*lines)
+    if player := getattr(ch, "player", None):
+        player.send_gmcp("Shop.List", gmcp_items.shop_list(keeper, ch, goods))
 
 
 def shopping_value(keeper: Creature, ch: Creature, words: list[str]) -> None:

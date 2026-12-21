@@ -128,23 +128,26 @@ PLURAL_WEAR = frozenset({"HANDS", "FEET", "LEGS", "ARMS"})
 """Guanti, stivali, gambali e bracciali sono al plurale."""
 
 
-def object_marks(viewer: Creature, obj: Object, condition: bool = True) -> str:
-    """I marcatori di un oggetto: invisibile, alone rosso (`DETECT_EVIL` su un oggetto `ANTI_GOOD`), alone blu
-    (`DETECT_MAGIC` su un oggetto `MAGIC`), luminoso, ronzio e, per un'armatura, le sue condizioni (`condition`: non nella
-    lista della stanza, senza il modo lungo). Al plurale per guanti, stivali, gambali e bracciali."""
+def object_mark_ids(viewer: Creature, obj: Object) -> list[str]:
+    """Gli id dei marcatori che `viewer` vede su `obj`, nell'ordine in cui si mostrano: `invisible`, `evil` (`DETECT_EVIL` su un
+    oggetto `ANTI_GOOD`), `magic` (`DETECT_MAGIC` su un oggetto `MAGIC`), `reforged` (Occhio del Fabbro), `glow`, `hum`."""
     flags = {f.upper() for f in obj.extra_flags}
+    marks = [
+        ("invisible", "INVISIBLE" in flags),
+        ("evil", "ANTI_GOOD" in flags and viewer.is_affected("DETECT_EVIL")),
+        ("magic", "MAGIC" in flags and viewer.is_affected("DETECT_MAGIC")),
+        ("reforged", obj.is_reforged and viewer.is_affected("SMITH_EYE")),  # `extras/invasion/smith.py`
+        ("glow", "GLOW" in flags),
+        ("hum", "HUM" in flags),
+    ]
+    return [mark for mark, shown in marks if shown]
+
+
+def object_marks(viewer: Creature, obj: Object, condition: bool = True) -> str:
+    """I marcatori di un oggetto (`object_mark_ids`) e, per un'armatura, le sue condizioni (`condition`: non nella
+    lista della stanza, senza il modo lungo). Al plurale per guanti, stivali, gambali e bracciali."""
     plural = "_pl" if PLURAL_WEAR & {f.upper() for f in obj.proto.wear_flags} else ""
-    out = viewer.t("room.mark.obj_invisible") if "INVISIBLE" in flags else ""
-    if "ANTI_GOOD" in flags and viewer.is_affected("DETECT_EVIL"):
-        out += viewer.t(f"room.mark.obj_evil{plural}")
-    if "MAGIC" in flags and viewer.is_affected("DETECT_MAGIC"):
-        out += viewer.t(f"room.mark.obj_magic{plural}")
-    if obj.is_reforged and viewer.is_affected("SMITH_EYE"):  # Occhio del Fabbro (`extras/invasion/smith.py`)
-        out += viewer.t(f"room.mark.obj_reforged{plural}")
-    if "GLOW" in flags:
-        out += viewer.t(f"room.mark.obj_glow{plural}")
-    if "HUM" in flags:
-        out += viewer.t(f"room.mark.obj_hum{plural}")
+    out = "".join(viewer.t(f"room.mark.obj_{mark}" + ("" if mark == "invisible" else plural)) for mark in object_mark_ids(viewer, obj))
     if condition and obj.proto.object_type == "ARMOR":
         now, best = obj.armor_class, obj.proto.armor_class
         state = ("destroyed" if now < best // 4 else "repair" if now < best // 3 else "good" if now < best // 2

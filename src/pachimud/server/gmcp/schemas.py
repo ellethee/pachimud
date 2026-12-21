@@ -122,3 +122,9 @@ class WorldSky(GMCPBaseModel):
     """`World.Sky`: il cielo."""
 
     sky: str = Field(..., description="clear, cloudy, rain o lightning")
+
+
+class ItemsContents(GMCPBaseModel):
+    """`Char.Items.Contents <id>`: il client manda il numero di un contenitore (come numero o come stringa); arriva come `value`."""
+
+    value: int = Field(..., description="Il `id` del contenitore")

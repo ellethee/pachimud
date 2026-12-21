@@ -1,0 +1,42 @@
+"""Le liste del GMCP con aggiunte e rimozioni (`Char.Items`, `Char.Equipment`): un solo confronto per tutte.
+
+Al primo invio, e a ogni richiesta del client, parte `<Pacchetto>.List` con tutte le righe; poi, a ogni giro, solo la differenza:
+`.Add` (riga nuova), `.Update` (riga cambiata), `.Remove` (riga sparita). L'ultimo elenco inviato sta in `Player.gmcp_sent[key]`."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from pachimud.server.player import Player
+
+Rows = dict[Any, dict[str, Any]]
+"""Le righe di una lista: identificativo -> riga."""
+
+
+def diff(old: Rows, new: Rows) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """(righe aggiunte, righe cambiate, righe tolte) passando da `old` a `new`; le tolte sono come erano in `old`."""
+    added = [row for key, row in new.items() if key not in old]
+    updated = [row for key, row in new.items() if key in old and old[key] != row]
+    removed = [row for key, row in old.items() if key not in new]
+    return added, updated, removed
+
+
+def send_list(
+    player: Player, package: str, rows: Rows, *, key: str | None = None, head: dict[str, Any] | None = None,
+    list_field: str = "items", row_field: str | None = "item", force: bool = False,
+) -> None:
+    """Manda a `player` la lista `rows` di `package`: tutta (`List`) se non l'ha mai avuta o con `force` (una richiesta del client, che
+    la riceve anche se non l'ha chiesta con `Core.Supports.*`), altrimenti solo cio' che e' cambiato.
+    `head` sono i campi in piu' di ogni messaggio (`location`); `list_field` e' il campo di `List` con le righe; `row_field` e' quello di
+    `Add`/`Update`/`Remove` con la riga (`None`: il messaggio e' la riga stessa). `key` distingue piu' liste dello stesso pacchetto."""
+    key = key or package
+    head = head or {}
+    old = player.gmcp_sent.get(key)
+    player.gmcp_sent[key] = rows
+    if old is None or force:
+        player.send_gmcp(f"{package}.List", {**head, list_field: list(rows.values())}, force=force)
+        return
+    for name, changed in zip(("Add", "Update", "Remove"), diff(old, rows)):
+        for row in changed:
+            player.send_gmcp(f"{package}.{name}", {**head, row_field: row} if row_field else row)

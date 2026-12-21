@@ -25,6 +25,9 @@ server (`Ticker.gmcp`, ogni secondo, a scaglioni: `performance.gmcp_slices`) con
 | `Char.Vitals` | `hp, maxhp, mp, maxmp, ep, maxep, nl` (+ i campi delle estensioni, `vitals_field`) | quando cambia |
 | `Char.Status` | `name, level, max_level, gold, xp, next_xp, position, alignment, armor_class, hitroll, damroll, hunger, thirst, drunk` | quando cambia |
 | `Char.Died` | `corpse: true` | alla morte del personaggio (lascia sempre il cadavere) |
+| `Char.Items` | `List {location, items}`, poi `Add {location, item}`, `Update {location, item}`, `Remove {location, item}` (forma IRE); `location` e' `inv` (cio' che si porta, non cio' che si indossa), `room` (gli oggetti a terra che si vedono) o `rep<id>` (dentro un contenitore) | su richiesta (va nominato: `Char.Items 1`): la lista intera la prima volta e a ogni richiesta, poi solo la differenza; si chiede con `Char.Items.Inv`, `Char.Items.Room`, `Char.Items.Contents <id>`; il contenuto di un contenitore non si aggiorna da solo |
+| `Char.Equipment` | `List {slots: [{slot, name, item}]}` con tutti gli slot nell'ordine di `equipment` (`item` e' `null` se vuoto), poi `Update {slot, name, item}` | su richiesta (`Char.Equipment 1`): intera la prima volta e con `Char.Equipment.Get`, poi gli slot cambiati; `name` nella lingua del giocatore |
+| `Shop.List` | `keeper: {name}`, `items`: oggetti con in piu' `price` (monete) | a ogni `list` da un negoziante (va nominato: `Shop.List 1`) |
 | `Core.Goodbye` | una frase nella lingua del giocatore (stringa, come nello standard IRE) | subito prima di chiudere la connessione, per `quit`, `rent`, disconnessione, `purge` e arresto (sempre, `Core.*`) |
 | `Core.Ping` | senza corpo | risposta a un `Core.Ping` del client (che puo' mandare un numero: il ritardo medio) |
 | `Core.KeepAlive` | dal client | si accetta; i byte ricevuti azzerano gia' il timeout di inattivita' |
@@ -34,6 +37,24 @@ I nomi di `Room.Info` sono quelli dei MUD IRE (`num`, `area`, `environment`, `de
 `closed` o `locked` solo per le uscite che hanno una porta. `details` sono i flag della stanza in minuscolo (`indoors`, `dark`...). In
 `Char.Status`: `position` e' la postura in minuscolo (`standing`, `sitting`, `resting`, `sleeping`, `fighting`, `mounted`...); `armor_class`
 scende con le armature (100 = nudo); in `Char.Vitals`, `ep` e' il movimento (`endurance` nei MUD IRE) e `nl` la percentuale di esperienza fatta verso il livello successivo (0 al massimo o senza classe); `hunger`, `thirst` e `drunk` sono i valori grezzi (-1 = la condizione non cambia mai).
+
+### Gli oggetti
+
+Un oggetto, ovunque appaia (`Char.Items`, `Char.Equipment`, `Shop.List`), ha la stessa forma, con i primi tre campi dei MUD IRE:
+
+```json
+{"id": 12, "name": "una spada", "attrib": "wWt", "vnum": 60, "type": "weapon", "wear": ["wield"], "weight": 3, "flags": ["magic"], "condition": 75}
+```
+
+- `id`: un numero che vale finche' l'oggetto esiste in memoria (dopo un riavvio si riassegna); due oggetti uguali hanno `id` diversi.
+- `name`: il nome nella lingua del giocatore.
+- `attrib`: lettere IRE: `w` indossato, `W` si puo' indossare, `c` contenitore, `f` liquido, `e` commestibile, `t` si puo' prendere.
+- `type`: il tipo in minuscolo (`weapon`, `armor`, `container`, `food`...); `wear`: gli slot dove si indossa (`wield`, `head`, `finger_l`...), vuoto se non si indossa.
+- `flags`: i marcatori che il giocatore vede, gli stessi del testo (`invisible`, `evil`, `magic`, `reforged`, `glow`, `hum`).
+- `condition` (0-100, solo per armi e armature): per un'armatura la CA rimasta rispetto a quella nuova; per un'arma le facce del dado rimaste.
+
+Costo: il giro periodico ricalcola ogni lista chiesta a ogni secondo (circa 9 microsecondi per oggetto); se nessuno la chiede non costa nulla. Con 300
+giocatori che chiedono tutto e portano 60 oggetti ciascuno servono circa 0,2 secondi di CPU al secondo (misura del 2026-12-21, `tools/bench_perf.py` non copre le liste).
 
 Ogni pacchetto di stato risponde a `<Pacchetto>.Get` (`Char.Vitals.Get`, `Char.Status.Get`, `Room.Info.Get`): rimanda lo stato anche se il
 client non l'ha chiesto con `Core.Supports`, e il giro periodico non lo rimanda subito dopo.
@@ -57,4 +78,4 @@ I formati sono quelli di PachiMud (non verificati con un client); campi e parole
 
 ### Non fatto
 
-Inventario, equipaggiamento, negozio, effetti, abilita', giocatori e mostri nella stanza, gruppo e combattimento: nessun pacchetto ancora (c'erano nel set italiano, tolto il 2026-12-21). `Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) non ci sono; `whisper` e `ask` non passano da `Comm.Channel.Text`.
+Effetti, abilita', giocatori e mostri nella stanza, gruppo e combattimento: nessun pacchetto ancora (c'erano nel set italiano, tolto il 2026-12-21). `Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) non ci sono; `whisper` e `ask` non passano da `Comm.Channel.Text`.

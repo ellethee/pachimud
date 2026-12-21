@@ -48,11 +48,12 @@ def world(hour: int = 12) -> tuple[Any, Any, Any]:
     return w, room, keeper
 
 
-def player(w: Any, room: Any, **kw: Any) -> tuple[Character, list[str]]:
-    said: list[str] = []
+def player(w: Any, room: Any, **kw: Any) -> tuple[Character, list[Any]]:
+    said: list[Any] = []
     c = Character(srv=w, name="Bo", strength=12, charisma=kw.pop("charisma", 8), gold=kw.pop("gold", 100), hit_points_current=10, hit_points_max=10,
                   player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: f"{k} {a}", "send_message": said.append,
-                                                  "tell": lambda s, *lines: said.extend(lines)})()), **kw)
+                                                  "tell": lambda s, *lines: said.extend(lines),
+                                                  "send_gmcp": lambda s, package, data=None, force=False: said.append(("gmcp", package, data))})()), **kw)
     room.enter(c)
     return c, said
 
@@ -79,6 +80,9 @@ def test_list_mostra_il_pane_e_il_prezzo() -> None:
     c, said = player(w, room)
     COMMANDS["list"](c)
     assert "commands.shop.list.header" in said[0] and "'price': 11" in said[1] and "'item': 'il pane'" in said[1]
+    _, package, data = said[-1]  # `Shop.List`: il negoziante e le merci con il prezzo
+    assert package == "Shop.List" and data["keeper"] == {"name": "Oste"}
+    assert [(i["name"], i["price"], i["attrib"]) for i in data["items"]] == [("il pane", 11, "et")]
 
 
 def test_comprare_piu_pezzi_di_un_oggetto_prodotto() -> None:

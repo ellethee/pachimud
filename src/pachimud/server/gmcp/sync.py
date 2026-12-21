@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from pachimud.hooks import GMCP_PACKAGES
 
+from . import items
 from .state import STATE_PACKAGES
 
 if TYPE_CHECKING:
@@ -13,10 +14,11 @@ if TYPE_CHECKING:
 
 
 def sync(player: Player) -> None:
-    """Rimanda i pacchetti di `player` che sono cambiati dall'ultimo invio: quelli di `STATE_PACKAGES` e quelli delle estensioni
-    (`gmcp_package`). Il pacchetto che il client non ha chiesto non si calcola nemmeno."""
+    """Rimanda i pacchetti di `player` che sono cambiati dall'ultimo invio: quelli di `STATE_PACKAGES`, quelli delle estensioni
+    (`gmcp_package`) e le liste (`items.sync`). Il pacchetto che il client non ha chiesto non si calcola nemmeno."""
     if getattr(player, "character", None) is None:
         return
     for name, payload in [*STATE_PACKAGES.items(), *GMCP_PACKAGES.items()]:
         if player.wants(name) and (data := payload(player)) is not None:
             player.send_changed(name, data)
+    items.sync(player)

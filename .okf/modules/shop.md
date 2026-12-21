@@ -19,7 +19,7 @@ sources:
 | file | ruolo | simboli |
 |---|---|---|
 | `shop/schema.py` | campo `shop:` del mob (Pydantic) | `ShopProto`, `MESSAGE_KEYS`, `span_minutes` |
-| `shop/keeper.py` | logica del negoziante | `shop_of`, `keeper_in_room`, `buy_price`, `sell_price`, `ensure_stock`, `closed_reason`, `is_ok`, `trade_with`, `producing`, `find_item`, `parse_bunch`, `shopping_list/value/buy/sell`, `text/say/tell`, `react_no_money`, `balance.shop.max_bunch` (9) |
+| `shop/keeper.py` | logica del negoziante | `shop_of`, `keeper_in_room`, `buy_price`, `sell_price`, `ensure_stock`, `closed_reason`, `is_ok`, `trade_with`, `producing`, `find_item`, `parse_bunch`, `shopping_list/value/buy/sell` (`list` manda anche `Shop.List` via `server/gmcp/items.py`), `text/say/tell`, `react_no_money`, `balance.shop.max_bunch` (9) |
 | `shop/handlers.py` | hook Python per negozi speciali | `@shop_handler(name)`, `unregister_shop_handler`, `resolve_handler(ref)` |
 | `shop/__init__.py` | riesporta `ShopProto`, `resolve_handler`, `shop_handler` e contiene un esempio YAML nella docstring | |
 
