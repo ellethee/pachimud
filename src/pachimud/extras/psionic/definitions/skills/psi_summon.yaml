@@ -79,3 +79,8 @@ messages:
   stunned:
     it: '{target} giace a terra stordito!'
     en: '{target} is lying on the ground stunned!'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 30
+  fail_mana: 15
+  fail_wait: 3
+  wait: 4

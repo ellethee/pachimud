@@ -88,6 +88,46 @@ def test_shield_esp_e_flame_applicano_gli_effetti_e_non_si_ripetono(fake_world: 
     assert pg.affects["FIRESHIELD"] == 16 and pg.mana_current == 90 - 10 - 40
 
 
+def test_i_numeri_dei_comandi_psionici_stanno_nei_params_delle_abilita(fake_world: Any) -> None:
+    """Costi, attese, durate e margini non sono nel codice: cambiando il `params:` del YAML cambiano i comandi."""
+    world, room, _ = fake_world
+    pg, _ = psionist(world, room)
+    skills = world.skill_manager.skills
+    skills["psi_shield"].params.update(mana=33, ac_step=7, level_step=5)
+    skills["esp"].params.update(duration_divisor=3)
+    skills["flame_shroud"].params.update(duration=20, level_step=10)
+    skills["canibalize"].params.update(mana_per_hp=3)
+    skills["meditate"].params.update(duration=4)
+    psi_skills.shield_cmd(pg)
+    assert pg.mana_current == 100 - 33 and pg.affect_mods["PSI_SHIELD"] == {"ac": -42}  # 30 // 5 = 6 scatti da 7
+    pg.wait_until = 0
+    psi_skills.esp_cmd(pg)
+    assert pg.affects["ESP"] == 10
+    pg.wait_until = 0
+    psi_skills.flame_cmd(pg)
+    assert pg.affects["FIRESHIELD"] == 23
+    pg.wait_until = 0
+    pg.mana_current = 0
+    psi_skills.canibalize_cmd(pg, "20")
+    assert pg.mana_current == 60
+    pg.wait_until = 0
+    psi_skills.meditate_cmd(pg)
+    assert pg.affects["MEDITATE"] == 4
+
+
+def test_ogni_abilita_psionica_con_numeri_li_dichiara_nei_params() -> None:
+    """Le chiavi che i comandi leggono con `skill_param` esistono nel YAML: senza, il comando solleverebbe `KeyError`."""
+    attese = {"doorway": {"mana", "fail_mana", "fail_wait", "wait"}, "psi_portal": {"mana", "fail_mana", "fail_wait", "wait"},
+              "psi_summon": {"mana", "fail_mana", "fail_wait", "wait"}, "aura_sight": {"mana", "fail_mana", "fail_wait", "wait"},
+              "great_sight": {"mana", "fail_mana", "fail_wait", "wait"}, "scry": {"mana", "fail_mana", "fail_wait", "wait"},
+              "psi_invisibility": {"mana", "fail_mana", "fail_wait", "wait"}, "cell_adjustment": {"heal", "exhausted_wait"},
+              "psionic_blast": {"mana", "fail_mana", "fail_wait", "wait", "effect_ticks", "jelly_ticks"},
+              "hypnosis": {"mana", "fail_mana", "fail_wait", "wait", "duration", "min_intelligence", "level_margin"}}
+    for sid, keys in attese.items():
+        skill = LoaderSkill.model_validate(load_yaml(extension_module.definitions_path / "skills" / f"{sid}.yaml", dict))
+        assert keys <= set(skill.params), sid
+
+
 def test_adrenalize_e_meditate(fake_world: Any) -> None:
     world, room, _ = fake_world
     pg, lines = psionist(world, room)

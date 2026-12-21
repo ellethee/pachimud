@@ -97,22 +97,23 @@ def telekinesis(skill: LoaderSkill, caster: Creature, victim: Creature, level: i
 
 @spell_handler("cell_adjustment")
 def cell_adjustment(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -> None:
-    """Solo su se' stessi, cura 100 punti ferita e lascia esausti (storditi) un mortale."""
+    """Solo su se' stessi, cura `heal` punti ferita e lascia esausti (storditi) un mortale."""
     if caster is not victim:
         _tell(skill, "others", caster)
         return
     _tell(skill, "start", caster)
     caster.room.echo(f"skill:{skill.skill_id}.trance", exclude=[caster], player=caster.name)
-    if caster.hit_points_current + 100 > caster.hit_points_max:
+    heal = skill.params["heal"]
+    if caster.hit_points_current + heal > caster.hit_points_max:
         caster.hit_points_current = caster.hit_points_max
         _tell(skill, "full", caster)
     else:
-        caster.hit_points_current += 100
+        caster.hit_points_current += heal
         _tell(skill, "some", caster)
     if max_level(caster) < core_balance.levels.low_immortal:
         _tell(skill, "exhausted", caster)
         caster.room.echo(f"skill:{skill.skill_id}.exhausted.room", exclude=[caster], player=caster.name)
-        set_wait(caster, violence_pulses(caster) * 12)
+        set_wait(caster, violence_pulses(caster) * skill.params["exhausted_wait"])
         caster.position = Position.STUNNED
 
 

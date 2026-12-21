@@ -61,3 +61,11 @@ messages:
   wear_off:
     it: Esci dall'ipnosi.
     en: You come out of the hypnosis.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 25
+  fail_mana: 12
+  fail_wait: 3
+  wait: 3
+  duration: 36
+  min_intelligence: 8
+  level_margin: 5

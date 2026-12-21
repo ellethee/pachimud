@@ -12,6 +12,10 @@ class Balance(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     circle: int = Field(ge=1)
+    warlord_total: int = Field(ge=1)
+    """Punteggio minimo del suo clan per l'obiettivo SIGNORE DELLA GUERRA."""
+    warlord_single: int = Field(ge=1)
+    """Uccisioni personali minime per lo stesso obiettivo."""
 
 
 balance = game_settings("clanwar", Balance, definitions_path)

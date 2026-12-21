@@ -97,6 +97,11 @@ def test_impostazioni_di_serie_e_campi_sconosciuti() -> None:
         Settings.model_validate({"colore": 1})
 
 
+def test_le_soglie_del_signore_della_guerra_vengono_dalla_tabella() -> None:
+    """Punteggio e uccisioni per l'obiettivo SIGNORE DELLA GUERRA stanno in `tables/clanwar.yaml`, non nel servizio."""
+    assert (war.balance.warlord_total, war.balance.warlord_single) == (800, 20)
+
+
 def test_la_dichiarazione_vuole_il_cerchio_di_guerra_un_altro_clan_e_ore_valide(world: dict[str, Any]) -> None:
     pg = world["pg"]
     assert run(war.propose(pg["Bo"], "bb", 48)) == "level"

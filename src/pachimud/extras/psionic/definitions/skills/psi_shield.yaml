@@ -43,3 +43,10 @@ messages:
   expiring:
     it: 'Il tuo scudo psionico inizia a tremolare leggermente.'
     en: 'Your psionic shield starts to flicker slightly.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 10
+  fail_mana: 5
+  fail_wait: 2
+  wait: 2
+  level_step: 10
+  ac_step: 10

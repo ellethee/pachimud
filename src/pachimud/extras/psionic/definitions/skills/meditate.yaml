@@ -42,3 +42,5 @@ messages:
   wear_off:
     it: Senti di aver meditato tutto ciò che potevi per ora.
     en: You feel you have meditated all that you can now.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  duration: 2

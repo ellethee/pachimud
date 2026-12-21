@@ -23,7 +23,7 @@ Attivazione: `extensions: [pachimud.extras.psionic]`. Spenta, la classe, le sue 
 | `powers.py` | `@spell_handler` dei poteri che il YAML non descrive (si usano con `mind '<potere>'`) | `disintegrate`, `telekinesis`, `cell_adjustment`, `chameleon`, `psi_strength`, `psychic_crush`, `ultra_blast` |
 | `balance.py` | numeri di gioco (`game_settings`) | `Balance.die_for` (dado di `psi strength`) |
 | `definitions/classes/psi.yaml` | la classe (indice 10) e, come il Necromante, `races`, `race_choices` e `skills` (livello delle abilita' di serie `swim`, `sign`, `language_lore`) | |
-| `definitions/skills/` | 33 skill solo psioniche (`levels: {psi: N}`), con i testi per lingua | |
+| `definitions/skills/` | 33 skill solo psioniche (`levels: {psi: N}`), con i testi per lingua e, per i poteri con numeri, il blocco `params:` (mana, `fail_mana`, `wait`, `fail_wait`, durate, margini) letto con `skill_param` | |
 | `definitions/commands/psionic.yaml` | posizione, attesa, alias italiani (`lang_aliases`) e `category: 10` (poteri mentali) | |
 | `definitions/tables/` | `psionic.yaml` (dado di Forza per classe), `flags.yaml` (`ANTI_PSIONIST`, alias `ANTI_PSI`), `equipment.yaml` (`anti_classes`), `objective_combos.yaml` (`+combos` con `psi`) | |
 | `definitions/locales/<lingua>/` | `psionic.yaml` (nome e descrizione della classe), `commands/skills/psionic.yaml` (aiuto dei comandi) | |
@@ -31,6 +31,7 @@ Attivazione: `extensions: [pachimud.extras.psionic]`. Spenta, la classe, le sue 
 ## Flussi e invarianti
 - Il campo `category` dei comandi YAML (`command/definitions.py`) mette i comandi nella categoria 10 dell'elenco `comandi` senza che `command/catalog.py` nomini i comandi dell'estensione.
 - Nessun file di razza o di skill di serie nomina `psi`: lo fanno le fette della classe (`character/classes/overlay.py`). Le scelte di classe con `psi` stanno in coda a quelle di serie.
+- I comandi non hanno numeri: `_need`, `_spend`, `_wait` e `_failed` leggono `mana`, `fail_mana`, `wait`, `fail_wait` dai `params:` della skill (`KeyError` col nome se manca); in `blast` restano in codice la potenza per livello e la tabella dei danni; il tetto di apprendimento e' `learn_cap`.
 - `psi_strength`: il dado e' il piu' grande fra quelli delle classi di chi lancia (`tables/psionic.yaml`, default 4); i mob 1d6.
 - `ANTI_PSIONIST`, la classe in `anti_classes` e le combinazioni di SPERIMENTATORE arrivano per sovrapposizione degli strati dei cataloghi.
 - Il numero 10 di `hasmonoclass` (MUDProg) vale solo con l'estensione accesa.

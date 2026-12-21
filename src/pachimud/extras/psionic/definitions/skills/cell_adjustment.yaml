@@ -40,3 +40,6 @@ messages:
   exhausted.room:
     it: '{player} crolla a terra esausto.'
     en: '{player} slumps to the ground exhausted.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  heal: 100
+  exhausted_wait: 12

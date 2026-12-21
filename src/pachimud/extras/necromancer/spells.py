@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from pachimud.api import object_handler, roll, spell_handler, tell as _tell
 from pachimud.character.enums import Position
 from pachimud.character.race.kinds import is_kind
+from pachimud.config.balance import balance as core_balance
 from pachimud.extras.necromancer.balance import balance
 from pachimud.extras.necromancer.souls import gain_souls, souls_max, souls_of, spend_souls
 from pachimud.skill.effects import _group_mates
@@ -88,7 +89,7 @@ def black_feast(skill: LoaderSkill, caster: Creature, target: Creature, level: i
         who.move_current = who.move_max
         for need in ("hunger", "thirst"):
             if hasattr(who, need):
-                setattr(who, need, 24)
+                setattr(who, need, core_balance.character.max_condition)
         _tell(skill, "feast", who)
 
 

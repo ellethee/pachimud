@@ -43,3 +43,8 @@ messages:
   ok_room:
     it: '{player} è circondato per un istante da un''aura rossa.'
     en: '{player} is briefly surrounded by a red aura.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  hp_margin: 5
+  mana_per_hp: 2
+  fail_wait: 3
+  wait: 3

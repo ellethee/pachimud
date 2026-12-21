@@ -29,8 +29,6 @@ from pachimud.fight.combat import stop_all_fighting_with
 _spawn = partial(spawn, label="guerra di clan: scrittura non riuscita")
 """Il lavoro sul DB senza attesa (`extras/clan/rewards.py`)."""
 
-WARLORD_TOTAL, WARLORD_SINGLE = 800, 20
-"""SIGNORE DELLA GUERRA: punteggio del suo clan e uccisioni personali minime alla fine della guerra."""
 LIVE = ("offer", "scheduled", "active")
 """Gli stati di una guerra non ancora finita."""
 
@@ -224,7 +222,7 @@ def finish(srv: Any, w: War) -> None:
     a, b = w.score.get(w.host, 0), w.score.get(w.guest, 0)
     winner = None if a == b else w.host if a > b else w.guest
     for c in online_characters(srv):
-        if (tag := clan_of(c)) in (w.host, w.guest) and w.score.get(str(tag), 0) >= WARLORD_TOTAL and w.kills.get(c.name, 0) >= WARLORD_SINGLE:
+        if (tag := clan_of(c)) in (w.host, w.guest) and w.score.get(str(tag), 0) >= balance.warlord_total and w.kills.get(c.name, 0) >= balance.warlord_single:
             objectives.add(c, "wars_finished", arena_ok=True)  # SIGNORE DELLA GUERRA
         _tell(c, "ended", host=w.host.upper(), guest=w.guest.upper(), a=a, b=b)
     for tag in (w.host, w.guest):

@@ -34,3 +34,8 @@ messages:
   fail_room:
     it: '{player} sbatte gli occhi e sospira.'
     en: '{player} blinks their eyes then sighs.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 40
+  fail_mana: 20
+  fail_wait: 3
+  wait: 3

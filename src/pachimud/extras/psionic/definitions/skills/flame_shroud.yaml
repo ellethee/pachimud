@@ -40,3 +40,10 @@ messages:
   ok_room:
     it: '{player} evoca un''aura fiammeggiante che lo circonda.'
     en: '{player} summons a flaming aura that surrounds them.'
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 40
+  fail_mana: 20
+  fail_wait: 2
+  wait: 2
+  duration: 10
+  level_step: 5

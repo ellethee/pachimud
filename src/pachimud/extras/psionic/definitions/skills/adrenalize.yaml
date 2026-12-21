@@ -49,3 +49,10 @@ messages:
   wear_off:
     it: 'La carica di adrenalina si esaurisce.'
     en: The adrenaline wears off.
+params:  # numeri letti dal comando (vedi `skill_param` in command/fight_skills.py)
+  mana: 15
+  fail_mana: 7
+  fail_wait: 2
+  duration: 5
+  max_strength: 4
+  level_step: 10

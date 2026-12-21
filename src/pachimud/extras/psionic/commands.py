@@ -16,6 +16,7 @@ from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import ability_level
 from pachimud.character.saving import is_immortal, is_immortal_mob, max_level, saves_spell
 from pachimud.command.equipment import condition
+from pachimud.command.fight_skills import skill_param
 from pachimud.command.consider import _hitroll
 from pachimud.command.registry import command
 from pachimud.fight.combat import can_fight, check_peaceful, damage, learn_from_mistake, set_fighting, set_wait, stop_fighting, update_pos, violence_pulses
@@ -75,28 +76,34 @@ def _gate(ch: Creature, sid: str, psi_only: bool = True, untrained: bool = True)
     return None
 
 
-def _need(ch: Creature, sid: str, mana: int, key: str = "headache") -> bool:
-    """Chi ha meno del mana richiesto (e non e' immortale) riceve il messaggio `key`: ritorna se puo' proseguire."""
-    if ch.mana_current < mana and not is_immortal(ch):
+def _need(ch: Creature, sid: str, key: str = "headache") -> bool:
+    """Chi ha meno del `mana` dell'abilita' (e non e' immortale) riceve il messaggio `key`: ritorna se puo' proseguire."""
+    if ch.mana_current < skill_param(ch, sid, "mana") and not is_immortal(ch):
         _say(ch, sid, key)
         return False
     return True
 
 
-def _spend(ch: Creature, mana: int) -> None:
-    ch.mana_current = max(0, ch.mana_current - mana)
+def _spend(ch: Creature, sid: str, key: str = "mana") -> None:
+    """Toglie il mana indicato da `key` fra i `params` dell'abilita' (di norma `mana`, nei fallimenti `fail_mana`)."""
+    ch.mana_current = max(0, ch.mana_current - skill_param(ch, sid, key))
 
 
-def _failed(ch: Creature, sid: str, learned: int, half: int, pulses: int, room: bool = True, **params: str) -> bool:
-    """Il tiro di riuscita: se fallisce toglie `half` mana, avvisa, ci si allena e aspetta `pulses` round; ritorna se e' fallito."""
+def _wait(ch: Creature, sid: str, key: str = "wait") -> None:
+    """Fa aspettare tanti round di violenza quanti dice `key` fra i `params` dell'abilita' (`wait` o `fail_wait`)."""
+    set_wait(ch, violence_pulses(ch) * skill_param(ch, sid, key))
+
+
+def _failed(ch: Creature, sid: str, learned: int, room: bool = True, **params: str) -> bool:
+    """Il tiro di riuscita: se fallisce toglie `fail_mana`, avvisa, ci si allena e aspetta `fail_wait` round; ritorna se e' fallito."""
     if randint(1, 101) <= learned:
         return False
     _say(ch, sid, "fail")
     if room and (ch.room and "fail_room" in ch.srv.skill_manager.skills[sid].messages):
         _room(ch, sid, "fail_room", **params)
-    _spend(ch, half)
-    learn_from_mistake(ch, sid, 95)
-    set_wait(ch, violence_pulses(ch) * pulses)
+    _spend(ch, sid, "fail_mana")
+    learn_from_mistake(ch, sid)
+    _wait(ch, sid, "fail_wait")
     return True
 
 
@@ -124,13 +131,13 @@ def doorway_cmd(character: Creature, *words: str) -> None:
         _say(ch, sid, "weak")
     elif getattr(ch.srv, "noportal", False):  # `SYS_NOPORTAL`
         _say(ch, sid, "fuzzy")
-    elif _need(ch, sid, 20) and not _failed(ch, sid, learned, 10, 3):
-        _spend(ch, 20)
+    elif _need(ch, sid) and not _failed(ch, sid, learned):
+        _spend(ch, sid)
         _say(ch, sid, "ok")
         _room(ch, sid, "ok_room")
         _jump(ch, target)
         _room(ch, sid, "arrive")
-        set_wait(ch, violence_pulses(ch) * 3)
+        _wait(ch, sid)
 
 
 @command("portal")
@@ -144,8 +151,8 @@ def psi_portal_cmd(character: Creature, *words: str) -> None:
         _say(ch, sid, "weak")
     elif getattr(ch.srv, "noportal", False):  # `SYS_NOPORTAL`
         _say(ch, sid, "fuzzy")
-    elif _need(ch, sid, 75) and not _failed(ch, sid, learned, 37, 2):
-        _spend(ch, 75)
+    elif _need(ch, sid) and not _failed(ch, sid, learned):
+        _spend(ch, sid)
         _say(ch, sid, "ok")
         _room(ch, sid, "ok_room")
         for mate in _group_mates(ch):
@@ -157,7 +164,7 @@ def psi_portal_cmd(character: Creature, *words: str) -> None:
         if not ch.following:
             _say(ch, sid, "leader")
         _jump(ch, target)
-        set_wait(ch, violence_pulses(ch) * 3)
+        _wait(ch, sid)
 
 
 @command("summon")
@@ -184,15 +191,15 @@ def psi_summon_cmd(character: Creature, *words: str) -> None:
     elif can_fight(ch, target) and saves_spell(target, "spell"):
         _say(ch, sid, "saved", target=target.name)
         _say(target, sid, "saved_victim", player=ch.name)
-    elif _need(ch, sid, 30):
+    elif _need(ch, sid):
         if learned < randint(1, 101) or target.fighting:
             _say(ch, sid, "fail")
             _room(ch, sid, "fail_room")
-            _spend(ch, 15)
-            learn_from_mistake(ch, sid, 95)
-            set_wait(ch, violence_pulses(ch) * 3)
+            _spend(ch, sid, "fail_mana")
+            learn_from_mistake(ch, sid)
+            _wait(ch, sid, "fail_wait")
             return
-        _spend(ch, 30)
+        _spend(ch, sid)
         if saves_spell(target, "spell") and target.is_mob:
             _say(ch, sid, "resists", target=target.name)
             return
@@ -208,7 +215,7 @@ def psi_summon_cmd(character: Creature, *words: str) -> None:
         if weak:
             ch.room.echo(f"skill:{sid}.stunned", target=target.name)
             target.position = Position.STUNNED
-        set_wait(ch, violence_pulses(ch) * 4)
+        _wait(ch, sid)
 
 
 @command("canibalize")
@@ -223,26 +230,26 @@ def canibalize_cmd(character: Creature, number: str = "", *_: str) -> None:
     hit_points = int(number)
     if not 1 <= hit_points <= 65535:
         _say(ch, sid, "invalid")
-    elif ch.hit_points_current < hit_points + 5:
+    elif ch.hit_points_current < hit_points + skill_param(ch, sid, "hp_margin"):
         _say(ch, sid, "stamina")
-    elif ch.mana_current + hit_points * 2 > ch.mana_max:
+    elif ch.mana_current + hit_points * skill_param(ch, sid, "mana_per_hp") > ch.mana_max:
         _say(ch, sid, "too_much")
     elif learned < randint(1, 101):
         _say(ch, sid, "fail")
         _room(ch, sid, "fail_room")
         ch.hit_points_current -= hit_points
         update_pos(ch)
-        learn_from_mistake(ch, sid, 95)
-        set_wait(ch, violence_pulses(ch) * 3)
+        learn_from_mistake(ch, sid)
+        _wait(ch, sid, "fail_wait")
         if ch.is_dead:
             ch.die()
     else:
         _say(ch, sid, "ok")
         _room(ch, sid, "ok_room")
         ch.hit_points_current -= hit_points
-        ch.mana_current += hit_points * 2
+        ch.mana_current += hit_points * skill_param(ch, sid, "mana_per_hp")
         update_pos(ch)
-        set_wait(ch, violence_pulses(ch) * 3)
+        _wait(ch, sid)
         if ch.is_dead:
             ch.die()
 
@@ -255,46 +262,46 @@ def flame_cmd(character: Creature, *_: str) -> None:
         return
     if ch.is_affected("FIRESHIELD"):
         _say(ch, sid, "already")
-    elif _need(ch, sid, 40, "energy") and not _failed(ch, sid, learned, 20, 2):
+    elif _need(ch, sid, "energy") and not _failed(ch, sid, learned):
         _say(ch, sid, "ok")
         _room(ch, sid, "ok_room")
-        _spend(ch, 40)
-        apply_affect(ch, "FIRESHIELD", _level(ch) // 5 + 10, {})
-        set_wait(ch, violence_pulses(ch) * 2)
+        _spend(ch, sid)
+        apply_affect(ch, "FIRESHIELD", _level(ch) // skill_param(ch, sid, "level_step") + skill_param(ch, sid, "duration"), {})
+        _wait(ch, sid)
 
 
-def _sight(ch: Creature, sid: str, spells: tuple[str, ...], blockers: tuple[str, ...], mana: int, wait: int) -> None:
+def _sight(ch: Creature, sid: str, spells: tuple[str, ...], blockers: tuple[str, ...]) -> None:
     """`aura` e `great`: se riesce lancia su se' stessi gli incantesimi `spells` al livello da psionico."""
     if (learned := _gate(ch, sid)) is None:
         return
     if any(ch.is_affected(b) for b in blockers):
         _say(ch, sid, "already")
-    elif _need(ch, sid, mana, "energy") and not _failed(ch, sid, learned, mana // 2, 3):
-        _spend(ch, mana)
+    elif _need(ch, sid, "energy") and not _failed(ch, sid, learned):
+        _spend(ch, sid)
         manager = ch.srv.skill_manager
         for name in spells:
             run_effects(manager.skills[name], ch, ch, _level(ch))
         if sid == "great_sight":
             _say(ch, sid, "ok")
-        set_wait(ch, violence_pulses(ch) * wait)
+        _wait(ch, sid)
 
 
 @command("aura")
 def aura_cmd(character: Creature, *_: str) -> None:
     """Vedi le aure (come `detect evil` e `detect magic`) (psionici)."""
-    _sight(character, "aura_sight", ("detect_evil", "detect_magic"), ("DETECT_EVIL", "DETECT_MAGIC"), 40, 3)
+    _sight(character, "aura_sight", ("detect_evil", "detect_magic"), ("DETECT_EVIL", "DETECT_MAGIC"))
 
 
 @command("great")
 def great_cmd(character: Creature, *_: str) -> None:
     """Vista potenziata: `detect invisible`, `sense life` e `true sight` insieme (psionici)."""
-    _sight(character, "great_sight", ("detect_invisible", "sense_life", "true_sight"), ("DETECT_INVIS", "SENSE_LIFE", "TRUE_SIGHT"), 50, 2)
+    _sight(character, "great_sight", ("detect_invisible", "sense_life", "true_sight"), ("DETECT_INVIS", "SENSE_LIFE", "TRUE_SIGHT"))
 
 
-def _hit_roll(victim: Creature, mod: int) -> None:
-    """Effetto dell'assalto psionico: `mod` al colpire per 5 tick, se il bonus al colpire (effetti e oggetti) e' sopra -50."""
+def _hit_roll(ch: Creature, victim: Creature, mod: int) -> None:
+    """Effetto dell'assalto psionico: `mod` al colpire per `effect_ticks`, se il bonus al colpire (effetti e oggetti) e' sopra -50."""
     if _hitroll(victim) > -50:
-        apply_affect(victim, "PSIONIC_BLAST", 5, {"hitroll": mod}, True)
+        apply_affect(victim, "PSIONIC_BLAST", skill_param(ch, "psionic_blast", "effect_ticks"), {"hitroll": mod}, True)
 
 
 @command("blast")
@@ -313,13 +320,13 @@ def blast_cmd(character: Creature, *words: str) -> None:
         _say(ch, sid, "immortal")
     elif not can_fight(ch, victim):  # come `cast`: paralisi e accecamento non aggirano il divieto di PK (non basta fermare il danno)
         ch.message(ch.t("fight.no_pk"))
-    elif not _need(ch, sid, 25, "energy"):
+    elif not _need(ch, sid, "energy"):
         return
     elif randint(1, 101) > getattr(ch, "skill_percentages", {}).get(sid, 0):
-        _spend(ch, 12)
+        _spend(ch, sid, "fail_mana")
         _say(ch, sid, "fail")
-        learn_from_mistake(ch, sid, 95)
-        set_wait(ch, violence_pulses(ch) * 2)
+        learn_from_mistake(ch, sid)
+        _wait(ch, sid, "fail_wait")
     elif "NO_MIND" in _flags(ch.room) and not is_immortal(ch):
         ch.message(ch.t("skills.cast.errors.no_mind"))
     else:
@@ -332,14 +339,14 @@ def _blast(ch: Creature, victim: Creature, skill: LoaderSkill) -> None:
     _room(ch, sid, "blast_room", target=victim.name)
     _say(victim, sid, "blast_victim", player=ch.name)
     _say(ch, sid, "blast_you", target=victim.name)
-    _spend(ch, 25)
+    _spend(ch, sid)
     potency = (1 if level > 0 else 0) + (level > 1) + (level > 4) + (level > 7) + (level > 10) + 2 * (level > 20) + 2 * (level > 30) \
         + 2 * (level > 40) + 2 * (level > 49) + 2 * (level > 50)
     if max_level(ch) > 57:
         potency = 17
     if potency < 14 and randint(1, 50) < max_level(victim):
         potency -= 1
-    blind = lambda: apply_affect(victim, "BLIND", 5, {"hitroll": -4, "ac": 20}) if not victim.is_affected("BLIND") else None  # noqa: E731
+    blind = lambda: apply_affect(victim, "BLIND", skill_param(ch, sid, "effect_ticks"), {"hitroll": -4, "ac": 20}) if not victim.is_affected("BLIND") else None  # noqa: E731
 
     def stun() -> None:
         if victim.position > Position.STUNNED:
@@ -351,25 +358,25 @@ def _blast(ch: Creature, victim: Creature, skill: LoaderSkill) -> None:
     if potency in (7, 9, 11, 13, 14, 15, 16, 17):
         stun()
     if potency == 9:
-        _hit_roll(victim, -5)
+        _hit_roll(ch, victim, -5)
     elif potency == 11:
-        _hit_roll(victim, -10)
+        _hit_roll(ch, victim, -10)
     elif potency == 12:
-        _hit_roll(victim, -5)
+        _hit_roll(ch, victim, -5)
     elif potency == 13 and not holds_immune(victim) and not victim.is_affected("PARALYSIS"):
         apply_affect(victim, "PARALYSIS", level, {}, True)
     elif potency >= 14:
-        apply_affect(victim, "PARALYSIS", 100, {}, True)
+        apply_affect(victim, "PARALYSIS", skill_param(ch, sid, "jelly_ticks"), {}, True)
         _say(victim, sid, "jelly_victim")
         _say(ch, sid, "jelly_you", target=victim.name)
     damage(ch, victim, dam, skill)
     if not victim.is_dead:
-        set_wait(ch, violence_pulses(ch) * 2)
+        _wait(ch, sid)
 
 
 @command("hypnotize")
 def hypnotize_cmd(character: Creature, *words: str) -> None:
-    """Ipnotizza una creatura nella stanza: ti segue per 36 tick (come un fascino)."""
+    """Ipnotizza una creatura nella stanza: ti segue per `duration` tick (come un fascino)."""
 
     ch, sid = character, "hypnosis"
     if (learned := _gate(ch, sid, psi_only=False)) is None or check_peaceful(ch):  # `check_peaceful` di do_hypnosis
@@ -383,29 +390,29 @@ def hypnotize_cmd(character: Creature, *words: str) -> None:
         _say(ch, sid, "immortal")
     elif not can_fight(ch, victim):  # come `cast 'charm person'`: un giocatore non si ipnotizza senza PK
         ch.message(ch.t("fight.no_pk"))
-    elif not is_immortal(ch) and ch.mana_current < 25:
+    elif not _need(ch, sid, "rest"):
         _say(ch, sid, "rest")
     elif circle_follow(victim, ch):
         _say(ch, sid, "circle")
-    elif victim.intelligence < 8:
+    elif victim.intelligence < skill_param(ch, sid, "min_intelligence"):
         _say(ch, sid, "stupid")
     elif not is_immortal(ch) and learned < randint(1, 101):
         _say(ch, sid, "fail")
         _room(ch, sid, "fail_room", target=victim.name)
-        _spend(ch, 12)
-        learn_from_mistake(ch, sid, 95)
-        set_wait(ch, violence_pulses(ch) * 3)
-    elif max_level(victim) > max_level(ch) + 5:
+        _spend(ch, sid, "fail_mana")
+        learn_from_mistake(ch, sid)
+        _wait(ch, sid, "fail_wait")
+    elif max_level(victim) > max_level(ch) + skill_param(ch, sid, "level_margin"):
         _say(ch, sid, "headache")
-        _spend(ch, 12)
+        _spend(ch, sid, "fail_mana")
     elif (_immune(victim) or weapon_immunity(victim) >= 0 or is_immortal_mob(victim) or saves_spell(victim, "para")
           or (victim.is_affected("CHARM") and not ch.is_affected("CHARM"))):  # immunita' e mob immortali
         _say(ch, sid, "resist", target=victim.name)
-        _spend(ch, 25)
+        _spend(ch, sid)
         if victim.is_mob and victim.fighting is None:
             set_fighting(victim, ch)
     else:
-        _spend(ch, 25)
+        _spend(ch, sid)
         _room(ch, sid, "ok_room", target=victim.name)
         _say(ch, sid, "ok_you", target=victim.name)
         if not victim.is_mob:
@@ -416,8 +423,8 @@ def hypnotize_cmd(character: Creature, *words: str) -> None:
         if victim.following is not None:
             stop_follower(victim)
         victim.follow(ch)
-        apply_affect(victim, "CHARM", 36, {})
-        set_wait(ch, violence_pulses(ch) * 3)
+        apply_affect(victim, "CHARM", skill_param(ch, sid, "duration"), {})
+        _wait(ch, sid)
 
 
 @command("scry")
@@ -429,16 +436,16 @@ def scry_cmd(character: Creature, *words: str) -> None:
     rp = target.room
     if is_immortal(target) or rp is None or rp.is_void or _flags(rp) & {"PRIVATE", "NO_MAGIC"}:
         _say(ch, sid, "weak")
-    elif _need(ch, sid, 20):
+    elif _need(ch, sid):
         if randint(1, 101) > learned:
             _say(ch, sid, "fail")
-            _spend(ch, 10)
-            learn_from_mistake(ch, sid, 95)
-            set_wait(ch, violence_pulses(ch) * 2)
+            _spend(ch, sid, "fail_mana")
+            learn_from_mistake(ch, sid)
+            _wait(ch, sid, "fail_wait")
             return
-        _spend(ch, 20)
+        _spend(ch, sid)
         ch.tell(ch.t(f"skill:{sid}.ok"), rp.show(ch))
-        set_wait(ch, violence_pulses(ch) * 2)
+        _wait(ch, sid)
 
 
 @command("psinvis")
@@ -447,19 +454,19 @@ def psinvis_cmd(character: Creature, *_: str) -> None:
     ch, sid = character, "psi_invisibility"
     if (learned := _gate(ch, sid)) is None:
         return
-    if not _need(ch, sid, 10, "energy"):
+    if not _need(ch, sid, "energy"):
         return
     if ch.is_affected("INVISIBLE"):
         _say(ch, sid, "already")
-    elif not _failed(ch, sid, learned, 5, 2):
-        _spend(ch, 10)
+    elif not _failed(ch, sid, learned):
+        _spend(ch, sid)
         run_effects(ch.srv.skill_manager.skills["invisible"], ch, ch, _level(ch))
-        set_wait(ch, violence_pulses(ch) * 2)
+        _wait(ch, sid)
 
 
 @command("adrenalize")
 def adrenalize_cmd(character: Creature, *words: str) -> None:
-    """Carica di adrenalina una creatura nella stanza: piu' danno, meno precisione e difesa, per 5 tick."""
+    """Carica di adrenalina una creatura nella stanza: piu' danno, meno precisione e difesa, per `duration` tick."""
 
     ch, sid = character, "adrenalize"
     if (learned := _gate(ch, sid)) is None:
@@ -467,14 +474,14 @@ def adrenalize_cmd(character: Creature, *words: str) -> None:
     target = get_character_target(ch, words[0]) if words else None
     if target is None:
         _say(ch, sid, "nobody")
-    elif _need(ch, sid, 15, "energy") and not _failed(ch, sid, learned, 7, 2, target=target.name):
+    elif _need(ch, sid, "energy") and not _failed(ch, sid, learned, target=target.name):
         if target.is_affected("ADRENALIZE"):
             _say(ch, sid, "already")
-            _spend(ch, 15)
+            _spend(ch, sid)
             return
-        strength = min(4, 1 + _level(ch) // 10)
-        apply_affect(target, "ADRENALIZE", 5, {"hitroll": -strength, "damroll": strength, "ac": 20})
-        _spend(ch, 15)
+        strength = min(skill_param(ch, sid, "max_strength"), 1 + _level(ch) // skill_param(ch, sid, "level_step"))
+        apply_affect(target, "ADRENALIZE", skill_param(ch, sid, "duration"), {"hitroll": -strength, "damroll": strength, "ac": 20})
+        _spend(ch, sid)
         _say(ch, sid, "ok", target=target.name)
         ch.room.echo(f"skill:{sid}.ok_room", exclude=[ch, target], player=ch.name, target=target.name)
         _say(target, sid, "ok_victim", player=ch.name)
@@ -482,14 +489,14 @@ def adrenalize_cmd(character: Creature, *words: str) -> None:
 
 @command("meditate")
 def meditate_cmd(character: Creature, *_: str) -> None:
-    """Ti metti a riposare e svuoti la mente per 2 tick, con 3 mana in piu' di recupero (a digiuno, assetato o
+    """Ti metti a riposare e svuoti la mente per `duration` tick, con 3 mana in piu' di recupero (a digiuno, assetato o
     ubriaco non si puo'); alla fine senti di aver meditato abbastanza."""
     ch, sid = character, "meditate"
     if (learned := _gate(ch, sid)) is None:
         return
     if learned < randint(1, 101):
         _say(ch, sid, "fail")
-        learn_from_mistake(ch, sid, 95)
+        learn_from_mistake(ch, sid)
     elif condition(ch, "hunger") == 0 or condition(ch, "thirst") == 0 or condition(ch, "drunk") > 0:
         _say(ch, sid, "needs")
     elif ch.is_affected("MEDITATE"):
@@ -498,36 +505,37 @@ def meditate_cmd(character: Creature, *_: str) -> None:
         ch.position = Position.RESTING  # `POSITION_RESTING /* is meditating */`
         _say(ch, sid, "ok")
         _room(ch, sid, "ok_room")
-        apply_affect(ch, "MEDITATE", 2, {})
+        apply_affect(ch, "MEDITATE", skill_param(ch, sid, "duration"), {})
 
 
 @command("shield")
 def shield_cmd(character: Creature, *_: str) -> None:
-    """Uno scudo psionico: migliora la CA di 10 ogni 10 livelli, per tanti tick quanti sono i tuoi livelli."""
+    """Uno scudo psionico: migliora la CA di `ac_step` ogni `level_step` livelli, per tanti tick quanti sono i tuoi livelli."""
     ch, sid = character, "psi_shield"
     if (learned := _gate(ch, sid)) is None:
         return
-    if _need(ch, sid, 10, "energy"):
+    if _need(ch, sid, "energy"):
         if ch.is_affected("PSI_SHIELD"):
             _say(ch, sid, "already")
-        elif not _failed(ch, sid, learned, 5, 2, room=False):
-            _spend(ch, 10)
+        elif not _failed(ch, sid, learned, room=False):
+            _spend(ch, sid)
             _room(ch, sid, "ok_room")
             _say(ch, sid, "ok")
-            apply_affect(ch, "PSI_SHIELD", max_level(ch), {"ac": (max_level(ch) // 10) * -10})
-            set_wait(ch, violence_pulses(ch) * 2)
+            steps = max_level(ch) // skill_param(ch, sid, "level_step")
+            apply_affect(ch, "PSI_SHIELD", max_level(ch), {"ac": steps * -skill_param(ch, sid, "ac_step")})
+            _wait(ch, sid)
 
 
 @command("esp")
 def esp_cmd(character: Creature, *_: str) -> None:
-    """Apri la mente ai pensieri altrui per meta' del tuo livello in tick."""
+    """Apri la mente ai pensieri altrui per un `duration_divisor`-esimo del tuo livello in tick."""
     ch, sid = character, "esp"
     if (learned := _gate(ch, sid)) is None:
         return
-    if _need(ch, sid, 10, "energy"):
+    if _need(ch, sid, "energy"):
         if ch.is_affected("ESP"):
             _say(ch, sid, "already")
-        elif not _failed(ch, sid, learned, 5, 0, room=False):
-            _spend(ch, 10)
+        elif not _failed(ch, sid, learned, room=False):
+            _spend(ch, sid)
             _say(ch, sid, "ok")
-            apply_affect(ch, "ESP", max_level(ch) // 2, {})
+            apply_affect(ch, "ESP", max_level(ch) // skill_param(ch, sid, "duration_divisor"), {})

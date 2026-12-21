@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: the numbers of the psionic powers (mana, failure mana, waits, durations, margins) moved from `extras/psionic/commands.py` and `powers.py` to the `params:` block of each skill YAML, read with `skill_param`; `blast` keeps its potency/damage formula in code; the SIGNORE DELLA GUERRA thresholds are in `tables/clanwar.yaml` and `black_feast` uses `balance.character.max_condition` (modules/extra-psionic.md, extra-clanwar.md).
 * **Update**: `consider` weights and detail percentages, the title input limit, `prompt` immortal-only presets and the safe-box objective level moved from `command/players.py`, `consider.py`, `bank.py` to `balance` and `tables/presentation.yaml`; `who` rank uses `character/category.py` (modules/config.md).
 * **Update**: `look` height/build ladders (`presentation.build`), satiety/drunkenness thresholds, vial capacity, `run` limits, `junk` newbie exp and `pray` bonus moved from `command/equipment.py`, `explore.py`, `misc.py` to `balance` and `tables/presentation.yaml` (modules/config.md).
 * **Update**: the numbers of the class skills in `command/class_skills.py` (bellow, doorbash, quivering palm, heroic rescue, blessing, lay on hands) moved to the `params:` block of each skill YAML, read with `skill_param`; the 350 threshold uses `balance.alignment.good` (modules/command-combat.md).

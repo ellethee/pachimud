@@ -1,2 +1,4 @@
 # Numeri di gioco dell'estensione `clanwar`. Un mondo li cambia con un suo `definitions/tables/clanwar.yaml` che contiene solo le righe da cambiare.
 circle: 2  # dichiara e accetta chi ha livello militare fino a questo (Cerchio di Guerra)
+warlord_total: 800  # SIGNORE DELLA GUERRA: punteggio del suo clan alla fine della guerra
+warlord_single: 20  # SIGNORE DELLA GUERRA: uccisioni personali minime
