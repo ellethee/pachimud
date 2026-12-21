@@ -50,7 +50,7 @@ def read_raw_config(file_path: str | Path) -> dict[str, Any]:
         with open(path, "r", encoding="utf-8") as file:
             raw = yaml.load(file, Loader=YamlLoader)  # noqa: S506 - il lettore e' quello sicuro
     except FileNotFoundError:
-        raise ConfigError(f"configurazione non trovata: {path} (parti da `pachimud.yaml.example` o indica `--cfg-path`)") from None
+        raise ConfigError(f"configurazione non trovata: {path} (`pachimud new world` ne crea una con un mondo di tre stanze, oppure indica `--cfg-path`)") from None
     except OSError as exc:
         raise ConfigError(f"configurazione illeggibile: {path}: {exc.strerror or exc}") from None
     except yaml.YAMLError as exc:

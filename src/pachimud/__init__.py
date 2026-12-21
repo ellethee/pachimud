@@ -82,6 +82,11 @@ async def run_server(cfg_path: str) -> int:
     pymud_server = get_server(cfg_path)
     pymud_server.stop_event = stop  # lo accende anche il comando `shutdown`
     apply_logging_config(pymud_server.cfg.logging)
+    from .doctor import schema_problem  # in funzione: importa contenuti e database, inutili agli altri comandi
+
+    if problem := await schema_problem(pymud_server.cfg.database_url):
+        await pymud_server.engine.dispose()
+        raise ConfigError(problem)  # una riga e l'uscita 1 (`cli()`), non un traceback di errori SQL
     logger.info("Comandi registrati: %d", len(set(COMMANDS.values())))  # le righe di ogni comando sono DEBUG
     # Fallisce subito all'avvio se la zona di start_room non esiste, invece di scoprirlo
     # solo al primo login (ZoneManager la ricaricherebbe comunque in shell_callback).

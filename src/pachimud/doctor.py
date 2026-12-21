@@ -110,6 +110,24 @@ def _missing_sqlite_file(url: sa.URL) -> Check | None:
     return Check(ERROR, "database", f"{path} non esiste, e nemmeno la sua cartella", "controlla `database_url`")
 
 
+async def schema_problem(database_url: str) -> str | None:
+    """Perche' il database non e' pronto per `serve` (non esiste, e' vuoto o ha uno schema di un'altra versione), con il rimedio; `None` se
+    e' all'ultima versione. Un guasto di rete o di driver non e' di questo controllo: lo riporta l'avvio."""
+    url = sa.engine.make_url(database_url)
+    if missing := _missing_sqlite_file(url):  # aprirlo lo creerebbe vuoto
+        return f"{missing.detail}: {missing.hint}"
+    try:
+        has_tables, revision = await asyncio.wait_for(_db_state(database_url), DB_TIMEOUT)
+    except Exception:  # noqa: BLE001 - database spento o password sbagliata: l'avvio dara' l'errore del driver
+        return None
+    head = ScriptDirectory.from_config(alembic_config(database_url)).get_current_head()
+    if not has_tables:
+        return "il database e' vuoto: `pachimud db init` crea le tabelle"
+    if revision != head:
+        return f"il database ha lo schema {revision or 'non segnato'}, quello attuale e' {head}: `pachimud db upgrade`"
+    return None
+
+
 def check_database(cfg: PachimudConfig) -> list[Check]:
     """Il database risponde e ha lo schema all'ultima versione (senza tabelle: `db init`; versione vecchia: `db upgrade`)."""
     url = sa.engine.make_url(cfg.database_url)

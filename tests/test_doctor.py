@@ -1,7 +1,10 @@
 """`pachimud doctor`: i controlli d'ambiente (configurazione, database, porta, cartelle) e la riga di ogni esito."""
 
+import asyncio
 import socket
 import sqlite3
+import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -16,7 +19,7 @@ from typer.testing import CliRunner
 from pachimud import app
 from pachimud.config import load_pachimud_config
 from pachimud.database import migrate
-from pachimud.doctor import ERROR, OK, WARNING, check_config, check_database, check_folders, check_port, run
+from pachimud.doctor import ERROR, OK, WARNING, check_config, check_database, check_folders, check_port, run, schema_problem
 
 WORLD = Path(__file__).parent.parent / "definitions"
 
@@ -128,3 +131,26 @@ def test_comando_doctor_esce_con_1_se_ci_sono_errori(tmp_path: Path) -> None:
     migrate.init(load_pachimud_config(good).database_url)
     result = runner.invoke(app, ["doctor", "--cfg-path", str(good)])
     assert result.exit_code == 0 and "all'ultima versione" in result.output
+
+
+def test_serve_vuole_un_database_pronto(tmp_path: Path) -> None:
+    """`schema_problem`: file che non c'e' (e non viene creato), database vuoto, versione vecchia; `None` se e' all'ultima versione."""
+    cfg = load_pachimud_config(cfg_file(tmp_path))
+    problem = lambda: asyncio.run(schema_problem(cfg.database_url))  # noqa: E731
+    assert "non esiste" in str(problem()) and not (tmp_path / "g.db").exists()
+    (tmp_path / "g.db").touch()
+    assert "db init" in str(problem())
+    migrate.init(cfg.database_url)
+    assert problem() is None
+    with sqlite3.connect(tmp_path / "g.db") as db:
+        db.execute("UPDATE alembic_version SET version_num = 'vecchia'")
+    assert "vecchia" in str(problem()) and "db upgrade" in str(problem())
+
+
+def test_serve_su_un_database_vuoto_si_ferma_con_una_riga(tmp_path: Path) -> None:
+    """Senza `db init` `pachimud serve` esce con 1 e una riga che dice cosa fare, non con una pagina di errori SQL (processo a parte: il server e' uno per processo)."""
+    path = cfg_file(tmp_path)
+    (tmp_path / "g.db").touch()
+    code = "import sys; sys.argv = ['pachimud', 'serve', '--cfg-path', sys.argv[1]]; from pachimud import cli; cli()"
+    done = subprocess.run([sys.executable, "-c", code, str(path)], capture_output=True, text=True, timeout=120, check=False)
+    assert done.returncode == 1 and "db init" in done.stderr and "Traceback" not in done.stderr

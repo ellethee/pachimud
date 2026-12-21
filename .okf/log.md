@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: `serve` checks the database before loading the world (`doctor.schema_problem`: missing SQLite file, empty database, schema of another version stop the start with one line, exit 1); the missing-config message points to `pachimud new world` (modules/cli.md).
 * **Update**: GMCP words of `Clan.War`/`Clan.Joust` (`gmcp_states`, `gmcp_stages`), transport boarding words (`words.transport.<kind>`) and the NPC dialogue system prompt and language name (`dialogue.*` catalog keys; `Dialogue` takes an `i18n` getter) moved out of Python; `CORPSE_PREFIX` and the pre-0.1.4 corpse fallbacks removed (modules/npc.md, transport.md, extra-clanwar.md).
 * **Update**: leftover numbers of `command/` moved out: `balance.skills.teacher_margin`, `limits.mount_name_max`, `presentation.reception.rare` (checked by `validate`), `max_condition` for `quaff`/`restore`, and the `params:` of `steal`, `ration`, `disguise`, `first_aid` (modules/config.md, command-world.md).
 * **Update**: per-spell numbers of `skill/builtin_handlers.py`, `drain.py`, `followers.py`, `conjuring.py`, `object_spells.py`, `advanced_spells.py` moved to the `params:` of each spell YAML, read with the new `LoaderSkill.param` (modules/skill.md).
