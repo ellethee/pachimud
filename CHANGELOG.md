@@ -35,6 +35,10 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- In `skill/`: la durata del fascino (`skills.follow_ticks`, `follow_charisma`, `follow_fallback`, in un'unica funzione `followers.charm_duration`
+  prima ripetuta in due punti), i livelli di studio (`skills.study_levels`) e le soglie di allineamento (`alignment.good`/`evil`) e di grado
+  (`levels.max_mortal`, `levels.saint`) che erano 350, -350, 51 e 53. `learn_from_mistake(ch, skill_id)` ora ha `cap` facoltativo: senza, vale solo il
+  tetto di `combat.learn_caps`.
 - Le regole numeriche di `fight/` passano nei file: `combat.hit_points` (soglie incapace/moribondo/morto), `combat.learn_caps` (tetto di
   `learn_from_mistake` per numero di classi), `combat.group_exp` (guadagno e finestra di livelli del gruppo), `combat.exp_penalty_level`,
   `combat.breath_min_damage`, `combat.breath_cost`, `objects.corpse_ticks_player`/`corpse_ticks_mob` e `levels.adept` (il livello 41 degli

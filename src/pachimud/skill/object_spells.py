@@ -96,10 +96,10 @@ def enchant_weapon(skill: LoaderSkill, caster: Creature, obj: Object, level: int
     dam = 1 + (level > 15) + (level > 30) + (level > balance.levels.max_mortal) + (level == balance.levels.max_immortal)
     obj.overrides["affects"] = {**affects, "HITROLL": hit, "DAMROLL": dam}
     added = ["MAGIC"]
-    if caster.alignment >= 350:
+    if caster.alignment >= balance.alignment.good:
         added += ["ANTI_EVIL", "ANTI_NEUTRAL"]
         color = "blue"
-    elif caster.alignment <= -350:
+    elif caster.alignment <= balance.alignment.evil:
         added += ["ANTI_GOOD", "ANTI_NEUTRAL"]
         color = "red"
     else:

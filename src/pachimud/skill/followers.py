@@ -36,6 +36,16 @@ def circle_follow(ch: Creature, victim: Creature) -> bool:
     return False
 
 
+def charm_duration(caster: Creature, divisor: int | None = None) -> int:
+    """Tick di fascino (`follow_time`): `follow_ticks * carisma / divisore`, dove il divisore e' `follow_charisma` o, per le piante,
+    l'Intelligenza della vittima (`divisor`); senza carisma (o senza Intelligenza) `follow_ticks * follow_fallback`."""
+    rules = balance.skills
+    fallback = rules.follow_ticks * rules.follow_fallback
+    if divisor is not None:
+        return rules.follow_ticks * caster.charisma // divisor if divisor else fallback
+    return rules.follow_ticks * caster.charisma // rules.follow_charisma if caster.charisma else fallback
+
+
 def too_many_followers(ch: Creature) -> bool:
     """`too_many_followers`: i seguaci affascinati sono gia' quanti ne permette il Carisma."""
     charmed = sum(1 for f in ch.followers if f.is_affected(CHARM))
@@ -147,10 +157,10 @@ def _enthrall(skill: LoaderSkill, caster: Creature, victim: Creature, kind: str)
     if victim.following is not None:
         stop_follower(victim)
     victim.follow(caster)
-    if kind == "veggie":  # durata: `24 * carisma / intelligenza della vittima`, senza bonus di allineamento
-        duration = 24 * caster.charisma // victim.intelligence if victim.intelligence else 24 * 18
+    if kind == "veggie":  # durata: `follow_ticks * carisma / intelligenza della vittima`, senza bonus di allineamento
+        duration = charm_duration(caster, victim.intelligence)
     else:
-        duration = 24 * caster.charisma // 11 if caster.charisma else 24 * 18
+        duration = charm_duration(caster)
         if victim.alignment >= balance.alignment.good and caster.alignment >= balance.alignment.good:
             duration *= 2
         if victim.alignment <= balance.alignment.evil and caster.alignment <= balance.alignment.evil:

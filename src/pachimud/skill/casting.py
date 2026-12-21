@@ -11,6 +11,7 @@ from pachimud.hooks import spell_blocked
 from pachimud.character.saving import is_immortal, is_immortal_mob
 from pachimud.character.soundproof import apply_soundproof
 from pachimud.common.helpers.target import get_character_target
+from pachimud.config.balance import balance
 from pachimud.fight.combat import attackers, can_fight, check_peaceful, learn_from_mistake, set_fighting, set_wait
 from pachimud.skill.effects import run_effects, run_object_effects
 from pachimud.character.classes.abilities import best_magic_class, classes_of, levels_with, only_ability
@@ -40,8 +41,8 @@ def cast_level(ch: Creature) -> int:
 
 
 def spell_level(ch: Creature, skill: LoaderSkill) -> int:
-    """Il livello minimo piu' basso tra le classi che `ch` ha (51 se nessuna la conosce)."""
-    return min((v for c, v in skill.levels.items() if c in ch.levels), default=51)
+    """Il livello minimo piu' basso tra le classi che `ch` ha (subito sopra i mortali se nessuna la conosce)."""
+    return min((v for c, v in skill.levels.items() if c in ch.levels), default=balance.levels.max_mortal + 1)
 
 
 def mana_cost(ch: Creature, skill: LoaderSkill) -> int:
@@ -202,7 +203,7 @@ def _concentrate(ch: Creature, skill: LoaderSkill, mode: str, immortal: bool, co
                 forget(ch, skill.skill_id)
         else:
             ch.mana_current = max(0, ch.mana_current - (cost >> 1))
-        learn_from_mistake(ch, skill.skill_id, 95)
+        learn_from_mistake(ch, skill.skill_id)
         return False
     return True
 

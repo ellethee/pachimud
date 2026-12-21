@@ -219,10 +219,10 @@ def test_le_regole_di_combattimento_vengono_dai_file() -> None:
             continue
         raise AssertionError(f"accettato {bad}")
     ch = NS(hit_points_current=-6, position=Position.STANDING, is_affected=lambda _: False)
-    update_pos(ch)  # type: ignore[arg-type]
+    update_pos(ch)
     assert ch.position == Position.MORTALLY_WOUNDED
     ch.hit_points_current = combat.hit_points.dead
-    update_pos(ch)  # type: ignore[arg-type]
+    update_pos(ch)
     assert ch.position == Position.DEAD
     tables_ = progression_of(None)
     assert [band_value(tables_.berserk_thac0, level) for level in (10, 11, 26)] == [5, 3, 2]
@@ -230,5 +230,15 @@ def test_le_regole_di_combattimento_vengono_dai_file() -> None:
     assert [_level_gap_share(NS(), 1000, diff) for diff in (0, 9, 10, 20, 30, 40, 44, 45)] == [1000, 1000, 500, 333, 200, 100, 100, 1]
     caps = NS(levels={"a": 1, "b": 1, "c": 1}, is_mob=False, skill_percentages={"x": 81}, message=lambda _: None, t=lambda _: "")
     for _ in range(50):  # con tre classi il tetto e' 81: da 81 non si sale piu', qualunque sia il `cap` della skill
-        learn_from_mistake(caps, "x", 99, silent=True)  # type: ignore[arg-type]
+        learn_from_mistake(caps, "x", 99, silent=True)
     assert caps.skill_percentages["x"] == combat.learn_caps[2]
+
+
+def test_durata_del_fascino_e_dello_studio_vengono_dal_bilanciamento() -> None:
+    """`follow_time` e i livelli di studio sono in `balance.skills`; senza carisma vale il ripiego."""
+    from pachimud.skill.followers import charm_duration
+
+    assert charm_duration(NS(charisma=11)) == 24 and charm_duration(NS(charisma=0)) == 24 * 18
+    assert charm_duration(NS(charisma=12), 6) == 48 and charm_duration(NS(charisma=12), 0) == 24 * 18
+    assert balance.skills.study_levels == [40, 45]
+    assert [sum(level > step for step in balance.skills.study_levels) for level in (40, 41, 45, 46)] == [0, 1, 1, 2]

@@ -84,9 +84,9 @@ def contemporary_ok(ch: Creature) -> bool:
 
 
 def duration(ch: Creature, skill: LoaderSkill) -> int:
-    """Tick di studio: 0 fino al livello 40 del mago, 1 fino al 45, 2 oltre."""
-    level = min(levels_with(skill.levels, defined_classes(ch), "spell_circle").values(), default=51)
-    return 0 if level <= 40 else 1 if level <= 45 else 2
+    """Tick di studio: uno in piu' per ogni livello di `balance.skills.study_levels` superato dall'incantesimo."""
+    level = min(levels_with(skill.levels, defined_classes(ch), "spell_circle").values(), default=balance.levels.max_mortal + 1)
+    return sum(level > step for step in balance.skills.study_levels)
 
 
 def tick_memorize(ch: Creature) -> list[str]:

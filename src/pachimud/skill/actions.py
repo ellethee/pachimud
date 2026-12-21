@@ -111,7 +111,7 @@ def _wait(skill: LoaderSkill, step: ActionStep, ch: Creature, victim: Creature, 
 
 
 def _learn(skill: LoaderSkill, step: ActionStep, ch: Creature, victim: Creature, facts: Facts) -> None:
-    learn_from_mistake(ch, skill.skill_id, step.cap or 95)
+    learn_from_mistake(ch, skill.skill_id, step.cap)
 
 
 def _mana(skill: LoaderSkill, step: ActionStep, ch: Creature, victim: Creature, facts: Facts) -> None:

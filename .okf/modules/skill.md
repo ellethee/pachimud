@@ -74,7 +74,7 @@ Formule leggono `FACTS` (`level`, `victim_level`, `pulse`, `mounted`, `attackers
 Cio' che cerca oggetti/porte/altre creature resta Python (`command/fight_skills.py`, `class_skills.py`...): `docs/abilita-yaml.md`.
 
 ## Memorizzazione
-`memorize` mette in coda uno studio (`learning(ch)`), `character/regen.py` chiama `tick_memorize` a ogni tick: durata 0/1/2 tick per livello, aggiunge a `memorized(ch)` se c'e' posto (`max_per_spell`, `total_max`). Si interrompe con alzarsi/dormire/fuggire/combattere (`interrupt_study`, chiamata anche da `fight/combat.py` e `command/declared.py`) e rimuove `MEDITATE`.
+`memorize` mette in coda uno studio (`learning(ch)`), `character/regen.py` chiama `tick_memorize` a ogni tick: durata in tick per livello (`balance.skills.study_levels`), aggiunge a `memorized(ch)` se c'e' posto (`max_per_spell`, `total_max`). Si interrompe con alzarsi/dormire/fuggire/combattere (`interrupt_study`, chiamata anche da `fight/combat.py` e `command/declared.py`) e rimuove `MEDITATE`.
 `recall` lancia una copia memorizzata senza mana (`forget`).
 
 ## Persistenza

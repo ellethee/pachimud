@@ -690,13 +690,14 @@ def violence_pulses(ch: Creature) -> int:
     return getattr(getattr(ch.srv, "cfg", None), "pulse_violence", 16)
 
 
-def learn_from_mistake(ch: Creature, skill_id: str, cap: int, silent: bool = False) -> None:
-    """Sbagliando si impara, 1% alla volta fino a `cap` (e al tetto di `balance.combat.learn_caps` secondo le classi)."""
+def learn_from_mistake(ch: Creature, skill_id: str, cap: int | None = None, silent: bool = False) -> None:
+    """Sbagliando si impara, 1% alla volta fino a `cap` (se manca, solo al tetto di `balance.combat.learn_caps` secondo le classi)."""
     percent = getattr(ch, "skill_percentages", None)
     if ch.is_mob or percent is None or skill_id not in percent or is_immortal(ch):
         return
     caps = balance.combat.learn_caps
-    cap = min(cap, caps[min(max(1, len(ch.levels)), len(caps)) - 1])
+    limit = caps[min(max(1, len(ch.levels)), len(caps)) - 1]
+    cap = limit if cap is None else min(cap, limit)
     if 0 < percent[skill_id] < cap and randint(1, 101) > percent[skill_id] // 2:
         percent[skill_id] += 1
         if not silent:
@@ -776,7 +777,7 @@ def dual_wield(ch: Creature, victim: Creature) -> None:
         ch.room.objects_present.append(item)
         ch.qrm(to_me=f"fight.dual.{key}", to_room=f"fight.dual.{key}_room", params={"item": item.short_description})
         if ranger and slot == ObjectWearPosition.WIELD:
-            learn_from_mistake(ch, "dual_wield", 95)  # solo se perde anche l'arma principale
+            learn_from_mistake(ch, "dual_wield")  # solo se perde anche l'arma principale
 
 
 VIOLENCE_SLICE = 0.02

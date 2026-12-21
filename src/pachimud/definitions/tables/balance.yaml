@@ -187,6 +187,12 @@ skills:
   carcass_min_weight: 70
   ration_weight: 50
   web_move_loss: 50
+  # Durata del fascino: `follow_ticks * carisma / follow_charisma` (o `follow_ticks * follow_fallback` senza carisma).
+  follow_ticks: 24
+  follow_charisma: 11
+  follow_fallback: 18
+  # Livelli di incantesimo oltre i quali lo studio dura un tick in piu'.
+  study_levels: [40, 45]
 
 # Esperienza massima per un mob, raggio di vista in linea retta, gittata di un oggetto lanciato.
 combat:

@@ -14,7 +14,7 @@ from pachimud.character.saving import is_immortal
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.skill.effects import apply_affect
-from pachimud.skill.followers import CHARM, stop_follower, too_many_followers
+from pachimud.skill.followers import CHARM, charm_duration, stop_follower, too_many_followers
 from pachimud.zone.room.room import is_outside
 from pachimud.mob.extract import extract_mob
 from pachimud.skill.polymorph import load_forms
@@ -61,7 +61,7 @@ def _duration(effect: dict[str, Any], caster: Creature) -> int:
         return 10**6
     if kind == "charisma":
         return caster.charisma
-    return 24 * caster.charisma // 11 if caster.charisma else 24 * 18  # `follow_time`
+    return charm_duration(caster)  # `follow_time`
 
 
 def adopt(skill_id: str, caster: Creature, mob: Mob, duration: int, limit: bool = True) -> bool:

@@ -68,8 +68,8 @@ def harm(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> 
 
 @spell_handler("pword_kill")
 def pword_kill(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Uccide chi ha al massimo `80 + livello * 1.5` punti ferita massimi (sempre, sopra il livello 53)."""
-    if target.hit_points_max <= 80 + level + level // 2 or _top_level(caster) > 53:
+    """Uccide chi ha al massimo `80 + livello * 1.5` punti ferita massimi (sempre, sopra il grado `saint`)."""
+    if target.hit_points_max <= 80 + level + level // 2 or _top_level(caster) > balance.levels.saint:
         damage(caster, target, target.hit_points_max * 12, skill)
     else:
         _tell(skill, "too_powerful", caster)
@@ -118,9 +118,9 @@ def dispel(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -
         _wmsg(skill, "laugh", caster, victim)
         return
     side = -1 if spec.against == "evil" else 1
-    if caster.alignment * side >= 350:
+    if caster.alignment * side >= balance.alignment.good:
         victim = caster
-    elif victim.alignment * side <= -350:
+    elif victim.alignment * side <= balance.alignment.evil:
         _tell(skill, "protects", caster, target=victim.name)
         return
     if not saves_spell(victim, "spell"):
@@ -176,9 +176,9 @@ def scare(skill: LoaderSkill, caster: Creature, target: Creature, level: int) ->
 
 @spell_handler("pword_blind")
 def pword_blind(skill: LoaderSkill, caster: Creature, target: Creature, level: int) -> None:
-    """Acceca chi ha al massimo 100 punti ferita (sempre, sopra il livello 53); la cecita' dura finche'
+    """Acceca chi ha al massimo 100 punti ferita (sempre, sopra il grado `saint`); la cecita' dura finche'
     non la cura `cure blind` (il bit c'e' senza un effetto temporaneo)."""
-    if target.hit_points_max <= 100 or _top_level(caster) > 53:
+    if target.hit_points_max <= 100 or _top_level(caster) > balance.levels.saint:
         target.affects["BLIND"] = 10**6
         _tell(skill, "target", target)
     else:

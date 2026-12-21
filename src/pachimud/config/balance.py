@@ -238,6 +238,14 @@ class SkillsSection(BaseModel):
     """Peso che toglie al cadavere ogni razione."""
     web_move_loss: int = Field(ge=0)
     """`web`: movimento massimo tolto per `livello` tick."""
+    follow_ticks: int = Field(ge=1)
+    """Tick di fascino per punto di rapporto (`follow_time`: `follow_ticks * carisma / follow_charisma`)."""
+    follow_charisma: int = Field(ge=1)
+    """Il divisore del carisma nella durata del fascino (per le piante e' l'Intelligenza della vittima)."""
+    follow_fallback: int = Field(ge=1)
+    """Senza carisma (o senza Intelligenza della vittima) il fascino dura `follow_ticks * follow_fallback`."""
+    study_levels: list[int]
+    """Livelli di incantesimo oltre i quali lo studio richiede un tick in piu' (zero fino al primo)."""
 
 
 class BreathObjectDamage(BaseModel):
