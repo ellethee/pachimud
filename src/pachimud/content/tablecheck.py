@@ -252,29 +252,8 @@ def _presentation(report: "Report", table: Any, where: Where, ctx: dict[str, Any
         report.add(ERROR, "table-invalid", f"presentation.prompt.presets: numeri da 1 in su ({bad})", *where("prompt", "presets"))
 
 
-def _gmcp(report: "Report", table: Any, where: Where, ctx: dict[str, Any]) -> None:
-    """Il profilo del client italiano: soglie nell'ordine giusto, nomi di posizioni, resistenze e tipi che esistono, i quattro `look_types`."""
-    from pachimud.character.race.enums import ResistanceFlags
-    from pachimud.object.enums import ObjectWearPosition
-
-    for name, ladder, rising in (("alignment", table.alignment, True), ("armor", table.armor, False), ("bonus", table.bonus, False),
-                                 ("condition", table.condition, False), ("hour", table.hour, False)):
-        limits = [step.limit for step in ladder.steps]
-        if limits != sorted(set(limits), reverse=not rising):
-            report.add(ERROR, "table-invalid", f"gmcp.{name}: le soglie devono essere {'crescenti' if rising else 'decrescenti'}", *where(name))
-    limits = [step.limit for step in table.wear_loss.steps]
-    if limits != sorted(set(limits)):
-        report.add(ERROR, "table-invalid", "gmcp.wear_loss: le soglie devono essere crescenti", *where("wear_loss"))
-    for section, names, valid in (("slots", table.slots, ObjectWearPosition), ("resistances", table.resistances, ResistanceFlags), ("object_types", table.object_types, ObjectType)):
-        for name in names:
-            if name not in valid.__members__:
-                report.add(ERROR, "table-invalid", f"gmcp.{section}: '{name}' non e' un nome valido", *where(section, name))
-    if missing := {"room", "mob", "object", "player"} - set(table.look_types):
-        report.add(ERROR, "table-invalid", f"gmcp.look_types: manca {', '.join(sorted(missing))}", *where("look_types"))
-
-
 CHECKS: dict[str, Check] = {"flags": _flags, "objectives": _objectives, "specs": _specs, "equipment": _equipment, "attacks": _attacks,
-                            "balance": _balance, "calendar": _calendar, "presentation": _presentation, "gmcp": _gmcp}
+                            "balance": _balance, "calendar": _calendar, "presentation": _presentation}
 """I controlli sul catalogo fuso, per nome del catalogo."""
 
 

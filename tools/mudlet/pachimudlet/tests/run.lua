@@ -100,7 +100,7 @@ check("senza uscita nota parte da zero", table.concat(coords[9], ","), "0,0,0")
 
 -- ---- barra ---------------------------------------------------------------------------------------
 gmcp.Char = {
-  Vitals = { hp = 10, maxhp = 20, mp = 3, maxmp = 0, mvs = 7, maxmvs = 7 },
+  Vitals = { hp = 10, maxhp = 20, mp = 3, maxmp = 0, ep = 7, maxep = 7 },
   Status = { name = "Ada", level = 2, gold = 5, xp = 10, next_xp = 90 },
 }
 load("30-ui.lua")
@@ -114,7 +114,7 @@ check("stanza", ui.room.text, "Torre [9]  |  Inizio  |  exits: none")
 check("gestore dei vitali", handlers["PachiMudLet/vitals"][1], "gmcp.Char.Vitals")
 check("gestore della mappa", handlers["PachiMudLet/map"][1], "gmcp.Room.Info")
 
-gmcp.Char.Vitals = { hp = 1, maxhp = 20, mp = 3, maxmp = 3, mvs = 0, maxmvs = 7 }
+gmcp.Char.Vitals = { hp = 1, maxhp = 20, mp = 3, maxmp = 3, ep = 0, maxep = 7 }
 ui.on_vitals()
 check("hp aggiornati", ui.hp.text, "HP 1/20")
 

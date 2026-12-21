@@ -44,15 +44,25 @@ def room_info(room: "Room") -> schemas.RoomInfo:
     )
 
 
+def _next_level_percent(character: "Character") -> int:
+    """Percentuale dell'esperienza gia' fatta fra l'inizio del livello e il successivo; 0 senza classe, senza tabella o al massimo."""
+    table = character.player_class.exp_per_level if character.player_class else []
+    if character.level + 1 >= len(table):
+        return 0
+    start, end = table[character.level], table[character.level + 1]
+    return max(0, min(100, 100 * (character.experience - start) // max(1, end - start)))
+
+
 def char_vitals(character: "Character") -> schemas.CharVitals:
-    """`Char.Vitals`: punti ferita, mana e movimento."""
+    """`Char.Vitals`: punti ferita, mana, movimento (`ep`, come `endurance` nei MUD IRE) e progresso verso il livello (`nl`)."""
     return schemas.CharVitals(
         hp=character.hit_points_current,
         maxhp=character.hit_points_max,
         mp=character.mana_current,
         maxmp=character.mana_max,
-        mvs=character.move_current,
-        maxmvs=character.move_max,
+        ep=character.move_current,
+        maxep=character.move_max,
+        nl=_next_level_percent(character),
     )
 
 

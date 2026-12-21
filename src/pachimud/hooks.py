@@ -29,7 +29,7 @@ SPELL_BLOCKERS: Registry[str, Callable[[Any, Any, Any], str | None]] = Registry(
 PROMPT_TOKENS: Registry[str, Callable[[Any], Any]] = Registry("prompt_token")
 """`lettera -> fn(personaggio)`: le lettere in piu' del prompt (`%z`); una lettera non registrata resta com'e'."""
 VITALS_FIELDS: Registry[str, Callable[[Any], dict[str, Any]]] = Registry("vitals_field")
-"""`fn(personaggio) -> campi`: i campi in piu' di `Char.Vitals` per i client italiano (es. `an`/`an_max`)."""
+"""`fn(personaggio) -> campi`: i campi in piu' di `Char.Vitals` (es. `an`/`an_max`)."""
 
 
 class _CharacterStates(Registry[str, type]):
@@ -143,7 +143,7 @@ def prompt_token(letter: str) -> Callable[[Callable[[Any], Any]], Callable[[Any]
 
 
 def vitals_field(fn: Callable[[Any], dict[str, Any]]) -> Callable[[Any], dict[str, Any]]:
-    """Decoratore: registra una funzione che aggiunge campi a `Char.Vitals` (client italiano)."""
+    """Decoratore: registra una funzione che aggiunge campi a `Char.Vitals`."""
     return VITALS_FIELDS.add(fn)
 
 
@@ -204,7 +204,7 @@ class ZoneFile:
 ZONE_FILES: Registry[str, ZoneFile] = Registry("zone_file")
 """Prefisso del file -> tipo di file di zona registrato da un'estensione (l'estensione stessa lo legge: il nucleo lo valida e ne scrive lo schema JSON)."""
 GMCP_PACKAGES: Registry[str, Callable[[Any], dict[str, Any]]] = Registry("gmcp_package")
-"""Nome del pacchetto GMCP (`Invasion.Info`) -> `fn(player) -> dati`: inviato ai client italiano solo quando cambia."""
+"""Nome del pacchetto GMCP (`Invasion.Info`) -> `fn(player) -> dati`: inviato ai client che lo chiedono, solo quando cambia."""
 AGGRESSION_SPARES: Registry[str, Callable[[Any, Any], bool]] = Registry("aggression_spare")
 """`fn(mob, bersaglio) -> bool`: vero se il mob aggressivo non attacca di sua iniziativa quel bersaglio (es. gli invasori con i novizi)."""
 
@@ -231,7 +231,7 @@ def room_view(fn: Callable[[Any, Any], list[str]]) -> Callable[[Any, Any], list[
 
 
 def gmcp_package(name: str) -> Callable[[Callable[[Any], dict[str, Any]]], Callable[[Any], dict[str, Any]]]:
-    """Decoratore: la funzione da' i dati del pacchetto GMCP `name` per un giocatore (inviato con `Player.send_changed`, solo ai client italiano)."""
+    """Decoratore: la funzione da' i dati del pacchetto GMCP `name` per un giocatore (inviato con `Player.send_changed`, solo ai client che lo chiedono)."""
     def deco(fn: Callable[[Any], dict[str, Any]]) -> Callable[[Any], dict[str, Any]]:
         """Mette `fn` nel registro."""
         return GMCP_PACKAGES.register(name, fn)

@@ -18,7 +18,7 @@ from pachimud.database import migrate
 from pachimud.extras import necromancer as extension_module
 from pachimud.extras.necromancer.souls import gain_souls, souls_max, spend_souls
 from pachimud.object.object import make_corpse_object
-from pachimud.server.gmcp.italian import vitals_extra
+from pachimud.hooks import VITALS_FIELDS
 from pachimud.skill import handlers
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
@@ -108,6 +108,11 @@ def test_inviolate_rest_needs_six_souls_and_uses_all(fake_world: Any, spells: Mo
     ch.ext["necromancer"].souls = 9
     spells.inviolate_rest(_skill("inviolate_rest"), ch, corpse, 30)
     assert corpse.state["decay"] == 13 and ch.ext["necromancer"].souls == 0
+
+
+def vitals_extra(ch: Any) -> dict[str, Any]:
+    """I campi che le estensioni aggiungono a `Char.Vitals`."""
+    return {k: v for fn in VITALS_FIELDS.values() for k, v in fn(ch).items()}
 
 
 def test_souls_in_prompt_gmcp_and_migration(fake_world: Any, tmp_path: Path) -> None:

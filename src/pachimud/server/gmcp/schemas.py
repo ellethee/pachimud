@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from pydantic import BaseModel, ConfigDict, Field, RootModel, model_validator
 
@@ -31,8 +31,9 @@ class CharVitals(GMCPBaseModel):
     maxhp: int = Field(..., description="Punti ferita massimi")
     mp: int = Field(..., description="Mana attuale")
     maxmp: int = Field(..., description="Mana massimo")
-    mvs: Optional[int] = Field(default=None, description="Movimento/Stamina attuale")
-    maxmvs: Optional[int] = Field(default=None, description="Movimento massimo")
+    ep: int = Field(default=0, description="Movimento (endurance) attuale")
+    maxep: int = Field(default=0, description="Movimento massimo")
+    nl: int = Field(default=0, description="Percentuale di esperienza gia' fatta verso il livello successivo (0-100; 0 senza classe o al massimo)")
 
 
 class CharStatus(GMCPBaseModel):

@@ -153,14 +153,14 @@ class Ticker:
         await mobile_activity_async(self.server)
 
     async def gmcp(self) -> None:
-        """I pacchetti GMCP (vitali, equipaggiamento, effetti, gruppo...) che sono cambiati, ai giocatori con quel
-        client. A scaglioni: a ogni chiamata tocca a 1/`gmcp_slices` dei giocatori (a rotazione, ognuno una volta al secondo),
+        """I pacchetti GMCP (vitali, stato, stanza, estensioni...) che sono cambiati, ai giocatori che li hanno chiesti.
+        A scaglioni: a ogni chiamata tocca a 1/`gmcp_slices` dei giocatori (a rotazione, ognuno una volta al secondo),
         cosi' i 300 `sync` non cadono tutti nello stesso istante."""
-        from pachimud.server.gmcp.italian import sync  # in funzione: i test lo patchano nel modulo d'origine
+        from pachimud.server.gmcp.sync import sync  # in funzione: i test lo patchano nel modulo d'origine
 
         current = (self.pulse // self.gmcp_every) % self.gmcp_slices
         for player in list(self.server.pcs.values()):
-            if getattr(player, "gmcp_italian", False):
+            if getattr(player, "gmcp_supports", None):
                 if getattr(player, "gmcp_slot", -1) < 0:
                     player.gmcp_slot, self._gmcp_next = self._gmcp_next, (self._gmcp_next + 1) % self.gmcp_slices
                 if player.gmcp_slot != current:

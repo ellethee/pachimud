@@ -272,7 +272,7 @@ async def main() -> None:
               f"salvataggio completo dopo {(time.perf_counter() - a) * 1000:.0f} ms")
 
         # 4. GMCP: quanti giocatori sincronizza ogni pulse (sync finto)
-        from pachimud.server.gmcp import italian
+        from pachimud.server.gmcp import sync as gmcp_sync
 
         seen: list[int] = []
         cnt = 0
@@ -281,9 +281,9 @@ async def main() -> None:
             nonlocal cnt
             cnt += 1
 
-        italian.sync = fake_sync  # type: ignore[assignment]
+        gmcp_sync.sync = fake_sync  # type: ignore[assignment]
         for p in srv.pcs.values():
-            p.gmcp_italian = True
+            p.gmcp_supports = {"char"}
         for pulse in range(1, 9):  # un giro del loop ogni 250 ms, come il Ticker
             cnt = 0
             tk.pulse = pulse

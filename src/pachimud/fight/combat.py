@@ -446,9 +446,6 @@ def damage(ch: Creature, victim: Creature, dam: int, skill: LoaderSkill | None =
         dam //= 2
     _damage_message(ch, victim, dam, skill, attack, ranged)
     victim.hit_points_current -= dam
-    from pachimud.server.gmcp.italian import record_damage  # import tardivo: GMCP italiano
-
-    record_damage(ch, dam)
     _unseat_after_hit(victim, dam)
     if skill is None and not ranged and ch is not victim and victim.is_affected("FIRESHIELD") and not ch.is_affected("FIRESHIELD"):
         _fireshield(ch, victim, dam)

@@ -153,7 +153,7 @@ def register() -> None:
 
 ## GMCP
 
-`@gmcp_package("Invasion.Info")` su `fn(player) -> dict` (`pachimud.api`): `italian.sync` lo invia solo se cambia e `gmcp_package` registra anche la richiesta `<nome>.Get`. Esempi: `extras/invasion/setup.py`, `extras/wild/setup.py`.
+`@gmcp_package("Invasion.Info")` su `fn(player) -> dict` (`pachimud.api`): `server/gmcp/sync.py` lo invia solo a chi lo chiede e solo se cambia e `gmcp_package` registra anche la richiesta `<nome>.Get`. Esempi: `extras/invasion/setup.py`, `extras/wild/setup.py`.
 
 ## Ostacoli incontrati col pilota (mercenari), poi risolti per gli altri
 

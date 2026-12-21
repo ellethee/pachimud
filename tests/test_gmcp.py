@@ -4,7 +4,6 @@ import asyncio
 from typing import Any
 from fakes import NS as SimpleNamespace
 
-import pytest
 
 from pachimud.server.gmcp import gmcp_router
 
@@ -62,7 +61,7 @@ def test_outgoing_payloads(make_object) -> None:
         "exits": {"n": 400002}, "doors": {},
     }
     c = Character(name="Luca", level=3, gold=7, experience=50, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)
-    assert char_vitals(c).model_dump(exclude_none=True) == {"hp": 9, "maxhp": 20, "mp": 4, "maxmp": 8, "mvs": 0, "maxmvs": 0}
+    assert char_vitals(c).model_dump(exclude_none=True) == {"hp": 9, "maxhp": 20, "mp": 4, "maxmp": 8, "ep": 0, "maxep": 0, "nl": 0}
     status = char_status(c).model_dump()
     assert {k: status[k] for k in ("name", "level", "gold", "xp", "next_xp", "position")} == {
         "name": "Luca", "level": 3, "gold": 7, "xp": 50, "next_xp": 0, "position": c.position.name.lower()}
@@ -90,15 +89,15 @@ def test_room_info_porte_e_passaggi_segreti() -> None:
     assert room_info(room).model_dump()["exits"]["w"] == 5
 
 
-def test_get_rimanda_lo_stato_senza_far_riconoscere_il_client_italiano() -> None:
+def test_get_rimanda_lo_stato_anche_senza_supports() -> None:
     sent: list[tuple[str, object]] = []
-    p = SimpleNamespace(character=object(), gmcp_italian=False, gmcp_supports=set(),
+    p = SimpleNamespace(character=object(), gmcp_supports=set(), gmcp_sent={},
                         vitals_payload=lambda: {"hp": 1}, status_payload=lambda: {"level": 2}, room_payload=lambda: {"num": 3},
                         send_gmcp=lambda package, data, force=False: sent.append((package, data)))
     for package in ("Char.Vitals.Get", "Char.Status.Get", "Room.Info.Get"):
         assert _dispatch(p, package, {})
     assert sent == [("Char.Vitals", {"hp": 1}), ("Char.Status", {"level": 2}), ("Room.Info", {"num": 3})]
-    assert p.gmcp_italian is False
+    assert p.gmcp_sent == {"Char.Vitals": {"hp": 1}, "Char.Status": {"level": 2}, "Room.Info": {"num": 3}}  # il giro periodico non li rimanda
     sent.clear()
     p.character = None  # prima del login: niente
     assert _dispatch(p, "Char.Status.Get", {}) and sent == []
@@ -121,9 +120,6 @@ def test_ping_si_risponde_e_il_keepalive_si_accetta() -> None:
     assert sent == [("Core.Ping", None), ("Core.Ping", None)]
 
 
-# --- GMCP del client grafico in italiano ------------------------------------------------------------------------------------
-
-
 class _Writer:
     """Un writer che ricorda i pacchetti GMCP inviati."""
 
@@ -144,13 +140,11 @@ def _player():
 
     room = Room(vnum=1, name="Piazza", sector_type=SectorType.CITY, zone=Zone(name="Z", vnum=7))
     player = Player.__new__(Player)
-    player.gmcp_supports, player.gmcp_sent, player.gmcp_eq, player.gmcp_affects, player.gmcp_warned, player.gmcp_damage = set(), {}, {}, {}, set(), {}
+    player.gmcp_supports, player.gmcp_sent = set(), {}
     player.writer = _Writer()  # type: ignore[assignment]
     player.puppet = None
     player.reader = SimpleNamespace(feed_eof=lambda: None)
-    player.server = SimpleNamespace(
-        game_time=lambda: SimpleNamespace(hours=14, day=15, month=16, year=1233), weather=SimpleNamespace(sky=2), room=lambda vnum: room, pcs={},
-    )
+    player.server = SimpleNamespace(pcs={}, room=lambda vnum: room)
     character = Character(name="Luca", level=13, gold=1500, experience=164448, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)
     character.srv = player.server
     character.player = player
@@ -159,189 +153,56 @@ def _player():
     return player, character, room
 
 
-def test_italian_detection() -> None:
-    p = SimpleNamespace(gmcp_supports=set(), gmcp_client=None, gmcp_italian=False)
-    assert _dispatch(p, "Core.Supports.Set", ["Char 1", "Room.Info 1"])
-    assert not p.gmcp_italian  # i client normali non lo accendono
-    assert _dispatch(p, "Core.Supports.Add", ["Char.Affects 1"])
-    assert p.gmcp_italian
-    q = SimpleNamespace(gmcp_supports=set(), gmcp_client=None, gmcp_italian=False)
-    assert _dispatch(q, "Core.Hello", {"Client": "ClientProva", "Version": "1"}) and not q.gmcp_italian
-
-
-def test_italian_bands_and_formats() -> None:
-    from pachimud.character.enums import Sex
-    from pachimud.server.gmcp import italian as c
-
-    _, ch, _ = _player()
-    assert c.thousands(164448) == "164.448" and c.thousands(0) == "0"
-    ch.alignment = -600
-    assert c.alignment_text(ch) == "Cattivissim" + ("a" if ch.sex == Sex.FEMALE else "o")
-    ch.sex = Sex.FEMALE
-    assert c.alignment_text(ch) == "Cattivissima"
-    ch.alignment = 1000
-    assert c.alignment_text(ch) == "Cosi' buona da star male"
-    ch.alignment = 0
-    assert c.alignment_text(ch) == "Ti senti bilanciata"
-    assert c.bonus_text(-1) == "scarso" and c.bonus_text(0) == "normale" and c.bonus_text(2) == "non male" and c.bonus_text(99) == "incredibilmente buono"
-    assert c.plain_name("Protezione dall'Acido") == "protezione dall acido"
-    assert c.hour_word(14) == "pomeriggio" and c.hour_word(2) == "notte"
-    ch.hit_points_current, ch.hit_points_max = 50, 100
-    assert c.condition_text(ch) == "tagliato"
-
-
-def test_il_blocco_compare_fra_le_immunita(monkeypatch: pytest.MonkeyPatch) -> None:
-    from pachimud.server.gmcp import italian as c
-
-    _, ch, _ = _player()
-    assert not any(e["nome"] == "BLOCCO" for e in c.char_sri(ch))
-    monkeypatch.setattr(c, "holds_immune", lambda who: True)
-    assert {"nome": "BLOCCO", "tipo": "immunita'"} in c.char_sri(ch)
-
-
-def test_italian_state_packets_are_merged_and_sent_once() -> None:
-    from pachimud.server.gmcp import italian as c
+def test_sync_manda_solo_cio_che_il_client_ha_chiesto_e_solo_se_cambia() -> None:
+    from pachimud.server.gmcp.sync import sync
 
     player, ch, _ = _player()
-    player.gmcp_italian = True
-    status = player.status_payload()
-    assert status["name"] == "Luca"  # i campi di PachiMud restano
-    assert status["monete"] == "1.500" and status["esperienza"] == "164.448" and status["livello_max"] == 13
-    assert status["r_danno"] == "nessuna" and status["lingua_attiva"] == "comune" and status["posta"] == 0
-    vit = player.vitals_payload()
-    assert vit["hp"] == vit["pf"] == 9 and vit["mn_max"] == 8  # `an`/`an_max` sono dell'estensione necromancer (testati in test_extra_necromancer)
-    c.sync(player)
+    sync(player)
+    assert player.writer.sent == []  # il client non ha chiesto niente  # type: ignore[attr-defined]
+    player.gmcp_supports = {"char"}  # `Char` porta con se' `Char.Vitals` e `Char.Status`, non `Room.Info`
+    sync(player)
     sent: list = player.writer.sent  # type: ignore[attr-defined]
-    names = [n for n, _ in sent]
-    for expected in ("Char.Base", "Char.Vitals", "Char.Status", "Room.Info", "World.Time", "World.Weather", "Char.Sri", "Char.Inv", "Char.Groups"):
-        assert expected in names
-    data = dict(sent)
-    assert data["Room.Info"]["znum"] == 7 and data["World.Time"] == {"ora": "pomeriggio", "giorno": 16, "mese": 17, "anno": 1233}
-    assert data["World.Weather"] == {"meteo": 2}
+    assert [n for n, _ in sent] == ["Char.Vitals", "Char.Status"]
     sent.clear()
-    c.sync(player)
+    sync(player)
     assert sent == []  # niente e' cambiato
     ch.hit_points_current = 10
-    c.sync(player)
+    sync(player)
     assert [n for n, _ in sent] == ["Char.Vitals"]
+    sent.clear()
+    player.gmcp_supports.add("room.info")
+    sync(player)
+    assert sent == [("Room.Info", {"num": 1, "name": "Piazza", "area": "Z", "environment": "city", "details": [], "exits": {}, "doors": {}})]
 
 
-def test_non_italian_client_gets_no_italian_packets() -> None:
-    player, _, _ = _player()
+def test_sync_include_i_pacchetti_delle_estensioni_e_i_campi_in_piu_dei_vitali() -> None:
+    from pachimud import hooks
+    from pachimud.server.gmcp.sync import sync
+
+    player, ch, _ = _player()
+    player.gmcp_supports = {"regfake", "char"}
+    hooks.GMCP_PACKAGES["Regfake.Info"] = lambda p: {"ok": 1}
+    hooks.VITALS_FIELDS["prova"] = lambda c: {"extra": 5}
+    try:
+        sync(player)
+    finally:
+        del hooks.GMCP_PACKAGES["Regfake.Info"], hooks.VITALS_FIELDS["prova"]
+    data = dict(player.writer.sent)  # type: ignore[attr-defined]
+    assert data["Regfake.Info"] == {"ok": 1} and data["Char.Vitals"]["extra"] == 5
+
+
+def test_progresso_verso_il_livello_e_morte() -> None:
+    from pachimud.server.gmcp.payloads import char_vitals
+
+    player, ch, _ = _player()
+    assert char_vitals(ch).nl == 0  # senza classe
+    ch.player_class = SimpleNamespace(exp_per_level=[0, 1000, 3000, 7000])
+    ch.level, ch.experience = 1, 2000
+    assert char_vitals(ch).nl == 50
+    ch.level = 3
+    assert char_vitals(ch).nl == 0  # al massimo
+    player.send_char_died()
+    assert player.writer.sent == []  # il client non ha chiesto `Char`  # type: ignore[attr-defined]
     player.gmcp_supports = {"char"}
-    player.send_char_vitals()
-    assert player.writer.sent == [("Char.Vitals", {"hp": 9, "maxhp": 20, "mp": 4, "maxmp": 8, "mvs": 0, "maxmvs": 0})]  # type: ignore[attr-defined]
-
-
-def test_italian_affects_warning() -> None:
-    from pachimud.server.gmcp import italian as c
-
-    player, ch, _ = _player()
-    player.gmcp_italian = True
-    c.sync(player)
-    sent: list = player.writer.sent  # type: ignore[attr-defined]
-    sent.clear()
-    ch.affects["SANCTUARY"] = 5
-    c.sync(player)
-    ch.affects["SANCTUARY"] = 1
-    c.sync(player)
-    c.sync(player)  # il pre-avviso e' uno solo
-    del ch.affects["SANCTUARY"]
-    c.sync(player)
-    assert [d["azione"] for n, d in sent if n == "Char.Affects"] == [1, 2, 3]
-
-
-def test_italian_groups_and_dpm() -> None:
-    from pachimud.mob.mob import Mob
-    from pachimud.server.gmcp import italian as c
-
-    player, ch, room = _player()
-    assert c.char_groups(ch) == []
-    foe = Mob(name="orco", hit_points_current=30, hit_points_max=100)
-    foe.srv = ch.srv
-    foe.room = room
-    ch.fighting, foe.fighting = foe, ch
-    rows = c.char_groups(ch)
-    assert [(r["nome"], r["ruolo"]) for r in rows] == [("Luca", 0), ("orco", 2)] and rows[1]["stato"] == "ferito"
-    player.gmcp_italian = True
-    c.record_damage(ch, 12)
-    assert c.char_dpm(ch) == [{"nome": "Luca", "percentuale": 100}]
-
-
-def test_italian_inventory_position_stats_and_objects(make_object) -> None:
-    from pachimud.server.gmcp import italian as c
-
-    player, ch, room = _player()
-    ring = make_object(short_description="un anello", wear_flags=["TAKE", "FINGER"])
-    stone = make_object(short_description="un sasso")
-    ch.inventory.extend([ring, stone])
-    assert c.char_inv(ch) == [{"oggetto": "un anello", "tipo": "SPAZZATURA", "posizione": 1}, {"oggetto": "un sasso", "tipo": "SPAZZATURA", "posizione": -1}]
-    ch.strength, ch.intelligence, ch.wisdom, ch.dexterity, ch.constitution, ch.charisma = 16, 12, 11, 14, 15, 9
-    assert c.char_stats(ch) == {"for": 16, "f_agg": 0, "int": 12, "sag": 11, "des": 14, "cos": 15, "car": 9}
-    room.objects_present, room.characters_present = [ring], [ch]
-    assert c.room_objs(ch) == [{"oggetto": "un anello", "tipo": "SPAZZATURA", "posizione": 1}]
-    assert c.room_chars(ch) == []  # chi guarda non c'e'
-
-
-def test_italian_room_chars_and_look_events() -> None:
-    from pachimud.character.enums import Sex
-    from pachimud.mob.mob import Mob
-    from pachimud.server.gmcp import italian as c
-
-    player, ch, room = _player()
-    player.gmcp_italian = True
-    orc = Mob(name="orco", sex=Sex.MALE, hit_points_current=5, hit_points_max=5)
-    orc.is_mob, orc.long_description = True, "Un orco ringhia qui."
-    orc.room = room
-    room.characters_present = [ch, orc]
-    assert c.room_chars(ch) == [{"personaggio": "Un orco ringhia qui.", "id": 2, "sesso": 1}]
-    c.send_room_lists(player)
-    names = [n for n, _ in player.writer.sent]  # type: ignore[attr-defined]
-    assert names == ["Room.Chars", "Room.Objs"]
-    c.emit(ch, "Char.Look", c.look_event("mob", 12, "un orco"))
-    assert player.writer.sent[-1] == ("Char.Look", {"tipo": "mob", "vnum": 12, "descr": "un orco"})  # type: ignore[attr-defined]
-    player.gmcp_italian = False
-    player.writer.sent.clear()  # type: ignore[attr-defined]
-    c.emit(ch, "Char.Look", {})
-    assert player.writer.sent == []  # type: ignore[attr-defined]
-
-
-def test_italian_eq_wear_bands_and_changes(make_object) -> None:
-    from pachimud.object.enums import ObjectWearPosition as P
-    from pachimud.server.gmcp import italian as c
-
-    player, ch, _ = _player()
-    player.gmcp_italian = True
-    from pachimud.object.object import Object
-    from pachimud.object.schema.loader_object import WeaponProto
-
-    sword = Object(WeaponProto(vnum=2, keywords="spada", short_description="una spada", long_description="x", object_type="WEAPON",
-                               wear_flags=["TAKE", "WIELD"], dice_count=1, die_size=6))
-    ch.equipped[P.WIELD] = sword
-    c.sync(player)
-    sent: list = player.writer.sent  # type: ignore[attr-defined]
-    eq = [d for n, d in sent if n == "Char.Eq"]
-    assert eq[0]["usura"] == "perfetto" and eq[0]["danneggiamento"] == "eccellenti" and eq[0]["runato"] == "no" and eq[0]["azione"] == 1
-    sent.clear()
-    sword.state["wear"] = 4
-    sword.state["runed"] = True
-    c.sync(player)
-    eq = [d for n, d in sent if n == "Char.Eq"]
-    assert len(eq) == 1 and eq[0]["usura"] == "grave" and eq[0]["danneggiamento"] == "rotti" and eq[0]["runato"] == "si"
-    sent.clear()
-    del ch.equipped[P.WIELD]
-    c.sync(player)
-    assert [(d["azione"], d["usura"]) for n, d in sent if n == "Char.Eq"] == [(2, "grave")]
-
-
-def test_italian_layout_is_saved_on_the_character() -> None:
-    from pachimud.server.gmcp import italian as c
-
-    player, ch, _ = _player()
-    assert c.layout_payload(ch) == {"interfaccia": 1, "profilo": "", "chiave_univoca": ""}
-    assert _dispatch(player, "Config.Layout.Set", {"interfaccia": 0, "profilo": "ada"})
-    assert player.gmcp_italian and ch.layout == {"interfaccia": 0, "profilo": "ada"}
-    assert ("Config.Layout", {"interfaccia": 0, "profilo": "ada", "chiave_univoca": ""}) in player.writer.sent  # type: ignore[attr-defined]
-    assert not _dispatch(player, "Config.Layout.Set", {"interfaccia": 9})  # fuori dai limiti
-    assert not _dispatch(player, "Config.Layout.Set", {"profilo": "x" * 41})
-    assert ch.layout["interfaccia"] == 0
+    player.send_char_died()
+    assert player.writer.sent == [("Char.Died", {"corpse": True})]  # type: ignore[attr-defined]

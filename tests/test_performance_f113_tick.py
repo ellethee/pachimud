@@ -79,8 +79,8 @@ def test_un_salvataggio_lento_scade(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_il_gmcp_va_a_scaglioni_a_rotazione(monkeypatch: pytest.MonkeyPatch) -> None:
     async def run() -> None:
         current: list[int] = []
-        monkeypatch.setattr("pachimud.server.gmcp.italian.sync", lambda p: current.append(p.n))
-        ticker = _ticker({i: NS(n=i, gmcp_italian=True) for i in range(8)})  # 4 scaglioni: un giro a ogni pulse
+        monkeypatch.setattr("pachimud.server.gmcp.sync.sync", lambda p: current.append(p.n))
+        ticker = _ticker({i: NS(n=i, gmcp_supports={"char"}) for i in range(8)})  # 4 scaglioni: un giro a ogni pulse
         assert ticker.gmcp_every == 1 and ticker.gmcp_slices == 4
         seen: list[list[int]] = []
         for pulse in range(1, 9):
@@ -98,8 +98,8 @@ def test_il_gmcp_va_a_scaglioni_a_rotazione(monkeypatch: pytest.MonkeyPatch) -> 
 def test_con_uno_scaglione_il_gmcp_e_come_prima(monkeypatch: pytest.MonkeyPatch) -> None:
     async def run() -> None:
         current: list[int] = []
-        monkeypatch.setattr("pachimud.server.gmcp.italian.sync", lambda p: current.append(p.n))
-        ticker = _ticker({i: NS(n=i, gmcp_italian=True) for i in range(5)}, gmcp_slices=1)
+        monkeypatch.setattr("pachimud.server.gmcp.sync.sync", lambda p: current.append(p.n))
+        ticker = _ticker({i: NS(n=i, gmcp_supports={"char"}) for i in range(5)}, gmcp_slices=1)
         assert ticker.gmcp_every == 4
         ticker.pulse = 4
         await ticker.gmcp()

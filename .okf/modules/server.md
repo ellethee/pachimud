@@ -56,7 +56,7 @@ Un solo processo asyncio: `telnetlib3` accetta le connessioni, ogni connessione 
 | `update_zones` | `pulse_zone` | `zone_manager.update_steps()` con `await asyncio.sleep(0)` fra i reset |
 | `violence` / `mobiles` | `pulse_violence` (16) / `pulse_mobile` (30) | round di combattimento / mob aggressivi (`fight.combat`) |
 | `flow`, `second`, `transports` | 1 / 1 s / 1 s | correnti e teletrasporti, evento `second`, trasporti |
-| `gmcp` | `gmcp_every` | `gmcp.italian.sync` a scaglioni (`performance.gmcp_slices`) |
+| `gmcp` | `gmcp_every` | `gmcp.sync.sync` a scaglioni (`performance.gmcp_slices`) per chi ha chiesto pacchetti |
 | `expire_linkdead` | `pulse_tick` | scadenza link dead |
 | `mud_hour` | `secs_per_mud_hour` | meteo, `trigger.engine.world_hour`, evento `hour` |
 | `log_metrics` | `logging.metrics_interval` | riga `Metriche:` (registrato da `run_server`) |

@@ -17,7 +17,6 @@ from pachimud.common.helpers.numbers import is_uint
 from pachimud.i18n.translator import Translator
 from pachimud.command.registry import COMMANDS
 from pachimud.zone.room.room import can_see
-from pachimud.server.gmcp import italian
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -206,7 +205,6 @@ def shopping_list(keeper: Creature, ch: Creature, words: list[str]) -> None:
         return
     lines = [ch.t("commands.shop.list.header")]
 
-    italian.emit(ch, "Shop.Objs", italian.shop_objs(keeper, ch))  # prima del testo: il client lo legge alla riga d'apertura
     liquids = getattr(ch.srv, "liquids", None) or {}
     found = False
     for item in keeper.inventory:

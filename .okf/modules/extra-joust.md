@@ -41,6 +41,6 @@ Funzionamento: `/features/joust.md`, `docs/giostre.md`. Qui la mappa del codice 
 - Le arene (`service.arenas`) si leggono da TUTTE le zone al primo uso (le zone si caricano a richiesta): `joust` funziona anche se nessuno ha mai visitato la zona dell'arena. Test: `tests/test_example_eventi.py`.
 
 ## Collegamenti
-`/features/joust.md`, `/features/gmcp-italian.md`, `/modules/fight.md`, `/modules/extra-clanwar.md`; `docs/giostre.md`.
+`/features/joust.md`, `/modules/server-gmcp.md`, `/modules/fight.md`, `/modules/extra-clanwar.md`; `docs/giostre.md`.
 
 [^src]: letti tutti i `.py` di `extras/joust/`.

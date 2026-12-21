@@ -623,8 +623,8 @@ class Creature(Syncable):
         if not self.room.is_void:
             stop_all_fighting_with(self)
             make_corpse(self)
-            if self.player and hasattr(self.player, "send_char_death"):
-                self.player.send_char_death()  # GMCP `Char.Death` (client italiano)
+            if self.player and hasattr(self.player, "send_char_died"):
+                self.player.send_char_died()  # GMCP `Char.Died`
         self.fighting = None
         if is_mob(self) and self.mount_owner and self.srv:  # cavalcatura personale morta: da riacquistare
             on_death(self, self.srv)

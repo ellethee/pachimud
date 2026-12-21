@@ -57,6 +57,6 @@ Posta e bacheche in `pachimud.messages` (`mail`, `boards.store`); alias, prompt,
 `test_socials.py`, `test_boards_mail.py`, `test_general_commands.py`, `test_commands_misc.py`, `test_misc_commands.py`, `test_stats.py`, `test_quest_commands.py`, `test_rent.py`, `test_peaceful_commands.py`, `test_help_topics.py`, `test_extended_texts.py`.
 
 ## Collegamenti
-[command-core](/modules/command-core.md), [server](/modules/server.md), [character](/modules/character.md), [quests](/features/quests.md), [favor](/features/favor.md), [gmcp-italian](/features/gmcp-italian.md).
+[command-core](/modules/command-core.md), [server](/modules/server.md), [character](/modules/character.md), [quests](/features/quests.md), [favor](/features/favor.md).
 
 [^src]: channels.py, socials.py, mail.py, boards.py, players.py, stats.py, general.py, misc.py, poses.py, session.py, language.py, leveling.py, quests.py, objectives.py, reception.py, definitions/commands/channels.yaml, server/player.py.

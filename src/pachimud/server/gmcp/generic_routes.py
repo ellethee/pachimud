@@ -1,4 +1,4 @@
-"""Le richieste `<Pacchetto>.Get` dei pacchetti di ogni client: rimandano lo stato corrente, senza far riconoscere il client italiano."""
+"""Le richieste `<Pacchetto>.Get`: rimandano lo stato corrente del pacchetto, anche se il client non lo ha chiesto con `Core.Supports.*`."""
 
 from typing import Any, Callable
 
@@ -6,17 +6,18 @@ from . import schemas
 from .dispatcher import gmcp_router
 
 
-def _reply(package: str, payload: Callable[[Any], dict[str, Any]]) -> None:
+def reply_to_get(package: str, payload: Callable[[Any], dict[str, Any]]) -> None:
     """Registra `<package>.Get`: risponde con `payload(player)` anche se il client non ha chiesto il pacchetto (e' una richiesta)."""
 
     def handler(player: Any, data: schemas.GMCPBaseModel) -> None:
         """Rimanda `package` al client (niente prima del login)."""
         if getattr(player, "character", None) is not None:
-            player.send_gmcp(package, payload(player), force=True)
+            reply = player.gmcp_sent[package] = payload(player)  # il giro periodico non lo rimanda subito dopo
+            player.send_gmcp(package, reply, force=True)
 
     gmcp_router.route(f"{package}.Get", schemas.GMCPBaseModel)(handler)
 
 
-_reply("Char.Vitals", lambda p: p.vitals_payload())
-_reply("Char.Status", lambda p: p.status_payload())
-_reply("Room.Info", lambda p: p.room_payload())
+reply_to_get("Char.Vitals", lambda p: p.vitals_payload())
+reply_to_get("Char.Status", lambda p: p.status_payload())
+reply_to_get("Room.Info", lambda p: p.room_payload())

@@ -52,7 +52,7 @@ function M.on_vitals()
   if type(v) ~= "table" then return end
   set_gauge(M.hp, "HP", v.hp, v.maxhp)
   set_gauge(M.mp, "MP", v.mp, v.maxmp)
-  set_gauge(M.mv, "MV", v.mvs, v.maxmvs)
+  set_gauge(M.mv, "MV", v.ep, v.maxep)
 end
 
 --- Evento `gmcp.Char.Status`.

@@ -56,7 +56,7 @@ performance:
   save_concurrency: 8              # giocatori salvati in parallelo dal salvataggio periodico (task a parte)
   save_timeout: 30                 # secondi massimi per un salvataggio e per le query del database (0 = nessun limite)
   shutdown_timeout: 20             # secondi massimi dell'arresto (SIGTERM/SIGINT): salva tutti e chiude; poi esce comunque (0 = nessun limite)
-  gmcp_slices: 4                   # il GMCP del client grafico italiano va a 1/N dei giocatori a ogni pulse (a rotazione), non a tutti insieme
+  gmcp_slices: 4                   # il giro periodico del GMCP va a 1/N dei giocatori a ogni pulse (a rotazione), non a tutti insieme
   gc_freeze: true                  # dopo l'avvio il garbage collector non scandisce piu' definizioni e mondo iniziale (pause del loop piu' corte)
 
 # Trigger dei mob (`triggers:` nei YAML, docs/trigger.md): scripting alla MUDProg con limiti anti-loop.

@@ -79,8 +79,8 @@ class PerformanceConfig(BaseModel):
     il processo esce lo stesso (con codice 1 e i nomi dei non salvati nel log). Tienilo sotto lo `stop_grace_period` di Docker
     (30 s in `compose.yaml`) o il `TimeoutStopSec` di systemd. 0 = nessun limite."""
     gmcp_slices: int = Field(default=4, ge=1)
-    """Il GMCP si manda a 1/`gmcp_slices` dei giocatori a ogni pulse GMCP, a rotazione, invece che a tutti nello
-    stesso istante (4 = ogni giocatore ogni secondo, ma sfalsati)."""
+    """Il giro periodico del GMCP (`Ticker.gmcp`) tocca 1/`gmcp_slices` dei giocatori a ogni pulse GMCP, a rotazione, invece che
+    tutti nello stesso istante (4 = ogni giocatore ogni secondo, ma sfalsati)."""
     gc_freeze: bool = True
     """All'avvio, dopo aver caricato la prima zona, `gc.collect()` e `gc.freeze()`: tutto cio' che esiste (definizioni, prototipi,
     tabelle) esce dalle scansioni del garbage collector, che con ~500.000 oggetti tracciati fermava il loop fino a 60-70 ms (con

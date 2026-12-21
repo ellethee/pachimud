@@ -396,12 +396,6 @@ non bevibile), `BEACH`=17, `JUNGLE`=18, `ROAD`=19. Costo di movimento (`movement
   gruppo di comandi e le eccezioni per comando, per `commands`) e `report.level_bands` (le fasce di `validate --report`). Ogni gradino e'
   `{limit, name}` e `name` e' la fine della chiave di traduzione (`validate` avvisa se manca in una lingua); il confronto lo sceglie chi usa
   la scala. Una lista si sostituisce intera: per cambiare una scala la si riscrive tutta.
-- `gmcp.yaml`: le parole e le soglie del client grafico italiano (`config/gmcp.py`, `server/gmcp/italian.py`, `docs/gmcp.md`): le scale di
-  `alignment`, `armor`, `bonus`, `condition` e `hour`, `wear_loss` (usura degli oggetti indossati), `language_names`, `buffs` (le lettere di
-  `Char.Groups.flags`), `slots` (i nomi delle posizioni, nell'ordine degli indici di `Char.Eq.Get`), `object_types`, `resistances`,
-  `wear_numbers`, `look_types` e `words` (`si`/`no`, `nessuna`, `resistenza`...). `{o}` diventa `o` (`a` per una donna). I nomi dei campi e i
-  numeri del protocollo (`pf`, `Room.Chars.id`) restano nel codice. `validate` controlla l'ordine delle soglie e che posizioni, resistenze e
-  tipi di oggetto esistano. Le mappe si fondono voce per voce, le scale e le liste si sostituiscono intere.
 - `calendar.yaml`: il calendario (`weather/calendar.py`): `hours_per_day`, `days_per_month`, `months_per_year`, `days_per_week`, `played_secs_per_hour`
   (solo per l'eta' del personaggio), `month_messages` (i mesi con una frase d'inizio, `weather.month.N`), `seasons` (da quale mese si emette
   `spring`/`summer`/`fall`/`winter`), `daylight` (alba e tramonto per intervalli di mesi, ogni mese in uno solo), `warm_months` (pioggia e non neve),

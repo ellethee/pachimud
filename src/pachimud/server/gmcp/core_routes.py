@@ -3,7 +3,6 @@ from typing import Any
 
 from . import schemas
 from .dispatcher import gmcp_router
-from .supports import SUPPORT_PACKAGES
 
 log = getLogger(__name__)
 
@@ -31,24 +30,16 @@ def _package_names(data: schemas.CoreSupports) -> set[str]:
     return {entry.split()[0].lower() for entry in data.root if entry.strip()}
 
 
-def _detect_italian(player: Any) -> None:
-    """Un pacchetto che solo il client grafico italiano chiede (`Char.Affects`, `World.Time`...) accende `gmcp_italian`."""
-    if player.gmcp_supports & SUPPORT_PACKAGES:
-        player.gmcp_italian = True
-
-
 @gmcp_router.route("Core.Supports.Set", schemas.CoreSupports)
 def handle_core_supports_set(player: Any, data: schemas.CoreSupports):
     """Il client sostituisce l'elenco dei pacchetti che vuole ricevere."""
     player.gmcp_supports = _package_names(data)
-    _detect_italian(player)
 
 
 @gmcp_router.route("Core.Supports.Add", schemas.CoreSupports)
 def handle_core_supports_add(player: Any, data: schemas.CoreSupports):
-    """Aggiunge i pacchetti GMCP dichiarati dal client ai supportati, poi controlla se e' italiano."""
+    """Aggiunge i pacchetti GMCP dichiarati dal client ai supportati."""
     player.gmcp_supports |= _package_names(data)
-    _detect_italian(player)
 
 
 @gmcp_router.route("Core.Supports.Remove", schemas.CoreSupports)

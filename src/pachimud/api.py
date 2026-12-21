@@ -46,7 +46,7 @@ from pachimud.trigger.registry import trigger_action, trigger_condition, unregis
 from pachimud.skill.effects import _group_mates as group_mates
 from pachimud.skill.effects import _tell
 from pachimud.skill.effects import _room
-from pachimud.server.gmcp import italian_routes as routes
+from pachimud.server.gmcp.generic_routes import reply_to_get
 
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
@@ -59,10 +59,15 @@ log = getLogger(__name__)
 
 
 def gmcp_package(name: str):  # noqa: ANN201
-    """Decoratore: `fn(player) -> dict` da' i dati del pacchetto GMCP `name` per il client italiano (inviato solo se cambia); registra anche la richiesta `<name>.Get`."""
+    """Decoratore: `fn(player) -> dict` da' i dati del pacchetto GMCP `name` (inviato solo ai client che lo chiedono e solo se cambia);
+    registra anche la richiesta `<name>.Get`."""
 
-    routes.gmcp_router.route(f"{name}.Get", routes.schemas.GMCPBaseModel)(routes._get)
-    return _gmcp_package(name)
+    def deco(fn):  # noqa: ANN001, ANN202
+        """Registra `fn` e la sua richiesta `.Get`."""
+        reply_to_get(name, fn)
+        return _gmcp_package(name)(fn)
+
+    return deco
 
 
 _WARNED: set[tuple[str, str]] = set()

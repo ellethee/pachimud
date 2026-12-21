@@ -55,6 +55,6 @@ Tabella `ext_necromancer` (`NecromancerState.souls`, int default 0).
 `tests/test_extra_necromancer.py` (max/gain/spend, extract, absorb, inviolate rest, prompt/GMCP/migrazione, spenta), `tests/test_necromancer.py` (classe, equivalenza razze, fette, validate).
 
 ## Collegamenti
-`/modules/skill.md`, `/modules/character.md`, `/features/gmcp-italian.md`; `docs/abilita-yaml.md`, `docs/estensioni-opzionali.md`.
+`/modules/skill.md`, `/modules/character.md`, `/modules/server-gmcp.md`; `docs/abilita-yaml.md`, `docs/estensioni-opzionali.md`.
 
 [^src]: letti `extras/necromancer/{__init__,souls,spells,setup,models}.py`, `definitions/classes/necromancer.yaml`, intestazioni dei `skills/*.yaml`.

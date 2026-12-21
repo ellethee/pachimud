@@ -23,6 +23,7 @@ from pachimud.character.saving import max_level
 from pachimud.command.exceptions import CommandError, CommandSyntaxError
 from pachimud.common.helpers.tasks import spawn
 from pachimud.server.gmcp import gmcp_router
+from pachimud.hooks import VITALS_FIELDS
 from pachimud.server.gmcp.payloads import char_status, char_vitals, room_info
 from pachimud.server.gmcp.supports import package_supported
 from pachimud.server.login import Login
@@ -43,7 +44,6 @@ from .editor import TextEditor
 from .player_helpers import strip_control_chars
 from pachimud.character.control import release_control
 from pachimud.command.track import follow_trace
-from pachimud.server.gmcp import italian
 from pachimud.messages import boards, mail
 from pachimud import objectives
 from pachimud.config.balance import balance
@@ -79,20 +79,10 @@ class Player:
     """Lingua dei messaggi: quella dell'account, `None` finché non c'è un account o se non ne ha scelta una."""
     gmcp_supports: set[str]
     """Pacchetti GMCP che il client ha chiesto di ricevere (`Core.Supports.*`), in minuscolo e senza versione."""
-    gmcp_italian: bool = False
-    """Il client e' quello grafico: riceve anche i pacchetti italiani (`gmcp/italian.py`)."""
     gmcp_slot: int = -1
     """Scaglione del giro GMCP periodico (`Ticker.gmcp`): lo assegna il Ticker la prima volta, a rotazione."""
     gmcp_sent: dict[str, Any]
     """Ultimo valore inviato di ogni pacchetto di stato: si rimanda solo se cambia."""
-    gmcp_eq: dict[str, Any]
-    """Equipaggiamento (slot -> oggetto) come l'ultimo `Char.Eq` lo ha lasciato."""
-    gmcp_affects: dict[str, int]
-    """Effetti attivi (nome -> tick rimasti) come l'ultimo `Char.Affects` li ha lasciati."""
-    gmcp_warned: set[str]
-    """Effetti gia' segnalati `in scadenza`."""
-    gmcp_damage: dict[str, int]
-    """Danno fatto nel combattimento in corso da ogni membro del gruppo (per `Char.Dpm`)."""
     at_prompt: bool = False
     """Il prompt di gioco e' a video e si aspetta un comando: cio' che arriva adesso e' seguito da un prompt nuovo, cosi' i punti ferita si vedono scendere durante un combattimento."""
     _reprompt_pending: bool = False
@@ -116,7 +106,7 @@ class Player:
     def __init__(self, server: PachimudServer, reader: ReaderType, writer: WriterType):
         self.server = server
         self.gmcp_supports = set()
-        self.gmcp_sent, self.gmcp_eq, self.gmcp_affects, self.gmcp_warned, self.gmcp_damage = {}, {}, {}, set(), {}
+        self.gmcp_sent = {}
         self.reader = reader
         self.writer = writer
         self.ip = client_ip(writer)
@@ -280,77 +270,60 @@ class Player:
             self.send_message(self.t("commands.explore.look.errors.no_room"))
             return
         exits = not moved or self.character is not ch or is_on(ch, "autouscite")  # `imposto autouscite`: dopo un movimento
-        if self.gmcp_italian and self.character is ch:  # prima del testo: il client le legge alla riga delle uscite
-            italian.send_room_lists(self)
         self.write(ch.room.show(ch, brief=moved and "brief" in getattr(ch, "preferences", ()), exits=exits) + "\r\n")
 
         follow_trace(ch)
         self.send_room_info()
 
     def room_payload(self) -> dict[str, Any]:
-        """`Room.Info` della stanza corrente; con il client italiano anche `znum` (numero della zona)."""
-        data = room_info(self.actor.room).model_dump(mode="json")
-        if self.gmcp_italian:
-            data["znum"] = self.actor.room.zone.vnum if self.actor.room.zone else 0
-        return data
+        """`Room.Info` della stanza corrente."""
+        return room_info(self.actor.room).model_dump(mode="json")
 
     def vitals_payload(self) -> dict[str, Any]:
-        """`Char.Vitals`: i campi di PachiMud e, con il client italiano, quelli suoi (`pf`, `pf_max`, `mn`...)."""
-        data = char_vitals(self.character).model_dump(mode="json")
-        if self.gmcp_italian:
-
-            data |= italian.vitals_extra(self.character)
+        """`Char.Vitals`: i campi di PachiMud e quelli che le estensioni aggiungono (`vitals_field`)."""
+        data = char_vitals(self.character).model_dump(mode="json", exclude_none=True)
+        for fn in list(VITALS_FIELDS.values()):
+            data |= fn(self.character)
         return data
 
     def status_payload(self) -> dict[str, Any]:
-        """`Char.Status`: i campi di PachiMud e, con il client italiano, quelli suoi (`livello_max`, `monete`...)."""
-        data = char_status(self.character).model_dump(mode="json")
-        if self.gmcp_italian:
+        """`Char.Status` del personaggio."""
+        return char_status(self.character).model_dump(mode="json")
 
-            data |= italian.status_extra(self.character)
-        return data
+    def wants(self, package: str) -> bool:
+        """Il client ha chiesto `package` (o un suo pacchetto genitore) con `Core.Supports.*`."""
+        return package_supported(package, self.gmcp_supports)
 
     def send_changed(self, package: str, data: Any) -> bool:
-        """Invia un pacchetto solo se e' diverso dall'ultimo inviato."""
-        if self.gmcp_sent.get(package) == data:
+        """Invia un pacchetto se il client lo vuole e se e' diverso dall'ultimo inviato (altrimenti non fa nulla)."""
+        if self.gmcp_sent.get(package) == data or not self.wants(package):
             return False
         self.gmcp_sent[package] = data
         return self.send_gmcp(package, data, force=True)
 
     def send_room_info(self) -> None:
-        """GMCP `Room.Info` della stanza corrente (se il client lo ha chiesto)."""
-        if self.actor.room.is_void:
-            return
-        data = self.room_payload()
-        if self.gmcp_italian:
-            self.send_changed("Room.Info", data)
-        else:
-            self.send_gmcp("Room.Info", data)
+        """GMCP `Room.Info` della stanza corrente (se il client lo ha chiesto e se e' cambiata)."""
+        if self.wants("Room.Info") and not self.actor.room.is_void:
+            self.send_changed("Room.Info", self.room_payload())
 
     def send_char_vitals(self) -> None:
-        """GMCP `Char.Vitals` (se il client lo ha chiesto)."""
-        if self.gmcp_italian:
+        """GMCP `Char.Vitals` (se il client lo ha chiesto e se sono cambiati)."""
+        if self.wants("Char.Vitals"):
             self.send_changed("Char.Vitals", self.vitals_payload())
-        else:
-            self.send_gmcp("Char.Vitals", self.vitals_payload())
 
     def send_char_status(self) -> None:
-        """GMCP `Char.Status` (se il client lo ha chiesto)."""
-        if self.gmcp_italian:
+        """GMCP `Char.Status` (se il client lo ha chiesto e se e' cambiato)."""
+        if self.wants("Char.Status"):
             self.send_changed("Char.Status", self.status_payload())
-        else:
-            self.send_gmcp("Char.Status", self.status_payload())
 
     def goodbye(self, reason: str) -> None:
         """GMCP `Core.Goodbye` prima di chiudere la connessione: una frase nella lingua del giocatore (come lo standard IRE).
         `reason` sceglie il testo: `quit`, `kicked`, `shutdown` o `reboot` (`server.goodbye.<reason>`)."""
         self.send_gmcp("Core.Goodbye", self.t(f"server.goodbye.{reason}"))
 
-    def send_char_death(self) -> None:
-        """GMCP `Char.Death` (solo il client italiano): il personaggio e' morto e lascia il cadavere."""
-
-        if self.gmcp_italian:
-            self.send_gmcp("Char.Death", {"tipo": italian.DEATH_BODY}, force=True)
+    def send_char_died(self) -> None:
+        """GMCP `Char.Died` (se il client lo ha chiesto): il personaggio e' morto e lascia il cadavere."""
+        self.send_gmcp("Char.Died", {"corpse": True})
 
     def _hide_input(self, hidden: bool) -> None:
         """Dice al client di non mostrare quello che si scrive (`IAC WILL ECHO`) e poi di tornare a mostrarlo (`WONT`).

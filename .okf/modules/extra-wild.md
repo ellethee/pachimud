@@ -42,6 +42,6 @@ sources:
 `tests/test_extra_wild.py`.
 
 ## Collegamenti
-`/modules/zone.md`, `/modules/extras-overview.md`, `/features/gmcp-italian.md`, `docs/wild.md`.
+`/modules/zone.md`, `/modules/extras-overview.md`, `/modules/server-gmcp.md`, `docs/wild.md`.
 
 [^src]: extras/wild/{__init__,setup,schema,blocks,query,spawn,commands,check}.py, definitions/commands/wild.yaml

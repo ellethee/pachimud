@@ -11,7 +11,7 @@ performance:
   save_concurrency: 8              # giocatori salvati in parallelo dal salvataggio periodico
   save_timeout: 30                 # secondi massimi per un salvataggio e per ogni query (0 = nessun limite)
   shutdown_timeout: 20             # secondi massimi dell'arresto (SIGTERM/SIGINT), poi esce comunque (0 = nessun limite)
-  gmcp_slices: 4                   # scaglioni del GMCP italiano (1 = tutti insieme, come prima)
+  gmcp_slices: 4                   # scaglioni del giro GMCP (1 = tutti insieme, come prima)
   gc_freeze: true                  # gc.collect() + gc.freeze() dopo l'avvio: il garbage collector non scandisce piu' il mondo iniziale
 mobs:
   sleep_empty_zones: false         # true: i mob delle zone senza giocatori non vagano ne' raccolgono
