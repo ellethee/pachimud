@@ -17,7 +17,7 @@ from pachimud.character.saving import is_immortal, max_level, saves_spell
 from pachimud.config.balance import balance
 from pachimud.character.soundproof import apply_soundproof
 from pachimud.fight.combat import (
-    attackers, check_peaceful, damage, flee, hit_or_miss, learn_from_mistake, set_fighting, set_wait, stop_fighting, tables,
+    attackers, check_peaceful, damage, flee, hit_or_miss, learn_cap, learn_from_mistake, set_fighting, set_wait, stop_fighting, tables,
     update_pos, violence_pulses,
 )
 from pachimud.object.enums import ObjectWearPosition
@@ -105,7 +105,7 @@ def _disarm(ch: Creature, victim: Creature) -> None:
     if percent > _learned(ch, "disarm"):
         ch.qrm(to_me="skill:disarm.player.fail", to_room="skill:disarm.room.fail", params={"target": victim.name})
         ch.position = Position.SITTING
-        learn_from_mistake(ch, "disarm", 95)
+        learn_from_mistake(ch, "disarm")
         set_wait(ch, pulses * 3)
         return
     weapon = unequip(victim, ObjectWearPosition.WIELD) if ObjectWearPosition.WIELD in victim.equipped else None
@@ -170,7 +170,7 @@ def doorbash_cmd(character: Creature, word: str | None = None, direction: str | 
         return
     if randint(1, 100) > _learned(ch, "doorbash"):
         _slam(ch, door)
-        learn_from_mistake(ch, "doorbash", 95)
+        learn_from_mistake(ch, "doorbash")
         return
     label = door.door_name or ch.t("skill:doorbash.door.barrier")
     ch.message(ch.t("skill:doorbash.player.burst", door=label))
@@ -211,7 +211,7 @@ def feign_cmd(character: Creature, *_: str) -> None:
         else:
             ch.position = Position.SLEEPING
             set_wait(ch, pulses * 3)
-            if has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+            if has_skills(ch) and 0 < learned < learn_cap(ch) and randint(1, 101) > learned:
                 ch.skill_percentages["feign_death"] = learned + 1
 
 
@@ -227,7 +227,7 @@ def bellow_cmd(character: Creature, *_: str) -> None:
     pulses = violence_pulses(ch)
     if randint(1, 101) >= _learned(ch, "bellow"):
         ch.qrm(to_me="skill:bellow.player.fail", to_room="skill:bellow.room.fail")
-        learn_from_mistake(ch, "bellow", 95)
+        learn_from_mistake(ch, "bellow")
         set_wait(ch, pulses * 3)
         return
     ch.mana_current -= 15
@@ -265,7 +265,7 @@ def quivering_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> 
             ch.message(ch.t("skill:quivering_palm.errors.once"))
         elif randint(1, 101) > _learned(ch, "quivering_palm"):
             ch.message(ch.t("skill:quivering_palm.player.fail"))
-            learn_from_mistake(ch, "quivering_palm", 95)
+            learn_from_mistake(ch, "quivering_palm")
             set_wait(ch, violence_pulses(ch) * 3)
         else:
             if victim.hit_points_max > ch.hit_points_max * 2 or max_level(victim) > max_level(ch):
@@ -289,7 +289,7 @@ def heroic_cmd(character: Creature, *_: str) -> None:
         ch.message(ch.t("skill:heroic_rescue.errors.no_battle"))
     elif randint(1, 101) > _learned(ch, "heroic_rescue"):
         ch.message(ch.t("skill:heroic_rescue.player.fail"))
-        learn_from_mistake(ch, "heroic_rescue", 95)
+        learn_from_mistake(ch, "heroic_rescue")
         set_wait(ch, violence_pulses(ch))
     else:
         for dude in ch.room.characters_present:
@@ -322,7 +322,7 @@ def blessing_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
     elif randint(1, 101) > _learned(ch, "blessing"):
         ch.message(ch.t("skill:blessing.player.fail"))
         ch.mana_current = max(0, ch.mana_current - level)
-        learn_from_mistake(ch, "blessing", 95)
+        learn_from_mistake(ch, "blessing")
     elif target is None:
         ch.message(ch.t("skill:blessing.errors.who"))
     else:
@@ -373,7 +373,7 @@ def layhands_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
         ch.message(ch.t("skill:lay_on_hands.errors.not_hurt"))
     elif randint(1, 101) > _learned(ch, "lay_on_hands"):
         ch.message(ch.t("skill:lay_on_hands.player.fail"))
-        learn_from_mistake(ch, "lay_on_hands", 95)
+        learn_from_mistake(ch, "lay_on_hands")
         set_wait(ch, violence_pulses(ch))
     else:
         ch.qrm(to_me="skill:lay_on_hands.player.done", to_target=(target, "skill:lay_on_hands.target.done"),
@@ -408,7 +408,7 @@ def warcry_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> Non
         ch.message(ch.t("skill:holy_warcry.errors.immortal"))
     elif randint(1, 101) > _learned(ch, "holy_warcry"):
         ch.message(ch.t("skill:holy_warcry.player.fail"))
-        learn_from_mistake(ch, "holy_warcry", 95)
+        learn_from_mistake(ch, "holy_warcry")
         set_wait(ch, violence_pulses(ch) * 3)
         set_fighting(dude, ch)
     else:

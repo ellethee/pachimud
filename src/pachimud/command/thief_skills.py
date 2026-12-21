@@ -13,7 +13,7 @@ from pachimud.character.enums import Position
 from pachimud.character.saving import is_immortal, max_level
 from pachimud.common.helpers.target import find_item, get_character_target
 from pachimud.fight.combat import (
-    ave_level, awake, check_peaceful, has_flag, hit, learn_from_mistake, set_wait, tables, violence_pulses,
+    ave_level, awake, check_peaceful, has_flag, hit, learn_cap, learn_from_mistake, set_wait, tables, violence_pulses,
 )
 
 from pachimud.zone.room.room import is_outside
@@ -67,7 +67,7 @@ def sneak_cmd(character: Creature, *_: str) -> None:
         ch.message(ch.t("skill:sneak.player.try"))
         bonus = tables(ch).sneak(ch.dexterity) if ch.dexterity else 0
         if randint(1, 101) > min(100, _learned(ch, "sneak")) + bonus:
-            learn_from_mistake(ch, "sneak", 90, silent=True)
+            learn_from_mistake(ch, "sneak", silent=True)
         else:
             ch.affects["SNEAK"] = max(1, ability_level(ch, "thievery") or max_level(ch))
         set_wait(ch, violence_pulses(ch))
@@ -88,7 +88,7 @@ def hide_cmd(character: Creature, *_: str) -> None:
         ch.message(ch.t("skill:hide.player.try"))
         bonus = tables(ch).hide(ch.dexterity) if ch.dexterity else 0
         if randint(1, 101) > min(100, _learned(ch, "hide")) + bonus:
-            learn_from_mistake(ch, "hide", 90, silent=True)
+            learn_from_mistake(ch, "hide", silent=True)
         else:
             ch.hidden = True
         set_wait(ch, violence_pulses(ch))
@@ -139,7 +139,7 @@ def _steal_coins(ch: Creature, victim: Creature, percent: int) -> tuple[bool, bo
         victim.message(victim.t("skill:steal.target.caught_gold", player=ch.name))
         ch.room.echo("skill:steal.room.gold", exclude=[ch, victim], actor=ch, player=ch.name, target=victim.name)
         skills = getattr(ch, "skill_percentages", None)
-        if skills is not None and 0 < learned < 90:  # impara sempre, senza probabilita'
+        if skills is not None and 0 < learned < learn_cap(ch):  # impara sempre, senza probabilita'
             skills["steal"] = learned + 1
         return True, False
     gold = min(randint(1000, 2000), victim.gold * randint(1, 10) // 100)
@@ -181,7 +181,7 @@ def _steal_item(ch: Creature, victim: Creature, what: str, percent: int) -> tupl
     percent += item.weight
     if awake(victim) and percent > min(100, _learned(ch, "steal")):
         ch.message(ch.t("skill:steal.player.fumbled"))
-        learn_from_mistake(ch, "steal", 90)
+        learn_from_mistake(ch, "steal")
         victim.message(victim.t("skill:steal.target.caught", player=ch.name))
         ch.room.echo("skill:steal.room.item", exclude=[ch, victim], actor=ch, player=ch.name, target=victim.name)
         return True, False

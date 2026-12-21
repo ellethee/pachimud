@@ -76,7 +76,7 @@ def _avoids_back_attack(ch: Creature, victim: Creature) -> bool:
                 set_fighting(a, b)
         return True
     ch.qrm(to_me=None, to_target=(victim, "skill:avoid_back_attack.missed.victim"), to_room="skill:avoid_back_attack.missed.room")
-    learn_from_mistake(victim, "avoid_back_attack", 95)
+    learn_from_mistake(victim, "avoid_back_attack")
     return False
 
 
@@ -110,7 +110,7 @@ def backstab_cmd(character: Creature, target: Critter, *_: str) -> None:
             mult = tables(ch).backstab(ability_level(ch, "backstab") or max_level(ch)) + _lore_bonus(ch, victim)
             hit(ch, victim, hitroll=base, multiplier=mult)
         else:
-            learn_from_mistake(ch, "backstab", 95)
+            learn_from_mistake(ch, "backstab")
             if awake(victim):
                 damage(ch, victim, 0)
             else:
@@ -131,7 +131,7 @@ def rescue_cmd(character: Creature, target: Critter, *_: str) -> None:
         ch.message(ch.t("skill:rescue.errors.nobody", target=ally.name))
     elif randint(1, 101) > _learned(ch, "rescue"):
         ch.message(ch.t("skill:rescue.player.fail"))
-        learn_from_mistake(ch, "rescue", 90)
+        learn_from_mistake(ch, "rescue")
         set_wait(ch, violence_pulses(ch))
     else:
         ch.qrm(to_me="skill:rescue.player.done", to_target=(ally, "skill:rescue.target.done"),

@@ -36,7 +36,7 @@ def _switch_opponents(ch: Creature, target: Creature) -> None:
     else:
         ch.message(ch.t("skill:switch_opponents.confused"))
         stop_fighting(ch)
-        learn_from_mistake(ch, "switch_opponents", 95)
+        learn_from_mistake(ch, "switch_opponents")
         set_wait(ch, violence_pulses(ch) * 2)
 
 

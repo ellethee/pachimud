@@ -8,7 +8,7 @@ from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import ability_level
 from pachimud.character.saving import is_immortal
 from pachimud.common.helpers.dice import roll
-from pachimud.fight.combat import learn_from_mistake, set_wait, violence_pulses
+from pachimud.fight.combat import learn_cap, learn_from_mistake, set_wait, violence_pulses
 from pachimud.zone.room.enums import Direction, DoorFlag
 from pachimud.zone.room.room import Room, can_see, is_outside
 
@@ -103,7 +103,7 @@ def first_aid_cmd(character: Creature, *_: str) -> None:
         ch.affects["FIRST_AID"] = 24
     else:
         ch.affects["FIRST_AID"] = 6
-        learn_from_mistake(ch, "first_aid", 95, silent=True)
+        learn_from_mistake(ch, "first_aid", silent=True)
 
 
 def new_created(ch: Creature, skill_id: str) -> "Object | None":
@@ -163,7 +163,7 @@ def spy_cmd(character: Creature, *_: str) -> None:
     ticks = learned // 10 + 1
     ch.affects["SPY"] = ticks
     if randint(1, 101) > learned:
-        if has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+        if has_skills(ch) and 0 < learned < learn_cap(ch) and randint(1, 101) > learned:
             ch.skill_percentages["spy"] = learned + 1
     else:
         ch.affects["SCRYING"] = ticks

@@ -259,7 +259,7 @@ def sending(character: Creature, name: str | None = None, *message: str) -> None
         ch.message(ch.t("skill:sending.errors.fail"))
         if not is_immortal(ch):
             ch.mana_current -= 3
-        learn_from_mistake(ch, skill, 95)
+        learn_from_mistake(ch, skill)
     else:
         if not is_immortal(ch):
             ch.mana_current -= balance.channels.sending_mana

@@ -208,7 +208,7 @@ def test_le_regole_di_combattimento_vengono_dai_file() -> None:
 
     from pachimud.character.progression import band_value, progression_of
     from pachimud.config.balance import HitPointThresholds
-    from pachimud.fight.combat import _level_gap_share, learn_from_mistake, update_pos
+    from pachimud.fight.combat import _level_gap_share, learn_cap, learn_from_mistake, update_pos
 
     combat = balance.combat
     assert (combat.hit_points.dead, combat.learn_caps, combat.group_exp.max_players) == (-11, [95, 86, 81], 10)
@@ -231,7 +231,8 @@ def test_le_regole_di_combattimento_vengono_dai_file() -> None:
     caps = NS(levels={"a": 1, "b": 1, "c": 1}, is_mob=False, skill_percentages={"x": 81}, message=lambda _: None, t=lambda _: "")
     for _ in range(50):  # con tre classi il tetto e' 81: da 81 non si sale piu', qualunque sia il `cap` della skill
         learn_from_mistake(caps, "x", 99, silent=True)
-    assert caps.skill_percentages["x"] == combat.learn_caps[2]
+    assert caps.skill_percentages["x"] == combat.learn_caps[2] == learn_cap(caps)
+    assert learn_cap(NS(levels={"a": 1})) == combat.learn_caps[0]
 
 
 def test_durata_del_fascino_e_dello_studio_vengono_dal_bilanciamento() -> None:

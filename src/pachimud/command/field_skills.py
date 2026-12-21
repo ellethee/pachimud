@@ -18,7 +18,7 @@ from pachimud.character.classes.abilities import classes_of, has_ability
 from pachimud.character.saving import is_immortal
 from pachimud.character.speech import random_word
 from pachimud.common.helpers.target import get_object_target
-from pachimud.fight.combat import learn_from_mistake, set_wait, violence_pulses
+from pachimud.fight.combat import learn_cap, learn_from_mistake, set_wait, violence_pulses
 from pachimud.fight.hatred import rem_hated
 from pachimud.zone.room.room import seen_as
 
@@ -48,7 +48,7 @@ def swim_cmd(character: Creature, *_: str) -> None:
     learned = _learned(ch, "swim")
     if randint(1, 101) > learned:
         ch.message(ch.t("skill:swim.player.afraid"))
-        if has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+        if has_skills(ch) and 0 < learned < learn_cap(ch) and randint(1, 101) > learned:
             ch.message(ch.t("skill:swim.player.braver"))
             ch.skill_percentages["swim"] = learned + 1
         return
@@ -109,7 +109,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
     elif randint(1, 101) > _learned(ch, "ration"):
         ch.message(ch.t("skill:ration.player.fail"))
         ch.mana_current -= 5
-        learn_from_mistake(ch, "ration", 95)
+        learn_from_mistake(ch, "ration")
         set_wait(ch, violence_pulses(ch) * 3)
     else:
         ch.qrm(to_me="skill:ration.player.done", to_room="skill:ration.room.done", params={"object": corpse.short_description})
@@ -164,7 +164,7 @@ def tan_cmd(character: Creature, word: str | None = None, kind: str | None = Non
     elif randint(1, 101) > _learned(ch, "tan"):
         corpse.state["level"] = 0  # la carcassa non serve piu' ad altro
         ch.qrm(to_me="skill:tan.player.fail", to_room="skill:tan.room.fail", params={"object": corpse.short_description})
-        learn_from_mistake(ch, "tan", 95)
+        learn_from_mistake(ch, "tan")
         set_wait(ch, violence_pulses(ch) * 3)
     elif kind.lower() not in hides.KINDS:
         ch.message(ch.t("skill:tan.errors.illegal"))
@@ -218,6 +218,6 @@ def disguise_cmd(character: Creature, *_: str) -> None:
                 mob.hunting = None
             if randint(1, 101) < learned:
                 rem_hated(mob, ch)  # l'odio si dimentica davvero
-    elif has_skills(ch) and 0 < learned < 95 and randint(1, 101) > learned:
+    elif has_skills(ch) and 0 < learned < learn_cap(ch) and randint(1, 101) > learned:
         ch.skill_percentages["disguise"] = learned + 1
     ch.affects[DISGUISE] = 24

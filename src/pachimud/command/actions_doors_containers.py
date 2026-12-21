@@ -346,7 +346,7 @@ def pick_cmd(character: Creature, word: str | None = None, direction: str | None
         ch.message(ch.t(f"commands.{GROUP}.pick.errors.not_thief"))
     elif randint(1, 101) > min(100, _learned(ch, "pick_lock")):
         ch.message(ch.t(f"commands.{GROUP}.pick.errors.failed"))
-        learn_from_mistake(ch, "pick_lock", 90)
+        learn_from_mistake(ch, "pick_lock")
         set_wait(ch, violence_pulses(ch) * 4)
     else:
         _run(do_pick, "pick", ch, word, direction)

@@ -182,7 +182,7 @@ def climb_cmd(character: Creature, word: str | None = None, *_: str) -> None:
             _slip(ch, direction, door.target_vnum)
         elif randint(1, 100) > learned:
             _slip(ch, direction, door.target_vnum)
-            learn_from_mistake(ch, "climb", 95)
+            learn_from_mistake(ch, "climb")
         else:
             ch.move_to_room(door.target_vnum, name)
             set_wait(ch, violence_pulses(ch) * 3)

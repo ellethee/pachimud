@@ -35,6 +35,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- In `command/` il tetto con cui si impara dagli errori non è più scritto nelle abilità (90 o 95): vale quello di `combat.learn_caps` secondo il numero di classi, anche nelle soglie in linea di `swim`, `disguise`, `spy`, `feign_death` e `steal`. Nuova funzione `learn_cap(ch)` in `fight/combat.py`.
 - In `character/`: monete, esperienza e massimali di partenza (`character.start_*`), il sedicesimo di esperienza sotto cui si perde un livello
   (`character.level_loss_divisor`), fame e sete iniziali (`max_condition`) e le soglie di allineamento di ego e oggetti `ANTI_*` (`alignment.good`/`evil`,
   prima 350/-350) vengono da `tables/balance.yaml`; gli obiettivi di livello usano `levels.adept` e `levels.max_mortal`.

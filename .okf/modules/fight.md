@@ -20,7 +20,7 @@ chiamano `combat.damage`; il `Ticker` (`server/tick.py`) guida i round con `perf
 
 | file | ruolo | simboli |
 |---|---|---|
-| `fight/combat.py` | nucleo | `hit`, `damage`, `attack_round`, `attacks_per_round`, `dual_wield`, `flee`, `set_fighting`, `stop_fighting`, `stop_all_fighting_with`, `set_wait`, `violence_pulses`, `learn_from_mistake`, `check_peaceful`, `can_fight`, `update_pos`, `thac0`, `armor_class`, `hit_or_miss`, `weapon_damage`, `dodge_reduce`, `reward`, `group_gain`, `exp_for_kill`, `change_alignment`, `perform_violence[_async]`, `violence_steps`, `mobile_steps`, `mobile_activity[_async]`, `mob_aggressive` |
+| `fight/combat.py` | nucleo | `hit`, `damage`, `attack_round`, `attacks_per_round`, `dual_wield`, `flee`, `set_fighting`, `stop_fighting`, `stop_all_fighting_with`, `set_wait`, `violence_pulses`, `learn_from_mistake`, `learn_cap`, `check_peaceful`, `can_fight`, `update_pos`, `thac0`, `armor_class`, `hit_or_miss`, `weapon_damage`, `dodge_reduce`, `reward`, `group_gain`, `exp_for_kill`, `change_alignment`, `perform_violence[_async]`, `violence_steps`, `mobile_steps`, `mobile_activity[_async]`, `mob_aggressive` |
 | `fight/immunity.py` | tipi di danno e resistenze | `ELEMENTS`, `ATTACK_ELEMENTS`, `attack_element`, `resist_flags`, `pre_proc_dam`, `weapon_immunity`, `weapon_check`, `to_hit_bonus`, `holds_immune` |
 | `fight/messages.py` | testi di colpo (tabella `definitions/tables/attacks.yaml`) | `attack_name`, `level`, `hit_location`, `send`, `AttacksFile`, `ATTACKS`, `LOCATIONS` |
 | `fight/breath.py` | soffi dei mob | `@breath_weapon`, `breath_resistance`, `breath_warning` (avviso prima del soffio), `breathe`, `use_breath_weapon`, `breath_tick`, `breath_list`, `choose_victims`, `in_group`; soffi `fire frost acid gas lightning geyser` |
@@ -46,7 +46,7 @@ chiamano `combat.damage`; il `Ticker` (`server/tick.py`) guida i round con `perf
 - Stanza `PEACEFUL`: nessun `hit`/`damage` (anche immortali); `check_peaceful(ch, key)` dà il messaggio.
 - Colpi a distanza: `damage(..., ranged=True)`; non usare `set_fighting` a mano.
 - `set_wait` imposta `wait_until` con `time.monotonic()` in pulse (`pulse_ms`, default 250 ms); `violence_pulses` = `pulse_violence` (default 16).
-- `learn_from_mistake` tetto 95/86/81 secondo il numero di classi.
+- `learn_from_mistake` e le soglie in linea dei comandi usano `learn_cap(ch)`: tetto 95/86/81 (`balance.combat.learn_caps`) secondo il numero di classi.
 - `fight/combat.py` importa in funzione (cicli): `skill.casting`, `skill.effects`, `trigger.engine`, `quest.*`, `mob.behavior`.
 - Il danno delle magie arriva da `skill/effects._fx_damage` con `skill.element`; l'immunita' alle armi (`weapon_check`) vale solo per i colpi fisici.
 

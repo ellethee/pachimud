@@ -690,13 +690,18 @@ def violence_pulses(ch: Creature) -> int:
     return getattr(getattr(ch.srv, "cfg", None), "pulse_violence", 16)
 
 
+def learn_cap(ch: Creature) -> int:
+    """Percentuale oltre cui non si impara dagli errori: da `balance.combat.learn_caps` secondo il numero di classi."""
+    caps = balance.combat.learn_caps
+    return caps[min(max(1, len(ch.levels)), len(caps)) - 1]
+
+
 def learn_from_mistake(ch: Creature, skill_id: str, cap: int | None = None, silent: bool = False) -> None:
-    """Sbagliando si impara, 1% alla volta fino a `cap` (se manca, solo al tetto di `balance.combat.learn_caps` secondo le classi)."""
+    """Sbagliando si impara, 1% alla volta fino a `cap` (se manca, solo al tetto di `learn_cap`)."""
     percent = getattr(ch, "skill_percentages", None)
     if ch.is_mob or percent is None or skill_id not in percent or is_immortal(ch):
         return
-    caps = balance.combat.learn_caps
-    limit = caps[min(max(1, len(ch.levels)), len(caps)) - 1]
+    limit = learn_cap(ch)
     cap = limit if cap is None else min(cap, limit)
     if 0 < percent[skill_id] < cap and randint(1, 101) > percent[skill_id] // 2:
         percent[skill_id] += 1
