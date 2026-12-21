@@ -36,7 +36,7 @@ def tw(world: Any, monkeypatch: pytest.MonkeyPatch) -> Any:  # noqa: F811
 
 
 def test_schema_needs_two_stops_and_a_separate_vehicle() -> None:
-    assert LoaderTransport(**LINE).keywords == "carrozza coach" and LoaderTransport(**{**LINE, "kind": "ferry"}).keywords == "battello ferry"
+    assert LoaderTransport(**LINE).keywords == ""  # vuote: valgono le parole del tipo, nei cataloghi (`words.transport.<tipo>`)
     for bad in ({"stops": [1]}, {"stops": [9, 1]}, {"kind": "treno"}, {"stop_seconds": 0}):
         with pytest.raises(ValidationError):
             LoaderTransport(**{**LINE, **bad})
@@ -141,3 +141,11 @@ def test_orari_e_tratte_sbagliati_sono_rifiutati() -> None:
     for bad in ({"hours": {"open": 5, "close": 5}}, {"hours": {"open": 24, "close": 3}}, {"legs": [1]}, {"legs": [1, -1]}, {"travel": -1}):
         with pytest.raises(ValidationError):
             LoaderTransport(**{**LINE, **bad})
+
+
+def test_le_parole_dei_mezzi_vengono_dai_cataloghi() -> None:
+    """Senza `keywords` valgono le parole del tipo, unite fra le lingue (`words.transport.<tipo>`)."""
+    from fakes import words_i18n
+
+    assert {"carrozza", "coach", "carriage"} <= words_i18n().words("words.transport.coach")
+    assert {"battello", "ferry", "boat"} <= words_i18n().words("words.transport.ferry")

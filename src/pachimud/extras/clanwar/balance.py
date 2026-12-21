@@ -16,6 +16,8 @@ class Balance(BaseModel):
     """Punteggio minimo del suo clan per l'obiettivo SIGNORE DELLA GUERRA."""
     warlord_single: int = Field(ge=1)
     """Uccisioni personali minime per lo stesso obiettivo."""
+    gmcp_states: dict[str, str]
+    """Le parole di `Clan.War.stato`: `none` fuori da una guerra, poi una per stato della guerra (`offer`, `scheduled`, `active`)."""
 
 
 balance = game_settings("clanwar", Balance, definitions_path)

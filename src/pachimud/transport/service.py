@@ -153,12 +153,17 @@ def line_of_vehicle(srv: Any, vnum: int) -> Line | None:
     return next((ln for ln in get_lines(srv).values() if ln.proto.vehicle_room == vnum), None)
 
 
+def _keywords(srv: Any, line: Line) -> frozenset[str] | list[str]:
+    """Le parole con cui si sale sulla linea: le sue, o quelle del suo tipo in tutte le lingue (`words.transport.<tipo>`)."""
+    return line.proto.keywords.lower().split() or srv.i18n.words(f"words.transport.{line.proto.kind}")
+
+
 def board(ch: Creature, word: str) -> bool:
     """`enter <parola>` a una fermata: se la parola e' quella di un mezzo fermo qui, sale (pagando la tariffa) e ritorna `True`;
     se non e' un mezzo, `False` e il comando prosegue."""
     srv = ch.srv
     line = next((ln for ln in get_lines(srv).values() if ln.stop == ch.room.vnum and not ln.transit
-                 and any(k.startswith(word.lower()) for k in ln.proto.keywords.split())), None)
+                 and any(k.startswith(word.lower()) for k in _keywords(srv, ln))), None)
     if line is None:
         return False
     if not in_service(srv, line):

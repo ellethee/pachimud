@@ -15,7 +15,7 @@ transports:
     stops: [400000, 400002, 400032]   # fermate in ordine: andata e ritorno
     stop_seconds: 12           # secondi reali di sosta a ogni fermata
     fare: 0                    # monete per salire (default 0)
-    keywords: "carrozza coach" # parole per salire (default dal tipo: carrozza coach / battello ferry)
+    keywords: "carrozza coach" # parole per salire (senza: quelle del tipo, `words.transport.<tipo>` dei cataloghi)
     travel: 30                 # secondi di viaggio fra due fermate (default 0: arriva subito)
     legs: [30, 45]             # oppure tratta per tratta, in ordine (una in meno delle fermate)
     hours: {open: 6, close: 22} # ore di gioco; senza, gira sempre

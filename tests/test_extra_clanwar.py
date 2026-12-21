@@ -278,3 +278,11 @@ def test_la_migrazione_aggiunge_kills_a_una_tabella_vecchia(tmp_path: Path) -> N
     assert con.execute("select kills from clan_war").fetchall() == [("{}",)]
     command.downgrade(cfg, "d1a6b2c4e8f3")
     assert "kills" not in [c[1] for c in con.execute("pragma table_info(clan_war)")]
+
+
+def test_le_parole_del_pacchetto_gmcp_vengono_dalla_tabella(world: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    """`Clan.War.stato` legge le parole da `tables/clanwar.yaml` (`gmcp_states`): chi le cambia nel suo mondo cambia il pacchetto."""
+    balance = war.balance  # quella del servizio: altri test ricaricano i moduli dell'estensione
+    assert set(balance.gmcp_states) == {"none", "offer", "scheduled", "active"}
+    monkeypatch.setitem(balance.gmcp_states, "none", "none")
+    assert war.gmcp_info(NS(character=world["pg"]["Ada"]))["stato"] == "none"

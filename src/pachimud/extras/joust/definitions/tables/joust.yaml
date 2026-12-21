@@ -1,2 +1,3 @@
 # Numeri di gioco dell'estensione `joust`. Un mondo li cambia con un suo `definitions/tables/joust.yaml` che contiene solo le righe da cambiare.
 circle: 2  # lancia e accetta chi ha livello sociale fino a questo (Cerchio di Comando)
+gmcp_stages: {none: "nessuna", offer: "offerta", prepare: "preparazione", fight: "combattimento"}  # le parole di `Clan.Joust.fase` (profilo GMCP italiano)

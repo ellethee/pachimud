@@ -1,7 +1,7 @@
 """Dialogo degli NPC con l'LLM (`npc/dialogue.py`) con un Ollama finto."""
 
 import asyncio
-from fakes import NS
+from fakes import NS, words_i18n
 
 import pytest
 
@@ -32,13 +32,13 @@ MOB = NS(name="una guardia", persona="Sei una guardia di poche parole.")
 
 
 def _dialogue(fake: FakeOllama, **cfg) -> Dialogue:
-    return Dialogue(LlmConfig(enabled=True, **cfg), post=fake)
+    return Dialogue(LlmConfig(enabled=True, **cfg), words_i18n, post=fake)
 
 
 def test_can_reply_needs_enabled_and_persona() -> None:
     assert _dialogue(FakeOllama()).can_reply(MOB)
     assert not _dialogue(FakeOllama()).can_reply(NS(name="x", persona=""))
-    assert not Dialogue(LlmConfig(), post=FakeOllama()).can_reply(MOB)  # spento di default
+    assert not Dialogue(LlmConfig(), words_i18n, post=FakeOllama()).can_reply(MOB)  # spento di default
 
 
 async def test_reply_builds_prompt_and_remembers_the_conversation() -> None:
@@ -82,7 +82,7 @@ async def test_errors_and_bad_answers_give_none_and_free_the_player(error) -> No
     d = _dialogue(FakeOllama(error=error))
     assert await d.reply(MOB, "Bo", "Ciao", "it") is None
     assert await d.reply(MOB, "Bo", "Ancora", "it") is None  # non resta "occupato"
-    d = Dialogue(LlmConfig(enabled=True), post=lambda *_: {"niente": 1})
+    d = Dialogue(LlmConfig(enabled=True), words_i18n, post=lambda *_: {"niente": 1})
     assert await d.reply(MOB, "Bo", "Ciao", "it") is None
 
 
@@ -130,7 +130,7 @@ async def test_openai_compatible_api_for_llama_server() -> None:
         seen.append((url, payload))
         return {"choices": [{"message": {"role": "assistant", "content": "Bo: Passa pure."}}]}
 
-    d = Dialogue(LlmConfig(enabled=True, api="openai", url="http://127.0.0.1:8012/", model="x"), post=post)
+    d = Dialogue(LlmConfig(enabled=True, api="openai", url="http://127.0.0.1:8012/", model="x"), words_i18n, post=post)
     assert await d.reply(MOB, "Bo", "Ciao", "it") == "Passa pure."  # niente "Bo:" davanti
     url, payload = seen[0]
     assert url == "http://127.0.0.1:8012/v1/chat/completions" and payload["max_tokens"] == 120 and "options" not in payload
@@ -140,3 +140,12 @@ def test_clean_keeps_only_the_first_two_sentences() -> None:
     assert clean("Uno. Due! Tre? Quattro.", 400) == "Uno. Due!"
     assert clean("Una sola frase senza punto", 400) == "Una sola frase senza punto"
     assert clean("Bo: Ciao. Dopo.", 400, ("Bo",), sentences=1) == "Ciao."
+
+
+async def test_il_prompt_e_il_nome_della_lingua_vengono_dai_cataloghi() -> None:
+    """`dialogue.system_prompt` e `dialogue.language_name` stanno in `locales/<lingua>/dialogue.yaml`; un codice senza catalogo si usa com'e'."""
+    fake = FakeOllama()
+    d = _dialogue(fake)
+    await d.reply(MOB, "Bo", "Hi", "en")
+    await d.reply(MOB, "Cy", "Salut", "fr")
+    assert "in English." in fake.calls[0]["messages"][0]["content"] and "in fr." in fake.calls[1]["messages"][0]["content"]

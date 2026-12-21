@@ -4,10 +4,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-KEYWORDS = {"coach": "carrozza coach", "ferry": "battello ferry"}
-"""Le parole con cui si sale (`enter <parola>`) se la linea non ne ha di sue."""
-
-
 class ServiceHours(BaseModel):
     """La fascia di servizio di una linea, in ore di gioco: aperta da `open` fino a `close` escluso (se `close` e' prima di `open`
     passa la mezzanotte)."""
@@ -46,7 +42,7 @@ class LoaderTransport(BaseModel):
     fare: int = Field(default=0, ge=0)
     """Monete d'oro per salire (il manuale non parla di tariffe: 0, gratis, se non indicata)."""
     keywords: str = ""
-    """Le parole con cui si sale (vuoto: quelle del tipo, `carrozza coach` o `battello ferry`)."""
+    """Le parole con cui si sale (vuoto: quelle del tipo, in `words.transport.<tipo>` dei cataloghi delle lingue)."""
     travel: int = Field(default=0, ge=0)
     """Secondi reali di viaggio fra una fermata e l'altra; 0: il mezzo arriva subito."""
     legs: list[int] = []
@@ -61,7 +57,6 @@ class LoaderTransport(BaseModel):
             raise ValueError("la stanza del mezzo non puo' essere una fermata")
         if self.legs and (len(self.legs) != len(self.stops) - 1 or min(self.legs) < 0):
             raise ValueError("`legs` deve avere un tempo (non negativo) per ogni tratta: uno in meno delle fermate")
-        self.keywords = self.keywords or KEYWORDS[self.kind]
         return self
 
 

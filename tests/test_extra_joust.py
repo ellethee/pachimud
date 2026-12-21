@@ -223,3 +223,11 @@ def test_il_nucleo_chiede_alle_regole_death_save_prima_di_far_morire(clans: dict
     j = _started(clans)
     j.stage = "fight"
     assert saved_by_room(cy, ada) is True and "Cy" in j.fallen
+
+
+def test_le_fasi_del_pacchetto_gmcp_vengono_dalla_tabella(clans: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    """`Clan.Joust.fase` legge le parole da `tables/joust.yaml` (`gmcp_stages`)."""
+    balance = joust.balance  # quella del servizio: altri test ricaricano i moduli dell'estensione
+    assert set(balance.gmcp_stages) == {"none", "offer", "prepare", "fight"}
+    monkeypatch.setitem(balance.gmcp_stages, "none", "none")
+    assert joust.gmcp_info(NS(character=clans["pg"]["Ada"]))["fase"] == "none"

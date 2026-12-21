@@ -40,6 +40,9 @@ words:
     dig: "scava"
     extra: "extra"
     create: "crea"
+  transport:
+    coach: "carrozza coach"
+    ferry: "battello ferry"
   setting:
     "yes": "si s on"
     "no": "no n off"

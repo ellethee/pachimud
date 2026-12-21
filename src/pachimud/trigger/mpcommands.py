@@ -563,7 +563,7 @@ def _move_corpse(args: list[str], ctx: Ctx) -> None:
     who = args[0].lower()
     for room in list(manager.rooms.values()):
         for obj in list(room.objects_present):
-            if obj.vnum == CORPSE_VNUM and obj.state.get("pc") and who in (str(obj.state.get("of", "")).lower(), obj.short_description.lower().removeprefix("il cadavere di ")):  # il secondo: salvataggi fino alla 0.1.4
+            if obj.vnum == CORPSE_VNUM and obj.state.get("pc") and who == str(obj.state.get("of", "")).lower():
                 room.objects_present.remove(obj)
                 target.objects_present.append(obj)
                 return

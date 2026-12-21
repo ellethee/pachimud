@@ -153,7 +153,7 @@ class PachimudServer:
         self.mob_manager = MobManager(self)
         self.zone_manager = ZoneManager(self)
         self.room_store = RoomObjectStore(self)
-        self.dialogue = Dialogue(self.cfg.llm)
+        self.dialogue = Dialogue(self.cfg.llm, lambda: self.i18n)
         self.weather = Weather.start(self.game_time())
         set_weather(self.weather)
         self.i18n = self._load_locales()

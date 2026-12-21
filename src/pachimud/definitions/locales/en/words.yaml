@@ -40,6 +40,9 @@ words:
     dig: "dig"
     extra: "extra"
     create: "create"
+  transport:
+    coach: "coach carriage"
+    ferry: "ferry boat"
   setting:
     "yes": "yes y enable"
     "no": "disable"

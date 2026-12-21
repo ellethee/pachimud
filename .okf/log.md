@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: GMCP words of `Clan.War`/`Clan.Joust` (`gmcp_states`, `gmcp_stages`), transport boarding words (`words.transport.<kind>`) and the NPC dialogue system prompt and language name (`dialogue.*` catalog keys; `Dialogue` takes an `i18n` getter) moved out of Python; `CORPSE_PREFIX` and the pre-0.1.4 corpse fallbacks removed (modules/npc.md, transport.md, extra-clanwar.md).
 * **Update**: leftover numbers of `command/` moved out: `balance.skills.teacher_margin`, `limits.mount_name_max`, `presentation.reception.rare` (checked by `validate`), `max_condition` for `quaff`/`restore`, and the `params:` of `steal`, `ration`, `disguise`, `first_aid` (modules/config.md, command-world.md).
 * **Update**: per-spell numbers of `skill/builtin_handlers.py`, `drain.py`, `followers.py`, `conjuring.py`, `object_spells.py`, `advanced_spells.py` moved to the `params:` of each spell YAML, read with the new `LoaderSkill.param` (modules/skill.md).
 * **Update**: mob `breath_cost` is optional (default `balance.combat.breath_cost`), object rarity thresholds are `balance.objects.rare_rent`/`legendary_rent`, the default board `min_remove_level` is `balance.levels.low_immortal`; `server/` numbers reviewed and kept (protocol, colour tables, named operational limits) (modules/fight.md, object.md).

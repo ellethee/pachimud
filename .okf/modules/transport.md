@@ -24,7 +24,7 @@ sources:
 Chiamanti: `command/movement.py` (`enter` -> `board`), `command/misc.py` (`leave` -> `alight`), `command/transport.py` (`route`), `server/tick.py::Ticker.transports` (un giro al secondo, eccezioni loggate), `ZoneManager.reload_zone` (-> `invalidate`), controllo `content/transportcheck.py` (`validate`: `transport-vehicle-flag`, `transport-vehicle-shared`).
 
 ## Campi di una linea (`LoaderTransport`)
-`id` (`^\w+$`, unico nel mondo), `name`, `kind` (`coach|ferry`; da cui le parole predefinite `carrozza coach`/`battello ferry`), `vehicle_room` (non puo' essere una fermata), `stops` (>=2 vnum; andata e ritorno), `stop_seconds` (default 10), `fare` (oro), `keywords`, `travel` (secondi fra due fermate, 0 = arrivo immediato) o `legs` (uno per tratta, len = stops-1, vale al posto di `travel`), `hours` (`open`/`close` in ore di gioco, passa la mezzanotte; assente = sempre).
+`id` (`^\w+$`, unico nel mondo), `name`, `kind` (`coach|ferry`; le parole predefinite stanno in `words.transport.<tipo>` dei cataloghi, unite fra le lingue), `vehicle_room` (non puo' essere una fermata), `stops` (>=2 vnum; andata e ritorno), `stop_seconds` (default 10), `fare` (oro), `keywords`, `travel` (secondi fra due fermate, 0 = arrivo immediato) o `legs` (uno per tratta, len = stops-1, vale al posto di `travel`), `hours` (`open`/`close` in ore di gioco, passa la mezzanotte; assente = sempre).
 
 ## Flussi e invarianti
 - **Stato**: `srv.transport_lines` (dict id -> `Line`) letto una volta da tutte le cartelle di zona (`get_lines`; se le zone non sono caricate chiama `load_zones`). Un file errato e' loggato e saltato. Lo stato non si salva: al riavvio le linee ripartono dalla prima fermata.

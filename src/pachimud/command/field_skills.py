@@ -32,7 +32,6 @@ GROUP = "skills"
 GROUP_DESCRIPTION = "Abilita'"
 SWIM_TIRED = "SWIM_TIRED"
 """Effetto di `swim` che segna la fatica dopo aver nuotato: -10 di movimento massimo."""
-CORPSE_PREFIX = "il cadavere di "
 
 
 @command("swim")
@@ -115,7 +114,7 @@ def carve_cmd(character: Creature, word: str | None = None, *_: str) -> None:
         ch.qrm(to_me="skill:ration.player.done", to_room="skill:ration.room.done", params={"object": corpse.short_description})
         if (food := new_created(ch, "find_food")) is None:
             return  # la razione non esiste nel mondo
-        name = corpse.state.get("of") or corpse.short_description.removeprefix(CORPSE_PREFIX)
+        name = corpse.state.get("of") or corpse.short_description
         food.overrides.update(
             keywords=f"ration slice filet food razione {name}", short_description=ch.t("skill:ration.object.short", name=name),
             long_description=ch.t("skill:ration.object.long", name=name),
