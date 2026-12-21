@@ -102,8 +102,8 @@ class LoaderMob(BaseModel):
     breath: list[str] = []
     """Soffi del mob: nomi di soffi registrati (`fire`, `frost`, `acid`, `gas`, `lightning`...; un'estensione
     ne aggiunge con `pachimud.fight.breath.breath_weapon`); in combattimento ne usa uno a caso, pagando `breath_cost` di mana."""
-    breath_cost: int = 30
-    """Il `cost` della tabella: mana per soffio (il mana puo' scendere sotto zero)."""
+    breath_cost: Optional[int] = Field(default=None, ge=0)
+    """Il `cost` della tabella: mana per soffio (il mana puo' scendere sotto zero); se manca vale `balance.combat.breath_cost`."""
     teaches_class_ids: Optional[list[str]] = None
     teaches_skill_ids: Optional[list[str]] = None
     spec: Optional[str] = None

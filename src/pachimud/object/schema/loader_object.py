@@ -67,8 +67,9 @@ class ObjectBaseProto(BaseModel):
 
     @property
     def rarity(self) -> Literal["common", "rare", "legendary"]:
-        """Rarita' automatica dall'affitto: da 20000 leggendario, da 5000 raro, altrimenti comune."""
-        return "legendary" if self.rent >= 20000 else "rare" if self.rent >= 5000 else "common"
+        """Rarita' automatica dall'affitto: da `balance.objects.legendary_rent` leggendario, da `rare_rent` raro, altrimenti comune."""
+        objects = balance.objects
+        return "legendary" if self.rent >= objects.legendary_rent else "rare" if self.rent >= objects.rare_rent else "common"
 
     @model_validator(mode="before")
     @classmethod
@@ -254,7 +255,8 @@ class BoardProto(ObjectBaseProto):
     min_read_level: int = 0
     """Livello minimo per leggere (`min_read_level[]`: 0 per tutti, 51 per gli immortali)."""
     min_write_level: int = 1
-    min_remove_level: int = 51
+    min_remove_level: int = Field(default_factory=lambda: balance.levels.low_immortal)
+    """Livello minimo per cancellare un messaggio; di serie quello dei primi immortali (`balance.levels.low_immortal`)."""
     max_messages: int = Field(default=99, gt=0)
     """`MAX_MSGS`."""
     max_length: int = Field(default=2048, gt=0)

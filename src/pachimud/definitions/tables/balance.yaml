@@ -263,6 +263,8 @@ objects:
   max_affects: 5
   max_saved_per_room: 50
   vial_capacity: 20
+  rare_rent: 5000  # un oggetto con affitto da qui e' raro (`rarity`)
+  legendary_rent: 20000  # da qui e' leggendario
   corpse_ticks_player: 10
   corpse_ticks_mob: 5
   blow_thresholds: {blunt: 10, slash: 30}

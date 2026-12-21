@@ -59,7 +59,8 @@ class Mob(Creature):
     vulnerability: ResistanceFlags = ResistanceFlags(0)
     """Resistenze del prototipo, in aggiunta a quelle della razza (`fight/immunity.py`)."""
     breath: list[str] = field(default_factory=list)
-    breath_cost: int = 30
+    breath_cost: int | None = None
+    """Mana per soffio; `None`: quello di serie (`balance.combat.breath_cost`)."""
     teaches_class_ids: list[str] | None = None
     teaches_skill_ids: list[str] | None = None
     spec: str | None = None

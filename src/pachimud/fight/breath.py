@@ -219,10 +219,14 @@ def use_breath_weapon(ch: Creature, target: Creature, cost: int, func: BreathFun
 def breath_list(ch: Creature) -> tuple[list[str], int]:
     """I soffi di `ch` e il loro costo: quelli del mob, o della forma che ha preso con `polymorph self`."""
 
+    default = balance.combat.breath_cost
     if (names := getattr(ch, "breath", None)) is not None and names:
-        return list(names), getattr(ch, "breath_cost", balance.combat.breath_cost)
+        cost = getattr(ch, "breath_cost", None)
+        return list(names), default if cost is None else cost
     proto = form_proto(ch)
-    return (list(proto.breath), proto.breath_cost) if proto is not None else ([], balance.combat.breath_cost)
+    if proto is None:
+        return [], default
+    return list(proto.breath), default if proto.breath_cost is None else proto.breath_cost
 
 
 def breath_tick(mob: Creature) -> None:

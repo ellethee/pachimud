@@ -414,6 +414,10 @@ class ObjectsSection(BaseModel):
     """Quanti `affects` ha al massimo un oggetto."""
     max_saved_per_room: int = Field(ge=1)
     """Al massimo cosi' tanti oggetti salvati per stanza."""
+    rare_rent: int = Field(ge=1)
+    """Affitto da cui un oggetto e' raro (`LoaderObject.rarity`)."""
+    legendary_rent: int = Field(ge=1)
+    """Affitto da cui un oggetto e' leggendario."""
     vial_capacity: int = Field(ge=1)
     """Un recipiente di capacita' sotto questo valore e' una fiala: si butta via quando e' vuota."""
     corpse_ticks_player: int = Field(ge=1)

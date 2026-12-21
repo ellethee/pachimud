@@ -273,3 +273,22 @@ def test_i_bonus_di_consider_il_titolo_e_la_cassetta_vengono_dal_bilanciamento()
     assert (balance.limits.title_input_max, balance.bank.box_objective_level) == (200, 21)
     mob = NS(flags=[], level=10, levels={}, attacks=2.0, hit_points_current=170, is_mob=True)
     assert mob_level_bonus(mob) == sum(extra for factor, extra in mobs.bonus_hit_points if 170 > 10 * factor) + mobs.bonus_per_attack
+
+
+def test_soffio_rarita_e_bacheche_leggono_i_numeri_dal_bilanciamento() -> None:
+    """Costo del soffio, soglie di rarita' e livello per cancellare un messaggio di serie non sono scritti nei modelli."""
+    from pachimud.fight.breath import breath_list
+    from pachimud.mob.mob import Mob
+    from pachimud.mob.schema.loader_mob import LoaderMob
+    from pachimud.object.schema.loader_object import BoardProto, GenericProto
+
+    base = {"vnum": 7, "keywords": "drago", "short_description": "un drago", "long_description": "x", "detailed_description": "x", "level": 3,
+            "thac0": 18, "armor_class": 5, "hp_dice": "2d4+10", "damage_dice": "1d6+2", "breath": ["fire"]}
+    assert breath_list(Mob.from_proto(LoaderMob(**base)))[1] == balance.combat.breath_cost
+    assert breath_list(Mob.from_proto(LoaderMob(**base, breath_cost=0)))[1] == 0
+    assert breath_list(Mob.from_proto(LoaderMob(**base, breath_cost=12)))[1] == 12
+    assert (balance.objects.rare_rent, balance.objects.legendary_rent) == (5000, 20000)
+    item = {"vnum": 1, "keywords": "x", "short_description": "x", "long_description": "x"}
+    assert GenericProto(object_type="TRASH", rent=balance.objects.rare_rent, **item).rarity == "rare"
+    assert GenericProto(object_type="TRASH", rent=balance.objects.legendary_rent, **item).rarity == "legendary"
+    assert BoardProto(object_type="BOARD", **item).min_remove_level == balance.levels.low_immortal
