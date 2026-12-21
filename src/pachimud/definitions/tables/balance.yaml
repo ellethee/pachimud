@@ -149,6 +149,7 @@ bank:
   unlimited_from: 40
   box_price: 2000000
   box_slots: 2
+  box_objective_level: 21
 
 # Posta: livello minimo, prezzo del francobollo, lunghezza massima di una lettera.
 mail:
@@ -239,6 +240,10 @@ combat:
 
 # Mob: stanze visitate cercando una strada, giri dell'inseguimento senza configurazione del server.
 mobs:
+  bonus_magic_user: 5
+  bonus_warrior: 3
+  bonus_per_attack: 3
+  bonus_hit_points: [[8, 1], [12, 2], [16, 3], [20, 4]]
   home_search_depth: 1000
   hunt_rounds: 12
 
@@ -303,6 +308,7 @@ limits:
   report_line_max: 500
   report_file_max: 1048576
   title_max: 150
+  title_input_max: 200
   alias_max: 80
   who_label_width: 26
   help_width: 80

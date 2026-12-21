@@ -2,6 +2,11 @@
 # `name` e' la fine della chiave di traduzione: `pachimud validate` controlla che ci sia in ogni lingua.
 
 consider:
+  # `consider <tipo>` oltre queste percentuali stima anche attacchi, danno, tiro per colpire; la percentuale non supera max_percent
+  detail_attacks: 60
+  detail_damage: 70
+  detail_hit: 80
+  max_percent: 95
   # diff <= limit; oltre l'ultimo, `beyond`
   level:
     steps:
@@ -106,6 +111,7 @@ health:
 prompt:
   default: "H:%h M:%m V:%v> "
   default_immortal: "H:%h R:%R> "
+  immortal_from: 40
   presets:
     1: "hp:%h/%H mana:%m/%M mov:%v/%V xp:%x coin:%g %S %n:%c %N:%C> "
     2: "H:%h V:%v> "

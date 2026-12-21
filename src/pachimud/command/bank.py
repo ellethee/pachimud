@@ -304,7 +304,7 @@ async def safebox(character: Character, *words: str) -> None:
         else:
             ch.gold -= tuning.bank.box_price
             ch.safe_box = []
-            if max(ch.levels.values(), default=ch.level) >= 21:  # SVIZZERO: cassetta di sicurezza con livello >= 21
+            if max(ch.levels.values(), default=ch.level) >= tuning.bank.box_objective_level:  # SVIZZERO: cassetta di sicurezza con il livello di `box_objective_level`
 
                 objectives.add(ch, "safeboxes")
             ch.message(ch.t(f"{P}.safebox.bought", price=tuning.bank.box_price, slots=tuning.bank.box_slots))

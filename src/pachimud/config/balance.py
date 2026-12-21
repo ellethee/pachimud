@@ -164,6 +164,8 @@ class BankSection(BaseModel):
     """Costo della cassetta di sicurezza."""
     box_slots: int = Field(ge=1)
     """Oggetti che custodisce la cassetta base."""
+    box_objective_level: int = Field(ge=1)
+    """Livello (il piu' alto fra le classi) da cui comprare la cassetta vale l'obiettivo `safeboxes`."""
 
 
 class MailSection(BaseModel):
@@ -366,6 +368,14 @@ class MobsSection(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    bonus_magic_user: int = Field(ge=0)
+    """Livelli in piu' che `consider` conta a un mob mago."""
+    bonus_warrior: int = Field(ge=0)
+    """Livelli in piu' che `consider` conta a un mob guerriero."""
+    bonus_per_attack: int = Field(ge=0)
+    """Livelli in piu' per ogni attacco oltre il primo."""
+    bonus_hit_points: list[tuple[int, int]]
+    """`(fattore, extra)`: con piu' di `livello * fattore` punti ferita `consider` conta `extra` livelli in piu' (sommati)."""
     home_search_depth: int = Field(ge=1)
     """Stanze che un mob visita al massimo cercando la strada di casa o della preda."""
     hunt_rounds: int = Field(ge=1)
@@ -479,6 +489,8 @@ class LimitsSection(BaseModel):
     report_file_max: int = Field(ge=1)
     """Byte di `<tipo>.txt`: oltre, le segnalazioni si rifiutano (`reports_dir` non deve poter riempire il disco)."""
     title_max: int = Field(ge=1)
+    title_input_max: int = Field(ge=1)
+    """Caratteri oltre i quali `title` rifiuta il testo (si salvano `title_max`)."""
     alias_max: int = Field(ge=1)
     who_label_width: int = Field(ge=1)
     """Larghezza della colonna di livello e classi in `who`."""

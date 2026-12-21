@@ -19,6 +19,7 @@ from pachimud.character.models import PlayerCharacter
 from pachimud.character.prompt import mask_for
 import sqlalchemy as sa
 from pachimud.quest.state import is_legend as legend
+from pachimud.character.category import category
 from pachimud.config.balance import balance
 from pachimud.config.presentation import presentation
 
@@ -36,10 +37,8 @@ def _rank(ch: Character) -> str:
     """`Newbie`..`Adept` dalla media dei livelli, o il grado dell'immortale (`rank.<livello>`)."""
     level = max_level(ch)
     if level > balance.levels.max_mortal:
-        return ch.t(f"commands.players.who.rank.r{level}") if level <= balance.levels.max_mortal + 10 else ch.t(f"commands.players.who.rank.r{balance.levels.max_mortal + 10}")
-    avg = sum(ch.levels.values()) // max(1, len(ch.levels))
-    kind = "newbie" if avg < 11 else "chump" if avg < 21 else "medium" if avg < 31 else "expert" if avg < 41 else "adept"
-    return ch.t(f"commands.players.who.rank.{kind}")
+        return ch.t(f"commands.players.who.rank.r{min(level, balance.levels.max_immortal)}")
+    return ch.t(f"commands.players.who.rank.{category(ch)}")
 
 
 def is_legend(person: Any) -> bool:
@@ -204,7 +203,7 @@ def title(character: Character, *words: str) -> None:
     text = " ".join(words).strip()
     if not text:
         return
-    if len(text) > 200:
+    if len(text) > balance.limits.title_input_max:
         character.message(character.t("commands.players.title.too_long"))
         return
     text = text[:balance.limits.title_max]
@@ -288,7 +287,7 @@ def prompt(character: Character, *words: str) -> None:
         character.message(character.t("commands.players.prompt.current", prompt=mask_for(character)))
     elif is_uint(text):
         number = int(text)
-        if number > 39 and not is_immortal(character):
+        if number >= presentation.prompt.immortal_from and not is_immortal(character):
             character.message(character.t("commands.players.prompt.eh"))
         elif number not in presentation.prompt.presets:
             character.message(character.t("commands.players.prompt.invalid"))

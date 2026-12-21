@@ -49,6 +49,14 @@ class ConsiderSection(BaseModel):
     """Il danno medio del mob, `<=` (un danno sotto 1 e' `minimal`: il danno e' un multiplo di 0,5), crescente."""
     attacks: Ladder
     """Gli attacchi per round, `<`, crescente."""
+    detail_attacks: int = Field(ge=0, le=100)
+    """Con `consider` oltre questa percentuale si stimano anche gli attacchi."""
+    detail_damage: int = Field(ge=0, le=100)
+    """Oltre questa percentuale si stima anche il danno."""
+    detail_hit: int = Field(ge=0, le=100)
+    """Oltre questa percentuale si stimano anche il tiro per colpire e il danno aggiunto."""
+    max_percent: int = Field(ge=1, le=100)
+    """La percentuale di `consider` non conta oltre questo valore."""
 
 
 class HealthSection(BaseModel):
@@ -89,6 +97,8 @@ class PromptSection(BaseModel):
 
     default: str
     default_immortal: str
+    immortal_from: int = Field(ge=1)
+    """I prompt numerati da questo numero in su sono solo per gli immortali."""
     presets: dict[int, str]
     """I prompt numerati; da 40 in su solo per gli immortali."""
     affect_letters: list[AffectLetter]

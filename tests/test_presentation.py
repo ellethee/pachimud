@@ -25,6 +25,8 @@ def test_i_valori_di_serie() -> None:
     assert [presentation.health.prompt.pick(x, ge) for x in (100, 19, -5)] == ["excellent", "gashed", "dying"]
     assert [presentation.build.height.pick(x, gt) for x in (251, 250, 171, 156, 141, 140)] == ["extremely_tall", "very_tall", "tall", "average_height", "short", "very_short"]
     assert [presentation.build.weight.pick(x, gt) for x in (3.5, 3.1, 2.5, 2.1, 1.7, 1.6)] == ["fat", "large", "sturdy", "average_build", "thin", "frail"]
+    c = presentation.consider
+    assert (c.detail_attacks, c.detail_damage, c.detail_hit, c.max_percent, presentation.prompt.immortal_from) == (60, 70, 80, 95, 40)
     assert presentation.prompt.default == "H:%h M:%m V:%v> " and set(presentation.prompt.presets) >= {1, 9, 40, 41}
     assert [a.letter for a in presentation.prompt.affect_letters] == ["F", "S", "I", "T", "D", "A"]
 

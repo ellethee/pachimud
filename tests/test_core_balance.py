@@ -260,3 +260,16 @@ def test_le_soglie_di_sazieta_corsa_e_preghiera_vengono_dal_bilanciamento() -> N
     assert balance.character.tipsy < balance.character.sloshed < balance.character.satiated <= balance.character.max_condition
     assert (balance.objects.vial_capacity, balance.movement.run_min_move, balance.movement.run_tired_move) == (20, 20, 25)
     assert (balance.skills.junk_newbie_level, balance.skills.junk_max_exp, balance.skills.prayer_bonus) == (3, 100, 10)
+
+
+def test_i_bonus_di_consider_il_titolo_e_la_cassetta_vengono_dal_bilanciamento() -> None:
+    """Il peso dei mob in `consider`, il titolo piu' lungo accettato e il livello dell'obiettivo `safeboxes` sono in `balance`."""
+    from fakes import NS
+
+    from pachimud.command.consider import mob_level_bonus
+
+    mobs = balance.mobs
+    assert (mobs.bonus_magic_user, mobs.bonus_warrior, mobs.bonus_per_attack, mobs.bonus_hit_points[0]) == (5, 3, 3, (8, 1))
+    assert (balance.limits.title_input_max, balance.bank.box_objective_level) == (200, 21)
+    mob = NS(flags=[], level=10, levels={}, attacks=2.0, hit_points_current=170, is_mob=True)
+    assert mob_level_bonus(mob) == sum(extra for factor, extra in mobs.bonus_hit_points if 170 > 10 * factor) + mobs.bonus_per_attack

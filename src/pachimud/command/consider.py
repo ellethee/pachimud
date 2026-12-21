@@ -12,6 +12,7 @@ from pachimud.fight.combat import armor_class, attacks_per_round, has_flag, set_
 from .args import MaybeCritter
 from .registry import command
 from pachimud.fight.combat import thac0
+from pachimud.config.balance import balance
 from pachimud.config.presentation import presentation
 
 GROUP = "explore"
@@ -27,10 +28,10 @@ def get_approx(num: int, perc: int) -> int:
 
 def mob_level_bonus(mob: Creature) -> int:
     """I mob maghi (+5) e guerrieri (+3), gli attacchi in piu' e i punti ferita alti pesano nel confronto."""
-    bonus = (5 if has_flag(mob, "MAGIC_USER") else 0) + (3 if has_flag(mob, "WARRIOR") else 0)
-    bonus += int((float(getattr(mob, "attacks", 1)) - 1) * 3)
+    bonus = (balance.mobs.bonus_magic_user if has_flag(mob, "MAGIC_USER") else 0) + (balance.mobs.bonus_warrior if has_flag(mob, "WARRIOR") else 0)
+    bonus += int((float(getattr(mob, "attacks", 1)) - 1) * balance.mobs.bonus_per_attack)
     level = max_level(mob)
-    return bonus + sum(extra for factor, extra in ((8, 1), (12, 2), (16, 3), (20, 4)) if mob.hit_points_current > level * factor)
+    return bonus + sum(extra for factor, extra in balance.mobs.bonus_hit_points if mob.hit_points_current > level * factor)
 
 
 def _hitroll(ch: Creature) -> int:
@@ -56,16 +57,16 @@ def _detail(ch: Creature, victim: Creature, learn: int) -> list[str]:
     lines.append(t("commands.explore.consider.hp", ratio=_ratio(ch, "ratio_m", int(num / mine))))
     num, mine = get_approx(armor_class(victim), learn), armor_class(ch) or 1
     lines.append(t("commands.explore.consider.ac", ratio=_ratio(ch, "ratio_f", int(num / mine))))
-    if learn > 60:
+    if learn > presentation.consider.detail_attacks:
         attacks = get_approx(int(attacks_per_round(victim)), learn)
         name = presentation.consider.attacks.pick(attacks, lt)
         lines.append(t("commands.explore.consider.attacks", count=t(f"commands.explore.consider.attack_count.{name}")))
-    if learn > 70:
+    if learn > presentation.consider.detail_damage:
         dice, size = get_approx(getattr(victim, "damage_dice_count", 0), learn), get_approx(getattr(victim, "damage_die_size", 0), learn) or 1
         dam = dice * (size / 2.0)
         name = presentation.consider.damage.pick(dam, le)
         lines.append(t("commands.explore.consider.damage", level=t(f"commands.explore.consider.damage_level.{name}")))
-    if learn > 80:
+    if learn > presentation.consider.detail_hit:
 
         num, mine = get_approx(_hitroll(victim), learn), 21 - thac0(ch) or 1
         lines.append(t("commands.explore.consider.thac0", ratio=_ratio(ch, "ratio_f", int(num / mine) if mine > 0 else 2.0)))
@@ -102,7 +103,7 @@ def consider_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> N
         if learned and is_kind(target, kind):
             learn = max(learn, learned // 2 if kind == "other" else learned)
             lines.append(ch.t(f"commands.explore.consider.kind.{kind}", target=target.name))
-    learn = min(learn, 95)
+    learn = min(learn, presentation.consider.max_percent)
     if learn:
         set_wait(ch, violence_pulses(ch) * 2)
         lines += _detail(ch, target, learn)
