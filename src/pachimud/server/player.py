@@ -19,7 +19,7 @@ from telnetlib3.telopt import ECHO, IAC, WILL, WONT
 from pachimud.account.models import Account
 from pachimud.character.character import Character
 from pachimud.character.preferences import is_on
-from pachimud.character.saving import MAX_MORT, max_level
+from pachimud.character.saving import max_level
 from pachimud.command.exceptions import CommandError, CommandSyntaxError
 from pachimud.common.helpers.tasks import spawn
 from pachimud.server.gmcp import gmcp_router
@@ -46,6 +46,7 @@ from pachimud.command.track import follow_trace
 from pachimud.server.gmcp import italian
 from pachimud.messages import boards, mail
 from pachimud import objectives
+from pachimud.config.balance import balance
 
 MAX_OUTPUT_BUFFER = 1024 * 1024
 """Byte in coda verso un client oltre i quali lo si disconnette (un client che non legge farebbe crescere la memoria senza fine)."""
@@ -356,7 +357,7 @@ class Player:
     def _can_color(self) -> bool:
         """Solo gli immortali possono scrivere codici colore nel testo che mandano agli altri."""
         character = getattr(self, "character", None)  # prima del login non c'e' ancora
-        return character is not None and max_level(character) > MAX_MORT
+        return character is not None and max_level(character) > balance.levels.max_mortal
 
     async def ask(self, *prompt: str, secret: bool = False, strip: bool = True, escape: bool = True) -> str | None:
         """Scrive `prompt` e legge una riga; `None` se il client si e' disconnesso.
@@ -461,7 +462,7 @@ class Player:
     def throttled(self) -> bool:
         """`True` se questo comando va scartato perche' la connessione ne manda troppi (`security.commands_per_second`). Gli
         immortali non sono limitati. Il messaggio si dice una volta per raffica, non a ogni comando scartato."""
-        if self.bucket is None or self.bucket.take() or max_level(self.character) > MAX_MORT:
+        if self.bucket is None or self.bucket.take() or max_level(self.character) > balance.levels.max_mortal:
             return False
         if self.bucket.dropped == 1:
             self.tell(self.t("errors.rate_limited"))

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-21
+* **Update**: the level scale moved from constants in `character/saving.py` to `balance.levels` (`tables/balance.yaml`); `pachimud.api.IMPLEMENTOR` is gone and the clan/runes admin commands set `min_level: 59` in their `commands/*.yaml`; account/character name lengths are in `balance.limits`; `_NO_TELEPORT` and `WARNING` are defined once (modules/character.md, modules/config.md, modules/extra-clan.md, modules/extra-runes.md).
+
 ## 2026-12-18
 * **Update**: the Italian GMCP profile (alignment/AC/bonus/condition/hour ladders, wear, language/slot/object-type/resistance names, buff letters, yes/no words) moved from constants in `server/gmcp/italian.py` into `tables/gmcp.yaml` (`config/gmcp.py`); protocol field names and ids stay in code (modules/config.md, server-gmcp.md).
 * **Update**: races accept `disabled: true` like classes; the series names left in code (`human` fallback race, `mage`/`human`/3001 of the generators) moved to `balance.character.fallback_race` and `balance.scaffold` (modules/character-classes-races.md).

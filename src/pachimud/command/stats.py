@@ -236,5 +236,5 @@ def stat_lines(viewer: Creature, k: Creature) -> list[str]:
 
 @command("stat")
 def stat_cmd(character: Creature, target: MaybeCritter = None, *_: str) -> None:
-    """Scheda tecnica di una creatura nella stanza (o di se stessi); solo per i livelli alti (`CREATOR`)."""
+    """Scheda tecnica di una creatura nella stanza (o di se stessi); solo per i livelli alti (`levels.creator`)."""
     character.tell(*stat_lines(character, target or character))

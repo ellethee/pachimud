@@ -14,11 +14,11 @@ from pachimud import objectives
 from pachimud.character.creature import is_mob
 from pachimud.character.enums import Position
 from pachimud.character.preferences import is_on
-from pachimud.character.saving import LOW_IMMORTAL, max_level, saves_spell
+from pachimud.character.saving import max_level, saves_spell
 from pachimud.config.balance import balance
 from pachimud.fight.combat import can_fight, everyone, set_fighting, set_wait, violence_pulses
 from pachimud.object.object import make_portal, make_recall_scroll
-from pachimud.zone.room.flag_helpers import room_has_flag
+from pachimud.zone.room.flag_helpers import NO_TELEPORT, room_has_flag
 from pachimud.skill.effects import _group_mates
 from pachimud.skill.handlers import spell_handler
 from pachimud.zone.room.enums import SectorType
@@ -29,7 +29,6 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-_NO_TELEPORT = ("PRIVATE", "TUNNEL", "NO_SUMMON", "NO_MAGIC")
 
 
 def _flags(room: Room) -> set[str]:
@@ -58,7 +57,7 @@ def teleport(skill: LoaderSkill, caster: Creature, victim: Creature, level: int)
                 _say(skill, victim, "strange")
             return
         who = victim
-    rooms = [r for r in who.srv.rooms.values() if not r.is_void and not _flags(r) & set(_NO_TELEPORT)]
+    rooms = [r for r in who.srv.rooms.values() if not r.is_void and not _flags(r) & NO_TELEPORT]
     if not rooms:
         _say(skill, who, "fails")
         return
@@ -105,7 +104,7 @@ def summon(skill: LoaderSkill, caster: Creature, victim: Creature, level: int) -
         (getattr(here, "sector_type", None) in (SectorType.FLYING, SectorType.UNDERWATER), "blocked"),
         ("PEACEFUL" in _flags(here), "peaceful"),
         ("PEACEFUL" in _flags(victim.room), "defenses"), ("NO_SUMMON" in _flags(victim.room), "barred"),
-        (max_level(victim) > LOW_IMMORTAL, "hand"), (victim.fighting is not None, "no_fix"),
+        (max_level(victim) > balance.levels.low_immortal, "hand"), (victim.fighting is not None, "no_fix"),
         (getattr(caster.srv, "nosummon", False), "mist"),  # evocazioni spente dagli dei
         (room_has_flag(victim, "NO_SUMMONABLE"), "no_fix"),
     )

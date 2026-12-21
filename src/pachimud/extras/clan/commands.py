@@ -11,7 +11,7 @@ from typing import Any
 from pachimud.extras.clan.balance import balance
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.api import IMPLEMENTOR, async_command, requires_level
+from pachimud.api import async_command
 from pachimud.extras.clan.models import Clan, ClanMember
 from pachimud.extras.clan import rules, service
 
@@ -304,7 +304,6 @@ async def clandiary(character: Creature, *words: str) -> None:
 
 
 @async_command("clanfound")
-@requires_level(IMPLEMENTOR)
 async def clanfound(character: Creature, *words: str) -> None:
     """Immortali: fonda un clan con un Capoclan (gli altri membri li aggiunge lui con `clanadd`).
     usage: clanfound <sigla> <capoclan> <nome del clan>
@@ -316,7 +315,6 @@ async def clanfound(character: Creature, *words: str) -> None:
 
 
 @async_command("clandisband")
-@requires_level(IMPLEMENTOR)
 async def clandisband(character: Creature, *words: str) -> None:
     """Immortali: scioglie un clan.
     usage: clandisband <sigla>
@@ -328,7 +326,6 @@ async def clandisband(character: Creature, *words: str) -> None:
 
 
 @async_command("clanglory")
-@requires_level(IMPLEMENTOR)
 async def clanglory(character: Creature, *words: str) -> None:
     """Immortali: aggiunge (o toglie, con un numero negativo) punti gloria a un clan.
     usage: clanglory <sigla> <punti>

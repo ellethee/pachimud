@@ -127,7 +127,7 @@ async def test_invalid_account_name_and_banned_account(db) -> None:
     db.accounts["bad"] = FakeAccount("bad", banned=True)
     p = FakePlayer(["1x", "x!", "bad"])
     assert await Login(p).authenticate() is None
-    assert p.said.count("login.account_invalid") == 2 and p.said[-1] == "login.account_banned"
+    assert sum(m.startswith("login.account_invalid") for m in p.said) == 2 and p.said[-1] == "login.account_banned"
 
 
 async def test_menu_description_password_and_quit(db) -> None:
@@ -183,7 +183,7 @@ async def test_a_character_waiting_for_delete_confirmation_cannot_enter_the_game
 async def test_character_name_rules(db) -> None:
     p = FakePlayer(["a1", "Bob", "toolongnamethatisnotallowed", None])
     assert await Login(p).create_character(db.accounts["ann"]) is None
-    assert "character.name_invalid" in p.said and "character.name_exists" in p.said
+    assert any(m.startswith("character.name_invalid") for m in p.said) and "character.name_exists" in p.said
 
 
 async def test_forbidden_names_are_refused_ignoring_case(db) -> None:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pachimud.character.creature import has_skills, is_player
-from pachimud.character.saving import LOW_IMMORTAL, is_immortal, saves_spell
+from pachimud.character.saving import is_immortal, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, everyone, hit_or_miss
 from pachimud.skill.effects import _area, _group_mates, _tell
@@ -23,6 +23,7 @@ from pachimud.fight.combat import attackers, set_fighting
 from pachimud.character.leveling import gain_exp
 from pachimud.fight.combat import flee
 from pachimud import objectives
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -232,7 +233,7 @@ def _dispel_all(caster: Creature, victim: Creature, sure: bool) -> None:
             continue
         if rules.always or sure or not saves_spell(victim, "spell"):
             revert_affect(victim, name)
-            if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= LOW_IMMORTAL:  # SCACCIA MAGICO
+            if name == "SANCTUARY" and victim is not caster and victim.is_mob and _top_level(victim) >= balance.levels.low_immortal:  # SCACCIA MAGICO
                 objectives.add(caster, "sanctuary_dispels")
             key = next((k for k in ("dispelled", "wear_off") if skill.message(k) is not None), None)
             if key is not None:

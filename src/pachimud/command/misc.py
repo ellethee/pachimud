@@ -17,7 +17,7 @@ from pachimud.character.creature import Creature, is_mob
 from pachimud.character.enums import Position, Sex
 from pachimud.character.classes.abilities import has_ability
 from pachimud.character.preferences import pref_flags
-from pachimud.character.saving import MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.config.balance import balance
 from pachimud.fight.combat import group_members, set_wait, stop_fighting, violence_pulses
@@ -394,7 +394,7 @@ def pray(character: Character, *words: str) -> None:
     if chance > randint(1, 101):
         for player in list(cast(Any, character.srv).pcs.values()):
             god = getattr(player, "character", None)
-            if god is not None and god is not character and max_level(god) > MAX_MORT and "noshout" not in pref_flags(god):
+            if god is not None and god is not character and max_level(god) > balance.levels.max_mortal and "noshout" not in pref_flags(god):
                 god.message(god.t("commands.misc.pray.god", player=character.name, message=text))
     apply_affect(character, "PRAYER", balance.skills.prayer_hours, {})
 

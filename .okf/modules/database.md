@@ -38,7 +38,7 @@ Strato SQLAlchemy asincrono. Il database di lavoro e' PostgreSQL (`asyncpg`); SQ
 - **`db upgrade`** (`migrate.upgrade`): `alembic upgrade head`, poi crea le tabelle `ext_*` e quelle dei `model_module` delle estensioni caricate che mancano (`_create_extension_tables`, `checkfirst`). Le estensioni di terzi sono caricate da `pachimud.__init__::_run_db` prima dell'azione.
 - **`db copy SOURCE`**: `normalize_source` (file SQLite -> URL `sqlite+aiosqlite`), destinazione con tabelle e vuota (o `--replace`), tutto in una transazione, `id` conservati, colonne mancanti = default del modello, tabella con dati non nota ai modelli = errore (accendere l'estensione), poi `_reset_sequences` (PostgreSQL).
 - **`db backup`**: PostgreSQL `pg_dump --format=custom` (password in `PGPASSWORD`, mai negli argomenti), SQLite con l'API di backup; se fallisce non resta un file a meta'.
-- **`db promote NAME LEVEL`**: scrive `level`, `class_levels`, `experience` su `player_character` (livello da 1 a `MAX_IMMORT`, non abbassa).
+- **`db promote NAME LEVEL`**: scrive `level`, `class_levels`, `experience` su `player_character` (livello da 1 a `balance.levels.max_immortal`, non abbassa).
 - **Estensioni**: tabelle `ext_<nome>` con `CharacterExt` (stato in `ch.ext[nome]`, API `character_state`); modelli propri con `model_module` + `character_deleter`; i loro nomi arrivano da `hooks.MODEL_MODULES`.
 
 ## Trappole

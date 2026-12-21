@@ -19,7 +19,7 @@ sources:
 
 | file (GROUP) | ruolo | simboli |
 |---|---|---|
-| `wiz.py` (wiz) | immortali di base | `goto at transfer force purge restore slay mload oload users disconnect stealth bamfin bamfout wizhelp invisible freeze beep`, `shutdow`/`shutdown` (conto alla rovescia, `cancel`), interceptor `frozen`; `LOW_IMMORTAL = MAX_MORT + 1` |
+| `wiz.py` (wiz) | immortali di base | `goto at transfer force purge restore slay mload oload users disconnect stealth bamfin bamfout wizhelp invisible freeze beep`, `shutdow`/`shutdown` (conto alla rovescia, `cancel`), interceptor `frozen`; `balance.levels.low_immortal` = `max_mortal + 1` |
 | `wiz_god.py` (wiz) | immortali avanzati | `advance snoop unsnoop switch string` (async) `show silence wizlock`; ogni uso lascia una riga di log (mai password/dati di login) |
 | `admin.py` (admin) | amministrazione | `reloadlocale reloadcode reloadzone resetzone racewar eclipse`, `reload_commands`, `FIRST`, `KEEP` |
 | `redit.py` (admin) | editor stanze in gioco | `redit` (alias `edstanza`): scrive nei `rooms*.yaml` della zona con ruamel.yaml (`zone/editor.py`) e ricarica la zona; vedi [room-editor](/features/room-editor.md) |
@@ -27,7 +27,7 @@ sources:
 
 ## Flussi e invarianti
 
-- **Livello**: i comandi immortali hanno `min_level` nei YAML (`commands/wiz.yaml`, `admin.yaml`), applicato da `_allowed` (core). `wizhelp` elenca i comandi con `MAX_MORT < min_level <= livello`. Le azioni su altri controllano il livello relativo (`max_level(ch)` vs vittima: non si agisce su pari o superiori; certe azioni solo da `IMPLEMENTOR`).
+- **Livello**: i comandi immortali hanno `min_level` nei YAML (`commands/wiz.yaml`, `admin.yaml`), applicato da `_allowed` (core). `wizhelp` elenca i comandi con `balance.levels.max_mortal < min_level <= livello`. Le azioni su altri controllano il livello relativo (`max_level(ch)` vs vittima: non si agisce su pari o superiori; certe azioni solo da `balance.levels.implementor`).
 - `at` e `force` rientrano nel parser (`parse(line, max_level(ch))`); `force` e `at` non aggirano le guardie (stesso `_allowed`).
 - `freeze` e' un interceptor: blocca tutto per il giocatore. `snoop`/`switch` usano `Player.snoop_by`/`Player.puppet` (il dispatcher usa `puppet or character`).
 - `reloadcode`: `reload_commands()` ricarica i moduli `pachimud.command.*` tranne `KEEP`, in ordine `FIRST` (injection, args), poi `discover_commands()` + `apply_command_definitions(layers.current_roots())`. Se un modulo fallisce si ripristina il vecchio `COMMANDS`. Limite: classi con istanze vive (`Character`, `Creature`) non si ricaricano.

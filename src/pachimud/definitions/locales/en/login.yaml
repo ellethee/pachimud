@@ -1,7 +1,7 @@
 # Login, character selection and creation (see server/login.py)
 login:
   account_name: "Account name: "
-  account_invalid: "Invalid name: 3 to 15 characters, letters, digits and _, starting with a letter."
+  account_invalid: "Invalid name: {min} to {max} characters, letters, digits and _, starting with a letter."
   account_banned: "This account has been suspended."
   password: "Password: "
   password_invalid: "Wrong password."
@@ -58,7 +58,7 @@ login:
 character:
   creating: "New character. Type < at any question to go back."
   name_prompt: "Character name: "
-  name_invalid: "Name not allowed: 3 to 15 letters."
+  name_invalid: "Name not allowed: {min} to {max} letters."
   name_forbidden: "Invalid name. Please choose another one."
   name_exists: "A character with this name already exists."
   create_failed: "The character could not be created: try again later or tell an administrator."

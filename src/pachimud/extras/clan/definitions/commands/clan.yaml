@@ -13,6 +13,6 @@ commands:
   clansay: {aliases: [cldico], min_position: DEAD}
   noclan: {min_position: DEAD}
   clandiary: {aliases: [cldiario], min_position: DEAD}
-  clanfound: {min_position: DEAD}
-  clandisband: {min_position: DEAD}
-  clanglory: {min_position: DEAD}
+  clanfound: {min_position: DEAD, min_level: 59}
+  clandisband: {min_position: DEAD, min_level: 59}
+  clanglory: {min_position: DEAD, min_level: 59}

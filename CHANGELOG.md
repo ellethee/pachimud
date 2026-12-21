@@ -35,6 +35,13 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- La scala dei livelli sta in `balance.levels` (`tables/balance.yaml`: `max_mortal`, `creator`, `saint`, `demigod`, `implementor`, `max_immortal`): le
+  costanti `MAX_MORT`, `LOW_IMMORTAL`, `CREATOR`, `SAINT`, `DEMIGOD`, `IMPLEMENTOR`, `MAX_IMMORT` di `character/saving.py` e `pachimud.api.IMPLEMENTOR`
+  non ci sono piu' (**incompatibile** per le estensioni che le importavano: leggere `balance.levels.<nome>` a ogni uso, mai in un default all'import).
+  I comandi di amministrazione di clan e rune (`clanfound`, `clandisband`, `clanglory`, `giverunes`, `runeobject`) non usano piu' `@requires_level`: il livello (59)
+  e' `min_level` nel `commands/*.yaml` dell'estensione. La lunghezza dei nomi di account e personaggio e' in `balance.limits`
+  (`account_name_min/max`, `character_name_min/max`) e i messaggi `login.account_invalid` e `character.name_invalid` hanno i segnaposto `{min}` e `{max}`.
+  `_NO_TELEPORT` (trappola e teletrasporto) e `WARNING` (controlli di stile e di zona) sono definiti una volta sola.
 - Il profilo del client grafico italiano (`server/gmcp/italian.py`) sta in `tables/gmcp.yaml`: le scale di allineamento, CA, bonus, stato e ora,
   l'usura, i nomi di lingue, posizioni, tipi di oggetto e resistenze, le lettere dei buff e le parole `si`/`no`. `validate` controlla l'ordine
   delle soglie e i nomi di posizioni, resistenze e tipi. Nel codice restano solo i nomi dei campi e i numeri del protocollo. Le armature al

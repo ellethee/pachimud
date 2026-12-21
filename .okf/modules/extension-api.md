@@ -41,7 +41,7 @@ Elenco in `extensions:` di `pachimud.yaml` (`modulo` o `percorso:modulo`) e/o en
 | `prompt_token(letter)`, `vitals_field`, `gmcp_package(name)` | lettere del prompt, campi di `Char.Vitals`, pacchetti GMCP (solo client italiano) | `hooks.py` |
 | `zone_file(prefix, model, check, schema_name, provides_rooms)`, `zone_loader`, `room_view`, `area_info` | file di zona in piu', lettura al caricamento, righe nella stanza, risposta di `area info` | `hooks.py` |
 | `character_state(name, model)`, `model_module(name)`, `character_deleter` | stato per personaggio in `ext_<name>` (`ch.ext[name]`, `CharacterExt`, `ext_of`), moduli con tabelle proprie, pulizia alla cancellazione | `hooks.py`, `database/ext_state.py`, `character/ext_state.py` |
-Helper non-registro in `api`: `find_item`, `find_character`, `group_mates`, `IMPLEMENTOR`, `get_character_target`, `roll`, `saves_spell`, `damage`, `apply_affect`/`revert_affect`, `responsible`, `vanish`, `requires_level`.
+Helper non-registro in `api`: `find_item`, `find_character`, `group_mates`, `get_character_target`, `roll`, `saves_spell`, `damage`, `apply_affect`/`revert_affect`, `responsible`, `vanish`, `requires_level`.
 
 ## Flussi e invarianti
 - Un `Registry` si iscrive da se' in `REGISTRIES` alla creazione; stessa chiave = sostituzione (la ricarica non duplica). `add(fn)` usa chiave `modulo.qualname`.

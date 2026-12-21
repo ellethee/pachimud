@@ -26,7 +26,7 @@ from pachimud.character.creation import (
 )
 from pachimud.character.enums import Sex
 from pachimud.character.models import PlayerCharacter
-from pachimud.character.saving import MAX_MORT, max_level
+from pachimud.character.saving import max_level
 from pachimud.server.security import minutes_left
 from pachimud.server.metrics import METRICS
 from pachimud.common.helpers.numbers import is_uint
@@ -37,8 +37,6 @@ if TYPE_CHECKING:
 
 log = getLogger(__name__)
 
-ACCOUNT_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{2,14}")
-CHARACTER_NAME = re.compile(r"[A-Za-z]{3,15}")
 BACK = "<"
 """Risposta che torna al passo precedente."""
 
@@ -208,7 +206,10 @@ class Login:
         """Nome dell'account; password se esiste, altrimenti creazione. Ritorna l'account o `None`."""
 
         async def valid(value: str) -> str | None:
-            return None if ACCOUNT_NAME.fullmatch(value) else self.t("login.account_invalid")
+            limits = balance.limits
+            if re.fullmatch(rf"[A-Za-z][A-Za-z0-9_]{{{limits.account_name_min - 1},{limits.account_name_max - 1}}}", value):
+                return None
+            return self.t("login.account_invalid", min=limits.account_name_min, max=limits.account_name_max)
 
         for _ in range(balance.limits.login_tries):
             try:
@@ -235,10 +236,10 @@ class Login:
     # --- personaggio -----------------------------------------------------------------------------------------
 
     def locked(self, character: Character | None = None) -> bool:
-        """Il gioco e' chiuso. Chiude fuori i personaggi sotto `LOW_IMMORTAL` livelli (e ogni creazione:
+        """Il gioco e' chiuso. Chiude fuori i personaggi sotto `balance.levels.low_immortal` livelli (e ogni creazione:
         `character` vuoto) con il messaggio dell'immortale o quello di serie."""
         server = self.p.server
-        if not server.wizlock or (character is not None and max_level(character) > MAX_MORT):
+        if not server.wizlock or (character is not None and max_level(character) > balance.levels.max_mortal):
             return False
         self.p.tell(server.wizlock_message or self.t("login.wizlock"))
         return True
@@ -257,8 +258,9 @@ class Login:
         reserved: set[str] = server.creating_names  # i nomi (minuscoli) delle creazioni in corso su tutte le connessioni
 
         async def valid(value: str) -> str | None:
-            if not CHARACTER_NAME.fullmatch(value):
-                return self.t("character.name_invalid")
+            limits = balance.limits
+            if not re.fullmatch(rf"[A-Za-z]{{{limits.character_name_min},{limits.character_name_max}}}", value):
+                return self.t("character.name_invalid", min=limits.character_name_min, max=limits.character_name_max)
             if forbidden_name(value):
                 return self.t("character.name_forbidden")
             if await PlayerCharacter.name_taken(value) or value.lower() in reserved:

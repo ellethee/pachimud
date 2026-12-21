@@ -4,7 +4,7 @@ Un mondo li cambia con un suo `definitions/tables/balance.yaml` che contiene sol
 intera, una mappa si fonde voce per voce: regola di `config/tables.py`). `balance` e' l'istanza in vigore, aggiornata sul posto a
 ogni `apply_tables`; `pachimud validate` controlla i nomi (terreni, tipi di oggetto, magie) in `content/tablecheck.py`."""
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.config.tables import settings
@@ -350,6 +350,12 @@ class LimitsSection(BaseModel):
     login_tries: int = Field(ge=1)
     """Tentativi per ogni domanda del collegamento (password, nome, scelte) prima di chiudere la connessione."""
     password_min: int = Field(ge=1)
+    account_name_min: int = Field(ge=1)
+    """Lunghezza minima del nome di un account (lettere, cifre e `_`, la prima una lettera)."""
+    account_name_max: int = Field(ge=1, le=30)
+    character_name_min: int = Field(ge=1)
+    """Lunghezza minima del nome di un personaggio (solo lettere)."""
+    character_name_max: int = Field(ge=1, le=30)
     description_max: int = Field(ge=1)
     """Caratteri della descrizione del personaggio scritta alla creazione."""
     board_note_max: int = Field(ge=1)
@@ -384,6 +390,38 @@ class LimitsSection(BaseModel):
     """Quanto puo' far avanzare un contatore un solo `mpobtadvance`."""
     trigger_if_depth_max: int = Field(ge=1)
     """Quanti `if` possono stare uno dentro l'altro in un trigger."""
+
+
+class LevelsSection(BaseModel):
+    """La scala dei livelli: dove finiscono i mortali e i gradi degli immortali (il livello da cui vale un comando o una regola)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    max_mortal: int = Field(ge=1)
+    """Livello massimo dei mortali: oltre si e' immortali, non si subiscono danni e si salva sempre."""
+    creator: int
+    """Grado da cui si usano i canali degli immortali e `stats` mostra i dettagli di un altro."""
+    saint: int
+    """Grado da cui `where` e `players` mostrano anche gli immortali."""
+    demigod: int
+    """Grado da cui `purge` e i comandi simili."""
+    implementor: int
+    """Il grado piu' alto dei comandi di amministrazione (`advance`, fondare un clan, ...)."""
+    max_immortal: int
+    """Livello piu' alto del gioco: l'ultima riga delle tabelle d'esperienza e il tetto di `db promote`."""
+
+    @model_validator(mode="after")
+    def _ordered(self) -> "LevelsSection":
+        """I gradi stanno in ordine crescente sopra `max_mortal` e non superano `max_immortal`."""
+        ranks = (self.max_mortal, self.creator, self.saint, self.demigod, self.implementor, self.max_immortal)
+        if list(ranks) != sorted(ranks) or self.creator <= self.max_mortal:
+            raise ValueError("levels: max_mortal < creator <= saint <= demigod <= implementor <= max_immortal")
+        return self
+
+    @property
+    def low_immortal(self) -> int:
+        """Il livello piu' basso di un immortale."""
+        return self.max_mortal + 1
 
 
 class ScaffoldSection(BaseModel):
@@ -436,6 +474,7 @@ class Balance(BaseModel):
     shop: ShopSection
     zone: ZoneSection
     admin: AdminSection
+    levels: LevelsSection
     limits: LimitsSection
     scaffold: ScaffoldSection
 

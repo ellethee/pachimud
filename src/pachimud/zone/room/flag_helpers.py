@@ -4,6 +4,10 @@ from typing import Any
 from pachimud.content.flags import ANY_ALIASES
 
 
+NO_TELEPORT = frozenset({"PRIVATE", "TUNNEL", "NO_SUMMON", "NO_MAGIC"})
+"""Stanze dove un teletrasporto casuale (trappola, spell) non porta."""
+
+
 def canonical_flag(name: str) -> str:
     """Il nome canonico di un flag: maiuscolo, con `_` al posto di `-` e degli spazi, e senza alias."""
     flag = name.strip().upper().replace("-", "_").replace(" ", "_")

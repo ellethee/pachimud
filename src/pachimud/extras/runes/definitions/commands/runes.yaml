@@ -3,6 +3,6 @@ commands:
   runes: {min_position: DEAD}
   runed: {aliases: [runati], min_position: DEAD}
   sacrifice: {aliases: [sacrifico], min_position: RESTING}
-  giverunes: {min_position: DEAD}
-  runeobject: {min_position: DEAD}
+  giverunes: {min_position: DEAD, min_level: 59}
+  runeobject: {min_position: DEAD, min_level: 59}
   runemount: {aliases: [runacavalcatura], min_position: RESTING}

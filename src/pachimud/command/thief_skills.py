@@ -10,7 +10,7 @@ from pachimud.character.equipment import unequip
 from pachimud.character.creature import Creature
 from pachimud.character.carry import can_carry_number, can_carry_weight
 from pachimud.character.enums import Position
-from pachimud.character.saving import IMPLEMENTOR, MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud.common.helpers.target import find_item, get_character_target
 from pachimud.fight.combat import (
     ave_level, awake, check_peaceful, has_flag, hit, learn_from_mistake, set_wait, tables, violence_pulses,
@@ -21,6 +21,7 @@ from pachimud.zone.room.room import is_outside
 from .fight_skills import _learned
 from .registry import command
 from pachimud import objectives
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.object.object import Object
@@ -122,10 +123,10 @@ def _steal_denied(ch: Creature, victim: Creature | None) -> bool:
 def _steal_percent(ch: Creature, victim: Creature) -> int:
     """Il tiro di `steal`: piu' e' basso meglio e'; sempre riuscito contro un dormiente o da implementor, mai contro oltre il livello 50."""
     percent = randint(1, 101) - (tables(ch).pocket(ch.dexterity) if ch.dexterity else 0)
-    if victim.position < Position.SLEEPING or max_level(ch) >= IMPLEMENTOR:
+    if victim.position < Position.SLEEPING or max_level(ch) >= balance.levels.implementor:
         percent = -1
     percent += ave_level(victim)
-    if max_level(victim) > MAX_MORT and max_level(ch) < IMPLEMENTOR:
+    if max_level(victim) > balance.levels.max_mortal and max_level(ch) < balance.levels.implementor:
         percent = 101
     return percent
 

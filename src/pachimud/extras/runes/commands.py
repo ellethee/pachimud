@@ -9,13 +9,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from pachimud.api import async_command, command, ext_of, requires_level
+from pachimud.api import async_command, command, ext_of
 from pachimud.character import equipment as eq
 from pachimud.character.character import Character, cap_counter
 from pachimud.character.creature import Creature
 from pachimud.character.saving import is_immortal
 from pachimud.common.helpers.target import find_item
-from pachimud.character.saving import IMPLEMENTOR
 from pachimud.command.wiz import _find_char
 from pachimud.common.helpers.numbers import is_int
 from pachimud.mount import personal
@@ -70,7 +69,6 @@ def sacrifice(character: Creature, *words: str) -> None:
 
 
 @async_command("giverunes")
-@requires_level(IMPLEMENTOR)
 async def giverunes(character: Creature, *words: str) -> None:
     """Immortali: dà (o toglie, con un numero negativo) rune a un giocatore connesso.
     usage: giverunes <nome> <rune>
@@ -88,7 +86,6 @@ async def giverunes(character: Creature, *words: str) -> None:
 
 
 @command("runeobject")
-@requires_level(IMPLEMENTOR)
 def runeobject(character: Creature, *words: str) -> None:
     """Immortali: runa un oggetto che un giocatore ha con se', rendendolo suo (solo se runabile).
     usage: runeobject <nome> <oggetto>

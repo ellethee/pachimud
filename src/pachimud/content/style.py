@@ -13,10 +13,8 @@ from pathlib import Path
 from typing import Any
 
 from .options import StyleOptions
-from .report import Report, yaml_line
+from .report import WARNING, Report, yaml_line
 
-
-WARNING = "warning"
 Store = dict[int, Any]
 """vnum -> (zona, file, indice, prototipo), come costruito da `_check_zones`."""
 

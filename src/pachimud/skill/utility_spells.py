@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from pachimud.character.creature import is_mob
 from pachimud.character.race.kinds import is_kind
-from pachimud.character.saving import MAX_IMMORT, MAX_MORT, max_level, saves_spell
+from pachimud.character.saving import max_level, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.config.balance import balance
 from pachimud.fight.combat import damage, flee, hit_or_miss
@@ -100,8 +100,8 @@ def enchant_armor(skill: LoaderSkill, caster: Creature, obj: Object, level: int)
     if balance.objects.max_affects - len(affects) < 2:
         _tell(skill, "no_slot", caster)
         return
-    armor = -(1 + (level > 20) + (level > 40) + (level > MAX_MORT) + (level >= MAX_IMMORT))
-    save = -((level > 30) + (level > MAX_MORT) + (level >= MAX_IMMORT))
+    armor = -(1 + (level > 20) + (level > 40) + (level > balance.levels.max_mortal) + (level >= balance.levels.max_immortal))
+    save = -((level > 30) + (level > balance.levels.max_mortal) + (level >= balance.levels.max_immortal))
     obj.overrides["affects"] = {**affects, "ARMOR": armor, "SAVE_ALL": save}
     added = ["MAGIC"]
     if caster.alignment >= balance.alignment.good:

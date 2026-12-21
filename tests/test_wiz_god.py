@@ -62,7 +62,7 @@ def test_advance_porta_un_giocatore_al_livello_e_rifiuta_i_casi_sbagliati(fake_w
     advance(ch, "bo", "t", "5")  # classe che non ha
     assert victim.levels == {"warrior": 3}
     mortal, _q = god(world, room, level=30, name="Mortal")
-    advance(mortal, "bo", "w", "10")  # sotto IMPLEMENTOR
+    advance(mortal, "bo", "w", "10")  # sotto il grado di implementor
     assert victim.levels["warrior"] == 3
 
 

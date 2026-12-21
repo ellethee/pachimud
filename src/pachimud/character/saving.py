@@ -4,23 +4,13 @@ from typing import TYPE_CHECKING
 
 import random
 
+from pachimud.config.balance import balance
+
 from .character import Character
 from .creature import Creature
 
 if TYPE_CHECKING:
     from pachimud.character.classes.base_class import BaseClass
-
-MAX_MORT = 50
-"""Livello massimo dei mortali: oltre si e' immortali e si salva sempre."""
-LOW_IMMORTAL = MAX_MORT + 1
-"""Il livello piu' basso di un immortale."""
-CREATOR = 52
-SAINT = 53
-DEMIGOD = 54
-IMPLEMENTOR = 59
-"""I gradi degli immortali: il livello da cui un comando o una regola vale (`where` dal `SAINT`, `purge` dal `DEMIGOD`...)."""
-MAX_IMMORT = 60
-"""Livello piu' alto del gioco (`MAX_IMMORT`, l'ultima riga delle tabelle d'esperienza)."""
 
 
 def max_level(creature: Creature) -> int:
@@ -29,8 +19,8 @@ def max_level(creature: Creature) -> int:
 
 
 def is_immortal(creature: Creature) -> bool:
-    """Un giocatore sopra `MAX_MORT`: non subisce danni e salva sempre."""
-    return isinstance(creature, Character) and max_level(creature) > MAX_MORT
+    """Un giocatore sopra `balance.levels.max_mortal`: non subisce danni e salva sempre."""
+    return isinstance(creature, Character) and max_level(creature) > balance.levels.max_mortal
 
 
 def no_hassle(creature: Creature) -> bool:

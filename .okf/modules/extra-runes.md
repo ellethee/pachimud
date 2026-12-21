@@ -20,7 +20,7 @@ sources:
 |---|---|---|
 | `__init__.py` | `register()`: commands + `character_state("runes", RunesState)` + `model_module` | `register`, `definitions_path` |
 | `service.py` | regole | `all_objects` (inventario, equip, `safe_box`, contenitori ricorsivi), `runed_objects` (`is_runed` e `owner == nome`), `rune_block` (chiave d'errore), `rune_object` (imposta `state.runed`, `state.owner`) |
-| `commands.py` | comandi | `runes` (`rune`), `runed` (`runati`), `sacrifice` (`sacrifico`), `giverunes` (async, `requires_level(IMPLEMENTOR)`), `runeobject` (IMPLEMENTOR), `runemount` (`runacavalcatura`, async) |
+| `commands.py` | comandi | `runes` (`rune`), `runed` (`runati`), `sacrifice` (`sacrifico`), `giverunes` (async, `min_level: 59` in `commands/runes.yaml`), `runeobject` (`min_level: 59`), `runemount` (`runacavalcatura`, async) |
 | `models.py` | persistenza | `RunesState` |
 | `definitions/locales/{it,en}/commands/runes/runes.yaml` | testi `commands.runes.*` | |
 

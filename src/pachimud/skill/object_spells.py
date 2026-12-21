@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pachimud import objectives
-from pachimud.character.saving import LOW_IMMORTAL, MAX_IMMORT, MAX_MORT, is_immortal
+from pachimud.character.saving import is_immortal
 from pachimud.config.balance import balance
 from pachimud.object.object import Object, make_goodberry, make_light_ball, make_mushroom
 from pachimud.skill.handlers import object_handler, spell_handler
@@ -92,8 +92,8 @@ def enchant_weapon(skill: LoaderSkill, caster: Creature, obj: Object, level: int
     affects = dict(obj.affects)
     if balance.objects.max_affects - len(affects) < 2 or any(k.removeprefix("APPLY_") in ("HITNDAM", "HITROLL", "DAMROLL") for k in affects):
         return
-    hit = 1 + (level > 20) + (level > 40) + (level > MAX_MORT) + (level == MAX_IMMORT)
-    dam = 1 + (level > 15) + (level > 30) + (level > MAX_MORT) + (level == MAX_IMMORT)
+    hit = 1 + (level > 20) + (level > 40) + (level > balance.levels.max_mortal) + (level == balance.levels.max_immortal)
+    dam = 1 + (level > 15) + (level > 30) + (level > balance.levels.max_mortal) + (level == balance.levels.max_immortal)
     obj.overrides["affects"] = {**affects, "HITROLL": hit, "DAMROLL": dam}
     added = ["MAGIC"]
     if caster.alignment >= 350:
@@ -201,7 +201,7 @@ def dispel_magic_object(skill: LoaderSkill, caster: Creature, obj: Object, level
     if level >= 45:
         gone.add("MAGIC")
         obj.overrides["affects"] = {}
-    if level >= LOW_IMMORTAL:
+    if level >= balance.levels.low_immortal:
         gone |= {"GLOW", "HUM", "ANTI_GOOD", "ANTI_EVIL", "ANTI_NEUTRAL"}
     gone &= flags
     obj.state["extra_flags"] = [f for f in obj.state.get("extra_flags", []) if f.upper() not in gone]

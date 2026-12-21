@@ -38,7 +38,7 @@ Tutto in memoria (niente DB, si azzera al riavvio), configurato da `security:` i
 | IP esentati | `exempt_ips` (default localhost) | mai bloccati per login ne' connessioni |
 | GMCP in ingresso | `Player.on_gmcp` | `GMCP_BURST`=20, `GMCP_PER_SECOND`=5, `GMCP_MAX_SIZE`=4096 caratteri; il resto e' scartato |
 | output | `Player.write` | `MAX_OUTPUT_BUFFER` 1 MB: client che non legge -> chiuso |
-| colori | `Player.ask`, `start_listening` | `{...}` e `$c..` dei mortali sono resi inerti (`escape_colors`); solo livello > `MAX_MORT` li puo' usare |
+| colori | `Player.ask`, `start_listening` | `{...}` e `$c..` dei mortali sono resi inerti (`escape_colors`); solo livello > `balance.levels.max_mortal` li puo' usare |
 
 ## Invarianti e trappole
 - `client_ip` legge solo il socket (`peername`), mai ci si fida del client; dietro proxy/Docker tutti possono sembrare lo stesso IP: usare `protocols.proxy_protocol_from` (solo proxy fidati: chi e' in elenco dichiara l'IP che vuole).

@@ -5,7 +5,7 @@ from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.character.preferences import pref_flags
-from pachimud.character.saving import CREATOR, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.common.helpers.target import get_character_target
 from pachimud.config.balance import balance
@@ -225,7 +225,7 @@ def noshout(character: Creature, name: str | None = None, *_: str) -> None:
         character.message(character.t("commands.channels.noshout.errors.not_found"))
     elif max_level(target) >= max_level(character):
         character.message(character.t("commands.channels.noshout.errors.object", target=target.name))
-    elif max_level(character) < CREATOR:
+    elif max_level(character) < balance.levels.creator:
         character.message(character.t("commands.channels.noshout.errors.sorry"))
     elif "noshout" in target.preferences:
         target.preferences.remove("noshout")

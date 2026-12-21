@@ -1,7 +1,7 @@
 # Login, scelta e creazione del personaggio (vedi server/login.py)
 login:
   account_name: "Nome dell'account: "
-  account_invalid: "Nome non valido: da 3 a 15 caratteri, lettere, numeri e _, e deve iniziare con una lettera."
+  account_invalid: "Nome non valido: da {min} a {max} caratteri, lettere, numeri e _, e deve iniziare con una lettera."
   account_banned: "Questo account è stato sospeso."
   password: "Password: "
   password_invalid: "Password errata."
@@ -58,7 +58,7 @@ login:
 character:
   creating: "Nuovo personaggio. Scrivi < a una domanda per tornare indietro."
   name_prompt: "Nome del personaggio: "
-  name_invalid: "Nome non ammesso: da 3 a 15 lettere."
+  name_invalid: "Nome non ammesso: da {min} a {max} lettere."
   name_forbidden: "Nome non valido. Scegline un altro, per favore."
   name_exists: "Esiste già un personaggio con questo nome."
   create_failed: "Non è stato possibile creare il personaggio: riprova più tardi o avvisa un amministratore."

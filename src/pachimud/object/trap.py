@@ -14,6 +14,7 @@ from pachimud.fight.immunity import pre_proc_dam
 from pachimud.character.saving import is_immortal, is_immortal_mob, no_hassle, saves_spell
 from pachimud.object.damage import damage_stuff
 from pachimud.object.object import Object
+from pachimud.zone.room.flag_helpers import NO_TELEPORT
 from random import randint
 from pachimud.fight.combat import set_wait, violence_pulses
 
@@ -30,7 +31,6 @@ _PHYSICAL = {
     "slash": ResistanceFlags.SLASH,
 }
 _DIRECTIONS = {"north": "NORTH", "east": "EAST", "south": "SOUTH", "west": "WEST", "up": "UP", "down": "DOWN"}
-_NO_TELEPORT = ("PRIVATE", "TUNNEL", "NO_SUMMON", "NO_MAGIC")
 
 
 def _armed(trap: Object) -> bool:
@@ -126,7 +126,7 @@ def _teleport(victim: "Creature") -> None:
     rooms = [
         r
         for r in (victim.srv.rooms.values() if victim.srv else [])
-        if not r.is_void and not any(f.upper() in _NO_TELEPORT for f in r.flags)
+        if not r.is_void and not any(f.upper() in NO_TELEPORT for f in r.flags)
     ]
     if not rooms:
         victim.message(victim.t("trap.teleport_fail"))

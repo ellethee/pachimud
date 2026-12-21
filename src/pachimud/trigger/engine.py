@@ -377,10 +377,10 @@ _WHO_TESTS: dict[str, Callable[[Any, Any], bool]] = {
 
 
 def _above_mortal(who: Creature) -> bool:
-    """`who` ha un livello da immortale (oltre `MAX_MORT`)."""
-    from pachimud.character.saving import MAX_MORT, max_level
+    """`who` ha un livello da immortale (oltre `balance.levels.max_mortal`)."""
+    from pachimud.character.saving import max_level
 
-    return max_level(who) > MAX_MORT
+    return max_level(who) > balance.levels.max_mortal
 
 
 def _basic_checks(cond: Condition, ctx: Ctx) -> bool:

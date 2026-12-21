@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from pachimud.character.creature import is_player
 from pachimud.character.equipment import flags
 from pachimud.character.leveling import number_of_classes
-from pachimud.character.saving import IMPLEMENTOR, max_level
+from pachimud.character.saving import max_level
 from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
@@ -46,4 +46,4 @@ def ego_clash(ch: Creature, item: Object, bonus: int = 0) -> int:
 
 def refuses_gift(victim: Creature, item: Object) -> bool:
     """`victim` ha paura a prendere `item` (scontro di ego sotto -10, salvo gli implementor)."""
-    return ego_clash(victim, item) < -10 and max_level(victim) < IMPLEMENTOR
+    return ego_clash(victim, item) < -10 and max_level(victim) < balance.levels.implementor

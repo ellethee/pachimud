@@ -41,15 +41,6 @@ if TYPE_CHECKING:
     from pachimud.zone.room.room import Room
 
 
-STAT_NAMES = (
-    "strength",
-    "dexterity",
-    "constitution",
-    "intelligence",
-    "wisdom",
-    "charisma",
-)
-
 log = getLogger(__name__)
 
 MAX_COUNTER = 2**31 - 1

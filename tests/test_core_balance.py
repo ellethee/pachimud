@@ -172,3 +172,21 @@ def test_validate_avvisa_se_la_razza_di_ripiego_non_esiste(tmp_path: Path) -> No
     (tmp_path / "tables" / "balance.yaml").write_text("character: {fallback_race: elf}\n")
     report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path])
     assert not any("fallback_race" in i.message for i in report.issues)
+
+
+def test_la_scala_dei_livelli() -> None:
+    """I gradi stanno in `balance.levels` e crescono; un ordine sbagliato si rifiuta; i nomi di account e personaggio hanno i loro limiti."""
+    from pydantic import ValidationError
+
+    from pachimud.config.balance import LevelsSection
+
+    levels = balance.levels
+    assert (levels.max_mortal, levels.low_immortal, levels.implementor, levels.max_immortal) == (50, 51, 59, 60)
+    for bad in ({"creator": 50}, {"implementor": 61}, {"saint": 52, "demigod": 51}):
+        try:
+            LevelsSection.model_validate({**levels.model_dump(), **bad})
+        except ValidationError:
+            continue
+        raise AssertionError(f"accettato {bad}")
+    limits = balance.limits
+    assert (limits.account_name_min, limits.account_name_max, limits.character_name_min, limits.character_name_max) == (3, 15, 3, 15)

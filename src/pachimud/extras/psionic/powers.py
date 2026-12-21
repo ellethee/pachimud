@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from pachimud.character.enums import Position
 from pachimud.character.equipment import unequip
 from pachimud.character.classes.abilities import classes_of
-from pachimud.character.saving import LOW_IMMORTAL, is_immortal, max_level, saves_spell
+from pachimud.character.saving import is_immortal, max_level, saves_spell
 from pachimud.common.helpers.dice import roll
 from pachimud.fight.combat import damage, set_fighting, set_wait, violence_pulses
 from pachimud.object.damage import FIRE, item_save
@@ -23,6 +23,7 @@ from pachimud.fight.combat import has_flag
 from pachimud.extras.psionic.balance import balance
 from pachimud.fight.ranged import direction_of
 from pachimud.command.movement import move
+from pachimud.config.balance import balance as core_balance
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
@@ -108,7 +109,7 @@ def cell_adjustment(skill: LoaderSkill, caster: Creature, victim: Creature, leve
     else:
         caster.hit_points_current += 100
         _tell(skill, "some", caster)
-    if max_level(caster) < LOW_IMMORTAL:
+    if max_level(caster) < core_balance.levels.low_immortal:
         _tell(skill, "exhausted", caster)
         caster.room.echo(f"skill:{skill.skill_id}.exhausted.room", exclude=[caster], player=caster.name)
         set_wait(caster, violence_pulses(caster) * 12)

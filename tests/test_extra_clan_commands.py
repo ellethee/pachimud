@@ -124,7 +124,8 @@ def test_immortal_founds_and_captain_manages_the_clan(world: World) -> None:
 
 def test_non_immortal_cannot_found(world: World) -> None:
     mortal = world.login("P3", class_levels={"warrior": 10})
-    run(clan.clanfound(mortal, "ab", "P0", "Alfa"))
+    with command_yaml(extension_module):  # il livello 59 sta in `commands/clan.yaml`, non nel decoratore
+        run(clan.clanfound(mortal, "ab", "P0", "Alfa"))
     assert world.said["P3"][-1] == "errors.level_required" and run(service.clan_by_tag(world, "ab")) is None
 
 

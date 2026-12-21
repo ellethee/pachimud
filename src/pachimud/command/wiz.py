@@ -11,7 +11,7 @@ from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.preferences import pref_flags
-from pachimud.character.saving import DEMIGOD, IMPLEMENTOR, LOW_IMMORTAL, MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud.common.helpers.tasks import spawn
 from pachimud.fight.combat import stop_all_fighting_with, update_pos
 from pachimud.mob.mob import Mob
@@ -222,7 +222,7 @@ def _extract(creature: Creature) -> None:
 
 @command("purge")
 def purge(character: Creature, *words: str) -> None:
-    """Distrugge una creatura o un oggetto qui; senza argomenti ripulisce la stanza (dal livello DEMIGOD).
+    """Distrugge una creatura o un oggetto qui; senza argomenti ripulisce la stanza (dal grado di semidio, `levels.demigod`).
     usage: purge [nome]
     """
     ch = character
@@ -231,7 +231,7 @@ def purge(character: Creature, *words: str) -> None:
         victim = next((c for c in room.characters_present if c is not ch and can_see(ch, c)
                        and any(k.startswith(words[0].lower()) for k in _keywords(c))), None)
         if victim is not None:
-            if isinstance(victim, Character) and max_level(ch) < IMPLEMENTOR:
+            if isinstance(victim, Character) and max_level(ch) < balance.levels.implementor:
                 ch.message(ch.t("commands.wiz.purge.cannot"))
                 return
             room.echo("commands.wiz.purge.victim", exclude=[ch, victim], player=ch.name, target=victim.name)
@@ -244,7 +244,7 @@ def purge(character: Creature, *words: str) -> None:
             room.echo("commands.wiz.purge.object", exclude=[ch], player=ch.name, object=obj.short_description)
             room.objects_present.remove(obj)
         ch.message(ch.t("commands.wiz.ok"))
-    elif max_level(ch) >= DEMIGOD:
+    elif max_level(ch) >= balance.levels.demigod:
         room.echo("commands.wiz.purge.room", exclude=[ch], player=ch.name)
         room.echo("commands.wiz.purge.cleaner")
         for creature in [c for c in room.characters_present if isinstance(c, Mob)]:
@@ -409,7 +409,7 @@ def bamfout(character: Character, *words: str) -> None:
 def wizhelp(character: Creature, *_: str) -> None:
     """Elenca i comandi riservati agli immortali che puoi usare."""
     level = max_level(character)
-    names = sorted(n for n, f in COMMANDS.items() if MAX_MORT < getattr(f, "min_level", 0) <= level and n[:1].isalnum())
+    names = sorted(n for n, f in COMMANDS.items() if balance.levels.max_mortal < getattr(f, "min_level", 0) <= level and n[:1].isalnum())
     rows = [" ".join(f"{n:<12}" for n in names[i : i + 6]).rstrip() for i in range(0, len(names), 6)]
     character.tell(character.t("commands.wiz.wizhelp.header"), "", *rows)
 
@@ -430,7 +430,7 @@ def invisible(character: Character, *words: str) -> None:
         ch.invis_level = 0
         ch.message(ch.t("commands.wiz.invisible.off"))
     else:
-        ch.invis_level = LOW_IMMORTAL
+        ch.invis_level = balance.levels.low_immortal
         ch.message(ch.t("commands.wiz.invisible.on"))
 
 

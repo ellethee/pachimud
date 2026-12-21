@@ -25,7 +25,7 @@ sources:
 | `db copy SOURCE [--replace]` | copia account/personaggi da SQLite/URL al DB di cfg | `database/transfer.py::copy` |
 | `db backup [--out-dir backup]` | `pg_dump` o copia SQLite datata | `database/backup.py::backup` |
 | `db names` | elenca personaggi con nome ora vietato da `tables/names.yaml` (solo lettura) | `character.creation.forbidden_name` |
-| `db promote NAME LEVEL` | porta il personaggio a LEVEL (1..`MAX_IMMORT`) in tutte le classi (primo immortale) | `database/promote.py::promote` |
+| `db promote NAME LEVEL` | porta il personaggio a LEVEL (1..`balance.levels.max_immortal`) in tutte le classi (primo immortale) | `database/promote.py::promote` |
 | `json-schema [-o DIR] [--cfg-path]` | rigenera i JSON Schema dai modelli Pydantic; con cfg include i campi delle estensioni | `config/json_schema.py::export_json_schemas` |
 | `validate [--cfg-path] [--json] [--strict] [--report]` | valida tutti i contenuti come li carica il server, senza avviarlo ne' toccare il DB; esce 1 se errori (con `--strict` anche avvisi, flag inerti `flag-inert`, uscite fra zone) | `content.validate_content`, `content.summary.format_summary` |
 | `doctor [--cfg-path]` | controlli d'ambiente prima dell'avvio, in sola lettura: configurazione (e chiavi sconosciute), contenuti, database raggiungibile e schema all'ultima versione, porta, log e cartella segnalazioni scrivibili, `pg_dump`; righe `OK`/`AVVISO`/`ERRORE`, esce 1 se c'e' un errore | `doctor.py::run` |

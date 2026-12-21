@@ -30,7 +30,7 @@ sources:
 | `definitions/locales/{it,en}/commands/clan/clan.yaml` | testi | `commands.clan.*` (anche `commands.clan.diary.unread`, `diary.captain`) |
 
 ## Comandi (alias italiano)
-`clanlist` (`cllista`), `claninfo` (`clinfo`), `clanleave` (`clesci`), `clanadd` (`claggiungi`), `clanmerc` (`clmercenario`), `clanremove` (`cltogli`), `clanlevel` (`clcambia`), `clantitle` (`cltitolo`), `clanvote` (`clvoto`), `clanshout` (`clurlo`), `clansay` (`cldico`), `noclan`, `clandiary` (`cldiario`). Solo `IMPLEMENTOR` (`@requires_level`): `clanfound`, `clandisband`, `clanglory`. Helper interni: `_ctx(ch, max_level)` risolve `(ClanMember, Clan)` e controlla il livello sociale richiesto; `_fail` traduce la chiave d'errore del service.
+`clanlist` (`cllista`), `claninfo` (`clinfo`), `clanleave` (`clesci`), `clanadd` (`claggiungi`), `clanmerc` (`clmercenario`), `clanremove` (`cltogli`), `clanlevel` (`clcambia`), `clantitle` (`cltitolo`), `clanvote` (`clvoto`), `clanshout` (`clurlo`), `clansay` (`cldico`), `noclan`, `clandiary` (`cldiario`). Solo livello 59 (`min_level` in `commands/clan.yaml`): `clanfound`, `clandisband`, `clanglory`. Helper interni: `_ctx(ch, max_level)` risolve `(ClanMember, Clan)` e controlla il livello sociale richiesto; `_fail` traduce la chiave d'errore del service.
 
 ## Flussi e invarianti
 - **Stato a runtime sul personaggio** (resta nel nucleo, `character/character.py`): `clan_id` (la sigla), `clan_social`, `clan_military`, `clan_title`, `clan_captain`. Lo riallinea `service.sync_online(srv, name)`: va richiamato dopo ogni modifica a membro/livello/titolo del connesso (i comandi lo fanno; l'evento `enter` lo fa all'ingresso in gioco e avvisa delle note di diario non lette, `ClanMember.diary_read`).

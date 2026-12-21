@@ -12,7 +12,7 @@ from pachimud.character.classes.abilities import defined_classes
 from pachimud.character.control import take_control
 from pachimud.character.creature import Creature
 from pachimud.character.leveling import advance_level, exp_for, set_title
-from pachimud.character.saving import IMPLEMENTOR, max_level
+from pachimud.character.saving import max_level
 from pachimud.mob.mob import Mob
 from pachimud.object.object import Object
 from pachimud.zone.room.room import can_see
@@ -74,7 +74,7 @@ def advance(character: Creature, *words: str) -> None:
         new, old = int(words[2]), victim.levels[cid]
         if new < old:
             ch.message(ch.t(f"{P}.advance.lower"))
-        elif new > IMPLEMENTOR:
+        elif new > balance.levels.implementor:
             ch.message(ch.t(f"{P}.advance.top"))
         elif new == old:
             ch.message(ch.t(f"{P}.advance.same"))
@@ -164,7 +164,7 @@ def switch(character: Creature, *words: str) -> None:
         ch.message(ch.t(f"{P}.switch.snoop"))
     elif victim.player is not None:
         ch.message(ch.t(f"{P}.switch.inuse"))
-    elif max_level(victim) > max_level(ch) and max_level(ch) < IMPLEMENTOR:
+    elif max_level(victim) > max_level(ch) and max_level(ch) < balance.levels.implementor:
         ch.message(ch.t(f"{P}.switch.powerful"))
     else:
         take_control(player, victim)
@@ -340,7 +340,7 @@ def silence(character: Creature, *_: str) -> None:
 
 @command("wizlock")
 def wizlock(character: Creature, *words: str) -> None:
-    """Chiude il gioco a chi ha meno di LOW_IMMORTAL livelli (nessun personaggio nuovo): `wizlock on [messaggio]`, `off`.
+    """Chiude il gioco a chi non e' immortale (`levels.max_mortal` o meno) (nessun personaggio nuovo): `wizlock on [messaggio]`, `off`.
     usage: wizlock [on [messaggio]|off]
     """
     ch = character

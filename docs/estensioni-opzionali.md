@@ -199,8 +199,8 @@ Nuovi agganci generici (tutti in `pachimud.api`, registri comuni `Registry`, qui
 - Eventi: `startup` e `enter(character)` si emettono con `emit_async` (`weather/events.py`): l'ascoltatore puo' essere una **coroutine** (DB all'avvio e all'ingresso in gioco: la
   manutenzione dei clan e la loro sincronizzazione), un errore e' loggato e non ferma l'avvio. `second` porta il calendario delle invasioni (`Ticker.invasions` non c'e' piu'); `kill` porta
   gli scalpi (`fight/combat.py` non cita piu' le invasioni). `transports` resta un pulse del nucleo (i trasporti sono nel nucleo).
-- Helper esposti da `pachimud.api` per le estensioni: `find_item` (ora `common.helpers.target.find_item`), `find_character` (ex `command.wiz._find_char`), `group_mates` (ex `skill.effects._group_mates`),
-  la costante `IMPLEMENTOR`.
+- Helper esposti da `pachimud.api` per le estensioni: `find_item` (ora `common.helpers.target.find_item`), `find_character` (ex `command.wiz._find_char`), `group_mates` (ex `skill.effects._group_mates`).
+  I gradi degli immortali non sono piu' costanti: stanno in `balance.levels` (`tables/balance.yaml`) e il livello di un comando di estensione si scrive come `min_level:` nel suo `commands/*.yaml`.
 
 Cosa resta nel nucleo e perche':
 

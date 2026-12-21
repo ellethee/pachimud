@@ -91,7 +91,7 @@ class PachimudServer:
         self.silence = False
         """Chi ha preso la forma di un mob non puo' usare i canali (`silence`)."""
         self.wizlock = False
-        """Chi ha meno di `LOW_IMMORTAL` livelli non entra e nessuno crea personaggi (`wizlock`)."""
+        """Chi ha meno di `low_immortal` (`balance.levels`) livelli non entra e nessuno crea personaggi (`wizlock`)."""
         self.wizlock_message = ""
         """Messaggio mostrato a chi trova il gioco chiuso; vuoto: quello di serie."""
         self.nokill = False

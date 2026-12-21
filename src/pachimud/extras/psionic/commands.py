@@ -14,7 +14,7 @@ from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
 from pachimud.character.classes.abilities import ability_level
-from pachimud.character.saving import LOW_IMMORTAL, MAX_MORT, is_immortal, is_immortal_mob, max_level, saves_spell
+from pachimud.character.saving import is_immortal, is_immortal_mob, max_level, saves_spell
 from pachimud.command.equipment import condition
 from pachimud.command.consider import _hitroll
 from pachimud.command.registry import command
@@ -27,6 +27,7 @@ from pachimud.common.helpers.numbers import is_uint
 from pachimud.skill.travel import _find_world
 from pachimud.common.helpers.target import get_character_target
 from pachimud.skill.followers import _immune, circle_follow, stop_follower
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.skill.schema.loader_skill import LoaderSkill
@@ -118,7 +119,7 @@ def doorway_cmd(character: Creature, *words: str) -> None:
     if (learned := _gate(ch, sid)) is None or (target := _world_target(ch, sid, words)) is None:
         return
     rp = target.room
-    if (max_level(target) > MAX_MORT or rp is None or rp.is_void or _flags(rp) & {"PRIVATE", "NO_SUMMON", "NO_MIND", "TUNNEL"}
+    if (max_level(target) > balance.levels.max_mortal or rp is None or rp.is_void or _flags(rp) & {"PRIVATE", "NO_SUMMON", "NO_MIND", "TUNNEL"}
             or "NO_SUMMON" in _flags(ch.room)):
         _say(ch, sid, "weak")
     elif getattr(ch.srv, "noportal", False):  # `SYS_NOPORTAL`
@@ -139,7 +140,7 @@ def psi_portal_cmd(character: Creature, *words: str) -> None:
     if (learned := _gate(ch, sid)) is None or (target := _world_target(ch, sid, words)) is None:
         return
     rp = target.room
-    if max_level(target) > MAX_MORT or rp is None or rp.is_void or _flags(rp) & {"PRIVATE", "NO_SUMMON", "NO_MAGIC", "TUNNEL"}:
+    if max_level(target) > balance.levels.max_mortal or rp is None or rp.is_void or _flags(rp) & {"PRIVATE", "NO_SUMMON", "NO_MAGIC", "TUNNEL"}:
         _say(ch, sid, "weak")
     elif getattr(ch.srv, "noportal", False):  # `SYS_NOPORTAL`
         _say(ch, sid, "fuzzy")
@@ -178,7 +179,7 @@ def psi_summon_cmd(character: Creature, *words: str) -> None:
         _say(ch, sid, "here_blocked")
     elif here.sector_type in (SectorType.FLYING, SectorType.WATER_SWIM):
         _say(ch, sid, "here_focus")
-    elif max_level(target) > MAX_MORT or (target.is_mob and target.hit_points_max > ch.hit_points_current):
+    elif max_level(target) > balance.levels.max_mortal or (target.is_mob and target.hit_points_max > ch.hit_points_current):
         _say(ch, sid, "strong")
     elif can_fight(ch, target) and saves_spell(target, "spell"):
         _say(ch, sid, "saved", target=target.name)
@@ -308,7 +309,7 @@ def blast_cmd(character: Creature, *words: str) -> None:
         _say(ch, sid, "who")
     elif victim is ch:
         _say(ch, sid, "self")
-    elif max_level(victim) >= LOW_IMMORTAL or is_immortal(victim):
+    elif max_level(victim) >= balance.levels.low_immortal or is_immortal(victim):
         _say(ch, sid, "immortal")
     elif not can_fight(ch, victim):  # come `cast`: paralisi e accecamento non aggirano il divieto di PK (non basta fermare il danno)
         ch.message(ch.t("fight.no_pk"))

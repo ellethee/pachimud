@@ -11,11 +11,12 @@ from pachimud.character import rent as rent_mod
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
 from pachimud.character.enums import Position
-from pachimud.character.saving import LOW_IMMORTAL, max_level
+from pachimud.character.saving import max_level
 from pachimud.zone.room.room import can_see
 
 from .registry import async_command, command
 from pachimud.hooks import quit_block
+from pachimud.config.balance import balance
 
 if TYPE_CHECKING:
     from pachimud.mob.mob import Mob
@@ -75,7 +76,7 @@ def _quote(ch: Creature, recep: Mob, offer: rent_mod.RentOffer, show: bool) -> N
                       text=ch.t(f"{P}.speech.{tier}", count=offer.limited)))
     if offer.failure == "poor":
         lines.append(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.poor")))
-    elif offer.cost == 0 and offer.ok and max_level(ch) >= LOW_IMMORTAL:  # immortale: "Well, since you're a God, I guess it's okay"
+    elif offer.cost == 0 and offer.ok and max_level(ch) >= balance.levels.low_immortal:  # immortale: "Well, since you're a God, I guess it's okay"
         lines.append(ch.t(f"{P}.says", receptionist=recep.short_description, text=ch.t(f"{P}.speech.god")))
     ch.tell(*lines)
 

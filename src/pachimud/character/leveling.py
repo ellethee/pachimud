@@ -6,7 +6,7 @@ from pachimud.character.character import Character
 from pachimud.character.classes.abilities import classes_of, levels_with
 from pachimud.character.creation import class_title, mana_limit, move_limit
 from pachimud.character.creature import Creature
-from pachimud.character.saving import LOW_IMMORTAL, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud import objectives
 from pachimud.config.balance import balance
 from pachimud.objectives import combos
@@ -25,7 +25,7 @@ def number_of_classes(character: Character) -> int:
 
 def race_max(character: Character, class_id: str) -> int:
     """Livello massimo per la razza del personaggio e la classe (0 = non ammessa)."""
-    return character.race.class_limit(class_id) if character.race else LOW_IMMORTAL
+    return character.race.class_limit(class_id) if character.race else balance.levels.low_immortal
 
 
 def exp_for(character: Character, class_id: str, level: int) -> int | None:
@@ -149,7 +149,7 @@ def lose_level(character: Character, class_id: str) -> None:
     """Perde un livello nella classe: meno punti ferita massimi (la quota di un
     livello), meno sessioni di pratica. shortcut: `drop_level` toglie punti fissi per classe, qui la quota media."""
     level = character.levels.get(class_id, 0)
-    if level <= 1 or max_level(character) >= LOW_IMMORTAL:  # gli immortali non perdono livelli
+    if level <= 1 or max_level(character) >= balance.levels.low_immortal:  # gli immortali non perdono livelli
         return
     character.hit_points_max -= max(0, character.hit_points_max // max_level(character))
     character.hit_points_current = min(character.hit_points_current, character.hit_points_max)
@@ -187,7 +187,7 @@ def drop_level(character: Character, class_id: str) -> None:
     in meno; l'esperienza non supera quella del nuovo livello."""
     level = character.levels.get(class_id, 0)
     cls = character.class_defs.get(class_id)
-    if level < 1 or max_level(character) == 1 or max_level(character) >= LOW_IMMORTAL:
+    if level < 1 or max_level(character) == 1 or max_level(character) >= balance.levels.low_immortal:
         return
     tables = character.srv.ability_tables if character.srv else None
     loss = cls.level_loss if cls else None

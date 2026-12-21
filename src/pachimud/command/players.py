@@ -6,7 +6,7 @@ from pachimud.common.helpers.local_text import text_for
 from pachimud.common.helpers.online import online_characters
 from pachimud.character.character import Character
 from pachimud.character.creature import Creature
-from pachimud.character.saving import MAX_MORT, SAINT, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud.object.object import Object
 from pachimud.zone.room.flag_helpers import room_has_flag
 from pachimud.zone.room.room import can_see, seen_as
@@ -35,8 +35,8 @@ def _class_abbreviations(ch: Character) -> str:
 def _rank(ch: Character) -> str:
     """`Newbie`..`Adept` dalla media dei livelli, o il grado dell'immortale (`rank.<livello>`)."""
     level = max_level(ch)
-    if level > MAX_MORT:
-        return ch.t(f"commands.players.who.rank.r{level}") if level <= MAX_MORT + 10 else ch.t(f"commands.players.who.rank.r{MAX_MORT + 10}")
+    if level > balance.levels.max_mortal:
+        return ch.t(f"commands.players.who.rank.r{level}") if level <= balance.levels.max_mortal + 10 else ch.t(f"commands.players.who.rank.r{balance.levels.max_mortal + 10}")
     avg = sum(ch.levels.values()) // max(1, len(ch.levels))
     kind = "newbie" if avg < 11 else "chump" if avg < 21 else "medium" if avg < 31 else "expert" if avg < 41 else "adept"
     return ch.t(f"commands.players.who.rank.{kind}")
@@ -161,7 +161,7 @@ def where(character: Creature, *words: str) -> None:
         if immortal:
             line += f"[{creature.room.vnum}]"
         lines.append((f"[{index:2}] " if len(found) > 1 or immortal else "") + line)
-    if max_level(character) >= SAINT:
+    if max_level(character) >= balance.levels.saint:
         lines += _where_objects(character, name, len(found))
     if not lines:
         character.message(character.t("commands.players.where.none"))

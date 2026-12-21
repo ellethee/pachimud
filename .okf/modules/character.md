@@ -26,7 +26,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 | `character.py` | `Character(Creature)`: campi persistiti, tetto contatori, salvataggio | `Character`, `cap_counter`, `MAX_COUNTER`, `_PERSISTED_COLLECTIONS` |
 | `enums.py` | `Sex`, `Position` (IntEnum; `DEAD`..`STANDING`, `FIGHTING`) | |
 | `regen.py` | tick: effetti, fame/sete, veleno, sanguinamento, rigenerazione | `tick_character`, `tick_mob`, `tick_affects`, `bleed` (percentuali da `balance.character.regen_percent`) |
-| `saving.py` | tiro salvezza e immortalita' | `saves_spell`, `apply_saving_throw`, `is_immortal`, `max_level`; la scala dei livelli: `MAX_MORT`=50, `LOW_IMMORTAL`, `CREATOR` 52, `SAINT` 53, `DEMIGOD` 54, `IMPLEMENTOR` 59, `MAX_IMMORT` 60 (una definizione sola) |
+| `saving.py` | tiro salvezza e immortalita' | `saves_spell`, `apply_saving_throw`, `is_immortal`, `max_level`; la scala dei livelli sta in `balance.levels` (`tables/balance.yaml`: `max_mortal` 50, `creator` 52, `saint` 53, `demigod` 54, `implementor` 59, `max_immortal` 60; `low_immortal` = `max_mortal + 1`) |
 | `leveling.py` | esperienza e livelli per classe | `gain_exp`, `gain_level`, `advance_level`, `lose_level`, `death_level_loss`, `change_class`, `exp_for` |
 | `creation.py` | personaggio nuovo: punteggi, PF/mana/mov iniziali, nomi vietati | `assign_stats`, `start_hit_points`, `mana_limit`, `move_limit`, `forbidden_name`, `NamesFile` |
 | `equipment.py` | `wear`/`remove`: scelta slot, restrizioni, applicazione `APPLY_*` | `wear`, `remove`, `restriction`, `apply_item`, `unapply_item`, `equip_bonus`, `EquipmentFile` |
@@ -60,7 +60,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
   `tick_character` ritorna chiavi di messaggio `tick.*` e `skill:<id>.wear_off|expiring`. Rigenerazione ~10% del massimo scalato da posizione e da
   `Room.heal_rate`/`mana_rate`; niente recupero con flag `NO_REGAIN`; veleno = `poison_ticks` + `poison_strength` (forza restituita alla fine o alla morte).
 - Tiro salvezza: `saves_spell` tira d20 contro la tabella `saving_throws` della prima classe per `magic_order`; i mob partono da `max(20 - livello, 2)`
-  (tabella di classe solo con `mob_saving_throws.enable` in config). Livello > `MAX_MORT` = immortale (non subisce danni, salva sempre).
+  (tabella di classe solo con `mob_saving_throws.enable` in config). Livello > `balance.levels.max_mortal` = immortale (non subisce danni, salva sempre).
 - Esperienza: `gain_exp` divide per numero di classi (doppio al livello 1), non supera `exp_for(level+2) - 1` (serve la gilda: `gain_level`); `advance_level`
   calcola PF (`hp_gain` + bonus Cos / classi), pratiche (`balance.character.max_practices`=100), mana e movimento massimi.
 - Pensione: `rent.start` segna `rented_at`/`rent_cost`; `apply_on_login` addebita i giorni, ripristina dopo 12h, toglie gli effetti dopo 24h, vende tutto se non si paga

@@ -234,10 +234,23 @@ zone:
 admin:
   countdown_marks: [600, 300, 120, 60, 30, 10, 5]
 
+# La scala dei livelli: i mortali arrivano a `max_mortal`, sopra ci sono i gradi degli immortali.
+levels:
+  max_mortal: 50
+  creator: 52
+  saint: 53
+  demigod: 54
+  implementor: 59
+  max_immortal: 60
+
 # I limiti di lunghezza e di quantita' dei testi e degli elenchi.
 limits:
   login_tries: 3
   password_min: 6
+  account_name_min: 3
+  account_name_max: 15
+  character_name_min: 3
+  character_name_max: 15
   description_max: 480
   board_note_max: 1024
   report_line_max: 500

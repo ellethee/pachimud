@@ -14,10 +14,8 @@ from typing import Any
 import pachimud.command.explore_skills  # noqa: F401  # qui: rompe un ciclo di import e fissa l'ordine dei comandi (le abbreviazioni)
 from pachimud.zone.room.enums import Direction
 from pachimud.object import object as object_module
-from .report import Report, yaml_line
+from .report import WARNING, Report, yaml_line
 
-
-WARNING = "warning"
 Store = dict[int, Any]
 """vnum -> (zona, file, indice, prototipo), come costruito da `_check_zones`."""
 

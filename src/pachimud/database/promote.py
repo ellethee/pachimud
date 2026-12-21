@@ -6,9 +6,9 @@ from collections.abc import Mapping
 import sqlalchemy as sa
 
 from pachimud.character.models import PlayerCharacter
-from pachimud.character.saving import MAX_IMMORT
 from pachimud.database.database import create_engine
 from pachimud.database.registry import load_models
+from pachimud.config.balance import balance
 
 load_models()  # le relazioni di `PlayerCharacter` (account) devono essere registrate
 
@@ -17,9 +17,9 @@ async def promote(url: str, name: str, level: int, exp_tables: Mapping[str, list
     """Porta il personaggio `name` (maiuscole indifferenti) a `level` in ogni sua classe: `class_levels`, `level` (il piu' alto fra le
     classi, come `Creature.set_class_level`) ed `experience` almeno quella del livello in ogni classe (`exp_tables`, come `advance`).
     Ritorna le righe `colonna: prima -> dopo` di cio' che ha cambiato; `ValueError` se il personaggio non c'e', il livello e' fuori
-    da 1..`MAX_IMMORT` o abbasserebbe una classe."""
-    if not 1 <= level <= MAX_IMMORT:
-        raise ValueError(f"livello {level} fuori scala: va da 1 a {MAX_IMMORT}")
+    da 1..`balance.levels.max_immortal` o abbasserebbe una classe."""
+    if not 1 <= level <= balance.levels.max_immortal:
+        raise ValueError(f"livello {level} fuori scala: va da 1 a {balance.levels.max_immortal}")
     pc = PlayerCharacter
     engine = create_engine(url)
     try:

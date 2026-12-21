@@ -7,7 +7,7 @@ from pachimud.character.creature import Creature
 from pachimud.character.light import can_see_obj
 from pachimud.character.look import affect_lines, object_marks
 from pachimud.character.classes.abilities import has_ability
-from pachimud.character.saving import MAX_MORT, is_immortal, max_level
+from pachimud.character.saving import is_immortal, max_level
 from pachimud.common.helpers.target import LookInside, LookMissing, get_param
 from pachimud.config.presentation import presentation
 from pachimud.object.object import Object
@@ -18,6 +18,7 @@ from .args import MaybeThing, Thing, WithPlayer
 from .registry import command
 from .equipment import show_equipment
 from pachimud.server.gmcp import italian
+from pachimud.config.balance import balance
 
 log = getLogger(__name__)
 
@@ -122,7 +123,7 @@ def _peek_inventory(character: Creature, target: Creature) -> None:
         seen = [
             o
             for o in target.inventory
-            if can_see_obj(character, o) and randint(0, MAX_MORT) < max_level(character)
+            if can_see_obj(character, o) and randint(0, balance.levels.max_mortal) < max_level(character)
         ]
         header, nothing = "pockets", "nothing"
     else:

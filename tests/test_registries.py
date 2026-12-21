@@ -61,7 +61,7 @@ def test_unregister_module_and_snapshot_restore() -> None:
 def test_api_facade_exposes_the_documented_names() -> None:
     import pachimud.api as api
 
-    assert all(callable(getattr(api, n)) or n.isupper() for n in api.__all__)  # le costanti (`IMPLEMENTOR`) non sono funzioni
+    assert all(callable(getattr(api, n)) or n.isupper() for n in api.__all__)  # le costanti (`ERROR`, `WARNING`) non sono funzioni
 
 
 def test_api_exports_the_types_and_the_package_is_typed() -> None:

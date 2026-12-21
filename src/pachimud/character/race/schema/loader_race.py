@@ -3,13 +3,14 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 from pachimud.character.race.kinds import Kind
+from pachimud.config.balance import balance
 from pachimud.character.schema.stats import Stats
 
 
 def class_limit(table: dict[str, int], class_id: str) -> int:
     """Livello massimo per la classe in una tabella `class_max_level`: la voce, altrimenti il jolly `"*"`, altrimenti 0;
-    tabella vuota = nessun limite (51)."""
-    return table.get(class_id, table.get("*", 0)) if table else 51
+    tabella vuota = nessun limite (il primo livello da immortale, `balance.levels.low_immortal`)."""
+    return table.get(class_id, table.get("*", 0)) if table else balance.levels.low_immortal
 
 
 class BodyRange(BaseModel):

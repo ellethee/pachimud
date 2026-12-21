@@ -314,7 +314,7 @@ def fischia(character: Character) -> None:
 Altri decoratori: `requires_level`, `not_while_fighting`, `cooldown`; argomenti risolti con `Annotated[T, Arg(...)]` (`command/injection.py`).
 I testi vanno in `locales/<lingua>/*.yaml` con una chiave a piacere (es. `miopacco:`): le chiavi dei pacchetti si fondono con quelle di serie.
 
-Il decoratore (`aliases=`, `min_position=`, `waits=`, `@requires_level`) dice i **valori di default**; un file `definitions/commands/*.yaml` del
+Il decoratore (`aliases=`, `min_position=`, `waits=`, `@requires_level`; il livello di un comando di amministrazione e' meglio nel YAML, `min_level:`) dice i **valori di default**; un file `definitions/commands/*.yaml` del
 pacchetto (o dei contenuti) li sovrascrive, e puo' ridefinire anche i metadati dei comandi di serie, senza codice:
 
 ```yaml
