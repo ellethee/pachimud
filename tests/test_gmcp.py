@@ -91,7 +91,7 @@ def test_room_info_porte_e_passaggi_segreti() -> None:
 
 def test_get_rimanda_lo_stato_anche_senza_supports() -> None:
     sent: list[tuple[str, object]] = []
-    p = SimpleNamespace(character=object(), gmcp_supports=set(), gmcp_sent={},
+    p = SimpleNamespace(character=object(), actor=SimpleNamespace(room=SimpleNamespace(is_void=False)), gmcp_supports=set(), gmcp_sent={},
                         vitals_payload=lambda: {"hp": 1}, status_payload=lambda: {"level": 2}, room_payload=lambda: {"num": 3},
                         send_gmcp=lambda package, data, force=False: sent.append((package, data)))
     for package in ("Char.Vitals.Get", "Char.Status.Get", "Room.Info.Get"):
@@ -162,7 +162,8 @@ def test_sync_manda_solo_cio_che_il_client_ha_chiesto_e_solo_se_cambia() -> None
     player.gmcp_supports = {"char"}  # `Char` porta con se' `Char.Vitals` e `Char.Status`, non `Room.Info`
     sync(player)
     sent: list = player.writer.sent  # type: ignore[attr-defined]
-    assert [n for n, _ in sent] == ["Char.Vitals", "Char.Status"]
+    assert [n for n, _ in sent] == ["Char.Name", "Char.Info", "Char.Vitals", "Char.Status"]  # i `auto` di `Char`
+    assert dict(sent)["Char.Name"] == {"name": "Luca", "fullname": "Luca"} and dict(sent)["Char.Info"]["sex"] == "neutral"
     sent.clear()
     sync(player)
     assert sent == []  # niente e' cambiato
@@ -180,7 +181,7 @@ def test_sync_include_i_pacchetti_delle_estensioni_e_i_campi_in_piu_dei_vitali()
     from pachimud.server.gmcp.sync import sync
 
     player, ch, _ = _player()
-    player.gmcp_supports = {"regfake", "char"}
+    player.gmcp_supports = {"regfake.info", "char"}  # un pacchetto di un'estensione va nominato
     hooks.GMCP_PACKAGES["Regfake.Info"] = lambda p: {"ok": 1}
     hooks.VITALS_FIELDS["prova"] = lambda c: {"extra": 5}
     try:
@@ -206,3 +207,61 @@ def test_progresso_verso_il_livello_e_morte() -> None:
     player.gmcp_supports = {"char"}
     player.send_char_died()
     assert player.writer.sent == [("Char.Died", {"corpse": True})]  # type: ignore[attr-defined]
+
+
+def test_i_pacchetti_su_richiesta_vanno_nominati_non_basta_il_genitore() -> None:
+    from pachimud.server.gmcp.supports import package_wanted
+
+    assert package_wanted("Char.Vitals", {"char"}) and package_wanted("Room.Info", {"room"}) and package_wanted("Core.Ping", set())
+    assert not package_wanted("Char.Attributes", {"char"}) and package_wanted("Char.Attributes", {"char.attributes"})
+    assert not package_wanted("Room.Info", {"char"})
+
+
+def test_attributi_resistenze_e_ora_di_gioco() -> None:
+    from pachimud.server.gmcp.payloads import char_attributes, char_resistances, world_clock
+    from pachimud.server.gmcp.sync import sync
+    from pachimud.weather.clock import GameTime
+
+    player, ch, _ = _player()
+    player.gmcp_supports = {"char.attributes", "char.resistances", "world.clock", "world.sky"}
+    player.server.game_time = lambda: GameTime(hours=14, day=14, month=16, year=1233)
+    player.server.weather = SimpleNamespace(sky=2)
+    player.server.i18n = SimpleNamespace(t=lambda key, lang, **a: f"<{key}>")
+    player.language = None
+    ch.strength = 17
+    assert char_attributes(ch).model_dump(by_alias=True)["str"] == 17
+    assert char_resistances(ch).model_dump() == {"resist": [], "immune": []}
+    sync(player)
+    data = dict(player.writer.sent)  # type: ignore[attr-defined]
+    assert sorted(data) == ["Char.Attributes", "Char.Resistances", "World.Clock", "World.Sky"]
+    assert data["World.Clock"] == {"hour": 14, "day": 15, "month": 17, "mon": "<weather.months.16>", "year": 1233, "phase": "afternoon"}
+    assert data["World.Sky"] == {"sky": "rain"} and data["Char.Attributes"]["str"] == 17
+    assert [world_clock(GameTime(hours=h, day=0, month=8, year=1), "m").phase for h in (3, 5, 8, 13, 19, 22)] == [
+        "night", "dawn", "morning", "afternoon", "evening", "night"]  # nel mese 8 del calendario di serie l'alba e' alle 5 e il tramonto alle 20
+
+
+def test_room_wrongdir_quando_non_c_e_l_uscita() -> None:
+    from pachimud.command.movement import move
+
+    player, ch, _ = _player()
+    player.gmcp_supports = {"room"}
+    player.language = None
+    player.server.i18n = SimpleNamespace(t=lambda key, lang, **a: key)
+    player.write = lambda *a, **k: None
+    move(ch, "north")
+    assert player.writer.sent == [("Room.WrongDir", "n")]  # type: ignore[attr-defined]
+
+
+def test_elenco_dei_canali_e_testo_senza_colori() -> None:
+    from pachimud.server.colors import escape_colors, strip_colors
+    from pachimud.server.gmcp.comm import channel_list
+    from pachimud.server.gmcp.supports import package_wanted
+
+    assert strip_colors("{R}[{W}Luca{R}] grida '{x}ciao'{x} {nonuncolore}") == "[Luca] grida 'ciao' {nonuncolore}"
+    assert strip_colors(escape_colors("{R}io")) == "{R}io"  # i tag scritti da un giocatore restano com'erano
+    player, ch, _ = _player()
+    player.language = None
+    player.server.i18n = SimpleNamespace(t=lambda key, lang, **a: f"<{key}>")
+    assert [c["name"] for c in channel_list(player)] == ["say", "tell", "shout", "gossip", "auction"]
+    assert channel_list(player)[0] == {"name": "say", "caption": "<gmcp.channel.say>", "command": "say"}
+    assert package_wanted("Comm.Channel.Text", {"comm.channel"}) and not package_wanted("Comm.Channel.Text", {"comm"})

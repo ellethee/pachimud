@@ -326,6 +326,16 @@ def unescape_colors(text: str) -> str:
     return text.replace(_ESC_BRACE, "{").replace(_ESC_DOLLAR, "$")
 
 
+def strip_colors(text: str) -> str:
+    """Il testo senza i tag colore (e senza `$cSSTT`), come lo leggerebbe chi non vede i colori: serve ai pacchetti GMCP."""
+
+    def drop(m: re.Match[str]) -> str:
+        tag = m.group(1)
+        return "" if tag == "x" or _is_close(tag) or _resolve_tag(tag) is not None else m.group(0)
+
+    return unescape_colors(_TAG_RE.sub(drop, _DOLLAR_C_RE.sub("", text)))
+
+
 def colorize(text: str) -> str:
     """Sostituisce i tag `{...}` con i codici ANSI corrispondenti: una lettera della palette
     base (`{r}` rosso, `{R}` rosso brillante, `{x}` reset, ...), un numero 0-255 per un colore

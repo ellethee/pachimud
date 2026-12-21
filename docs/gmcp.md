@@ -4,12 +4,23 @@ Codice in `src/pachimud/server/gmcp/`. Il server offre sempre GMCP (`Core.Hello`
 
 ## Pacchetti di PachiMud (per ogni client)
 
-Si inviano solo se il client li ha chiesti con `Core.Supports.*` (chi chiede `Char` riceve `Char.Vitals`, `Char.Status` e `Char.Died`). Un giro del
+Si inviano solo se il client li ha chiesti con `Core.Supports.*`. I pacchetti **auto** (`Char.Name`, `Char.Info`, `Char.Vitals`, `Char.Status`,
+`Char.Died`, `Room.Info`, `Room.WrongDir`) arrivano anche a chi chiede solo il genitore (`Char`, `Room`); gli altri vanno nominati
+(`Char.Attributes 1`) o chiesti con un genitore di due segmenti (`Comm.Channel 1` porta `Comm.Channel.Text` e `Comm.Channel.List`). Un giro del
 server (`Ticker.gmcp`, ogni secondo, a scaglioni: `performance.gmcp_slices`) confronta ogni pacchetto di stato con l'ultimo inviato
 (`Player.gmcp_sent`) e manda solo quello che e' cambiato.
 
 | Pacchetto | Campi | Quando |
 |---|---|---|
+| `Char.Name` | `name, fullname` (nome con titolo) | quando cambia |
+| `Char.Info` | `name, race, race_name, class, class_name, sex` (`male`/`female`/`neutral`), `clan` (sigla, omesso senza clan) | quando cambia |
+| `Char.Attributes` | `str, int, wis, dex, con, cha` | su richiesta, quando cambia |
+| `Char.Resistances` | `resist`, `immune`: id in minuscolo (`fire`, `cold`, `poison`...); `haste_slow` fra le immunita' per chi blocca haste e slow | su richiesta, quando cambia |
+| `World.Clock` | `hour, day, month, mon` (nome del mese nella lingua del giocatore), `year, phase` (`night`, `dawn`, `morning`, `afternoon`, `evening`) | su richiesta, quando cambia; giorno e mese da 1; `phase` segue alba e tramonto del mese (`calendar.yaml`) |
+| `World.Sky` | `sky`: `clear`, `cloudy`, `rain`, `lightning` | su richiesta, quando cambia |
+| `Room.WrongDir` | la direzione tentata (`n`, `e`...) | quando si prova ad andare dove non c'e' un'uscita |
+| `Comm.Channel.Text` | `talker, channel, text` | a ogni riga di `say`, `tell`/`reply`/risposte dei png, `shout`, `gossip`, `auction`, `commune`; `channel` e' l'id (per i privati `tell <Nome>`, il nome e' dell'altro); `text` e' la riga letta dal giocatore, senza colori |
+| `Comm.Channel.List` | array `{name, caption, command}` | su richiesta, quando cambia; `caption` nella lingua del giocatore; `commune` solo agli immortali |
 | `Room.Info` | `num, name, area, environment, details, exits, doors` | quando cambia (ingresso, movimento, `look`) |
 | `Char.Vitals` | `hp, maxhp, mp, maxmp, ep, maxep, nl` (+ i campi delle estensioni, `vitals_field`) | quando cambia |
 | `Char.Status` | `name, level, max_level, gold, xp, next_xp, position, alignment, armor_class, hitroll, damroll, hunger, thirst, drunk` | quando cambia |
@@ -46,4 +57,4 @@ I formati sono quelli di PachiMud (non verificati con un client); campi e parole
 
 ### Non fatto
 
-Inventario, equipaggiamento, effetti, gruppo, ora, meteo, canali: nessun pacchetto generico ancora (era nel set italiano, tolto il 2026-12-21).
+Inventario, equipaggiamento, negozio, effetti, abilita', giocatori e mostri nella stanza, gruppo e combattimento: nessun pacchetto ancora (c'erano nel set italiano, tolto il 2026-12-21). `Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) non ci sono; `whisper` e `ask` non passano da `Comm.Channel.Text`.

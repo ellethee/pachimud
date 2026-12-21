@@ -25,7 +25,7 @@ from pachimud.common.helpers.tasks import spawn
 from pachimud.server.gmcp import gmcp_router
 from pachimud.hooks import VITALS_FIELDS
 from pachimud.server.gmcp.payloads import char_status, char_vitals, room_info
-from pachimud.server.gmcp.supports import package_supported
+from pachimud.server.gmcp.supports import package_wanted
 from pachimud.server.login import Login
 from pachimud.server.metrics import METRICS
 from pachimud.server.security import client_ip
@@ -168,7 +168,7 @@ class Player:
     def send_gmcp(self, package: str, data: Any = None, force: bool = False) -> bool:
         """Invia un pacchetto GMCP solo se il client lo ha chiesto con `Core.Supports.*`
         (`Core.*` passa sempre; `force` per i pacchetti); `data` puo' essere anche un modello Pydantic. Ritorna se ha inviato."""
-        if not force and not package_supported(package, self.gmcp_supports):
+        if not force and not self.wants(package):
             return False
         if isinstance(data, BaseModel):
             data = data.model_dump(mode="json")
@@ -291,8 +291,8 @@ class Player:
         return char_status(self.character).model_dump(mode="json")
 
     def wants(self, package: str) -> bool:
-        """Il client ha chiesto `package` (o un suo pacchetto genitore) con `Core.Supports.*`."""
-        return package_supported(package, self.gmcp_supports)
+        """Il client vuole `package` (`supports.package_wanted`: i leggeri anche con il genitore, gli altri nominati)."""
+        return package_wanted(package, self.gmcp_supports)
 
     def send_changed(self, package: str, data: Any) -> bool:
         """Invia un pacchetto se il client lo vuole e se e' diverso dall'ultimo inviato (altrimenti non fa nulla)."""

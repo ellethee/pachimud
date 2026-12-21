@@ -27,6 +27,8 @@ Parte tecnica del GMCP (telnet). Pacchetti e campi sono in `docs/gmcp.md`: qui s
 | `server/gmcp/supports.py` | cosa si puo' inviare | `package_supported`, `SUPPORT_PACKAGES` |
 | `server/gmcp/payloads.py` | payload base per ogni client (nomi IRE per `Room.Info`: `num`, `area`, `environment`, `details`, `exits`, `doors`; `Char.Status` esteso) | `room_info`, `char_vitals`, `char_status`, `hit_bonus`, `damage_bonus`, `SHORT_DIRECTIONS` |
 | `server/gmcp/generic_routes.py` | `Char.Vitals.Get`, `Char.Status.Get`, `Room.Info.Get` e `reply_to_get` (usato anche da `api.gmcp_package`): rimandano lo stato su richiesta | `reply_to_get` |
+| `server/gmcp/state.py` | i pacchetti di stato: nome -> `fn(player)` (`STATE_PACKAGES`: `Char.Name/Info/Vitals/Status/Attributes/Resistances`, `Room.Info`, `World.Clock/Sky`, `Comm.Channel.List`) | `STATE_PACKAGES` |
+| `server/gmcp/comm.py` | `Comm.Channel.Text` (`send_text`, chiamato da canali, `say`, `tell`) e `Comm.Channel.List` | `send_text`, `channel_list` |
 | `server/gmcp/sync.py` | il giro periodico (`Ticker.gmcp`): manda i pacchetti cambiati a chi li ha chiesti | `sync(player)` |
 
 ## Flussi e invarianti
@@ -34,7 +36,7 @@ Parte tecnica del GMCP (telnet). Pacchetti e campi sono in `docs/gmcp.md`: qui s
 - **Registrare una route**: `@gmcp_router.route("Nome.Pacchetto", ModelloPydantic)` nel modulo `*_routes.py`; il modulo deve essere importato da `gmcp/__init__.py`, altrimenti la route non esiste. Usare sempre `gmcp_router` di `dispatcher.py`, non crearne un altro.
 - **In uscita**: `Player.send_gmcp(package, data, force=False)` invia solo se `package_supported` (`Core.*` sempre; altrimenti il client deve aver chiesto il pacchetto o un genitore: chi supporta `char` riceve `Char.Vitals`, non `Room.Info`); `force=True` salta il controllo; accetta anche modelli Pydantic.
 - **Stato inviato**: `Player.send_changed(package, data)` rimanda solo se il valore e' cambiato (`Player.gmcp_sent`). `Player.gmcp_eq`, `gmcp_affects`, `gmcp_warned`, `gmcp_damage` tengono lo stato degli eventi (equipaggiamento, effetti, danno del gruppo).
-- **Giro periodico**: `Ticker.gmcp` (a scaglioni, `performance.gmcp_slices`; `Player.gmcp_slot` assegnato a rotazione) chiama `sync.sync(player)` per ogni giocatore con `gmcp_supports` non vuoto: `Char.Vitals`, `Char.Status`, `Room.Info` e i pacchetti delle estensioni (`GMCP_PACKAGES`), ciascuno solo se il client lo ha chiesto (`Player.wants`) e se e' cambiato (`send_changed`, memoria in `gmcp_sent`). `.Get` risponde sempre e aggiorna `gmcp_sent`.
+- **Giro periodico**: `Ticker.gmcp` (a scaglioni, `performance.gmcp_slices`; `Player.gmcp_slot` assegnato a rotazione) chiama `sync.sync(player)` per ogni giocatore con `gmcp_supports` non vuoto: i pacchetti di `STATE_PACKAGES` e quelli delle estensioni (`GMCP_PACKAGES`), ciascuno solo se il client lo vuole (`Player.wants` = `supports.package_wanted`: gli `AUTO_PACKAGES` anche con il genitore, gli altri nominati o con un genitore di due segmenti) e se e' cambiato (`send_changed`, memoria in `gmcp_sent`). `.Get` risponde sempre e aggiorna `gmcp_sent`.
 - `VITALS_FIELDS` (`pachimud.hooks`, decoratore `vitals_field`) permette alle estensioni di aggiungere campi a `Char.Vitals`.
 - Dopo `Player.set_character` / movimenti: `send_room_info`, `send_char_vitals`, `send_char_status`, `send_char_died` (alla morte); prima di chiudere (quit, rent, disconnect, purge, arresto) `Player.goodbye(reason)` manda `Core.Goodbye`.
 

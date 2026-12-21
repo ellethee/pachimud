@@ -12,6 +12,7 @@ from pachimud.common.helpers.target import find_item, get_exit_target, get_param
 from pachimud.object.object import Object
 from pachimud.object.trap import check_move
 from pachimud.zone.room.enums import Direction, DoorFlag
+from pachimud.server.gmcp.payloads import SHORT_DIRECTIONS
 
 from .args import Critter
 from pachimud.character.enums import Position
@@ -78,6 +79,13 @@ def zone_access_error(character: Creature, to_room: "Room") -> str | None:
     return "zone_level" if max_level(character) > zone.max_level else None
 
 
+def _no_exit(character: Creature, direction: str) -> None:
+    """Non c'e' l'uscita: il messaggio e, al client che lo ha chiesto, `Room.WrongDir` con la direzione tentata."""
+    character.message(character.t("commands.movement.move.errors.no_exit"))
+    if character.player is not None:
+        character.player.send_gmcp("Room.WrongDir", direction)
+
+
 def move(character: Creature, direction: str, move_cmd: str | None = None) -> None:
     """Muove il giocatore nella direzione data, se l'uscita esiste, e' aperta e porta da qualche parte."""
     if character.room.is_void:
@@ -91,7 +99,7 @@ def move(character: Creature, direction: str, move_cmd: str | None = None) -> No
     name = direction.upper()
     move_to = character.room.exits.get(Direction[name]) if name in Direction.__members__ else character.room.extra_exits.get(direction.lower())
     if not move_to or not move_to.target_vnum:
-        character.message(character.t("commands.movement.move.errors.no_exit"))
+        _no_exit(character, SHORT_DIRECTIONS.get(name, direction.lower()))
         return
     if move_to.door_flag != DoorFlag.NONE and not move_to.is_open:
         # con keyword "Il/La {porta} e' chiuso/a", "secret" non rivela la porta, senza keyword messaggio generico

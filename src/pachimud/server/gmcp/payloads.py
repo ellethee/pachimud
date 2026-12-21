@@ -2,9 +2,13 @@
 
 from typing import TYPE_CHECKING
 
+from pachimud.character.race.enums import ResistanceFlags
 from pachimud.character.saving import max_level
+from pachimud.fight.immunity import holds_immune
+from pachimud.weather.calendar import calendar
 from pachimud.fight.combat import armor_class, tables
-from pachimud.character.equipment import equip_bonus
+from pachimud.character.equipment import equip_bonus, mods_mask
+from pachimud.character.enums import Sex
 from pachimud.zone.room.enums import DoorFlag
 
 from . import schemas
@@ -12,6 +16,7 @@ from . import schemas
 if TYPE_CHECKING:
     from pachimud.character.character import Character
     from pachimud.character.creature import Creature
+    from pachimud.weather.clock import GameTime
     from pachimud.zone.room.room import Exit, Room
 
 SHORT_DIRECTIONS = {"NORTH": "n", "EAST": "e", "SOUTH": "s", "WEST": "w", "UP": "u", "DOWN": "d"}
@@ -95,3 +100,54 @@ def char_status(character: "Character") -> schemas.CharStatus:
         thirst=character.thirst,
         drunk=character.drunk,
     )
+
+
+def char_name(character: "Character") -> schemas.CharName:
+    """`Char.Name`: il nome e il nome con il titolo."""
+    return schemas.CharName(name=character.name, fullname=f"{character.name} {character.title}".strip())
+
+
+def char_info(character: "Character") -> schemas.CharInfo:
+    """`Char.Info`: razza, classe, sesso e clan (gli id sono neutri, i nomi sono quelli del gioco)."""
+    race, cls = character.race, character.player_class
+    return schemas.CharInfo(
+        name=character.name, race=character.race_id or "", race_name=race.name if race else "", **{"class": character.class_id or ""},
+        class_name=cls.name if cls else "", sex="male" if character.sex == Sex.MALE else "female" if character.sex == Sex.FEMALE else "neutral",
+        clan=character.clan_id,
+    )
+
+
+def char_attributes(character: "Character") -> schemas.CharAttributes:
+    """`Char.Attributes`: i sei punteggi."""
+    return schemas.CharAttributes(**{"str": character.strength, "int": character.intelligence}, wis=character.wisdom, dex=character.dexterity,
+                                  con=character.constitution, cha=character.charisma)
+
+
+def _ids(mask: ResistanceFlags) -> list[str]:
+    """Gli id in minuscolo dei bit accesi (`fire`, `cold`...), senza i posti riservati."""
+    return [f.name.lower() for f in ResistanceFlags if f in mask and f.name and not f.name.startswith("UNUSED")]
+
+
+def char_resistances(character: "Character") -> schemas.CharResistances:
+    """`Char.Resistances`: resistenze e immunita' della razza, degli oggetti indossati e degli effetti attivi (solo i bit che PachiMud conosce)."""
+    race = character.race_def
+    resist = ResistanceFlags((int(race.resistance) if race else 0) | mods_mask(character, "immune"))
+    immune = ResistanceFlags((int(race.immunity) if race else 0) | mods_mask(character, "m_immune"))
+    return schemas.CharResistances(resist=_ids(resist), immune=_ids(immune) + (["haste_slow"] if holds_immune(character) else []))
+
+
+def _phase(hour: int, month: int) -> str:
+    """`night`, `dawn` (l'ora dell'alba), `morning` (fino a mezzogiorno), `afternoon`, `evening` (l'ultima ora di luce)."""
+    sunrise, sunset = calendar.sun_hours(month)
+    if not sunrise <= hour < sunset:
+        return "night"
+    return "dawn" if hour == sunrise else "morning" if hour < calendar.hours_per_day // 2 else "evening" if hour == sunset - 1 else "afternoon"
+
+
+def world_clock(now: "GameTime", month_name: str) -> schemas.WorldClock:
+    """`World.Clock`: l'ora di gioco (giorno e mese da 1; `month_name` e' il nome del mese nella lingua del giocatore)."""
+    return schemas.WorldClock(hour=now.hours, day=now.day + 1, month=now.month + 1, mon=month_name, year=now.year, phase=_phase(now.hours, now.month))
+
+
+SKIES = ("clear", "cloudy", "rain", "lightning")
+"""I nomi di `weather.state.SKY_*` nell'ordine: `World.Sky.sky`."""

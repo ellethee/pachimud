@@ -9,6 +9,7 @@ from pachimud.character.saving import is_immortal, max_level
 from pachimud.character.soundproof import apply_soundproof, check_soundproof
 from pachimud.common.helpers.target import get_character_target
 from pachimud.config.balance import balance
+from pachimud.server.gmcp.comm import send_text
 from pachimud.zone.room.room import seen_as
 
 from .registry import command
@@ -49,9 +50,13 @@ def _refused(ch: Creature, blocked: str | None = None) -> bool:
 
 def _send(ch: Creature, channel: str, text: str, recipients: list[Creature]) -> None:
     """Mostra `text` a chi parla (`self`) e ai destinatari (`other`, con il nome come lo vede ciascuno)."""
-    ch.tell(ch.t(f"commands.channels.{channel}.player.said", message=text))
+    line = ch.t(f"commands.channels.{channel}.player.said", message=text)
+    ch.tell(line)
+    send_text(ch, channel, ch.name, line)
     for other in recipients:
-        other.tell(other.t(f"commands.channels.{channel}.other.said", sender=seen_as(other, ch), message=text))
+        line = other.t(f"commands.channels.{channel}.other.said", sender=seen_as(other, ch), message=text)
+        other.tell(line)
+        send_text(other, channel, seen_as(other, ch), line)
 
 
 @command("shout")

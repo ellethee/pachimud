@@ -1,0 +1,8 @@
+gmcp:
+  channel:
+    say: "Parlato nella stanza"
+    tell: "Messaggi privati"
+    shout: "Grida a tutto il gioco"
+    gossip: "Chiacchiere di zona"
+    auction: "Aste"
+    commune: "Comunicazioni fra immortali"

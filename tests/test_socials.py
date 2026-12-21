@@ -18,7 +18,7 @@ def person(room: Any, name: str, srv: Any, lang: str = "it", **kw: Any) -> tuple
     """Un giocatore finto: raccoglie quel che riceve (`message` e `tell`), `t` restituisce chiave e parametri."""
     got: list[str] = []
     player = NS(language=lang, server=srv, t=lambda key, **a: f"{key} {a}" if a else key,
-                send_message=got.append, tell=lambda *lines: got.extend(lines), writelines=lambda *l: got.extend(l))
+                send_message=got.append, tell=lambda *lines: got.extend(lines), writelines=lambda *l: got.extend(l), send_gmcp=lambda *a, **k: None)
     c = Character(srv=srv, name=name, hit_points_current=10, hit_points_max=10, mana_current=20, mana_max=20,
                   move_current=20, move_max=20, player=player, **kw)
     c.room = room
@@ -177,3 +177,17 @@ def test_prompt_nome_e_posizione(fake_world: Any) -> None:
     w, room, _ = world(fake_world)
     a, _said = person(room, "Alfa", w)
     assert expand(a, "%I %p").startswith("Alfa prompt.position.standing")
+
+
+def test_i_canali_mandano_anche_comm_channel_text(fake_world: Any) -> None:
+    """GMCP: chi parla e chi ascolta ricevono `Comm.Channel.Text` (talker, canale, riga senza colori), `tell` col nome dell'altro."""
+    w, room, _ = world(fake_world)
+    a, _ = person(room, "Alfa", w)
+    b, _ = person(room, "Beta", w)
+    sent: list[tuple[str, str, dict[str, str]]] = []
+    for who in (a, b):
+        who.player.send_gmcp = lambda package, data=None, force=False, who=who: sent.append((who.name, package, data))  # type: ignore[attr-defined]
+    COMMANDS["say"](a, "ciao", "a", "tutti")
+    COMMANDS["tell"](a, "beta", "psst")
+    texts = [(n, d["channel"], d["talker"]) for n, p, d in sent if p == "Comm.Channel.Text"]
+    assert texts == [("Beta", "say", "Alfa"), ("Alfa", "say", "Alfa"), ("Beta", "tell Alfa", "Alfa"), ("Alfa", "tell Beta", "Alfa")]

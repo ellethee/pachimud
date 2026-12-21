@@ -9,6 +9,7 @@ from pachimud.common.helpers.tasks import spawn
 from pachimud.npc.dialogue import Busy
 
 
+from pachimud.server.gmcp.comm import send_text
 from pachimud.zone.room.room import seen_as
 
 from .registry import command
@@ -76,9 +77,13 @@ def tell(character: "Creature", target: str | None = None, *message: str) -> Non
         return
     text = " ".join(message)
     target_obj.last_teller = character.name
-    target_obj.tell(target_obj.t("commands.socials.tell.target.message", sender=seen_as(target_obj, character), message=text))
-    character.tell(character.t("commands.socials.tell.player.sent", target=target_obj.name, message=text,
-                               afk=character.t("commands.socials.tell.player.afk") if target_obj.afk else ""))
+    heard = target_obj.t("commands.socials.tell.target.message", sender=seen_as(target_obj, character), message=text)
+    target_obj.tell(heard)
+    send_text(target_obj, f"tell {character.name}", character.name, heard)
+    sent = character.t("commands.socials.tell.player.sent", target=target_obj.name, message=text,
+                       afk=character.t("commands.socials.tell.player.afk") if target_obj.afk else "")
+    character.tell(sent)
+    send_text(character, f"tell {target_obj.name}", character.name, sent)
     for other in character.room.characters_present:
         if other is not character and other is not target_obj:
             other.message(other.t("commands.socials.tell.room.message", sender=seen_as(other, character), target=target_obj.name))
@@ -117,7 +122,9 @@ async def npc_answer(speaker: "Creature", mob: "Creature", text: str) -> None:
     if reply is None:
         speaker.message(speaker.t("commands.socials.tell.errors.npc_silent", target=mob.name))
         return
-    speaker.tell(speaker.t("commands.socials.tell.target.message", sender=mob.name, message=reply))
+    line = speaker.t("commands.socials.tell.target.message", sender=mob.name, message=reply)
+    speaker.tell(line)
+    send_text(speaker, f"tell {mob.name}", mob.name, line)
 
 
 @command("say")
@@ -138,12 +145,16 @@ def say(character: "Creature", *message: str) -> None:
             continue
         sender = seen_as(listener, character) + language_tag(listener, character)
         if always_understands(listener, character):
-            listener.message(listener.t("commands.socials.say.room.message", sender=sender, message=text))
+            line = listener.t("commands.socials.say.room.message", sender=sender, message=text)
         elif character.is_mob or understands(listener, character, text):
-            listener.message(listener.t("commands.socials.say.room.message", sender=sender, message=heard))
+            line = listener.t("commands.socials.say.room.message", sender=sender, message=heard)
         else:
-            listener.message(listener.t("commands.socials.say.room.unknown", sender=sender))
-    character.message(character.t("commands.socials.say.player.message", sender=character.name, message=text))
+            line = listener.t("commands.socials.say.room.unknown", sender=sender)
+        listener.message(line)
+        send_text(listener, "say", seen_as(listener, character), line)
+    line = character.t("commands.socials.say.player.message", sender=character.name, message=text)
+    character.message(line)
+    send_text(character, "say", character.name, line)
 
     engine.say(character.room, character, text)  # trigger `speech` dei mob presenti
 

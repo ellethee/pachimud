@@ -1,0 +1,8 @@
+gmcp:
+  channel:
+    say: "Spoken in the room"
+    tell: "Private messages"
+    shout: "Shouts to the whole game"
+    gossip: "Zone chatter"
+    auction: "Auctions"
+    commune: "Immortal communication"

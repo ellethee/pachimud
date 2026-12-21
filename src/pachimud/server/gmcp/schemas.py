@@ -68,3 +68,57 @@ class RoomInfo(GMCPBaseModel):
     doors: Dict[str, str] = Field(
         default_factory=dict, description="Stato delle porte, solo per le uscite che ne hanno una: open, closed o locked",
     )
+
+
+class CharName(GMCPBaseModel):
+    """`Char.Name` (standard IRE)."""
+
+    name: str = Field(..., description="Nome del personaggio")
+    fullname: str = Field(..., description="Nome seguito dal titolo")
+
+
+class CharInfo(GMCPBaseModel):
+    """`Char.Info`: chi e' il personaggio. Gli id sono neutri, i `*_name` sono nella lingua del giocatore."""
+
+    name: str = Field(..., description="Nome del personaggio")
+    race: str = Field(default="", description="Id della razza")
+    race_name: str = Field(default="", description="Nome della razza")
+    class_: str = Field(default="", alias="class", description="Id della classe principale")
+    class_name: str = Field(default="", description="Nome della classe principale")
+    sex: str = Field(default="neutral", description="male, female o neutral")
+    clan: str | None = Field(default=None, description="Sigla del clan (omessa senza clan)")
+
+
+class CharAttributes(GMCPBaseModel):
+    """`Char.Attributes`: i sei punteggi."""
+
+    str_: int = Field(..., alias="str", description="Forza")
+    int_: int = Field(..., alias="int", description="Intelligenza")
+    wis: int = Field(..., description="Saggezza")
+    dex: int = Field(..., description="Destrezza")
+    con: int = Field(..., description="Costituzione")
+    cha: int = Field(..., description="Carisma")
+
+
+class CharResistances(GMCPBaseModel):
+    """`Char.Resistances`: id (in minuscolo) delle resistenze e delle immunita' di razza, oggetti ed effetti."""
+
+    resist: List[str] = Field(default_factory=list, description="Resistenze (`fire`, `cold`...)")
+    immune: List[str] = Field(default_factory=list, description="Immunita'; `haste_slow` se haste e slow non hanno effetto")
+
+
+class WorldClock(GMCPBaseModel):
+    """`World.Clock`: l'ora del mondo, con i nomi dei campi di `IRE.Time`."""
+
+    hour: int = Field(..., description="Ora (0-23)")
+    day: int = Field(..., description="Giorno del mese, da 1")
+    month: int = Field(..., description="Mese, da 1")
+    mon: str = Field(..., description="Nome del mese nella lingua del giocatore")
+    year: int = Field(..., description="Anno")
+    phase: str = Field(..., description="night, dawn, morning, afternoon o evening")
+
+
+class WorldSky(GMCPBaseModel):
+    """`World.Sky`: il cielo."""
+
+    sky: str = Field(..., description="clear, cloudy, rain o lightning")

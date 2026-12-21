@@ -106,7 +106,7 @@ def test_clean_strips_color_codes_control_chars_and_long_text() -> None:
 async def test_npc_answer_delivers_a_tell_and_handles_failures() -> None:
     sent: list[str] = []
     room = NS(is_void=False)
-    player = NS(language="it", server=NS(cfg=NS(default_language="en"), dialogue=_dialogue(FakeOllama("Passa pure."))))
+    player = NS(language="it", server=NS(cfg=NS(default_language="en"), dialogue=_dialogue(FakeOllama("Passa pure."))), send_gmcp=lambda *a, **k: None)
     speaker = NS(
         name="Bo", player=player, room=room, tell=sent.append, message=sent.append, t=lambda key, **kw: f"{key}:{kw}"
     )
