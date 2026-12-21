@@ -158,6 +158,19 @@ async def _db(cfg: Path) -> dict[str, tuple]:
     return {r["name"]: (r["gold"], r["runes"], sorted(o["vnum"] for o in inventory(r["inventory"]))) for r in rows}
 
 
+async def _db_once_the_backends_are_gone(cfg: Path, timeout: float = 15.0) -> dict[str, tuple]:
+    """Come `_db`, ma dopo un kill aspetta che PostgreSQL abbia finito i salvataggi gia' inviati: il server morto lascia i suoi backend a
+    completare quello che hanno in coda (su un runner lento sono anche piu' di uno) e solo la loro chiusura dice che il database e' fermo.
+    Con SQLite il kill e' gia' definitivo."""
+    url = yaml.safe_load(cfg.read_text())["database_url"]
+    if url.startswith("postgresql"):
+        others = "select count(*) as n from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid()"
+        deadline = time.monotonic() + timeout
+        while (await arows(url, others))[0]["n"] and time.monotonic() < deadline:
+            await asyncio.sleep(0.1)
+    return await _db(cfg)
+
+
 async def relogin_port(port: int, account: str) -> Client:
     """`relogin` su una porta (il server e' un altro processo)."""
     return await relogin(SimpleNamespace(port=port), account)
@@ -245,7 +258,7 @@ async def test_sigkill_during_saves_leaves_consistent_characters(make_server: Ca
         await asyncio.sleep(0.01)
     server.proc.kill()  # type: ignore[union-attr]
     server.proc.wait()  # type: ignore[union-attr]
-    rows = await _db(server.cfg)
+    rows = await _db_once_the_backends_are_gone(server.cfg)
     assert all(gold == runes for gold, runes, _ in rows.values()), rows
     server = await make_server().start()
     c = await relogin_port(server.port, "bob")
