@@ -43,3 +43,24 @@ to_hit_bonus:
     - {upto: 24, value: 2}
     - {upto: 40, value: 3}
     - {upto: 50, value: 4}
+
+# Furia (`berserk`) per livello del guerriero: punti di precisione persi (`berserkthaco`) e danno dei colpi con un'arma, in %
+# (`berserkdambonus`).
+berserk_thac0:
+  - {upto: 10, value: 5}
+  - {upto: 25, value: 3}
+  - {upto: 50, value: 2}
+berserk_damage:
+  - {upto: 10, value: 133}
+  - {upto: 25, value: 150}
+  - {upto: 50, value: 170}
+
+# Esperienza di gruppo di chi sta `upto` livelli sotto il piu' alto: l'esperienza si divide per `value`; da `floor_from` ne resta uno.
+group_exp_gap:
+  floor_from: 45
+  divisors:
+    - {upto: 9, value: 1}
+    - {upto: 19, value: 2}
+    - {upto: 29, value: 3}
+    - {upto: 39, value: 5}
+    - {upto: 44, value: 10}

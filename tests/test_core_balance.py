@@ -8,6 +8,7 @@ from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.banking import transfer_fee
 from pachimud.character.carry import can_carry_weight
 from pachimud.character.character import Character
+from pachimud.character.enums import Position
 from pachimud.command.stats import stat_lines
 from pachimud.config import tables
 from pachimud.config.balance import ItemSave, balance
@@ -182,7 +183,7 @@ def test_la_scala_dei_livelli() -> None:
 
     levels = balance.levels
     assert (levels.max_mortal, levels.low_immortal, levels.implementor, levels.max_immortal) == (50, 51, 59, 60)
-    for bad in ({"creator": 50}, {"implementor": 61}, {"saint": 52, "demigod": 51}):
+    for bad in ({"creator": 50}, {"implementor": 61}, {"saint": 52, "demigod": 51}, {"adept": 51}):
         try:
             LevelsSection.model_validate({**levels.model_dump(), **bad})
         except ValidationError:
@@ -199,3 +200,35 @@ def test_validate_controlla_i_nomi_delle_mappe_di_combattimento(tmp_path: Path) 
         "combat:\n  elements: {fire: FUOCO}\n  breath_object_damage: {fire: {message: burns, stop: [PERGAMENA]}}\ncharacter:\n  no_ego_types: [CHIAVE]\n")
     errors = [i.message for i in validate_content([PACKAGED_DEFINITIONS, tmp_path]).issues if i.level == "error"]
     assert any("'FUOCO'" in m for m in errors) and any("'PERGAMENA'" in m for m in errors) and any("'CHIAVE'" in m for m in errors)
+
+
+def test_le_regole_di_combattimento_vengono_dai_file() -> None:
+    """Soglie di morte, tetto d'apprendimento, esperienza di gruppo e furia si leggono da `balance` e `progression.yaml`."""
+    from pydantic import ValidationError
+
+    from pachimud.character.progression import band_value, progression_of
+    from pachimud.config.balance import HitPointThresholds
+    from pachimud.fight.combat import _level_gap_share, learn_from_mistake, update_pos
+
+    combat = balance.combat
+    assert (combat.hit_points.dead, combat.learn_caps, combat.group_exp.max_players) == (-11, [95, 86, 81], 10)
+    for bad in ({"incapacitated": -7}, {"dead": -2}, {"dead": 1}):
+        try:
+            HitPointThresholds.model_validate({**combat.hit_points.model_dump(), **bad})
+        except ValidationError:
+            continue
+        raise AssertionError(f"accettato {bad}")
+    ch = NS(hit_points_current=-6, position=Position.STANDING, is_affected=lambda _: False)
+    update_pos(ch)  # type: ignore[arg-type]
+    assert ch.position == Position.MORTALLY_WOUNDED
+    ch.hit_points_current = combat.hit_points.dead
+    update_pos(ch)  # type: ignore[arg-type]
+    assert ch.position == Position.DEAD
+    tables_ = progression_of(None)
+    assert [band_value(tables_.berserk_thac0, level) for level in (10, 11, 26)] == [5, 3, 2]
+    assert [band_value(tables_.berserk_damage, level) for level in (10, 11, 26)] == [133, 150, 170]
+    assert [_level_gap_share(NS(), 1000, diff) for diff in (0, 9, 10, 20, 30, 40, 44, 45)] == [1000, 1000, 500, 333, 200, 100, 100, 1]
+    caps = NS(levels={"a": 1, "b": 1, "c": 1}, is_mob=False, skill_percentages={"x": 81}, message=lambda _: None, t=lambda _: "")
+    for _ in range(50):  # con tre classi il tetto e' 81: da 81 non si sale piu', qualunque sia il `cap` della skill
+        learn_from_mistake(caps, "x", 99, silent=True)  # type: ignore[arg-type]
+    assert caps.skill_percentages["x"] == combat.learn_caps[2]

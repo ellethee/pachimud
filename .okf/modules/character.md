@@ -32,7 +32,7 @@ Il `Mob` (`mob/mob.py`) estende `Creature`: [/modules/mob.md](/modules/mob.md).
 | `equipment.py` | `wear`/`remove`: scelta slot, restrizioni, applicazione `APPLY_*` | `wear`, `remove`, `restriction`, `apply_item`, `unapply_item`, `equip_bonus`, `EquipmentFile` |
 | `rent.py` | pensione dell'equipaggiamento | `evaluate`, `start`, `apply_on_login`, `RentOffer` |
 | `ability_tables.py` | tabelle dei punteggi (`tables/ability_scores.yaml`) | `AbilityTables`, `load_ability_tables` (in `srv.ability_tables`) |
-| `progression.py` | hole di morte, rinascita, tetto PE di gruppo (`tables/progression.yaml`) | `ProgressionTables`, `progression_of`, `band_value` (in `srv.progression`) |
+| `progression.py` | hole di morte, rinascita, tetto PE di gruppo, furia e distanza di livello del gruppo (`tables/progression.yaml`) | `ProgressionTables`, `progression_of`, `band_value` (in `srv.progression`) |
 | `preferences.py` | impostazioni `imposto` nella lista `preferences` | `FLAGS`, `is_on`, `set_on`, `flee_percent`, `flees_now` |
 | `prompt.py` | prompt a maschera (`%h`...) | `expand`, `mask_for`, `PRESETS`, `DEFAULT`; token estendibili da `hooks.PROMPT_TOKENS` |
 | `speech.py` | lingue `lang_<nome>` come skill | `understands`, `spoken`, `language_tag`, `starting_language` |

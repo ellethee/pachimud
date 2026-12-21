@@ -177,7 +177,7 @@ def _tan(ch: Creature, corpse: Object, kind: str) -> None:
     race, level = corpse.state["race"], corpse.state["level"]
     hide, halve = hides.hide_for(race)
     acapply, acbonus = hides.armor_values(level, halve, kind, max((c.tan_bonus for c in classes_of(ch).values()), default=0))
-    if level >= 41:  # SARTO: cadavere di un mob di livello minimo adepto
+    if level >= balance.levels.adept:  # SARTO: cadavere di un mob di livello minimo adepto
 
         objectives.add(ch, "adept_skinned")
     corpse.state["level"] = 0

@@ -35,6 +35,12 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- Le regole numeriche di `fight/` passano nei file: `combat.hit_points` (soglie incapace/moribondo/morto), `combat.learn_caps` (tetto di
+  `learn_from_mistake` per numero di classi), `combat.group_exp` (guadagno e finestra di livelli del gruppo), `combat.exp_penalty_level`,
+  `combat.breath_min_damage`, `combat.breath_cost`, `objects.corpse_ticks_player`/`corpse_ticks_mob` e `levels.adept` (il livello 41 degli
+  obiettivi `adept_*`, prima ripetuto in otto punti); in `tables/progression.yaml` `berserk_thac0`, `berserk_damage` (percentuale: ora si
+  calcola con interi) e `group_exp_gap`. Non esistono piu' `PC_CORPSE_TICKS` e `NPC_CORPSE_TICKS` (`fight/corpse.py`): **incompatibile** per
+  le estensioni che li importavano.
 - Le mappe fisse dei danni stanno in `tables/balance.yaml`: `combat.elements`, `combat.attack_elements`, `combat.breath_protections`,
   `combat.breath_object_damage`, `combat.peaceful_damage`, `combat.trap_damage_kinds` e `character.no_ego_types`; `validate` ne controlla i nomi.
   Non esistono piu' `ELEMENTS`, `ATTACK_ELEMENTS` (`fight/immunity.py`), `PROTECTIONS`, `OBJECT_DAMAGE` (`fight/breath.py`) e `PEACEFUL_DAMAGE`

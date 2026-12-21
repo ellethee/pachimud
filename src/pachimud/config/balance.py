@@ -251,6 +251,41 @@ class BreathObjectDamage(BaseModel):
     """I tipi di oggetto (`ObjectType`) al primo dei quali ci si ferma."""
 
 
+class HitPointThresholds(BaseModel):
+    """I punti ferita (zero o negativi) sotto cui si cambia posizione: stordito sopra, poi incapace, moribondo, morto."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    incapacitated: int = Field(le=0)
+    """Da qui in giu' (e fino al prossimo) si e' incapaci."""
+    mortally_wounded: int = Field(le=0)
+    """Da qui in giu' si e' moribondi."""
+    dead: int = Field(le=0)
+    """Da qui in giu' si e' morti."""
+
+    @model_validator(mode="after")
+    def _ordered(self) -> "HitPointThresholds":
+        """Le soglie scendono: incapace > moribondo > morto."""
+        if not self.incapacitated > self.mortally_wounded > self.dead:
+            raise ValueError("hit_points: incapacitated > mortally_wounded > dead")
+        return self
+
+
+class GroupExp(BaseModel):
+    """L'esperienza di gruppo: il guadagno dei giocatori in piu' e la finestra di livelli che conta per il tetto."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    leader_percent: int = Field(ge=0)
+    """Per ogni altro giocatore del gruppo, quanti punti percentuali in piu' guadagna il capo."""
+    member_percent: int = Field(ge=0)
+    """Lo stesso, per gli altri membri."""
+    max_players: int = Field(ge=1)
+    """Quanti giocatori (oltre al capo) contano per il guadagno in piu'."""
+    level_range: int = Field(ge=1)
+    """Contano per il tetto i giocatori entro tanti livelli dal piu' alto del gruppo."""
+
+
 class CombatSection(BaseModel):
     """Esperienza, tiro a distanza e le mappe fisse dei danni (elementi, soffi, trappole)."""
 
@@ -276,6 +311,18 @@ class CombatSection(BaseModel):
     """Le magie il cui danno passa anche in una stanza `PEACEFUL`."""
     trap_damage_kinds: list[str]
     """I danni delle trappole che feriscono (come `elements`): gli altri (sonno, veleno...) hanno un effetto proprio."""
+    hit_points: HitPointThresholds
+    """Le soglie di punti ferita delle posizioni (stordito, incapace, moribondo, morto)."""
+    learn_caps: list[int] = Field(min_length=1)
+    """Il tetto del 1% per errore (`learn_from_mistake`) secondo quante classi ha il personaggio: una, due, tre (oltre l'ultima vale l'ultima)."""
+    group_exp: GroupExp
+    """L'esperienza di gruppo."""
+    exp_penalty_level: int = Field(ge=1)
+    """Oltre questo livello l'esperienza di un mob piu' debole si riduce (salvo mob aggressivi)."""
+    breath_min_damage: int = Field(ge=0)
+    """Il danno minimo di un soffio fisso (`spell_<kind>_breath`)."""
+    breath_cost: int = Field(ge=0)
+    """Il costo in mana di un soffio quando il mob o la forma non lo dichiarano."""
 
 
 class MobsSection(BaseModel):
@@ -321,6 +368,10 @@ class ObjectsSection(BaseModel):
     """Quanti `affects` ha al massimo un oggetto."""
     max_saved_per_room: int = Field(ge=1)
     """Al massimo cosi' tanti oggetti salvati per stanza."""
+    corpse_ticks_player: int = Field(ge=1)
+    """Tick di vita del cadavere di un giocatore; poi il contenuto cade a terra."""
+    corpse_ticks_mob: int = Field(ge=1)
+    """Tick di vita del cadavere di un mob."""
     blow_thresholds: dict[str, int]
     """Danno sopra cui un colpo fisico (`blunt`, `slash`) puo' rovinare un oggetto indossato; il tipo non elencato (`pierce`) non lo rovina mai."""
 
@@ -434,6 +485,8 @@ class LevelsSection(BaseModel):
     """Il grado piu' alto dei comandi di amministrazione (`advance`, fondare un clan, ...)."""
     max_immortal: int
     """Livello piu' alto del gioco: l'ultima riga delle tabelle d'esperienza e il tetto di `db promote`."""
+    adept: int = Field(ge=1)
+    """Il livello minimo di un mob "adepto": uccidere, derubare o scuoiare quelli vale gli obiettivi `adept_*`."""
 
     @model_validator(mode="after")
     def _ordered(self) -> "LevelsSection":
@@ -441,6 +494,8 @@ class LevelsSection(BaseModel):
         ranks = (self.max_mortal, self.creator, self.saint, self.demigod, self.implementor, self.max_immortal)
         if list(ranks) != sorted(ranks) or self.creator <= self.max_mortal:
             raise ValueError("levels: max_mortal < creator <= saint <= demigod <= implementor <= max_immortal")
+        if self.adept > self.max_mortal:
+            raise ValueError("levels: adept <= max_mortal")
         return self
 
     @property

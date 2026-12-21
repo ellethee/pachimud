@@ -103,7 +103,7 @@ def backstab_cmd(character: Creature, target: Critter, *_: str) -> None:
         base = 4 if not victim.fighting else 0
         learned = _learned(ch, "backstab")
         if learned > 0 and randint(1, 101) <= min(100, learned):
-            if victim.is_mob and max_level(victim) >= 41:  # IMPALATORE: mob di livello minimo adepto
+            if victim.is_mob and max_level(victim) >= balance.levels.adept:  # IMPALATORE: mob di livello minimo adepto
                 from pachimud import objectives
 
                 objectives.add(ch, "adept_backstabs")
@@ -136,7 +136,7 @@ def rescue_cmd(character: Creature, target: Critter, *_: str) -> None:
     else:
         ch.qrm(to_me="skill:rescue.player.done", to_target=(ally, "skill:rescue.target.done"),
                to_room="skill:rescue.room.done")
-        if enemy.is_mob and not ally.is_mob and max_level(enemy) >= 41 and ally.hit_points_current * 10 < ally.hit_points_max and ally in group_members(ch):
+        if enemy.is_mob and not ally.is_mob and max_level(enemy) >= balance.levels.adept and ally.hit_points_current * 10 < ally.hit_points_max and ally in group_members(ch):
             from pachimud import objectives  # SOCCORRITORE: compagno di gruppo sotto il 10% contro un mob adepto
 
             objectives.add(ch, "adept_group_rescues")

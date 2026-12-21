@@ -206,6 +206,16 @@ combat:
     frost: {message: shatters, stop: [DRINKCON, POTION]}
   peaceful_damage: [poison, heat_stuff]
   trap_damage_kinds: [fire, cold, acid, energy, blunt, pierce, slash]
+  # Punti ferita sotto cui si e' incapaci, moribondi, morti (sopra zero si sta in piedi; da zero a incapace si e' storditi).
+  hit_points: {incapacitated: -3, mortally_wounded: -6, dead: -11}
+  # Tetto di `learn_from_mistake` con una, due, tre classi.
+  learn_caps: [95, 86, 81]
+  # Guadagno in piu' (punti %) per ogni altro giocatore del gruppo, per il capo e per gli altri; giocatori contati al massimo;
+  # finestra di livelli del tetto di gruppo.
+  group_exp: {leader_percent: 3, member_percent: 1, max_players: 10, level_range: 25}
+  exp_penalty_level: 15
+  breath_min_damage: 10
+  breath_cost: 30
 
 # Mob: stanze visitate cercando una strada, giri dell'inseguimento senza configurazione del server.
 mobs:
@@ -227,6 +237,8 @@ objects:
   trap_sleep_ticks: 12
   max_affects: 5
   max_saved_per_room: 50
+  corpse_ticks_player: 10
+  corpse_ticks_mob: 5
   blow_thresholds: {blunt: 10, slash: 30}
 
 quest:
@@ -255,6 +267,7 @@ levels:
   demigod: 54
   implementor: 59
   max_immortal: 60
+  adept: 41
 
 # I limiti di lunghezza e di quantita' dei testi e degli elenchi.
 limits:

@@ -93,10 +93,10 @@ def _ruin_inventory(victim: Creature, kind: str) -> None:
 
 
 def _fixed(ch: Creature, victim: Creature, level: int, kind: str) -> None:
-    """`spell_<kind>_breath`: i punti ferita di chi soffia (in proporzione al livello, almeno 10); la meta' se la vittima
+    """`spell_<kind>_breath`: i punti ferita di chi soffia (in proporzione al livello, almeno `balance.combat.breath_min_damage`); la meta' se la vittima
     supera il tiro salvezza `breath`; un quarto se ha la protezione giusta."""
 
-    dam = max(10, ch.hit_points_max * level // max(1, max_level(ch)))
+    dam = max(balance.combat.breath_min_damage, ch.hit_points_max * level // max(1, max_level(ch)))
     if saves_spell(victim, "breath"):
         dam >>= 1
     if kind in balance.combat.breath_object_damage:
@@ -220,9 +220,9 @@ def breath_list(ch: Creature) -> tuple[list[str], int]:
     """I soffi di `ch` e il loro costo: quelli del mob, o della forma che ha preso con `polymorph self`."""
 
     if (names := getattr(ch, "breath", None)) is not None and names:
-        return list(names), getattr(ch, "breath_cost", 30)
+        return list(names), getattr(ch, "breath_cost", balance.combat.breath_cost)
     proto = form_proto(ch)
-    return (list(proto.breath), proto.breath_cost) if proto is not None else ([], 30)
+    return (list(proto.breath), proto.breath_cost) if proto is not None else ([], balance.combat.breath_cost)
 
 
 def breath_tick(mob: Creature) -> None:

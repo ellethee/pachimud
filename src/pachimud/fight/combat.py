@@ -15,7 +15,7 @@ from pachimud.character.classes.abilities import ability_level, classes_of, defi
 from pachimud.character.ability_tables import AbilityTables
 from pachimud.character.creature import is_mob, is_player
 from pachimud.character.enums import Position
-from pachimud.character.progression import progression_of
+from pachimud.character.progression import band_value, progression_of
 from pachimud.character.preferences import flees_now
 from pachimud.character.riding import fall_off, ride_check
 from pachimud.character.equipment import ARMOR_FACTOR, equip_bonus, unequip
@@ -90,17 +90,18 @@ def ave_level(ch: Creature) -> int:
 
 
 def update_pos(ch: Creature) -> None:
-    """La posizione segue i punti ferita (da -3 a 0 stordito, sotto incapace, sotto -6 moribondo,
-    sotto -11 morto); chi torna sopra 0 si rialza in piedi."""
+    """La posizione segue i punti ferita (da zero in giu' stordito, poi incapace, moribondo e morto secondo
+    `balance.combat.hit_points`); chi torna sopra 0 si rialza in piedi."""
     hp = ch.hit_points_current
+    limits = balance.combat.hit_points
     if hp > 0:
         if ch.position <= Position.STUNNED and not ch.is_affected("PARALYSIS"):  # un paralizzato resta stordito
             ch.position = Position.STANDING
-    elif hp <= -11:
+    elif hp <= limits.dead:
         ch.position = Position.DEAD
-    elif hp <= -6:
+    elif hp <= limits.mortally_wounded:
         ch.position = Position.MORTALLY_WOUNDED
-    elif hp <= -3:
+    elif hp <= limits.incapacitated:
         ch.position = Position.INCAPACITATED
     else:
         ch.position = Position.STUNNED
@@ -157,7 +158,7 @@ def thac0(ch: Creature, victim: Creature | None = None) -> int:
     if victim is not None and victim.is_affected("PROTECT_EVIL") and ch.alignment <= balance.alignment.evil:
         base += 4
     if ch.is_affected("BERSERK"):  # `berserkthaco`: la furia toglie precisione
-        base += 5 if max_level(ch) <= 10 else 3 if max_level(ch) <= 25 else 2
+        base += band_value(progression_of(ch).berserk_thac0, max_level(ch))
     return base - (tables(ch).tohit(ch.strength) if ch.strength else 0) - sum(m.get("hitroll", 0) for m in ch.affect_mods.values()) - equip_bonus(ch, "HITROLL", "HITNDAM")
 
 
@@ -347,7 +348,7 @@ def _damage_message(ch: Creature, victim: Creature, dam: int, skill: LoaderSkill
     """Il messaggio del colpo: quelli della magia nel suo YAML (uccide / manca / colpisce) o quello generico per un colpo fisico."""
     base = None
     if skill:  # una magia ha i suoi messaggi nel file YAML: uccide / manca / colpisce, se li ha
-        dies = victim.hit_points_current - dam <= -11
+        dies = victim.hit_points_current - dam <= balance.combat.hit_points.dead
         for name in (*(("kill",) if dies else ()), *(("miss",) if dam <= 0 else ()), "hit"):
             if skill.message(f"{name}.you") is not None:
                 base = f"skill:{skill.skill_id}.{name}"
@@ -380,7 +381,7 @@ def _on_mob_killed(ch: Creature, victim: Creature) -> None:
     emit("kill", ch, victim)  # estensioni: taglie, invasioni...
 
     if (who := responsible(ch)) is not None and not any(victim.is_affected(a) for a in ("CHARM", "SLEEP", "PARALYSIS")):
-        if max(victim.levels.values(), default=victim.level) >= 41:  # STERMINATORE: mob di livello minimo adepto
+        if max(victim.levels.values(), default=victim.level) >= balance.levels.adept:  # STERMINATORE: mob di livello minimo adepto
             objectives.add(who, "adept_kills")
             if is_kind(victim, "undead"):  # CACCIATORE DI NONMORTI
                 objectives.add(who, "adept_undead_kills")
@@ -436,7 +437,8 @@ def damage(ch: Creature, victim: Creature, dam: int, skill: LoaderSkill | None =
         dam = 0
     _begin_damage(ch, victim, ranged)
     if skill is None and ch.is_affected("BERSERK"):  # `berserkdambonus`: un colpo con un'arma fa piu' danno
-        dam = int(dam * (1.33 if max_level(ch) <= 10 else 1.5 if max_level(ch) <= 25 else 1.7))
+        if percent := band_value(progression_of(ch).berserk_damage, max_level(ch)):
+            dam = dam * percent // 100
     dam = max(pre_proc_dam(victim, element or (skill.element if skill else attack_element(attack)), dam), 0)
     if _blocked_by_protection(ch, victim, skill):
         return
@@ -460,10 +462,10 @@ def damage(ch: Creature, victim: Creature, dam: int, skill: LoaderSkill | None =
 
 
 def exp_for_kill(ch: Creature, victim: Creature, exp: int | None = None, cap: int | None = None) -> int:
-    """L'esperienza del mob (o `exp`, la quota di gruppo), ridotta se `ch` ha oltre il livello
-    15 e il mob e' piu' debole (salvo mob aggressivi), al massimo `cap`."""
+    """L'esperienza del mob (o `exp`, la quota di gruppo), ridotta se `ch` ha oltre `balance.combat.exp_penalty_level`
+    e il mob e' piu' debole (salvo mob aggressivi), al massimo `cap`."""
     exp = max(victim.experience, 1) if exp is None else exp
-    if not has_flag(victim, "AGGRESSIVE") and max(ch.levels.values(), default=ch.level) > 15:
+    if not has_flag(victim, "AGGRESSIVE") and max(ch.levels.values(), default=ch.level) > balance.combat.exp_penalty_level:
         exp = int(exp * min(1, ave_level(victim) / ave_level(ch)))
     return min(exp, balance.combat.exp_cap if cap is None else cap)
 
@@ -475,12 +477,12 @@ def group_members(ch: Creature) -> list[Creature]:
     return [m for m in members if m.grouped and m.room is ch.room and not m.is_dead]
 
 
-def _level_gap_share(exp: int, diff: int) -> int:
-    """L'esperienza ridotta per chi e' `diff` livelli sotto il piu' alto del gruppo: da tutta (meno di 10) a 1 (45 o piu')."""
-    for gap, divisor in ((40, 10), (30, 5), (20, 3), (10, 2)):
-        if diff >= gap:
-            return exp // divisor
-    return exp
+def _level_gap_share(m: Creature, exp: int, diff: int) -> int:
+    """L'esperienza di `m` ridotta perche' e' `diff` livelli sotto il piu' alto del gruppo (`group_exp_gap` in `progression.yaml`)."""
+    gap = progression_of(m).group_exp_gap
+    if gap is None:
+        return exp
+    return 1 if diff >= gap.floor_from else exp // max(1, band_value(gap.divisors, diff))
 
 
 def _pet_gain(pet: Creature, victim: Creature, share: int, cap: int) -> None:
@@ -497,11 +499,13 @@ def _pet_gain(pet: Creature, victim: Creature, share: int, cap: int) -> None:
 
 
 def _group_stats(members: list[Creature]) -> tuple[int, int, int]:
-    """Del gruppo: il livello piu' alto, quanti giocatori ci sono oltre al capo (al massimo 10) e quanti stanno entro 25 livelli dal piu' alto (meno il capo)."""
+    """Del gruppo: il livello piu' alto, quanti giocatori ci sono oltre al capo (al massimo `group_exp.max_players`) e quanti
+    stanno entro `group_exp.level_range` livelli dal piu' alto (meno il capo)."""
     leader = members[0]
+    rules = balance.combat.group_exp
     top = max(max(m.levels.values(), default=m.level) for m in members)
-    pcs = min(10, sum(1 for m in members if not m.is_mob and m is not leader))
-    count = max(0, sum(1 for m in members if not m.is_mob and max(m.levels.values(), default=m.level) > top - 25) - 1)
+    pcs = min(rules.max_players, sum(1 for m in members if not m.is_mob and m is not leader))
+    count = max(0, sum(1 for m in members if not m.is_mob and max(m.levels.values(), default=m.level) > top - rules.level_range) - 1)
     return top, pcs, count
 
 
@@ -524,10 +528,11 @@ def group_gain(ch: Creature, victim: Creature) -> None:
             continue
         exp = share * ave_level(m)
         if pcs:
-            exp = exp * (100 + (3 if m is leader else 1) * pcs) // 100
+            rules = balance.combat.group_exp
+            exp = exp * (100 + (rules.leader_percent if m is leader else rules.member_percent) * pcs) // 100
         exp = exp_for_kill(m, victim, exp, cap)
         diff = abs(top - max(m.levels.values(), default=m.level))
-        exp = 1 if diff >= 45 else _level_gap_share(exp, diff)
+        exp = _level_gap_share(m, exp, diff)
         m.message(m.t("fight.exp", exp=exp))
         if sum(1 for x in members if not x.is_mob) >= 3:  # L'UNIONE FA LA FORZA: gruppo di almeno tre pg in stanza
             from pachimud import objectives
@@ -620,7 +625,7 @@ def _flee_exits(ch: Creature) -> list[tuple[Direction, Exit]]:
 
 def _after_flee(ch: Creature, victim: Creature | None, pursuers: list[Mob], panic: bool) -> None:
     """Dopo la fuga: l'obiettivo MIRACOLATO, i mob che inseguono e la perdita di esperienza di chi e' fuggito in preda al panico."""
-    if victim is not None and victim.is_mob and max_level(victim) >= 41 and max_level(ch) >= 41 and ch.hit_points_current * 10 < ch.hit_points_max:
+    if victim is not None and victim.is_mob and max_level(victim) >= balance.levels.adept and max_level(ch) >= balance.levels.adept and ch.hit_points_current * 10 < ch.hit_points_max:
         from pachimud import objectives  # MIRACOLATO: fuga da adepto, ferito sotto il 10%, da un mob adepto
 
         objectives.add(ch, "adept_desperate_flees")
@@ -686,11 +691,12 @@ def violence_pulses(ch: Creature) -> int:
 
 
 def learn_from_mistake(ch: Creature, skill_id: str, cap: int, silent: bool = False) -> None:
-    """Sbagliando si impara, 1% alla volta fino a `cap` (81 con tre classi, 86 con due, 95 con una)."""
+    """Sbagliando si impara, 1% alla volta fino a `cap` (e al tetto di `balance.combat.learn_caps` secondo le classi)."""
     percent = getattr(ch, "skill_percentages", None)
     if ch.is_mob or percent is None or skill_id not in percent or is_immortal(ch):
         return
-    cap = min(cap, 81 if len(ch.levels) >= 3 else 86 if len(ch.levels) == 2 else 95)
+    caps = balance.combat.learn_caps
+    cap = min(cap, caps[min(max(1, len(ch.levels)), len(caps)) - 1])
     if 0 < percent[skill_id] < cap and randint(1, 101) > percent[skill_id] // 2:
         percent[skill_id] += 1
         if not silent:

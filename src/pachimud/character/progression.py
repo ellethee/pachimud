@@ -1,4 +1,4 @@
-"""Tabelle di progressione (hole, rinascita, tetto PE di gruppo, bonus al colpire), in `definitions/tables/progression.yaml`."""
+"""Tabelle di progressione (hole, rinascita, tetto PE di gruppo, bonus al colpire, furia, distanza di livello), in `definitions/tables/progression.yaml`."""
 
 from __future__ import annotations
 
@@ -43,6 +43,15 @@ class GroupExpCap(BaseModel):
         return min(self.max, self.base + self.per_member * max(0, others))
 
 
+class GroupExpGap(BaseModel):
+    """L'esperienza di chi sta piu' in basso del livello piu' alto del gruppo: un divisore per fascia di distanza."""
+
+    floor_from: int
+    """Da questa distanza in poi si prende un solo punto."""
+    divisors: list[Band]
+    """Per fascia di distanza (`upto`), il divisore dell'esperienza."""
+
+
 class ProgressionTables(BaseModel):
     """Tutte le tabelle di `progression.yaml`."""
 
@@ -50,6 +59,9 @@ class ProgressionTables(BaseModel):
     respawn: Respawn = Respawn()
     group_exp_cap: GroupExpCap = GroupExpCap()
     to_hit_bonus: dict[str, list[Band]] = {}
+    berserk_thac0: list[Band] = []
+    berserk_damage: list[Band] = []
+    group_exp_gap: GroupExpGap | None = None
 
 
 def load_progression(roots: list[Path]) -> ProgressionTables:
