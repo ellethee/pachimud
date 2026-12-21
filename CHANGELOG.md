@@ -35,6 +35,10 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- Le mappe fisse dei danni stanno in `tables/balance.yaml`: `combat.elements`, `combat.attack_elements`, `combat.breath_protections`,
+  `combat.breath_object_damage`, `combat.peaceful_damage`, `combat.trap_damage_kinds` e `character.no_ego_types`; `validate` ne controlla i nomi.
+  Non esistono piu' `ELEMENTS`, `ATTACK_ELEMENTS` (`fight/immunity.py`), `PROTECTIONS`, `OBJECT_DAMAGE` (`fight/breath.py`) e `PEACEFUL_DAMAGE`
+  (`fight/combat.py`): **incompatibile** per le estensioni che le importavano (`immunity.element_flag(element)` ritorna il `ResistanceFlags`).
 - I sotto-comandi e i sinonimi dei comandi (`steed`, `mission`, `redit`, `treat`, `invasions`, `clanlevel`/`clantitle`, `set` si/no, `look` di una
   bacheca) stanno nei cataloghi `locales/<lingua>/words.yaml` (`words.<area>.<id>`, sinonimi separati da spazio), non piu' in tuple Python: il parser
   li accetta in tutte le lingue caricate (`Translator.words`/`pick`). `mission` capisce anche i nomi inglesi (`ask`, `complete`, `time`, `refuse`,

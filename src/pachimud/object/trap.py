@@ -21,15 +21,6 @@ from pachimud.fight.combat import set_wait, violence_pulses
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
 
-_PHYSICAL = {
-    "fire": ResistanceFlags.FIRE,
-    "cold": ResistanceFlags.COLD,
-    "acid": ResistanceFlags.ACID,
-    "energy": ResistanceFlags.ENERGY,
-    "blunt": ResistanceFlags.BASH,
-    "pierce": ResistanceFlags.PIERCE,
-    "slash": ResistanceFlags.SLASH,
-}
 _DIRECTIONS = {"north": "NORTH", "east": "EAST", "south": "SOUTH", "west": "WEST", "up": "UP", "down": "DOWN"}
 
 
@@ -91,7 +82,7 @@ def _apply(victim: "Creature", trap: Object) -> None:
     """L'effetto della trappola su `victim`."""
     proto = trap.proto_as(TrapProto)
     kind, level = proto.damage, proto.level
-    if kind in _PHYSICAL:
+    if kind in balance.combat.trap_damage_kinds:
         if is_immortal_mob(victim):  # nessun effetto, nemmeno il messaggio
             return
         amount = _damage(victim, kind, 3 * level)

@@ -190,3 +190,12 @@ def test_la_scala_dei_livelli() -> None:
         raise AssertionError(f"accettato {bad}")
     limits = balance.limits
     assert (limits.account_name_min, limits.account_name_max, limits.character_name_min, limits.character_name_max) == (3, 15, 3, 15)
+
+
+def test_validate_controlla_i_nomi_delle_mappe_di_combattimento(tmp_path: Path) -> None:
+    """Un elemento che nomina una resistenza inesistente e tipi di oggetto sbagliati (soffi, ego) sono errori."""
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "tables" / "balance.yaml").write_text(
+        "combat:\n  elements: {fire: FUOCO}\n  breath_object_damage: {fire: {message: burns, stop: [PERGAMENA]}}\ncharacter:\n  no_ego_types: [CHIAVE]\n")
+    errors = [i.message for i in validate_content([PACKAGED_DEFINITIONS, tmp_path]).issues if i.level == "error"]
+    assert any("'FUOCO'" in m for m in errors) and any("'PERGAMENA'" in m for m in errors) and any("'CHIAVE'" in m for m in errors)

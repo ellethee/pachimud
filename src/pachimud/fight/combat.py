@@ -403,15 +403,10 @@ def _after_hit(victim: Creature, dam: int) -> None:
         flee(victim)
 
 
-PEACEFUL_DAMAGE = frozenset({"poison", "heat_stuff"})
-"""Le sole magie il cui danno passa anche in una stanza `PEACEFUL` (veleno e calore;
-la sofferenza, fame e ferite mortali, qui non passa da `damage`)."""
-
-
 def _can_be_hurt(ch: Creature, victim: Creature, ranged: bool, skill: LoaderSkill | None) -> bool:
     """La vittima e' viva, raggiungibile (stessa stanza, o a distanza), non e' un mob immortale e `ch` puo' combatterla; `ch` non e'
-    in una stanza `PEACEFUL` (anche un immortale, senza messaggi; salvo `PEACEFUL_DAMAGE`)."""
-    if room_has_flag(ch.room, "PEACEFUL") and (skill is None or skill.skill_id not in PEACEFUL_DAMAGE):
+    in una stanza `PEACEFUL` (anche un immortale, senza messaggi; salvo `balance.combat.peaceful_damage`)."""
+    if room_has_flag(ch.room, "PEACEFUL") and (skill is None or skill.skill_id not in balance.combat.peaceful_damage):
         log.info("damage() in una stanza PEACEFUL: %s contro %s (%s)", ch.name, victim.name, skill.skill_id if skill else "colpo")
         return False
     if victim.is_dead or (ch.room is not victim.room and not ranged) or is_immortal_mob(victim):

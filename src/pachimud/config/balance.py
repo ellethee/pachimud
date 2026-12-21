@@ -100,6 +100,8 @@ class CharacterSection(BaseModel):
     """Forza tolta dal veleno delle trappole a ogni puntura, restituita quando finisce o alla morte."""
     ego_min_cost: int = Field(ge=0)
     """Costo minimo sotto il quale un oggetto non ha ego."""
+    no_ego_types: list[str]
+    """I tipi di oggetto (`ObjectType`) che non hanno mai ego."""
     body_by_size: dict[str, BodySize]
     """Altezza e peso medi per taglia (nome di `SizeType`)."""
     body_spread: float = Field(ge=0, lt=1)
@@ -238,8 +240,19 @@ class SkillsSection(BaseModel):
     """`web`: movimento massimo tolto per `livello` tick."""
 
 
+class BreathObjectDamage(BaseModel):
+    """Il danno di un soffio allo zaino di chi lo subisce."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    message: str
+    """La chiave del messaggio (`fight.breath.<message>`) per l'oggetto perso."""
+    stop: list[str]
+    """I tipi di oggetto (`ObjectType`) al primo dei quali ci si ferma."""
+
+
 class CombatSection(BaseModel):
-    """Esperienza e tiro a distanza."""
+    """Esperienza, tiro a distanza e le mappe fisse dei danni (elementi, soffi, trappole)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -251,6 +264,18 @@ class CombatSection(BaseModel):
     """Quante stanze al massimo percorre un oggetto lanciato senza bersaglio."""
     stab_weapon_types: list[int]
     """I tipi di attacco (`value[3]` delle armi) con cui si colpisce alle spalle."""
+    elements: dict[str, str]
+    """`element` di una magia o di un attacco -> nome del `ResistanceFlags` che conta per vulnerabilita', resistenza e immunita'."""
+    attack_elements: dict[str, str]
+    """Tipo di attacco dell'arma -> `element`; ogni altro (`hit`, `smash`, `crush`, `bite`...) e' contundente (`blunt`)."""
+    breath_protections: dict[str, str]
+    """Soffio -> l'effetto che ne protegge (oltre a `PROT_DRAGON_BREATH`, che li ferma tutti)."""
+    breath_object_damage: dict[str, BreathObjectDamage]
+    """Soffi che danneggiano lo zaino."""
+    peaceful_damage: list[str]
+    """Le magie il cui danno passa anche in una stanza `PEACEFUL`."""
+    trap_damage_kinds: list[str]
+    """I danni delle trappole che feriscono (come `elements`): gli altri (sonno, veleno...) hanno un effetto proprio."""
 
 
 class MobsSection(BaseModel):

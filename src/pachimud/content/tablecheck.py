@@ -184,7 +184,7 @@ def _balance_names(report: "Report", table: Any, where: Where) -> None:
     """I nomi di `SectorType`, `ObjectType`, `ObjectWearPosition`, `SizeType` e `Position` che le sezioni di `balance` nominano (e che ci siano tutti i
     terreni e tutte le taglie)."""
     from pachimud.character.enums import Position
-    from pachimud.character.race.enums import SizeType
+    from pachimud.character.race.enums import ResistanceFlags, SizeType
     from pachimud.object.enums import ObjectWearPosition
     from pachimud.zone.room.enums import SectorType
 
@@ -195,6 +195,13 @@ def _balance_names(report: "Report", table: Any, where: Where) -> None:
         for name in names:
             if name not in valid.__members__:
                 report.add(ERROR, "table-invalid", f"balance.{'.'.join(section)}: '{name}' non e' un nome valido", *where(section[0], name))
+    values = ((("combat", "elements"), table.combat.elements.values(), ResistanceFlags),
+              (("combat", "breath_object_damage"), (t for d in table.combat.breath_object_damage.values() for t in d.stop), ObjectType),
+              (("character", "no_ego_types"), table.character.no_ego_types, ObjectType))
+    for section, names, valid in values:
+        for name in names:
+            if name not in valid.__members__:
+                report.add(ERROR, "table-invalid", f"balance.{'.'.join(section)}: '{name}' non e' un nome valido", *where(section[0]))
     for section, names, valid in (named[0], named[3]):
         if missing := [s for s in valid.__members__ if s not in names]:
             report.add(ERROR, "table-invalid", f"balance.{'.'.join(section)}: manca {', '.join(missing)}", *where(section[0]))

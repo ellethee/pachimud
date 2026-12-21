@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: the fixed combat maps (`ELEMENTS`/`ATTACK_ELEMENTS` of `fight/immunity.py`, breath protections and object damage, `PEACEFUL_DAMAGE`, trap damage kinds, `_NO_EGO_TYPES`) moved to `balance.combat` and `balance.character.no_ego_types`; `validate` checks the names (modules/config.md).
 * **Update**: command sub-command words/synonyms moved from Python tuples to `locales/<lang>/words.yaml` (`words.<area>.<id>`), resolved by `Translator.words`/`pick` across all loaded languages (modules/i18n.md).
 * **Update**: the level scale moved from constants in `character/saving.py` to `balance.levels` (`tables/balance.yaml`); `pachimud.api.IMPLEMENTOR` is gone and the clan/runes admin commands set `min_level: 59` in their `commands/*.yaml`; account/character name lengths are in `balance.limits`; `_NO_TELEPORT` and `WARNING` are defined once (modules/character.md, modules/config.md, modules/extra-clan.md, modules/extra-runes.md).
 

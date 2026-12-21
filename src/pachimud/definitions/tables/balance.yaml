@@ -104,6 +104,7 @@ character:
   poison_damage: 2
   poison_strength: 2
   ego_min_cost: 10000
+  no_ego_types: [KEY, SCROLL, POTION, TREASURE, MONEY]
   body_by_size:
     TINY: {height: 30, weight: 2}
     SMALL: {height: 120, weight: 30}
@@ -193,6 +194,18 @@ combat:
   see_range: 6
   max_throw: 20
   stab_weapon_types: [1, 10, 11]
+  # `element` di una magia o di un attacco -> nome del `ResistanceFlags` (vulnerabilita', resistenza, immunita').
+  elements: {fire: FIRE, elec: LIGHTNING, cold: COLD, energy: ENERGY, acid: ACID, poison: POISON, drain: NEGATIVE, blunt: BASH, pierce: PIERCE, slash: SLASH}
+  # Tipo di attacco dell'arma -> `element`; ogni altro (hit, smash, crush, bite...) e' contundente.
+  attack_elements: {stab: pierce, pierce: pierce, sting: pierce, slash: slash, whip: slash, cleave: slash, claw: slash, strike: pierce}
+  # Soffio -> effetto che ne protegge (`PROT_DRAGON_BREATH` li ferma tutti).
+  breath_protections: {fire: PROT_BREATH_FIRE, frost: PROT_BREATH_FROST, acid: PROT_BREATH_ACID, gas: PROT_BREATH_GAS, lightning: PROT_BREATH_ELEC}
+  # Soffi che danneggiano lo zaino: messaggio `fight.breath.<message>` e tipi di oggetto al primo dei quali ci si ferma.
+  breath_object_damage:
+    fire: {message: burns, stop: [SCROLL, WAND, STAFF, BOAT]}
+    frost: {message: shatters, stop: [DRINKCON, POTION]}
+  peaceful_damage: [poison, heat_stuff]
+  trap_damage_kinds: [fire, cold, acid, energy, blunt, pierce, slash]
 
 # Mob: stanze visitate cercando una strada, giri dell'inseguimento senza configurazione del server.
 mobs:

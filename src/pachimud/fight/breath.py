@@ -19,6 +19,7 @@ from random import choice, randint
 from typing import TYPE_CHECKING
 
 from pachimud.character.saving import is_immortal, max_level, saves_spell
+from pachimud.config.balance import balance
 from pachimud.common.helpers.dice import roll
 from pachimud.common.registry import Registry
 from pachimud.fight.combat import damage
@@ -36,10 +37,6 @@ log = getLogger(__name__)
 BreathFunc = Callable[["Creature", "Creature", int], None]
 """Un soffio: `(chi soffia, vittima, livello)`."""
 _BREATHS: Registry[str, BreathFunc] = Registry("breath_weapon")
-
-PROTECTIONS = {"fire": "PROT_BREATH_FIRE", "frost": "PROT_BREATH_FROST", "acid": "PROT_BREATH_ACID", "gas": "PROT_BREATH_GAS",
-               "lightning": "PROT_BREATH_ELEC"}
-"""L'effetto che protegge da ciascun soffio (oltre a `PROT_DRAGON_BREATH`, che li ferma tutti)."""
 
 
 _RESISTANCES: Registry[str, Callable[["Creature", str], int]] = Registry("breath_resistance")
@@ -80,23 +77,19 @@ def _skill(ch: Creature, skill_id: str) -> LoaderSkill | None:
 
 def _protected(victim: Creature, kind: str) -> bool:
     """`prot from dragon breath` ferma ogni soffio, le altre il loro (gas, fuoco, gelo, acido, fulmine)."""
-    return victim.is_affected("PROT_DRAGON_BREATH") or victim.is_affected(PROTECTIONS[kind])
-
-
-OBJECT_DAMAGE = {"fire": ("burns", {"SCROLL", "WAND", "STAFF", "BOAT"}), "frost": ("shatters", {"DRINKCON", "POTION"})}
-"""Soffi che danneggiano lo zaino: il messaggio e i tipi di oggetto al primo dei quali ci si ferma."""
+    return victim.is_affected("PROT_DRAGON_BREATH") or victim.is_affected(balance.combat.breath_protections[kind])
 
 
 def _ruin_inventory(victim: Creature, kind: str) -> None:
     """Il ciclo sull'inventario dei soffi di fuoco e gelo: ogni oggetto che non supera il tiro salvezza
     `breath` e' distrutto (un solo messaggio a chi lo perde), fino al primo del tipo che ferma il ciclo."""
-    message, stop = OBJECT_DAMAGE[kind]
+    spoil = balance.combat.breath_object_damage[kind]
     for item in list(victim.inventory):
-        if item.proto.object_type in stop:
+        if item.proto.object_type in spoil.stop:
             break
         if not saves_spell(victim, "breath"):
             victim.inventory.remove(item)
-            victim.message(victim.t(f"fight.breath.{message}", object=item.short_description))
+            victim.message(victim.t(f"fight.breath.{spoil.message}", object=item.short_description))
 
 
 def _fixed(ch: Creature, victim: Creature, level: int, kind: str) -> None:
@@ -106,7 +99,7 @@ def _fixed(ch: Creature, victim: Creature, level: int, kind: str) -> None:
     dam = max(10, ch.hit_points_max * level // max(1, max_level(ch)))
     if saves_spell(victim, "breath"):
         dam >>= 1
-    if kind in OBJECT_DAMAGE:
+    if kind in balance.combat.breath_object_damage:
         _ruin_inventory(victim, kind)
     if _protected(victim, kind):
         ch.qrm(to_me="fight.breath.deflect.you", to_target=(victim, "fight.breath.deflect.victim"),
