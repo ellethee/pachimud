@@ -1,5 +1,5 @@
 from logging import getLogger
-from operator import ge
+from operator import ge, gt
 from random import randint
 
 from pachimud.common.helpers.local_text import text_for
@@ -72,38 +72,14 @@ def look_inside(character: Creature, box: Object, intro: str = "") -> None:
 
 def _height_description(character: Creature, target: Creature) -> str:
     """Restituisce una stringa con altezza e corporatura del bersaglio, localizzata."""
-    match target.height:
-        case h if h > 250:
-            return character.t("commands.explore.look.heights.extremely_tall", target_gender=target.gender)
-        case h if h > 190:
-            return character.t("commands.explore.look.heights.very_tall", target_gender=target.gender)
-        case h if h > 170:
-            return character.t("commands.explore.look.heights.tall", target_gender=target.gender)
-        case h if h > 155:
-            return character.t("commands.explore.look.heights.average_height", target_gender=target.gender)
-        case h if h > 140:
-            return character.t("commands.explore.look.heights.short", target_gender=target.gender)
-        case _:
-            return character.t("commands.explore.look.heights.very_short", target_gender=target.gender)
+    name = presentation.build.height.pick(target.height, gt)
+    return character.t(f"commands.explore.look.heights.{name}", target_gender=target.gender)
 
 
 def _weight_description(character: Creature, target: Creature) -> str:
     """Restituisce una stringa con il peso del bersaglio, localizzata."""
-    fRapp = float(target.weight) / (float(target.height) * 0.4536)
-
-    match fRapp:
-        case f if f > 3.27:
-            return character.t("commands.explore.look.weights.fat", target_gender=target.gender)
-        case f if f > 3:
-            return character.t("commands.explore.look.weights.large", target_gender=target.gender)
-        case f if f > 2.25:
-            return character.t("commands.explore.look.weights.sturdy", target_gender=target.gender)
-        case f if f > 2:
-            return character.t("commands.explore.look.weights.average_build", target_gender=target.gender)
-        case f if f > 1.6:
-            return character.t("commands.explore.look.weights.thin", target_gender=target.gender)
-        case _:
-            return character.t("commands.explore.look.weights.frail", target_gender=target.gender)
+    name = presentation.build.weight.pick(float(target.weight) / (float(target.height) * 0.4536), gt)
+    return character.t(f"commands.explore.look.weights.{name}", target_gender=target.gender)
 
 
 def _status_description(character: Creature, target: Creature) -> str:

@@ -252,3 +252,11 @@ def test_i_valori_di_partenza_del_personaggio_vengono_dal_bilanciamento() -> Non
     assert (rules.start_hit_points, rules.start_mana, rules.start_move) == (20, 100, 100)
     ch = Character(name="x", account_id=1)
     assert ch.hunger == ch.thirst == rules.max_condition
+
+
+def test_le_soglie_di_sazieta_corsa_e_preghiera_vengono_dal_bilanciamento() -> None:
+    """Sazieta', ubriachezza, fiale, corsa, `junk` e `pray` sono in `balance` e non nei comandi."""
+    assert (balance.character.satiated, balance.character.tipsy, balance.character.sloshed) == (20, 10, 15)
+    assert balance.character.tipsy < balance.character.sloshed < balance.character.satiated <= balance.character.max_condition
+    assert (balance.objects.vial_capacity, balance.movement.run_min_move, balance.movement.run_tired_move) == (20, 20, 25)
+    assert (balance.skills.junk_newbie_level, balance.skills.junk_max_exp, balance.skills.prayer_bonus) == (3, 100, 10)

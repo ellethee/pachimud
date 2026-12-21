@@ -104,6 +104,12 @@ class CharacterSection(BaseModel):
     """Chi ha meno di `1 / level_loss_divisor` dell'esperienza del suo livello in una classe perde quel livello."""
     max_condition: int = Field(ge=1)
     """`hunger`/`thirst` vanno da 0 a questo valore (`-1` non cambia mai)."""
+    satiated: int = Field(ge=0)
+    """Sopra questo valore di `hunger`/`thirst` non si riesce piu' a mangiare o bere e si e' sazi."""
+    tipsy: int = Field(ge=0)
+    """Sopra questo valore di `drunk` ci si sente ubriachi e non si assaggia piu' (`sip`)."""
+    sloshed: int = Field(ge=0)
+    """Sopra questo valore di `drunk` si rifiuta di bere ancora."""
     pkill_min_level: int = Field(ge=1)
     """Livello minimo per `set pkill`."""
     poison_damage: int = Field(ge=1)
@@ -218,6 +224,10 @@ class MovementSection(BaseModel):
     """Durata della fatica dopo aver nuotato."""
     track_global_level: int = Field(ge=1)
     """Sotto questo livello si segue una traccia solo nella propria zona."""
+    run_min_move: int = Field(ge=0)
+    """`run` si ferma quando il movimento scende a questo valore (e non parte se e' gia' sotto)."""
+    run_tired_move: int = Field(ge=0)
+    """Alla fine di `run`, con il movimento a questo valore o meno, si e' stanchi; sopra, ci si ferma e basta."""
 
 
 class ChannelsSection(BaseModel):
@@ -244,6 +254,12 @@ class SkillsSection(BaseModel):
     """Durata, in tick, dell'effetto `PRAYER`."""
     junk_max_value: int = Field(ge=0)
     """Valore massimo che un solo oggetto da' con `junk`."""
+    junk_newbie_level: int = Field(ge=1)
+    """Sotto questo livello `junk` da' esperienza invece di monete."""
+    junk_max_exp: int = Field(ge=0)
+    """Esperienza massima che `junk` da' in una volta a un novizio."""
+    prayer_bonus: int = Field(ge=0)
+    """Punti di probabilita' in piu' di `pray` per chi ha la capacita' `prayer`."""
     carcass_min_weight: int = Field(ge=0)
     """Sotto questo peso un cadavere non ha piu' carne buona."""
     ration_weight: int = Field(ge=0)
@@ -388,6 +404,8 @@ class ObjectsSection(BaseModel):
     """Quanti `affects` ha al massimo un oggetto."""
     max_saved_per_room: int = Field(ge=1)
     """Al massimo cosi' tanti oggetti salvati per stanza."""
+    vial_capacity: int = Field(ge=1)
+    """Un recipiente di capacita' sotto questo valore e' una fiala: si butta via quando e' vuota."""
     corpse_ticks_player: int = Field(ge=1)
     """Tick di vita del cadavere di un giocatore; poi il contenuto cade a terra."""
     corpse_ticks_mob: int = Field(ge=1)

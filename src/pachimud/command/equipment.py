@@ -178,7 +178,7 @@ def eat_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t("commands.actions.eat.errors.not_found"))
     elif item.proto.object_type != "FOOD" and not is_immortal(ch):
         ch.message(ch.t("commands.actions.eat.errors.refuses"))
-    elif condition(ch, "hunger") > 20:
+    elif condition(ch, "hunger") > balance.character.satiated:
         ch.message(ch.t("commands.actions.eat.errors.too_full"))
     else:
         ch.qrm(
@@ -188,7 +188,7 @@ def eat_cmd(character: Creature, *words: str) -> None:
         )
         hours = item.state.get("hours", getattr(item.proto, "hours", 0))
         gain_condition(ch, "hunger", hours)
-        if condition(ch, "hunger") > 20:
+        if condition(ch, "hunger") > balance.character.satiated:
             ch.message(ch.t("commands.actions.eat.player.full"))
         if item.is_poisoned and not is_immortal(ch):
             ch.qrm(to_me="commands.actions.eat.player.strange", to_room="commands.actions.eat.room.strange")
@@ -222,9 +222,9 @@ def drink_cmd(character: Creature, *words: str) -> None:
     kind = item.proto.object_type
     if kind not in ("DRINKCON", "FOUNTAIN"):
         ch.message(ch.t("commands.actions.drink.errors.cannot"))
-    elif condition(ch, "drunk") > 15 and condition(ch, "thirst") > 0:
+    elif condition(ch, "drunk") > balance.character.sloshed and condition(ch, "thirst") > 0:
         ch.qrm(to_me="commands.actions.drink.errors.sloshed", to_room="commands.actions.drink.room.sloshed")
-    elif condition(ch, "hunger") > 20 and condition(ch, "thirst") > 0:
+    elif condition(ch, "hunger") > balance.character.satiated and condition(ch, "thirst") > 0:
         ch.message(ch.t("commands.actions.drink.errors.too_full"))
     elif kind == "DRINKCON" and item.units <= 0:
         ch.message(ch.t("commands.actions.drink.errors.empty", object=item.short_description))
@@ -245,11 +245,11 @@ def _drink(ch: Creature, item: Object, fountain: bool, sip: bool = False) -> Non
     _announce_drink(ch, item, liquid, "sip" if sip else "drink")
     for attr, per_unit in (("drunk", liquid.drunk), ("hunger", liquid.full), ("thirst", liquid.thirst)):
         gain_condition(ch, attr, int(per_unit * amount / 4))  # divisione intera del C: verso lo zero
-    if condition(ch, "drunk") > 10:
+    if condition(ch, "drunk") > balance.character.tipsy:
         ch.message(ch.t("commands.actions.drink.player.drunk"))
-    if condition(ch, "thirst") > 20:
+    if condition(ch, "thirst") > balance.character.satiated:
         ch.message(ch.t("commands.actions.drink.player.not_thirsty"))
-    if condition(ch, "hunger") > 20:
+    if condition(ch, "hunger") > balance.character.satiated:
         ch.message(ch.t("commands.actions.drink.player.full"))
     if not fountain:
         _drink_from_container(ch, item, amount, 3 if sip else amount * 3)
@@ -278,7 +278,7 @@ def _drink_from_container(ch: Creature, item: Object, amount: int, poison: int) 
         apply_poison(ch, poison)
     if not getattr(item.proto, "permanent", False):
         _remove_liquid(item, amount)
-    if item.units <= 0 and item.proto_as(DrinkConProto).capacity < 20 and item in ch.inventory:
+    if item.units <= 0 and item.proto_as(DrinkConProto).capacity < balance.objects.vial_capacity and item in ch.inventory:
         ch.inventory.remove(item)  # una piccola fiala si butta via quando e' vuota
 
 
@@ -302,7 +302,7 @@ def sip_cmd(character: Creature, *words: str) -> None:
         ch.message(ch.t("commands.actions.drink.errors.not_found"))
     elif item.proto.object_type != "DRINKCON":
         ch.message(ch.t("commands.actions.sip.errors.cannot"))
-    elif condition(ch, "drunk") > 10:
+    elif condition(ch, "drunk") > balance.character.tipsy:
         ch.qrm(to_me="commands.actions.sip.errors.drunk", to_room="commands.actions.sip.room.drunk")
     elif item.units <= 0:
         ch.message(ch.t("commands.actions.drink.errors.empty", object=item.short_description))
@@ -328,7 +328,7 @@ def taste_cmd(character: Creature, *words: str) -> None:
             params={"object": item.short_description},
         )
         gain_condition(ch, "hunger", 1)
-        if condition(ch, "hunger") > 20:
+        if condition(ch, "hunger") > balance.character.satiated:
             ch.message(ch.t("commands.actions.eat.player.full"))
         if item.is_poisoned and not is_immortal(ch):
             ch.message(ch.t("commands.actions.taste.player.bad"))

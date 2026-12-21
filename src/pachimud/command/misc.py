@@ -249,9 +249,9 @@ def junk(character: Character, *words: str) -> None:
     value //= 2
     if value:
         character.message(character.t("commands.misc.junk.reward"))
-        if max_level(character) < 3:
+        if max_level(character) < balance.skills.junk_newbie_level:
 
-            gain_exp(character, min(100, value))
+            gain_exp(character, min(balance.skills.junk_max_exp, value))
         else:
             character.gold += value
 
@@ -389,7 +389,7 @@ def pray(character: Character, *words: str) -> None:
         return
     chance = int(max_level(character) * 1.5)
     if has_ability(character, "prayer"):
-        chance += 10
+        chance += balance.skills.prayer_bonus
     character.qrm(to_me="commands.misc.pray.player", to_room="commands.misc.pray.room")
     if chance > randint(1, 101):
         for player in list(cast(Any, character.srv).pcs.values()):
@@ -448,7 +448,7 @@ def run(character: Creature, *words: str) -> None:
         ch.message(t("commands.misc.run.which"))
     elif direction is None:
         ch.message(t("commands.misc.run.invalid"))
-    elif ch.move_current <= 20:
+    elif ch.move_current <= balance.movement.run_min_move:
         ch.message(t("commands.misc.run.too_tired"))
     elif ch.is_affected("CHARM") and ch.following is not None and ch.following.room is ch.room:
         ch.qrm(to_me="commands.misc.run.charmed", to_room="commands.misc.run.charmed_room", params={"master": ch.following.name})
@@ -461,7 +461,7 @@ def run(character: Creature, *words: str) -> None:
         ch.qrm(to_me="commands.misc.run.start", to_room="commands.misc.run.start_room")
         ch.running = True  # niente `look` a ogni stanza: solo l'ultima
         try:
-            while ch.move_current > 20 and not ch.fighting:
+            while ch.move_current > balance.movement.run_min_move and not ch.fighting:
                 before = ch.room
                 move(ch, direction)
                 exit_ = ch.room.exits.get(Direction[direction.upper()])
@@ -474,7 +474,7 @@ def run(character: Creature, *words: str) -> None:
             ch.running = False
         if ch.player:
             ch.player.show_room()
-        tired = "tired" if ch.move_current <= 25 else "stop"
+        tired = "tired" if ch.move_current <= balance.movement.run_tired_move else "stop"
         ch.qrm(to_me=f"commands.misc.run.{tired}", to_room=f"commands.misc.run.{tired}_room")
 
 

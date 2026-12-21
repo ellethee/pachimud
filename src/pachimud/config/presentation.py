@@ -62,6 +62,17 @@ class HealthSection(BaseModel):
     """`%C` e `%c` del prompt: come `look`, con le parole che il prompt mostra cosi' come sono scritte."""
 
 
+class BuildSection(BaseModel):
+    """Altezza e corporatura a parole (`look` su qualcuno)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    height: Ladder
+    """L'altezza in centimetri: la frase del primo gradino che l'altezza supera (`>`), decrescente."""
+    weight: Ladder
+    """Il rapporto fra peso e altezza (peso / (altezza * 0,4536)): come `height`, decrescente."""
+
+
 class AffectLetter(BaseModel):
     """Una protezione e la lettera che la rappresenta nel prompt (`%S`)."""
 
@@ -113,6 +124,7 @@ class Presentation(BaseModel):
     how_good: Ladder
     """`practice` e `skills`: il giudizio sulla percentuale (chiave `commands.skills.how_good.<nome>`), `<=`, crescente."""
     health: HealthSection
+    build: BuildSection
     prompt: PromptSection
     command_categories: CommandCategories
     report: ReportSection
