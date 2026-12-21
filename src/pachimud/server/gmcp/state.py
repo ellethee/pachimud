@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, Callable
 
 from pydantic import BaseModel
 
-from . import comm, payloads
+from . import combat, comm, group, payloads
 
 if TYPE_CHECKING:
     from pachimud.server.player import Player
@@ -46,5 +46,8 @@ STATE_PACKAGES: dict[str, Callable[[Player], Any]] = {
     "World.Clock": _clock,
     "World.Sky": _sky,
     "Comm.Channel.List": comm.channel_list,
+    "Group.List": group.group_list,
+    "Combat.Status": combat.combat_status,
+    "Combat.Share": combat.combat_share,
 }
 """Nome del pacchetto -> funzione. `Char.Name`, `Char.Info`, `Char.Vitals`, `Char.Status`, `Room.Info` sono `auto` (`supports.AUTO_PACKAGES`)."""

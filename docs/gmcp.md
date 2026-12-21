@@ -27,6 +27,10 @@ server (`Ticker.gmcp`, ogni secondo, a scaglioni: `performance.gmcp_slices`) con
 | `Char.Died` | `corpse: true` | alla morte del personaggio (lascia sempre il cadavere) |
 | `Char.Items` | `List {location, items}`, poi `Add {location, item}`, `Update {location, item}`, `Remove {location, item}` (forma IRE); `location` e' `inv` (cio' che si porta, non cio' che si indossa), `room` (gli oggetti a terra che si vedono) o `rep<id>` (dentro un contenitore) | su richiesta (va nominato: `Char.Items 1`): la lista intera la prima volta e a ogni richiesta, poi solo la differenza; si chiede con `Char.Items.Inv`, `Char.Items.Room`, `Char.Items.Contents <id>`; il contenuto di un contenitore non si aggiorna da solo |
 | `Char.Equipment` | `List {slots: [{slot, name, item}]}` con tutti gli slot nell'ordine di `equipment` (`item` e' `null` se vuoto), poi `Update {slot, name, item}` | su richiesta (`Char.Equipment 1`): intera la prima volta e con `Char.Equipment.Get`, poi gli slot cambiati; `name` nella lingua del giocatore |
+| `Room.Players` | `[{name, fullname}]` (forma IRE), poi `Room.AddPlayer {name, fullname}` e `Room.RemovePlayer "name"` | su richiesta (`Room.Players 1`): la lista intera la prima volta e con `Room.Players.Get`, poi chi arriva e chi parte; solo i giocatori che il personaggio vede, non lui; chi cambia titolo si toglie e si rimette. I mostri e i cadaveri stanno in `Char.Items` `room` |
+| `Group.List` | `{leader, members: [{id, name, class, level, hp, maxhp, mp, maxmp, ep, maxep, here, leader}]}`; fuori da un gruppo `{members: []}` | su richiesta, quando cambia; i membri anche in un'altra stanza (`here` dice se sono qui); `id` e' lo stesso di `Char.Items` e `Combat.Status` |
+| `Combat.Status` | `{active, target, enemies}`: `target` e' `{id, name, health_percent}` o `null`; `enemies` (chi combatte contro il personaggio o il suo gruppo nella stanza) `[{id, name, health_percent, target?}]` (`target` e' l'`id` di chi stanno attaccando) | su richiesta, quando cambia |
+| `Combat.Share` | `{members: [{name, damage, percent}]}` in ordine decrescente, `[]` fuori dal combattimento | su richiesta, quando cambia; conta il danno fatto dai giocatori del gruppo (non dai seguaci mostri) da quando il personaggio o il gruppo combattono |
 | `Char.Effects` | `List {effects: [{id, name, expiring}]}`, poi `Add`, `Update`, `Remove` (il messaggio e' la riga) | su richiesta (`Char.Effects 1`): intera la prima volta e con `Char.Effects.Get`, poi la differenza; `id` e' l'effetto in minuscolo (`sanctuary`), `name` quello della magia che lo mette nella lingua del giocatore, `expiring` e' vero all'ultimo tick (i tick rimasti non si mandano: cambierebbero a ogni tick) |
 | `Char.Skills` | solo su `Char.Skills.Get`: senza campi `Groups [{id, name}]` (`spell`, `skill`); con `{group}` `List {group, list, desc, ids, learned}` (array paralleli: nomi, descrizioni, id, percentuali 0-100); con `{group, name}` `Info {group, skill, info}` | solo a richiesta, per le voci che il personaggio conosce; `desc` e `info` sono la descrizione scritta nel file della voce (non tradotta) |
 | `Shop.List` | `keeper: {name}`, `items`: oggetti con in piu' `price` (monete) | a ogni `list` da un negoziante (va nominato: `Shop.List 1`) |
@@ -52,6 +56,7 @@ Un oggetto, ovunque appaia (`Char.Items`, `Char.Equipment`, `Shop.List`), ha la 
 - `name`: il nome nella lingua del giocatore.
 - `attrib`: lettere IRE: `w` indossato, `W` si puo' indossare, `c` contenitore, `f` liquido, `e` commestibile, `t` si puo' prendere.
 - `type`: il tipo in minuscolo (`weapon`, `armor`, `container`, `food`...); `wear`: gli slot dove si indossa (`wield`, `head`, `finger_l`...), vuoto se non si indossa.
+- `attrib` in `Char.Items` `room`: i mostri hanno `m` (`id`, `name`, `vnum`, `fighting`, `flags`: `aggressive`, `shopkeeper`) e i cadaveri hanno `d`. L'`id` e' lo stesso numero ovunque la cosa appaia (anche in `Group.List` e `Combat.Status`).
 - `flags`: i marcatori che il giocatore vede, gli stessi del testo (`invisible`, `evil`, `magic`, `reforged`, `glow`, `hum`).
 - `condition` (0-100, solo per armi e armature): per un'armatura la CA rimasta rispetto a quella nuova; per un'arma le facce del dado rimaste.
 
@@ -80,4 +85,4 @@ I formati sono quelli di PachiMud (non verificati con un client); campi e parole
 
 ### Non fatto
 
-Giocatori e mostri nella stanza, gruppo e combattimento: nessun pacchetto ancora (c'erano nel set italiano, tolto il 2026-12-21). `Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) non ci sono; `whisper` e `ask` non passano da `Comm.Channel.Text`.
+`Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) non ci sono; `whisper` e `ask` non passano da `Comm.Channel.Text`.

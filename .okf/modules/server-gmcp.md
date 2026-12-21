@@ -31,6 +31,9 @@ Parte tecnica del GMCP (telnet). Pacchetti e campi sono in `docs/gmcp.md`: qui s
 | `server/gmcp/comm.py` | `Comm.Channel.Text` (`send_text`, chiamato da canali, `say`, `tell`) e `Comm.Channel.List` | `send_text`, `channel_list` |
 | `server/gmcp/keyed.py` | le liste con differenze: `diff(old, new)` e `send_list` (`List` la prima volta o su richiesta, poi `Add`/`Update`/`Remove`; l'ultimo elenco sta in `Player.gmcp_sent[chiave]`) | `diff`, `send_list` |
 | `server/gmcp/items.py` | gli oggetti: payload (`item_payload`: `id`, `name`, `attrib` IRE, `vnum`, `type`, `wear`, `weight`, `flags`, `condition?`), `id` numerico assegnato a richiesta (`item_id`: `instance_id` vale 0 per gli oggetti creati dal gioco), `Char.Items` (`inv`, `room`, `rep<id>`), `Char.Equipment`, `Shop.List`, giro periodico delle liste (si iscrivono a `keyed.LISTS`, `keyed.sync_lists`); le richieste `Char.Items.Inv/Room/Contents`, `Char.Equipment.Get` sono in `generic_routes.py` | `item_payload`, `send_inventory`, `send_room`, `send_contents`, `send_equipment`, `shop_list`, `sync` |
+| `server/gmcp/ids.py` | `thing_id`: un numero per ogni cosa (oggetto, creatura, giocatore) assegnato alla prima volta e valido finche' esiste; lo stesso in `Char.Items`, `Group.List`, `Combat.Status` | `thing_id` |
+| `server/gmcp/people.py` | `Room.Players` (`Room.AddPlayer`, `Room.RemovePlayer`); i mostri sono righe di `Char.Items` room (`items.mob_payload`) | `send_players` |
+| `server/gmcp/group.py`, `combat.py` | `Group.List`; `Combat.Status`, `Combat.Share` (`record_damage` da `fight.combat.damage`, `end_round` azzera `Player.gmcp_damage` a combattimento finito) | `group_list`, `combat_status`, `combat_share`, `record_damage` |
 | `server/gmcp/effects.py` | `Char.Effects`: una riga `{id, name, expiring}` per effetto di `character.affects`; il nome della magia si cerca una volta e si riusa dall'ultimo invio | `send_effects` |
 | `server/gmcp/skills.py` | `Char.Skills.Get` -> `Groups`/`List`/`Info` delle voci conosciute (`SkillManager.known`) | `reply` |
 | `server/gmcp/sync.py` | il giro periodico (`Ticker.gmcp`): manda i pacchetti cambiati a chi li ha chiesti | `sync(player)` |
@@ -48,7 +51,7 @@ Parte tecnica del GMCP (telnet). Pacchetti e campi sono in `docs/gmcp.md`: qui s
 `@gmcp_router.route(...)`, `gmcp_package` e `VITALS_FIELDS` in `hooks.py`, `SUPPORT_PACKAGES`.
 
 ## Test
-`tests/test_gmcp.py` (anche porte segrete in `Room.Info`, `.Get`, `Core.Goodbye`); `tests/test_gmcp_items.py` (liste, differenze, contenitori, equipaggiamento; helper `tests/gmcp_helpers.py`); `tests/test_gmcp_effects_skills.py`; `tests/test_mudlet_package.py` (pacchetto Mudlet).
+`tests/test_gmcp.py` (anche porte segrete in `Room.Info`, `.Get`, `Core.Goodbye`); `tests/test_gmcp_items.py` (liste, differenze, contenitori, equipaggiamento; helper `tests/gmcp_helpers.py`); `tests/test_gmcp_effects_skills.py`; `tests/test_gmcp_room_group_combat.py`; `tests/test_mudlet_package.py` (pacchetto Mudlet).
 
 ## Collegamenti
 `/modules/server.md`, `/modules/server-security.md`; `docs/gmcp.md`; client Mudlet di esempio: `tools/mudlet/pachimudlet/` (usa solo `Char.Vitals`, `Char.Status`, `Room.Info`).

@@ -82,6 +82,8 @@ class Player:
     gmcp_slot: int = -1
     """Scaglione del giro GMCP periodico (`Ticker.gmcp`): lo assegna il Ticker la prima volta, a rotazione."""
     gmcp_sent: dict[str, Any]
+    gmcp_damage: dict[str, int]
+    """Il danno fatto da ogni giocatore del gruppo in questo combattimento (`gmcp.combat.record_damage`)."""
     """Ultimo valore inviato di ogni pacchetto di stato: si rimanda solo se cambia."""
     at_prompt: bool = False
     """Il prompt di gioco e' a video e si aspetta un comando: cio' che arriva adesso e' seguito da un prompt nuovo, cosi' i punti ferita si vedono scendere durante un combattimento."""
@@ -107,6 +109,7 @@ class Player:
         self.server = server
         self.gmcp_supports = set()
         self.gmcp_sent = {}
+        self.gmcp_damage = {}
         self.reader = reader
         self.writer = writer
         self.ip = client_ip(writer)

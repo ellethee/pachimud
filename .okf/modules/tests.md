@@ -52,7 +52,7 @@ Rigenerare una fotografia = scelta consapevole: `python -I tests/<script>.py [co
 | contenuti/validate | `test_content`, `test_unknown_keys`, `test_zonecheck`, `test_layers`, `test_tables`, `test_flags`, `test_example_pack`, `test_locale_tools` |
 | database/migrazioni | `test_db_migrations`, `test_ext_migrations`, `test_database`, `test_core_extras_boundary`, `test_mounts_db` |
 | estensioni/registri | `test_extensions`, `test_registries`, `test_registry_equivalence` |
-| server/rete/sicurezza | `test_login`, `test_flow`, `test_tick`, `test_security`, `test_proxy_protocol`, `test_gmcp`, `test_gmcp_items`, `test_gmcp_effects_skills`, `test_metrics`, `test_docker`, `test_livectl`, `test_hardening_f114` |
+| server/rete/sicurezza | `test_login`, `test_flow`, `test_tick`, `test_security`, `test_proxy_protocol`, `test_gmcp`, `test_gmcp_items`, `test_gmcp_effects_skills`, `test_gmcp_room_group_combat`, `test_metrics`, `test_docker`, `test_livectl`, `test_hardening_f114` |
 | combattimento/skill | `test_combat`, `test_casting`, `test_skills`, `test_skill_*`, `test_spells_*`, `test_advanced_spells`, `test_breath_drain_poly`, `test_psi*`, `test_necromancer` |
 | comandi | `test_*_commands`, `test_parser`, `test_command_*`, `test_italian_aliases`, `test_help_topics` |
 | mondo/oggetti/trigger | `test_movement`, `test_doors`, `test_exits`, `test_object*`, `test_equipment`, `test_shop`, `test_trigger*`, `test_spec*`, `test_quest_*`, `test_transport`, `test_weather`, `test_repop`, `test_reset_*` |

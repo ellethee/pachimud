@@ -9,6 +9,7 @@ from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import ArmorProto, ContainerProto, WeaponProto
 from pachimud.server.gmcp import items, keyed
+from pachimud.server.gmcp.ids import thing_id
 from pachimud.server.gmcp.sync import sync
 
 
@@ -48,7 +49,7 @@ def test_un_oggetto_ha_la_forma_ire_piu_i_campi_nostri() -> None:
     player, ch, _ = _prepared()
     item = sword()
     data = items.item_payload(ch, item)
-    assert data == {"id": items.item_id(item), "name": "una spada", "attrib": "Wt", "vnum": 60, "type": "weapon", "wear": ["wield"],
+    assert data == {"id": thing_id(item), "name": "una spada", "attrib": "Wt", "vnum": 60, "type": "weapon", "wear": ["wield"],
                     "weight": 3, "flags": [], "condition": 100}
     assert items.item_payload(ch, item, worn=True)["attrib"] == "wWt"
     item.state["wear"] = 2  # due facce su otto perse
@@ -62,7 +63,7 @@ def test_un_oggetto_ha_la_forma_ire_piu_i_campi_nostri() -> None:
 
 def test_l_id_e_stabile_e_diverso_per_ogni_oggetto() -> None:
     a, b = sword(), sword()
-    assert items.item_id(a) == items.item_id(a) != items.item_id(b)
+    assert thing_id(a) == thing_id(a) != thing_id(b)
 
 
 def test_l_inventario_parte_intero_poi_solo_le_differenze() -> None:
@@ -88,7 +89,7 @@ def test_l_inventario_parte_intero_poi_solo_le_differenze() -> None:
     ch.inventory.remove(two)
     sync(player)
     assert [n for n, _ in sent] == ["Char.Items.Update", "Char.Items.Remove"]
-    assert sent[1][1]["item"]["id"] == items.item_id(two)
+    assert sent[1][1]["item"]["id"] == thing_id(two)
 
 
 def test_gli_oggetti_a_terra_sono_location_room() -> None:
@@ -121,10 +122,10 @@ def test_il_contenuto_di_un_contenitore_si_chiede_con_il_suo_id() -> None:
     box.contents.append(sword())
     closed.contents.append(sword())
     ch.inventory.extend([box, closed])
-    assert asyncio.run(gmcp_router.dispatch("Char.Items.Contents", items.item_id(box), player))
-    assert [(n, d["location"], len(d["items"])) for n, d in sent] == [("Char.Items.List", f"rep{items.item_id(box)}", 1)]
+    assert asyncio.run(gmcp_router.dispatch("Char.Items.Contents", thing_id(box), player))
+    assert [(n, d["location"], len(d["items"])) for n, d in sent] == [("Char.Items.List", f"rep{thing_id(box)}", 1)]
     sent.clear()
-    asyncio.run(gmcp_router.dispatch("Char.Items.Contents", str(items.item_id(closed)), player))
+    asyncio.run(gmcp_router.dispatch("Char.Items.Contents", str(thing_id(closed)), player))
     asyncio.run(gmcp_router.dispatch("Char.Items.Contents", 987654, player))
     assert sent == []  # chiuso, o un id che non c'e': niente
 

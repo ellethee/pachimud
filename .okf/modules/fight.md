@@ -44,6 +44,7 @@ chiamano `combat.damage`; il `Ticker` (`server/tick.py`) guida i round con `perf
 
 ## Invarianti e trappole
 - Stanza `PEACEFUL`: nessun `hit`/`damage` (anche immortali); `check_peaceful(ch, key)` dà il messaggio.
+- `damage` somma il danno al giocatore di chi colpisce per `Combat.Share` (`server/gmcp/combat.py::record_damage`, solo con un client GMCP).
 - Colpi a distanza: `damage(..., ranged=True)`; non usare `set_fighting` a mano.
 - `set_wait` imposta `wait_until` con `time.monotonic()` in pulse (`pulse_ms`, default 250 ms); `violence_pulses` = `pulse_violence` (default 16).
 - `learn_from_mistake` e le soglie in linea dei comandi usano `learn_cap(ch)`: tetto 95/86/81 (`balance.combat.learn_caps`) secondo il numero di classi.

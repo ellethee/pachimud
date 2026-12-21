@@ -2,41 +2,31 @@
 
 Un oggetto, ovunque appaia, ha la stessa forma (i primi tre campi sono quelli dei MUD IRE):
 `{id, name, attrib, vnum, type, wear, weight, condition?, flags}`.
-`id` e' un numero che vale finche' l'oggetto esiste in memoria (dopo un riavvio si riassegna); `name` e' nella lingua del giocatore;
-`attrib` e' una stringa di lettere IRE: `w` indossato, `W` si puo' indossare, `c` contenitore, `f` liquido, `e` commestibile, `t` si puo' prendere;
+`id` e' un numero che vale finche' l'oggetto esiste in memoria (`ids.thing_id`: dopo un riavvio si riassegna); `name` e' nella lingua del giocatore;
+`attrib` e' una stringa di lettere IRE: `w` indossato, `W` si puo' indossare, `c` contenitore, `f` liquido, `e` commestibile, `t` si puo' prendere,
+`d` cadavere; in `room` ci sono anche i mostri (`mob_payload`, `attrib` `m`);
 `type` e `wear` (gli slot dove si indossa) sono id neutri; `condition` (0-100) c'e' solo per armi e armature; `flags` sono i marcatori che il
 giocatore vede (`invisible`, `evil`, `magic`, `reforged`, `glow`, `hum`)."""
 
 from __future__ import annotations
 
-from itertools import count
 from typing import TYPE_CHECKING, Any
-from weakref import WeakKeyDictionary
 
 from pachimud.character import equipment
 from pachimud.character.light import can_see_obj
 from pachimud.character.look import object_mark_ids
 from pachimud.common.helpers.local_text import text_for
+from pachimud.fight.combat import has_flag
 from pachimud.object.enums import ObjectWearPosition as P
+from pachimud.zone.room.room import can_see
 
+from .ids import thing_id
 from .keyed import LISTS, Rows, send_list
 
 if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
     from pachimud.server.player import Player
-
-_IDS: WeakKeyDictionary[Object, int] = WeakKeyDictionary()
-_NEXT_ID = count(1)
-
-
-def item_id(item: Object) -> int:
-    """Il numero con cui il client riconosce `item`: lo assegna la prima volta che lo si mostra. Non e' `instance_id`, che per gli oggetti
-    creati dal gioco (denaro, cadaveri, resti) e' sempre 0."""
-    if (known := _IDS.get(item)) is None:
-        known = _IDS[item] = next(_NEXT_ID)
-    return known
-
 
 def wear_slots(item: Object) -> list[str]:
     """Gli slot dove si puo' indossare `item`, nell'ordine di `equipment`; vuoto se non si indossa."""
@@ -48,9 +38,10 @@ def wear_slots(item: Object) -> list[str]:
 
 def attrib(item: Object, worn: bool, wearable: bool) -> str:
     """Le lettere IRE di `item`: `w` indossato, `W` indossabile (`wearable`: ha degli slot), `c` contenitore, `f` liquido, `e` commestibile,
-    `t` prendibile."""
+    `t` prendibile, `d` cadavere."""
     kind = item.proto.object_type
-    letters = [("w", worn), ("W", wearable), ("c", item.is_container), ("f", item.is_drinkcon), ("e", kind == "FOOD"), ("t", item.can_take)]
+    letters = [("w", worn), ("W", wearable), ("c", item.is_container), ("f", item.is_drinkcon), ("e", kind == "FOOD"), ("t", item.can_take),
+               ("d", item.is_corpse)]
     return "".join(letter for letter, on in letters if on)
 
 
@@ -68,7 +59,7 @@ def item_payload(viewer: Creature, item: Object, worn: bool = False) -> dict[str
     """`item` com'e' per `viewer`."""
     slots = wear_slots(item)
     data: dict[str, Any] = {
-        "id": item_id(item), "name": text_for(viewer, item.short_description), "attrib": attrib(item, worn, bool(slots)), "vnum": item.vnum,
+        "id": thing_id(item), "name": text_for(viewer, item.short_description), "attrib": attrib(item, worn, bool(slots)), "vnum": item.vnum,
         "type": item.proto.object_type.lower(), "wear": slots, "weight": item.weight, "flags": object_mark_ids(viewer, item),
     }
     if (integrity := condition(item)) is not None:
@@ -78,7 +69,7 @@ def item_payload(viewer: Creature, item: Object, worn: bool = False) -> dict[str
 
 def _rows(viewer: Creature, items: list[Object], *, worn: bool = False, visible: bool = True) -> Rows:
     """Le righe di `items` per `viewer`, per `id`; con `visible` solo quelle che vede."""
-    return {item_id(i): item_payload(viewer, i, worn) for i in items if not visible or can_see_obj(viewer, i)}
+    return {thing_id(i): item_payload(viewer, i, worn) for i in items if not visible or can_see_obj(viewer, i)}
 
 
 def inventory(viewer: Creature) -> Rows:
@@ -86,9 +77,20 @@ def inventory(viewer: Creature) -> Rows:
     return _rows(viewer, viewer.inventory, visible=False)
 
 
+def mob_payload(viewer: Creature, mob: Creature) -> dict[str, Any]:
+    """Un mostro nella stanza, nella forma degli oggetti: `attrib` `m`, `vnum`, `fighting` (sta combattendo) e `flags` (`aggressive`,
+    `shopkeeper`)."""
+    flags = [name for name, on in (("aggressive", has_flag(mob, "AGGRESSIVE")), ("shopkeeper", getattr(mob, "shop", None) is not None)) if on]
+    return {"id": thing_id(mob), "name": getattr(mob, "short_description", "") or mob.name, "attrib": "m", "vnum": getattr(mob, "vnum", 0),
+            "fighting": mob.fighting is not None, "flags": flags}
+
+
 def room_items(viewer: Creature) -> Rows:
-    """`Char.Items` `room`: gli oggetti a terra che `viewer` vede."""
-    return {} if viewer.room.is_void else _rows(viewer, viewer.room.objects_present)
+    """`Char.Items` `room`: gli oggetti a terra che `viewer` vede e i mostri che vede (non una cavalcatura con qualcuno in sella: sta con chi la cavalca)."""
+    if viewer.room.is_void:
+        return {}
+    mobs = [m for m in viewer.room.characters_present if m.is_mob and m.ridden_by is None and can_see(viewer, m)]
+    return {**_rows(viewer, viewer.room.objects_present), **{thing_id(m): mob_payload(viewer, m) for m in mobs}}
 
 
 def equipment_rows(player: Player) -> Rows:
@@ -115,7 +117,7 @@ def _everything(viewer: Creature) -> list[Object]:
 
 def find(viewer: Creature, wanted: int) -> Object | None:
     """L'oggetto di `viewer` con quell'`id` (portato, indossato, a terra o dentro un contenitore), `None` se non c'e'."""
-    return next((i for i in _everything(viewer) if item_id(i) == wanted), None)
+    return next((i for i in _everything(viewer) if thing_id(i) == wanted), None)
 
 
 def contents(viewer: Creature, container: Object) -> Rows:

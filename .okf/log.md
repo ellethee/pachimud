@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-21
+* **Update**: generic GMCP, step 5: `Room.Players` (`people.py`, AddPlayer/RemovePlayer), mobs in `Char.Items` room (`items.mob_payload`, attrib `m`, corpses `d`), `Group.List` (`group.py`), `Combat.Status`/`Combat.Share` (`combat.py`, `record_damage` called from `fight.combat.damage`, `Player.gmcp_damage`); one id registry for objects, creatures and players (`ids.thing_id`) (modules/server-gmcp.md, modules/fight.md).
 * **Update**: generic GMCP, step 4: `Char.Effects` (`effects.py`, list with diffs, `expiring` instead of ticks), `Char.Skills` (`skills.py`, `Char.Skills.Get` -> Groups/List/Info); `keyed.LISTS` + `sync_lists` replace `items.SYNCED`; `SkillManager.known(character)` shared with the `skills` command (modules/server-gmcp.md, modules/skill.md).
 * **Update**: generic GMCP, step 3: `Char.Items` (inv/room/rep<id>, `List/Add/Update/Remove`), `Char.Equipment` (all slots, `Update`), `Shop.List`; `server/gmcp/keyed.py` (one diff for every list), `items.py` (object payload, lazy numeric ids, `Char.Items.Inv/Room/Contents`, `Char.Equipment.Get`); `look.object_mark_ids` shared with the text marks (modules/server-gmcp.md, modules/shop.md).
 * **Update**: generic GMCP, steps 2 and 6: `Char.Name`, `Char.Info`, `Char.Attributes`, `Char.Resistances`, `World.Clock`, `World.Sky`, `Room.WrongDir`, `Comm.Channel.Text/List`; the `auto` / on-request split (`supports.AUTO_PACKAGES`, `package_wanted`); `server/gmcp/state.py`, `comm.py`; `colors.strip_colors`; catalog `locales/<lang>/gmcp.yaml` (modules/server-gmcp.md).

@@ -25,7 +25,7 @@ def make_player() -> tuple[Any, Any, Any]:
 
     room = Room(vnum=1, name="Piazza", sector_type=SectorType.CITY, zone=Zone(name="Z", vnum=7))
     player = Player.__new__(Player)
-    player.gmcp_supports, player.gmcp_sent = set(), {}
+    player.gmcp_supports, player.gmcp_sent, player.gmcp_damage = set(), {}, {}
     player.writer = Writer()  # type: ignore[assignment]
     player.puppet = None
     player.reader = SimpleNamespace(feed_eof=lambda: None)
