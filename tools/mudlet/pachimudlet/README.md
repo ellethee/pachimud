@@ -6,10 +6,13 @@ la mappa usa i nomi `num`, `area`, `environment`), quindi funziona con ogni mond
 
 ## Cosa fa
 
-- **Barra in alto** con punti ferita, mana e movimento (tre barre), una riga col personaggio (nome, livello, monete, esperienza e quanta
-  ne manca al livello) e una riga con la stanza (nome, numero, zona, uscite).
+- **Barre sopra la riga di comando** con punti ferita, mana e movimento (tre barre), una riga col personaggio (nome, livello, monete,
+  esperienza e quanta ne manca al livello) e una riga con la stanza (nome, numero, zona, uscite). Stanno in un contenitore spostabile di Mudlet:
+  si trascina dal bordo, col tasto destro si aggancia a un altro bordo, si blocca o si riduce, e Mudlet ricorda la posizione. Agganciate in basso
+  si fermano prima dei pannelli a destra (come quelli dell'interfaccia di serie).
 - **Mappa automatica**: ogni stanza visitata entra nella mappa di Mudlet, con le uscite e il terreno. Una stanza nuova si mette accanto a
-  quella da cui arrivi, nella direzione dell'uscita presa; ogni zona e' un'area della mappa. Il pacchetto toglie il mapper generico di Mudlet (quello con `start mapping`, installato di serie in ogni
+  quella da cui arrivi, nella direzione dell'uscita presa; ogni zona e' un'area della mappa. Un profilo ha un solo widget della mappa: se c'e' l'interfaccia di serie di Mudlet (`mudlet-base-ui`)
+  la mappa si vede nella sua sezione MAP, altrimenti il pacchetto apre il suo widget. Il pacchetto toglie il mapper generico di Mudlet (quello con `start mapping`, installato di serie in ogni
   profilo): non serve e, alla prima apertura della mappa senza un prompt riconosciuto, scriverebbe «Prompt not auto-detected» e manderebbe `look`.
   Se un profilo lo rimette, viene tolto di nuovo all'installazione del pacchetto.
 - **Finestra "PachiMudLet"** (si aggancia a destra, si sposta con il mouse) con quattro sezioni: gruppo (`*` il capo, `(away)` chi e' in un'altra

@@ -49,10 +49,15 @@ local function widget(extra)
   function w:setStyleSheet() end
   function w:echo(text) self.text = text end
   function w:hide() self.hidden = true end
+  function w:type_delete() self.deleted = true end
   function w:setValue(cur, max, text) self.cur, self.max, self.text = cur, max, text end
   if extra then extra(w) end
   return w
 end
+Adjustable = { Container = { new = function(_, cfg) return widget() end } }
+local timers, mapwidget = {}, 0
+function tempTimer(_, fn) timers[#timers + 1] = fn end
+function openMapWidget() mapwidget = mapwidget + 1 end
 Geyser = {
   Container = { new = function(_, cfg) return widget() end },
   Label = { new = function(_, cfg) return widget() end },
@@ -84,6 +89,12 @@ check("neighbour", x .. "," .. y .. "," .. z, "1,2,2")
 
 -- ---- mappa ---------------------------------------------------------------------------------------
 load("20-mapper.lua")
+timers[1]()  -- un attimo dopo il caricamento: senza l'interfaccia di serie apre la mappa
+check("apre la mappa", mapwidget, 1)
+packages = { "echo", "mudlet-base-ui" }
+timers[1]()
+check("non la apre se c'e' l'interfaccia di serie", mapwidget, 1)
+packages = { "echo", "generic_mapper" }
 check("toglie il mapper generico", table.concat(uninstalled, ","), "generic_mapper")
 check("e lo dice", #cechoed, 1)
 packages = { "echo" }
@@ -122,7 +133,8 @@ gmcp.Char = {
 }
 load("30-ui.lua")
 local ui = pachimudlet.ui
-check("bordo in alto", border.top, ui.HEIGHT)
+local bars = ui.root
+check("le barre sono nel contenitore spostabile", bars ~= nil and not bars.deleted, true)
 check("hp", ui.hp.text, "HP 10/20")
 check("hp valore", ui.hp.cur, 10)
 check("mp con massimo 0 non divide per zero", ui.mp.max, 1)
@@ -188,9 +200,9 @@ panel.on_protocol("sysProtocolEnabled", "GMCP")
 check("GMCP riattivato: richieste ripetute", #sent, 5)
 
 ui.on_uninstall("sysUninstallPackage", "AltroPacchetto")
-check("altro pacchetto: la barra resta", border.top, ui.HEIGHT)
+check("altro pacchetto: le barre restano", bars.deleted, nil)
 ui.on_uninstall("sysUninstallPackage", "PachiMudLet")
-check("disinstallato: bordo restituito", border.top, 0)
+check("disinstallato: contenitore tolto (e con lui il bordo)", bars.deleted, true)
 panel.on_uninstall("sysUninstallPackage", "PachiMudLet")
 check("disinstallato: finestra nascosta", window.hidden, true)
 check("disinstallato: gestori tolti", next(handlers), nil)

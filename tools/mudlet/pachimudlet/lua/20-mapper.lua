@@ -26,6 +26,14 @@ M.retire_generic_mapper()
 registerNamedEventHandler("PachiMudLet", "retire_load", "sysLoadEvent", "pachimudlet.map.retire_generic_mapper")
 registerNamedEventHandler("PachiMudLet", "retire_install", "sysInstallPackage", "pachimudlet.map.retire_generic_mapper")
 
+--- Apre il widget della mappa, a meno che l'interfaccia di serie di Mudlet (`mudlet-base-ui`) non ne abbia gia' uno: un profilo ha un solo
+--- widget della mappa, e con due quello dell'interfaccia di serie resta vuoto. Si decide un attimo dopo il caricamento: in un profilo nuovo
+--- i pacchetti di serie arrivano dopo il nostro.
+function M.open_widget()
+  if openMapWidget and not table.contains(getPackages(), "mudlet-base-ui") then openMapWidget() end
+end
+tempTimer(1, M.open_widget)
+
 --- Numero dell'area con questo nome, creandola se serve.
 local function area_id(name)
   local known = getAreaTable()

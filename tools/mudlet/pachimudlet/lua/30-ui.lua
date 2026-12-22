@@ -1,4 +1,5 @@
--- PachiMudLet: barra in alto con punti ferita, mana, movimento, stato del personaggio e della stanza.
+-- PachiMudLet: barre con punti ferita, mana e movimento, righe di stato del personaggio e della stanza, sotto la riga di comando.
+-- Stanno in un contenitore spostabile di Mudlet (trascinalo dal bordo; menu col tasto destro: aggancia a un altro bordo, blocca, riduci).
 pachimudlet = pachimudlet or {}
 pachimudlet.ui = pachimudlet.ui or {}
 local M = pachimudlet.ui
@@ -28,16 +29,22 @@ local function make_line(name, y)
   return label
 end
 
---- Costruisce la barra una volta sola (un nuovo salvataggio dello script non la raddoppia).
+-- Il contenitore ha un bordo e un titolo oltre alle righe.
+M.FRAME = 22
+
+--- Costruisce le barre una volta sola (un nuovo salvataggio dello script non le raddoppia). Il contenitore e' agganciato al bordo in basso:
+--- Mudlet lascia lo spazio libero sotto la riga di comando; spostato altrove, Mudlet ricorda la posizione.
 function M.build()
   if M.root then return end
-  M.root = Geyser.Container:new({ name = "pachimudletTop", x = 0, y = 0, width = "100%", height = M.HEIGHT })
+  M.root = Adjustable.Container:new({
+    name = "pachimudletBars", titleText = "PachiMudLet", padding = 2, attached = "bottom",
+    x = 0, y = -(M.HEIGHT + M.FRAME), width = "100%", height = M.HEIGHT + M.FRAME,
+  })
   M.hp = make_gauge("pachimudletHp", "0%", "33%", "#a31515")
   M.mp = make_gauge("pachimudletMp", "33%", "34%", "#1f4fa8")
   M.mv = make_gauge("pachimudletMv", "67%", "33%", "#a88a1f")
   M.status = make_line("pachimudletStatus", M.GAUGE_HEIGHT)
   M.room = make_line("pachimudletRoom", M.GAUGE_HEIGHT + M.LINE_HEIGHT)
-  setBorderTop(M.HEIGHT)
 end
 
 --- Aggiorna una barra con un valore e il suo massimo.
@@ -67,6 +74,14 @@ function M.on_room()
   if line ~= "" then M.room:echo(line, TEXT_COLOR, "l") end
 end
 
+--- Le barre non finiscono sotto i pannelli agganciati a destra (l'interfaccia di serie di Mudlet): si adattano alla loro larghezza.
+--- Si chiama a profilo caricato, quando gli altri pannelli ci sono.
+function M.fit()
+  local right = Adjustable.Container.Attached and Adjustable.Container.Attached.right
+  if M.root and right and next(right) then M.root:connectToBorder("right") end
+end
+tempTimer(2, M.fit)
+
 --- Ridisegna tutto con quello che il server ha gia' mandato (dopo un'installazione a gioco aperto).
 function M.refresh()
   M.on_vitals()
@@ -81,8 +96,8 @@ M.HANDLERS = { "vitals", "status", "room", "map", "retire_load", "retire_install
 function M.on_uninstall(_, package)
   if package ~= "PachiMudLet" or not M.root then return end
   for _, name in ipairs(M.HANDLERS) do deregisterNamedHandler("PachiMudLet", name) end
+  M.root:type_delete()
   M.root:hide()
-  setBorderTop(0)
   M.root = nil
 end
 
@@ -92,5 +107,4 @@ registerNamedEventHandler("PachiMudLet", "status", "gmcp.Char.Status", "pachimud
 registerNamedEventHandler("PachiMudLet", "room", "gmcp.Room.Info", "pachimudlet.ui.on_room")
 registerNamedEventHandler("PachiMudLet", "uninstall", "sysUninstallPackage", "pachimudlet.ui.on_uninstall")
 M.refresh()
-cecho("<green>[PachiMudLet]<r> caricato: barra e mappa si riempiono con il GMCP del gioco.\n")
-if openMapWidget then openMapWidget() end
+cecho("<green>[PachiMudLet]<r> caricato: barre e mappa si riempiono con il GMCP del gioco.\n")
