@@ -107,6 +107,15 @@ def test_fire_colpisce_in_una_stanza_vicina_e_il_mob_corre_verso_chi_ha_sparato(
     assert "fight.ranged.hit_you" in said
 
 
+def test_la_destrezza_del_bersaglio_pesa_come_in_mischia(scene: Any, monkeypatch: Any) -> None:
+    """La CA va in decimi e la Destrezza (`dex_defensive`, anch'essa in decimi) si somma prima di dividere per 10, come in `hit_or_miss`."""
+    orc = scene.orc
+    orc.armor_class, orc.dexterity = 10, 20  # CA 100 e -40 dalla tabella: (100 - 40) / 10 = 6
+    monkeypatch.setattr(ranged, "randint", lambda lo, hi: 10)
+    monkeypatch.setattr(ranged, "_range_thac", lambda *a: 15)  # 15 - 10 = 5 non supera 6: colpito (col vecchio calcolo, 10 - 40 = -30, mancato)
+    assert ranged.range_hit(scene.ch, orc, 1, arrow(), Direction.NORTH, 10)
+
+
 def test_fire_che_manca_va_oltre_e_il_proiettile_si_spezza(scene: Any, monkeypatch: Any) -> None:
     ch, orc, b, said = scene.ch, scene.orc, scene.b, scene.said
     monkeypatch.setattr(ranged, "randint", lambda lo, hi: 1)  # il d20 fa 1: manca; il tiro per spezzarsi fa 1: si spezza

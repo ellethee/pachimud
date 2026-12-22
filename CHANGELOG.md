@@ -248,6 +248,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Corretto
 
+- **Destrezza in difesa in mischia**: `hit_or_miss` toglieva `dex_defensive` dalla CA della vittima invece di sommarlo. La tabella e' negativa per chi e' agile (il commento dice «negativo = piu' difficile da colpire»), quindi una Destrezza alta rendeva piu' facile colpire in mischia. Ora si somma. Anche `range_hit` (`ranged.py`) divideva la CA per 10 prima di sommare la Destrezza, che e' in decimi: pesava dieci volte di piu' che in mischia (una Destrezza alta bastava a non farsi mai colpire). Ora somma prima e divide dopo, come `hit_or_miss`. Cambia l'equilibrio dei combattimenti: chi e' agile si difende meglio. Test: `tests/test_combat.py::test_la_destrezza_alta_rende_piu_difficile_da_colpire`, `tests/test_ranged.py::test_la_destrezza_del_bersaglio_pesa_come_in_mischia`.
 - `attribute`/`stat` mostravano il bonus Forza di una tabella ROM a parte, diversa da `str_tohit`/`str_todam` che applica il combattimento (Forza 19:
   +5 al danno mostrato, +7 applicato). Ora leggono le stesse tabelle.
 - Un oggetto di zona con vnum 0, 10, 11, 12, 20, 30, 32 o 33, salvato in un inventario o in una stanza, tornava come un oggetto creato

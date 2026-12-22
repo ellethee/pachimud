@@ -246,10 +246,10 @@ def range_hit(ch: Creature, target: Creature, rng: int, missile: Object, directi
     Forza) e danno dei dadi del proiettile (per un'arma lanciata, il triplo). Ritorna se ha colpito."""
     thac = _range_thac(ch, target, rng, rng_max)
     die = randint(1, 20)
-    ac = int(combat.armor_class(target) / 10)
+    ac = combat.armor_class(target)  # in decimi, come `hit_or_miss`: la Destrezza (anch'essa in decimi) si somma prima di dividere
     if combat.awake(target) and target.dexterity:
         ac += combat.tables(target).defensive(target.dexterity)
-    ac = max(-10, ac)
+    ac = max(-10, int(ac / 10))
     key = DIRECTION_WORDS[direction.opposite] if rng > 0 and direction is not None else None
     name = missile.short_description
     if die < 20 and (die == 1 or thac - die > ac):  # mancato

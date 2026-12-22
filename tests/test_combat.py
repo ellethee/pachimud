@@ -49,6 +49,17 @@ def test_chi_dorme_viene_sempre_colpito_e_prende_piu_danno(fake_world: Any) -> N
     assert weapon_damage(a, mob(world, room), None) == 1
 
 
+def test_la_destrezza_alta_rende_piu_difficile_da_colpire(fake_world: Any, monkeypatch: Any) -> None:
+    """`dex_defensive` e' negativa per chi e' agile: abbassa la CA della vittima, quindi il colpo manca (e viceversa)."""
+    world, room, _ = fake_world
+    monkeypatch.setattr(combat, "randint", lambda *a: 10)
+    monkeypatch.setattr(combat, "tables", lambda c: NS(defensive=lambda dex: {25: -60, 3: 60}[dex]))
+    a = mob(world, room, thac0=20)
+    agile, goffo = mob(world, room, armor_class=10, dexterity=25), mob(world, room, armor_class=10, dexterity=3)
+    assert not hit_or_miss(a, agile)  # CA (100 - 60) / 10 = 4: 20 - 10 > 4
+    assert hit_or_miss(a, goffo)  # CA (100 + 60) / 10 = 16
+
+
 def test_arma_e_forza(fake_world: Any) -> None:
     world, room, _ = fake_world
     sword = Object(WeaponProto(vnum=1, keywords="spada", short_description="s", long_description="l", object_type="WEAPON",

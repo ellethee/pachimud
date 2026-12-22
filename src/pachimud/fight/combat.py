@@ -179,7 +179,7 @@ def hit_or_miss(ch: Creature, victim: Creature, hitroll: int = 0) -> bool:
     d = randint(1, 20)
     ac = armor_class(victim)
     if awake(victim) and victim.dexterity:
-        ac -= tables(victim).defensive(victim.dexterity)
+        ac += tables(victim).defensive(victim.dexterity)  # la tabella e' negativa per chi e' agile: abbassa la CA
     ac = max(-10, int(ac / 10))
     return not (d < 20 and awake(victim) and (d == 1 or thac0(ch, victim) - hitroll - d > ac))
 
