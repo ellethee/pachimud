@@ -42,7 +42,7 @@ class CharStatus(GMCPBaseModel):
     max_level: int = Field(default=0, description="Livello piu' alto raggiunto in una classe (con piu' classi)")
     gold: int = Field(default=0, description="Monete d'oro possedute")
     xp: int = Field(default=0, description="Esperienza attuale")
-    next_xp: int = Field(default=0, description="Esperienza necessaria per il livello successivo")
+    next_xp: int = Field(default=0, description="Esperienza che manca al livello successivo (negativa se l'ha gia' superata: si sale in gilda; 0 senza classe o al massimo)")
     position: str = Field(default="standing", description="Postura in minuscolo: standing, sitting, resting, sleeping, fighting, mounted...")
     alignment: int = Field(default=0, description="Allineamento, da -1000 (malvagio) a 1000 (buono)")
     armor_class: int = Field(default=100, description="Classe d'armatura: piu' e' bassa, piu' si e' protetti (100 = nudo)")

@@ -54,10 +54,11 @@ class BaseClass:
     rent_max_items: int | None = None
 
     def exp_to_next_level(self, level: int, experience: int) -> int:
-        """Esperienza che manca al livello successivo; 0 al livello massimo o senza tabella."""
+        """Esperienza che manca al livello successivo: negativa se l'ha gia' superata (si continua a guadagnare finche'
+        non si fa `gain` in gilda, fino a un punto sotto il livello dopo, vedi `leveling.gain_exp`); 0 al livello massimo o senza tabella."""
         if level + 1 >= len(self.exp_per_level):
             return 0
-        return max(0, self.exp_per_level[level + 1] - experience)
+        return self.exp_per_level[level + 1] - experience
 
     @classmethod
     def load_from_yaml(cls, path: str | Path) -> Self:

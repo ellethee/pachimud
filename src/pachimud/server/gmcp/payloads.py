@@ -82,7 +82,7 @@ def damage_bonus(ch: "Creature") -> int:
 
 
 def char_status(character: "Character") -> schemas.CharStatus:
-    """`Char.Status`; `next_xp` e' l'esperienza che manca al livello successivo (0 senza classe o al massimo)."""
+    """`Char.Status`; `next_xp` e' l'esperienza che manca al livello successivo (negativa se l'ha gia' superata, 0 senza classe o al massimo)."""
     cls = character.player_class
     return schemas.CharStatus(
         next_xp=cls.exp_to_next_level(character.level, character.experience) if cls else 0,

@@ -86,6 +86,8 @@ check("status", logic.status_line({ name = "Ada", level = 5, gold = 120, xp = 90
   "Ada  Lv 5  120 gold  XP 900 (next 100)")
 check("status senza next", logic.status_line({ name = "Ada", level = 5, gold = 0, xp = 0, next_xp = 0 }),
   "Ada  Lv 5  0 gold  XP 0")
+check("status con esperienza oltre il livello", logic.status_line({ name = "Ada", level = 5, gold = 0, xp = 110, next_xp = -10 }),
+  "Ada  Lv 5  0 gold  XP 110 (next -10)")
 check("room", logic.room_line({ name = "Piazza", num = 3001, area = "Inizio", exits = { s = 3002, n = 3003 } }),
   "Piazza [3001]  |  Inizio  |  exits: n s")
 check("room senza uscite", logic.room_line({ name = "Cella", num = 1, area = "", exits = {} }),

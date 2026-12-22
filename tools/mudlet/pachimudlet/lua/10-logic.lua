@@ -46,7 +46,7 @@ function M.status_line(status)
   if type(status) ~= "table" then return "" end
   local line = string.format("%s  Lv %d  %s gold  XP %s",
     tostring(status.name or "?"), M.number(status.level), tostring(status.gold or 0), tostring(status.xp or 0))
-  if M.number(status.next_xp) > 0 then
+  if M.number(status.next_xp) ~= 0 then
     line = line .. string.format(" (next %d)", M.number(status.next_xp))
   end
   return line

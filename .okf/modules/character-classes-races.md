@@ -22,7 +22,7 @@ si comporta come quelle di serie. Estendere: `docs/contenuti.md`, `docs/estender
 | file | ruolo | simboli |
 |---|---|---|
 | `character/classes/schema/loader_class.py` | schema Pydantic del YAML di classe | `LoaderClass`, `HpGain`, `StartHp`, `ClassMana`, `LevelLoss`, `ClassAttacks`, `ClassFaith`, `ClassTitle` |
-| `character/classes/base_class.py` | dataclass della classe | `BaseClass` (`exp_per_level`, `titles`, `thac0`, `saving_throws`, `abilities`, `magic_order`, `cast_order`, `variant`, `start_alignment`, `affects`...) , `from_loader`, `exp_to_next_level` |
+| `character/classes/base_class.py` | dataclass della classe | `BaseClass` (`exp_per_level`, `titles`, `thac0`, `saving_throws`, `abilities`, `magic_order`, `cast_order`, `variant`, `start_alignment`, `affects`...) , `from_loader`, `exp_to_next_level` (negative past the threshold) |
 | `character/classes/manager.py` | `ClassManager.load_classes` -> `srv.class_manager.classes` | una classe `disabled` rimuove quella gia' definita |
 | `character/classes/abilities.py` | elenco e helper delle capacita' | `ABILITIES`, `has_ability`, `ability_level`, `only_ability`, `levels_with`, `best_magic_class`, `cast_rank`, `MEMORIZE_REFUSALS`, `OUTDOOR_SKILLS` |
 | `character/classes/overlay.py` | fette che una classe porta a razze e skill | `load_class_overlays`, `apply_race_overlay`, `apply_skill_overlay` |

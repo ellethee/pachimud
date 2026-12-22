@@ -45,6 +45,8 @@ def test_gain_exp_is_split_doubled_at_level_one_and_capped_by_the_guild() -> Non
     c.experience = 999
     gain_exp(c, 10000)  # supera il livello 2 e oltre: si ferma un punto prima del livello 3
     assert c.experience == 2500 - 1 and "leveling.go_to_guild" in said
+    # all'esperienza che avanza oltre il livello 2 manca un numero negativo: arriva fino a "quasi due livelli" in gilda
+    assert c.class_defs["warrior"].exp_to_next_level(1, c.experience) == 1000 - (2500 - 1)
 
 
 def test_advance_level_in_the_guild(monkeypatch) -> None:

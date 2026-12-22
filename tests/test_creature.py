@@ -89,7 +89,9 @@ def test_exp_to_next_level_from_class_tables() -> None:
         cls = BaseClass.load_from_yaml(stock_class_files()[name])
         assert len(cls.exp_per_level) == 61 and cls.exp_per_level[0] == 0
         assert cls.exp_to_next_level(1, 0) == cls.exp_per_level[2]
-        assert cls.exp_to_next_level(1, 10**9) == 0 and cls.exp_to_next_level(60, 0) == 0
+        assert cls.exp_to_next_level(60, 0) == 0
+        # oltre la soglia manca un numero negativo (come in `score` di LeU): non si ferma a zero
+        assert cls.exp_to_next_level(1, cls.exp_per_level[2] + 10) == -10
 
 
 def test_die_player_respawns_and_mob_leaves_room(fake_world) -> None:

@@ -35,6 +35,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Cambiato
 
+- **Esperienza al prossimo livello negativa**: `score`, il prompt `%x`, `Char.Status.next_xp` e la riga di stato di PachiMudLet mostrano la differenza grezza, come LeU: dopo aver superato la soglia del livello successivo l'esperienza continua ad accumularsi (fino a un punto sotto il livello dopo, come prima) e quella che «manca» va in negativo, invece di restare a 0 (`BaseClass.exp_to_next_level`). Resta 0 senza classe o al livello massimo. `Char.Vitals.nl` resta limitato a 0-100.
 - **GMCP, incompatibile**: `Room.Info` usa i nomi dei MUD IRE (`num`, `area`, `environment`, `details`, `exits`, nuovo `doors`) al posto di `vnum`, `zone`,
   `terrain`; le porte segrete chiuse non compaiono piu' in `exits` (come nel testo della stanza). `Char.Status` aggiunge `max_level`, `position`,
   `alignment`, `armor_class`, `hitroll`, `damroll`, `hunger`, `thirst`, `drunk`. Nuovo `Core.Goodbye` (una frase nella lingua del giocatore, come lo standard IRE) prima di chiudere la connessione; `Core.Ping` risponde e `Core.KeepAlive` si accetta; il router accetta un corpo scalare (arriva come `{"value": ...}`).

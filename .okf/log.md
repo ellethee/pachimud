@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: `BaseClass.exp_to_next_level` no longer clamps at 0: `score`, prompt `%x`, `Char.Status.next_xp` and the Mudlet status line show the raw difference (negative once the next level's threshold is passed, as LeU does); accumulation cap in `leveling.gain_exp` unchanged (modules/character-classes-races.md, server-gmcp.md).
 * **Update**: Mudlet package: `lua/05-compat.lua` defines `Geyser.Label:setAccessibleName/setAccessibleRole` as no-ops when Mudlet lacks them (latest `mudlet-base-ui` needs them; with Mudlet 5.0.1 its gauges stopped at one unlabeled block); reproduced and checked in a real Mudlet.
 * **Update**: Mudlet package: gauges in a movable `Adjustable.Container` attached to the bottom border (above nothing but the command line, width fitted to right-hand panels), map widget opened only without `mudlet-base-ui` (one map widget per profile); screenshots taken with Qt's `vnc` platform.
 * **Update**: `Char.Defences`/`Char.Afflictions` now in the IRE form (bare `{name, desc}` list, `Remove` with names; `send_list(ire=...)`); Mudlet package retires Mudlet's generic mapper (it printed "Prompt not auto-detected" and sent `look` when the map opened); package tried in a real Mudlet (modules/server-gmcp.md).
