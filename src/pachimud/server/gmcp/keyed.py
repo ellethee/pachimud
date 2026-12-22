@@ -24,20 +24,29 @@ def diff(old: Rows, new: Rows) -> tuple[list[dict[str, Any]], list[dict[str, Any
 
 def send_list(
     player: Player, package: str, rows: Rows, *, key: str | None = None, head: dict[str, Any] | None = None,
-    list_field: str = "items", row_field: str | None = "item", force: bool = False,
+    list_field: str = "items", row_field: str | None = "item", ire: str | None = None, force: bool = False,
 ) -> None:
     """Manda a `player` la lista `rows` di `package`: tutta (`List`) se non l'ha mai avuta o con `force` (una richiesta del client, che
     la riceve anche se non l'ha chiesta con `Core.Supports.*`), altrimenti solo cio' che e' cambiato.
     `head` sono i campi in piu' di ogni messaggio (`location`); `list_field` e' il campo di `List` con le righe; `row_field` e' quello di
-    `Add`/`Update`/`Remove` con la riga (`None`: il messaggio e' la riga stessa). `key` distingue piu' liste dello stesso pacchetto."""
+    `Add`/`Update`/`Remove` con la riga (`None`: il messaggio e' la riga stessa). `key` distingue piu' liste dello stesso pacchetto.
+    `ire` e' il campo che dice chi e' la riga (`name`) nella forma dello standard IRE (`Char.Defences`): `List` e' la lista nuda, non c'e' `Update`
+    (una riga cambiata si rimanda con `Add`) e `Remove` e' la lista dei nomi tolti."""
     key = key or package
     head = head or {}
     old = player.gmcp_sent.get(key)
     player.gmcp_sent[key] = rows
     if old is None or force:
-        player.send_gmcp(f"{package}.List", {**head, list_field: list(rows.values())}, force=force)
+        player.send_gmcp(f"{package}.List", list(rows.values()) if ire else {**head, list_field: list(rows.values())}, force=force)
         return
     for name, changed in zip(("Add", "Update", "Remove"), diff(old, rows)):
+        if ire:
+            if name == "Remove" and changed:
+                player.send_gmcp(f"{package}.Remove", [row[ire] for row in changed])
+            elif changed:
+                for row in changed:
+                    player.send_gmcp(f"{package}.Add", row)
+            continue
         for row in changed:
             player.send_gmcp(f"{package}.{name}", {**head, row_field: row} if row_field else row)
 

@@ -75,7 +75,7 @@ function M.refresh()
 end
 
 -- Nomi con cui questo pacchetto registra i suoi gestori degli eventi (ui.lua e mapper.lua).
-M.HANDLERS = { "vitals", "status", "room", "map", "uninstall" }
+M.HANDLERS = { "vitals", "status", "room", "map", "retire_load", "retire_install", "uninstall" }
 
 --- Evento `sysUninstallPackage`: toglie la barra e i gestori, e restituisce lo spazio alla finestra.
 function M.on_uninstall(_, package)

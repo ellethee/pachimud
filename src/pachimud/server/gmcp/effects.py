@@ -4,9 +4,10 @@
 minuscolo (`sanctuary`), `name` il nome della magia che lo mette nella lingua del giocatore, `expiring` e' vero all'ultimo tick. I tick rimasti non
 si mandano: cambierebbero a ogni tick.
 
-`Char.Defences` (le difese: `sanctuary`, `bless`...) e `Char.Afflictions` (i malanni: `blindness`, `curse`...) sono gli stessi effetti divisi in due, con la
-stessa forma: un effetto e' un malanno se la magia che lo mette e' violenta (`violent` nel file della skill), una difesa se no. Un effetto che nessuna magia
-mette (il veleno di un morso) sta solo in `Char.Effects`."""
+`Char.Defences` (le difese: `sanctuary`, `bless`...) e `Char.Afflictions` (i malanni: `blindness`, `curse`...) sono gli stessi effetti divisi in due, nella
+forma dello standard IRE: `List` e' la lista nuda di `{name, desc}` (`name` e' l'id, `desc` il nome nella lingua del giocatore), `Add` una riga, `Remove` la
+lista dei `name` tolti, niente `Update` (una riga cambiata si rimanda con `Add`). Un effetto e' un malanno se la magia che lo mette e' violenta (`violent`
+nel file della skill), una difesa se no. Un effetto che nessuna magia mette (il veleno di un morso) sta solo in `Char.Effects`."""
 
 from __future__ import annotations
 
@@ -37,6 +38,11 @@ def effect_rows(player: Player, kind: str | None = None) -> Rows:
     return rows
 
 
+def ire_rows(rows: Rows) -> Rows:
+    """Le righe di `effect_rows` nella forma IRE: `{name: id, desc: nome nella lingua del giocatore}`."""
+    return {eid: {"name": eid, "desc": row["name"]} for eid, row in rows.items()}
+
+
 def send_effects(player: Player, force: bool = False) -> None:
     """`Char.Effects`: la lista o la differenza dall'ultima volta."""
     send_list(player, "Char.Effects", effect_rows(player), list_field="effects", row_field=None, force=force)
@@ -44,12 +50,12 @@ def send_effects(player: Player, force: bool = False) -> None:
 
 def send_defences(player: Player, force: bool = False) -> None:
     """`Char.Defences`: come `send_effects`, solo le difese."""
-    send_list(player, "Char.Defences", effect_rows(player, GOOD), list_field="defences", row_field=None, force=force)
+    send_list(player, "Char.Defences", ire_rows(effect_rows(player, GOOD)), ire="name", force=force)
 
 
 def send_afflictions(player: Player, force: bool = False) -> None:
     """`Char.Afflictions`: come `send_effects`, solo i malanni."""
-    send_list(player, "Char.Afflictions", effect_rows(player, BAD), list_field="afflictions", row_field=None, force=force)
+    send_list(player, "Char.Afflictions", ire_rows(effect_rows(player, BAD)), ire="name", force=force)
 
 
 LISTS["Char.Effects"], LISTS["Char.Defences"], LISTS["Char.Afflictions"] = send_effects, send_defences, send_afflictions

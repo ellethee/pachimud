@@ -9,7 +9,9 @@ la mappa usa i nomi `num`, `area`, `environment`), quindi funziona con ogni mond
 - **Barra in alto** con punti ferita, mana e movimento (tre barre), una riga col personaggio (nome, livello, monete, esperienza e quanta
   ne manca al livello) e una riga con la stanza (nome, numero, zona, uscite).
 - **Mappa automatica**: ogni stanza visitata entra nella mappa di Mudlet, con le uscite e il terreno. Una stanza nuova si mette accanto a
-  quella da cui arrivi, nella direzione dell'uscita presa; ogni zona e' un'area della mappa.
+  quella da cui arrivi, nella direzione dell'uscita presa; ogni zona e' un'area della mappa. Il pacchetto toglie il mapper generico di Mudlet (quello con `start mapping`, installato di serie in ogni
+  profilo): non serve e, alla prima apertura della mappa senza un prompt riconosciuto, scriverebbe «Prompt not auto-detected» e manderebbe `look`.
+  Se un profilo lo rimette, viene tolto di nuovo all'installazione del pacchetto.
 - **Finestra "PachiMudLet"** (si aggancia a destra, si sposta con il mouse) con quattro sezioni: gruppo (`*` il capo, `(away)` chi e' in un'altra
   stanza), effetti attivi (`!` quello che sta per finire), equipaggiamento (solo gli slot occupati) e inventario (con la condizione di armi
   e armature). Una sezione vuota non compare. Il pannello chiede da solo al server i pacchetti che gli servono (`Core.Supports.Add`) e li

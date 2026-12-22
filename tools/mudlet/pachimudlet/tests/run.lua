@@ -27,6 +27,10 @@ end
 function getAreaTable() return areas end
 function addAreaName(name) next_area = next_area + 1; areas[name] = next_area; return next_area end
 function updateMap() end
+local packages, uninstalled = { "echo", "generic_mapper" }, {}
+function getPackages() return packages end
+function uninstallPackage(name) uninstalled[#uninstalled + 1] = name end
+function table.contains(list, value) for _, item in ipairs(list) do if item == value then return true end end return false end
 function centerview(id) rooms.centered = id end
 function setBorderTop(px) border.top = px end
 function cecho(text) cechoed[#cechoed + 1] = text end
@@ -80,6 +84,12 @@ check("neighbour", x .. "," .. y .. "," .. z, "1,2,2")
 
 -- ---- mappa ---------------------------------------------------------------------------------------
 load("20-mapper.lua")
+check("toglie il mapper generico", table.concat(uninstalled, ","), "generic_mapper")
+check("e lo dice", #cechoed, 1)
+packages = { "echo" }
+pachimudlet.map.retire_generic_mapper()
+check("senza mapper generico non fa nulla", #uninstalled, 1)
+cechoed = {}
 local function enter(info) gmcp.Room = { Info = info }; pachimudlet.map.on_room() end
 
 enter({ num = 1, name = "Piazza", area = "Inizio", environment = "city", exits = { n = 2 } })

@@ -13,6 +13,19 @@ M.last = M.last or nil
 -- Uscite verso stanze che non esistono ancora: waiting[destinazione] = { { from, direzione }, ... }.
 M.waiting = M.waiting or {}
 
+--- Toglie il mapper generico di Mudlet (c'e' di serie in ogni profilo): questo pacchetto disegna la mappa da solo, e quello, appena si apre la
+--- mappa e non ha un prompt, scrive "Prompt not auto-detected", manda `look` e mostra la sua guida. Si prova subito, a profilo caricato (i
+--- pacchetti di serie possono arrivare dopo il nostro) e a ogni pacchetto installato (il profilo puo' rimetterlo).
+function M.retire_generic_mapper()
+  if table.contains(getPackages(), "generic_mapper") then
+    uninstallPackage("generic_mapper")
+    cecho("<green>[PachiMudLet]<r> tolto il mapper generico di Mudlet: la mappa si disegna da sola, non serve «start mapping».\n")
+  end
+end
+M.retire_generic_mapper()
+registerNamedEventHandler("PachiMudLet", "retire_load", "sysLoadEvent", "pachimudlet.map.retire_generic_mapper")
+registerNamedEventHandler("PachiMudLet", "retire_install", "sysInstallPackage", "pachimudlet.map.retire_generic_mapper")
+
 --- Numero dell'area con questo nome, creandola se serve.
 local function area_id(name)
   local known = getAreaTable()

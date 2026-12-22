@@ -139,10 +139,10 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 ### Aggiunto
 
 - GMCP: `Comm.Channel.Enable` (il client riaccende un canale spento) e `Comm.Channel.Players` (chi e' collegato e su quali canali), `enabled` in `Comm.Channel.List`;
-  `Char.Defences` e `Char.Afflictions` (gli effetti divisi per la magia che li mette, violenta o no). `SkillManager.affect_skill` ricorda le risposte.
+  `Char.Defences` e `Char.Afflictions` nella forma dello standard IRE (lista nuda di `{name, desc}`, `Remove` con i nomi; gli effetti divisi per la magia che li mette, violenta o no). `SkillManager.affect_skill` ricorda le risposte.
 - `tools/mudlet/pachimudlet/`: pacchetto di Mudlet per i giochi basati su PachiMud (barra con punti ferita, mana e movimento, righe di
   personaggio e stanza, mappa automatica da `Room.Info`, finestra con gruppo, effetti, equipaggiamento e inventario da `Group.List`,
-  `Char.Effects`, `Char.Equipment`, `Char.Items`). Usa solo pacchetti GMCP generici; `build.py` genera il `.mpackage` dai sorgenti Lua. Non e' nel wheel e non e' ancora provato dentro Mudlet.
+  `Char.Effects`, `Char.Equipment`, `Char.Items`). Usa solo pacchetti GMCP generici; `build.py` genera il `.mpackage` dai sorgenti Lua. Non e' nel wheel. Provato in un Mudlet vero (profilo di prova, server di prova): barre, mappa su tre stanze, equipaggiamento e inventario. Toglie da solo il mapper generico di Mudlet, che altrimenti alla prima apertura della mappa scrive «Prompt not auto-detected» e manda `look`.
 - `definitions/tables/balance.yaml`: i numeri di bilanciamento che stavano in Python (peso trasportabile per Forza, costo di movimento per
   terreno, commissioni della banca, tiro salvezza degli oggetti, memorizzazione, benedizioni, armatura del golem). Un mondo cambia solo le
   sezioni che scrive; `validate` controlla i nomi.

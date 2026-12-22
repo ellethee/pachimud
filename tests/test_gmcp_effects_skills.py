@@ -61,12 +61,16 @@ def test_difese_e_malanni_dividono_gli_effetti_secondo_la_magia_che_li_mette() -
     player.gmcp_supports = {"char.defences", "char.afflictions"}
     ch.affects.update({"BLESS": 5, "BLIND": 2, "POISON": 9})  # il veleno non ha una magia: solo in Char.Effects
     sync(player)
-    assert sent == [("Char.Defences.List", {"defences": [{"id": "bless", "name": "benedizione", "expiring": False}]}),
-                    ("Char.Afflictions.List", {"afflictions": [{"id": "blind", "name": "blind", "expiring": False}]})]
+    assert sent == [("Char.Defences.List", [{"name": "bless", "desc": "benedizione"}]),
+                    ("Char.Afflictions.List", [{"name": "blind", "desc": "blind"}])]
     sent.clear()
     del ch.affects["BLIND"]
     sync(player)
-    assert sent == [("Char.Afflictions.Remove", {"id": "blind", "name": "blind", "expiring": False})]
+    assert sent == [("Char.Afflictions.Remove", ["blind"])]
+    sent.clear()
+    ch.affects["BLIND"] = 2
+    sync(player)
+    assert sent == [("Char.Afflictions.Add", {"name": "blind", "desc": "blind"})]
     sent.clear()
     assert asyncio.run(gmcp_router.dispatch("Char.Defences.Get", None, player))
     assert asyncio.run(gmcp_router.dispatch("Char.Afflictions.Get", None, player))
