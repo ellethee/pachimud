@@ -76,12 +76,12 @@ manda a chi lo ha chiesto, solo se cambia, e `<Nome.Pacchetto>.Get` lo rimanda s
 
 | Pacchetto | Campi | Note |
 |---|---|---|
-| `Clan.War` | `in_corso, stato, clan, avversario, punti, punti_avversario, minuti` | estensione `clanwar` (formato di PachiMud, non verificato col client): la guerra del clan del giocatore; `stato` `nessuna`, `offerta`, `programmata` o `attiva`; `minuti` all'inizio (programmata) o alla fine (attiva) |
-| `Clan.Joust` | `in_corso, fase, arena, clan, avversario, punti, punti_avversario, in_piedi, in_piedi_avversario, minuti` | estensione `joust` (formato di PachiMud, non verificato col client): la giostra del clan del giocatore; `fase` `nessuna`, `offerta`, `preparazione` o `combattimento`; `in_piedi` chi non e' eliminato nelle due squadre |
-| `Wild.Info` | `stanza_in_wild` (0/1), `settore`, `numero` | in wilderness: `settore` e' il quadrato di 10 x 10 celle del blocco (1-25, per righe) e `numero` la cella al suo interno (1-100, per righe), come si deduce dal client; fuori dalla wild tutti 0 (`docs/wild.md`) |
-| `Invasion.Info` | `zona_invasa, minuti_inizio, prox_invasione, imminente, ora_inizio_tra, ora_inizio_e` | invasione in corso o in preavviso (`docs/invasioni.md`); si rimanda anche su `Invasion.Info.Get`; fuori da un'invasione `nessuna`, 0, `nessuna`, 0, 0, `""`; significato dei campi dedotto dai nomi |
+| `Clan.War` | `active, state, clan?, opponent?, score?, opponent_score?, minutes?` | estensione `clanwar` (formato di PachiMud, non verificato col client): la guerra del clan del giocatore; `state` e' `none`, `offer`, `scheduled` o `active`; `clan` e' la sigla come in `Char.Info`; il resto c'e' solo in una guerra; `minutes` all'inizio (`scheduled`) o alla fine (`active`) |
+| `Clan.Joust` | `active, stage, clan?, arena?, opponent?, score?, opponent_score?, standing?, opponent_standing?, minutes?` | estensione `joust` (formato di PachiMud, non verificato col client): la giostra del clan del giocatore; `stage` e' `none`, `offer`, `prepare` o `fight`; `standing` chi non e' eliminato nelle due squadre; il resto c'e' solo in una giostra |
+| `Wild.Info` | `in_wild`, `sector?`, `cell?` | in wilderness: `sector` e' il quadrato di 10 x 10 celle del blocco (1-25, per righe) e `cell` la cella al suo interno (1-100, per righe), come si deduce dal client; fuori dalla wild solo `in_wild: false` (`docs/wild.md`) |
+| `Invasion.Info` | `active`, `upcoming` | `active` e' l'invasione in corso `{id, name, elapsed}` (minuti da quando dura), `upcoming` quella in preavviso `{id, name, starts_in, at}` (minuti all'inizio, `HH:MM`); ciascuna `null` se non c'e' (`docs/invasioni.md`); si rimanda anche su `Invasion.Info.Get` |
 
-I formati sono quelli di PachiMud (non verificati con un client); campi e parole sono ancora in italiano e si rivedono con il set generico.
+I formati sono quelli di PachiMud (non verificati con un client): id in inglese, booleani veri, niente parole italiane; i campi senza valore sono omessi.
 
 ### Non fatto
 

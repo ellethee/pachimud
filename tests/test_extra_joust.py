@@ -71,11 +71,11 @@ def _started(c: dict[str, Any], size: int = 2) -> Any:
 
 def test_pacchetto_gmcp_clan_joust(clans: dict[str, Any]) -> None:
     pg = clans["pg"]
-    assert joust.gmcp_info(NS(character=pg["Ada"]))["fase"] == "nessuna"
+    assert joust.gmcp_info(NS(character=pg["Ada"]))["stage"] == "none"
     _started(clans)
     data = joust.gmcp_info(NS(character=pg["Ada"]))
-    assert (data["fase"], data["arena"], data["clan"], data["avversario"], data["in_piedi"], data["in_piedi_avversario"], data["in_corso"]) == (
-        "preparazione", "Il Foro", "AA", "BB", 2, 2, 0)
+    assert (data["stage"], data["arena"], data["clan"], data["opponent"], data["standing"], data["opponent_standing"], data["active"]) == (
+        "prepare", "Il Foro", "aa", "bb", 2, 2, False)
 
 
 def test_schema_rifiuta_campi_sconosciuti_e_dimensione_zero() -> None:
@@ -223,11 +223,3 @@ def test_il_nucleo_chiede_alle_regole_death_save_prima_di_far_morire(clans: dict
     j = _started(clans)
     j.stage = "fight"
     assert saved_by_room(cy, ada) is True and "Cy" in j.fallen
-
-
-def test_le_fasi_del_pacchetto_gmcp_vengono_dalla_tabella(clans: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
-    """`Clan.Joust.fase` legge le parole da `tables/joust.yaml` (`gmcp_stages`)."""
-    balance = joust.balance  # quella del servizio: altri test ricaricano i moduli dell'estensione
-    assert set(balance.gmcp_stages) == {"none", "offer", "prepare", "fight"}
-    monkeypatch.setitem(balance.gmcp_stages, "none", "none")
-    assert joust.gmcp_info(NS(character=clans["pg"]["Ada"]))["fase"] == "none"

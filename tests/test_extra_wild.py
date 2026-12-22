@@ -103,11 +103,11 @@ def test_link_and_map(wild: Any) -> None:
 
 
 def test_wild_info_sectors(wild: Any) -> None:
-    assert gmcp_info(wild.rooms[700101]) == {"stanza_in_wild": 1, "settore": 1, "numero": 12}
+    assert gmcp_info(wild.rooms[700101]) == {"in_wild": True, "sector": 1, "cell": 12}
     big = LoaderWildBlock.model_validate({**MODEL, "block": 8, "rows": ["." * 25] * 12, "links": []})
     block = WildBlock(big, wild.zone, wild.manager)
     assert block.info(0, 0) == (1, 1) and block.info(24, 11) == (6, 15) and block.info(10, 10) == (5, 1)
-    assert gmcp_info(NS(ext={})) == {"stanza_in_wild": 0, "settore": 0, "numero": 0}
+    assert gmcp_info(NS(ext={})) == {"in_wild": False}
 
 
 def test_show_has_the_map(wild: Any, world: Any) -> None:  # noqa: F811

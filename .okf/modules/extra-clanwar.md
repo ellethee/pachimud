@@ -45,4 +45,4 @@ Tabella `clan_war` (`ClanWar`): `id`, `host`, `guest` (indicizzati), `state`, `d
 `/features/clanwar.md`, `/modules/extra-joust.md`, `/modules/config.md`, `/modules/fight.md`; `docs/guerre-di-clan.md`.
 
 [^src]: letti tutti i `.py` di `extras/clanwar/`.
-- `tables/clanwar.yaml`: `circle` e le soglie dell'obiettivo SIGNORE DELLA GUERRA (`warlord_total`, `warlord_single`), e `gmcp_states` (le parole di `Clan.War.stato`), lette da `balance`.
+- `tables/clanwar.yaml`: `circle` e le soglie dell'obiettivo SIGNORE DELLA GUERRA (`warlord_total`, `warlord_single`), lette da `balance`.

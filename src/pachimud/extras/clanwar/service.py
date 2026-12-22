@@ -271,13 +271,15 @@ def stats_line(ch: Character) -> tuple[str, dict[str, Any]] | None:
 
 
 def gmcp_info(player: Any) -> dict[str, Any]:
-    """`Clan.War` (client grafico italiano): la guerra in cui e' il clan del giocatore; fuori da una guerra `in_corso` 0, `nessuna` e il resto vuoto.
-    `minuti` e' il tempo all'inizio (guerra programmata) o alla fine (guerra attiva), in minuti."""
+    """`Clan.War`: la guerra in cui e' il clan del giocatore. `active` e' vero a guerra iniziata; `state` e' `none` (fuori da una guerra), `offer`,
+    `scheduled` o `active`; `clan` e' la sigla (come in `Char.Info`, omessa senza clan); `opponent`, `score`, `opponent_score` e `minutes` ci sono solo in una
+    guerra: `minutes` e' il tempo all'inizio (guerra programmata) o alla fine (guerra attiva)."""
     ch = player.character
     tag = clan_of(ch)
     w = involved(tag) if tag else None
-    if tag is None or w is None:
-        return {"in_corso": 0, "stato": balance.gmcp_states["none"], "clan": tag or "", "avversario": "", "punti": 0, "punti_avversario": 0, "minuti": 0}
-    target = w.end_at if w.state == "active" else w.start_at
-    return {"in_corso": int(w.state == "active"), "stato": balance.gmcp_states.get(w.state, w.state), "clan": tag.upper(), "avversario": w.other(tag).upper(),
-            "punti": w.score.get(tag, 0), "punti_avversario": w.score.get(w.other(tag), 0), "minuti": max(0, int((target - now()).total_seconds())) // 60}
+    data: dict[str, Any] = {"active": w is not None and w.state == "active", "state": w.state if w else "none", **({"clan": tag} if tag else {})}
+    if tag is not None and w is not None:
+        target = w.end_at if w.state == "active" else w.start_at
+        data |= {"opponent": w.other(tag), "score": w.score.get(tag, 0), "opponent_score": w.score.get(w.other(tag), 0),
+                 "minutes": max(0, int((target - now()).total_seconds())) // 60}
+    return data

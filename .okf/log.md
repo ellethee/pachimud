@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-22
+* **Update**: generic GMCP, step 7: `Clan.War`, `Clan.Joust`, `Wild.Info`, `Invasion.Info` with English ids, real booleans and omitted empty fields; `gmcp_states`/`gmcp_stages` removed from `tables/clanwar.yaml`/`joust.yaml` (modules/extra-clanwar.md, extra-wild.md, server-gmcp.md).
+
 ## 2026-12-21
 * **Update**: generic GMCP, step 5: `Room.Players` (`people.py`, AddPlayer/RemovePlayer), mobs in `Char.Items` room (`items.mob_payload`, attrib `m`, corpses `d`), `Group.List` (`group.py`), `Combat.Status`/`Combat.Share` (`combat.py`, `record_damage` called from `fight.combat.damage`, `Player.gmcp_damage`); one id registry for objects, creatures and players (`ids.thing_id`) (modules/server-gmcp.md, modules/fight.md).
 * **Update**: generic GMCP, step 4: `Char.Effects` (`effects.py`, list with diffs, `expiring` instead of ticks), `Char.Skills` (`skills.py`, `Char.Skills.Get` -> Groups/List/Info); `keyed.LISTS` + `sync_lists` replace `items.SYNCED`; `SkillManager.known(character)` shared with the `skills` command (modules/server-gmcp.md, modules/skill.md).

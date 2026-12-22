@@ -52,7 +52,7 @@ Prima dell'inizio non c'e' PKILL. La morte per altre cause (veleno, mob) non da'
 
 ## GMCP
 
-Il pacchetto `Clan.War` (`docs/gmcp.md`) dice al client grafico italiano stato, avversario, punti e minuti della guerra del suo clan.
+Il pacchetto `Clan.War` (`docs/gmcp.md`) dice al client stato, avversario, punti e minuti della guerra del suo clan.
 
 ## Non fatto
 

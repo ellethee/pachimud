@@ -36,7 +36,7 @@ sources:
 - **Mappa**: `wild_map` ritorna `block.render(x, y, view_radius(ch))`; con la preferenza `senzagrafica` (`is_on`) al suo posto testo con posizione e dintorni e avviso di entrata/uscita (`critter._in_wild`). Visuale ampliata se l'account ha l'obiettivo di profilo `avventuriero` (`objectives.service`).
 - **Spawn**: ogni ora-mud `spawn_wild` riporta ogni terreno a `spawn.max` mob (contati per `(blocco, vnum)`), in celle a caso del terreno, mai sugli ingressi; il mob ha `home_vnum` = la cella.
 - `WildTerrain.sector_type` e `flags` si validano contro gli enum del nucleo; nel nucleo restano razza `wild_elf`, flag mob `STAY_SECTOR`, settore `ROAD`. Esempio: `examples/wild/`.
-- GMCP `Wild.Info`: `{stanza_in_wild, settore, numero}` (0 fuori dalla wild).
+- GMCP `Wild.Info`: `{in_wild, sector?, cell?}` (solo `in_wild: false` fuori dalla wild).
 
 ## Test
 `tests/test_extra_wild.py`.

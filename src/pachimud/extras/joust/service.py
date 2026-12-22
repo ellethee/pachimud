@@ -282,15 +282,16 @@ def stats_line(ch: Character) -> tuple[str, dict[str, Any]] | None:
 
 
 def gmcp_info(player: Any) -> dict[str, Any]:
-    """`Clan.Joust` (client grafico italiano): la giostra in cui e' il clan del giocatore; fuori da una giostra `in_corso` 0, `nessuna` e il resto vuoto.
-    `in_piedi` conta chi non e' ancora eliminato nelle due squadre; `minuti` e' il tempo alla fine della fase."""
+    """`Clan.Joust`: la giostra in cui e' il clan del giocatore. `active` e' vero in combattimento; `stage` e' `none` (fuori da una giostra), `offer`,
+    `prepare` o `fight`; `clan` e' la sigla (come in `Char.Info`, omessa senza clan); il resto (`arena`, `opponent`, `score`, `opponent_score`, `standing`,
+    `opponent_standing`, `minutes`) c'e' solo in una giostra: `standing` conta chi non e' ancora eliminato nelle due squadre, `minutes` e' il tempo alla fine
+    della fase."""
     ch = player.character
     tag = clan_of(ch)
     j = involved(tag) if tag else None
-    if tag is None or j is None:
-        return {"in_corso": 0, "fase": balance.gmcp_stages["none"], "arena": "", "clan": tag or "", "avversario": "", "punti": 0, "punti_avversario": 0,
-                "in_piedi": 0, "in_piedi_avversario": 0, "minuti": 0}
-    other = j.guest if tag == j.host else j.host
-    return {"in_corso": int(j.stage == "fight"), "fase": balance.gmcp_stages.get(j.stage, j.stage), "arena": j.arena.name, "clan": tag.upper(), "avversario": other.upper(),
-            "punti": j.score.get(tag, 0), "punti_avversario": j.score.get(other, 0), "in_piedi": j.standing(tag), "in_piedi_avversario": j.standing(other),
-            "minuti": max(0, int(j.until - now())) // 60}
+    data: dict[str, Any] = {"active": j is not None and j.stage == "fight", "stage": j.stage if j else "none", **({"clan": tag} if tag else {})}
+    if tag is not None and j is not None:
+        other = j.guest if tag == j.host else j.host
+        data |= {"arena": j.arena.name, "opponent": other, "score": j.score.get(tag, 0), "opponent_score": j.score.get(other, 0),
+                 "standing": j.standing(tag), "opponent_standing": j.standing(other), "minutes": max(0, int(j.until - now())) // 60}
+    return data

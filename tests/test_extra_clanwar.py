@@ -196,10 +196,10 @@ def test_promemoria_al_login_e_riga_di_stato(world: dict[str, Any]) -> None:
 
 def test_pacchetto_gmcp_clan_war(world: dict[str, Any]) -> None:
     pg = world["pg"]
-    assert war.gmcp_info(NS(character=pg["Ada"])) == {"in_corso": 0, "stato": "nessuna", "clan": "aa", "avversario": "", "punti": 0, "punti_avversario": 0, "minuti": 0}
+    assert war.gmcp_info(NS(character=pg["Ada"])) == {"active": False, "state": "none", "clan": "aa"}
     assert run(war.propose(pg["Ada"], "bb", 48)) is None
     offer = war.gmcp_info(NS(character=pg["Cy"]))
-    assert offer["stato"] == "offerta" and offer["clan"] == "BB" and offer["avversario"] == "AA" and offer["in_corso"] == 0 and offer["minuti"] == 48 * 60
+    assert (offer["state"], offer["clan"], offer["opponent"], offer["active"], offer["minutes"]) == ("offer", "bb", "aa", False, 48 * 60)
 
 
 @pytest.fixture
@@ -278,11 +278,3 @@ def test_la_migrazione_aggiunge_kills_a_una_tabella_vecchia(tmp_path: Path) -> N
     assert con.execute("select kills from clan_war").fetchall() == [("{}",)]
     command.downgrade(cfg, "d1a6b2c4e8f3")
     assert "kills" not in [c[1] for c in con.execute("pragma table_info(clan_war)")]
-
-
-def test_le_parole_del_pacchetto_gmcp_vengono_dalla_tabella(world: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
-    """`Clan.War.stato` legge le parole da `tables/clanwar.yaml` (`gmcp_states`): chi le cambia nel suo mondo cambia il pacchetto."""
-    balance = war.balance  # quella del servizio: altri test ricaricano i moduli dell'estensione
-    assert set(balance.gmcp_states) == {"none", "offer", "scheduled", "active"}
-    monkeypatch.setitem(balance.gmcp_states, "none", "none")
-    assert war.gmcp_info(NS(character=world["pg"]["Ada"]))["stato"] == "none"

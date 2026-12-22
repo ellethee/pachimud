@@ -336,18 +336,17 @@ def clock(seconds: int) -> str:
 
 
 def gmcp_info(srv: Any, now: datetime | None = None) -> dict[str, Any]:
-    """Il pacchetto `Invasion.Info` del client italiano: `zona_invasa` (o `nessuna`), `minuti_inizio` (da quanti minuti dura),
-    `prox_invasione` (la zona in preavviso o `nessuna`), `imminente` (0/1), `ora_inizio_tra` (minuti all'inizio) e `ora_inizio_e` (`HH:MM`).
-    Il significato dei campi e' dedotto dai nomi (non e' documentato)."""
+    """`Invasion.Info`: `active` e' l'invasione in corso `{id, name, elapsed}` (`elapsed`: da quanti minuti dura) e `upcoming` quella in preavviso
+    `{id, name, starts_in, at}` (`starts_in` in minuti, `at` e' `HH:MM`); ciascuna e' `null` se non c'e'."""
     now = now or datetime.now()
     sec = now.hour * 3600 + now.minute * 60 + now.second
-    out: dict[str, Any] = {"zona_invasa": "nessuna", "minuti_inizio": 0, "prox_invasione": "nessuna", "imminente": 0, "ora_inizio_tra": 0, "ora_inizio_e": ""}
+    out: dict[str, Any] = {"active": None, "upcoming": None}
     if not config(srv).enabled:
         return out
     for event, inv in report(srv, now):
-        name = inv.name if inv else event.invasion
+        row = {"id": event.invasion, "name": inv.name if inv else event.invasion}
         if event.phase == "active":
-            out.update(zona_invasa=name, minuti_inizio=max(0, (sec - event.start) // 60))
+            out["active"] = {**row, "elapsed": max(0, (sec - event.start) // 60)}
         elif event.phase == "warned":
-            out.update(prox_invasione=name, imminente=1, ora_inizio_tra=max(0, (event.start - sec + 59) // 60), ora_inizio_e=clock(event.start))
+            out["upcoming"] = {**row, "starts_in": max(0, (event.start - sec + 59) // 60), "at": clock(event.start)}
     return out

@@ -12,8 +12,6 @@ class Balance(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     circle: int = Field(ge=1)
-    gmcp_stages: dict[str, str]
-    """Le parole di `Clan.Joust.fase`: `none` fuori da una giostra, poi una per fase (`offer`, `prepare`, `fight`)."""
 
 
 balance = game_settings("joust", Balance, definitions_path)

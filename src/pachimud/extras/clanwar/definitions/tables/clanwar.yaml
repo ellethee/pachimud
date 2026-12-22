@@ -2,4 +2,3 @@
 circle: 2  # dichiara e accetta chi ha livello militare fino a questo (Cerchio di Guerra)
 warlord_total: 800  # SIGNORE DELLA GUERRA: punteggio del suo clan alla fine della guerra
 warlord_single: 20  # SIGNORE DELLA GUERRA: uccisioni personali minime
-gmcp_states: {none: "nessuna", offer: "offerta", scheduled: "programmata", active: "attiva"}  # le parole di `Clan.War.stato` (profilo GMCP italiano)

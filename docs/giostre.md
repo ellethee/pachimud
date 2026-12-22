@@ -55,7 +55,7 @@ vero il giocatore non muore (nessun cadavere ne' perdita); la giostra lo usa per
 
 ## GMCP
 
-Il pacchetto `Clan.Joust` (`docs/gmcp.md`) dice al client grafico italiano fase, arena, punti e chi e' ancora in piedi nelle due squadre.
+Il pacchetto `Clan.Joust` (`docs/gmcp.md`) dice al client fase, arena, punti e chi e' ancora in piedi nelle due squadre.
 
 ## Non fatto
 

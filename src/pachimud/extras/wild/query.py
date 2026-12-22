@@ -39,10 +39,10 @@ def neighbours(block: WildBlock, x: int, y: int) -> dict[Direction, str]:
     return out
 
 
-def gmcp_info(room: Room) -> dict[str, int]:
-    """`Wild.Info`: `stanza_in_wild` (0/1), `settore` e `numero` (0 fuori dalla wild)."""
+def gmcp_info(room: Room) -> dict[str, Any]:
+    """`Wild.Info`: `in_wild` e, in wilderness, `sector` (il quadrato di 10 x 10 celle del blocco, 1-25 per righe) e `cell` (la cella al suo interno, 1-100)."""
     found = block_of(room)
     if found is None:
-        return {"stanza_in_wild": 0, "settore": 0, "numero": 0}
-    sector, number = found[0].info(found[1], found[2])
-    return {"stanza_in_wild": 1, "settore": sector, "numero": number}
+        return {"in_wild": False}
+    sector, cell = found[0].info(found[1], found[2])
+    return {"in_wild": True, "sector": sector, "cell": cell}

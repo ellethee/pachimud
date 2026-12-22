@@ -79,9 +79,7 @@ della zona), prototipi degli invasori e oggetti dei premi (`invasion-*`).
 
 ## GMCP
 
-Pacchetto `Invasion.Info` del client grafico italiano (si manda se cambia, e come risposta a `Invasion.Info.Get`): `zona_invasa` (nome o `nessuna`),
-`minuti_inizio` (da quanti minuti dura quella in corso), `prox_invasione` (zona in preavviso o `nessuna`), `imminente` (0/1),
-`ora_inizio_tra` (minuti all'inizio) e `ora_inizio_e` (`HH:MM`). Il significato dei campi e' dedotto dai nomi.
+Pacchetto `Invasion.Info` (si manda se cambia, e come risposta a `Invasion.Info.Get`): `active` (l'invasione in corso `{id, name, elapsed}`, minuti da quando dura) e `upcoming` (quella in preavviso `{id, name, starts_in, at}`, minuti all'inizio e `HH:MM`); ciascuna `null` se non c'e'.
 
 ## Scelte
 

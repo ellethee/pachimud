@@ -70,9 +70,9 @@ entrando e uscendo dalla wilderness.
   autore): `area` e' un comando del nucleo (`command/area.py`); la wild vi si aggancia con `area_info` e in wilderness risponde col nome del blocco.
 - `posizione` (`location`): blocco e coordinate; `dintorni` (`surroundings`): terreno nelle quattro direzioni e aree di gioco in vista.
 - `cavalcatura chiamo` funziona anche in wild (`docs/cavalcature.md`).
-- GMCP `Wild.Info` (`stanza_in_wild`, `settore`, `numero`) per il client grafico italiano (`docs/gmcp.md`).
+- GMCP `Wild.Info` (`in_wild`, `sector`, `cell`) (`docs/gmcp.md`).
 
 ## Non fatto
 
 - **Ingressi dalle zone**: le coordinate sono scritte nel YAML, non le inserisce un Immortale in gioco.
-- `Wild.Info`: `settore` e `numero` vengono da «settori 5 x 5 di lato 10, `numero` 1-100».
+- `Wild.Info`: `sector` e `cell` vengono da «settori 5 x 5 di lato 10, `numero` 1-100».

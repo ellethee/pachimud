@@ -90,7 +90,7 @@ def test_an_invasion_warns_starts_spawns_and_ends_when_all_invaders_die(iw: Any)
     assert event.phase == "pending"
     service.tick(iw.srv, when(event.start - 300))
     assert event.phase == "warned" and hero.said[-1] == "invasion.soon"
-    assert service.gmcp_info(iw.srv, when(event.start - 120))["imminente"] == 1
+    assert service.gmcp_info(iw.srv, when(event.start - 120))["upcoming"]["starts_in"] == 2
     service.tick(iw.srv, when(event.start))
     invaders = service.alive(event)
     assert event.phase == "active" and len(invaders) == 2 and all("aggressive" in m.flags and m.ext["invasion"][0] is event for m in invaders)
@@ -98,18 +98,18 @@ def test_an_invasion_warns_starts_spawns_and_ends_when_all_invaders_die(iw: Any)
     service.tick(iw.srv, when(event.start + 1))
     assert hero.said.count("invasion.zone_warning") == 1
     info = service.gmcp_info(iw.srv, when(event.start + 150))
-    assert info["zona_invasa"] == "La citta' di Saed" and info["minuti_inizio"] == 2 and info["imminente"] == 0
+    assert info["active"] == {"id": event.invasion, "name": "La citta' di Saed", "elapsed": 2} and info["upcoming"] is None
     for m in invaders:
         m.position = Position.DEAD
     service.tick(iw.srv, when(event.start + 200))
     assert event.phase == "done" and "invasion.ended" in hero.said
-    assert service.gmcp_info(iw.srv, when(event.start + 300))["zona_invasa"] == "nessuna"
+    assert service.gmcp_info(iw.srv, when(event.start + 300))["active"] is None
 
 
 def test_a_disabled_calendar_does_nothing(iw: Any) -> None:
     iw.srv.cfg = NS(invasions=InvasionsConfig(enabled=False))
     service.tick(iw.srv, at(12))
-    assert getattr(iw.srv, "invasion_day", None) is None and service.gmcp_info(iw.srv, at(12))["imminente"] == 0
+    assert getattr(iw.srv, "invasion_day", None) is None and service.gmcp_info(iw.srv, at(12))== {"active": None, "upcoming": None}
 
 
 def test_scalp_fractions_follow_the_manual_examples() -> None:
