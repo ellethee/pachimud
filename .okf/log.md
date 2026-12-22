@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: reset entries accept `count: N` (mobs, objects, mob inventory, container contents): expanded when `ZoneManager.load_zone_resets`/`_contents` read the file, same limits per copy; `reset-max-low` sums the counts (modules/zone.md). Documented how to override a stock class keeping its id (`extends: <id>` + `class_id: <id>` + locale keys) in docs/estendere.md.
 * **Update**: Mudlet package declares itself a mapping script (`mudlet.mapper_script = true` in `lua/20-mapper.lua`) so Mudlet does not offer «no mapping script found» after the generic mapper is removed; not reproduced in a test profile (flag already true there).
 * **Update**: Mudlet package: panel and chat are a `MiniConsole` in a movable `Adjustable.Container` (`lua/35-window.lua`; user windows docked right ended up narrow and empty under `mudlet-base-ui`); panel adds `World.Clock/Sky`, `Room.Players`, `Combat.Status/Share`, `Char.Skills`, container contents; chat window (`lua/50-chat.lua`) only without `mudlet-base-ui`; requests repeated on `gmcp.Char.Name`; gauges also fit left-hand panels. Checked in a real Mudlet (VNC) with and without `mudlet-base-ui` (modules/server-gmcp.md).
 * **Update**: GMCP leftovers closed: `Comm.Channel.Disable` (`comm.switch` replaces `enable`), `whisper`/`ask` send `Comm.Channel.Text` (`channels._private`), poison from a bite or trap is an affliction in `Char.Afflictions` via `look.AFFECT_SKILL` (modules/server-gmcp.md); `pachimudweb` shows a negative `next_xp` as ready to level.

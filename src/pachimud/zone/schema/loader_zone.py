@@ -12,6 +12,8 @@ class LoaderResetContent(BaseModel):
     """Un oggetto senza stanza: dentro un contenitore o nell'inventario di un mob."""
 
     obj_vnum: int
+    count: int = Field(1, ge=1)
+    """Quante copie caricare: come ripetere la voce `count` volte (ognuna rispetta `max_existing`, `room_limit` e `repop_percent`)."""
     max_existing: int | None = None
     """Copie massime nel mondo; `None` = nessun limite (merce dei negozianti, equipaggiamento)."""
     repop_percent: list[Annotated[float, Field(ge=0, le=100)]] = []
@@ -35,6 +37,8 @@ class LoaderResetObjectInventory(LoaderResetContent):
 
 class LoaderResetMob(BaseModel):
     mob_vnum: int
+    count: int = Field(1, ge=1)
+    """Quante copie caricare: come ripetere la voce `count` volte (ognuna rispetta `max_existing`, `room_limit` e `repop_percent`)."""
     max_existing: int
     room_vnum: int
     room_limit: int

@@ -125,6 +125,34 @@ Poi:
 
 4. **cosa sa fare**: `abilities:` (sotto). Nessun comando guarda l'id della classe: guarda le sue capacita'.
 
+**Cambiare una classe di serie senza cambiarne l'id** (per esempio il `barbarian` del pacchetto classic che nel tuo gioco si chiama «Berserkr»): nei tuoi
+contenuti un file `classes/barbarian.yaml` con `extends: barbarian` e `class_id: barbarian` si fonde sopra la classe di serie (un elemento con lo stesso id
+sostituisce quello di prima, e `extends` tiene tutto il resto: esperienza, titoli, capacita', regole, `index`), e un file di locale con le stesse chiavi
+di serie cambia i testi:
+
+```yaml
+# definitions/classes/barbarian.yaml
+extends: barbarian
+class_id: barbarian
+name: Berserkr
+abbreviation: Be          # la sigla mostrata nelle liste (opzionale)
+description: Un guerriero invasato dalla furia.
+# titles: [...]           # opzionale: i titoli per livello; una lista si sostituisce per intero
+```
+
+```yaml
+# definitions/locales/it/classi.yaml (e lo stesso in en)
+class:
+  barbarian:
+    name: Berserkr
+    description: Un guerriero invasato dalla furia, che combatte senza paura del dolore.
+```
+
+L'id interno resta `barbarian`: cosi' non si rompe nulla di cio' che lo nomina (razze con `class_max_level`, `levels` delle skill, il flag `ANTI_BARBARIAN`,
+i personaggi gia' salvati) e la classe di serie non compare piu' sotto il suo nome. I testi di serie che citano «barbari» a parole (le descrizioni di
+`bash`, `kick`, `berserk`...) si cambiano allo stesso modo, con la loro chiave nel locale dei tuoi contenuti. Un id nuovo (`berserkr` con `extends: barbarian`)
+invece **affianca** la classe di serie, non la sostituisce: non c'e' un modo per nascondere una classe, e andrebbero rifatti tutti i riferimenti.
+
 `pachimud new class <id> --into <cartella>` scrive una classe con `extends: warrior` e solo i campi propri (indice, nomi, `description`) piu'
 i suggerimenti commentati: adattala invece di copiare il guerriero.
 

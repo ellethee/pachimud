@@ -33,6 +33,12 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- **Reset con `count`**: ogni voce di `mobs`, `objects`, `inventory` e `contains` dei `resets*.yaml` accetta `count: N` (minimo 1, default 1), come ripetere la
+  voce N volte con gli stessi tetti (`max_existing`, `room_limit`, `repop_percent`): dieci topi o dieci spade in una stanza con una riga. `reset-max-low` conta
+  le copie di `count`. Dall'editor web (repo separato) non ancora.
+
 ### Cambiato
 
 - **PachiMudLet: pannello e chat**: il pannello (prima una finestra utente agganciata a destra, che finiva stretta e vuota sotto l'interfaccia di serie) e la chat

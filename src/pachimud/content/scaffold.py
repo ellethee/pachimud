@@ -240,6 +240,7 @@ resets:
   #   max_existing: 1
   #   room_vnum: {bottom}
   #   room_limit: 1
+  #   count: 1  # quante copie caricare: `count: 10` e' come ripetere la voce dieci volte (vale anche per gli oggetti)
   objects: []
   doors: []
 """

@@ -160,3 +160,20 @@ def test_the_config_carries_the_validate_section() -> None:
     assert cfg.content_validate == {"ignore": ["exit-one-way"], "style": {"short_max": 30}}
     assert ValidateOptions.model_validate(cfg.content_validate).style.short_max == 30
     assert PachimudConfig(start_room=1, database_url="sqlite:///x.db").content_validate == {}
+
+
+def test_reset_max_low_counts_the_copies_of_count() -> None:
+    """Una voce con `count: 3` conta come tre reset: `max_existing: 2` e' troppo basso."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from pachimud.content.report import Report
+    from pachimud.content.zonecheck import check_reset_limits
+
+    def reset(count: int, cap: int) -> SimpleNamespace:
+        return SimpleNamespace(resets=SimpleNamespace(mobs=[], objects=[SimpleNamespace(obj_vnum=7, max_existing=cap, count=count)]))
+
+    low, fine = Report(), Report()
+    check_reset_limits(low, [(reset(3, 2), Path("resets.yaml"))])
+    check_reset_limits(fine, [(reset(3, 3), Path("resets.yaml"))])
+    assert [i.code for i in low.issues] == ["reset-max-low"] and not fine.issues

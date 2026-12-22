@@ -42,7 +42,7 @@ log = getLogger(__name__)
 def _contents(items: "list[LoaderResetContent]") -> list[ZoneResetContent]:
     """Converte, anche annidati, gli oggetti dentro un contenitore del file dei reset."""
     return [ZoneResetContent(obj_vnum=i.obj_vnum, max_existing=i.max_existing, contains=_contents(i.contains), repop_percent=list(i.repop_percent))
-            for i in items]
+            for i in items for _ in range(i.count)]
 
 
 def repop_roll(percent: list[float], existing: int) -> bool:
@@ -248,22 +248,25 @@ class ZoneManager(BaseManager):
             zone.resets.objects.extend(
                 [
                     ZoneResetObject(
-                        **obj.model_dump(exclude={"contains"}),
+                        **obj.model_dump(exclude={"contains", "count"}),
                         contains=_contents(obj.contains),
                     )
                     for obj in resets.resets.objects
+                    for _ in range(obj.count)
                 ]
             )
             zone.resets.mobs.extend(
                 [
                     ZoneResetMob(
-                        **mob.model_dump(exclude={"inventory"}),
+                        **mob.model_dump(exclude={"inventory", "count"}),
                         inventory=[
-                            ZoneResetObjectInventory(**inv.model_dump(exclude={"contains"}), contains=_contents(inv.contains))
+                            ZoneResetObjectInventory(**inv.model_dump(exclude={"contains", "count"}), contains=_contents(inv.contains))
                             for inv in mob.inventory
+                            for _ in range(inv.count)
                         ],
                     )
                     for mob in resets.resets.mobs
+                    for _ in range(mob.count)
                 ]
             )
             zone.resets.doors.extend([ZoneResetDoor(**door.model_dump()) for door in resets.resets.doors])

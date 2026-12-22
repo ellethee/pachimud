@@ -146,18 +146,19 @@ def check_loaded(report: Report, mobs: Store, objects: Store, resets: list[tuple
 def check_reset_limits(report: Report, resets: list[tuple[Any, Path]]) -> None:
     """Un mob o un oggetto messo da piu' reset del suo `max_existing` (in tutto il mondo): i reset in piu' non partono mai.
 
-    `max_existing` e' il tetto di copie nel mondo e ogni reset ne aggiunge una (`ZoneManager`): `0` o assente = nessun tetto."""
+    `max_existing` e' il tetto di copie nel mondo e ogni reset ne aggiunge `count` (`ZoneManager`): `0` o assente = nessun tetto."""
 
-    mob_lines: dict[int, list[tuple[Path, int, int]]] = {}
-    obj_lines: dict[int, list[tuple[Path, int, int]]] = {}
+    mob_lines: dict[int, list[tuple[Path, int, int, int]]] = {}
+    obj_lines: dict[int, list[tuple[Path, int, int, int]]] = {}
     for data, file in resets:
         for i, r in enumerate(data.resets.mobs):
-            mob_lines.setdefault(r.mob_vnum, []).append((file, i, r.max_existing))
+            mob_lines.setdefault(r.mob_vnum, []).append((file, i, r.max_existing, r.count))
         for i, r in enumerate(data.resets.objects):
-            obj_lines.setdefault(r.obj_vnum, []).append((file, i, r.max_existing or 0))
+            obj_lines.setdefault(r.obj_vnum, []).append((file, i, r.max_existing or 0, r.count))
     for kind, label, table in (("mobs", "mob", mob_lines), ("objects", "oggetto", obj_lines)):
         for vnum, lines in table.items():
-            for file, i, cap in lines:
-                if cap and cap < len(lines):
-                    report.add(WARNING, "reset-max-low", f"{label} {vnum}: {len(lines)} reset lo mettono ma max_existing e' {cap}: gli ultimi non partono mai", file, yaml_line(file, ("resets", kind, i, "max_existing")))
+            placed = sum(count for *_, count in lines)
+            for file, i, cap, _count in lines:
+                if cap and cap < placed:
+                    report.add(WARNING, "reset-max-low", f"{label} {vnum}: {placed} reset lo mettono (contando i `count`) ma max_existing e' {cap}: gli ultimi non partono mai", file, yaml_line(file, ("resets", kind, i, "max_existing")))
                     break

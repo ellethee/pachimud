@@ -52,6 +52,10 @@ Un elemento con lo stesso id (o, per le zone, lo stesso vnum) di uno gia' defini
 `extends_zone: <vnum>`) si **fonde** sopra quello esistente invece di sostituirlo. I file che non rispettano i nomi qui sopra non si
 leggono (`validate` li segnala come `file-not-loaded`).
 
+**Reset** (`resets*.yaml`): ogni voce di `mobs` e `objects` carica una copia, entro `max_existing` (nel mondo), `room_limit` (nella stanza) e `repop_percent`.
+`count: N` equivale a ripetere la voce N volte (ogni copia rispetta gli stessi tetti): `{obj_vnum: 400010, count: 10, room_vnum: 400000, room_limit: 10}`
+mette dieci oggetti uguali in una stanza. Vale anche per le voci di `inventory` e `contains`. `reset-max-low` conta le copie di `count`.
+
 ### Vnum riservati
 
 Alcuni vnum sono usati dal codice e dalle magie e hanno i prototipi nelle zone del pacchetto classic, che non vanno riutilizzate (quali mob evocano
