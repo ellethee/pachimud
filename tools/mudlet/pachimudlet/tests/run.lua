@@ -66,6 +66,15 @@ Geyser = {
 
 local function load(name) dofile("lua/" .. name) end
 
+-- ---- compatibilita' con Mudlet senza le funzioni di accessibilita' ------------------------------------
+load("05-compat.lua")
+check("Label:setAccessibleName definita se manca", type(Geyser.Label.setAccessibleName), "function")
+check("Label:setAccessibleRole definita se manca", type(Geyser.Label.setAccessibleRole), "function")
+local own = function() return "mio" end
+Geyser.Label.setAccessibleName = own
+load("05-compat.lua")
+check("quella di Mudlet non si tocca", Geyser.Label.setAccessibleName, own)
+
 -- ---- logica pura ---------------------------------------------------------------------------------
 load("10-logic.lua")
 local logic = pachimudlet.logic

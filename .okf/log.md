@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: Mudlet package: `lua/05-compat.lua` defines `Geyser.Label:setAccessibleName/setAccessibleRole` as no-ops when Mudlet lacks them (latest `mudlet-base-ui` needs them; with Mudlet 5.0.1 its gauges stopped at one unlabeled block); reproduced and checked in a real Mudlet.
 * **Update**: Mudlet package: gauges in a movable `Adjustable.Container` attached to the bottom border (above nothing but the command line, width fitted to right-hand panels), map widget opened only without `mudlet-base-ui` (one map widget per profile); screenshots taken with Qt's `vnc` platform.
 * **Update**: `Char.Defences`/`Char.Afflictions` now in the IRE form (bare `{name, desc}` list, `Remove` with names; `send_list(ire=...)`); Mudlet package retires Mudlet's generic mapper (it printed "Prompt not auto-detected" and sent `look` when the map opened); package tried in a real Mudlet (modules/server-gmcp.md).
 * **Update**: GMCP leftovers: `Comm.Channel.Enable`/`Comm.Channel.Players` and `enabled` in `Comm.Channel.List` (`comm.py`), `Char.Defences`/`Char.Afflictions` (`effects.py`, split by the `violent` flag of the skill that sets the effect), `SkillManager.affect_skill` memoized; column `player_character.layout` dropped (migration f3c8d4e6a0b5) (modules/server-gmcp.md, migrations.md, character-persistence.md).

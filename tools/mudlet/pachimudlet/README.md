@@ -15,6 +15,8 @@ la mappa usa i nomi `num`, `area`, `environment`), quindi funziona con ogni mond
   la mappa si vede nella sua sezione MAP, altrimenti il pacchetto apre il suo widget. Il pacchetto toglie il mapper generico di Mudlet (quello con `start mapping`, installato di serie in ogni
   profilo): non serve e, alla prima apertura della mappa senza un prompt riconosciuto, scriverebbe «Prompt not auto-detected» e manderebbe `look`.
   Se un profilo lo rimette, viene tolto di nuovo all'installazione del pacchetto.
+- **Compatibilita'**: l'ultimo `mudlet-base-ui` chiama `Geyser.Label:setAccessibleName` e `:setAccessibleRole`, che Mudlet 5.0.1 non ha (errore nella console degli
+  errori, barre di serie ferme a un blocco verde). Dove mancano, il pacchetto le definisce vuote (`lua/05-compat.lua`); dove ci sono non le tocca.
 - **Finestra "PachiMudLet"** (si aggancia a destra, si sposta con il mouse) con quattro sezioni: gruppo (`*` il capo, `(away)` chi e' in un'altra
   stanza), effetti attivi (`!` quello che sta per finire), equipaggiamento (solo gli slot occupati) e inventario (con la condizione di armi
   e armature). Una sezione vuota non compare. Il pannello chiede da solo al server i pacchetti che gli servono (`Core.Supports.Add`) e li
