@@ -17,10 +17,16 @@ la mappa usa i nomi `num`, `area`, `environment`), quindi funziona con ogni mond
   Se un profilo lo rimette, viene tolto di nuovo all'installazione del pacchetto.
 - **Compatibilita'**: l'ultimo `mudlet-base-ui` chiama `Geyser.Label:setAccessibleName` e `:setAccessibleRole`, che Mudlet 5.0.1 non ha (errore nella console degli
   errori, barre di serie ferme a un blocco verde). Dove mancano, il pacchetto le definisce vuote (`lua/05-compat.lua`); dove ci sono non le tocca.
-- **Finestra "PachiMudLet"** (si aggancia a destra, si sposta con il mouse) con quattro sezioni: gruppo (`*` il capo, `(away)` chi e' in un'altra
-  stanza), effetti attivi (`!` quello che sta per finire), equipaggiamento (solo gli slot occupati) e inventario (con la condizione di armi
-  e armature). Una sezione vuota non compare. Il pannello chiede da solo al server i pacchetti che gli servono (`Core.Supports.Add`) e li
-  richiede quando il GMCP si riattiva. I nomi sono quelli nella lingua del giocatore; i titoli delle sezioni sono in inglese.
+- **Pannello "PachiMudLet"** (a sinistra, in un contenitore spostabile come le barre) con le sezioni che hanno qualcosa da dire: orario e cielo
+  (`World.Clock`, `World.Sky`), persone nella stanza (`Room.Players`, con il titolo), combattimento (bersaglio e nemici con la salute rimasta, danno di
+  ciascuno del gruppo), gruppo (`*` il capo, `(away)` chi e' in un'altra stanza), effetti attivi (`!` quello che sta per finire), un gruppo di abilita' per
+  tipo (`Char.Skills`: magie e abilita' con la percentuale), equipaggiamento (solo gli slot occupati) e inventario (con la condizione di armi e
+  armature e, rientrato sotto ogni contenitore, il suo contenuto). Una sezione vuota non compare. Il pannello chiede da solo al server i pacchetti che gli
+  servono (`Core.Supports.Add`) e li richiede quando il GMCP si riattiva e quando il personaggio entra in gioco. I nomi sono quelli nella lingua del
+  giocatore; i titoli delle sezioni sono in inglese. Il server non aggiorna da solo il contenuto dei contenitori: si richiede a ogni cambio
+  dell'inventario.
+- **Chat**: una finestra a destra con le righe di canale (`say`, `tell`, `gossip`...) da `Comm.Channel.Text`. Con l'interfaccia di serie di Mudlet
+  (`mudlet-base-ui`) non si apre: ha gia' la sua sezione CHAT che legge lo stesso pacchetto.
 
 ## Installazione
 
@@ -42,8 +48,7 @@ rimettilo (*Settings -> Game protocols -> Enable GMCP*).
   indietro); si sistemano con l'editor della mappa di Mudlet. Arrivando da un'altra zona o per teletrasporto la stanza parte da (0, 0, 0)
   della sua area.
 - Solo le sei direzioni di PachiMud (n, e, s, w, u, d). Niente porte, niente colori per terreno.
-- Non fa ancora: chat (`Comm.Channel.Text`), orario e meteo (`World.Clock`, `World.Sky`), persone nella stanza (`Room.Players`), combattimento
-  (`Combat.Status`, `Combat.Share`), abilita' (`Char.Skills`) e contenuto dei contenitori: i pacchetti ci sono, il pacchetto Mudlet non li usa ancora.
+- Le abilita' si chiedono una volta all'entrata in gioco (non si aggiornano mentre la percentuale cresce).
 - Dell'inventario mostra solo `inv` (cio' che si porta), non gli oggetti a terra.
 
 ## Sviluppo
@@ -55,10 +60,12 @@ I sorgenti sono in `lua/NN-nome.lua` (si caricano in ordine di numero); `build.p
   tipo) e le righe del pannello; logica pura.
 - `20-mapper.lua`: mappa da `gmcp.Room.Info`.
 - `30-ui.lua`: barra e righe (Geyser).
-- `40-panel.lua`: finestra con gruppo, effetti, equipaggiamento e inventario; chiede i pacchetti al server.
+- `35-window.lua`: finestre di testo (MiniConsole in un contenitore spostabile).
+- `40-panel.lua`: pannello con le liste del gioco; chiede i pacchetti al server.
+- `50-chat.lua`: finestra della chat.
 
 Prove: `lua5.1 tests/run.lua` (dalla cartella del pacchetto) usa un Mudlet finto; `uv run pytest tests/test_mudlet_package.py` costruisce
 il pacchetto, controlla l'XML e la sintassi e lancia le stesse prove (salta se `lua` non c'e').
 
-**Non e' ancora stato provato dentro Mudlet**: le prove usano un Mudlet finto, quindi l'aspetto delle barre e della finestra, l'importazione dell'XML
-e le funzioni di Mudlet usate dal pannello (`openUserWindow` con aggancio a destra, `hideWindow`, `sysProtocolEnabled`) vanno guardati a mano.
+Provato dentro Mudlet 5.0.1 (profilo di prova, `mudlet-base-ui` con e senza): barre, pannello (orario, cielo, persone nella stanza, abilita',
+equipaggiamento) e chat. Solo con un Mudlet finto: combattimento, contenuto dei contenitori e il trascinamento dei contenitori col mouse.

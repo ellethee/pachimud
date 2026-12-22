@@ -100,8 +100,9 @@ Regole per chi legge:
 - **Numero `id` di un oggetto o di una creatura**: unico nel server finche' esiste in memoria; non e' il `vnum` (due oggetti uguali hanno `vnum` uguale e `id` diversi).
 - **Costo**: ogni lista chiesta si ricalcola a ogni secondo (vedi sopra); chiedere solo cio' che si mostra.
 
-Per Mudlet c'e' un pacchetto pronto, `tools/mudlet/pachimudlet/` (README nella cartella): barre, mappa da `Room.Info` e una finestra con gruppo, effetti,
-equipaggiamento e inventario (`Group.List`, `Char.Effects`, `Char.Equipment`, `Char.Items`). Non e' ancora provato dentro Mudlet.
+Per Mudlet c'e' un pacchetto pronto, `tools/mudlet/pachimudlet/` (README nella cartella): barre, mappa da `Room.Info`, un pannello con orario e cielo, persone
+nella stanza, combattimento, gruppo, effetti, abilita', equipaggiamento e inventario (con i contenitori) e una finestra della chat. Provato dentro Mudlet
+(con e senza l'interfaccia di serie `mudlet-base-ui`), tranne il combattimento e il contenuto dei contenitori, che hanno solo le prove con un Mudlet finto.
 
 ## Pacchetti delle estensioni
 

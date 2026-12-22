@@ -74,11 +74,13 @@ function M.on_room()
   if line ~= "" then M.room:echo(line, TEXT_COLOR, "l") end
 end
 
---- Le barre non finiscono sotto i pannelli agganciati a destra (l'interfaccia di serie di Mudlet): si adattano alla loro larghezza.
---- Si chiama a profilo caricato, quando gli altri pannelli ci sono.
+--- Le barre non finiscono sotto i pannelli agganciati a sinistra e a destra (l'interfaccia di serie di Mudlet, la finestra
+--- di PachiMudLet): si adattano alla loro larghezza. Si chiama a profilo caricato e quando una finestra si apre.
 function M.fit()
-  local right = Adjustable.Container.Attached and Adjustable.Container.Attached.right
-  if M.root and right and next(right) then M.root:connectToBorder("right") end
+  local attached = Adjustable.Container.Attached or {}
+  for _, edge in ipairs({ "left", "right" }) do
+    if M.root and attached[edge] and next(attached[edge]) then M.root:connectToBorder(edge) end
+  end
 end
 tempTimer(2, M.fit)
 

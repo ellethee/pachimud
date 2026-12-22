@@ -36,13 +36,8 @@ function setBorderTop(px) border.top = px end
 function cecho(text) cechoed[#cechoed + 1] = text end
 function registerNamedEventHandler(user, name, event, fn) handlers[user .. "/" .. name] = { event, fn } end
 function deregisterNamedHandler(user, name) handlers[user .. "/" .. name] = nil end
-local sent, window = {}, { opened = nil, text = "", hidden = false }
+local sent, consoles, fitted = {}, {}, 0
 function sendGMCP(text) sent[#sent + 1] = text end
-function openUserWindow(name) window.opened = name end
-function setUserWindowTitle() end
-function clearUserWindow() window.text = "" end
-function echo(_, text) window.text = window.text .. text end
-function hideWindow() window.hidden = true end
 
 local function widget(extra)
   local w = { text = nil, hidden = false }
@@ -51,6 +46,7 @@ local function widget(extra)
   function w:hide() self.hidden = true end
   function w:type_delete() self.deleted = true end
   function w:setValue(cur, max, text) self.cur, self.max, self.text = cur, max, text end
+  function w:connectToBorder(edge) self.border = edge end
   if extra then extra(w) end
   return w
 end
@@ -61,6 +57,15 @@ function openMapWidget() mapwidget = mapwidget + 1 end
 Geyser = {
   Container = { new = function(_, cfg) return widget() end },
   Label = { new = function(_, cfg) return widget() end },
+  MiniConsole = { new = function(_, cfg)
+    local w = widget(function(c)
+      c.text = ""
+      function c:echo(text) self.text = self.text .. text end
+      function c:clear() self.text = "" end
+    end)
+    consoles[cfg.name] = w
+    return w
+  end },
   Gauge = { new = function(_, cfg) return widget(function(w) w.front = widget(); w.back = widget() end) end },
 }
 
@@ -182,40 +187,125 @@ check("gruppo", lists.group_lines({ members = { { name = "Ada", level = 5, hp = 
   leader = true, here = false } } })[1], "*Ada Lv 5  HP 1/2  MP 3/4  MV 5/6 (away)")
 check("pannello salta le sezioni vuote", lists.panel_text({ { "A", {} }, { "B", { "x" } } }), "B (1)\n  x")
 
--- ---- finestra ------------------------------------------------------------------------------------
+-- ---- finestre ------------------------------------------------------------------------------------
+load("35-window.lua")
+local win = pachimudlet.window.open("prova", "Prova", "left", "20%", "100%")
+check("finestra: contenitore e console", win.box ~= nil and consoles.prova == win.console, true)
+win.console:echo("x")
+pachimudlet.window.close(win)
+check("finestra chiusa: contenitore tolto", win.box.deleted, true)
+pachimudlet.window.close(nil)  -- senza finestra non fa nulla
+Adjustable.Container.Attached = { left = { prova = true } }
+ui.fit()
+check("le barre si adattano ai pannelli a sinistra", bars.border, "left")
+
 load("40-panel.lua")
 local panel = pachimudlet.panel
-check("chiede i pacchetti", sent[1], 'Core.Supports.Add ["Char.Items 1", "Char.Equipment 1", "Char.Effects 1", "Group.List 1"]')
-check("chiede le liste intere", table.concat(sent, ",", 2), "Char.Items.Inv,Char.Equipment.Get,Char.Effects.Get,Group.List.Get")
+local function text() return consoles.pachimudletPanel.text end
+check("chiede i pacchetti", sent[1], 'Core.Supports.Add ["Char.Items 1", "Char.Equipment 1", "Char.Effects 1", "Group.List 1", '
+  .. '"Room.Players 1", "World.Clock 1", "World.Sky 1", "Combat.Status 1", "Combat.Share 1"]')
+check("chiede le liste intere", table.concat(sent, ",", 2), "Char.Items.Inv,Char.Equipment.Get,Char.Effects.Get,Group.List.Get,"
+  .. "Room.Players.Get,World.Clock.Get,World.Sky.Get,Combat.Status.Get,Combat.Share.Get,Char.Skills.Get")
+check("alla comparsa del personaggio richiede di nuovo", handlers["PachiMudLet/panel:enter"][1], "gmcp.Char.Name")
 check("gestore dell'inventario", handlers["PachiMudLet/panel:gmcp.Char.Items.Add"][1], "gmcp.Char.Items.Add")
-gmcp.Char.Items = { List = { location = "inv", items = { { id = 1, name = "una spada" } } } }
+sent = {}
+gmcp.Char.Items = { List = { location = "inv", items = { { id = 1, name = "una spada" }, { id = 4, name = "un sacco", attrib = "ct" } } } }
 panel.on_event("gmcp.Char.Items.List")
-check("inventario nella finestra", window.text, "Inventory (1)\n  una spada\n")
+check("inventario nella finestra", text(), "Inventory (2)\n  una spada\n  un sacco\n")
+check("chiede il contenuto dei contenitori", table.concat(sent, ","), "Char.Items.Contents 4")
+gmcp.Char.Items.List = { location = "rep4", items = { { id = 8, name = "una mela" } } }
+panel.on_event("gmcp.Char.Items.List")
+check("contenuto sotto il contenitore", text(), "Inventory (3)\n  una spada\n  un sacco\n    una mela\n")
 gmcp.Char.Items.Add = { location = "room", item = { id = 7, name = "un sasso" } }
 panel.on_event("gmcp.Char.Items.Add")
-check("gli oggetti a terra non entrano nell'inventario", #panel.inventory, 1)
+check("gli oggetti a terra non entrano nell'inventario", #panel.inventory, 2)
+gmcp.Char.Items.Remove = { location = "inv", item = { id = 4, name = "un sacco" } }
+panel.on_event("gmcp.Char.Items.Remove")
+check("contenitore tolto col suo contenuto", text(), "Inventory (1)\n  una spada\n")
 gmcp.Char.Items.Remove = { location = "inv", item = { id = 1, name = "una spada" } }
 panel.on_event("gmcp.Char.Items.Remove")
-check("inventario svuotato", window.text, "\n")
+check("inventario svuotato", text(), "\n")
 gmcp.Group = { List = { leader = "Ada", members = { { name = "Ada", level = 1, leader = true, here = true } } } }
 panel.on_event("gmcp.Group.List")
-check("gruppo nella finestra", window.text, "Group (1)\n  *Ada Lv 1  HP 0/0  MP 0/0  MV 0/0\n")
+check("gruppo nella finestra", text(), "Group (1)\n  *Ada Lv 1  HP 0/0  MP 0/0  MV 0/0\n")
 gmcp.Group.List = { members = {} }
 panel.on_event("gmcp.Group.List")
-check("fuori dal gruppo la sezione sparisce", window.text, "\n")
+check("fuori dal gruppo la sezione sparisce", text(), "\n")
 panel.on_event("gmcp.Char.Effects.Add")  -- senza messaggio non fa nulla
+
+gmcp.Room = { Players = { { name = "Bea", fullname = "Bea la Saggia" } } }
+panel.on_event("gmcp.Room.Players")
+check("persone nella stanza", text(), "Here (1)\n  Bea la Saggia\n")
+gmcp.Room.AddPlayer = { name = "Carlo", fullname = "Carlo" }
+panel.on_event("gmcp.Room.AddPlayer")
+check("chi arriva", #panel.players, 2)
+gmcp.Room.RemovePlayer = "Bea"
+panel.on_event("gmcp.Room.RemovePlayer")
+check("chi parte (il messaggio e' una stringa)", text(), "Here (1)\n  Carlo\n")
+gmcp.Room.Players = {}
+panel.on_event("gmcp.Room.Players")
+
+gmcp.World = { Clock = { hour = 14, day = 3, month = 3, mon = "Marzo", year = 2, phase = "afternoon" } }
+panel.on_event("gmcp.World.Clock")
+check("orario", text(), "Time (1)\n  14:00  3 Marzo 2  (afternoon)\n")
+gmcp.World.Sky = { sky = "rain" }
+panel.on_event("gmcp.World.Sky")
+check("orario e cielo", text(), "Time (1)\n  14:00  3 Marzo 2  (afternoon), rain\n")
+
+gmcp.Combat = { Status = { active = true, target = { id = 5, name = "un lupo", health_percent = 60 },
+  enemies = { { id = 5, name = "un lupo", health_percent = 60 } } },
+  Share = { members = { { name = "Ada", damage = 12, percent = 100 } } } }
+panel.on_event("gmcp.Combat.Status")
+panel.on_event("gmcp.Combat.Share")
+check("combattimento", string.match(text(), "Combat %(3%)\n  Target: un lupo 60%%\n  un lupo 60%%\n  Ada: 12 dmg %(100%%%)\n") ~= nil, true)
+gmcp.Combat.Status = { active = false }
+gmcp.Combat.Share = { members = {} }
+panel.on_event("gmcp.Combat.Status")
+panel.on_event("gmcp.Combat.Share")
+check("fuori dal combattimento la sezione sparisce", string.find(text(), "Combat", 1, true), nil)
+
+sent = {}
+gmcp.Char.Skills = { Groups = { { id = "spell", name = "Magie" }, { id = "skill", name = "Abilita" } } }
+panel.on_event("gmcp.Char.Skills.Groups")
+check("chiede ogni gruppo di abilita'", table.concat(sent, "|"), 'Char.Skills.Get {"group": "spell"}|Char.Skills.Get {"group": "skill"}')
+gmcp.Char.Skills.List = { group = "spell", list = { "fireball", "armor" }, learned = { 85, 40 }, ids = { "fireball", "armor" } }
+panel.on_event("gmcp.Char.Skills.List")
+check("magie nella finestra", string.match(text(), "Magie %(2%)\n  fireball 85%%\n  armor 40%%\n") ~= nil, true)
+
 sent = {}
 panel.on_protocol("sysProtocolEnabled", "MXP")
 check("altro protocollo: niente richieste", #sent, 0)
 panel.on_protocol("sysProtocolEnabled", "GMCP")
-check("GMCP riattivato: richieste ripetute", #sent, 5)
+check("GMCP riattivato: richieste ripetute", #sent, 11)
+
+-- ---- chat ----------------------------------------------------------------------------------------
+sent = {}
+load("50-chat.lua")
+local chat = pachimudlet.chat
+check("chiede la chat", sent[1], 'Core.Supports.Add ["Comm.Channel 1"]')
+check("finestra chiusa finche' non arriva una riga", consoles.pachimudletChat, nil)
+gmcp.Comm = { Channel = { Text = { talker = "Bea", channel = "gossip", text = "Bea gossips 'ciao'" } } }
+packages = { "echo", "mudlet-base-ui" }
+chat.on_text()
+check("con l'interfaccia di serie la chat e' la sua", consoles.pachimudletChat, nil)
+packages = { "echo" }
+chat.on_text()
+chat.on_text()
+check("righe di chat", consoles.pachimudletChat.text, "Bea gossips 'ciao'\nBea gossips 'ciao'\n")
+gmcp.Comm.Channel.Text = { channel = "gossip" }
+chat.on_text()
+check("riga senza testo ignorata", consoles.pachimudletChat.text, "Bea gossips 'ciao'\nBea gossips 'ciao'\n")
+sent = {}
+chat.on_protocol("sysProtocolEnabled", "GMCP")
+check("chat: GMCP riattivato", #sent, 1)
 
 ui.on_uninstall("sysUninstallPackage", "AltroPacchetto")
 check("altro pacchetto: le barre restano", bars.deleted, nil)
 ui.on_uninstall("sysUninstallPackage", "PachiMudLet")
 check("disinstallato: contenitore tolto (e con lui il bordo)", bars.deleted, true)
 panel.on_uninstall("sysUninstallPackage", "PachiMudLet")
-check("disinstallato: finestra nascosta", window.hidden, true)
+chat.on_uninstall("sysUninstallPackage", "PachiMudLet")
+check("disinstallato: finestre chiuse", panel.window == nil and chat.window == nil, true)
 check("disinstallato: gestori tolti", next(handlers), nil)
 
 if failures > 0 then
