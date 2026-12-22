@@ -54,6 +54,6 @@ Parte tecnica del GMCP (telnet). Pacchetti e campi sono in `docs/gmcp.md`: qui s
 `tests/test_gmcp.py` (anche porte segrete in `Room.Info`, `.Get`, `Core.Goodbye`); `tests/test_gmcp_items.py` (liste, differenze, contenitori, equipaggiamento; helper `tests/gmcp_helpers.py`); `tests/test_gmcp_effects_skills.py`; `tests/test_gmcp_room_group_combat.py`; `tests/test_mudlet_package.py` (pacchetto Mudlet).
 
 ## Collegamenti
-`/modules/server.md`, `/modules/server-security.md`; `docs/gmcp.md`; client Mudlet di esempio: `tools/mudlet/pachimudlet/` (usa solo `Char.Vitals`, `Char.Status`, `Room.Info`).
+`/modules/server.md`, `/modules/server-security.md`; `docs/gmcp.md`; client Mudlet di esempio: `tools/mudlet/pachimudlet/` (barre e mappa da `Char.Vitals`, `Char.Status`, `Room.Info`; finestra con `Group.List`, `Char.Effects`, `Char.Equipment`, `Char.Items`; `lua/15-lists.lua` applica `List/Add/Update/Remove`, `lua/40-panel.lua` chiede i pacchetti con `Core.Supports.Add`).
 
 [^src]: letti: `server/gmcp/*.py` (router, dispatcher, supports, core_routes, schemas, payloads, generic_routes, sync), `server/player.py`, `server/tick.py`.

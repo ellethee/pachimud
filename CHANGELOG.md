@@ -139,8 +139,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 ### Aggiunto
 
 - `tools/mudlet/pachimudlet/`: pacchetto di Mudlet per i giochi basati su PachiMud (barra con punti ferita, mana e movimento, righe di
-  personaggio e stanza, mappa automatica da `Room.Info`). Usa solo `Char.Vitals`, `Char.Status` e `Room.Info`; `build.py` genera il
-  `.mpackage` dai sorgenti Lua. Non e' nel wheel e non e' ancora provato dentro Mudlet.
+  personaggio e stanza, mappa automatica da `Room.Info`, finestra con gruppo, effetti, equipaggiamento e inventario da `Group.List`,
+  `Char.Effects`, `Char.Equipment`, `Char.Items`). Usa solo pacchetti GMCP generici; `build.py` genera il `.mpackage` dai sorgenti Lua. Non e' nel wheel e non e' ancora provato dentro Mudlet.
 - `definitions/tables/balance.yaml`: i numeri di bilanciamento che stavano in Python (peso trasportabile per Forza, costo di movimento per
   terreno, commissioni della banca, tiro salvezza degli oggetti, memorizzazione, benedizioni, armatura del golem). Un mondo cambia solo le
   sezioni che scrive; `validate` controlla i nomi.

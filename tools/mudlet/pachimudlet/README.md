@@ -1,8 +1,8 @@
 # PachiMudLet
 
-Pacchetto di [Mudlet](https://www.mudlet.org/) per i giochi basati su PachiMud. Usa solo i pacchetti GMCP che il server manda a
-qualsiasi client (`Char.Vitals`, `Char.Status`, `Room.Info`: vedi `docs/gmcp.md`; la mappa usa i nomi `num`, `area`, `environment`), quindi funziona con ogni mondo, senza il client
-grafico italiano.
+Pacchetto di [Mudlet](https://www.mudlet.org/) per i giochi basati su PachiMud. Usa solo i pacchetti GMCP generici che il server manda a
+qualsiasi client (`Char.Vitals`, `Char.Status`, `Room.Info`, `Char.Items`, `Char.Equipment`, `Char.Effects`, `Group.List`: vedi `docs/gmcp.md`;
+la mappa usa i nomi `num`, `area`, `environment`), quindi funziona con ogni mondo.
 
 ## Cosa fa
 
@@ -10,6 +10,10 @@ grafico italiano.
   ne manca al livello) e una riga con la stanza (nome, numero, zona, uscite).
 - **Mappa automatica**: ogni stanza visitata entra nella mappa di Mudlet, con le uscite e il terreno. Una stanza nuova si mette accanto a
   quella da cui arrivi, nella direzione dell'uscita presa; ogni zona e' un'area della mappa.
+- **Finestra "PachiMudLet"** (si aggancia a destra, si sposta con il mouse) con quattro sezioni: gruppo (`*` il capo, `(away)` chi e' in un'altra
+  stanza), effetti attivi (`!` quello che sta per finire), equipaggiamento (solo gli slot occupati) e inventario (con la condizione di armi
+  e armature). Una sezione vuota non compare. Il pannello chiede da solo al server i pacchetti che gli servono (`Core.Supports.Add`) e li
+  richiede quando il GMCP si riattiva. I nomi sono quelli nella lingua del giocatore; i titoli delle sezioni sono in inglese.
 
 ## Installazione
 
@@ -31,19 +35,23 @@ rimettilo (*Settings -> Game protocols -> Enable GMCP*).
   indietro); si sistemano con l'editor della mappa di Mudlet. Arrivando da un'altra zona o per teletrasporto la stanza parte da (0, 0, 0)
   della sua area.
 - Solo le sei direzioni di PachiMud (n, e, s, w, u, d). Niente porte, niente colori per terreno.
-- Non fa ancora: inventario, equipaggiamento, effetti attivi, gruppo, chat, orario e meteo (esistono nel GMCP del client italiano, vedi
-  `docs/gmcp.md`, ma si chiedono con pacchetti che attivano il formato italiano).
+- Non fa ancora: chat (`Comm.Channel.Text`), orario e meteo (`World.Clock`, `World.Sky`), persone nella stanza (`Room.Players`), combattimento
+  (`Combat.Status`, `Combat.Share`), abilita' (`Char.Skills`) e contenuto dei contenitori: i pacchetti ci sono, il pacchetto Mudlet non li usa ancora.
+- Dell'inventario mostra solo `inv` (cio' che si porta), non gli oggetti a terra.
 
 ## Sviluppo
 
 I sorgenti sono in `lua/NN-nome.lua` (si caricano in ordine di numero); `build.py` li mette nell'XML di Mudlet: l'XML non si scrive a mano.
 
 - `10-logic.lua`: formati dei testi, direzioni e coordinate; nessuna chiamata a Mudlet.
+- `15-lists.lua`: le liste del GMCP (`List`/`Add`/`Update`/`Remove` applicati in ordine, perche' Mudlet tiene solo l'ultimo messaggio di ogni
+  tipo) e le righe del pannello; logica pura.
 - `20-mapper.lua`: mappa da `gmcp.Room.Info`.
 - `30-ui.lua`: barra e righe (Geyser).
+- `40-panel.lua`: finestra con gruppo, effetti, equipaggiamento e inventario; chiede i pacchetti al server.
 
 Prove: `lua5.1 tests/run.lua` (dalla cartella del pacchetto) usa un Mudlet finto; `uv run pytest tests/test_mudlet_package.py` costruisce
 il pacchetto, controlla l'XML e la sintassi e lancia le stesse prove (salta se `lua` non c'e').
 
-**Non e' ancora stato provato dentro Mudlet**: le prove usano un Mudlet finto, quindi l'aspetto delle barre e l'importazione dell'XML
-vanno guardati a mano.
+**Non e' ancora stato provato dentro Mudlet**: le prove usano un Mudlet finto, quindi l'aspetto delle barre e della finestra, l'importazione dell'XML
+e le funzioni di Mudlet usate dal pannello (`openUserWindow` con aggancio a destra, `hideWindow`, `sysProtocolEnabled`) vanno guardati a mano.

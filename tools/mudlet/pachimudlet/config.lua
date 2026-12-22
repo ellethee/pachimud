@@ -1,5 +1,5 @@
 mpackage = [[PachiMudLet]]
 author = [[PachiMud]]
 title = [[PachiMudLet - interfaccia per i giochi basati su PachiMud]]
-description = [[Barra con punti ferita, mana e movimento, riga di stato del personaggio e della stanza, mappa che si disegna da sola mentre ti muovi. Usa solo i pacchetti GMCP standard di PachiMud (Char.Vitals, Char.Status, Room.Info).]]
-version = [[0.1.0]]
+description = [[Barra con punti ferita, mana e movimento, riga di stato del personaggio e della stanza, mappa che si disegna da sola mentre ti muovi, finestra con gruppo, effetti, equipaggiamento e inventario. Usa solo i pacchetti GMCP generici di PachiMud.]]
+version = [[0.2.0]]

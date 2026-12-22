@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: generic GMCP, step 9: `docs/gmcp.md` gains a client-author section (example session, reading rules); Mudlet package `tools/mudlet/pachimudlet/` 0.2.0 gains the "PachiMudLet" window (group, effects, equipment, inventory: `lua/15-lists.lua`, `lua/40-panel.lua`) (modules/server-gmcp.md).
 * **Update**: generic GMCP, step 7: `Clan.War`, `Clan.Joust`, `Wild.Info`, `Invasion.Info` with English ids, real booleans and omitted empty fields; `gmcp_states`/`gmcp_stages` removed from `tables/clanwar.yaml`/`joust.yaml` (modules/extra-clanwar.md, extra-wild.md, server-gmcp.md).
 
 ## 2026-12-21

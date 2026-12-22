@@ -66,7 +66,38 @@ giocatori che chiedono tutto e portano 60 oggetti ciascuno servono circa 0,2 sec
 Ogni pacchetto di stato risponde a `<Pacchetto>.Get` (`Char.Vitals.Get`, `Char.Status.Get`, `Room.Info.Get`): rimanda lo stato anche se il
 client non l'ha chiesto con `Core.Supports`, e il giro periodico non lo rimanda subito dopo.
 
-Per Mudlet c'e' un pacchetto pronto che usa solo `Char.Vitals`, `Char.Status` e `Room.Info`: `tools/mudlet/pachimudlet/` (README nella cartella).
+## Per chi scrive un client
+
+Una sessione tipica (`>` il client, `<` il server; un messaggio e' `Nome.Pacchetto <JSON>`):
+
+```
+> Core.Hello {"client": "mioclient", "version": "1.0"}
+> Core.Supports.Set ["Char 1", "Room 1", "Char.Items 1", "Char.Equipment 1", "Char.Effects 1", "Group.List 1"]
+< Char.Name {"name": "Ada", "fullname": "Ada la Prode"}
+< Char.Vitals {"hp": 30, "maxhp": 30, "mp": 10, "maxmp": 10, "ep": 80, "maxep": 80, "nl": 12}
+< Room.Info {"num": 3001, "name": "La piazza", "area": "Inizio", "environment": "city", "exits": {"n": 3002}}
+< Char.Items.List {"location": "inv", "items": [{"id": 12, "name": "una spada", "attrib": "wWt", "type": "weapon"}]}
+> Char.Items.Inv                          (chiede di nuovo la lista intera)
+< Char.Items.Add {"location": "inv", "item": {"id": 15, "name": "un pane", "attrib": "et", "type": "food"}}
+< Char.Items.Remove {"location": "inv", "item": {"id": 15, "name": "un pane", "attrib": "et", "type": "food"}}
+```
+
+Regole per chi legge:
+
+- **Chiedere**: `Core.Supports.Set` sostituisce l'elenco, `Core.Supports.Add` aggiunge, `Core.Supports.Remove` toglie. Un pacchetto non
+  auto va nominato (`Char.Items 1`) o chiesto con un genitore di due segmenti; chi chiede solo `Char` e `Room` riceve gli auto.
+  Un client che si riconnette rimanda `Core.Supports.*`: il server riparte dalle liste intere.
+- **Stato**: ogni pacchetto di stato porta lo stato intero, non le differenze; si sostituisce quello che si aveva. `<Pacchetto>.Get` lo rimanda.
+- **Liste**: `List` sostituisce tutto, `Add` aggiunge, `Update` sostituisce la riga con lo stesso `id` (o `slot`), `Remove` la toglie (`Remove`
+  porta la riga com'era). Una riga che non si conosce si ignora o si tratta come `Add`. Molti client (Mudlet) tengono solo l'ultimo messaggio di
+  ogni tipo: la lista intera va ricostruita applicando i messaggi in ordine.
+- **Campi**: un campo senza valore e' omesso (non `null`, non `0`), salvo `item: null` in `Char.Equipment` (slot vuoto) e `target: null` in `Combat.Status`.
+  I booleani sono `true`/`false`. Gli `id` dei pacchetti sono in inglese minuscolo e non cambiano con la lingua; i `name` e le `caption` sono nella lingua del giocatore.
+- **Numero `id` di un oggetto o di una creatura**: unico nel server finche' esiste in memoria; non e' il `vnum` (due oggetti uguali hanno `vnum` uguale e `id` diversi).
+- **Costo**: ogni lista chiesta si ricalcola a ogni secondo (vedi sopra); chiedere solo cio' che si mostra.
+
+Per Mudlet c'e' un pacchetto pronto, `tools/mudlet/pachimudlet/` (README nella cartella): barre, mappa da `Room.Info` e una finestra con gruppo, effetti,
+equipaggiamento e inventario (`Group.List`, `Char.Effects`, `Char.Equipment`, `Char.Items`). Non e' ancora provato dentro Mudlet.
 
 ## Pacchetti delle estensioni
 

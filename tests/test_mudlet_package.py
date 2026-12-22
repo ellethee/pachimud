@@ -33,7 +33,7 @@ def test_il_pacchetto_si_costruisce_con_config_e_script_in_ordine(tmp_path: Path
         assert "mpackage = [[PachiMudLet]]" in archive.read("config.lua").decode()
     group = root.find("ScriptPackage/ScriptGroup")
     assert group is not None
-    assert [e.findtext("name") for e in group.findall("Script")] == ["logic", "mapper", "ui"]
+    assert [e.findtext("name") for e in group.findall("Script")] == ["logic", "lists", "mapper", "ui", "panel"]
 
 
 @needs_lua

@@ -32,6 +32,13 @@ function setBorderTop(px) border.top = px end
 function cecho(text) cechoed[#cechoed + 1] = text end
 function registerNamedEventHandler(user, name, event, fn) handlers[user .. "/" .. name] = { event, fn } end
 function deregisterNamedHandler(user, name) handlers[user .. "/" .. name] = nil end
+local sent, window = {}, { opened = nil, text = "", hidden = false }
+function sendGMCP(text) sent[#sent + 1] = text end
+function openUserWindow(name) window.opened = name end
+function setUserWindowTitle() end
+function clearUserWindow() window.text = "" end
+function echo(_, text) window.text = window.text .. text end
+function hideWindow() window.hidden = true end
 
 local function widget(extra)
   local w = { text = nil, hidden = false }
@@ -118,10 +125,64 @@ gmcp.Char.Vitals = { hp = 1, maxhp = 20, mp = 3, maxmp = 3, ep = 0, maxep = 7 }
 ui.on_vitals()
 check("hp aggiornati", ui.hp.text, "HP 1/20")
 
+-- ---- liste del GMCP ------------------------------------------------------------------------------
+load("15-lists.lua")
+local lists = pachimudlet.lists
+local rows = lists.apply({}, "List", { { id = 1, name = "una spada" }, { id = 2, name = "un pane" } }, nil, "id")
+check("List: righe", #rows, 2)
+rows = lists.apply(rows, "Add", nil, { id = 3, name = "una torcia" }, "id")
+check("Add", #rows, 3)
+rows = lists.apply(rows, "Update", nil, { id = 2, name = "un pane", condition = 40 }, "id")
+check("Update sostituisce", rows[2].condition, 40)
+rows = lists.apply(rows, "Update", nil, { id = 9, name = "nuovo" }, "id")
+check("Update di una riga che non c'era la aggiunge", #rows, 4)
+rows = lists.apply(rows, "Remove", nil, { id = 1, name = "una spada" }, "id")
+check("Remove", #rows, 3)
+check("Remove: resta la prima in ordine", rows[1].id, 2)
+check("riga senza chiave si ignora", #lists.apply(rows, "Add", nil, { name = "x" }, "id"), 3)
+check("item_text con condizione", lists.item_text({ name = "una spada", condition = 75 }), "una spada (75%)")
+check("equipaggiamento: slot vuoti saltati", table.concat(lists.equipment_lines({
+  { slot = "head", name = "testa", item = { name = "un elmo" } }, { slot = "wield", name = "arma" } }), "|"), "testa: un elmo")
+check("effetti", table.concat(lists.effect_lines({ { id = "sanctuary", name = "santuario", expiring = true }, { id = "bless" } }), "|"),
+  "santuario !|bless")
+check("gruppo", lists.group_lines({ members = { { name = "Ada", level = 5, hp = 1, maxhp = 2, mp = 3, maxmp = 4, ep = 5, maxep = 6,
+  leader = true, here = false } } })[1], "*Ada Lv 5  HP 1/2  MP 3/4  MV 5/6 (away)")
+check("pannello salta le sezioni vuote", lists.panel_text({ { "A", {} }, { "B", { "x" } } }), "B (1)\n  x")
+
+-- ---- finestra ------------------------------------------------------------------------------------
+load("40-panel.lua")
+local panel = pachimudlet.panel
+check("chiede i pacchetti", sent[1], 'Core.Supports.Add ["Char.Items 1", "Char.Equipment 1", "Char.Effects 1", "Group.List 1"]')
+check("chiede le liste intere", table.concat(sent, ",", 2), "Char.Items.Inv,Char.Equipment.Get,Char.Effects.Get,Group.List.Get")
+check("gestore dell'inventario", handlers["PachiMudLet/panel:gmcp.Char.Items.Add"][1], "gmcp.Char.Items.Add")
+gmcp.Char.Items = { List = { location = "inv", items = { { id = 1, name = "una spada" } } } }
+panel.on_event("gmcp.Char.Items.List")
+check("inventario nella finestra", window.text, "Inventory (1)\n  una spada\n")
+gmcp.Char.Items.Add = { location = "room", item = { id = 7, name = "un sasso" } }
+panel.on_event("gmcp.Char.Items.Add")
+check("gli oggetti a terra non entrano nell'inventario", #panel.inventory, 1)
+gmcp.Char.Items.Remove = { location = "inv", item = { id = 1, name = "una spada" } }
+panel.on_event("gmcp.Char.Items.Remove")
+check("inventario svuotato", window.text, "\n")
+gmcp.Group = { List = { leader = "Ada", members = { { name = "Ada", level = 1, leader = true, here = true } } } }
+panel.on_event("gmcp.Group.List")
+check("gruppo nella finestra", window.text, "Group (1)\n  *Ada Lv 1  HP 0/0  MP 0/0  MV 0/0\n")
+gmcp.Group.List = { members = {} }
+panel.on_event("gmcp.Group.List")
+check("fuori dal gruppo la sezione sparisce", window.text, "\n")
+panel.on_event("gmcp.Char.Effects.Add")  -- senza messaggio non fa nulla
+sent = {}
+panel.on_protocol("sysProtocolEnabled", "MXP")
+check("altro protocollo: niente richieste", #sent, 0)
+panel.on_protocol("sysProtocolEnabled", "GMCP")
+check("GMCP riattivato: richieste ripetute", #sent, 5)
+
 ui.on_uninstall("sysUninstallPackage", "AltroPacchetto")
 check("altro pacchetto: la barra resta", border.top, ui.HEIGHT)
 ui.on_uninstall("sysUninstallPackage", "PachiMudLet")
 check("disinstallato: bordo restituito", border.top, 0)
+panel.on_uninstall("sysUninstallPackage", "PachiMudLet")
+check("disinstallato: finestra nascosta", window.hidden, true)
 check("disinstallato: gestori tolti", next(handlers), nil)
 
 if failures > 0 then
