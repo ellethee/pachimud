@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* **Update**: Mudlet package declares itself a mapping script (`mudlet.mapper_script = true` in `lua/20-mapper.lua`) so Mudlet does not offer «no mapping script found» after the generic mapper is removed; not reproduced in a test profile (flag already true there).
 * **Update**: Mudlet package: panel and chat are a `MiniConsole` in a movable `Adjustable.Container` (`lua/35-window.lua`; user windows docked right ended up narrow and empty under `mudlet-base-ui`); panel adds `World.Clock/Sky`, `Room.Players`, `Combat.Status/Share`, `Char.Skills`, container contents; chat window (`lua/50-chat.lua`) only without `mudlet-base-ui`; requests repeated on `gmcp.Char.Name`; gauges also fit left-hand panels. Checked in a real Mudlet (VNC) with and without `mudlet-base-ui` (modules/server-gmcp.md).
 * **Update**: GMCP leftovers closed: `Comm.Channel.Disable` (`comm.switch` replaces `enable`), `whisper`/`ask` send `Comm.Channel.Text` (`channels._private`), poison from a bite or trap is an affliction in `Char.Afflictions` via `look.AFFECT_SKILL` (modules/server-gmcp.md); `pachimudweb` shows a negative `next_xp` as ready to level.
 * **Update**: `BaseClass.exp_to_next_level` no longer clamps at 0: `score`, prompt `%x`, `Char.Status.next_xp` and the Mudlet status line show the raw difference (negative once the next level's threshold is passed, as LeU does); accumulation cap in `leveling.gain_exp` unchanged (modules/character-classes-races.md, server-gmcp.md).

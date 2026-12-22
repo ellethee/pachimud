@@ -8,6 +8,10 @@ pachimudlet.map = pachimudlet.map or {}
 local M = pachimudlet.map
 local logic = pachimudlet.logic
 
+-- Mudlet mostra «Nessun script di mapping trovato» se nessuno script si dichiara un mapper (lo faceva quello generico, che qui si toglie).
+mudlet = mudlet or {}
+mudlet.mapper_script = true
+
 -- Ultima stanza vista: { vnum, area, exits }. Sopravvive al ricaricamento dello script.
 M.last = M.last or nil
 -- Uscite verso stanze che non esistono ancora: waiting[destinazione] = { { from, direzione }, ... }.

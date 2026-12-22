@@ -40,7 +40,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
   (che ha gia' la sua sezione CHAT dallo stesso `Comm.Channel.Text`). Il pannello ha in piu' orario e cielo (`World.Clock`, `World.Sky`), persone nella stanza
   (`Room.Players`), combattimento (`Combat.Status`, `Combat.Share`), abilita' (`Char.Skills`) e il contenuto dei contenitori sotto l'inventario
   (`Char.Items.Contents`); le richieste si ripetono quando il personaggio entra in gioco (`Char.Skills` non si puo' chiedere prima del login). Le barre
-  si adattano anche ai pannelli a sinistra.
+  si adattano anche ai pannelli a sinistra. Il pacchetto si dichiara uno script di mapping (`mudlet.mapper_script`), cosi' Mudlet non propone «Nessun script di
+  mapping trovato» dopo che il mapper generico e' stato tolto (non riprodotto in un Mudlet di prova: li' il flag era gia' vero).
 - **Esperienza al prossimo livello negativa**: `score`, il prompt `%x`, `Char.Status.next_xp` e la riga di stato di PachiMudLet mostrano la differenza grezza, come LeU: dopo aver superato la soglia del livello successivo l'esperienza continua ad accumularsi (fino a un punto sotto il livello dopo, come prima) e quella che «manca» va in negativo, invece di restare a 0 (`BaseClass.exp_to_next_level`). Resta 0 senza classe o al livello massimo. `Char.Vitals.nl` resta limitato a 0-100.
 - **GMCP, incompatibile**: `Room.Info` usa i nomi dei MUD IRE (`num`, `area`, `environment`, `details`, `exits`, nuovo `doors`) al posto di `vnum`, `zone`,
   `terrain`; le porte segrete chiuse non compaiono piu' in `exits` (come nel testo della stanza). `Char.Status` aggiunge `max_level`, `position`,

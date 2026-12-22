@@ -105,6 +105,7 @@ check("neighbour", x .. "," .. y .. "," .. z, "1,2,2")
 
 -- ---- mappa ---------------------------------------------------------------------------------------
 load("20-mapper.lua")
+check("si dichiara uno script di mapping", mudlet.mapper_script, true)
 timers[1]()  -- un attimo dopo il caricamento: senza l'interfaccia di serie apre la mappa
 check("apre la mappa", mapwidget, 1)
 packages = { "echo", "mudlet-base-ui" }
