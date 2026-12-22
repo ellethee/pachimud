@@ -29,7 +29,7 @@ oggetti/monete. DB di lavoro PostgreSQL (SQLite solo backup/test): `docs/backup.
 ## Colonne di `player_character` (per gruppo)
 - Identita': `id`, `account_id` (FK `account.id`), `name` (unico, indice), `sex` (int enum), `class_id`, `race_id`, `class_levels` (JSON `{classe: livello}`), `level`, `experience`.
 - Punti e corpo: `hit_points_*`, `mana_*`, `move_*`, sei statistiche, `height`, `weight`, `alignment`, `position`, `hunger`, `thirst`, `drunk`, `played_seconds`.
-- Abilita': `known_skill_ids`, `skill_percentages`, `practices`, `spellbook`, `speaks`, `preferences`, `aliases`, `prompt`, `title`, `description`, `layout` (Config.Layout GMCP).
+- Abilita': `known_skill_ids`, `skill_percentages`, `practices`, `spellbook`, `speaks`, `preferences`, `aliases`, `prompt`, `title`, `description`.
 - Effetti: `affects`, `affect_mods`, `poison_ticks`, `poison_strength`, `wimpy_level`, `is_player_killer`.
 - Inventario: `inventory` (JSON: oggetti trasportati + indossati con chiave `worn` = nome `ObjectWearPosition`), `safe_box` (JSON nullable, cassetta di banca),
   `gold`, `bank_gold`, `transfer_day`, `transfer_count`, `rented_at`, `rent_cost`.
