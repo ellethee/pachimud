@@ -157,9 +157,13 @@ def _private(character: Creature, kind: str, words: tuple[str, ...]) -> None:
     elif refuse_listener(character, victim):
         return
     else:
-        victim.tell(victim.t(f"commands.channels.{kind}.target.said", sender=seen_as(victim, character), message=text))
-        character.tell(character.t(f"commands.channels.{kind}.player.said", target=victim.name, message=text,
-                                   afk=character.t("commands.channels.afk") if getattr(victim, "afk", False) else ""))
+        heard = victim.t(f"commands.channels.{kind}.target.said", sender=seen_as(victim, character), message=text)
+        victim.tell(heard)
+        send_text(victim, f"{kind} {character.name}", character.name, heard)  # come `tell`: l'id nomina l'altro
+        sent = character.t(f"commands.channels.{kind}.player.said", target=victim.name, message=text,
+                           afk=character.t("commands.channels.afk") if getattr(victim, "afk", False) else "")
+        character.tell(sent)
+        send_text(character, f"{kind} {victim.name}", character.name, sent)
         for other in character.room.characters_present:
             if other is not character and other is not victim:
                 other.tell(other.t(f"commands.channels.{kind}.room.said", sender=seen_as(other, character), target=victim.name))

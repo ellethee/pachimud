@@ -7,11 +7,13 @@ si mandano: cambierebbero a ogni tick.
 `Char.Defences` (le difese: `sanctuary`, `bless`...) e `Char.Afflictions` (i malanni: `blindness`, `curse`...) sono gli stessi effetti divisi in due, nella
 forma dello standard IRE: `List` e' la lista nuda di `{name, desc}` (`name` e' l'id, `desc` il nome nella lingua del giocatore), `Add` una riga, `Remove` la
 lista dei `name` tolti, niente `Update` (una riga cambiata si rimanda con `Add`). Un effetto e' un malanno se la magia che lo mette e' violenta (`violent`
-nel file della skill), una difesa se no. Un effetto che nessuna magia mette (il veleno di un morso) sta solo in `Char.Effects`."""
+nel file della skill), una difesa se no. Il veleno (di una magia, di un morso o di una trappola) e' un malanno come la magia `poison`; un effetto che nessuna magia mette (`SNEAK`, `FIRST_AID`...) sta solo in `Char.Effects`."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+
+from pachimud.character.look import AFFECT_SKILL
 
 from .keyed import LISTS, Rows, send_list
 
@@ -29,7 +31,7 @@ def effect_rows(player: Player, kind: str | None = None) -> Rows:
     manager = getattr(player.server, "skill_manager", None)
     rows: Rows = {}
     for effect, ticks in player.character.affects.items():
-        skill = manager.affect_skill(effect) if manager else None
+        skill = (manager.skills.get(AFFECT_SKILL.get(effect, "")) or manager.affect_skill(effect)) if manager else None  # il veleno di un morso o di una trappola e' quello della magia
         if kind and (skill is None or (BAD if skill.violent else GOOD) != kind):
             continue
         eid = effect.lower()

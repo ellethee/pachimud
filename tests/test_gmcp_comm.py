@@ -1,4 +1,4 @@
-"""`Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) e il campo `enabled` di `Comm.Channel.List`."""
+"""`Comm.Channel.Enable`, `Comm.Channel.Disable` e `Comm.Channel.Players` (standard IRE) e il campo `enabled` di `Comm.Channel.List`."""
 
 import asyncio
 from typing import Any
@@ -48,6 +48,19 @@ def test_enable_di_un_canale_gia_acceso_o_che_non_si_spegne_non_fa_nulla() -> No
     for name in ("gossip", "say", "commune", "inesistente"):
         assert asyncio.run(gmcp_router.dispatch("Comm.Channel.Enable", name, player))
     assert ch.preferences == ["notell"] and sent == [] and ch.heard == []
+
+
+def test_disable_spegne_il_canale_e_rimanda_la_lista() -> None:
+    player, ch, _, sent = _prepared()
+    ch.preferences = ["noshout"]
+    assert asyncio.run(gmcp_router.dispatch("Comm.Channel.Disable", "Gossip", player))
+    assert ch.preferences == ["noshout", "nogossip"]
+    assert ch.heard == ["<commands.channels.nogossip.player.mute>"]
+    assert sent[-1][0] == "Comm.Channel.List" and _names(sent[-1][1])["gossip"] is False
+    sent.clear()
+    for name in ("gossip", "say", "commune"):  # gia' spento, o un canale che non si spegne: nessun effetto
+        assert asyncio.run(gmcp_router.dispatch("Comm.Channel.Disable", name, player))
+    assert ch.preferences == ["noshout", "nogossip"] and sent == []
 
 
 def test_players_elenca_i_collegati_con_i_loro_canali() -> None:

@@ -23,6 +23,8 @@ def _prepared() -> tuple[Any, Any, list]:
         "bless": LoaderSkill(skill_id="bless", kind="spell", name="bless", description="Benedice.", affects=["BLESS"],
                              messages={"name": {"it": "benedizione", "en": "blessing"}}),
         "blind": LoaderSkill(skill_id="blind", kind="spell", name="blind", description="Acceca.", affects=["BLIND"], violent=True),
+        "poison": LoaderSkill(skill_id="poison", kind="spell", name="poison", description="Avvelena.", violent=True,
+                              messages={"name": {"it": "veleno", "en": "poison"}}),
         "kick": LoaderSkill(skill_id="kick", kind="skill", name="kick", description="Un calcio."),
         "fireball": LoaderSkill(skill_id="fireball", kind="spell", name="fireball", description="Non la conosce."),
     }
@@ -42,7 +44,7 @@ def test_gli_effetti_partono_interi_poi_solo_la_differenza() -> None:
     ch.affects["POISON"] = 9
     sync(player)
     assert sent == [("Char.Effects.List", {"effects": [
-        {"id": "bless", "name": "benedizione", "expiring": False}, {"id": "poison", "name": "poison", "expiring": False}]})]
+        {"id": "bless", "name": "benedizione", "expiring": False}, {"id": "poison", "name": "veleno", "expiring": False}]})]
     sent.clear()
     ch.affects["BLESS"] = 4  # un tick in meno: i tick non si mandano
     sync(player)
@@ -53,16 +55,16 @@ def test_gli_effetti_partono_interi_poi_solo_la_differenza() -> None:
     sync(player)
     assert sent == [("Char.Effects.Add", {"id": "sleep", "name": "sleep", "expiring": False}),
                     ("Char.Effects.Update", {"id": "bless", "name": "benedizione", "expiring": True}),
-                    ("Char.Effects.Remove", {"id": "poison", "name": "poison", "expiring": False})]
+                    ("Char.Effects.Remove", {"id": "poison", "name": "veleno", "expiring": False})]
 
 
 def test_difese_e_malanni_dividono_gli_effetti_secondo_la_magia_che_li_mette() -> None:
     player, ch, sent = _prepared()
     player.gmcp_supports = {"char.defences", "char.afflictions"}
-    ch.affects.update({"BLESS": 5, "BLIND": 2, "POISON": 9})  # il veleno non ha una magia: solo in Char.Effects
+    ch.affects.update({"BLESS": 5, "BLIND": 2, "POISON": 9})  # il veleno (di un morso o di una trappola) e' un malanno come la magia `poison`
     sync(player)
     assert sent == [("Char.Defences.List", [{"name": "bless", "desc": "benedizione"}]),
-                    ("Char.Afflictions.List", [{"name": "blind", "desc": "blind"}])]
+                    ("Char.Afflictions.List", [{"name": "blind", "desc": "blind"}, {"name": "poison", "desc": "veleno"}])]
     sent.clear()
     del ch.affects["BLIND"]
     sync(player)

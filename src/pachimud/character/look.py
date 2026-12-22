@@ -15,8 +15,8 @@ if TYPE_CHECKING:
     from pachimud.character.creature import Creature
     from pachimud.object.object import Object
 
-_AFFECT_SKILL = {"POISON": "poison"}
-"""Effetti che nei dati non hanno un `name` nell'effetto della magia che li mette."""
+AFFECT_SKILL = {"POISON": "poison"}
+"""Effetti che nei dati non hanno un `name` nell'effetto della magia che li mette (anche `server/gmcp/effects.py` li classifica cosi')."""
 
 
 def is_evil(ch: Creature) -> bool:
@@ -116,7 +116,7 @@ def affect_lines(viewer: Creature, target: Creature) -> list[str]:
     lines: list[str] = []
     seen: set[str] = set()
     for name in target.affects:
-        skill = manager.skills.get(_AFFECT_SKILL.get(name, "")) or manager.affect_skill(name)
+        skill = manager.skills.get(AFFECT_SKILL.get(name, "")) or manager.affect_skill(name)
         if skill is None or skill.skill_id in seen or skill.message("look") is None:
             continue
         seen.add(skill.skill_id)

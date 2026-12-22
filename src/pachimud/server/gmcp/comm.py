@@ -3,7 +3,7 @@
 `Comm.Channel.Text {talker, channel, text}`: `channel` e' l'id del canale (`say`, `shout`, `gossip`, `auction`, `commune`; per i messaggi
 privati `tell <Nome>`, con il nome dell'altro); `text` e' la riga come la legge il giocatore, senza codici di colore.
 `Comm.Channel.List`: `[{name, caption, command, enabled}]` dei canali che questo giocatore puo' usare; `enabled` e' falso se li ha spenti
-(`nogossip`, `noauction`, `notell`, `deaf`). `Comm.Channel.Enable "<canale>"` (dal client) li riaccende come il comando che li spegne.
+(`nogossip`, `noauction`, `notell`, `deaf`). `Comm.Channel.Enable "<canale>"` e `Comm.Channel.Disable "<canale>"` (dal client) li riaccendono o li spengono come il comando.
 `Comm.Channel.Players` (su richiesta): `[{name, channels}]` dei giocatori collegati con i canali che ascoltano."""
 
 from __future__ import annotations
@@ -44,15 +44,16 @@ def channel_list(player: Player) -> list[dict[str, Any]]:
     return [{"name": name, "caption": player.t(f"gmcp.channel.{name}"), "command": name, "enabled": on} for name, on in _channels(player.character)]
 
 
-def enable(player: Player, channel: str) -> None:
-    """`Comm.Channel.Enable`: riaccende `channel` (con lo stesso messaggio del comando che lo spegne e lo riaccende) e rimanda la lista.
-    Un canale che non si spegne, o che e' gia' acceso, non cambia nulla."""
+def switch(player: Player, channel: str, on: bool) -> None:
+    """`Comm.Channel.Enable` (`on`) o `Comm.Channel.Disable`: accende o spegne `channel` (con lo stesso messaggio del comando che lo
+    spegne e lo riaccende) e rimanda la lista. Un canale che non si spegne, o che e' gia' nello stato chiesto, non cambia nulla."""
     character = player.character
     flag = LISTEN_FLAGS.get(channel.lower())
-    if flag is None or flag not in pref_flags(character):
+    if flag is None or (flag not in pref_flags(character)) != (not on):
         return
-    character.preferences = [p for p in pref_flags(character) if p != flag]  # si riassegna: il salvataggio non vede le mutazioni
-    character.message(character.t(f"commands.channels.{flag}.player.hear"))
+    others = [p for p in pref_flags(character) if p != flag]
+    character.preferences = others if on else [*others, flag]  # si riassegna: il salvataggio non vede le mutazioni
+    character.message(character.t(f"commands.channels.{flag}.player.{'hear' if on else 'mute'}"))
     rows = channel_list(player)
     player.gmcp_sent["Comm.Channel.List"] = rows
     player.send_gmcp("Comm.Channel.List", rows, force=True)

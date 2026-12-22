@@ -94,9 +94,16 @@ def handle_players_get(player: Any, data: schemas.GMCPBaseModel) -> None:
 
 @gmcp_router.route("Comm.Channel.Enable", schemas.ChannelEnable)
 def handle_channel_enable(player: Any, data: schemas.ChannelEnable) -> None:
-    """Il client riaccende un canale che il giocatore aveva spento (`comm.enable`)."""
+    """Il client riaccende un canale che il giocatore aveva spento (`comm.switch`)."""
     if _logged_in(player):
-        comm.enable(player, data.value)
+        comm.switch(player, data.value, True)
+
+
+@gmcp_router.route("Comm.Channel.Disable", schemas.ChannelEnable)
+def handle_channel_disable(player: Any, data: schemas.ChannelEnable) -> None:
+    """Il client spegne un canale, come il comando che lo spegne (`comm.switch`)."""
+    if _logged_in(player):
+        comm.switch(player, data.value, False)
 
 
 @gmcp_router.route("Comm.Channel.Players", schemas.GMCPBaseModel)

@@ -191,3 +191,8 @@ def test_i_canali_mandano_anche_comm_channel_text(fake_world: Any) -> None:
     COMMANDS["tell"](a, "beta", "psst")
     texts = [(n, d["channel"], d["talker"]) for n, p, d in sent if p == "Comm.Channel.Text"]
     assert texts == [("Beta", "say", "Alfa"), ("Alfa", "say", "Alfa"), ("Beta", "tell Alfa", "Alfa"), ("Alfa", "tell Beta", "Alfa")]
+    sent.clear()
+    COMMANDS["whisper"](a, "beta", "segreto")
+    COMMANDS["ask"](b, "alfa", "come")
+    texts = [(n, d["channel"], d["talker"]) for n, p, d in sent if p == "Comm.Channel.Text"]
+    assert texts == [("Beta", "whisper Alfa", "Alfa"), ("Alfa", "whisper Beta", "Alfa"), ("Alfa", "ask Beta", "Beta"), ("Beta", "ask Alfa", "Beta")]

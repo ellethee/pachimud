@@ -131,7 +131,7 @@ class ItemsContents(GMCPBaseModel):
 
 
 class ChannelEnable(GMCPBaseModel):
-    """`Comm.Channel.Enable "<canale>"` (standard IRE): il client manda il nome di un canale (arriva come `value`)."""
+    """`Comm.Channel.Enable`/`Disable "<canale>"` (standard IRE): il client manda il nome di un canale (arriva come `value`)."""
 
     value: str = Field(..., description="Il nome del canale (`gossip`, `auction`, `tell`, `shout`)")
 
