@@ -231,5 +231,5 @@ def test_elenco_dei_canali_e_testo_senza_colori() -> None:
     player.language = None
     player.server.i18n = SimpleNamespace(t=lambda key, lang, **a: f"<{key}>")
     assert [c["name"] for c in channel_list(player)] == ["say", "tell", "shout", "gossip", "auction"]
-    assert channel_list(player)[0] == {"name": "say", "caption": "<gmcp.channel.say>", "command": "say"}
+    assert channel_list(player)[0] == {"name": "say", "caption": "<gmcp.channel.say>", "command": "say", "enabled": True}
     assert package_wanted("Comm.Channel.Text", {"comm.channel"}) and not package_wanted("Comm.Channel.Text", {"comm"})

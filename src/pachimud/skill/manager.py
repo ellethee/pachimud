@@ -22,10 +22,13 @@ class SkillManager(BaseManager):
     """Incantesimi e abilita' definiti in `skills/*.yaml` di ogni cartella di contenuti (a strati, per id)."""
 
     skills: dict[str, LoaderSkill] = field(default_factory=dict)
+    _affect_skills: dict[str, LoaderSkill | None] = field(default_factory=dict, init=False, repr=False)
+    """`affect_skill` gia' risolti (la ricerca scorre tutte le abilita'); si svuota quando le abilita' si rileggono."""
 
     def load_skills(self) -> None:
         """Legge gli strati in ordine: stesso id = sostituisce (o `extends`); `disabled` toglie."""
         classes = load_class_overlays(self.cfg.definition_roots)
+        self._affect_skills.clear()
         for skill_id, data in load_layered(self.cfg.definition_roots, "skills", "skill_id", skip_dotted=True).items():
             apply_skill_overlay(skill_id, data, classes)
             skill = LoaderSkill.model_validate(data)
@@ -69,8 +72,10 @@ class SkillManager(BaseManager):
         )
 
     def affect_skill(self, name: str) -> LoaderSkill | None:
-        """La magia che mette l'effetto `name` (per i messaggi di fine)."""
-        return next((s for s in self.skills.values() if name in s.affects or any(e.get("name") == name for e in s.effects)), None)
+        """La magia che mette l'effetto `name` (per i messaggi di fine); la risposta si ricorda."""
+        if name not in self._affect_skills:
+            self._affect_skills[name] = next((s for s in self.skills.values() if name in s.affects or any(e.get("name") == name for e in s.effects)), None)
+        return self._affect_skills[name]
 
     def known(self, character: "Character") -> list[LoaderSkill]:
         """Le voci che `character` conosce (imparate o con una percentuale), come le elenca `skills`; l'ordine e' quello in cui le ha."""

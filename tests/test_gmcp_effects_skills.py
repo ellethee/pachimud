@@ -22,6 +22,7 @@ def _prepared() -> tuple[Any, Any, list]:
     manager.skills = {
         "bless": LoaderSkill(skill_id="bless", kind="spell", name="bless", description="Benedice.", affects=["BLESS"],
                              messages={"name": {"it": "benedizione", "en": "blessing"}}),
+        "blind": LoaderSkill(skill_id="blind", kind="spell", name="blind", description="Acceca.", affects=["BLIND"], violent=True),
         "kick": LoaderSkill(skill_id="kick", kind="skill", name="kick", description="Un calcio."),
         "fireball": LoaderSkill(skill_id="fireball", kind="spell", name="fireball", description="Non la conosce."),
     }
@@ -53,6 +54,33 @@ def test_gli_effetti_partono_interi_poi_solo_la_differenza() -> None:
     assert sent == [("Char.Effects.Add", {"id": "sleep", "name": "sleep", "expiring": False}),
                     ("Char.Effects.Update", {"id": "bless", "name": "benedizione", "expiring": True}),
                     ("Char.Effects.Remove", {"id": "poison", "name": "poison", "expiring": False})]
+
+
+def test_difese_e_malanni_dividono_gli_effetti_secondo_la_magia_che_li_mette() -> None:
+    player, ch, sent = _prepared()
+    player.gmcp_supports = {"char.defences", "char.afflictions"}
+    ch.affects.update({"BLESS": 5, "BLIND": 2, "POISON": 9})  # il veleno non ha una magia: solo in Char.Effects
+    sync(player)
+    assert sent == [("Char.Defences.List", {"defences": [{"id": "bless", "name": "benedizione", "expiring": False}]}),
+                    ("Char.Afflictions.List", {"afflictions": [{"id": "blind", "name": "blind", "expiring": False}]})]
+    sent.clear()
+    del ch.affects["BLIND"]
+    sync(player)
+    assert sent == [("Char.Afflictions.Remove", {"id": "blind", "name": "blind", "expiring": False})]
+    sent.clear()
+    assert asyncio.run(gmcp_router.dispatch("Char.Defences.Get", None, player))
+    assert asyncio.run(gmcp_router.dispatch("Char.Afflictions.Get", None, player))
+    assert [n for n, _ in sent] == ["Char.Defences.List", "Char.Afflictions.List"]
+
+
+def test_il_nome_dell_effetto_segue_la_lingua_del_giocatore() -> None:
+    player, ch, sent = _prepared()
+    player.gmcp_supports = {"char.effects"}
+    ch.affects["BLESS"] = 5
+    sync(player)
+    player.language = "en"
+    sync(player)
+    assert sent[-1] == ("Char.Effects.Update", {"id": "bless", "name": "blessing", "expiring": False})
 
 
 def test_la_richiesta_degli_effetti_rimanda_la_lista_intera() -> None:

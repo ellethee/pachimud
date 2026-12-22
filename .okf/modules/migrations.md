@@ -81,7 +81,8 @@ La catena parte da schemi vecchi; un DB nuovo NON la percorre: `pachimud db init
 | 49 | b8e4f0a2c6d1 | `player_character.rejuvenated_seconds` (ringiovanimento) |
 | 50 | c9f5a1b3d7e2 | tabella `ext_dragonlore` |
 | 51 | d1a6b2c4e8f3 | tabella `ext_casino` (montepremi) |
-| 52 | e2b7c3d5f9a4 | colonna `clan_war.kills` — HEAD |
+| 52 | e2b7c3d5f9a4 | colonna `clan_war.kills` |
+| 53 | f3c8d4e6a0b5 | toglie `player_character.layout` (set GMCP italiano tolto) — HEAD |
 
 ## Flussi e invarianti
 - Spartiacque 42-43: da li' lo stato delle estensioni sta in tabelle `ext_<nome>` (`hooks.character_state`, `database/ext_state.py::CharacterExt`), non in colonne di `player_character`; la 42 copia solo righe con valori non di default.

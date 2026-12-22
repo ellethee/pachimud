@@ -20,7 +20,9 @@ server (`Ticker.gmcp`, ogni secondo, a scaglioni: `performance.gmcp_slices`) con
 | `World.Sky` | `sky`: `clear`, `cloudy`, `rain`, `lightning` | su richiesta, quando cambia |
 | `Room.WrongDir` | la direzione tentata (`n`, `e`...) | quando si prova ad andare dove non c'e' un'uscita |
 | `Comm.Channel.Text` | `talker, channel, text` | a ogni riga di `say`, `tell`/`reply`/risposte dei png, `shout`, `gossip`, `auction`, `commune`; `channel` e' l'id (per i privati `tell <Nome>`, il nome e' dell'altro); `text` e' la riga letta dal giocatore, senza colori |
-| `Comm.Channel.List` | array `{name, caption, command}` | su richiesta, quando cambia; `caption` nella lingua del giocatore; `commune` solo agli immortali |
+| `Comm.Channel.List` | array `{name, caption, command, enabled}` | su richiesta, quando cambia; `caption` nella lingua del giocatore; `enabled` e' falso se il giocatore ha spento il canale (`nogossip`, `noauction`, `notell`, `deaf`); `commune` solo agli immortali |
+| `Comm.Channel.Enable` | dal client: il nome di un canale (`"gossip"`) | riaccende un canale spento, come il comando che lo spegne e lo riaccende (messaggio compreso), e rimanda `Comm.Channel.List`; un canale gia' acceso o che non si spegne (`say`, `commune`) non cambia nulla |
+| `Comm.Channel.Players` | array `{name, channels}` | solo su richiesta (`Comm.Channel.Players` dal client): i giocatori collegati con i canali che ascoltano; chi e' invisibile per un livello piu' alto del tuo non c'e' |
 | `Room.Info` | `num, name, area, environment, details, exits, doors` | quando cambia (ingresso, movimento, `look`) |
 | `Char.Vitals` | `hp, maxhp, mp, maxmp, ep, maxep, nl` (+ i campi delle estensioni, `vitals_field`) | quando cambia |
 | `Char.Status` | `name, level, max_level, gold, xp, next_xp, position, alignment, armor_class, hitroll, damroll, hunger, thirst, drunk` | quando cambia |
@@ -32,6 +34,7 @@ server (`Ticker.gmcp`, ogni secondo, a scaglioni: `performance.gmcp_slices`) con
 | `Combat.Status` | `{active, target, enemies}`: `target` e' `{id, name, health_percent}` o `null`; `enemies` (chi combatte contro il personaggio o il suo gruppo nella stanza) `[{id, name, health_percent, target?}]` (`target` e' l'`id` di chi stanno attaccando) | su richiesta, quando cambia |
 | `Combat.Share` | `{members: [{name, damage, percent}]}` in ordine decrescente, `[]` fuori dal combattimento | su richiesta, quando cambia; conta il danno fatto dai giocatori del gruppo (non dai seguaci mostri) da quando il personaggio o il gruppo combattono |
 | `Char.Effects` | `List {effects: [{id, name, expiring}]}`, poi `Add`, `Update`, `Remove` (il messaggio e' la riga) | su richiesta (`Char.Effects 1`): intera la prima volta e con `Char.Effects.Get`, poi la differenza; `id` e' l'effetto in minuscolo (`sanctuary`), `name` quello della magia che lo mette nella lingua del giocatore, `expiring` e' vero all'ultimo tick (i tick rimasti non si mandano: cambierebbero a ogni tick) |
+| `Char.Defences`, `Char.Afflictions` | come `Char.Effects` (`List {defences: [...]}` / `List {afflictions: [...]}`, poi `Add`, `Update`, `Remove`, righe `{id, name, expiring}`) | su richiesta (`Char.Defences 1`, `Char.Afflictions 1`; `.Get`): gli stessi effetti divisi in due: e' un malanno se la magia che lo mette e' violenta (`violent` nel file della skill), una difesa se no; un effetto senza magia (il veleno di un morso) sta solo in `Char.Effects`. La forma e' quella di `Char.Effects`, non la lista nuda dello standard IRE |
 | `Char.Skills` | solo su `Char.Skills.Get`: senza campi `Groups [{id, name}]` (`spell`, `skill`); con `{group}` `List {group, list, desc, ids, learned}` (array paralleli: nomi, descrizioni, id, percentuali 0-100); con `{group, name}` `Info {group, skill, info}` | solo a richiesta, per le voci che il personaggio conosce; `desc` e `info` sono la descrizione scritta nel file della voce (non tradotta) |
 | `Shop.List` | `keeper: {name}`, `items`: oggetti con in piu' `price` (monete) | a ogni `list` da un negoziante (va nominato: `Shop.List 1`) |
 | `Core.Goodbye` | una frase nella lingua del giocatore (stringa, come nello standard IRE) | subito prima di chiudere la connessione, per `quit`, `rent`, disconnessione, `purge` e arresto (sempre, `Core.*`) |
@@ -116,4 +119,4 @@ I formati sono quelli di PachiMud (non verificati con un client): id in inglese,
 
 ### Non fatto
 
-`Comm.Channel.Enable` e `Comm.Channel.Players` (standard IRE) non ci sono; `whisper` e `ask` non passano da `Comm.Channel.Text`.
+`Comm.Channel.Disable` (si spegne con i comandi `nogossip`, `noauction`, `notell`, `deaf`); `whisper` e `ask` non passano da `Comm.Channel.Text`.

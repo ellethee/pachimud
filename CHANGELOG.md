@@ -138,6 +138,8 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Aggiunto
 
+- GMCP: `Comm.Channel.Enable` (il client riaccende un canale spento) e `Comm.Channel.Players` (chi e' collegato e su quali canali), `enabled` in `Comm.Channel.List`;
+  `Char.Defences` e `Char.Afflictions` (gli effetti divisi per la magia che li mette, violenta o no). `SkillManager.affect_skill` ricorda le risposte.
 - `tools/mudlet/pachimudlet/`: pacchetto di Mudlet per i giochi basati su PachiMud (barra con punti ferita, mana e movimento, righe di
   personaggio e stanza, mappa automatica da `Room.Info`, finestra con gruppo, effetti, equipaggiamento e inventario da `Group.List`,
   `Char.Effects`, `Char.Equipment`, `Char.Items`). Usa solo pacchetti GMCP generici; `build.py` genera il `.mpackage` dai sorgenti Lua. Non e' nel wheel e non e' ancora provato dentro Mudlet.
@@ -293,8 +295,9 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Note di migrazione
 
-- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `ext_casino` (montepremi), `clan_war.kills`, `rejuvenated_seconds` e altre, fino alla revisione `e2b7c3d5f9a4`):
-  `pachimud db upgrade` prima di avviare. Le estensioni nuove sono spente finché non le elenchi in `extensions`.
+- Tabelle e colonne nuove (`clan_war`, `ext_dragonlore`, `ext_casino` (montepremi), `clan_war.kills`, `rejuvenated_seconds` e altre, fino alla revisione `f3c8d4e6a0b5`):
+  `pachimud db upgrade` prima di avviare. La revisione `f3c8d4e6a0b5` **toglie** la colonna `player_character.layout` (la configurazione del client grafico
+  italiano, che il server non usa piu'): i suoi dati si perdono; `db downgrade` la rimette vuota. Le estensioni nuove sono spente finché non le elenchi in `extensions`.
 - Gli obiettivi già completati restano tali e non danno la ricompensa. Un obiettivo il cui contatore ha già superato il nuovo traguardo si
   completa, e paga, alla prossima azione che fa avanzare quel contatore.
 - Una classe nuova, non derivata con `extends` da quelle di serie, che deve avere colonna in `allspells`, lettera di `advance`,

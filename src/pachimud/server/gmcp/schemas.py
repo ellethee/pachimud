@@ -130,6 +130,12 @@ class ItemsContents(GMCPBaseModel):
     value: int = Field(..., description="Il `id` del contenitore")
 
 
+class ChannelEnable(GMCPBaseModel):
+    """`Comm.Channel.Enable "<canale>"` (standard IRE): il client manda il nome di un canale (arriva come `value`)."""
+
+    value: str = Field(..., description="Il nome del canale (`gossip`, `auction`, `tell`, `shout`)")
+
+
 class SkillsGet(GMCPBaseModel):
     """`Char.Skills.Get`: senza campi i gruppi, con `group` l'elenco, con `group` e `name` la scheda di una voce."""
 

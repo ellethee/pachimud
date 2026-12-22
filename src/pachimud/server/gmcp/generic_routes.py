@@ -2,7 +2,7 @@
 
 from typing import Any, Callable
 
-from . import effects, items, people, schemas, skills
+from . import comm, effects, items, people, schemas, skills
 from .dispatcher import gmcp_router
 from .state import STATE_PACKAGES
 
@@ -64,6 +64,20 @@ def handle_effects_get(player: Any, data: schemas.GMCPBaseModel) -> None:
         effects.send_effects(player, force=True)
 
 
+@gmcp_router.route("Char.Defences.Get", schemas.GMCPBaseModel)
+def handle_defences_get(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede le difese attive: `Char.Defences.List`."""
+    if _logged_in(player):
+        effects.send_defences(player, force=True)
+
+
+@gmcp_router.route("Char.Afflictions.Get", schemas.GMCPBaseModel)
+def handle_afflictions_get(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede i malanni attivi: `Char.Afflictions.List`."""
+    if _logged_in(player):
+        effects.send_afflictions(player, force=True)
+
+
 @gmcp_router.route("Char.Skills.Get", schemas.SkillsGet)
 def handle_skills_get(player: Any, data: schemas.SkillsGet) -> None:
     """Il client chiede i gruppi, l'elenco o la scheda delle sue abilita' (`skills.reply`)."""
@@ -76,3 +90,17 @@ def handle_players_get(player: Any, data: schemas.GMCPBaseModel) -> None:
     """Il client chiede chi c'e' nella stanza: `Room.Players`."""
     if _logged_in(player):
         people.send_players(player, force=True)
+
+
+@gmcp_router.route("Comm.Channel.Enable", schemas.ChannelEnable)
+def handle_channel_enable(player: Any, data: schemas.ChannelEnable) -> None:
+    """Il client riaccende un canale che il giocatore aveva spento (`comm.enable`)."""
+    if _logged_in(player):
+        comm.enable(player, data.value)
+
+
+@gmcp_router.route("Comm.Channel.Players", schemas.GMCPBaseModel)
+def handle_channel_players(player: Any, data: schemas.GMCPBaseModel) -> None:
+    """Il client chiede chi e' collegato e su quali canali: `Comm.Channel.Players`."""
+    if _logged_in(player):
+        player.send_gmcp("Comm.Channel.Players", comm.channel_players(player), force=True)
