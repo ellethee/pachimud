@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-23
+* **Update**: `Ticker.gmcp` yields to the event loop after each synced player (50 players + 100 mobs in one room kept the loop busy ~400 ms per slice; CI `perf` job was red since 2026-12-22).
+
 ## 2026-12-22
 * **Update**: `fight.combat.hit_or_miss` adds `dex_defensive` to the victim's AC (it was subtracted, so high Dexterity made the victim easier to hit in melee); `fight.ranged.range_hit` now sums Dexterity before dividing the AC by 10 (it divided first, weighing it ten times more), same as `hit_or_miss`.
 * **Update**: reset entries accept `count: N` (mobs, objects, mob inventory, container contents): expanded when `ZoneManager.load_zone_resets`/`_contents` read the file, same limits per copy; `reset-max-low` sums the counts (modules/zone.md). Documented how to override a stock class keeping its id (`extends: <id>` + `class_id: <id>` + locale keys) in docs/estendere.md.

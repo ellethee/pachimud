@@ -155,7 +155,8 @@ class Ticker:
     async def gmcp(self) -> None:
         """I pacchetti GMCP (vitali, stato, stanza, estensioni...) che sono cambiati, ai giocatori che li hanno chiesti.
         A scaglioni: a ogni chiamata tocca a 1/`gmcp_slices` dei giocatori (a rotazione, ognuno una volta al secondo),
-        cosi' i 300 `sync` non cadono tutti nello stesso istante."""
+        cosi' i 300 `sync` non cadono tutti nello stesso istante. Cede il loop dopo ogni giocatore: con 50 giocatori e 100 mob nella stessa
+        stanza i `sync` di uno scaglione tenevano il loop fermo per ~400 ms (cedere ogni tot ms non bastava: misurato)."""
         from pachimud.server.gmcp.sync import sync  # in funzione: i test lo patchano nel modulo d'origine
 
         current = (self.pulse // self.gmcp_every) % self.gmcp_slices
@@ -169,6 +170,7 @@ class Ticker:
                     sync(player)
                 except Exception:
                     log.exception("gmcp: errore per il giocatore %r", getattr(getattr(player, "character", None), "name", player))
+                await asyncio.sleep(0)
 
     async def second(self) -> None:
         """Un secondo: chi si e' iscritto all'evento `second` (estensioni) fa il suo giro."""
