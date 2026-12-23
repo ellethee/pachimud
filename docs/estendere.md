@@ -151,7 +151,7 @@ class:
 L'id interno resta `barbarian`: cosi' non si rompe nulla di cio' che lo nomina (razze con `class_max_level`, `levels` delle skill, il flag `ANTI_BARBARIAN`,
 i personaggi gia' salvati) e la classe di serie non compare piu' sotto il suo nome. I testi di serie che citano «barbari» a parole (le descrizioni di
 `bash`, `kick`, `berserk`...) si cambiano allo stesso modo, con la loro chiave nel locale dei tuoi contenuti. Un id nuovo (`berserkr` con `extends: barbarian`)
-invece **affianca** la classe di serie, non la sostituisce: non c'e' un modo per nascondere una classe, e andrebbero rifatti tutti i riferimenti.
+invece **affianca** la classe di serie, non la sostituisce; `disabled: true` sul `barbarian` la toglie, ma lascia appesi tutti i riferimenti (`validate` da' errore, per esempio, per la formula di `kick`). Passo per passo: [howto](howto/classe-esistente.md).
 
 `pachimud new class <id> --into <cartella>` scrive una classe con `extends: warrior` e solo i campi propri (indice, nomi, `description`) piu'
 i suggerimenti commentati: adattala invece di copiare il guerriero.
