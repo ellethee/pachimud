@@ -35,6 +35,7 @@ cambiamenti incompatibili arrivano solo con una versione maggiore. In ogni versi
 
 ### Aggiunto
 
+- **`mv`/`maxmv` in `Char.Vitals`**: ripetono `ep`/`maxep` (il movimento) col nome che legge la barra MV di `mudlet-base-ui`.
 - **Reset con `count`**: ogni voce di `mobs`, `objects`, `inventory` e `contains` dei `resets*.yaml` accetta `count: N` (minimo 1, default 1), come ripetere la
   voce N volte con gli stessi tetti (`max_existing`, `room_limit`, `repop_percent`): dieci topi o dieci spade in una stanza con una riga. `reset-max-low` conta
   le copie di `count`. Dall'editor web (repo separato) non ancora.

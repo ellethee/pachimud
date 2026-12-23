@@ -62,7 +62,7 @@ def test_outgoing_payloads(make_object) -> None:
         "exits": {"n": 400002}, "doors": {},
     }
     c = Character(name="Luca", level=3, gold=7, experience=50, hit_points_current=9, hit_points_max=20, mana_current=4, mana_max=8)
-    assert char_vitals(c).model_dump(exclude_none=True) == {"hp": 9, "maxhp": 20, "mp": 4, "maxmp": 8, "ep": 0, "maxep": 0, "nl": 0}
+    assert char_vitals(c).model_dump(exclude_none=True) == {"hp": 9, "maxhp": 20, "mp": 4, "maxmp": 8, "ep": 0, "maxep": 0, "mv": 0, "maxmv": 0, "nl": 0}
     status = char_status(c).model_dump()
     assert {k: status[k] for k in ("name", "level", "gold", "xp", "next_xp", "position")} == {
         "name": "Luca", "level": 3, "gold": 7, "xp": 50, "next_xp": 0, "position": c.position.name.lower()}

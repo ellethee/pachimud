@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-23
+* **Update**: `Char.Vitals` carries `mv`/`maxmv` (same values as `ep`/`maxep`) for the mudlet-base-ui MV gauge (`gmcp/schemas.py::CharVitals`, `payloads.char_vitals`).
 * **Update**: `Ticker.gmcp` yields to the event loop after each synced player (50 players + 100 mobs in one room kept the loop busy ~400 ms per slice; CI `perf` job was red since 2026-12-22).
 
 ## 2026-12-22

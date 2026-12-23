@@ -33,6 +33,8 @@ class CharVitals(GMCPBaseModel):
     maxmp: int = Field(..., description="Mana massimo")
     ep: int = Field(default=0, description="Movimento (endurance) attuale")
     maxep: int = Field(default=0, description="Movimento massimo")
+    mv: int = Field(default=0, description="Movimento attuale (stesso valore di `ep`: il nome che legge la barra MV di mudlet-base-ui)")
+    maxmv: int = Field(default=0, description="Movimento massimo (stesso valore di `maxep`)")
     nl: int = Field(default=0, description="Percentuale di esperienza gia' fatta verso il livello successivo (0-100; 0 senza classe o al massimo)")
 
 

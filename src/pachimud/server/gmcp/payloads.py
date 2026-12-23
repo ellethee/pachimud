@@ -59,7 +59,7 @@ def _next_level_percent(character: "Character") -> int:
 
 
 def char_vitals(character: "Character") -> schemas.CharVitals:
-    """`Char.Vitals`: punti ferita, mana, movimento (`ep`, come `endurance` nei MUD IRE) e progresso verso il livello (`nl`)."""
+    """`Char.Vitals`: punti ferita, mana, movimento (`ep`, come `endurance` nei MUD IRE, e `mv` con lo stesso valore) e progresso verso il livello (`nl`)."""
     return schemas.CharVitals(
         hp=character.hit_points_current,
         maxhp=character.hit_points_max,
@@ -67,6 +67,8 @@ def char_vitals(character: "Character") -> schemas.CharVitals:
         maxmp=character.mana_max,
         ep=character.move_current,
         maxep=character.move_max,
+        mv=character.move_current,
+        maxmv=character.move_max,
         nl=_next_level_percent(character),
     )
 

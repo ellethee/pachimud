@@ -25,7 +25,7 @@ server (`Ticker.gmcp`, ogni secondo, a scaglioni: `performance.gmcp_slices`) con
 | `Comm.Channel.Disable` | dal client: il nome di un canale | spegne il canale come il comando che lo spegne (`nogossip`, `noauction`, `notell`, `deaf`; messaggio compreso) e rimanda `Comm.Channel.List`; un canale gia' spento o che non si spegne non cambia nulla |
 | `Comm.Channel.Players` | array `{name, channels}` | solo su richiesta (`Comm.Channel.Players` dal client): i giocatori collegati con i canali che ascoltano; chi e' invisibile per un livello piu' alto del tuo non c'e' |
 | `Room.Info` | `num, name, area, environment, details, exits, doors` | quando cambia (ingresso, movimento, `look`) |
-| `Char.Vitals` | `hp, maxhp, mp, maxmp, ep, maxep, nl` (+ i campi delle estensioni, `vitals_field`) | quando cambia |
+| `Char.Vitals` | `hp, maxhp, mp, maxmp, ep, maxep, mv, maxmv, nl` (+ i campi delle estensioni, `vitals_field`) | quando cambia |
 | `Char.Status` | `name, level, max_level, gold, xp, next_xp, position, alignment, armor_class, hitroll, damroll, hunger, thirst, drunk` | quando cambia |
 | `Char.Died` | `corpse: true` | alla morte del personaggio (lascia sempre il cadavere) |
 | `Char.Items` | `List {location, items}`, poi `Add {location, item}`, `Update {location, item}`, `Remove {location, item}` (forma IRE); `location` e' `inv` (cio' che si porta, non cio' che si indossa), `room` (gli oggetti a terra che si vedono) o `rep<id>` (dentro un contenitore) | su richiesta (va nominato: `Char.Items 1`): la lista intera la prima volta e a ogni richiesta, poi solo la differenza; si chiede con `Char.Items.Inv`, `Char.Items.Room`, `Char.Items.Contents <id>`; il contenuto di un contenitore non si aggiorna da solo |
@@ -46,7 +46,7 @@ I nomi di `Room.Info` sono quelli dei MUD IRE (`num`, `area`, `environment`, `de
 `n e s w u d` e il numero della stanza di arrivo; le porte segrete chiuse non compaiono (come nel testo della stanza). `doors` dice `open`,
 `closed` o `locked` solo per le uscite che hanno una porta. `details` sono i flag della stanza in minuscolo (`indoors`, `dark`...). In
 `Char.Status`: `position` e' la postura in minuscolo (`standing`, `sitting`, `resting`, `sleeping`, `fighting`, `mounted`...); `armor_class`
-scende con le armature (100 = nudo); in `Char.Vitals`, `ep` e' il movimento (`endurance` nei MUD IRE) e `nl` la percentuale di esperienza fatta verso il livello successivo (0 al massimo o senza classe); `hunger`, `thirst` e `drunk` sono i valori grezzi (-1 = la condizione non cambia mai).
+scende con le armature (100 = nudo); in `Char.Vitals`, `ep` e' il movimento (`endurance` nei MUD IRE; `mv`/`maxmv` ne ripetono i valori, per la barra MV di `mudlet-base-ui`) e `nl` la percentuale di esperienza fatta verso il livello successivo (0 al massimo o senza classe); `hunger`, `thirst` e `drunk` sono i valori grezzi (-1 = la condizione non cambia mai).
 
 ### Gli oggetti
 
@@ -78,7 +78,7 @@ Una sessione tipica (`>` il client, `<` il server; un messaggio e' `Nome.Pacchet
 > Core.Hello {"client": "mioclient", "version": "1.0"}
 > Core.Supports.Set ["Char 1", "Room 1", "Char.Items 1", "Char.Equipment 1", "Char.Effects 1", "Group.List 1"]
 < Char.Name {"name": "Ada", "fullname": "Ada la Prode"}
-< Char.Vitals {"hp": 30, "maxhp": 30, "mp": 10, "maxmp": 10, "ep": 80, "maxep": 80, "nl": 12}
+< Char.Vitals {"hp": 30, "maxhp": 30, "mp": 10, "maxmp": 10, "ep": 80, "maxep": 80, "mv": 80, "maxmv": 80, "nl": 12}
 < Room.Info {"num": 3001, "name": "La piazza", "area": "Inizio", "environment": "city", "exits": {"n": 3002}}
 < Char.Items.List {"location": "inv", "items": [{"id": 12, "name": "una spada", "attrib": "wWt", "type": "weapon"}]}
 > Char.Items.Inv                          (chiede di nuovo la lista intera)
