@@ -327,6 +327,7 @@ def test_the_cli_new_world_from_an_empty_folder_gives_a_config_and_a_valid_start
     assert done.exit_code == 0, done.output
     raw = yaml.safe_load(cfg.read_text(encoding="utf-8"))
     assert raw["start_room"] == 3001 and raw["definition_path"] == "definitions"
+    assert raw["extensions"] == ["pachimud.packs.base"]
     report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path / "definitions"], "it", [], start_room=3001, inert=True)
     assert not report.issues, [i.format() for i in report.issues]
     assert {3001, 3002, 3003} <= set(report.index.rooms)

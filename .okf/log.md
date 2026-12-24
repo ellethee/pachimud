@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-24
+* **Update**: `pachimud new world` now writes `extensions: [pachimud.packs.base]` (was `classic`); `pachimud.yaml.example` and the Docker template stay on `classic` (modules/packs-base.md).
 * **Update**: new content pack `pachimud.packs.base` (4 races human/elf/dwarf/halfling, classes cleric/mage/thief plus the core warrior, 50 essential skills, `bash`/`kick`); `pachimud.packs.classic` now holds the rest and includes it (`definitions_path` is a list, `extensions.definitions_paths` drops repeated layers). Module concepts `packs-base.md` (new) and `packs-classic.md`.
 
 ## 2026-12-23

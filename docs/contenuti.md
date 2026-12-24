@@ -28,8 +28,8 @@ due pacchetti che si accendono come un'estensione:
   **social**, le altre 184 **skill e magie di serie**, le zone di soli prototipi `summons` e `survival` e i dati che le nominano.
 
 ```yaml
-extensions: [pachimud.packs.classic]    # tutto: pachimud.yaml.example e `pachimud new world` lo scrivono gia'
-# extensions: [pachimud.packs.base]     # solo il minimo (si possono elencare tutti e due: `base` si carica una volta)
+extensions: [pachimud.packs.base]       # il minimo: lo scrive `pachimud new world`
+# extensions: [pachimud.packs.classic]  # tutto: lo scrive pachimud.yaml.example (si possono elencare tutti e due: `base` si carica una volta)
 ```
 
 Senza nessuno dei due, il server parte con il solo guerriero umano, nessuna skill e nessun social (serve comunque un mondo: `pachimud new world`): per
