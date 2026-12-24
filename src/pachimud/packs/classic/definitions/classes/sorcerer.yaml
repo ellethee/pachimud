@@ -101,3 +101,29 @@ spell_column: 4  # colonna in `allspells`
 letters: s  # lettere di `advance`
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 12, low: 6, high: 1, minimum: 3}
+races:  # le razze di base che la ammettono, e fino a che livello (le altre razze lo dicono nel loro file)
+  human: 51
+  elf: 51
+  dwarf: 0
+  halfling: 20
+skills:  # le abilita' e le magie di base che impara, e a che livello (le altre sono nei file delle skill)
+  swim: 1
+  magic_missile: 1
+  shield: 1
+  armor: 5
+  light: 1
+  detect_magic: 1
+  sleep: 3
+  invisible: 4
+  burning_hands: 6
+  charm_person: 4
+  lightning_bolt: 10
+  dispel_magic: 11
+  fly: 11
+  teleport: 17
+  fireball: 25
+  identify: 45
+  blindness: 12
+  bless: 17
+  cure_serious: 45
+  refresh: 6

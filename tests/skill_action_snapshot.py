@@ -83,7 +83,7 @@ def snapshot() -> dict[str, Any]:
     from pachimud.command.layers import apply_command_definitions
     from pachimud.packs.classic import definitions_path
 
-    apply_command_definitions([PACKAGED, definitions_path])  # i comandi `type: skill` stanno nel pacchetto, come li applica il server
+    apply_command_definitions([PACKAGED, *definitions_path])  # i comandi `type: skill` stanno nel pacchetto, come li applica il server
     pulse_s = srv.cfg.pulse_ms / 1000
 
     def person(name: str, language: str, room: Room, **kw: Any) -> Character:

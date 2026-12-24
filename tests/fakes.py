@@ -32,30 +32,40 @@ def stock_class_files() -> dict[str, Path]:
     from pachimud.config.paths import PACKAGED_DEFINITIONS
     from pachimud.packs.classic import definitions_path
 
-    return {p.stem: p for root in (PACKAGED_DEFINITIONS, definitions_path) for p in sorted((root / "classes").glob("*.yaml"))}
+    return {p.stem: p for root in (PACKAGED_DEFINITIONS, *definitions_path) for p in sorted((root / "classes").glob("*.yaml"))}
+
+
+@lru_cache(maxsize=1)
+def _stock_layers() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Razze, skill e classi del nucleo e del pacchetto classic (con `base`) lette a strati, con le fette di classe (`races:`, `skills:`) applicate."""
+    from pachimud.character.classes.overlay import apply_race_overlay, apply_skill_overlay, load_class_overlays
+    from pachimud.config.layers import load_layered
+    from pachimud.config.paths import PACKAGED_DEFINITIONS
+    from pachimud.packs.classic import definitions_path
+
+    roots = [PACKAGED_DEFINITIONS, *definitions_path]
+    classes = load_class_overlays(roots)
+    races, skills = load_layered(roots, "races", "race_id"), load_layered(roots, "skills", "skill_id")
+    for rid, data in races.items():
+        apply_race_overlay(rid, data, classes)
+    for sid, data in skills.items():
+        apply_skill_overlay(sid, data, classes)
+    return races, skills, classes
 
 
 @lru_cache(maxsize=1)
 def stock_skills() -> dict[str, Any]:
-    """Le abilita' del pacchetto classic per id (LoaderSkill), lette una volta: i comandi ne leggono i `params`."""
-    from pachimud.config.loader import load_yaml
-    from pachimud.packs.classic import definitions_path
+    """Le abilita' del nucleo e dei pacchetti base e classic per id (LoaderSkill), lette una volta: i comandi ne leggono i `params`."""
     from pachimud.skill.schema.loader_skill import LoaderSkill
 
-    return {p.stem: LoaderSkill.model_validate(load_yaml(p, dict)) for p in sorted((definitions_path / "skills").glob("*.yaml"))}
+    return {sid: LoaderSkill.model_validate(data) for sid, data in _stock_layers()[1].items()}
 
 
 def stock_race_data(race_id: str) -> dict[str, Any]:
-    """I dati di una razza di serie: il file del nucleo con sopra quello del pacchetto classic (come `extends`, un campo scritto sostituisce)."""
-    from pachimud.config.loader import load_yaml
-    from pachimud.config.paths import PACKAGED_DEFINITIONS
-    from pachimud.packs.classic import definitions_path
+    """I dati di una razza di serie, a strati (nucleo, base, classic) e con i limiti e le combinazioni che le classi le danno."""
+    from copy import deepcopy
 
-    data: dict[str, Any] = {}
-    for root in (PACKAGED_DEFINITIONS, definitions_path):
-        if (path := root / "races" / f"{race_id}.yaml").is_file():
-            data.update({k: v for k, v in load_yaml(path, dict).items() if k != "extends"})
-    return data
+    return deepcopy(_stock_layers()[0][race_id])
 
 
 _RACES: dict[str, Any] = {}
@@ -65,11 +75,9 @@ def races() -> dict[str, Any]:
     """Le razze per i mondi finti: quelle di serie, piu' alcune che di serie non esistono e servono ai test sulle loro proprieta'."""
     from pachimud.character.race.base_race import BaseRace
     from pachimud.character.race.schema.loader_race import LoaderRace
-    from pachimud.config.paths import PACKAGED_DEFINITIONS
-    from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
 
     if not _RACES:
-        ids = {p.stem for root in (PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS) for p in (root / "races").glob("*.yaml")}
+        ids = set(_stock_layers()[0])
         _RACES.update({rid: BaseRace.from_loader(LoaderRace.model_validate(stock_race_data(rid))) for rid in sorted(ids)})
         extra = {"demon": ("demon",), "devil": ("demon",), "veggie": ("veggie",), "tree": ("veggie",)}
         _RACES.update({k: BaseRace(race_id=k, kinds=v) for k, v in extra.items()})

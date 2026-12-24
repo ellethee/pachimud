@@ -12,7 +12,7 @@ from pachimud.character.character import Character
 from pachimud.character.classes.base_class import BaseClass
 from pachimud.character.regen import tick_character
 from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.extras import psionic as extension_module
 from pachimud.mob.mob import Mob
 from pachimud.skill.schema.loader_skill import LoaderSkill
@@ -287,7 +287,7 @@ def test_nosummon_blocca_summon_psionico_e_incantesimo(fake_world: Any, monkeypa
     assert lines[-1] == "skill:psi_summon.mist" and pg.mana_current == 100 and orco.room is room2
     world.rooms = {1: room, 2: room2}
     lines.clear()
-    mage = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "summon.yaml", dict))
+    mage = pack_skill("summon")
     run_handler(mage, pg, orco, 30)
     assert "skill:summon.mist" in lines and orco.room is room2
     world.nosummon = False

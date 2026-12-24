@@ -110,3 +110,22 @@ hunt_multiplier: 3  # `hunt`: distanza x3
 tan_bonus: 1  # `tan`: +1 al bonus di CA degli oggetti conciati
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 11, low: 13, high: 4, minimum: 5}
+races:  # le razze di base che la ammettono, e fino a che livello (le altre razze lo dicono nel loro file)
+  human: 51
+  elf: 51
+  dwarf: 30
+  halfling: 0
+race_choices:  # le combinazioni di classi, scelte alla creazione, che la comprendono (razze di base)
+  human: [[ranger]]
+  elf: [[ranger], [cleric, ranger]]
+  dwarf: [[ranger]]
+skills:  # le abilita' e le magie di base che impara, e a che livello (le altre sono nei file delle skill)
+  bash: 1
+  kick: 3
+  disarm: 3
+  rescue: 8
+  hide: 7
+  sneak: 7
+  climb: 5
+  swim: 1
+  remove_poison: 20

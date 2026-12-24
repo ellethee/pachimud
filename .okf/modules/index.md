@@ -33,6 +33,7 @@ Un concetto per pacchetto o gruppo di moduli di `src/pachimud/`: file chiave, fl
 - [Struttura dell'estensione maze](extra-maze.md) — Codice dei labirinti a runtime (build, istanze, azioni trigger mpgenerate/mpdestroy/mpclean); src/pachimud/extras/maze/.
 - [Struttura dell'estensione mercenary](extra-mercenary.md) — Codice dei mercenari (agenzia, assoldo, paga oraria, campi mob mercenary/agency); src/pachimud/extras/mercenary/.
 - [Pacchetto di contenuti classic (skill di serie)](packs-classic.md) — Le 234 skill e magie di serie e i dati che le nominano, fuori dal nucleo; src/pachimud/packs/classic/.
+- [Pacchetto di contenuti base (il minimo)](packs-base.md) — 4 razze, 4 classi e 50 skill essenziali; src/pachimud/packs/base/. Il pacchetto classic lo comprende.
 - [Estensione psionic (classe Psionico e poteri)](extra-psionic.md) — Classe Psionico, 18 poteri mentali con `mind` e 15 abilita'; src/pachimud/extras/psionic/.
 - [Estensione necromancer (anime e magie)](extra-necromancer.md) — Classe Necromante, anime immagazzinate, magie di necromanzia in YAML+Python; src/pachimud/extras/necromancer/.
 - [Estensione runes (rune e oggetti runati)](extra-runes.md) — Rune come punti merito, oggetti runati personali, sacrifice, runemount; src/pachimud/extras/runes/.

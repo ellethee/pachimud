@@ -116,7 +116,7 @@ def test_extension_carries_its_content_and_its_path(config: Path, clean_pack: No
     from pachimud.config.loader import load_pachimud_config
 
     roots = load_pachimud_config(config).definition_roots
-    assert PACK / "definitions" in roots and roots.index(PACK / "definitions") == 2 and roots[:2] == [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]
+    assert PACK / "definitions" in roots and roots.index(PACK / "definitions") == 1 + len(CLASSIC_DEFINITIONS) and roots[: 1 + len(CLASSIC_DEFINITIONS)] == [PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS]
     assert str(PACK) in sys.path
 
 
@@ -388,7 +388,7 @@ def test_the_pack_adds_an_attack_type_with_its_texts(srv: Any) -> None:
 
 
 def test_validate_strict_passes_with_the_pack(pack_on_path: None) -> None:
-    roots = [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, ROOT / "definitions", PACK / "definitions"]
+    roots = [PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, ROOT / "definitions", PACK / "definitions"]
     report = validate_content(roots, "it", ["pacco_esempio"], None, inert=True)
     assert [(i.code, i.message) for i in report.issues] == []
 
@@ -399,7 +399,7 @@ def test_validate_rejects_malformed_effects(tmp_path: Path, pack_on_path: None) 
     (tmp_path / "skills" / "rotta.yaml").write_text(
         "skill_id: rotta\nkind: spell\nname: rotta\nmessages: {name: {it: rotta, en: broken}}\neffects:\n"
         "  - {type: damage, amout: '1d4'}\n  - {type: affect, name: SLOW, duration: abc}\n  - {type: restore, stat: hp, amount: 3}\n")
-    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, ROOT / "definitions", PACK / "definitions", tmp_path], "it", ["pacco_esempio"], None)
+    report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, ROOT / "definitions", PACK / "definitions", tmp_path], "it", ["pacco_esempio"], None)
     assert [i.code for i in report.issues if i.code == "effect-invalid"] == ["effect-invalid"] * 3
 
 

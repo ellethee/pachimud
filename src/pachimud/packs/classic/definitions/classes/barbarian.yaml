@@ -106,3 +106,18 @@ memorize_refusal: fight
 pure_move_bonus: 45  # movimento in piu' al barbaro puro
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 15, low: 22, high: 6, minimum: 8}
+races:  # le razze di base che la ammettono, e fino a che livello (le altre razze lo dicono nel loro file)
+  human: 51
+  elf: 0
+  dwarf: 0
+  halfling: 0
+race_choices:  # le combinazioni di classi, scelte alla creazione, che la comprendono (razze di base)
+  human: [[barbarian]]
+skills:  # le abilita' e le magie di base che impara, e a che livello (le altre sono nei file delle skill)
+  bash: 1
+  kick: 2
+  disarm: 3
+  rescue: 8
+  hide: 10
+  climb: 5
+  swim: 1

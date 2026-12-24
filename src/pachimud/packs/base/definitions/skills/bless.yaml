@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: bless
+kind: spell
+item_types: [potion, scroll, wand, ointment]
+name: bless
+description: Bless.
+levels:
+  cleric: 1
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- OBJ_INV
+- OBJ_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: BLESS
+  duration: 6
+  apply:
+    hitroll: 1
+    saving_spell: -1
+  not_fighting: true
+- type: object_flag
+  flag: BLESS
+  weight_factor: 5
+  unless: ANTI_GOOD
+dispellable: true
+messages:
+  dispelled:
+    it: Non ti senti piu' benedett{sexend}.
+    en: You don't feel so blessed.
+  name:
+    it: Benedizione
+    en: bless
+  object:
+    it: '{object} brilla per un istante.'
+    en: '{object} briefly glows.'
+  target:
+    it: 'Gli Dei sono ora con te.'
+    en: You feel righteous.
+  room:
+    it: 'Gli Dei sono ora con {target}.'
+    en: 'The gods are now with {target}.'
+  wear_off:
+    it: 'Ti senti meno virtuos{sexend}.'
+    en: You feel less righteous.

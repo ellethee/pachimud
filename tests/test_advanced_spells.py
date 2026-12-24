@@ -13,7 +13,7 @@ from pachimud.character.enums import Position
 from pachimud.character.speech import language_tag
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_file
 from pachimud.mob.mob import Mob
 from pachimud.skill import advanced_spells as cs
 from pachimud.skill import builtin_handlers
@@ -27,7 +27,7 @@ from pachimud.zone.room.room import can_see
 
 def spell(name: str) -> LoaderSkill:
     """La skill di serie `name`."""
-    path = CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml"
+    path = pack_file("skills", name)
     if not path.exists():  # le magie del Necromante stanno nell'estensione
         path = PACKAGED_DEFINITIONS.parent / "extras" / "necromancer" / "definitions" / "skills" / f"{name}.yaml"
     return LoaderSkill.model_validate(load_yaml(path, dict))

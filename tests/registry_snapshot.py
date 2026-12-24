@@ -10,7 +10,6 @@ estensioni e' irreversibile. Scrive su stdout un JSON con:
 
 `core`: nessuna estensione; `all`: le estensioni di `pachimud.yaml.example`."""
 
-import importlib
 import json
 import logging
 import sys
@@ -218,7 +217,7 @@ def snapshot(extensions: list[str]) -> dict[str, Any]:
     from pachimud.command.definitions import PACKAGED
     from pachimud.command.layers import apply_command_definitions
     from pachimud.config.paths import PACKAGED_DEFINITIONS
-    from pachimud.extensions import load_extensions
+    from pachimud.extensions import definitions_paths, load_extensions
     from pachimud.skill.handlers import load_builtin_handlers
     from pachimud.social.actions import register_socials
     from pachimud.social.loader import load_socials
@@ -226,9 +225,9 @@ def snapshot(extensions: list[str]) -> dict[str, Any]:
     discover_commands()
     load_builtin_handlers()
     load_extensions(extensions)
-    paths = [getattr(importlib.import_module(e), "definitions_path", None) for e in extensions]
-    apply_command_definitions([PACKAGED, *(Path(x) for x in paths if x is not None)])  # comandi e alias YAML delle estensioni, come il server
-    register_socials(load_socials([PACKAGED_DEFINITIONS, *(Path(x) for x in paths if x is not None)]))
+    paths = definitions_paths(extensions)
+    apply_command_definitions([PACKAGED, *paths])  # comandi e alias YAML delle estensioni, come il server
+    register_socials(load_socials([PACKAGED_DEFINITIONS, *paths]))
     return {"state": state(), "steps": steps()}
 
 

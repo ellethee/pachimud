@@ -7,12 +7,10 @@ from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.command import fight as fight_cmd
 from pachimud.command import fight_skills
-from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.fight import combat
 from pachimud.fight.combat import damage, dodge_reduce, flee
 from pachimud.mob.mob import Mob
-from pachimud.skill.schema.loader_skill import LoaderSkill
 from pachimud.zone.room.enums import Direction, DoorFlag
 
 
@@ -100,7 +98,7 @@ def test_retreat_riuscita_non_costa_esperienza(fake_world: Any, monkeypatch: Any
 
 def test_classi_e_livelli_delle_abilita_passive() -> None:
     def levels(name: str) -> dict[str, int]:
-        return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict)).levels
+        return pack_skill(name).levels
 
     # livelli minimi per classe
     assert levels("sneak") == {"thief": 7, "monk": 7, "ranger": 7}
@@ -113,7 +111,7 @@ def test_classi_e_livelli_delle_abilita_passive() -> None:
 def test_conoscenze_assegnate_alle_classi() -> None:
     """Incantesimi e abilita' di conoscenza assegnati alle classi."""
     def levels(name: str) -> dict[str, int]:
-        return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict)).levels
+        return pack_skill(name).levels
 
     assert levels("heal")["druid"] == 34 and levels("geyser")["druid"] == 15 and levels("familiar")["druid"] == 2
     assert {"cleric": 28, "druid": 31, "paladin": 41}.items() <= levels("remove_silence").items()

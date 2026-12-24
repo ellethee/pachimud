@@ -9,6 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.character.character import Character
 from pachimud.character.enums import Position
 from pachimud.skill.expr import evaluate, variables
@@ -113,7 +114,7 @@ def test_validate_controlla_le_azioni_con_file_e_riga(tmp_path: Path) -> None:
                                                 encoding="utf-8")
     (extra / "commands" / "mio.yaml").write_text("commands:\n  spintone: {type: skill, skill: spintone, group: fight}\n"
                                                  "  calcione: {type: skill, skill: rotto, group: fight}\n", encoding="utf-8")
-    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, extra], "en", [], None)
+    report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, extra], "en", [], None)
     found = {(i.code, Path(i.file).name if i.file else None, i.line) for i in report.issues}
     assert {("action-invalid", "spintone.yaml", 7), ("action-message-missing", "spintone.yaml", 8), ("action-message-missing", "spintone.yaml", 9),
             ("action-invalid", "spintone.yaml", 10), ("action-message-missing", "spintone.yaml", 12), ("schema", "rotto.yaml", 7),
@@ -177,7 +178,7 @@ def test_schema_e_nomi_dei_passi_nuovi(tmp_path: Path) -> None:
     (tmp_path / "skills" / "slancio.yaml").write_text(
         "skill_id: slancio\nkind: skill\nname: slancio\naction:\n  no_target: fight.skill.manca\n  roll: 'number(1, 101) + affected_x'\n",
         encoding="utf-8")
-    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path], "en", [], None)
+    report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path], "en", [], None)
     found = {(i.code, i.line) for i in report.issues if i.file and Path(i.file).name == "slancio.yaml"}
     assert found == {("action-message-missing", 5)}
 
@@ -187,9 +188,8 @@ def test_kick_e_bash_rifiutano_nelle_stanze_pacifiche(name: str) -> None:
     """`kick` e `bash` chiamano `check_peaceful` prima di tutto: nessuna attesa, nessuna
     caduta, nessun apprendimento (`peaceful: true` nel loro YAML)."""
     from pachimud.command import declared
-    from pachimud.config.loader import load_yaml
 
-    skill = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    skill = pack_skill(name)
     srv, ch, seen = _world(skill)
     srv.room(1).flags = ["PEACEFUL"]
     declared._skill(name, {"skill": name})(ch, seen.orc)

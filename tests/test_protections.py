@@ -5,8 +5,7 @@ from typing import Any, cast
 
 from pachimud.character.character import Character
 from pachimud.character.race.enums import ResistanceFlags
-from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.fight import combat
 from pachimud.fight.combat import armor_class, damage, thac0
 from pachimud.fight.immunity import attack_element, pre_proc_dam
@@ -16,7 +15,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return pack_skill(name)
 
 
 def two(world: Any, room: Any, *names: str) -> tuple[Character, Character]:

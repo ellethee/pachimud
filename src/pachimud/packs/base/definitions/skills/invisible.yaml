@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: invisible
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: invisibility
+description: Invisibility.
+levels:
+  mage: 4
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+- OBJ_INV
+- OBJ_ROOM
+- OBJ_EQUIP
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: INVISIBLE
+  duration: 24
+  apply:
+    ac: -40
+  unless_affected:
+  - INVISIBLE
+- type: object_flags
+  flags:
+  - INVISIBLE
+dispellable: true
+messages:
+  dispelled:
+    it: Ti senti ora espost{sexend}.
+    en: You feel exposed.
+  name:
+    it: Invisibilità
+    en: invisibility
+  target:
+    it: Svanisci.
+    en: You vanish.
+  room:
+    it: '{target} svanisce lentamente nel nulla.'
+    en: '{target} slowly fades out of existence.'
+  object:
+    it: '{object} diventa invisibile.'
+    en: '{object} turns invisible.'
+  wear_off:
+    it: 'Ti senti piu'' espost{sexend}.'
+    en: You feel exposed.

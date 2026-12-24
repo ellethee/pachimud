@@ -106,3 +106,19 @@ rent_max_items: 20  # i voti: la locanda custodisce al massimo 20 oggetti
 memorize_refusal: meditate
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 17, low: 10, high: 3, minimum: 4}
+races:  # le razze di base che la ammettono, e fino a che livello (le altre razze lo dicono nel loro file)
+  human: 51
+  elf: 20
+  dwarf: 0
+  halfling: 20
+race_choices:  # le combinazioni di classi, scelte alla creazione, che la comprendono (razze di base)
+  human: [[monk]]
+  elf: [[monk]]
+  halfling: [[monk]]
+skills:  # le abilita' e le magie di base che impara, e a che livello (le altre sono nei file delle skill)
+  kick: 1
+  disarm: 3
+  pick_lock: 15
+  hide: 7
+  sneak: 7
+  swim: 1

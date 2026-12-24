@@ -88,7 +88,8 @@ def definitions_paths(modules: Iterable[str]) -> list[Path]:
         value = value() if callable(value) else value
         for item in [value] if isinstance(value, (str, Path)) else value or []:
             if (folder := Path(item)).is_dir():
-                found.append(folder)
+                if folder not in found:  # `classic` comprende `base`: elencarli tutti e due non carica lo strato due volte
+                    found.append(folder)
             else:
                 log.warning("Estensione %s: definitions_path %s non e' una cartella", name, item)
     return found

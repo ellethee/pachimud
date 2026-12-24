@@ -116,7 +116,7 @@ def _stock_classes() -> dict[str, Any]:
     from pachimud.config.paths import PACKAGED_DEFINITIONS
     from pachimud.packs.classic import definitions_path
 
-    return {p.stem: BaseClass.load_from_yaml(p) for root in (PACKAGED_DEFINITIONS, definitions_path) for p in sorted((root / "classes").glob("*.yaml"))}
+    return {p.stem: BaseClass.load_from_yaml(p) for root in (PACKAGED_DEFINITIONS, *definitions_path) for p in sorted((root / "classes").glob("*.yaml"))}
 
 
 def _creature(levels: dict[str, int]) -> Any:

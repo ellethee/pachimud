@@ -67,7 +67,7 @@ def _packaged_tables():
     from pachimud.config import tables
     from pachimud.packs.classic import definitions_path
 
-    roots = [tables.PACKAGED_DEFINITIONS, definitions_path]
+    roots = [tables.PACKAGED_DEFINITIONS, *definitions_path]
     if tables.current_roots() != roots:
         tables.apply_tables(roots)
     yield

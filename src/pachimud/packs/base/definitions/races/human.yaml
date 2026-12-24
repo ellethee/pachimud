@@ -1,0 +1,26 @@
+# Le altre classi e le competenze di partenza del ladro umano: nel nucleo `human` ha solo il guerriero e nessuna skill.
+race_id: human
+extends: human
+class_max_level:  # livello massimo per classe, 0 = non ammessa
+  mage: 51
+  cleric: 51
+  warrior: 51
+  thief: 51
+class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
+  - [mage]
+  - [cleric]
+  - [warrior]
+  - [thief]
+  - [warrior, thief]
+  - [warrior, mage]
+  - [warrior, cleric]
+  - [warrior, cleric, mage]
+  - [thief, cleric, mage]
+
+class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
+  thief:
+    sneak: 10
+    hide: 5
+    steal: 15
+    backstab: 10
+    pick_lock: 10

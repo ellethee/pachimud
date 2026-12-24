@@ -33,7 +33,7 @@ def sword(weight: int = 5, flags=("TAKE", "WIELD"), **kw: Any) -> Object:
 
 def pg(world: Any, room: Any, **kw: Any) -> tuple[Character, list[str]]:
     said: list[str] = []
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])
     world.liquids = load_liquids([PACKAGED_DEFINITIONS])
     c = Character(srv=world, name="Bo", strength=kw.pop("strength", 12), hit_points_current=10, hit_points_max=10,
                   player=cast(Any, type("Pl", (), {"language": "en", "t": lambda s, k, **a: k, "send_message": said.append})()), **kw)

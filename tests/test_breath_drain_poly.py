@@ -4,9 +4,9 @@ from fakes import NS
 from typing import Any
 
 from pachimud.character.character import Character
-from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.fight import breath
 from pachimud.fight.combat import armor_class, attacks_per_round, thac0
 from pachimud.fight.immunity import pre_proc_dam
@@ -19,7 +19,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return pack_skill(name)
 
 
 def setup(world: Any, room: Any, hp: int = 1000) -> tuple[Character, Character]:
@@ -29,7 +29,7 @@ def setup(world: Any, room: Any, hp: int = 1000) -> tuple[Character, Character]:
     world.mobs, world.pcs, world.linkdead = {}, {}, {}
     names = ("fire_breath", "frost_breath", "energy_drain", "polymorph_self", "fear")
     world.skill_manager = NS(skills={n: spell(n) for n in names}, affect_skill=lambda n: None)
-    world.nokill, world.cfg = False, NS(pvp=True, definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
+    world.nokill, world.cfg = False, NS(pvp=True, definition_roots=[PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])
     world.mob_manager = NS(mobs_protos={})
     return a, b
 
@@ -98,7 +98,7 @@ def test_polymorph_self_cambia_i_numeri_di_combattimento_e_si_toglie_con_return(
     wolf = LoaderMob(vnum=3094, keywords="wolf", short_description="un lupo", long_description="l", detailed_description="d", level=8,
                      thac0=14, attacks=2, armor_class=3, hp_dice="2d8+20", damage_dice="1d6+2")
     world.mob_manager.mobs_protos[3094] = wolf
-    assert any(f["name"] == "wolf" and f["vnum"] == 3094 for f in load_forms([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
+    assert any(f["name"] == "wolf" and f["vnum"] == 3094 for f in load_forms([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS]))
     before = (a.hit_points_max, armor_class(a), thac0(a), attacks_per_round(a))
 
     from pachimud.object.enums import ObjectWearPosition as P

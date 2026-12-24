@@ -57,7 +57,7 @@ def test_real_content_loads_through_layers(tmp_path: Path) -> None:
 
     write(tmp_path / "classes" / "mage.yaml", {"class_id": "mage", "extends": "mage", "name": "Archmage"})
     write(tmp_path / "classes" / "warrior.yaml", {"class_id": "warrior", "disabled": True})
-    manager = ClassManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path])))
+    manager = ClassManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path])))
     manager.load_classes()
     assert manager.classes["mage"].name == "Archmage" and manager.classes["mage"].index == 0
     assert "warrior" not in manager.classes and len(manager.classes) == 9
@@ -136,7 +136,7 @@ def test_una_razza_disabled_toglie_quella_gia_definita(tmp_path: Path) -> None:
 
     from pachimud.character.race.manager import RaceManager
 
-    roots = [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path]
+    roots = [PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path]
     write(tmp_path / "races" / "human.yaml", {"race_id": "human", "disabled": True})
     manager = RaceManager(NS(cfg=NS(definition_roots=roots, start_room=1)))
     manager.load_races()
@@ -151,7 +151,7 @@ def test_la_razza_di_ripiego_e_quella_di_balance() -> None:
     from pachimud.character.race.manager import RaceManager
     from pachimud.config.balance import balance
 
-    manager = RaceManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], start_room=1)))
+    manager = RaceManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS], start_room=1)))
     manager.load_races()
     assert balance.character.fallback_race == "human" and manager.fallback_id() == "human"
     manager.races.pop("human")

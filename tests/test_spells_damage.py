@@ -7,15 +7,13 @@ from pachimud.character.character import Character
 from pachimud.mob.mob import Mob
 from pachimud.skill import builtin_handlers, casting, effects
 from pachimud.skill.casting import cast
-from pachimud.skill.schema.loader_skill import LoaderSkill
-from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 
 NAMES = ("fireball", "earthquake", "harm", "pword_kill", "call_lightning", "dispel_evil", "dispel_good", "cause_light", "flamestrike")
 
 
 def setup(world: Any, room: Any, level: int = 40, names: tuple[str, ...] = NAMES) -> tuple[Character, list[Mob]]:
-    skills = {n: LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{n}.yaml", dict)) for n in names}
+    skills = {n: pack_skill(n) for n in names}
     world.skill_manager = NS(skills=skills, affect_skill=lambda n: None)
     pg = Character(srv=world, name="Mago", class_levels={"mage": level, "cleric": level}, level=level, mana_current=500, mana_max=500,
                    skill_percentages={n: 100 for n in names})

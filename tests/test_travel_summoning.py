@@ -5,8 +5,7 @@ from typing import Any
 
 from pachimud.character.ability_tables import AbilityTables
 from pachimud.character.character import Character
-from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.mob.mob import Mob
 from pachimud.skill.effects import run_effects
 from pachimud.skill.handlers import run_handler
@@ -14,7 +13,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return pack_skill(name)
 
 
 def _setup(fake_world: Any) -> tuple[Any, Any, Any, Character]:

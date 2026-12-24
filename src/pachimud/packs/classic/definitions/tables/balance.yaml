@@ -14,4 +14,4 @@ blessing_steps:
 
 # Le lingue parlate: ognuna ha la sua abilita' `lang_<nome>` (`gnomish` e' la Runica). `speak` accetta solo queste.
 character:
-  languages: [common, elvish, halfling, dwarvish, orcish, giantish, ogre, gnomish, necromantic, draconic, reptilian, planar, ancient, mixed]
+  +languages: [orcish, giantish, ogre, gnomish, necromantic, draconic, reptilian, planar, ancient, mixed]  # dopo quelle di base (common, elvish, halfling, dwarvish)

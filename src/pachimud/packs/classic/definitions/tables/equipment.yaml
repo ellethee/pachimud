@@ -1,5 +1,2 @@
-# `APPLY_BACKSTAB`... -> l'abilita' di cui cambiano la percentuale.
-skill_apply: {BACKSTAB: backstab, KICK: kick, SNEAK: sneak, HIDE: hide, BASH: bash, PICK: pick_lock, STEAL: steal, TRACK: hunt}
-
-# `ANTI_FIGHTER` e' l'unico `ANTI_<nome>` che non e' l'id della classe (per il resto vale `ANTI_<ID CLASSE>`).
-anti_classes: {FIGHTER: warrior}
+# `APPLY_TRACK` -> l'abilita' di cui cambia la percentuale (le altre sono in base/definitions/tables/equipment.yaml).
+skill_apply: {TRACK: hunt}

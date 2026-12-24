@@ -1,0 +1,27 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: remove_poison
+kind: spell
+item_types: [potion, wand, staff, ointment]
+name: remove poison
+description: Remove poison.
+levels:
+  cleric: 17
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: cure_poison
+messages:
+  name:
+    it: Rimuovi veleno
+    en: remove poison
+  target:
+    it: Un caldo formicolio pervade il tuo corpo.
+    en: A warm tingling runs through your body.
+  room:
+    it: Sembra che {target} stia meglio.
+    en: '{target} seems to feel better.'

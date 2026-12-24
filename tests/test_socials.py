@@ -35,7 +35,7 @@ def world(fake_world: Any) -> tuple[Any, Any, Any]:
 
 
 def test_i_social_si_caricano_e_hanno_le_due_lingue() -> None:
-    socials = load_socials([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
+    socials = load_socials([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])
     assert len(socials) >= 100
     for name, social in socials.items():
         assert social.text("no_arg", "it") and social.text("no_arg", "en"), name
@@ -46,7 +46,7 @@ def test_social_senza_bersaglio_con_bersaglio_e_assente(fake_world: Any) -> None
     w, room, _ = world(fake_world)
     a, said_a = person(room, "Alfa", w, lang="en")
     b, said_b = person(room, "Beta", w, lang="it")
-    smile = load_socials([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])["smile"]
+    smile = load_socials([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])["smile"]
     run_social(a, smile, ())
     assert said_a == ["You smile happily."] and said_b == ["Alfa sorride felice."]
     said_a.clear()
@@ -63,7 +63,7 @@ def test_social_non_sovrascrive_i_comandi_veri() -> None:
 
     discover_commands()
     before = COMMANDS["shake"] if "shake" in COMMANDS else None
-    count = register_socials(load_socials([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
+    count = register_socials(load_socials([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS]))
     assert count >= 100 and "smile" in COMMANDS and COMMANDS["smile"].group == "social_actions"
     assert COMMANDS.get("shake") is before or before is None
 

@@ -1,0 +1,29 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: light
+kind: spell
+item_types: [scroll, wand]
+name: light
+description: Light.
+levels:
+  mage: 1
+  cleric: 2
+mana: 5
+beats: 12
+min_position: STANDING
+targets:
+- IGNORE
+violent: false
+fail: 0
+handler: light
+messages:
+  name:
+    it: Crea luce
+    en: light
+  you:
+    it: Unisci gli indici ed improvvisamente appare {object}.
+    en: You join your index fingers and {object} suddenly appears.
+  room:
+    it: '{player} unisce gli indici ed improvvisamente appare {object}.'
+    en: '{player} joins their index fingers and {object} suddenly appears.'
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  base_hours: 24

@@ -4,8 +4,7 @@ from fakes import NS
 from typing import Any, Literal
 
 from pachimud.character.character import Character
-from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.object.enums import ObjectWearPosition as P
 from pachimud.object.object import Object
 from pachimud.object.schema.loader_object import DrinkConProto, ScrollProto, WandProto, WeaponProto
@@ -22,7 +21,7 @@ use: Any = mi.use_cmd
 
 
 def spell(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return pack_skill(name)
 
 
 def mage(world: Any, room: Any, **kw: Any) -> Character:

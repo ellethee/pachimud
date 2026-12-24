@@ -8,22 +8,22 @@ import pytest
 from pachimud.character.ability_tables import load_ability_tables
 from pachimud.character.character import Character
 from pachimud.command.memorize import memorize_cmd
-from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.skill import casting, memorize
 from pachimud.skill.casting import cast
 from pachimud.skill.schema.loader_skill import LoaderSkill
 
 
 def _skill(name: str) -> LoaderSkill:
-    return LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml", dict))
+    return pack_skill(name)
 
 
 def sorcerer(world: Any, room: Any, levels: dict[str, int] | None = None) -> tuple[Character, list[str]]:
     world.skill_manager = NS(skills={"armor": _skill("armor"), "strength": _skill("strength")}, affect_skill=lambda n: None,
                              find=lambda n: None)
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])
     lines: list[str] = []
     player = NS(t=lambda key, **kw: key, send_message=lines.append, tell=lambda *ls: lines.extend(ls), writelines=lambda *ls: lines.extend(ls),
                 write=lines.append)

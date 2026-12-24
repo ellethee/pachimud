@@ -10,6 +10,7 @@ from pachimud.character.race.enums import ResistanceFlags
 from pachimud.config.loader import load_yaml
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_file
 from pachimud.fight.combat import armor_class, damage
 from pachimud.mob.mob import Mob
 from pachimud.fight.immunity import pre_proc_dam
@@ -20,7 +21,7 @@ from pachimud.skill.schema.loader_skill import LoaderSkill
 
 def spell(name: str) -> LoaderSkill:
     """La skill di serie `name`."""
-    path = CLASSIC_DEFINITIONS / "skills" / f"{name}.yaml"
+    path = pack_file("skills", name)
     for extension in ("necromancer", "psionic"):  # le magie del Necromante e i poteri mentali stanno nelle estensioni
         if not path.exists():
             path = PACKAGED_DEFINITIONS.parent / "extras" / extension / "definitions" / "skills" / f"{name}.yaml"
@@ -264,7 +265,7 @@ def charmer(world: Any, room: Any, monkeypatch: Any, level: int = 30) -> Charact
     from pachimud.character.ability_tables import load_ability_tables
     from pachimud.skill import followers
 
-    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])
+    world.ability_tables = load_ability_tables([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])
     pg = Character(srv=world, name="Mago", class_levels={"mage": level}, level=level, charisma=14, mana_current=100, mana_max=100)
     pg.room = room
     room.echo = lambda *a, **k: None

@@ -1,0 +1,51 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fly
+kind: spell
+item_types: [potion, wand, ointment]
+name: fly
+description: Fly.
+levels:
+  mage: 11
+  cleric: 22
+mana: 15
+beats: 12
+min_position: STANDING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 0
+effects:
+- type: affect
+  name: FLYING
+  duration: level + 3
+  unless_affected:
+  - FLYING
+dispellable: true
+messages:
+  dispelled:
+    it: Non ti senti piu' legger{sexend} come l'aria.
+    en: You don't feel lighter than air anymore.
+  name:
+    it: Volo
+    en: fly
+  look:
+    it: '{target} sta volando'
+    en: '{target} is flying'
+  already:
+    it: L'incantesimo sembra sprecato.
+    en: The spell seems to be wasted.
+  target:
+    it: Ti senti più leggero dell'aria!
+    en: You feel lighter than air!
+  caster:
+    it: I piedi di {target} si sollevano da terra.
+    en: '{target}''s feet rise off the ground.'
+  room:
+    it: I piedi di {target} si sollevano da terra.
+    en: '{target}''s feet rise off the ground.'
+  wear_off:
+    it: 'Ti senti piu'' pesante ora, non riesci piu'' a volare.'
+    en: You feel the weight of your body again.
+  expiring:
+    it: 'Ti senti piu'' pesante ora, tra un po'' non potrai piu'' volare.'
+    en: 'You feel heavier, soon you will no longer be able to fly.'

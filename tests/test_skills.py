@@ -12,11 +12,11 @@ from test_leveling import make
 
 def setup(master_level: int = 30, classes=("mage",), race="human"):
     c, said = make(race, *classes)
-    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])))
+    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])))
     manager.load_skills()
     master = NS(is_mob=True, level=master_level, teaches_class_ids=list(classes), name="il maestro")
     room = NS(characters_present=[master])
-    c.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]), skill_manager=manager, room=lambda vnum: room)
+    c.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS]), skill_manager=manager, room=lambda vnum: room)
     c.current_room_vnum = 1
     c.practices = 3
     return c, said, manager
@@ -86,7 +86,7 @@ def test_translation_only_files_add_a_language_to_an_existing_skill(tmp_path) ->
         "messages:\n  player.try: \"Ok, tu vas essayer de te déplacer en silence.\"\n  refuso: \"x\"\n", encoding="utf-8"
     )
     (mine / "nessuna.fr.yaml").write_text("messages:\n  a: b\n", encoding="utf-8")  # skill inesistente: solo un avviso
-    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path])))
+    manager = SkillManager(NS(cfg=NS(definition_roots=[PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path])))
     manager.load_skills()
     sneak = manager.skills["sneak"]
     assert str(sneak.message("player.try", "fr")).startswith("Ok, tu vas")

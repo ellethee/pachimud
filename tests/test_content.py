@@ -89,7 +89,7 @@ def broken(tmp_path_factory: pytest.TempPathFactory):
     put(root, "zones/zh/rooms.yaml", "rooms:\n  - {vnum: 701000, name: h, description: d}\n")
     _zone(root, "zi", 7011, 701000, 701099)
     put(root, "zones/zi/rooms.yaml", "rooms:\n  - {vnum: 701000, name: i, description: d}\n")
-    return validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root, root2], "en", extensions=["pachimud_modulo_inesistente"], start_room=123456789), root
+    return validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, root, root2], "en", extensions=["pachimud_modulo_inesistente"], start_room=123456789), root
 
 
 ERRORS = {
@@ -171,7 +171,7 @@ def test_the_core_alone_is_valid_and_has_only_the_seed() -> None:
 
 
 def test_the_packaged_content_alone_has_no_errors() -> None:
-    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], "en", [])
+    report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS], "en", [])
     assert not report.errors and not report.warnings
 
 
@@ -199,7 +199,7 @@ def test_the_cli_exits_0_without_errors_and_strict_fails_on_warnings(tmp_path: P
 def created(tmp_path_factory: pytest.TempPathFactory):
     """Una cartella di contenuti con tutto cio' che `new` sa creare, e l'indice dei contenuti di serie."""
     root = tmp_path_factory.mktemp("new")
-    index = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS], "en", []).index
+    index = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS], "en", []).index
 
     def make(kind: str, ident: str, **kw) -> list[Path]:
         return apply_plan(plan_new(kind, ident, root, index, **kw))
@@ -211,7 +211,7 @@ def created(tmp_path_factory: pytest.TempPathFactory):
     make("object", "50001", zone="prova", obj_type="WEAPON", name="spada")
     make("mob", "50002", zone="prova", name="goblin")
     make("room", "50003", zone="prova", name="cantina")
-    return root, validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root], "en", [])
+    return root, validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, root], "en", [])
 
 
 def test_what_new_creates_validates_without_problems(created) -> None:
@@ -327,7 +327,7 @@ def test_the_cli_new_world_from_an_empty_folder_gives_a_config_and_a_valid_start
     assert done.exit_code == 0, done.output
     raw = yaml.safe_load(cfg.read_text(encoding="utf-8"))
     assert raw["start_room"] == 3001 and raw["definition_path"] == "definitions"
-    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path / "definitions"], "it", [], start_room=3001, inert=True)
+    report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path / "definitions"], "it", [], start_room=3001, inert=True)
     assert not report.issues, [i.format() for i in report.issues]
     assert {3001, 3002, 3003} <= set(report.index.rooms)
     again = runner.invoke(app, ["new", "world", "--cfg-path", str(cfg)])
@@ -339,7 +339,7 @@ def test_the_cli_new_world_uses_the_start_room_of_an_existing_config_and_leaves_
     done = runner.invoke(app, ["new", "world", "borgo", "--cfg-path", str(cfg), "--force"])
     assert done.exit_code == 0, done.output
     assert cfg.read_text(encoding="utf-8") == "definition_path: ./mondo\nstart_room: 7798\n"
-    index = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path / "mondo"], "en", []).index
+    index = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path / "mondo"], "en", []).index
     assert {7798, 7799, 7800} <= set(index.rooms) and index.zones[77] == "borgo"
 
 

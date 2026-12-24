@@ -1,0 +1,56 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: fireball
+kind: spell
+item_types: [scroll, wand, staff]
+name: fireball
+description: Fireball.
+element: fire
+levels:
+  mage: 25
+mana: 50
+beats: 36
+min_position: FIGHTING
+targets:
+- IGNORE
+violent: true
+fail: 25
+effects:
+- type: damage
+  amount: dice(level, 8)
+  area: true
+  heat_blind: true
+  save: spell
+messages:
+  name:
+    it: Palla di fuoco
+    en: fireball
+  kill.you:
+    it: La tua palla di fuoco colpisce {target} in pieno, la morte e' istantanea
+    en: Your fireball hits {target} squarely; death is instant.
+  kill.victim:
+    it: Mentre vieni avvolto dalle fiamme della morte {player} sogghigna con malignita'
+    en: As the flames of death engulf you, {player} grins maliciously.
+  kill.room:
+    it: Il calore della palla di fuoco di {player} trasforma {target} in un pezzo di carbone
+    en: The heat of {player}'s fireball turns {target} into a lump of coal.
+  miss.you:
+    it: La tua palla di fuoco si smorza a pochi passi da {target} che batte le mani con ammirazione
+    en: Your fireball fizzles out a few steps from {target}, who applauds in admiration.
+  miss.victim:
+    it: '{player} ti prende di mira con la sua palla di fuoco ma colpisce il terreno davanti a te, applaudi l''esibizione'
+    en: '{player} takes aim at you with a fireball but hits the ground in front of you; you applaud the show.'
+  miss.room:
+    it: La palla di fuoco di {player} liscia {target} - che fuochi d'artificio !!
+    en: '{player}''s fireball misses {target} - what fireworks!!'
+  hit.you:
+    it: Lanci una palla di fuoco a {target} e hai la soddisfazione di vederl{target_sexend} in preda alle fiamme
+    en: You throw a fireball at {target} and enjoy seeing {target} in flames.
+  hit.victim:
+    it: Vieni avvolto dalle fiamme della palla di fuoco di {player} - OUCH
+    en: You are engulfed by the flames of {player}'s fireball - OUCH
+  hit.room:
+    it: '{player} sorride compiaciut{player_sexend} appena la sua palla di fuoco esplode sulla faccia di {target}'
+    en: '{player} smiles smugly as the fireball bursts in the face of {target}.'
+  avoid:
+    it: Schivi la massa di fiamme!!
+    en: You dodge the mass of flame!!

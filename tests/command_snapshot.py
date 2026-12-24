@@ -49,15 +49,15 @@ def snapshot(extensions: list[str]) -> dict[str, Any]:
     from pachimud.command.parser import parse
     from pachimud.command.registry import COMMANDS, GROUPS
     from pachimud.config.paths import PACKAGED_DEFINITIONS
-    from pachimud.extensions import load_extensions
+    from pachimud.extensions import definitions_paths, load_extensions
     from pachimud.social.actions import register_socials
     from pachimud.social.loader import load_socials
 
     discover_commands()
     load_extensions(extensions)
-    paths = [getattr(importlib.import_module(e), "definitions_path", None) for e in extensions]
-    apply_command_definitions([PACKAGED, *(Path(x) for x in paths if x is not None)])  # alias e posizioni delle estensioni, come il server
-    register_socials(load_socials([PACKAGED_DEFINITIONS, *(Path(x) for x in paths if x is not None)]))
+    paths = definitions_paths(extensions)
+    apply_command_definitions([PACKAGED, *paths])  # alias e posizioni delle estensioni, come il server
+    register_socials(load_socials([PACKAGED_DEFINITIONS, *paths]))
     commands: dict[str, Any] = {}
     for cmd in COMMANDS.values():
         position = getattr(cmd, "min_position", None)

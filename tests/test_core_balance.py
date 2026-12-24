@@ -99,7 +99,7 @@ def test_score_mostra_lo_stesso_bonus_forza_che_applica_il_combattimento() -> No
     """Con Forza 19 il combattimento da +3 al colpire e +7 al danno (`str_tohit`/`str_todam`): `stat` mostra quelli, non una tabella a parte."""
     player = NS(t=lambda key, **kw: f"{key} {kw}")
     ch = Character(name="Pachi", player=player, strength=19)
-    ch.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]))
+    ch.srv = NS(ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS]))
     lines = stat_lines(ch, ch)
     assert (ability_tables(ch).tohit(19), ability_tables(ch).todam(19)) == (3, 7)
     assert any("'hit': 3" in line and "'damage': 7" in line for line in lines), lines
@@ -134,7 +134,7 @@ def test_le_tabelle_di_gioco_vengono_dal_bilanciamento(tmp_path: Path) -> None:
         tables.apply_tables(before)
     assert category(ch) == "newbie" and balance.admin.countdown_marks[0] == 600
     assert tables.read("balance", [PACKAGED_DEFINITIONS])["character"]["languages"] == []  # il nucleo da solo non ha lingue: le porta il pacchetto classic
-    assert "gnomish" in tables.read("balance", [PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS])["character"]["languages"]
+    assert "gnomish" in tables.read("balance", [PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS])["character"]["languages"]
 
 
 def test_validate_controlla_le_tabelle_di_gioco(tmp_path: Path) -> None:
@@ -171,7 +171,7 @@ def test_validate_avvisa_se_la_razza_di_ripiego_non_esiste(tmp_path: Path) -> No
     assert any("fallback_race" in i.message and i.level == "warning" for i in report.issues)
     (tmp_path / "tables").mkdir()
     (tmp_path / "tables" / "balance.yaml").write_text("character: {fallback_race: elf}\n")
-    report = validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, tmp_path])
+    report = validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, tmp_path])
     assert not any("fallback_race" in i.message for i in report.issues)
 
 

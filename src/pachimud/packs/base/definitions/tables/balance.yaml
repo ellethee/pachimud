@@ -1,0 +1,14 @@
+# Cosa dona `blessing` (solo con le magie di base): ogni riga con `above` < rating lancia `spell` sul beneficiario, salvo che abbia gia' l'effetto `skip_if`.
+# `classic` la sostituisce con la lista completa.
+blessing_steps:
+  - {above: 0, spell: bless, skip_if: BLESS}
+  - {above: 1, spell: armor, skip_if: ARMOR}
+  - {above: 19, spell: cure_critic}
+  - {above: 24, spell: sanctuary, skip_if: SANCTUARY}
+  - {above: 29, spell: heal}
+  - {above: 34, spell: remove_poison}
+  - {above: 39, spell: heal}
+
+# Le lingue delle razze di base: ognuna ha la sua abilita' `lang_<nome>`; `speak` accetta solo queste. `classic` ne aggiunge altre.
+character:
+  languages: [common, elvish, halfling, dwarvish]

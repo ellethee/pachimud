@@ -1,0 +1,49 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: shield
+kind: spell
+item_types: [potion, scroll, wand, staff, ointment]
+name: shield
+description: Shield.
+levels:
+  mage: 1
+mana: 1
+beats: 24
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 15
+effects:
+- type: affect
+  name: SHIELD
+  duration: 8 + level
+  apply:
+    ac: -10
+  unless_affected:
+  - SHIELD
+dispellable: true
+messages:
+  dispelled:
+    it: Lo scudo di forza svanisce.
+    en: You feel less shielded.
+  name:
+    it: Scudo
+    en: shield
+  look:
+    it: '{target} è circondat{target_sexend} da un debole scudo di magia.'
+    en: '{target} is surrounded by a weak shield of magic.'
+  caster:
+    it: '{target} è circondato da uno scudo di forza.'
+    en: '{target} is surrounded by a strong force shield.'
+  target:
+    it: 'Vieni circondat{sexend} da uno scudo di forza.'
+    en: You are surrounded by a strong force shield.
+  room:
+    it: '{target} è circondato da uno scudo di forza.'
+    en: '{target} is surrounded by a strong force shield.'
+  wear_off:
+    it: 'Il tuo scudo magico svanisce nel nulla.'
+    en: Your magic shield fades away happily.
+  expiring:
+    it: 'Il tuo scudo inizia a tremolare.'
+    en: 'Your shield starts to flicker.'

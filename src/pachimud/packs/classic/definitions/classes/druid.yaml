@@ -105,3 +105,28 @@ faith:  # il druido resta neutrale; oltre +-600 diventa chierico
   convert: {to: cleric, beyond: 600}
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 15, low: 14, high: 3, minimum: 5}
+races:  # le razze di base che la ammettono, e fino a che livello (le altre razze lo dicono nel loro file)
+  human: 51
+  elf: 51
+  dwarf: 0
+  halfling: 51
+race_choices:  # le combinazioni di classi, scelte alla creazione, che la comprendono (razze di base)
+  human: [[druid], [warrior, druid]]
+  elf: [[druid]]
+  halfling: [[druid], [druid, warrior]]
+skills:  # le abilita' e le magie di base che impara, e a che livello (le altre sono nei file delle skill)
+  swim: 1
+  light: 3
+  detect_magic: 5
+  dispel_magic: 9
+  fly: 14
+  cure_light: 2
+  cure_serious: 8
+  cure_critic: 16
+  heal: 34
+  cause_light: 2
+  remove_poison: 8
+  create_water: 4
+  refresh: 4
+  detect_evil: 6
+  turn_undead: 12

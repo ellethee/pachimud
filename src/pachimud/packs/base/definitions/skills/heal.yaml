@@ -1,0 +1,26 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: heal
+kind: spell
+item_types: [potion, staff, ointment]
+name: heal
+description: Heal.
+levels:
+  cleric: 25
+mana: 50
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+violent: false
+fail: 310
+effects:
+- type: heal
+  amount: 100
+  max_minus: dice(1, 4)
+messages:
+  name:
+    it: Guarigione
+    en: heal
+  heal:
+    it: Un caldo calore ti riempie il corpo.
+    en: A warm feeling fills your body.

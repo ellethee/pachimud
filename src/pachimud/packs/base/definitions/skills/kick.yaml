@@ -1,0 +1,22 @@
+skill_id: kick
+kind: skill
+name: kick
+description: Kick your opponent.
+element: blunt
+levels:  # insegnata dal maestro di gilda a qualunque livello
+  warrior: 1
+# Il comando `kick` (`type: skill` in commands/fight.yaml) esegue questa azione (skill/actions.py, docs/estendere.md).
+action:
+  peaceful: true  # il controllo sulla stanza pacifica viene prima di quello sulla classe
+  ability: kick
+  checks:
+    - {if: "victim_mounted or attackers > 3 or victim_attackers > 8", say: fight.skill.no_space}  # oltre 8 su chi si calcia
+  roll: "1 if not victim_awake else 10 - victim_ac // 10 + number(1, 101)"  # chi dorme non schiva
+  success:
+    - {type: damage, amount: "0 if immortal else level // 2"}
+    - {type: wait, who: victim, pulses: pulse, if: "victim_alive and victim_awake"}
+    - {type: wait, pulses: "pulse * 3"}
+  failure:
+    - {type: learn, cap: 90}
+    - {type: damage, amount: 0}
+    - {type: wait, pulses: "pulse * 3"}

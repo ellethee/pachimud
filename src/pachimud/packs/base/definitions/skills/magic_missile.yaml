@@ -1,0 +1,51 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: magic_missile
+kind: spell
+item_types: [scroll, wand]
+name: magic missile
+description: Magic missile.
+element: energy
+levels:
+  mage: 1
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+violent: true
+fail: 10
+effects:
+- type: damage
+  amount: dice(level // 2 + 1, 4) + level // 2 + 1
+messages:
+  name:
+    it: Missile magico
+    en: magic missile
+  kill.you:
+    it: La saetta magica strappa via gli ultimi sprazzi di vita di {target}.
+    en: The magic missile tears away the last sparks of life from {target}.
+  kill.victim:
+    it: Hai appena il tempo di udire {player} proferire strani suoni prima che tutto diventi scuro.
+    en: You barely hear {player} utter strange sounds before everything goes dark.
+  kill.room:
+    it: La saetta magica lanciata da {player} fa barcollare {target} che crolla in un ammasso senza vita.
+    en: The magic missile cast by {player} staggers {target}, who collapses lifeless.
+  miss.you:
+    it: La saetta magica trapassa l'aria varie miglia sopra {target}.
+    en: The magic missile whizzes miles above {target}.
+  miss.victim:
+    it: Non avevi neanche bisogno di chinarti quando {player} ti ha scagliato la sua saetta magica sopra la testa.
+    en: You didn't even need to duck when {player} hurled a magic missile over your head.
+  miss.room:
+    it: '{player} tenta invano di cambiare la traiettoria della saetta magica destinata a {target}.'
+    en: '{player} vainly tries to bend the path of the magic missile meant for {target}.'
+  hit.you:
+    it: Guardi con autocompiacimento la saetta magica colpire {target}.
+    en: You watch smugly as the magic missile hits {target}.
+  hit.victim:
+    it: Barcolli vistosamente colpito dalla saetta magica di {player}.
+    en: You stagger, hit by {player}'s magic missile.
+  hit.room:
+    it: '{player} lancia una saetta magica a {target} che vacilla sotto l''impatto del colpo.'
+    en: '{player} throws a magic missile at {target}, who reels under the impact.'

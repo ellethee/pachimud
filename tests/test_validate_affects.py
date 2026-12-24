@@ -28,7 +28,7 @@ def _world(root: Path, affects: str, targets: str) -> Path:
 def _codes(root: Path) -> dict[str, list[str]]:
     """Il rapporto di `validate`: codice -> messaggi."""
     found: dict[str, list[str]] = {}
-    for issue in validate_content([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS, root], "en").issues:
+    for issue in validate_content([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS, root], "en").issues:
         found.setdefault(issue.code, []).append(issue.message)
     return found
 

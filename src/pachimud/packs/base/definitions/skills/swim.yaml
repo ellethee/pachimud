@@ -1,0 +1,24 @@
+# Abilita' (comando `swim`): respirare sott'acqua per un po'. Nessun maestro dedicato: tutte le classi
+# la imparano dal primo livello. I testi stanno qui, per lingua.
+skill_id: swim
+kind: skill
+name: swim
+description: Swim for a while, breathing under water.
+levels:
+  cleric: 1
+  mage: 1
+  thief: 1
+  warrior: 1
+messages:
+  player.try:
+    it: Bene, proverai a nuotare per un po'.
+    en: Ok, you'll try to swim for a while.
+  errors.tired:
+    it: Sei troppo esausto per nuotare adesso.
+    en: You're too exhausted to swim right now.
+  player.afraid:
+    it: Hai troppa paura per entrare in acqua.
+    en: You're too afraid to enter the water.
+  player.braver:
+    it: Ti senti un po' più coraggioso, però.
+    en: You feel a bit braver, though.

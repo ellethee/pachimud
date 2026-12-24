@@ -14,6 +14,7 @@ from pachimud.command.registry import COMMANDS
 from pachimud.command.misc import guard
 from pachimud.config.paths import PACKAGED_DEFINITIONS
 from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_skill
 from pachimud.config.schema.pachimud import MobsConfig, PachimudConfig
 from pachimud.fight import combat
 from pachimud.mob import behavior
@@ -57,7 +58,7 @@ def world() -> Any:
     rooms = {n: make_room(n) for n in (1, 2, 3)}
     link(rooms[1], rooms[2], Direction.NORTH)
     link(rooms[2], rooms[3], Direction.NORTH)
-    srv = NS(room=lambda vnum: rooms[vnum], mobs={}, pcs={}, linkdead={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, CLASSIC_DEFINITIONS]),
+    srv = NS(room=lambda vnum: rooms[vnum], mobs={}, pcs={}, linkdead={}, ability_tables=load_ability_tables([PACKAGED_DEFINITIONS, *CLASSIC_DEFINITIONS]),
              race_manager=NS(races=races()), i18n=words_i18n())
     return NS(rooms=rooms, srv=srv)
 
@@ -441,27 +442,23 @@ def test_un_enorme_non_si_butta_a_terra_se_non_si_e_giganti(world: Any) -> None:
     giant = mob(world, race_id="giant", name="Gigante")
     assert not too_big(giant, huge)  # un gigante puo'
     fight(hero, huge)
-    from pachimud.config.loader import load_yaml
-    from pachimud.skill.schema.loader_skill import LoaderSkill
 
-    bash = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "bash.yaml", dict))
+    bash = pack_skill("bash")
     from pachimud.command.definitions import PACKAGED
     from pachimud.command.layers import apply_command_definitions
 
-    apply_command_definitions([PACKAGED, CLASSIC_DEFINITIONS])  # `bash` e' un comando YAML del pacchetto
+    apply_command_definitions([PACKAGED, *CLASSIC_DEFINITIONS])  # `bash` e' un comando YAML del pacchetto
     world.srv.skill_manager = NS(skills={"bash": bash})  # `bash` e' un comando `type: skill`: l'azione sta nel YAML della skill
     COMMANDS["bash"](hero, "orco")
     assert "skill:bash.errors.too_big" in hero.said
 
 
 def test_mob_deadly_il_veleno_uccide(world: Any, monkeypatch: Any) -> None:
-    from pachimud.config.loader import load_yaml
     from pachimud.skill import effects
     from pachimud.skill.effects import run_effects
-    from pachimud.skill.schema.loader_skill import LoaderSkill
 
     hero = player(world)
-    spell = LoaderSkill.model_validate(load_yaml(CLASSIC_DEFINITIONS / "skills" / "poison.yaml", dict))
+    spell = pack_skill("poison")
     monkeypatch.setattr(effects, "saves_spell", lambda *a: False)
     seen: list[int] = []
     who: list[tuple[Any, Any]] = []

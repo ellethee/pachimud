@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-24
+* **Update**: new content pack `pachimud.packs.base` (4 races human/elf/dwarf/halfling, classes cleric/mage/thief plus the core warrior, 50 essential skills, `bash`/`kick`); `pachimud.packs.classic` now holds the rest and includes it (`definitions_path` is a list, `extensions.definitions_paths` drops repeated layers). Module concepts `packs-base.md` (new) and `packs-classic.md`.
+
 ## 2026-12-23
 * **Update**: `Char.Vitals` carries `mv`/`maxmv` (same values as `ep`/`maxep`) for the mudlet-base-ui MV gauge (`gmcp/schemas.py::CharVitals`, `payloads.char_vitals`).
 * **Update**: `Ticker.gmcp` yields to the event loop after each synced player (50 players + 100 mobs in one room kept the loop busy ~400 ms per slice; CI `perf` job was red since 2026-12-22).

@@ -1,0 +1,60 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: identify
+kind: spell
+item_types: [scroll, wand]
+name: identify
+description: Identify.
+levels:
+  mage: 45
+mana: 100
+beats: 12
+min_position: STANDING
+targets:
+- OBJ_ROOM
+- OBJ_INV
+violent: false
+fail: 0
+object_handler: identify
+messages:
+  name:
+    it: Identificazione
+    en: identify
+  informed:
+    it: 'Sei informato:'
+    en: 'You feel informed:'
+  object:
+    it: 'Oggetto ''{name}'', tipo: {type}'
+    en: 'Object ''{name}'', item type: {type}'
+  flags:
+    it: 'L''oggetto e'': {flags}'
+    en: 'Item is: {flags}'
+  unidentifiable:
+    it: "L'oggetto resiste all'identificazione."
+    en: "The object resists identification."
+  none:
+    it: niente
+    en: nothing
+  weight:
+    it: 'Peso: {weight}, Valore: {cost}, Costo di rent: {rent}'
+    en: 'Weight: {weight}, Value: {cost}, Rent cost: {rent}'
+  scroll:
+    it: 'Incantesimi di livello {level}:'
+    en: 'Level {level} spells of:'
+  wand:
+    it: Ha {max} cariche, ne restano {charges}.
+    en: Has {max} charges, with {charges} charges left.
+  wand_spell:
+    it: 'Incantesimo di livello {level}:'
+    en: 'Level {level} spell of:'
+  weapon:
+    it: Il dado di danno e' '{dice}'
+    en: Damage dice is '{dice}'
+  armor:
+    it: Il valore di CA e' {ac}
+    en: AC-apply is {ac}
+  affects:
+    it: 'Puo'' influenzarti cosi'':'
+    en: 'Can affect you as:'
+  affect:
+    it: '    Influenza: {name} di {value}'
+    en: '    Affects: {name} by {value}'

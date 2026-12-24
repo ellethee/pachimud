@@ -1,0 +1,30 @@
+# Magia; i testi stanno qui, per lingua (`messages`), e si usano come `skill:<id>.<chiave>`.
+skill_id: dispel_magic
+kind: spell
+item_types: [potion, scroll, wand, staff]
+name: dispel magic
+description: Dispel magic.
+levels:
+  mage: 11
+  cleric: 10
+mana: 15
+beats: 12
+min_position: FIGHTING
+targets:
+- CHAR_ROOM
+- FIGHT_VICT
+- OBJ_ROOM
+- OBJ_INV
+violent: true
+fail: 50
+handler: dispel_magic
+object_handler: dispel_magic_object
+messages:
+  name:
+    it: Disperdi magie
+    en: dispel magic
+  nothing:
+    it: Non ha nulla di magico.
+    en: It has nothing magical about it.
+params:  # numeri letti dall'handler (`LoaderSkill.param`)
+  strip_level: 45

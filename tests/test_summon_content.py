@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 from pachimud.config.loader import load_yaml
-from pachimud.packs.classic import definitions_path as CLASSIC_DEFINITIONS
+from packfiles import pack_file
+from packfiles import pack_file
 from pachimud.skill.summoning import referenced_mob_vnums
 
 
@@ -27,7 +28,7 @@ def test_every_summoned_vnum_exists_in_the_default_content(fresh_server) -> None
     vnums = referenced_mob_vnums(fresh_server.cfg.definition_roots)
     assert len(vnums) > 100
     assert vnums <= set(fresh_server.mob_manager.mobs_protos)
-    conjures = load_yaml(CLASSIC_DEFINITIONS / "skills" / "conjure_elemental.yaml", dict)["conjures"]
+    conjures = load_yaml(pack_file("skills", "conjure_elemental"), dict)["conjures"]
     assert {c["item"] for c in conjures.values()} <= set(fresh_server.object_manager.objects_protos)
 
 
@@ -46,5 +47,5 @@ def test_the_prototype_zone_has_no_rooms_and_is_never_a_room_zone(fresh_server) 
 
 
 def test_find_food_water_and_carve_objects_exist_in_the_default_content(fresh_server) -> None:
-    creates = {load_yaml(CLASSIC_DEFINITIONS / "skills" / f"{s}.yaml", dict)["creates"] for s in ("find_food", "find_water")}
+    creates = {load_yaml(pack_file("skills", s), dict)["creates"] for s in ("find_food", "find_water")}
     assert creates <= set(fresh_server.object_manager.objects_protos)
